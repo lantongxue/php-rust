@@ -867,7 +867,7 @@ unsafe fn userfilter_release_brigade(mut brigade: *mut php_stream_bucket_brigade
         php_stream_bucket_delref(bucket);
     }
 }
-unsafe extern "C" fn userfilter_dtor(mut thisfilter: *mut php_stream_filter) {
+unsafe fn userfilter_dtor(mut thisfilter: *mut php_stream_filter) {
     let mut obj: *mut zval = &raw mut (*thisfilter).abstract_0;
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -894,7 +894,7 @@ unsafe extern "C" fn userfilter_dtor(mut thisfilter: *mut php_stream_filter) {
     zval_ptr_dtor(&raw mut retval);
     zval_ptr_dtor(obj as *mut zval);
 }
-unsafe extern "C" fn userfilter_filter(
+unsafe fn userfilter_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -1188,7 +1188,7 @@ static userfilter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php
         label: b"user-filter\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn user_filter_factory_create(
+unsafe fn user_filter_factory_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,

@@ -621,7 +621,7 @@ pub static php_stream_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> =
         ),
     }
 });
-unsafe extern "C" fn php_sockop_write(
+unsafe fn php_sockop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -825,7 +825,7 @@ unsafe fn php_sock_stream_wait_for_data(
         }
     }
 }
-unsafe extern "C" fn php_sockop_read(
+unsafe fn php_sockop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -953,7 +953,7 @@ unsafe extern "C" fn php_sockop_read(
     }
     return nr_bytes;
 }
-unsafe extern "C" fn php_sockop_close(
+unsafe fn php_sockop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -974,10 +974,10 @@ unsafe extern "C" fn php_sockop_close(
     };
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn php_sockop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_sockop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sockop_stat(
+unsafe fn php_sockop_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -1088,7 +1088,7 @@ unsafe fn sock_recvfrom(
     }
     return ret;
 }
-unsafe extern "C" fn php_sockop_set_option(
+unsafe fn php_sockop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -1326,7 +1326,7 @@ unsafe extern "C" fn php_sockop_set_option(
     }
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
-unsafe extern "C" fn php_sockop_cast(
+unsafe fn php_sockop_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
@@ -2122,7 +2122,7 @@ unsafe fn php_tcp_sockop_accept(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn php_tcp_sockop_set_option(
+unsafe fn php_tcp_sockop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,

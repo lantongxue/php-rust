@@ -1758,75 +1758,75 @@ pub static php_uri_parser_rfc3986: php_zend_helpers::SyncStatic<php_uri_parser> 
         property_handler: C2RustUnnamed_15 {
             scheme: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_scheme_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_scheme_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_rfc3986_scheme_write
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_scheme_write as *const ())
                        ,
                 ),
             },
             username: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_username_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_username_read as *const ())
                        ,
                 ),
                 write: None,
             },
             password: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_password_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_password_read as *const ())
                        ,
                 ),
                 write: None,
             },
             host: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_host_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_host_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_rfc3986_host_write
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_host_write as *const ())
                        ,
                 ),
             },
             port: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_port_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_port_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_rfc3986_port_write
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_port_write as *const ())
                        ,
                 ),
             },
             path: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_path_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_path_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_rfc3986_path_write
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_path_write as *const ())
                        ,
                 ),
             },
             query: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_query_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_query_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_rfc3986_query_write
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_query_write as *const ())
                        ,
                 ),
             },
             fragment: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_rfc3986_fragment_read
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_fragment_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_rfc3986_fragment_write
+                    php_zend_helpers::transmute_const(php_uri_parser_rfc3986_fragment_write as *const ())
                        ,
                 ),
             },

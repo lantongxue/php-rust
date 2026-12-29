@@ -484,7 +484,7 @@ pub const PHP_STREAM_FILTER_READ: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int
 pub const PHP_STREAM_FILTER_WRITE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const PHP_STREAM_MAX_MEM: ::core::ffi::c_int =
     2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-unsafe extern "C" fn php_stream_output_write(
+unsafe fn php_stream_output_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -492,7 +492,7 @@ unsafe extern "C" fn php_stream_output_write(
     php_output_write(buf, count);
     return count as ssize_t;
 }
-unsafe extern "C" fn php_stream_output_read(
+unsafe fn php_stream_output_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -500,7 +500,7 @@ unsafe extern "C" fn php_stream_output_read(
     (*stream).set_eof(1 as uint16_t as uint16_t);
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-extern "C" fn php_stream_output_close(
+fn php_stream_output_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -528,14 +528,14 @@ static php_stream_output_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php
         set_option: None,
     }
 });
-extern "C" fn php_stream_input_write(
+fn php_stream_input_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-unsafe extern "C" fn php_stream_input_read(
+unsafe fn php_stream_input_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -564,7 +564,7 @@ unsafe extern "C" fn php_stream_input_read(
     }
     return read;
 }
-unsafe extern "C" fn php_stream_input_close(
+unsafe fn php_stream_input_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -572,10 +572,10 @@ unsafe extern "C" fn php_stream_input_close(
     (*stream).abstract_0 = NULL;
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn php_stream_input_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_stream_input_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_stream_input_seek(
+unsafe fn php_stream_input_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -674,7 +674,7 @@ unsafe fn php_stream_apply_filter_list(
         );
     }
 }
-unsafe extern "C" fn php_stream_url_wrap_php(
+unsafe fn php_stream_url_wrap_php(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

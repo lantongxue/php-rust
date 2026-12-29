@@ -2940,7 +2940,7 @@ unsafe extern "C" fn pdo_firebird_in_manually_transaction(
 static firebird_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(
-            firebird_handle_closer,
+            php_zend_helpers::transmute_const(firebird_handle_closer as *const ()),
         ),
         preparer: Some(
             firebird_handle_preparer

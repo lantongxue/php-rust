@@ -1386,7 +1386,7 @@ unsafe fn add_post_vars(
     return SUCCESS;
 }
 pub const SAPI_POST_HANDLER_BUFSIZ: ::core::ffi::c_int = BUFSIZ;
-pub unsafe extern "C" fn php_std_post_handler(
+pub unsafe fn php_std_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {

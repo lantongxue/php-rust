@@ -5246,7 +5246,7 @@ unsafe fn php_iconv_stream_filter_append_bucket(
     *consumed = (*consumed).wrapping_add(buf_len.wrapping_sub(icnt));
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_iconv_stream_filter_do_filter(
+unsafe fn php_iconv_stream_filter_do_filter(
     mut stream: *mut php_stream,
     mut filter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -5301,7 +5301,7 @@ unsafe extern "C" fn php_iconv_stream_filter_do_filter(
     }
     return PSFS_PASS_ON;
 }
-unsafe extern "C" fn php_iconv_stream_filter_cleanup(
+unsafe fn php_iconv_stream_filter_cleanup(
     mut filter: *mut php_stream_filter,
 ) {
     php_iconv_stream_filter_dtor(
@@ -5328,7 +5328,7 @@ static php_iconv_stream_filter_ops: php_zend_helpers::SyncStatic<php_stream_filt
         label: b"convert.iconv.*\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn php_iconv_stream_filter_factory_create(
+unsafe fn php_iconv_stream_filter_factory_create(
     mut name: *const ::core::ffi::c_char,
     mut params: *mut zval,
     mut persistent: uint8_t,

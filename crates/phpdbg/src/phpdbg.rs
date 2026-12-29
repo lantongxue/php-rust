@@ -3445,7 +3445,7 @@ pub unsafe extern "C" fn phpdbg_realloc_wrapper(
 ) -> *mut ::core::ffi::c_void {
     return _zend_mm_realloc(zend_mm_get_heap(), ptr, size);
 }
-pub unsafe extern "C" fn phpdbg_stream_url_wrap_php(
+pub unsafe fn phpdbg_stream_url_wrap_php(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -4222,7 +4222,7 @@ unsafe fn main_0(
                     phpdbg_globals.io[PHPDBG_STDERR as usize].fd = fileno(stderr);
                     phpdbg_globals.php_stdiop_write = php_stream_stdio_ops.write;
                     php_stream_stdio_ops.write = Some(
-                        phpdbg_stdiop_write
+                        php_zend_helpers::transmute_const(phpdbg_stdiop_write as *const ())
                            ,
                     )
                        ;

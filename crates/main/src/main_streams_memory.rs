@@ -1,3 +1,4 @@
+use crate::main_streams::_php_stream_read;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -56,11 +57,6 @@ extern "C" {
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -488,7 +484,7 @@ pub const PHP_STREAM_OPTION_RETURN_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_
 pub const PHP_STREAM_OPTION_RETURN_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const PHP_STREAM_OPTION_RETURN_NOTIMPL: ::core::ffi::c_int = -(2 as ::core::ffi::c_int);
 pub const PHP_STREAM_AS_STDIO: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn php_stream_memory_write(
+unsafe fn php_stream_memory_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -538,7 +534,7 @@ unsafe extern "C" fn php_stream_memory_write(
     }
     return count as ssize_t;
 }
-unsafe extern "C" fn php_stream_memory_read(
+unsafe fn php_stream_memory_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -563,7 +559,7 @@ unsafe extern "C" fn php_stream_memory_read(
     }
     return count as ssize_t;
 }
-unsafe extern "C" fn php_stream_memory_close(
+unsafe fn php_stream_memory_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -572,10 +568,10 @@ unsafe extern "C" fn php_stream_memory_close(
     _efree(ms as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn php_stream_memory_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_stream_memory_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stream_memory_seek(
+unsafe fn php_stream_memory_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -642,14 +638,14 @@ unsafe extern "C" fn php_stream_memory_seek(
         }
     };
 }
-extern "C" fn php_stream_memory_cast(
+fn php_stream_memory_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stream_memory_stat(
+unsafe fn php_stream_memory_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -678,7 +674,7 @@ unsafe extern "C" fn php_stream_memory_stat(
     (*ssb).sb.st_blocks = -(1 as ::core::ffi::c_int) as __blkcnt_t;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stream_memory_set_option(
+unsafe fn php_stream_memory_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -904,7 +900,7 @@ pub unsafe fn _php_stream_memory_get_buffer(
     let mut ms: *mut php_stream_memory_data = (*stream).abstract_0 as *mut php_stream_memory_data;
     return (*ms).data;
 }
-unsafe extern "C" fn php_stream_temp_write(
+unsafe fn php_stream_temp_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -947,7 +943,7 @@ unsafe extern "C" fn php_stream_temp_write(
     }
     return _php_stream_write((*ts).innerstream, buf, count);
 }
-unsafe extern "C" fn php_stream_temp_read(
+unsafe fn php_stream_temp_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -961,7 +957,7 @@ unsafe extern "C" fn php_stream_temp_read(
     (*stream).set_eof((*(*ts).innerstream).eof() as uint16_t);
     return got as ssize_t;
 }
-unsafe extern "C" fn php_stream_temp_close(
+unsafe fn php_stream_temp_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -988,7 +984,7 @@ unsafe extern "C" fn php_stream_temp_close(
     _efree(ts as *mut ::core::ffi::c_void);
     return ret;
 }
-unsafe extern "C" fn php_stream_temp_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+unsafe fn php_stream_temp_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut ts: *mut php_stream_temp_data = (*stream).abstract_0 as *mut php_stream_temp_data;
     return if php_zend_type_core::ptr_is_present((*ts).innerstream.is_null()) {
         _php_stream_flush((*ts).innerstream, 0 as ::core::ffi::c_int)
@@ -996,7 +992,7 @@ unsafe extern "C" fn php_stream_temp_flush(mut stream: *mut php_stream) -> ::cor
         -(1 as ::core::ffi::c_int)
     };
 }
-unsafe extern "C" fn php_stream_temp_seek(
+unsafe fn php_stream_temp_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -1013,7 +1009,7 @@ unsafe extern "C" fn php_stream_temp_seek(
     (*stream).set_eof((*(*ts).innerstream).eof() as uint16_t);
     return ret;
 }
-unsafe extern "C" fn php_stream_temp_cast(
+unsafe fn php_stream_temp_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
@@ -1061,7 +1057,7 @@ unsafe extern "C" fn php_stream_temp_cast(
     return _php_stream_cast((*ts).innerstream, castas, ret, 1 as ::core::ffi::c_int)
         as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_stream_temp_stat(
+unsafe fn php_stream_temp_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -1071,7 +1067,7 @@ unsafe extern "C" fn php_stream_temp_stat(
     }
     return _php_stream_stat((*ts).innerstream, ssb);
 }
-unsafe extern "C" fn php_stream_temp_set_option(
+unsafe fn php_stream_temp_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -1226,7 +1222,7 @@ pub static php_stream_rfc2397_ops: php_zend_helpers::SyncStatic<php_stream_ops> 
         ),
     }
 });
-unsafe extern "C" fn php_stream_url_wrap_rfc2397(
+unsafe fn php_stream_url_wrap_rfc2397(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

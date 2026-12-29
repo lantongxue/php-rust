@@ -481,56 +481,56 @@ pub static php_uri_parser_php_parse_url: php_zend_helpers::SyncStatic<php_uri_pa
         property_handler: C2RustUnnamed_15 {
             scheme: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_scheme_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_scheme_read as *const ())
                        ,
                 ),
                 write: None,
             },
             username: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_username_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_username_read as *const ())
                        ,
                 ),
                 write: None,
             },
             password: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_password_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_password_read as *const ())
                        ,
                 ),
                 write: None,
             },
             host: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_host_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_host_read as *const ())
                        ,
                 ),
                 write: None,
             },
             port: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_port_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_port_read as *const ())
                        ,
                 ),
                 write: None,
             },
             path: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_path_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_path_read as *const ())
                        ,
                 ),
                 write: None,
             },
             query: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_query_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_query_read as *const ())
                        ,
                 ),
                 write: None,
             },
             fragment: php_uri_property_handler {
                 read: Some(
-                    uri_parser_php_parse_url_fragment_read
+                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_fragment_read as *const ())
                        ,
                 ),
                 write: None,

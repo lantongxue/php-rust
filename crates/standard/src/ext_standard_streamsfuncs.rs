@@ -4116,7 +4116,7 @@ pub unsafe fn zif_stream_select(
     (*__z_7).value.lval = retval as zend_long;
     (*__z_7).u1.type_info = IS_LONG as uint32_t;
 }
-unsafe extern "C" fn user_space_stream_notifier(
+unsafe fn user_space_stream_notifier(
     mut context: *mut php_stream_context,
     mut notifycode: ::core::ffi::c_int,
     mut severity: ::core::ffi::c_int,
@@ -4173,7 +4173,7 @@ unsafe extern "C" fn user_space_stream_notifier(
         (&raw mut zvs as *mut zval).offset(2 as ::core::ffi::c_int as isize) as *mut zval,
     );
 }
-unsafe extern "C" fn user_space_stream_notifier_dtor(mut notifier: *mut php_stream_notifier) {
+unsafe fn user_space_stream_notifier_dtor(mut notifier: *mut php_stream_notifier) {
     let mut fcc: *mut zend_fcall_info_cache = (*notifier).ptr as *mut zend_fcall_info_cache;
     zend_fcc_dtor(fcc);
     _efree((*notifier).ptr);

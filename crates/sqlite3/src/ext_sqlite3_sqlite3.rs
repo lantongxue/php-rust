@@ -2859,7 +2859,7 @@ pub unsafe fn zim_SQLite3_createCollation(
     zend_release_fcall_info_cache(&raw mut fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe extern "C" fn php_sqlite3_stream_write(
+unsafe fn php_sqlite3_stream_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -2901,7 +2901,7 @@ unsafe extern "C" fn php_sqlite3_stream_write(
     }
     return count as ssize_t;
 }
-unsafe extern "C" fn php_sqlite3_stream_read(
+unsafe fn php_sqlite3_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -2928,7 +2928,7 @@ unsafe extern "C" fn php_sqlite3_stream_read(
     }
     return count as ssize_t;
 }
-unsafe extern "C" fn php_sqlite3_stream_close(
+unsafe fn php_sqlite3_stream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -2938,10 +2938,10 @@ unsafe extern "C" fn php_sqlite3_stream_close(
     _efree(sqlite3_stream as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn php_sqlite3_stream_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn php_sqlite3_stream_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sqlite3_stream_seek(
+unsafe fn php_sqlite3_stream_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -3015,14 +3015,14 @@ unsafe extern "C" fn php_sqlite3_stream_seek(
         }
     };
 }
-extern "C" fn php_sqlite3_stream_cast(
+fn php_sqlite3_stream_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sqlite3_stream_stat(
+unsafe fn php_sqlite3_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -5472,7 +5472,7 @@ unsafe extern "C" fn php_sqlite3_authorizer(
     }
     return authreturn;
 }
-unsafe extern "C" fn php_sqlite3_free_list_dtor(mut item: *mut *mut ::core::ffi::c_void) {
+unsafe fn php_sqlite3_free_list_dtor(mut item: *mut *mut ::core::ffi::c_void) {
     let mut stmt_obj: *mut php_sqlite3_stmt = *item as *mut php_sqlite3_stmt;
     if php_zend_type_core::ptr_is_present(stmt_obj.is_null()) && php_zend_type_core::value_is_nonzero((*stmt_obj).initialised as ::core::ffi::c_int) {
         sqlite3_finalize((*stmt_obj).stmt);
@@ -5713,7 +5713,7 @@ unsafe fn php_sqlite3_object_new(
         &raw mut (*intern).free_list,
         ::core::mem::size_of::<*mut php_sqlite3_stmt>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(Some(
             php_sqlite3_free_list_dtor,

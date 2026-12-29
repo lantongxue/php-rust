@@ -809,7 +809,7 @@ pub static mut zend_xdebug_filter_offset: ::core::ffi::c_int = -(1
     as ::core::ffi::c_int);
 pub static mut zend_xdebug_cc_run_offset: ::core::ffi::c_int = -(1
     as ::core::ffi::c_int);
-unsafe extern "C" fn xdebug_coverage_line_dtor(mut data: *mut ::core::ffi::c_void) {
+unsafe fn xdebug_coverage_line_dtor(mut data: *mut ::core::ffi::c_void) {
     let mut line: *mut xdebug_coverage_line = data as *mut xdebug_coverage_line;
     free(line as *mut ::core::ffi::c_void);
 }
@@ -839,7 +839,7 @@ pub unsafe fn xdebug_coverage_file_ctor(
     (*file).has_branch_info = 0 as ::core::ffi::c_int;
     return file;
 }
-unsafe extern "C" fn xdebug_coverage_file_dtor(mut data: *mut ::core::ffi::c_void) {
+unsafe fn xdebug_coverage_file_dtor(mut data: *mut ::core::ffi::c_void) {
     let mut file: *mut xdebug_coverage_file = data as *mut xdebug_coverage_file;
     xdebug_hash_destroy((*file).lines);
     xdebug_hash_destroy((*file).functions);
@@ -859,7 +859,7 @@ pub unsafe extern "C" fn xdebug_coverage_function_ctor(
     (*function).branch_info = ::core::ptr::null_mut::<xdebug_branch_info>();
     return function;
 }
-pub unsafe extern "C" fn xdebug_coverage_function_dtor(
+pub unsafe fn xdebug_coverage_function_dtor(
     mut data: *mut ::core::ffi::c_void,
 ) {
     let mut function: *mut xdebug_coverage_function = data
@@ -2608,7 +2608,7 @@ unsafe extern "C" fn xdebug_fiber_entry_ctor(
     (*tmp).path_info = path_info;
     return tmp;
 }
-unsafe extern "C" fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
+unsafe fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
     xdebug_path_info_dtor((*entry).path_info);
     free(entry as *mut ::core::ffi::c_void);
 }
@@ -3310,7 +3310,7 @@ pub unsafe fn xdebug_coverage_rinit() {
     xdebug_globals.globals.coverage.fiber_path_info_stacks = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut xdebug_fiber_entry, ()>,
+            php_zend_layout::OptRustFn1<*mut xdebug_fiber_entry, ()>,
             xdebug_hash_dtor_t,
         >(
             Some(

@@ -1463,7 +1463,7 @@ pub unsafe extern "C" fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_
         .reset
         .expect("non-null function pointer")(upsert_status);
 }
-unsafe extern "C" fn mysqlnd_error_list_pdtor(mut pDest: *mut ::core::ffi::c_void) {
+unsafe fn mysqlnd_error_list_pdtor(mut pDest: *mut ::core::ffi::c_void) {
     let mut element: *mut MYSQLND_ERROR_LIST_ELEMENT = pDest as *mut MYSQLND_ERROR_LIST_ELEMENT;
     DBG_ENTER(b"mysqlnd_error_list_pdtor\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present((*element).error.is_null()) {
@@ -1560,7 +1560,7 @@ pub unsafe extern "C" fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, 
         &raw mut (*info).error_list,
         ::core::mem::size_of::<MYSQLND_ERROR_LIST_ELEMENT>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(Some(
             mysqlnd_error_list_pdtor,
@@ -4768,7 +4768,7 @@ pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = {
         ),
         dtor: Some(mysqlnd_mysqlnd_conn_dtor_priv),
         close: Some(
-            mysqlnd_mysqlnd_conn_close_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_conn_close_pub as *const ())
                ,
         ),
     }

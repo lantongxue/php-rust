@@ -6157,7 +6157,7 @@ unsafe fn user_shutdown_function_dtor(mut zv: *mut zval) {
     zend_fcc_dtor(&raw mut (*shutdown_function_entry).fci_cache);
     _efree(shutdown_function_entry as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn user_tick_function_dtor(
+unsafe fn user_tick_function_dtor(
     mut tick_function_entry: *mut user_tick_function_entry,
 ) {
     let mut i: uint32_t = 0 as uint32_t;
@@ -8870,7 +8870,7 @@ pub unsafe fn zif_register_tick_function(
             basic_globals.user_tick_functions,
             ::core::mem::size_of::<user_tick_function_entry>() as size_t,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut user_tick_function_entry, ()>,
+                php_zend_layout::OptRustFn1<*mut user_tick_function_entry, ()>,
                 llist_dtor_func_t,
             >(Some(
                 user_tick_function_dtor

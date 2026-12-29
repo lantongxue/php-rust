@@ -1950,7 +1950,7 @@ static php_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = ph
             content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
             content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data),
+            post_reader: Some(php_zend_helpers::transmute_const(sapi_read_standard_form_data as *const ())),
             post_handler: Some(
                 php_std_post_handler
                    ,
@@ -1978,7 +1978,7 @@ static mbstr_post_entries: php_zend_helpers::SyncStatic<[sapi_post_entry; 3]> = 
             content_type: DEFAULT_POST_CONTENT_TYPE.as_ptr() as *mut ::core::ffi::c_char,
             content_type_len: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
-            post_reader: Some(sapi_read_standard_form_data),
+            post_reader: Some(php_zend_helpers::transmute_const(sapi_read_standard_form_data as *const ())),
             post_handler: Some(
                 php_mb_post_handler
                    ,

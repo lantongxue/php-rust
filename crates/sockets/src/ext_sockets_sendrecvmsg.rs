@@ -548,7 +548,7 @@ unsafe fn init_ancillary_registry() {
            ,
     );
     entry.to_array = Some(
-        to_zval_read_in6_pktinfo
+        php_zend_helpers::transmute_const(to_zval_read_in6_pktinfo as *const ())
            ,
     );
     key.cmsg_level = IPPROTO_IPV6 as ::core::ffi::c_int;
@@ -1095,7 +1095,7 @@ pub unsafe fn php_do_getsockopt_ipv6_rfc3542(
         IPV6_PKTINFO => {
             size = ::core::mem::size_of::<in6_pktinfo>() as socklen_t;
             reader = Some(
-                to_zval_read_in6_pktinfo
+                php_zend_helpers::transmute_const(to_zval_read_in6_pktinfo as *const ())
                    ,
             );
         }

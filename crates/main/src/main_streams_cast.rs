@@ -1,3 +1,4 @@
+use crate::main_streams::_php_stream_read;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -50,11 +51,6 @@ extern "C" {
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn fopencookie(
         __magic_cookie: *mut ::core::ffi::c_void,
@@ -392,19 +388,19 @@ unsafe extern "C" fn stream_cookie_closer(
 static stream_cookie_functions: php_zend_helpers::SyncStatic<cookie_io_functions_t> = php_zend_helpers::SyncStatic({
     _IO_cookie_io_functions_t {
         read: Some(
-            stream_cookie_reader
+            php_zend_helpers::transmute_const(stream_cookie_reader as *const ())
                ,
         ),
         write: Some(
-            stream_cookie_writer
+            php_zend_helpers::transmute_const(stream_cookie_writer as *const ())
                ,
         ),
         seek: Some(
-            stream_cookie_seeker
+            php_zend_helpers::transmute_const(stream_cookie_seeker as *const ())
                ,
         ),
         close: Some(
-            stream_cookie_closer
+            php_zend_helpers::transmute_const(stream_cookie_closer as *const ())
                ,
         ),
     }

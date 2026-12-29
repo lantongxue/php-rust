@@ -772,7 +772,7 @@ unsafe extern "C" fn xdebug_vector_element_get(
 use php_zend_helpers::xdebug_vector_element_is_valid;
 
 #[inline]
-unsafe extern "C" fn xdebug_vector_alloc(
+unsafe fn xdebug_vector_alloc(
     mut element_size: size_t,
     mut dtor: xdebug_vector_dtor,
 ) -> *mut xdebug_vector {
@@ -858,7 +858,7 @@ pub unsafe fn xdebug_func_dtor(mut elem: *mut xdebug_func) {
     xdebug_func_dtor_by_ref(elem);
     free(elem as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn function_stack_entry_dtor(mut elem: *mut ::core::ffi::c_void) {
+unsafe fn function_stack_entry_dtor(mut elem: *mut ::core::ffi::c_void) {
     let mut i: ::core::ffi::c_uint = 0;
     let mut e: *mut function_stack_entry = elem as *mut function_stack_entry;
     xdebug_func_dtor_by_ref(&raw mut (*e).function);
@@ -2279,7 +2279,7 @@ unsafe extern "C" fn xdebug_fiber_entry_ctor(
     (*tmp).stack = stack;
     return tmp;
 }
-unsafe extern "C" fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
+unsafe fn xdebug_fiber_entry_dtor(mut entry: *mut xdebug_fiber_entry) {
     xdebug_vector_destroy((*entry).stack);
     free(entry as *mut ::core::ffi::c_void);
 }
@@ -2493,7 +2493,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
         xdebug_globals.globals.base.fiber_stacks = xdebug_hash_alloc(
             64 as ::core::ffi::c_int,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut xdebug_fiber_entry, ()>,
+                php_zend_layout::OptRustFn1<*mut xdebug_fiber_entry, ()>,
                 xdebug_hash_dtor_t,
             >(Some(
                 xdebug_fiber_entry_dtor

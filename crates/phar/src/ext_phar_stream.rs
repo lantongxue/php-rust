@@ -772,7 +772,7 @@ pub unsafe fn phar_parse_url(
     }
     return resource;
 }
-unsafe extern "C" fn phar_wrapper_open_url(
+unsafe fn phar_wrapper_open_url(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1222,7 +1222,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
         }
     };
 }
-unsafe extern "C" fn phar_stream_close(
+unsafe fn phar_stream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1230,7 +1230,7 @@ unsafe extern "C" fn phar_stream_close(
     phar_entry_delref((*stream).abstract_0 as *mut phar_entry_data);
     return ret;
 }
-unsafe extern "C" fn phar_stream_read(
+unsafe fn phar_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -1271,7 +1271,7 @@ unsafe extern "C" fn phar_stream_read(
         );
     return got;
 }
-unsafe extern "C" fn phar_stream_seek(
+unsafe fn phar_stream_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -1316,7 +1316,7 @@ unsafe extern "C" fn phar_stream_seek(
     (*data).position = *newoffset;
     return res;
 }
-unsafe extern "C" fn phar_stream_write(
+unsafe fn phar_stream_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -1350,7 +1350,7 @@ unsafe extern "C" fn phar_stream_write(
     (*(*data).internal_file).set_is_modified(1 as uint32_t as uint32_t);
     return count as ssize_t;
 }
-unsafe extern "C" fn phar_stream_flush(
+unsafe fn phar_stream_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     let mut error: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1422,7 +1422,7 @@ pub unsafe fn phar_dostat(
     (*ssb).sb.st_blksize = -(1 as ::core::ffi::c_int) as __blksize_t;
     (*ssb).sb.st_blocks = -(1 as ::core::ffi::c_int) as __blkcnt_t;
 }
-unsafe extern "C" fn phar_stream_stat(
+unsafe fn phar_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -1433,7 +1433,7 @@ unsafe extern "C" fn phar_stream_stat(
     phar_dostat((*data).phar, (*data).internal_file, ssb, false);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phar_wrapper_stat(
+unsafe fn phar_wrapper_stat(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -1652,7 +1652,7 @@ unsafe extern "C" fn phar_wrapper_stat(
     php_url_free(resource);
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phar_wrapper_unlink(
+unsafe fn phar_wrapper_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
@@ -1806,7 +1806,7 @@ unsafe extern "C" fn phar_wrapper_unlink(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phar_wrapper_rename(
+unsafe fn phar_wrapper_rename(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut url_to: *const ::core::ffi::c_char,

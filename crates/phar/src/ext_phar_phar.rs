@@ -7404,14 +7404,14 @@ pub unsafe fn phar_flush_ex(
     }
     return EOF;
 }
-unsafe extern "C" fn phar_zend_stream_reader(
+unsafe fn phar_zend_stream_reader(
     mut handle: *mut ::core::ffi::c_void,
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
 ) -> ssize_t {
     return _php_stream_read(phar_get_pharfp(handle as *mut phar_archive_data), buf, len);
 }
-unsafe extern "C" fn phar_zend_stream_fsizer(
+unsafe fn phar_zend_stream_fsizer(
     mut handle: *mut ::core::ffi::c_void,
 ) -> size_t {
     return (*(handle as *mut phar_archive_data)).halt_offset.wrapping_add(32 as size_t);

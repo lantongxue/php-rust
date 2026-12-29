@@ -708,7 +708,7 @@ unsafe fn user_stream_create_object(
         );
     }
 }
-unsafe extern "C" fn user_wrapper_opener(
+unsafe fn user_wrapper_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1017,7 +1017,7 @@ unsafe extern "C" fn user_wrapper_opener(
     }
     return stream;
 }
-unsafe extern "C" fn user_wrapper_close(
+unsafe fn user_wrapper_close(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
@@ -1026,7 +1026,7 @@ unsafe extern "C" fn user_wrapper_close(
     zend_list_delete((*uwrap).resource);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn user_wrapper_opendir(
+unsafe fn user_wrapper_opendir(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1374,7 +1374,7 @@ pub unsafe fn zif_stream_wrapper_restore(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_userstreamop_write(
+unsafe fn php_userstreamop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -1456,7 +1456,7 @@ unsafe extern "C" fn php_userstreamop_write(
     zval_ptr_dtor(&raw mut retval);
     return didwrite;
 }
-unsafe extern "C" fn php_userstreamop_read(
+unsafe fn php_userstreamop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -1576,7 +1576,7 @@ unsafe extern "C" fn php_userstreamop_read(
     (*stream).flags |= orig_no_fclose;
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-unsafe extern "C" fn php_userstreamop_close(
+unsafe fn php_userstreamop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1605,7 +1605,7 @@ unsafe extern "C" fn php_userstreamop_close(
     _efree(us as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+unsafe fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1641,7 +1641,7 @@ unsafe extern "C" fn php_userstreamop_flush(mut stream: *mut php_stream) -> ::co
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-unsafe extern "C" fn php_userstreamop_seek(
+unsafe fn php_userstreamop_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -1851,7 +1851,7 @@ unsafe fn statbuf_from_array(
         (*ssb).sb.st_blocks = zval_get_long(elem) as __blkcnt_t;
     }
 }
-unsafe extern "C" fn php_userstreamop_stat(
+unsafe fn php_userstreamop_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -2224,7 +2224,7 @@ unsafe fn user_stream_set_option(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-unsafe extern "C" fn php_userstreamop_set_option(
+unsafe fn php_userstreamop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -2246,7 +2246,7 @@ unsafe extern "C" fn php_userstreamop_set_option(
         _ => return PHP_STREAM_OPTION_RETURN_NOTIMPL,
     };
 }
-unsafe extern "C" fn user_wrapper_unlink(
+unsafe fn user_wrapper_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
@@ -2317,7 +2317,7 @@ unsafe extern "C" fn user_wrapper_unlink(
     zval_ptr_dtor(&raw mut zretval);
     return ret;
 }
-unsafe extern "C" fn user_wrapper_rename(
+unsafe fn user_wrapper_rename(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut url_to: *const ::core::ffi::c_char,
@@ -2399,7 +2399,7 @@ unsafe extern "C" fn user_wrapper_rename(
     zval_ptr_dtor(&raw mut zretval);
     return ret;
 }
-unsafe extern "C" fn user_wrapper_mkdir(
+unsafe fn user_wrapper_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
@@ -2479,7 +2479,7 @@ unsafe extern "C" fn user_wrapper_mkdir(
     zval_ptr_dtor(&raw mut zretval);
     return ret;
 }
-unsafe extern "C" fn user_wrapper_rmdir(
+unsafe fn user_wrapper_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
@@ -2554,7 +2554,7 @@ unsafe extern "C" fn user_wrapper_rmdir(
     zval_ptr_dtor(&raw mut zretval);
     return ret;
 }
-unsafe extern "C" fn user_wrapper_metadata(
+unsafe fn user_wrapper_metadata(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut option: ::core::ffi::c_int,
@@ -2693,7 +2693,7 @@ unsafe extern "C" fn user_wrapper_metadata(
     zval_ptr_dtor(&raw mut zretval);
     return ret;
 }
-unsafe extern "C" fn user_wrapper_stat_url(
+unsafe fn user_wrapper_stat_url(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -2774,7 +2774,7 @@ unsafe extern "C" fn user_wrapper_stat_url(
     zval_ptr_dtor(&raw mut zretval);
     return ret;
 }
-unsafe extern "C" fn php_userstreamop_readdir(
+unsafe fn php_userstreamop_readdir(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -2849,7 +2849,7 @@ unsafe extern "C" fn php_userstreamop_readdir(
     zval_ptr_dtor(&raw mut retval);
     return didread as ssize_t;
 }
-unsafe extern "C" fn php_userstreamop_closedir(
+unsafe fn php_userstreamop_closedir(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -2878,7 +2878,7 @@ unsafe extern "C" fn php_userstreamop_closedir(
     _efree(us as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_userstreamop_rewinddir(
+unsafe fn php_userstreamop_rewinddir(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -2906,7 +2906,7 @@ unsafe extern "C" fn php_userstreamop_rewinddir(
     zval_ptr_dtor(&raw mut retval);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_userstreamop_cast(
+unsafe fn php_userstreamop_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut retptr: *mut *mut ::core::ffi::c_void,

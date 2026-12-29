@@ -2057,7 +2057,7 @@ pub unsafe fn xdebug_debugger_rinit() {
     xdebug_globals.globals.debugger.breakable_lines_map = xdebug_hash_alloc(
         2048 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut xdebug_lines_list, ()>,
+            php_zend_layout::OptRustFn1<*mut xdebug_lines_list, ()>,
             xdebug_hash_dtor_t,
         >(
             Some(
@@ -2172,7 +2172,7 @@ unsafe fn xdebug_function_lines_map_dtor(
     xdebug_set_free((*lines_map).lines_breakable);
     free(lines_map as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn xdebug_line_list_dtor(mut line_list: *mut xdebug_lines_list) {
+unsafe fn xdebug_line_list_dtor(mut line_list: *mut xdebug_lines_list) {
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < (*line_list).count {

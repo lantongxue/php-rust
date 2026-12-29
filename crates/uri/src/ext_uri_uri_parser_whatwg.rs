@@ -1806,81 +1806,81 @@ pub static php_uri_parser_whatwg: php_zend_helpers::SyncStatic<php_uri_parser> =
         property_handler: C2RustUnnamed_15 {
             scheme: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_scheme_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_scheme_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_scheme_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_scheme_write as *const ())
                        ,
                 ),
             },
             username: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_username_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_username_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_username_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_username_write as *const ())
                        ,
                 ),
             },
             password: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_password_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_password_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_password_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_password_write as *const ())
                        ,
                 ),
             },
             host: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_host_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_host_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_host_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_host_write as *const ())
                        ,
                 ),
             },
             port: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_port_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_port_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_port_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_port_write as *const ())
                        ,
                 ),
             },
             path: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_path_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_path_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_path_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_path_write as *const ())
                        ,
                 ),
             },
             query: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_query_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_query_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_query_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_query_write as *const ())
                        ,
                 ),
             },
             fragment: php_uri_property_handler {
                 read: Some(
-                    php_uri_parser_whatwg_fragment_read
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_fragment_read as *const ())
                        ,
                 ),
                 write: Some(
-                    php_uri_parser_whatwg_fragment_write
+                    php_zend_helpers::transmute_const(php_uri_parser_whatwg_fragment_write as *const ())
                        ,
                 ),
             },

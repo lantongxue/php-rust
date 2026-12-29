@@ -1089,7 +1089,7 @@ unsafe fn get_line(mut self_0: *mut multipart_buffer) -> *mut ::core::ffi::c_cha
     }
     return ptr;
 }
-unsafe extern "C" fn php_free_hdr_entry(mut h: *mut mime_header_entry) {
+unsafe fn php_free_hdr_entry(mut h: *mut mime_header_entry) {
     if php_zend_type_core::ptr_is_present((*h).key.is_null()) {
         _efree((*h).key as *mut ::core::ffi::c_void);
     }
@@ -1608,7 +1608,7 @@ unsafe fn multipart_buffer_read_body(
     *len = total_bytes;
     return out;
 }
-pub unsafe extern "C" fn rfc1867_post_handler(
+pub unsafe fn rfc1867_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -1949,7 +1949,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         &raw mut header,
         ::core::mem::size_of::<mime_header_entry>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut mime_header_entry, ()>,
+            php_zend_layout::OptRustFn1<*mut mime_header_entry, ()>,
             llist_dtor_func_t,
         >(Some(
             php_free_hdr_entry,

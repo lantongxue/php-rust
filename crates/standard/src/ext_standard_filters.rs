@@ -470,7 +470,7 @@ use php_zend_helpers::zend_tmp_string_release;
 pub const PSFS_FLAG_FLUSH_CLOSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static rot13_from: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static rot13_to: [::core::ffi::c_char; 53] = { const __S: &[u8; 53] = b"nopqrstuvwxyzabcdefghijklmNOPQRSTUVWXYZABCDEFGHIJKLM\0"; let mut __a = [0 as ::core::ffi::c_char; 53]; let mut __i = 0usize; while __i < 53 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn strfilter_rot13_filter(
+unsafe fn strfilter_rot13_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -507,7 +507,7 @@ static strfilter_rot13_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> 
         label: b"string.rot13\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn strfilter_rot13_create(
+unsafe fn strfilter_rot13_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
@@ -528,7 +528,7 @@ static strfilter_rot13_factory: php_zend_helpers::SyncStatic<php_stream_filter_f
 });
 static lowercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"abcdefghijklmnopqrstuvwxyz\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static uppercase: [::core::ffi::c_char; 27] = { const __S: &[u8; 27] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 27]; let mut __i = 0usize; while __i < 27 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn strfilter_toupper_filter(
+unsafe fn strfilter_toupper_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -555,7 +555,7 @@ unsafe extern "C" fn strfilter_toupper_filter(
     }
     return PSFS_PASS_ON;
 }
-unsafe extern "C" fn strfilter_tolower_filter(
+unsafe fn strfilter_tolower_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -602,7 +602,7 @@ static strfilter_tolower_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops
         label: b"string.tolower\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn strfilter_toupper_create(
+unsafe fn strfilter_toupper_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
@@ -613,7 +613,7 @@ unsafe extern "C" fn strfilter_toupper_create(
         persistent,
     );
 }
-unsafe extern "C" fn strfilter_tolower_create(
+unsafe fn strfilter_tolower_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
@@ -3285,7 +3285,7 @@ unsafe fn strfilter_convert_append_bucket(
     *consumed = (*consumed).wrapping_add(buf_len.wrapping_sub(icnt));
     return SUCCESS;
 }
-unsafe extern "C" fn strfilter_convert_filter(
+unsafe fn strfilter_convert_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -3361,7 +3361,7 @@ unsafe extern "C" fn strfilter_convert_filter(
     }
     return PSFS_ERR_FATAL;
 }
-unsafe extern "C" fn strfilter_convert_dtor(mut thisfilter: *mut php_stream_filter) {
+unsafe fn strfilter_convert_dtor(mut thisfilter: *mut php_stream_filter) {
     php_convert_filter_dtor((*thisfilter).abstract_0.value.ptr as *mut php_convert_filter);
     if (*((*thisfilter).abstract_0.value.ptr as *mut php_convert_filter)).persistent
         as ::core::ffi::c_int
@@ -3382,7 +3382,7 @@ static strfilter_convert_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops
         label: b"convert.*\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn strfilter_convert_create(
+unsafe fn strfilter_convert_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
@@ -3535,7 +3535,7 @@ static strfilter_convert_factory: php_zend_helpers::SyncStatic<php_stream_filter
         ),
     }
 });
-unsafe extern "C" fn consumed_filter_filter(
+unsafe fn consumed_filter_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -3570,7 +3570,7 @@ unsafe extern "C" fn consumed_filter_filter(
     (*data).consumed = (*data).consumed.wrapping_add(consumed);
     return PSFS_PASS_ON;
 }
-unsafe extern "C" fn consumed_filter_dtor(mut thisfilter: *mut php_stream_filter) {
+unsafe fn consumed_filter_dtor(mut thisfilter: *mut php_stream_filter) {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_consumed_filter_data =
             (*thisfilter).abstract_0.value.ptr as *mut php_consumed_filter_data;
@@ -3591,7 +3591,7 @@ static consumed_filter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> 
         label: b"consumed\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn consumed_filter_create(
+unsafe fn consumed_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,
@@ -3648,7 +3648,7 @@ unsafe extern "C" fn php_dechunk(
     (*data).chunk_size = chunk_size;
     out_len
 }
-unsafe extern "C" fn php_chunked_filter(
+unsafe fn php_chunked_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
     mut buckets_in: *mut php_stream_bucket_brigade,
@@ -3671,7 +3671,7 @@ unsafe extern "C" fn php_chunked_filter(
     }
     return PSFS_PASS_ON;
 }
-unsafe extern "C" fn php_chunked_dtor(mut thisfilter: *mut php_stream_filter) {
+unsafe fn php_chunked_dtor(mut thisfilter: *mut php_stream_filter) {
     if php_zend_type_core::ptr_is_present(thisfilter.is_null()) && php_zend_type_core::ptr_is_present((*thisfilter).abstract_0.value.ptr.is_null()) {
         let mut data: *mut php_chunked_filter_data =
             (*thisfilter).abstract_0.value.ptr as *mut php_chunked_filter_data;
@@ -3692,7 +3692,7 @@ static chunked_filter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> =
         label: b"dechunk\0" as *const u8 as *const ::core::ffi::c_char,
     }
 });
-unsafe extern "C" fn chunked_filter_create(
+unsafe fn chunked_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
     mut persistent: uint8_t,

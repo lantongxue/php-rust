@@ -1568,7 +1568,7 @@ pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = {
                ,
         ),
         close: Some(
-            mysqlnd_mysqlnd_debug_close_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_debug_close_pub as *const ())
                ,
         ),
         free_handle: Some(

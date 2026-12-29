@@ -763,11 +763,11 @@ pub struct ZendClassEntry<
     pub iterator_funcs_ptr: *mut IteratorFuncs,
     pub arrayaccess_funcs_ptr: *mut ArrayAccessFuncs,
     pub c2rust_unnamed_0: ZendClassCreateObject<Self, ZendObject<Self, Handlers, Hash, Zv>>,
-    pub get_iterator: OptExternFn3<*mut Self, *mut Zv, core::ffi::c_int, *mut ZendObjectIterator< ZendObject<Self, Handlers, Hash, Zv>, Zv, ZendObjectIteratorFuncs<ZendObject<Self, Handlers, Hash, Zv>, Zv, Hash, Res>, >>,
+    pub get_iterator: OptRustFn3<*mut Self, *mut Zv, core::ffi::c_int, *mut ZendObjectIterator< ZendObject<Self, Handlers, Hash, Zv>, Zv, ZendObjectIteratorFuncs<ZendObject<Self, Handlers, Hash, Zv>, Zv, Hash, Res>, >>,
     pub get_static_method:
-        OptExternFn2<*mut Self, *mut Str, *mut Func>,
-    pub serialize: OptExternFn4<*mut Zv, *mut *mut core::ffi::c_uchar, *mut usize, *mut SerializeData, core::ffi::c_int>,
-    pub unserialize: OptExternFn5<*mut Zv, *mut Self, *const core::ffi::c_uchar, usize, *mut UnserializeData, core::ffi::c_int>,
+        OptRustFn2<*mut Self, *mut Str, *mut Func>,
+    pub serialize: OptRustFn4<*mut Zv, *mut *mut core::ffi::c_uchar, *mut usize, *mut SerializeData, core::ffi::c_int>,
+    pub unserialize: OptRustFn5<*mut Zv, *mut Self, *const core::ffi::c_uchar, usize, *mut UnserializeData, core::ffi::c_int>,
     pub num_interfaces: u32,
     pub num_traits: u32,
     pub num_hooked_props: u32,
@@ -1503,7 +1503,7 @@ pub struct PhpStreamContext<Zv, Res, Ssize> {
 #[repr(C)]
 pub struct PhpStreamNotifier<Zv, Res, Ssize> {
     pub func: Option<
-        unsafe extern "C" fn(
+        unsafe fn(
             *mut PhpStreamContext<Zv, Res, Ssize>,
             core::ffi::c_int,
             core::ffi::c_int,
@@ -1514,7 +1514,7 @@ pub struct PhpStreamNotifier<Zv, Res, Ssize> {
             *mut core::ffi::c_void,
         ),
     >,
-    pub dtor: OptExternFn1<*mut PhpStreamNotifier<Zv, Res, Ssize>, ()>,
+    pub dtor: OptRustFn1<*mut PhpStreamNotifier<Zv, Res, Ssize>, ()>,
     pub ptr: *mut core::ffi::c_void,
     pub mask: core::ffi::c_int,
     pub progress: usize,
@@ -1532,17 +1532,17 @@ pub struct PhpStreamWrapper<Zv, Res, Str, Ssize> {
 /// php_stream_wrapper_ops (php_streams.h).
 #[repr(C)]
 pub struct PhpStreamWrapperOps<Zv, Res, Str, Ssize> {
-    pub stream_opener: OptExternFn6<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut *mut Str, *mut PhpStreamContext<Zv, Res, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>>,
-    pub stream_closer: OptExternFn2<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int>,
-    pub stream_stat: OptExternFn3<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamStatbuf, core::ffi::c_int>,
-    pub url_stat: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamStatbuf, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
-    pub dir_opener: OptExternFn6<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut *mut Str, *mut PhpStreamContext<Zv, Res, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>>,
+    pub stream_opener: OptRustFn6<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut *mut Str, *mut PhpStreamContext<Zv, Res, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>>,
+    pub stream_closer: OptRustFn2<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int>,
+    pub stream_stat: OptRustFn3<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamStatbuf, core::ffi::c_int>,
+    pub url_stat: OptRustFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamStatbuf, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub dir_opener: OptRustFn6<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut *mut Str, *mut PhpStreamContext<Zv, Res, Ssize>, *mut PhpStream<Zv, Res, Str, Ssize>>,
     pub label: *const core::ffi::c_char,
-    pub unlink: OptExternFn4<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
-    pub rename: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
-    pub stream_mkdir: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
-    pub stream_rmdir: OptExternFn4<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
-    pub stream_metadata: OptExternFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut core::ffi::c_void, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub unlink: OptRustFn4<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub rename: OptRustFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub stream_mkdir: OptRustFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub stream_rmdir: OptRustFn4<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
+    pub stream_metadata: OptRustFn5<*mut PhpStreamWrapper<Zv, Res, Str, Ssize>, *const core::ffi::c_char, core::ffi::c_int, *mut core::ffi::c_void, *mut PhpStreamContext<Zv, Res, Ssize>, core::ffi::c_int>,
 }
 
 /// php_stream_filter_chain (php_streams.h).
@@ -1591,8 +1591,8 @@ pub struct PhpStreamBucket {
 /// php_stream_filter_ops (php_streams.h).
 #[repr(C)]
 pub struct PhpStreamFilterOps<Zv, Res, Str, Ssize> {
-    pub filter: OptExternFn6<*mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamFilter<Zv, Res, Str, Ssize>, *mut PhpStreamBucketBrigade, *mut PhpStreamBucketBrigade, *mut usize, core::ffi::c_int, core::ffi::c_uint>,
-    pub dtor: OptExternFn1<*mut PhpStreamFilter<Zv, Res, Str, Ssize>, ()>,
+    pub filter: OptRustFn6<*mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamFilter<Zv, Res, Str, Ssize>, *mut PhpStreamBucketBrigade, *mut PhpStreamBucketBrigade, *mut usize, core::ffi::c_int, core::ffi::c_uint>,
+    pub dtor: OptRustFn1<*mut PhpStreamFilter<Zv, Res, Str, Ssize>, ()>,
     pub label: *const core::ffi::c_char,
 }
 
@@ -1625,15 +1625,15 @@ pub struct PhpStream<Zv, Res, Str, Ssize> {
 /// php_stream_ops (php_streams.h).
 #[repr(C)]
 pub struct PhpStreamOps<Zv, Res, Str, Ssize> {
-    pub write: OptExternFn3<*mut PhpStream<Zv, Res, Str, Ssize>, *const core::ffi::c_char, usize, Ssize>,
-    pub read: OptExternFn3<*mut PhpStream<Zv, Res, Str, Ssize>, *mut core::ffi::c_char, usize, Ssize>,
-    pub close: OptExternFn2<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, core::ffi::c_int>,
-    pub flush: OptExternFn1<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int>,
+    pub write: OptRustFn3<*mut PhpStream<Zv, Res, Str, Ssize>, *const core::ffi::c_char, usize, Ssize>,
+    pub read: OptRustFn3<*mut PhpStream<Zv, Res, Str, Ssize>, *mut core::ffi::c_char, usize, Ssize>,
+    pub close: OptRustFn2<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, core::ffi::c_int>,
+    pub flush: OptRustFn1<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int>,
     pub label: *const core::ffi::c_char,
-    pub seek: OptExternFn4<*mut PhpStream<Zv, Res, Str, Ssize>, i64, core::ffi::c_int, *mut i64, core::ffi::c_int>,
-    pub cast: OptExternFn3<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, *mut *mut core::ffi::c_void, core::ffi::c_int>,
-    pub stat: OptExternFn2<*mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamStatbuf, core::ffi::c_int>,
-    pub set_option: OptExternFn4<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>,
+    pub seek: OptRustFn4<*mut PhpStream<Zv, Res, Str, Ssize>, i64, core::ffi::c_int, *mut i64, core::ffi::c_int>,
+    pub cast: OptRustFn3<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, *mut *mut core::ffi::c_void, core::ffi::c_int>,
+    pub stat: OptRustFn2<*mut PhpStream<Zv, Res, Str, Ssize>, *mut PhpStreamStatbuf, core::ffi::c_int>,
+    pub set_option: OptRustFn4<*mut PhpStream<Zv, Res, Str, Ssize>, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>,
 }
 
 /// zend_llist_element (zend_llist.h).
@@ -1652,7 +1652,7 @@ pub struct ZendLlist {
     pub tail: *mut ZendLlistElement,
     pub count: usize,
     pub size: usize,
-    pub dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub dtor: OptRustFn1<*mut core::ffi::c_void, ()>,
     pub persistent: core::ffi::c_uchar,
     pub traverse_ptr: *mut ZendLlistElement,
 }
@@ -2215,8 +2215,8 @@ impl<Llist: Copy> Clone for SapiHeaders<Llist> {
 pub struct SapiPostEntry {
     pub content_type: *mut core::ffi::c_char,
     pub content_type_len: u32,
-    pub post_reader: OptExternFn0<()>,
-    pub post_handler: OptExternFn2<*mut core::ffi::c_char, *mut core::ffi::c_void, ()>,
+    pub post_reader: OptRustFn0<()>,
+    pub post_handler: OptRustFn2<*mut core::ffi::c_char, *mut core::ffi::c_void, ()>,
 }
 
 /// sapi_request_info (main/SAPI.h).
@@ -2326,9 +2326,9 @@ impl<Zval: Copy, Str, HashTable, Ce, Type: Copy> Clone
 pub struct ZendStream {
     pub handle: *mut core::ffi::c_void,
     pub isatty: core::ffi::c_int,
-    pub reader: OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, usize, isize>,
-    pub fsizer: OptExternFn1<*mut core::ffi::c_void, usize>,
-    pub closer: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub reader: OptRustFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, usize, isize>,
+    pub fsizer: OptRustFn1<*mut core::ffi::c_void, usize>,
+    pub closer: OptRustFn1<*mut core::ffi::c_void, ()>,
 }
 
 /// _zend_file_handle (Zend/zend_types.h).
@@ -2380,7 +2380,7 @@ impl Clone for XdebugLlistElement {
 pub struct XdebugLlist<Element> {
     pub head: *mut Element,
     pub tail: *mut Element,
-    pub dtor: OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>,
+    pub dtor: OptRustFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>,
     pub size: usize,
 }
 impl<Element> Copy for XdebugLlist<Element> {}
@@ -2394,8 +2394,8 @@ impl<Element> Clone for XdebugLlist<Element> {
 #[repr(C)]
 pub struct XdebugHash<Llist> {
     pub table: *mut *mut Llist,
-    pub dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
-    pub sorter: OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>,
+    pub dtor: OptRustFn1<*mut core::ffi::c_void, ()>,
+    pub sorter: OptRustFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>,
     pub slots: core::ffi::c_int,
     pub size: usize,
 }
@@ -2452,7 +2452,7 @@ pub struct XdebugVector {
     pub count: usize,
     pub element_size: usize,
     pub data: *mut core::ffi::c_void,
-    pub dtor: OptExternFn1<*mut core::ffi::c_void, ()>,
+    pub dtor: OptRustFn1<*mut core::ffi::c_void, ()>,
 }
 
 /// xdebug_path_maps (xdebug src/lib/maps.h).
@@ -5624,7 +5624,7 @@ pub struct ZendPhpdbgGlobals<Un1, Un2, Str, Zv, Hash, ExecuteData, OpArray, File
     pub oplog_list: *mut PhpdbgOplogList,
     pub oplog_cur: *mut PhpdbgOplogEntry,
     pub io: [Un1; 3],
-    pub php_stdiop_write: OptExternFn3<*mut PhpStream, *const core::ffi::c_char, usize, isize>,
+    pub php_stdiop_write: OptRustFn3<*mut PhpStream, *const core::ffi::c_char, usize, isize>,
     pub err_buf: Un2,
     pub req_id: u64,
     pub prompt: [*mut core::ffi::c_char; 2],
@@ -7487,7 +7487,7 @@ impl<Str, ZendResult> Clone for PsModuleStruct<Str, ZendResult> {
 /// _php_stream_filter_factory (shared layout, round 81).
 #[repr(C)]
 pub struct PhpStreamFilterFactory<Zv, PhpStreamFilter> {
-    pub create_filter: OptExternFn3<*const core::ffi::c_char, *mut Zv, u8, *mut PhpStreamFilter>,
+    pub create_filter: OptRustFn3<*const core::ffi::c_char, *mut Zv, u8, *mut PhpStreamFilter>,
 }
 impl<Zv: Copy, PhpStreamFilter> Copy for PhpStreamFilterFactory<Zv, PhpStreamFilter> {}
 impl<Zv: Copy, PhpStreamFilter> Clone for PhpStreamFilterFactory<Zv, PhpStreamFilter> {
@@ -21946,20 +21946,20 @@ pub type LxbHtmlDocumentParseCbF<LxbHtmlTreeT, LxbDomNodeT, LxbStatusT> = OptExt
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
 pub type PhpStreamNotificationFunc<PhpStreamContext> = OptExternFn8<*mut PhpStreamContext, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_char, core::ffi::c_int, usize, usize, *mut core::ffi::c_void, ()>;
-pub type LlistDtorFuncT = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type LlistDtorFuncT = OptRustFn1<*mut core::ffi::c_void, ()>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
 pub type ZendIniParserCbT<Zval> = OptExternFn5<*mut Zval, *mut Zval, *mut Zval, core::ffi::c_int, *mut core::ffi::c_void, ()>;
-pub type ZendStreamFsizerT = OptExternFn1<*mut core::ffi::c_void, usize>;
-pub type ZendStreamCloserT = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type ZendStreamFsizerT = OptRustFn1<*mut core::ffi::c_void, usize>;
+pub type ZendStreamCloserT = OptRustFn1<*mut core::ffi::c_void, ()>;
 pub type LxbHtmlTokenizerTokenF<LxbHtmlTokenizerT, LxbHtmlTokenT> = OptExternFn3<*mut LxbHtmlTokenizerT, *mut LxbHtmlTokenT, *mut core::ffi::c_void, *mut LxbHtmlTokenT>;
 pub type LxbHtmlTokenizerStateF<LxbHtmlTokenizerT, LxbCharT> = OptExternFn3<*mut LxbHtmlTokenizerT, *const LxbCharT, *const LxbCharT, *const LxbCharT>;
-pub type XdebugLlistDtor = OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
+pub type XdebugLlistDtor = OptRustFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
 pub type UserOpcodeHandlerT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, core::ffi::c_int>;
-pub type XdebugHashDtorT = OptExternFn1<*mut core::ffi::c_void, ()>;
-pub type XdebugHashApplySorterT = OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
-pub type XdebugVectorDtor = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type XdebugHashDtorT = OptRustFn1<*mut core::ffi::c_void, ()>;
+pub type XdebugHashApplySorterT = OptRustFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
+pub type XdebugVectorDtor = OptRustFn1<*mut core::ffi::c_void, ()>;
 pub type LxbHtmlTreeAppendAttrF<LxbHtmlTreeT, LxbDomAttrT, LxbStatusT> = OptExternFn3<*mut LxbHtmlTreeT, *mut LxbDomAttrT, *mut core::ffi::c_void, LxbStatusT>;
 pub type LxbHtmlTreeInsertionModeF<LxbHtmlTreeT, LxbHtmlTokenT> = OptExternFn2<*mut LxbHtmlTreeT, *mut LxbHtmlTokenT, bool>;
 pub type XmlFreeFunc = OptExternFn1<*mut core::ffi::c_void, ()>;
@@ -21973,7 +21973,7 @@ pub type FlushFunctionT = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>
 pub type OutputFunctionT = OptExternFn2<core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>;
 pub type FilterFlushT<MbflConvertFilter> = OptExternFn1<*mut MbflConvertFilter, core::ffi::c_int>;
 pub type SighandlerT = OptExternFn1<core::ffi::c_int, ()>;
-pub type ZendStreamReaderT = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, usize, isize>;
+pub type ZendStreamReaderT = OptRustFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, usize, isize>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.

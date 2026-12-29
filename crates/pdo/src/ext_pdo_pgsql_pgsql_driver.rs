@@ -1577,7 +1577,7 @@ pub unsafe extern "C" fn pdo_pgsql_cleanup_notice_callback(
         (*H).notice_callback = ::core::ptr::null_mut::<zend_fcall_info_cache>();
     }
 }
-unsafe extern "C" fn pgsql_lob_write(
+unsafe fn pgsql_lob_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -1591,7 +1591,7 @@ unsafe extern "C" fn pgsql_lob_write(
         count,
     ) as ssize_t;
 }
-unsafe extern "C" fn pgsql_lob_read(
+unsafe fn pgsql_lob_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -1600,7 +1600,7 @@ unsafe extern "C" fn pgsql_lob_read(
         as *mut pdo_pgsql_lob_self;
     return lo_read((*self_0).conn, (*self_0).lfd, buf, count) as ssize_t;
 }
-unsafe extern "C" fn pgsql_lob_close(
+unsafe fn pgsql_lob_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1616,10 +1616,10 @@ unsafe extern "C" fn pgsql_lob_close(
     _efree(self_0 as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn pgsql_lob_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn pgsql_lob_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pgsql_lob_seek(
+unsafe fn pgsql_lob_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -4439,7 +4439,7 @@ unsafe extern "C" fn pdo_pgsql_get_gc(
 }
 static pgsql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(pgsql_handle_closer),
+        closer: Some(php_zend_helpers::transmute_const(pgsql_handle_closer as *const ())),
         preparer: Some(
             pgsql_handle_preparer
                ,

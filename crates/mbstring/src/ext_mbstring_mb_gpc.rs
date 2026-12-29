@@ -942,7 +942,7 @@ pub unsafe extern "C" fn _php_mb_encoding_handler_ex(
     }
     return from_encoding;
 }
-pub unsafe extern "C" fn php_mb_post_handler(
+pub unsafe fn php_mb_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
 ) {

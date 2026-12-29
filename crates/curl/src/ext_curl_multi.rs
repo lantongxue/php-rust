@@ -1041,7 +1041,7 @@ pub unsafe fn zif_curl_multi_add_handle(
     (*__z_1).value.lval = error as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn _php_curl_multi_cleanup_list(
+pub unsafe fn _php_curl_multi_cleanup_list(
     mut data: *mut ::core::ffi::c_void,
 ) {
     let mut z_ch: *mut zval = data as *mut zval;

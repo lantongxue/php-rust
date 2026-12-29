@@ -2980,7 +2980,7 @@ unsafe extern "C" fn php_libxml_output_buffer_create_filename(
     xmlCharEncCloseFunc(encoder as *mut xmlCharEncodingHandler);
     return ::core::ptr::null_mut::<xmlOutputBuffer>();
 }
-unsafe extern "C" fn php_libxml_free_error(mut ptr: *mut ::core::ffi::c_void) {
+unsafe fn php_libxml_free_error(mut ptr: *mut ::core::ffi::c_void) {
     xmlResetError(ptr as xmlErrorPtr);
 }
 unsafe fn php_list_set_error_structure(

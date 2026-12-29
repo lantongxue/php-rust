@@ -794,7 +794,7 @@ pub static mut bz2_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn php_bz2iop_read(
+unsafe fn php_bz2iop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -833,7 +833,7 @@ unsafe extern "C" fn php_bz2iop_read(
     }
     return ret as ssize_t;
 }
-unsafe extern "C" fn php_bz2iop_write(
+unsafe fn php_bz2iop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -870,7 +870,7 @@ unsafe extern "C" fn php_bz2iop_write(
     }
     return wrote as ssize_t;
 }
-unsafe extern "C" fn php_bz2iop_close(
+unsafe fn php_bz2iop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -904,7 +904,7 @@ unsafe extern "C" fn php_bz2iop_close(
     _efree(self_0 as *mut ::core::ffi::c_void);
     return ret;
 }
-unsafe extern "C" fn php_bz2iop_flush(
+unsafe fn php_bz2iop_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     let mut self_0: *mut php_bz2_stream_data_t = (*stream).abstract_0
@@ -1091,7 +1091,7 @@ pub unsafe fn _php_stream_bz2open_from_BZFILE(
         mode,
     );
 }
-pub unsafe extern "C" fn _php_stream_bz2open(
+pub unsafe fn _php_stream_bz2open(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

@@ -4640,7 +4640,7 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
                ,
         ),
         flush: Some(
-            mysqlnd_mysqlnd_stmt_flush_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_stmt_flush_pub as *const ())
                ,
         ),
         free_stmt_result: Some(

@@ -1165,7 +1165,7 @@ unsafe extern "C" fn php_stdiop_write(
     }
     return bytes_written;
 }
-unsafe extern "C" fn php_stdiop_read(
+unsafe fn php_stdiop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -1222,7 +1222,7 @@ unsafe extern "C" fn php_stdiop_read(
     }
     return ret;
 }
-unsafe extern "C" fn php_stdiop_close(
+unsafe fn php_stdiop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1273,7 +1273,7 @@ unsafe extern "C" fn php_stdiop_close(
     };
     return ret;
 }
-unsafe extern "C" fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+unsafe fn php_stdiop_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     let mut data: *mut php_stdio_stream_data = (*stream).abstract_0 as *mut php_stdio_stream_data;
     if php_zend_type_core::ptr_is_present((*data).file.is_null()) {
         if executor_globals.active {
@@ -1318,7 +1318,7 @@ unsafe fn php_stdiop_sync(
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_stdiop_seek(
+unsafe fn php_stdiop_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -1348,7 +1348,7 @@ unsafe extern "C" fn php_stdiop_seek(
         return ret;
     };
 }
-unsafe extern "C" fn php_stdiop_cast(
+unsafe fn php_stdiop_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
@@ -1410,7 +1410,7 @@ unsafe extern "C" fn php_stdiop_cast(
         _ => return FAILURE as ::core::ffi::c_int,
     };
 }
-unsafe extern "C" fn php_stdiop_stat(
+unsafe fn php_stdiop_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -1426,7 +1426,7 @@ unsafe extern "C" fn php_stdiop_stat(
     }
     return ret;
 }
-unsafe extern "C" fn php_stdiop_set_option(
+unsafe fn php_stdiop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -1677,7 +1677,7 @@ unsafe extern "C" fn php_stdiop_set_option(
 pub static mut php_stream_stdio_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
-            php_stdiop_write
+            php_zend_helpers::transmute_const(php_stdiop_write as *const ())
                ,
         ),
         read: Some(
@@ -1710,7 +1710,7 @@ pub static mut php_stream_stdio_ops: php_stream_ops = {
         ),
     }
 };
-unsafe extern "C" fn php_plain_files_dirstream_read(
+unsafe fn php_plain_files_dirstream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -1738,13 +1738,13 @@ unsafe extern "C" fn php_plain_files_dirstream_read(
     }
     return 0 as ssize_t;
 }
-unsafe extern "C" fn php_plain_files_dirstream_close(
+unsafe fn php_plain_files_dirstream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return closedir((*stream).abstract_0 as *mut DIR);
 }
-unsafe extern "C" fn php_plain_files_dirstream_rewind(
+unsafe fn php_plain_files_dirstream_rewind(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -1775,7 +1775,7 @@ static php_plain_files_dirstream_ops: php_zend_helpers::SyncStatic<php_stream_op
         set_option: None,
     }
 });
-unsafe extern "C" fn php_plain_files_dir_opener(
+unsafe fn php_plain_files_dir_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1940,7 +1940,7 @@ pub unsafe extern "C" fn _php_stream_fopen(
     }
     return ::core::ptr::null_mut::<php_stream>();
 }
-unsafe extern "C" fn php_plain_files_stream_opener(
+unsafe fn php_plain_files_stream_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1955,7 +1955,7 @@ unsafe extern "C" fn php_plain_files_stream_opener(
     }
     return _php_stream_fopen(path, mode, opened_path, options);
 }
-unsafe extern "C" fn php_plain_files_url_stater(
+unsafe fn php_plain_files_url_stater(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -1993,7 +1993,7 @@ unsafe extern "C" fn php_plain_files_url_stater(
         return stat(url, &raw mut (*ssb).sb);
     };
 }
-unsafe extern "C" fn php_plain_files_unlink(
+unsafe fn php_plain_files_unlink(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
@@ -2039,7 +2039,7 @@ unsafe extern "C" fn php_plain_files_unlink(
     );
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_plain_files_rename(
+unsafe fn php_plain_files_rename(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut url_to: *const ::core::ffi::c_char,
@@ -2203,7 +2203,7 @@ unsafe extern "C" fn php_plain_files_rename(
     );
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_plain_files_mkdir(
+unsafe fn php_plain_files_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut dir: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
@@ -2394,7 +2394,7 @@ unsafe extern "C" fn php_plain_files_mkdir(
         }
     }
 }
-unsafe extern "C" fn php_plain_files_rmdir(
+unsafe fn php_plain_files_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
@@ -2436,7 +2436,7 @@ unsafe extern "C" fn php_plain_files_rmdir(
     );
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_plain_files_metadata(
+unsafe fn php_plain_files_metadata(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut option: ::core::ffi::c_int,

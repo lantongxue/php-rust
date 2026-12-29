@@ -1526,7 +1526,7 @@ unsafe extern "C" fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend
 }
 static odbc_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(odbc_handle_closer),
+        closer: Some(php_zend_helpers::transmute_const(odbc_handle_closer as *const ())),
         preparer: Some(
             odbc_handle_preparer
                ,

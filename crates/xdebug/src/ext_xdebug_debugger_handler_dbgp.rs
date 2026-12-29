@@ -2141,7 +2141,7 @@ unsafe fn return_stackframe(
     free(tmp_fname as *mut ::core::ffi::c_void);
     return tmp;
 }
-unsafe extern "C" fn xdebug_hash_admin_dtor(mut admin: *mut xdebug_brk_admin) {
+unsafe fn xdebug_hash_admin_dtor(mut admin: *mut xdebug_brk_admin) {
     free((*admin).key as *mut ::core::ffi::c_void);
     free(admin as *mut ::core::ffi::c_void);
 }
@@ -9749,7 +9749,7 @@ unsafe fn xdebug_dbgp_cmdloop(
     }
     return ret;
 }
-unsafe extern "C" fn xdebug_compare_brk_info(
+unsafe fn xdebug_compare_brk_info(
     mut le1: *const ::core::ffi::c_void,
     mut le2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -10079,7 +10079,7 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
     (*context).breakpoint_list = xdebug_hash_alloc_with_sort(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut xdebug_brk_admin, ()>,
+            php_zend_layout::OptRustFn1<*mut xdebug_brk_admin, ()>,
             xdebug_hash_dtor_t,
         >(
             Some(
@@ -10095,20 +10095,20 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
     (*context).function_breakpoints = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut xdebug_brk_info, ()>,
+            php_zend_layout::OptRustFn1<*mut xdebug_brk_info, ()>,
             xdebug_hash_dtor_t,
         >(Some(xdebug_hash_brk_dtor)),
     );
     (*context).exception_breakpoints = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut xdebug_brk_info, ()>,
+            php_zend_layout::OptRustFn1<*mut xdebug_brk_info, ()>,
             xdebug_hash_dtor_t,
         >(Some(xdebug_hash_brk_dtor)),
     );
     (*context).line_breakpoints = xdebug_llist_alloc(
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut xdebug_brk_info, ()>,
+            php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_brk_info, ()>,
             xdebug_llist_dtor,
         >(
             Some(
@@ -10120,7 +10120,7 @@ pub unsafe extern "C" fn xdebug_dbgp_init(
     (*context).eval_id_lookup = xdebug_hash_alloc(
         64 as ::core::ffi::c_int,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut xdebug_eval_info, ()>,
+            php_zend_layout::OptRustFn1<*mut xdebug_eval_info, ()>,
             xdebug_hash_dtor_t,
         >(
             Some(

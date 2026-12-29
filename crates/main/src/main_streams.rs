@@ -1173,7 +1173,7 @@ unsafe fn php_stream_tidy_wrapper_error_log(mut wrapper: *mut php_stream_wrapper
         );
     }
 }
-unsafe extern "C" fn wrapper_error_dtor(mut error: *mut ::core::ffi::c_void) {
+unsafe fn wrapper_error_dtor(mut error: *mut ::core::ffi::c_void) {
     _efree(*(error as *mut *mut ::core::ffi::c_char) as *mut ::core::ffi::c_void);
 }
 unsafe fn wrapper_list_dtor(mut item: *mut zval) {

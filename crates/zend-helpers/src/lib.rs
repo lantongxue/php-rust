@@ -207,7 +207,7 @@ pub unsafe extern "C" fn zend_string_release_ex(s: *mut zend_string, persistent:
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_release(s: *mut zend_string) {
+pub unsafe fn zend_string_release(s: *mut zend_string) {
     if php_zend_type_core::flags_are_clear(
         zval_gc_flags((*s).gc.u.type_info),
         IS_STR_INTERNED as u32,

@@ -544,7 +544,7 @@ static phar_dir_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_hel
         set_option: None,
     }
 });
-unsafe extern "C" fn phar_dir_close(
+unsafe fn phar_dir_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -632,7 +632,7 @@ unsafe extern "C" fn phar_dir_close(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn phar_dir_seek(
+unsafe fn phar_dir_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -662,7 +662,7 @@ unsafe extern "C" fn phar_dir_seek(
         return 0 as ::core::ffi::c_int;
     };
 }
-unsafe extern "C" fn phar_dir_read(
+unsafe fn phar_dir_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -706,14 +706,14 @@ unsafe extern "C" fn phar_dir_read(
     (*dirent).d_name[php_str_len as usize] = '\0' as i32 as ::core::ffi::c_char;
     return ::core::mem::size_of::<php_stream_dirent>() as ssize_t;
 }
-extern "C" fn phar_dir_write(
+fn phar_dir_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-extern "C" fn phar_dir_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
+fn phar_dir_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return EOF;
 }
 unsafe extern "C" fn phar_compare_dir_name(
@@ -1022,7 +1022,7 @@ unsafe fn phar_make_dirstream(
         )
     };
 }
-pub unsafe extern "C" fn phar_wrapper_open_dir(
+pub unsafe fn phar_wrapper_open_dir(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1199,7 +1199,7 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
     php_url_free(resource);
     return ::core::ptr::null_mut::<php_stream>();
 }
-pub unsafe extern "C" fn phar_wrapper_mkdir(
+pub unsafe fn phar_wrapper_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
     mut mode: ::core::ffi::c_int,
@@ -1504,7 +1504,7 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
     );
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phar_wrapper_rmdir(
+pub unsafe fn phar_wrapper_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,

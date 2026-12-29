@@ -1172,7 +1172,7 @@ pub unsafe fn zim_Pdo_Sqlite_loadExtension(
         NULL_0,
     );
 }
-unsafe extern "C" fn php_pdosqlite3_stream_write(
+unsafe fn php_pdosqlite3_stream_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -1214,7 +1214,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_write(
     }
     return count as ssize_t;
 }
-unsafe extern "C" fn php_pdosqlite3_stream_read(
+unsafe fn php_pdosqlite3_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
@@ -1241,7 +1241,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_read(
     }
     return count as ssize_t;
 }
-unsafe extern "C" fn php_pdosqlite3_stream_close(
+unsafe fn php_pdosqlite3_stream_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1251,12 +1251,12 @@ unsafe extern "C" fn php_pdosqlite3_stream_close(
     _efree(sqlite3_stream as *mut ::core::ffi::c_void);
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn php_pdosqlite3_stream_flush(
+fn php_pdosqlite3_stream_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_pdosqlite3_stream_seek(
+unsafe fn php_pdosqlite3_stream_seek(
     mut stream: *mut php_stream,
     mut offset: zend_off_t,
     mut whence: ::core::ffi::c_int,
@@ -1326,14 +1326,14 @@ unsafe extern "C" fn php_pdosqlite3_stream_seek(
         }
     };
 }
-extern "C" fn php_pdosqlite3_stream_cast(
+fn php_pdosqlite3_stream_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_pdosqlite3_stream_stat(
+unsafe fn php_pdosqlite3_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {

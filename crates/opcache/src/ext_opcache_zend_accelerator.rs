@@ -9168,7 +9168,7 @@ unsafe extern "C" fn accel_finish_startup_preload(mut in_child: bool) -> zend_re
         preload_ub_write,
     )
        ;
-    sapi_module.flush = Some(preload_flush)
+    sapi_module.flush = Some(php_zend_helpers::transmute_const(preload_flush as *const ()))
        ;
     zend_interned_strings_switch_storage(true);
     zend_signal_globals.reset = false_0 != 0;

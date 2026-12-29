@@ -4308,14 +4308,14 @@ unsafe fn php_openssl_enable_crypto(
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn php_openssl_sockop_read(
+unsafe fn php_openssl_sockop_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
     return php_openssl_sockop_io(1 as ::core::ffi::c_int, stream, buf, count);
 }
-unsafe extern "C" fn php_openssl_sockop_write(
+unsafe fn php_openssl_sockop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -4637,7 +4637,7 @@ fn php_openssl_compare_timeval(
         return -(1 as ::core::ffi::c_int)
     };
 }
-unsafe extern "C" fn php_openssl_sockop_close(
+unsafe fn php_openssl_sockop_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -4716,12 +4716,12 @@ unsafe extern "C" fn php_openssl_sockop_close(
     };
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_openssl_sockop_flush(
+unsafe fn php_openssl_sockop_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     return php_stream_socket_ops.flush.expect("non-null function pointer")(stream);
 }
-unsafe extern "C" fn php_openssl_sockop_stat(
+unsafe fn php_openssl_sockop_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
 ) -> ::core::ffi::c_int {
@@ -4991,7 +4991,7 @@ unsafe fn php_openssl_tcp_sockop_accept(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn php_openssl_sockop_set_option(
+unsafe fn php_openssl_sockop_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -5343,7 +5343,7 @@ unsafe extern "C" fn php_openssl_sockop_set_option(
         .set_option
         .expect("non-null function pointer")(stream, option, value, ptrparam);
 }
-unsafe extern "C" fn php_openssl_sockop_cast(
+unsafe fn php_openssl_sockop_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,

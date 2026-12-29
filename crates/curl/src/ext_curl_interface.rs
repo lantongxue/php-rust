@@ -3505,10 +3505,10 @@ unsafe extern "C" fn curl_debug(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn curl_free_post(mut post: *mut *mut ::core::ffi::c_void) {
+unsafe fn curl_free_post(mut post: *mut *mut ::core::ffi::c_void) {
     curl_mime_free(*post as *mut curl_mime);
 }
-unsafe extern "C" fn curl_free_cb_arg(mut cb_arg_p: *mut *mut ::core::ffi::c_void) {
+unsafe fn curl_free_cb_arg(mut cb_arg_p: *mut *mut ::core::ffi::c_void) {
     let mut cb_arg: *mut mime_data_cb_arg = *cb_arg_p as *mut mime_data_cb_arg;
     zend_string_release((*cb_arg).filename as *mut zend_string);
     _efree(cb_arg as *mut ::core::ffi::c_void);
@@ -3995,7 +3995,7 @@ pub unsafe fn init_curl_handle(mut ch: *mut php_curl) {
         &raw mut (*(*ch).to_free).post,
         ::core::mem::size_of::<*mut curl_httppost>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(
             Some(
@@ -4009,7 +4009,7 @@ pub unsafe fn init_curl_handle(mut ch: *mut php_curl) {
         &raw mut (*(*ch).to_free).stream,
         ::core::mem::size_of::<*mut mime_data_cb_arg>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_void, ()>,
             llist_dtor_func_t,
         >(
             Some(

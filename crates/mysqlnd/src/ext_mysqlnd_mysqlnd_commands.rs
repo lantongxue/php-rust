@@ -2275,7 +2275,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_command_handshake_pub(
 pub static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods = {
     st_mysqlnd_command_methods {
         set_option: Some(
-            mysqlnd_mysqlnd_command_set_option_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_command_set_option_pub as *const ())
                ,
         ),
         debug: Some(

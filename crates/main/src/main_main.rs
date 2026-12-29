@@ -1,3 +1,4 @@
+use crate::main_streams::_php_stream_read;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -92,11 +93,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -3514,10 +3510,10 @@ pub unsafe extern "C" fn php_fopen_wrapper_for_zend(
         opened_path,
     );
 }
-unsafe extern "C" fn php_zend_stream_closer(mut handle: *mut ::core::ffi::c_void) {
+unsafe fn php_zend_stream_closer(mut handle: *mut ::core::ffi::c_void) {
     _php_stream_free(handle as *mut php_stream, PHP_STREAM_FREE_CLOSE);
 }
-unsafe extern "C" fn php_zend_stream_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t {
+unsafe fn php_zend_stream_fsizer(mut handle: *mut ::core::ffi::c_void) -> size_t {
     let mut stream: *mut php_stream = handle as *mut php_stream;
     let mut ssb: php_stream_statbuf = _php_stream_statbuf {
         sb: stat {
@@ -3592,10 +3588,10 @@ pub unsafe extern "C" fn php_stream_open_for_zend_ex(
         (*handle).opened_path = opened_path as *mut zend_string;
         (*handle).handle.stream.handle = stream as *mut ::core::ffi::c_void;
         (*handle).handle.stream.reader = ::core::mem::transmute::<
-            php_zend_layout::OptExternFn3<*mut php_stream, *mut ::core::ffi::c_char, size_t, ssize_t>,
+            php_zend_layout::OptRustFn3<*mut php_stream, *mut ::core::ffi::c_char, size_t, ssize_t>,
             zend_stream_reader_t,
         >(Some(
-            _php_stream_read
+            php_zend_helpers::transmute_const(_php_stream_read as *const ())
                ,
         ));
         (*handle).handle.stream.fsizer = Some(

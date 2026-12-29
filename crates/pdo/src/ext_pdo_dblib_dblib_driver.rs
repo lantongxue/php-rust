@@ -1363,7 +1363,7 @@ unsafe extern "C" fn dblib_get_attribute(
 }
 static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(dblib_handle_closer),
+        closer: Some(php_zend_helpers::transmute_const(dblib_handle_closer as *const ())),
         preparer: Some(
             dblib_handle_preparer
                ,

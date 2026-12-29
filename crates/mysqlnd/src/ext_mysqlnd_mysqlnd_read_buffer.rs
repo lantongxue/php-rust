@@ -61,7 +61,7 @@ pub unsafe extern "C" fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQL
         mysqlnd_read_buffer_is_empty,
     );
     (*ret).read = Some(
-        mysqlnd_read_buffer_read
+        php_zend_helpers::transmute_const(mysqlnd_read_buffer_read as *const ())
            ,
     )
        ;

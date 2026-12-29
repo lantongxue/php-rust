@@ -16872,32 +16872,32 @@ pub unsafe fn zif_pg_get_pid(
     (*__z_0).value.lval = PQbackendPID(pgsql) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-extern "C" fn php_pgsql_fd_write(
+fn php_pgsql_fd_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-extern "C" fn php_pgsql_fd_read(
+fn php_pgsql_fd_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut count: size_t,
 ) -> ssize_t {
     return -(1 as ::core::ffi::c_int) as ssize_t;
 }
-extern "C" fn php_pgsql_fd_close(
+fn php_pgsql_fd_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return EOF;
 }
-extern "C" fn php_pgsql_fd_flush(
+fn php_pgsql_fd_flush(
     mut stream: *mut php_stream,
 ) -> ::core::ffi::c_int {
     return FAILURE as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_pgsql_fd_set_option(
+unsafe fn php_pgsql_fd_set_option(
     mut stream: *mut php_stream,
     mut option: ::core::ffi::c_int,
     mut value: ::core::ffi::c_int,
@@ -16909,7 +16909,7 @@ unsafe extern "C" fn php_pgsql_fd_set_option(
         _ => return FAILURE as ::core::ffi::c_int,
     };
 }
-unsafe extern "C" fn php_pgsql_fd_cast(
+unsafe fn php_pgsql_fd_cast(
     mut stream: *mut php_stream,
     mut cast_as: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,

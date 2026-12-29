@@ -1136,10 +1136,10 @@ pub unsafe extern "C" fn php_init_config() {
         &raw mut extension_lists.engine,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_char, ()>,
+            php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
             llist_dtor_func_t,
         >(Some(
-            free_estring,
+            php_zend_helpers::transmute_const(free_estring as *const ()),
         )),
         true_0 as ::core::ffi::c_uchar,
     );
@@ -1147,10 +1147,10 @@ pub unsafe extern "C" fn php_init_config() {
         &raw mut extension_lists.functions,
         ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_char, ()>,
+            php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
             llist_dtor_func_t,
         >(Some(
-            free_estring,
+            php_zend_helpers::transmute_const(free_estring as *const ()),
         )),
         true_0 as ::core::ffi::c_uchar,
     );
@@ -1473,10 +1473,10 @@ pub unsafe extern "C" fn php_init_config() {
             &raw mut scanned_ini_list,
             ::core::mem::size_of::<*mut ::core::ffi::c_char>() as size_t,
             ::core::mem::transmute::<
-                php_zend_layout::OptExternFn1<*mut *mut ::core::ffi::c_char, ()>,
+                php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
                 llist_dtor_func_t,
             >(Some(
-                free_estring,
+                php_zend_helpers::transmute_const(free_estring as *const ()),
             )),
             true_0 as ::core::ffi::c_uchar,
         );

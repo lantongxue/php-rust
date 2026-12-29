@@ -2452,7 +2452,7 @@ unsafe extern "C" fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
 }
 static mysql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(mysql_handle_closer),
+        closer: Some(php_zend_helpers::transmute_const(mysql_handle_closer as *const ())),
         preparer: Some(
             mysql_handle_preparer
                ,

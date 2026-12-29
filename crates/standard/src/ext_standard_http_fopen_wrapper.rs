@@ -3050,7 +3050,7 @@ unsafe fn php_stream_url_wrap_http_ex(
     return stream;
 }
 pub const _UA_HEADER: [::core::ffi::c_char; 17] = { const __S: &[u8; 17] = b"User-Agent: %s\r\n\0"; let mut __a = [0 as ::core::ffi::c_char; 17]; let mut __i = 0usize; while __i < 17 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn php_stream_url_wrap_http(
+pub unsafe fn php_stream_url_wrap_http(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -3101,7 +3101,7 @@ pub unsafe extern "C" fn php_stream_url_wrap_http(
     }
     return stream;
 }
-extern "C" fn php_stream_http_stream_stat(
+fn php_stream_http_stream_stat(
     mut wrapper: *mut php_stream_wrapper,
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,

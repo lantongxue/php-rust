@@ -3587,7 +3587,7 @@ pub unsafe extern "C" fn to_zval_read_fd_array(
         i = i.wrapping_add(1);
     }
 }
-unsafe extern "C" fn free_from_zval_allocation(
+unsafe fn free_from_zval_allocation(
     mut alloc_ptr_ptr: *mut ::core::ffi::c_void,
 ) {
     _efree(*(alloc_ptr_ptr as *mut *mut ::core::ffi::c_void));

@@ -2500,7 +2500,7 @@ unsafe extern "C" fn pdo_sqlite_get_gc(
 }
 static sqlite_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(sqlite_handle_closer),
+        closer: Some(php_zend_helpers::transmute_const(sqlite_handle_closer as *const ())),
         preparer: Some(
             sqlite_handle_preparer
                ,
