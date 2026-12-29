@@ -90,7 +90,6 @@ static mut apc_mutex_ready: zend_bool = false;
 static mut apc_mutex_attr: pthread_mutexattr_t = pthread_mutexattr_t {
     __size: [0; 4],
 };
-#[no_mangle]
 pub unsafe extern "C" fn apc_mutex_init() -> zend_bool {
     if apc_mutex_ready {
         return true;
@@ -108,7 +107,6 @@ pub unsafe extern "C" fn apc_mutex_init() -> zend_bool {
     }
     return true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_mutex_cleanup() {
     if !apc_mutex_ready {
         return;

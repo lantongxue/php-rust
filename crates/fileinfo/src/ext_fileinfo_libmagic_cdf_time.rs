@@ -100,7 +100,6 @@ fn cdf_getmonth(
     }
     return m as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_timestamp_to_timespec(
     mut ts: *mut timespec,
     mut t: cdf_timestamp_t,
@@ -156,7 +155,6 @@ pub extern "C" fn cdf_timespec_to_timestamp(
     &raw mut ts;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_ctime(
     mut sec: *const time_t,
     mut buf: *mut ::core::ffi::c_char,

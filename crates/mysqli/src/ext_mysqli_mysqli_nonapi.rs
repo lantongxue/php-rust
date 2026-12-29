@@ -1,4 +1,27 @@
+use crate::ext_mysqli_mysqli::mysqli_link_class_entry;
+use crate::ext_mysqli_mysqli::mysqli_stmt_class_entry;
+use crate::ext_mysqli_mysqli::mysqli_result_class_entry;
+use crate::ext_mysqli_mysqli::mysqli_warning_class_entry;
+use crate::ext_mysqli_mysqli::php_le_pmysqli;
+use crate::ext_mysqli_mysqli::mysqli_objects_new;
+use crate::ext_mysqli_mysqli::php_mysqli_fetch_into_hash;
+use crate::ext_mysqli_mysqli_api::php_mysqli_init;
+use crate::ext_mysqli_mysqli_exception::php_mysqli_throw_sql_exception;
+use crate::ext_mysqli_mysqli_report::php_mysqli_report_error;
+use crate::ext_mysqli_mysqli_report::php_mysqli_report_index;
 extern "C" {
+    fn php_mysqli_fetch_into_hash_aux(
+        return_value: *mut zval,
+        result: *mut MYSQLND_RES,
+        fetchtype: zend_long,
+    );
+    fn php_mysqli_close(
+        mysql: *mut MY_MYSQL,
+        close_type: ::core::ffi::c_int,
+        resource_status: ::core::ffi::c_int,
+    );
+    fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
+    static mut mysqli_globals: zend_mysqli_globals;
 
 
 
@@ -187,47 +210,6 @@ extern "C" {
     fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong;
     static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
     fn _mysqlnd_get_client_stats(stats: *mut MYSQLND_STATS, return_value: *mut zval);
-    static mut mysqli_link_class_entry: *mut zend_class_entry;
-    static mut mysqli_stmt_class_entry: *mut zend_class_entry;
-    static mut mysqli_result_class_entry: *mut zend_class_entry;
-    static mut mysqli_warning_class_entry: *mut zend_class_entry;
-    fn php_le_pmysqli() -> ::core::ffi::c_int;
-    fn php_mysqli_close(
-        mysql: *mut MY_MYSQL,
-        close_type: ::core::ffi::c_int,
-        resource_status: ::core::ffi::c_int,
-    );
-    fn php_mysqli_fetch_into_hash_aux(
-        return_value: *mut zval,
-        result: *mut MYSQLND_RES,
-        fetchtype: zend_long,
-    );
-    static mut mysqli_globals: zend_mysqli_globals;
-    fn php_mysqli_fetch_into_hash(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        override_flag: ::core::ffi::c_int,
-        into_object: ::core::ffi::c_int,
-    );
-    fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
-    fn php_mysqli_report_error(
-        sqlstate: *const ::core::ffi::c_char,
-        errorno: ::core::ffi::c_int,
-        error: *const ::core::ffi::c_char,
-    );
-    fn php_mysqli_report_index(query: *const ::core::ffi::c_char, status: ::core::ffi::c_uint);
-    fn php_mysqli_throw_sql_exception(
-        sqlstate: *mut ::core::ffi::c_char,
-        errorno: ::core::ffi::c_int,
-        format: *mut ::core::ffi::c_char,
-        ...
-    );
-    fn mysqli_objects_new(_: *mut zend_class_entry) -> *mut zend_object;
-    fn php_mysqli_init(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        is_method: bool,
-    );
     static zend_empty_array: HashTable;
     fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
@@ -1318,7 +1300,6 @@ unsafe fn php_mysqli_set_error(
         mysqli_globals.error_msg = ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqli_common_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1956,21 +1937,18 @@ pub unsafe extern "C" fn mysqli_common_connect(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     mysqli_common_connect(execute_data, return_value, false_0 != 0, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     mysqli_common_connect(execute_data, return_value, false_0 != 0, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1984,7 +1962,6 @@ pub unsafe extern "C" fn zim_mysqli_init(
     }
     php_mysqli_init(execute_data, return_value, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_connect_errno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2005,7 +1982,6 @@ pub unsafe extern "C" fn zif_mysqli_connect_errno(
     (*__z).value.lval = mysqli_globals.error_no;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_connect_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2035,7 +2011,6 @@ pub unsafe extern "C" fn zif_mysqli_connect_error(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_fetch_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2047,7 +2022,6 @@ pub unsafe extern "C" fn zif_mysqli_fetch_array(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_fetch_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2059,7 +2033,6 @@ pub unsafe extern "C" fn zif_mysqli_fetch_assoc(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_fetch_column(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2151,7 +2124,6 @@ pub unsafe extern "C" fn zif_mysqli_fetch_column(
     }
     zval_ptr_dtor_nogc(&raw mut row_array);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_fetch_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2246,7 +2218,6 @@ pub unsafe extern "C" fn zif_mysqli_fetch_all(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_get_client_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2265,7 +2236,6 @@ pub unsafe extern "C" fn zif_mysqli_get_client_stats(
     }
     _mysqlnd_get_client_stats(mysqlnd_global_stats, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_get_connection_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2322,7 +2292,6 @@ pub unsafe extern "C" fn zif_mysqli_get_connection_stats(
         .get_statistics
         .expect("non-null function pointer")((*(*mysql).mysql).data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_error_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2440,7 +2409,6 @@ pub unsafe extern "C" fn zif_mysqli_error_list(
         ) as *mut MYSQLND_ERROR_LIST_ELEMENT;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_stmt_error_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2560,7 +2528,6 @@ pub unsafe extern "C" fn zif_mysqli_stmt_error_list(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_fetch_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2572,7 +2539,6 @@ pub unsafe extern "C" fn zif_mysqli_fetch_object(
         1 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_multi_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2684,7 +2650,6 @@ pub unsafe extern "C" fn zif_mysqli_multi_query(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3141,7 +3106,6 @@ unsafe fn mysqlnd_dont_poll_zval_array_from_mysqlnd_array(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_poll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3248,7 +3212,6 @@ pub unsafe extern "C" fn zif_mysqli_poll(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_reap_async_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3390,7 +3353,6 @@ pub unsafe extern "C" fn zif_mysqli_reap_async_query(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh6 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_stmt_get_result(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3476,7 +3438,6 @@ pub unsafe extern "C" fn zif_mysqli_stmt_get_result(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh7 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_get_warnings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3556,7 +3517,6 @@ pub unsafe extern "C" fn zif_mysqli_get_warnings(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh8 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_stmt_get_warnings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3628,7 +3588,6 @@ pub unsafe extern "C" fn zif_mysqli_stmt_get_warnings(
         (*php_mysqli_fetch_object((*return_value).value.obj as *mut zend_object)).ptr;
     *fresh9 = mysqli_resource as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_set_charset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3714,7 +3673,6 @@ pub unsafe extern "C" fn zif_mysqli_set_charset(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_get_charset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3852,7 +3810,6 @@ pub unsafe extern "C" fn zif_mysqli_get_charset(
         },
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_begin_transaction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3966,7 +3923,6 @@ pub unsafe extern "C" fn zif_mysqli_begin_transaction(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_savepoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4063,7 +4019,6 @@ pub unsafe extern "C" fn zif_mysqli_savepoint(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_release_savepoint(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4160,7 +4115,6 @@ pub unsafe extern "C" fn zif_mysqli_release_savepoint(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_get_links_stats(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

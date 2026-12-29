@@ -1,4 +1,5 @@
 extern "C" {
+    static mut mysqli_globals: zend_mysqli_globals;
 
 
 
@@ -92,7 +93,6 @@ extern "C" {
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
-    static mut mysqli_globals: zend_mysqli_globals;
     static zend_empty_array: HashTable;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
@@ -2592,7 +2592,6 @@ unsafe extern "C" fn stmt_sqlstate_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub static mysqli_link_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 19]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"affected_rows\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2781,7 +2780,6 @@ pub static mysqli_link_property_entries: php_zend_helpers::SyncStatic<[mysqli_pr
             w_func: None,
         },
     ]);
-#[no_mangle]
 pub static mysqli_result_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 6]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"current_field\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2840,7 +2838,6 @@ pub static mysqli_result_property_entries: php_zend_helpers::SyncStatic<[mysqli_
             w_func: None,
         },
     ]);
-#[no_mangle]
 pub static mysqli_stmt_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 11]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"affected_rows\0" as *const u8 as *const ::core::ffi::c_char,

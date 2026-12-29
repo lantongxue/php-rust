@@ -158,7 +158,6 @@ pub unsafe extern "C" fn apc_mmap(
     }
     return shmaddr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_unmap(
     mut shmaddr: *mut ::core::ffi::c_void,
     mut size: size_t,

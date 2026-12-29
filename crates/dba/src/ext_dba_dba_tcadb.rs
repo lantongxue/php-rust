@@ -630,8 +630,8 @@ use php_zend_helpers::zend_string_falloc;
 use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn dba_open_tcadb(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,

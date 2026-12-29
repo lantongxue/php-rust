@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_fileinfo_php_libmagic::convert_libmagic_pattern;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -8,6 +9,46 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    fn file_trycdf(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    fn file_softmagic(
+        _: *mut magic_set,
+        _: *const buffer,
+        _: *mut uint16_t,
+        _: *mut uint16_t,
+        _: ::core::ffi::c_int,
+        _: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn file_is_tar(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    fn file_is_simh(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    fn file_is_json(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
+    fn file_is_csv(
+        _: *mut magic_set,
+        _: *const buffer,
+        _: ::core::ffi::c_int,
+        _: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn file_encoding(
+        _: *mut magic_set,
+        _: *const buffer,
+        _: *mut *mut file_unichar_t,
+        _: *mut size_t,
+        _: *mut *const ::core::ffi::c_char,
+        _: *mut *const ::core::ffi::c_char,
+        _: *mut *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn file_ascmagic(
+        _: *mut magic_set,
+        _: *const buffer,
+        _: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn buffer_init(
+        _: *mut buffer,
+        _: ::core::ffi::c_int,
+        _: *const zend_stat_t,
+        _: *const ::core::ffi::c_void,
+        _: size_t,
+    );
+    fn buffer_fini(_: *mut buffer);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -114,51 +155,6 @@ extern "C" {
         limit: size_t,
         replace_count: *mut size_t,
     ) -> *mut zend_string;
-    fn convert_libmagic_pattern(
-        val: *const ::core::ffi::c_char,
-        len: size_t,
-        options: uint32_t,
-    ) -> *mut zend_string;
-    fn file_trycdf(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_ascmagic(
-        _: *mut magic_set,
-        _: *const buffer,
-        _: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn file_encoding(
-        _: *mut magic_set,
-        _: *const buffer,
-        _: *mut *mut file_unichar_t,
-        _: *mut size_t,
-        _: *mut *const ::core::ffi::c_char,
-        _: *mut *const ::core::ffi::c_char,
-        _: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn file_is_json(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_is_csv(
-        _: *mut magic_set,
-        _: *const buffer,
-        _: ::core::ffi::c_int,
-        _: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn file_is_simh(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_is_tar(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
-    fn file_softmagic(
-        _: *mut magic_set,
-        _: *const buffer,
-        _: *mut uint16_t,
-        _: *mut uint16_t,
-        _: ::core::ffi::c_int,
-        _: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn buffer_init(
-        _: *mut buffer,
-        _: ::core::ffi::c_int,
-        _: *const zend_stat_t,
-        _: *const ::core::ffi::c_void,
-        _: size_t,
-    );
-    fn buffer_fini(_: *mut buffer);
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
@@ -734,7 +730,6 @@ pub unsafe extern "C" fn file_badseek(mut ms: *mut magic_set) {
         b"error seeking\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_badread(mut ms: *mut magic_set) {
     file_error(
         ms,
@@ -1250,7 +1245,6 @@ pub unsafe extern "C" fn file_getbuffer(
     *np = '\0' as i32 as ::core::ffi::c_char;
     return (*ms).o.pbuf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_check_mem(
     mut ms: *mut magic_set,
     mut level: ::core::ffi::c_uint,
@@ -1574,7 +1568,6 @@ pub unsafe extern "C" fn file_printable(
     *ptr = '\0' as i32 as ::core::ffi::c_char;
     return buf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_parse_guid(
     mut s: *const ::core::ffi::c_char,
     mut guid: *mut uint64_t,
@@ -1610,7 +1603,6 @@ pub unsafe extern "C" fn file_parse_guid(
         -(1 as ::core::ffi::c_int)
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_print_guid(
     mut str: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -1640,7 +1632,6 @@ pub unsafe extern "C" fn file_clear_closexec(
 ) -> ::core::ffi::c_int {
     return fcntl(fd, F_SETFD, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_strtrim(
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

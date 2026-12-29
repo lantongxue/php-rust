@@ -1,4 +1,99 @@
+use crate::ext_fileinfo_libmagic_cdf::cdf_tole2;
+use crate::ext_fileinfo_libmagic_cdf_time::cdf_timestamp_to_timespec;
+use crate::ext_fileinfo_libmagic_cdf_time::cdf_ctime;
 extern "C" {
+    fn file_printf(
+        _: *mut magic_set,
+        _: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    fn cdf_zero_stream(_: *mut cdf_stream_t) -> ::core::ffi::c_int;
+    fn cdf_unpack_summary_info(
+        _: *const cdf_stream_t,
+        _: *const cdf_header_t,
+        _: *mut cdf_summary_info_header_t,
+        _: *mut *mut cdf_property_info_t,
+        _: *mut size_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_unpack_catalog(
+        _: *const cdf_header_t,
+        _: *const cdf_stream_t,
+        _: *mut *mut cdf_catalog_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_u16tos8(
+        _: *mut ::core::ffi::c_char,
+        _: size_t,
+        _: *const uint16_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn cdf_read_user_stream(
+        _: *const cdf_info_t,
+        _: *const cdf_header_t,
+        _: *const cdf_sat_t,
+        _: *const cdf_sat_t,
+        _: *const cdf_stream_t,
+        _: *const cdf_dir_t,
+        _: *const ::core::ffi::c_char,
+        _: *mut cdf_stream_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_read_summary_info(
+        _: *const cdf_info_t,
+        _: *const cdf_header_t,
+        _: *const cdf_sat_t,
+        _: *const cdf_sat_t,
+        _: *const cdf_stream_t,
+        _: *const cdf_dir_t,
+        _: *mut cdf_stream_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_read_ssat(
+        _: *const cdf_info_t,
+        _: *const cdf_header_t,
+        _: *const cdf_sat_t,
+        _: *mut cdf_sat_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_read_short_stream(
+        _: *const cdf_info_t,
+        _: *const cdf_header_t,
+        _: *const cdf_sat_t,
+        _: *const cdf_dir_t,
+        _: *mut cdf_stream_t,
+        _: *mut *const cdf_directory_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_read_sat(
+        _: *const cdf_info_t,
+        _: *mut cdf_header_t,
+        _: *mut cdf_sat_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_read_header(_: *const cdf_info_t, _: *mut cdf_header_t) -> ::core::ffi::c_int;
+    fn cdf_read_doc_summary_info(
+        _: *const cdf_info_t,
+        _: *const cdf_header_t,
+        _: *const cdf_sat_t,
+        _: *const cdf_sat_t,
+        _: *const cdf_stream_t,
+        _: *const cdf_dir_t,
+        _: *mut cdf_stream_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_read_dir(
+        _: *const cdf_info_t,
+        _: *const cdf_header_t,
+        _: *const cdf_sat_t,
+        _: *mut cdf_dir_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_print_property_name(
+        _: *mut ::core::ffi::c_char,
+        _: size_t,
+        _: uint32_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_print_elapsed_time(
+        _: *mut ::core::ffi::c_char,
+        _: size_t,
+        _: cdf_timestamp_t,
+    ) -> ::core::ffi::c_int;
+    fn cdf_find_stream(
+        _: *const cdf_dir_t,
+        _: *const ::core::ffi::c_char,
+        _: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -25,107 +120,6 @@ extern "C" {
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn file_printf(
-        _: *mut magic_set,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn cdf_timestamp_to_timespec(
-        _: *mut timespec,
-        _: cdf_timestamp_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_read_header(_: *const cdf_info_t, _: *mut cdf_header_t) -> ::core::ffi::c_int;
-    fn cdf_read_sat(
-        _: *const cdf_info_t,
-        _: *mut cdf_header_t,
-        _: *mut cdf_sat_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_read_dir(
-        _: *const cdf_info_t,
-        _: *const cdf_header_t,
-        _: *const cdf_sat_t,
-        _: *mut cdf_dir_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_read_ssat(
-        _: *const cdf_info_t,
-        _: *const cdf_header_t,
-        _: *const cdf_sat_t,
-        _: *mut cdf_sat_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_read_short_stream(
-        _: *const cdf_info_t,
-        _: *const cdf_header_t,
-        _: *const cdf_sat_t,
-        _: *const cdf_dir_t,
-        _: *mut cdf_stream_t,
-        _: *mut *const cdf_directory_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_read_user_stream(
-        _: *const cdf_info_t,
-        _: *const cdf_header_t,
-        _: *const cdf_sat_t,
-        _: *const cdf_sat_t,
-        _: *const cdf_stream_t,
-        _: *const cdf_dir_t,
-        _: *const ::core::ffi::c_char,
-        _: *mut cdf_stream_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_find_stream(
-        _: *const cdf_dir_t,
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn cdf_zero_stream(_: *mut cdf_stream_t) -> ::core::ffi::c_int;
-    fn cdf_read_doc_summary_info(
-        _: *const cdf_info_t,
-        _: *const cdf_header_t,
-        _: *const cdf_sat_t,
-        _: *const cdf_sat_t,
-        _: *const cdf_stream_t,
-        _: *const cdf_dir_t,
-        _: *mut cdf_stream_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_read_summary_info(
-        _: *const cdf_info_t,
-        _: *const cdf_header_t,
-        _: *const cdf_sat_t,
-        _: *const cdf_sat_t,
-        _: *const cdf_stream_t,
-        _: *const cdf_dir_t,
-        _: *mut cdf_stream_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_unpack_summary_info(
-        _: *const cdf_stream_t,
-        _: *const cdf_header_t,
-        _: *mut cdf_summary_info_header_t,
-        _: *mut *mut cdf_property_info_t,
-        _: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_unpack_catalog(
-        _: *const cdf_header_t,
-        _: *const cdf_stream_t,
-        _: *mut *mut cdf_catalog_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_print_property_name(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: uint32_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_print_elapsed_time(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: cdf_timestamp_t,
-    ) -> ::core::ffi::c_int;
-    fn cdf_tole2(_: uint16_t) -> uint16_t;
-    fn cdf_ctime(
-        _: *const time_t,
-        _: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn cdf_u16tos8(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const uint16_t,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

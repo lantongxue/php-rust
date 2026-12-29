@@ -1,6 +1,20 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_fileinfo_libmagic_apprentice::file_magic_strength;
+use crate::ext_fileinfo_libmagic_apprentice::file_showstr;
+use crate::ext_fileinfo_libmagic_apprentice::file_pstring_length_size;
+use crate::ext_fileinfo_libmagic_apprentice::file_pstring_get_length;
+use crate::ext_fileinfo_libmagic_apprentice::file_magicfind;
+use crate::ext_fileinfo_libmagic_buffer::buffer_fill;
+use crate::ext_fileinfo_libmagic_funcs::file_check_mem;
+use crate::ext_fileinfo_libmagic_funcs::file_print_guid;
+use crate::ext_fileinfo_libmagic_funcs::file_strtrim;
+use crate::ext_fileinfo_libmagic_print::file_fmtdatetime;
+use crate::ext_fileinfo_libmagic_print::file_fmtdate;
+use crate::ext_fileinfo_libmagic_print::file_fmttime;
+use crate::ext_fileinfo_libmagic_print::file_fmtnum;
+use crate::ext_fileinfo_php_libmagic::convert_libmagic_pattern;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -11,6 +25,44 @@ pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    fn file_signextend(_: *mut magic_set, _: *mut magic, _: uint64_t) -> uint64_t;
+    fn file_separator(_: *mut magic_set) -> ::core::ffi::c_int;
+    fn file_push_buffer(_: *mut magic_set) -> *mut file_pushbuf_t;
+    fn file_printf(
+        _: *mut magic_set,
+        _: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    fn file_printable(
+        _: *mut magic_set,
+        _: *mut ::core::ffi::c_char,
+        _: size_t,
+        _: *const ::core::ffi::c_char,
+        _: size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn file_pop_buffer(
+        _: *mut magic_set,
+        _: *mut file_pushbuf_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn file_oomem(_: *mut magic_set, _: size_t);
+    fn file_mdump(_: *mut magic);
+    fn file_magerror(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
+    fn file_error(
+        _: *mut magic_set,
+        _: ::core::ffi::c_int,
+        _: *const ::core::ffi::c_char,
+        ...
+    );
+    fn der_offs(_: *mut magic_set, _: *mut magic, _: size_t) -> ::core::ffi::c_int;
+    fn der_cmp(_: *mut magic_set, _: *mut magic) -> ::core::ffi::c_int;
+    fn buffer_init(
+        _: *mut buffer,
+        _: ::core::ffi::c_int,
+        _: *const zend_stat_t,
+        _: *const ::core::ffi::c_void,
+        _: size_t,
+    );
+    fn buffer_fini(_: *mut buffer);
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -146,92 +198,6 @@ extern "C" {
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    fn convert_libmagic_pattern(
-        val: *const ::core::ffi::c_char,
-        len: size_t,
-        options: uint32_t,
-    ) -> *mut zend_string;
-    fn file_fmtdatetime(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: uint64_t,
-        _: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn file_fmtdate(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: uint16_t,
-    ) -> *const ::core::ffi::c_char;
-    fn file_fmttime(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: uint16_t,
-    ) -> *const ::core::ffi::c_char;
-    fn file_fmtnum(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn file_separator(_: *mut magic_set) -> ::core::ffi::c_int;
-    fn file_print_guid(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const uint64_t,
-    ) -> ::core::ffi::c_int;
-    fn file_printf(
-        _: *mut magic_set,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn file_magic_strength(_: *const magic, _: size_t) -> size_t;
-    fn file_magicfind(
-        _: *mut magic_set,
-        _: *const ::core::ffi::c_char,
-        _: *mut mlist,
-    ) -> ::core::ffi::c_int;
-    fn file_signextend(_: *mut magic_set, _: *mut magic, _: uint64_t) -> uint64_t;
-    fn file_oomem(_: *mut magic_set, _: size_t);
-    fn file_error(
-        _: *mut magic_set,
-        _: ::core::ffi::c_int,
-        _: *const ::core::ffi::c_char,
-        ...
-    );
-    fn file_magerror(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
-    fn file_mdump(_: *mut magic);
-    fn file_showstr(_: *mut FILE, _: *const ::core::ffi::c_char, _: size_t);
-    fn file_check_mem(_: *mut magic_set, _: ::core::ffi::c_uint) -> ::core::ffi::c_int;
-    fn file_pstring_length_size(_: *mut magic_set, _: *const magic) -> size_t;
-    fn file_pstring_get_length(
-        _: *mut magic_set,
-        _: *const magic,
-        _: *const ::core::ffi::c_char,
-    ) -> size_t;
-    fn file_printable(
-        _: *mut magic_set,
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        _: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn file_strtrim(_: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn buffer_init(
-        _: *mut buffer,
-        _: ::core::ffi::c_int,
-        _: *const zend_stat_t,
-        _: *const ::core::ffi::c_void,
-        _: size_t,
-    );
-    fn buffer_fini(_: *mut buffer);
-    fn buffer_fill(_: *const buffer) -> ::core::ffi::c_int;
-    fn file_push_buffer(_: *mut magic_set) -> *mut file_pushbuf_t;
-    fn file_pop_buffer(
-        _: *mut magic_set,
-        _: *mut file_pushbuf_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn der_offs(_: *mut magic_set, _: *mut magic, _: size_t) -> ::core::ffi::c_int;
-    fn der_cmp(_: *mut magic_set, _: *mut magic) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

@@ -1,12 +1,24 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_pdo::php_pdo_parse_data_source;
+use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn php_pdo_get_exception() -> *mut zend_class_entry;
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
+    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
+    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
+    static firebird_stmt_methods: pdo_stmt_methods;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -153,26 +165,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn php_pdo_parse_data_source(
-        data_source: *const ::core::ffi::c_char,
-        data_source_len: zend_ulong,
-        parsed: *mut pdo_data_src_parser,
-        nparams: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    fn pdo_throw_exception(
-        driver_errcode: ::core::ffi::c_uint,
-        driver_errmsg: *mut ::core::ffi::c_char,
-        pdo_error: *mut pdo_error_type,
-    );
     fn isc_attach_database(
         _: *mut ISC_STATUS,
         _: ::core::ffi::c_short,
@@ -253,7 +245,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn fb_ping(_: *mut ISC_STATUS, _: *mut isc_db_handle) -> ISC_STATUS;
     fn isc_get_client_version(_: *mut ISC_SCHAR);
-    static firebird_stmt_methods: pdo_stmt_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

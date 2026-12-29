@@ -1,4 +1,126 @@
+use crate::ext_mysqli_mysqli_api::zif_mysqli_affected_rows;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_autocommit;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_bind_param;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_bind_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_change_user;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_character_set_name;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_commit;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_data_seek;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_debug;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_dump_debug_info;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_errno;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_error;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_execute;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_execute_query;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_fetch;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_fetch_field;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_fetch_fields;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_fetch_field_direct;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_fetch_lengths;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_fetch_row;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_field_count;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_field_seek;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_field_tell;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_free_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_get_client_info;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_get_client_version;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_get_host_info;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_get_proto_info;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_get_server_info;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_get_server_version;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_info;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_init;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_insert_id;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_kill;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_more_results;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_next_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_more_results;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_next_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_num_fields;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_num_rows;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_options;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_ping;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_prepare;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_real_connect;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_real_query;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_real_escape_string;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_rollback;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_send_long_data;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_affected_rows;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_close;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_data_seek;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_field_count;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_free_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_insert_id;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_param_count;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_reset;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_num_rows;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_select_db;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_sqlstate;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_ssl_set;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stat;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_refresh;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_attr_set;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_attr_get;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_errno;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_error;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_init;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_prepare;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_result_metadata;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_store_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_stmt_sqlstate;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_store_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_thread_id;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_thread_safe;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_use_result;
+use crate::ext_mysqli_mysqli_api::zif_mysqli_warning_count;
+use crate::ext_mysqli_mysqli_driver::mysqli_driver_property_entries;
+use crate::ext_mysqli_mysqli_exception::zim_mysqli_sql_exception_getSqlState;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_connect;
+use crate::ext_mysqli_mysqli_nonapi::zim_mysqli___construct;
+use crate::ext_mysqli_mysqli_nonapi::zim_mysqli_init;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_connect_errno;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_connect_error;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_fetch_array;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_fetch_assoc;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_fetch_column;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_fetch_all;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_get_client_stats;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_get_connection_stats;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_error_list;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_stmt_error_list;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_fetch_object;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_multi_query;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_query;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_poll;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_reap_async_query;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_stmt_get_result;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_get_warnings;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_stmt_get_warnings;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_set_charset;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_get_charset;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_begin_transaction;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_savepoint;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_release_savepoint;
+use crate::ext_mysqli_mysqli_nonapi::zif_mysqli_get_links_stats;
+use crate::ext_mysqli_mysqli_prop::mysqli_link_property_entries;
+use crate::ext_mysqli_mysqli_prop::mysqli_result_property_entries;
+use crate::ext_mysqli_mysqli_prop::mysqli_stmt_property_entries;
+use crate::ext_mysqli_mysqli_report::zif_mysqli_report;
+use crate::ext_mysqli_mysqli_report::php_mysqli_report_error;
+use crate::ext_mysqli_mysqli_report::php_mysqli_report_index;
+use crate::ext_mysqli_mysqli_result_iterator::php_mysqli_result_get_iterator;
+use crate::ext_mysqli_mysqli_warning::php_clear_warnings;
+use crate::ext_mysqli_mysqli_warning::zim_mysqli_warning_next;
+use crate::ext_mysqli_mysqli_warning::zim_mysqli_warning___construct;
+use crate::ext_mysqli_mysqli_warning::mysqli_warning_property_entries;
 extern "C" {
+    fn zif_mysqli_close(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn php_mysqli_close(
+        mysql: *mut MY_MYSQL,
+        close_type: ::core::ffi::c_int,
+        resource_status: ::core::ffi::c_int,
+    );
 
 
 
@@ -250,28 +372,6 @@ extern "C" {
     fn php_info_print_table_start();
     fn php_info_print_table_end();
     fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
-    fn php_mysqli_close(
-        mysql: *mut MY_MYSQL,
-        close_type: ::core::ffi::c_int,
-        resource_status: ::core::ffi::c_int,
-    );
-    fn php_mysqli_result_get_iterator(
-        ce: *mut zend_class_entry,
-        object: *mut zval,
-        by_ref: ::core::ffi::c_int,
-    ) -> *mut zend_object_iterator;
-    static mysqli_link_property_entries: [mysqli_property_entry; 0];
-    static mysqli_result_property_entries: [mysqli_property_entry; 0];
-    static mysqli_stmt_property_entries: [mysqli_property_entry; 0];
-    static mysqli_driver_property_entries: [mysqli_property_entry; 0];
-    static mysqli_warning_property_entries: [mysqli_property_entry; 0];
-    fn php_clear_warnings(w: *mut MYSQLI_WARNING);
-    fn php_mysqli_report_error(
-        sqlstate: *const ::core::ffi::c_char,
-        errorno: ::core::ffi::c_int,
-        error: *const ::core::ffi::c_char,
-    );
-    fn php_mysqli_report_index(query: *const ::core::ffi::c_char, status: ::core::ffi::c_uint);
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -301,129 +401,6 @@ extern "C" {
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
     static mut zend_ce_aggregate: *mut zend_class_entry;
     fn zend_create_internal_iterator_zval(return_value: *mut zval, obj: *mut zval) -> zend_result;
-    fn zif_mysqli_affected_rows(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_autocommit(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_begin_transaction(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_change_user(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_character_set_name(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_close(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_commit(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_connect(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_connect_errno(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_connect_error(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_data_seek(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_dump_debug_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_debug(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_errno(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_error(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_error_list(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_execute(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_execute_query(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_field(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_fields(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_field_direct(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_lengths(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_all(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_array(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_assoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_object(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_row(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_fetch_column(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_field_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_field_seek(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_field_tell(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_free_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_connection_stats(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_mysqli_get_client_stats(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_charset(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_client_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_client_version(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_links_stats(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_host_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_proto_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_server_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_server_version(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_get_warnings(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_init(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_insert_id(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_kill(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_more_results(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_multi_query(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_next_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_num_fields(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_num_rows(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_options(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_ping(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_poll(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_prepare(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_report(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_query(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_real_connect(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_real_escape_string(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_real_query(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_reap_async_query(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_release_savepoint(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_rollback(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_savepoint(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_select_db(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_set_charset(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_affected_rows(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_attr_get(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_attr_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_bind_param(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_bind_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_close(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_data_seek(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_errno(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_error(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_error_list(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_fetch(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_field_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_free_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_get_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_get_warnings(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_init(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_insert_id(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_more_results(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_next_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_num_rows(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_param_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_prepare(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_reset(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_result_metadata(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_mysqli_stmt_send_long_data(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_mysqli_stmt_store_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stmt_sqlstate(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_sqlstate(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_ssl_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_stat(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_store_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_thread_id(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_thread_safe(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_use_result(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_warning_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mysqli_refresh(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_mysqli___construct(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_mysqli_init(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_mysqli_warning___construct(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_mysqli_warning_next(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zim_mysqli_sql_exception_getSqlState(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
     fn mysqlnd_reverse_api_register_api(apiext: *const MYSQLND_REVERSE_API);
 }
 pub type __uint8_t = u8;
@@ -1629,8 +1606,8 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
-
 #[no_mangle]
+
 pub static mut mysqli_globals: zend_mysqli_globals = _zend_mysqli_globals {
     num_links: 0,
     max_links: 0,
@@ -1962,21 +1939,16 @@ static mut mysqli_warning_properties: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub static mut mysqli_link_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut mysqli_stmt_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut mysqli_result_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut mysqli_driver_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut mysqli_warning_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut mysqli_exception_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut le_pmysqli: ::core::ffi::c_int = 0;
@@ -2005,7 +1977,6 @@ pub unsafe extern "C" fn php_mysqli_dtor(mut res: *mut zend_resource) {
         free(plist as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_le_pmysqli() -> ::core::ffi::c_int {
     return le_pmysqli;
 }
@@ -2344,7 +2315,6 @@ pub unsafe extern "C" fn mysqli_object_get_debug_info(
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mysqli_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -3178,7 +3148,6 @@ pub unsafe extern "C" fn php_mysqli_fetch_into_hash_aux(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqli_fetch_into_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

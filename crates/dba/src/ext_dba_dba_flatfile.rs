@@ -1,12 +1,23 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_dba_libflatfile_flatfile::flatfile_version;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn flatfile_store(
+        dba: *mut flatfile,
+        key_datum: datum,
+        value_datum: datum,
+        mode: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn flatfile_nextkey(dba: *mut flatfile) -> datum;
+    fn flatfile_firstkey(dba: *mut flatfile) -> datum;
+    fn flatfile_fetch(dba: *mut flatfile, key_datum: datum) -> datum;
+    fn flatfile_delete(dba: *mut flatfile, key_datum: datum) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -61,17 +72,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn flatfile_store(
-        dba: *mut flatfile,
-        key_datum: datum,
-        value_datum: datum,
-        mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn flatfile_fetch(dba: *mut flatfile, key_datum: datum) -> datum;
-    fn flatfile_delete(dba: *mut flatfile, key_datum: datum) -> ::core::ffi::c_int;
-    fn flatfile_firstkey(dba: *mut flatfile) -> datum;
-    fn flatfile_nextkey(dba: *mut flatfile) -> datum;
-    fn flatfile_version() -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -333,8 +333,8 @@ use php_zend_helpers::zend_string_falloc;
 use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn dba_open_flatfile(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_dba_libcdb_uint32::uint32_unpack;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -23,7 +24,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn uint32_unpack(in_0: *const ::core::ffi::c_char, out: *mut uint32);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -278,7 +278,6 @@ unsafe fn cdb_match(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdb_hash(
     mut buf: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_uint,
@@ -432,7 +431,6 @@ pub unsafe extern "C" fn cdb_find(
     cdb_findstart(c);
     return cdb_findnext(c, key, len);
 }
-#[no_mangle]
 pub extern "C" fn cdb_version() -> *const ::core::ffi::c_char {
     return b"0.75, $Id: e694d6a6eb12f2bbad27f8ec7ebf3788257532d9 $\0" as *const u8
         as *const ::core::ffi::c_char;

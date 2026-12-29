@@ -1,4 +1,6 @@
+use crate::ext_mysqli_mysqli_exception::php_mysqli_throw_sql_exception;
 extern "C" {
+    static mut mysqli_globals: zend_mysqli_globals;
 
 
     fn zend_parse_parameters(
@@ -6,13 +8,6 @@ extern "C" {
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> zend_result;
-    static mut mysqli_globals: zend_mysqli_globals;
-    fn php_mysqli_throw_sql_exception(
-        sqlstate: *mut ::core::ffi::c_char,
-        errorno: ::core::ffi::c_int,
-        format: *mut ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -176,7 +171,6 @@ pub type zend_mysqli_globals = _zend_mysqli_globals;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const SERVER_QUERY_NO_GOOD_INDEX_USED: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const SERVER_QUERY_NO_INDEX_USED: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zif_mysqli_report(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -194,7 +188,6 @@ pub unsafe extern "C" fn zif_mysqli_report(
     mysqli_globals.report_mode = flags;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqli_report_error(
     mut sqlstate: *const ::core::ffi::c_char,
     mut errorno: ::core::ffi::c_int,
@@ -207,7 +200,6 @@ pub unsafe extern "C" fn php_mysqli_report_error(
         error,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqli_report_index(
     mut query: *const ::core::ffi::c_char,
     mut status: ::core::ffi::c_uint,

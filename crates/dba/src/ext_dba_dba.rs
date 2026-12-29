@@ -10,6 +10,266 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn dba_update_tcadb(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_ndbm(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_lmdb(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_inifile(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_gdbm(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_flatfile(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_dbm(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_db4(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_db1(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_update_cdb(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        val: *mut zend_string,
+        mode: ::core::ffi::c_int,
+    ) -> zend_result;
+    fn dba_sync_tcadb(info: *mut dba_info) -> zend_result;
+    fn dba_sync_ndbm(info: *mut dba_info) -> zend_result;
+    fn dba_sync_lmdb(info: *mut dba_info) -> zend_result;
+    fn dba_sync_inifile(info: *mut dba_info) -> zend_result;
+    fn dba_sync_gdbm(info: *mut dba_info) -> zend_result;
+    fn dba_sync_flatfile(info: *mut dba_info) -> zend_result;
+    fn dba_sync_dbm(info: *mut dba_info) -> zend_result;
+    fn dba_sync_db4(info: *mut dba_info) -> zend_result;
+    fn dba_sync_db1(info: *mut dba_info) -> zend_result;
+    fn dba_sync_cdb(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_tcadb(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_ndbm(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_lmdb(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_inifile(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_gdbm(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_flatfile(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_dbm(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_db4(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_db1(info: *mut dba_info) -> zend_result;
+    fn dba_optimize_cdb(info: *mut dba_info) -> zend_result;
+    fn dba_open_tcadb(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_ndbm(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_lmdb(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_inifile(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_gdbm(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_flatfile(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_dbm(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_db4(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_db1(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_open_cdb(
+        info: *mut dba_info,
+        error: *mut *const ::core::ffi::c_char,
+    ) -> zend_result;
+    fn dba_nextkey_tcadb(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_ndbm(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_lmdb(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_inifile(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_gdbm(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_flatfile(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_dbm(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_db4(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_db1(info: *mut dba_info) -> *mut zend_string;
+    fn dba_nextkey_cdb(info: *mut dba_info) -> *mut zend_string;
+    fn dba_info_tcadb(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_ndbm(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_lmdb(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_inifile(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_gdbm(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_flatfile(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_dbm(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_db4(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_db1(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_info_cdb(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
+    fn dba_firstkey_tcadb(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_ndbm(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_lmdb(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_inifile(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_gdbm(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_flatfile(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_dbm(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_db4(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_db1(info: *mut dba_info) -> *mut zend_string;
+    fn dba_firstkey_cdb(info: *mut dba_info) -> *mut zend_string;
+    fn dba_fetch_tcadb(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_ndbm(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_lmdb(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_inifile(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_gdbm(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_flatfile(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_dbm(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_db4(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_db1(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_fetch_cdb(
+        info: *mut dba_info,
+        key: *mut zend_string,
+        skip: ::core::ffi::c_int,
+    ) -> *mut zend_string;
+    fn dba_exists_tcadb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_ndbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_lmdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_inifile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_gdbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_flatfile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_dbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_db4(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_db1(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_exists_cdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_tcadb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_ndbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_lmdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_inifile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_gdbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_flatfile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_dbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_db4(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_db1(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_delete_cdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
+    fn dba_close_tcadb(info: *mut dba_info);
+    fn dba_close_ndbm(info: *mut dba_info);
+    fn dba_close_lmdb(info: *mut dba_info);
+    fn dba_close_inifile(info: *mut dba_info);
+    fn dba_close_gdbm(info: *mut dba_info);
+    fn dba_close_flatfile(info: *mut dba_info);
+    fn dba_close_dbm(info: *mut dba_info);
+    fn dba_close_db4(info: *mut dba_info);
+    fn dba_close_db1(info: *mut dba_info);
+    fn dba_close_cdb(info: *mut dba_info);
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -290,266 +550,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn dba_nextkey_gdbm(info: *mut dba_info) -> *mut zend_string;
-    fn dba_open_gdbm(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_exists_gdbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_firstkey_gdbm(info: *mut dba_info) -> *mut zend_string;
-    fn dba_optimize_gdbm(info: *mut dba_info) -> zend_result;
-    fn dba_info_gdbm(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_gdbm(info: *mut dba_info) -> zend_result;
-    fn dba_delete_gdbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_update_gdbm(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_fetch_gdbm(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_close_gdbm(info: *mut dba_info);
-    fn dba_info_ndbm(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_ndbm(info: *mut dba_info) -> zend_result;
-    fn dba_optimize_ndbm(info: *mut dba_info) -> zend_result;
-    fn dba_nextkey_ndbm(info: *mut dba_info) -> *mut zend_string;
-    fn dba_firstkey_ndbm(info: *mut dba_info) -> *mut zend_string;
-    fn dba_delete_ndbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_exists_ndbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_update_ndbm(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_fetch_ndbm(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_close_ndbm(info: *mut dba_info);
-    fn dba_open_ndbm(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_info_dbm(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_dbm(info: *mut dba_info) -> zend_result;
-    fn dba_optimize_dbm(info: *mut dba_info) -> zend_result;
-    fn dba_nextkey_dbm(info: *mut dba_info) -> *mut zend_string;
-    fn dba_fetch_dbm(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_update_dbm(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_open_dbm(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_exists_dbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_delete_dbm(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_close_dbm(info: *mut dba_info);
-    fn dba_firstkey_dbm(info: *mut dba_info) -> *mut zend_string;
-    fn dba_nextkey_cdb(info: *mut dba_info) -> *mut zend_string;
-    fn dba_close_cdb(info: *mut dba_info);
-    fn dba_open_cdb(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_delete_cdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_optimize_cdb(info: *mut dba_info) -> zend_result;
-    fn dba_sync_cdb(info: *mut dba_info) -> zend_result;
-    fn dba_info_cdb(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_firstkey_cdb(info: *mut dba_info) -> *mut zend_string;
-    fn dba_exists_cdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_update_cdb(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_fetch_cdb(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_info_db1(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_db1(info: *mut dba_info) -> zend_result;
-    fn dba_optimize_db1(info: *mut dba_info) -> zend_result;
-    fn dba_update_db1(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_exists_db1(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_open_db1(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_close_db1(info: *mut dba_info);
-    fn dba_delete_db1(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_firstkey_db1(info: *mut dba_info) -> *mut zend_string;
-    fn dba_fetch_db1(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_nextkey_db1(info: *mut dba_info) -> *mut zend_string;
-    fn dba_sync_flatfile(info: *mut dba_info) -> zend_result;
-    fn dba_info_flatfile(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_nextkey_flatfile(info: *mut dba_info) -> *mut zend_string;
-    fn dba_firstkey_flatfile(info: *mut dba_info) -> *mut zend_string;
-    fn dba_delete_flatfile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_exists_flatfile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_optimize_flatfile(info: *mut dba_info) -> zend_result;
-    fn dba_fetch_flatfile(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_close_flatfile(info: *mut dba_info);
-    fn dba_update_flatfile(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_open_flatfile(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_open_db4(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_fetch_db4(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_close_db4(info: *mut dba_info);
-    fn dba_info_db4(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_db4(info: *mut dba_info) -> zend_result;
-    fn dba_optimize_db4(info: *mut dba_info) -> zend_result;
-    fn dba_delete_db4(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_nextkey_db4(info: *mut dba_info) -> *mut zend_string;
-    fn dba_firstkey_db4(info: *mut dba_info) -> *mut zend_string;
-    fn dba_exists_db4(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_update_db4(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_update_inifile(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_optimize_inifile(info: *mut dba_info) -> zend_result;
-    fn dba_exists_inifile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_info_inifile(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_inifile(info: *mut dba_info) -> zend_result;
-    fn dba_firstkey_inifile(info: *mut dba_info) -> *mut zend_string;
-    fn dba_nextkey_inifile(info: *mut dba_info) -> *mut zend_string;
-    fn dba_delete_inifile(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_fetch_inifile(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_close_inifile(info: *mut dba_info);
-    fn dba_open_inifile(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_open_tcadb(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn dba_close_tcadb(info: *mut dba_info);
-    fn dba_update_tcadb(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_fetch_tcadb(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_exists_tcadb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_info_tcadb(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_tcadb(info: *mut dba_info) -> zend_result;
-    fn dba_optimize_tcadb(info: *mut dba_info) -> zend_result;
-    fn dba_nextkey_tcadb(info: *mut dba_info) -> *mut zend_string;
-    fn dba_firstkey_tcadb(info: *mut dba_info) -> *mut zend_string;
-    fn dba_delete_tcadb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_update_lmdb(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        val: *mut zend_string,
-        mode: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn dba_info_lmdb(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
-    fn dba_sync_lmdb(info: *mut dba_info) -> zend_result;
-    fn dba_optimize_lmdb(info: *mut dba_info) -> zend_result;
-    fn dba_nextkey_lmdb(info: *mut dba_info) -> *mut zend_string;
-    fn dba_firstkey_lmdb(info: *mut dba_info) -> *mut zend_string;
-    fn dba_delete_lmdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_exists_lmdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_fetch_lmdb(
-        info: *mut dba_info,
-        key: *mut zend_string,
-        skip: ::core::ffi::c_int,
-    ) -> *mut zend_string;
-    fn dba_close_lmdb(info: *mut dba_info);
-    fn dba_open_lmdb(
-        info: *mut dba_info,
-        error: *mut *const ::core::ffi::c_char,
-    ) -> zend_result;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
 }

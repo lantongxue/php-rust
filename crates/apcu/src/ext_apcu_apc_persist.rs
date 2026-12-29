@@ -1,9 +1,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_apcu_apc_cache::php_apc_serializer;
+use crate::ext_apcu_apc_cache::php_apc_unserializer;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn apc_sma_malloc(
+        sma: *mut apc_sma_t,
+        size: size_t,
+        init_callback: apc_sma_malloc_init_f,
+    ) -> *mut ::core::ffi::c_void;
     fn __assert_fail(
         __assertion: *const ::core::ffi::c_char,
         __file: *const ::core::ffi::c_char,
@@ -73,23 +80,6 @@ extern "C" {
         ...
     );
     fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
-    fn php_apc_serializer(
-        buf: *mut *mut ::core::ffi::c_uchar,
-        buf_len: *mut size_t,
-        value: *const zval,
-        config: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn php_apc_unserializer(
-        value: *mut zval,
-        buf: *mut ::core::ffi::c_uchar,
-        buf_len: size_t,
-        config: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn apc_sma_malloc(
-        sma: *mut apc_sma_t,
-        size: size_t,
-        init_callback: apc_sma_malloc_init_f,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -987,7 +977,6 @@ unsafe fn apc_persist_create_entry(
 unsafe extern "C" fn apc_persist_sma_init_entry(mut entry: *mut apc_cache_entry_t) {
     (*entry).ref_count = 1 as zend_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_persist(
     mut sma: *mut apc_sma_t,
     mut serializer: *mut apc_serializer_t,
@@ -1667,7 +1656,6 @@ unsafe fn apc_unpersist_zval_impl(
         _ => return,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_unpersist(
     mut dst: *mut zval,
     mut entry: *const apc_cache_entry_t,

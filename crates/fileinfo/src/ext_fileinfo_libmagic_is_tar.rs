@@ -1,4 +1,9 @@
 extern "C" {
+    fn file_printf(
+        _: *mut magic_set,
+        _: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
@@ -15,11 +20,6 @@ extern "C" {
         __n: size_t,
     ) -> ::core::ffi::c_int;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn file_printf(
-        _: *mut magic_set,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

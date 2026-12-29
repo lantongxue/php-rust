@@ -1058,7 +1058,6 @@ use php_zend_helpers::zval_ptr_dtor_str;
 
 use php_zend_helpers::php_mysqli_fetch_object;
 
-#[no_mangle]
 pub unsafe extern "C" fn php_clear_warnings(mut w: *mut MYSQLI_WARNING) {
     let mut n: *mut MYSQLI_WARNING = ::core::ptr::null_mut::<MYSQLI_WARNING>();
     while php_zend_type_core::ptr_is_present(w.is_null()) {
@@ -1159,7 +1158,6 @@ pub unsafe extern "C" fn php_get_warnings(
     );
     return first;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli_warning_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1291,7 +1289,6 @@ unsafe extern "C" fn mysqli_warning_errno(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli_warning___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1308,7 +1305,6 @@ pub unsafe extern "C" fn zim_mysqli_warning___construct(
         b"Cannot directly construct mysqli_warning\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub static mysqli_warning_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 4]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"message\0" as *const u8 as *const ::core::ffi::c_char,

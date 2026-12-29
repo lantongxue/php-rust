@@ -63,7 +63,6 @@ use php_zend_helpers::zend_string_alloc;
 
 pub const PCRE2_CASELESS: ::core::ffi::c_uint = 0x8 as ::core::ffi::c_uint;
 pub const PCRE2_MULTILINE: ::core::ffi::c_uint = 0x400 as ::core::ffi::c_uint;
-#[no_mangle]
 pub unsafe extern "C" fn convert_libmagic_pattern(
     mut val: *const ::core::ffi::c_char,
     mut len: size_t,

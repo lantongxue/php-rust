@@ -7,6 +7,10 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn dba_info_gdbm(
+        hnd: *const dba_handler,
+        info: *mut dba_info,
+    ) -> *mut ::core::ffi::c_char;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -73,10 +77,6 @@ extern "C" {
     fn firstkey() -> datum;
     fn nextkey(key: datum) -> datum;
     fn dbmclose() -> ::core::ffi::c_int;
-    fn dba_info_gdbm(
-        hnd: *const dba_handler,
-        info: *mut dba_info,
-    ) -> *mut ::core::ffi::c_char;
     fn open(
         __file: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,
@@ -334,8 +334,8 @@ use php_zend_helpers::zend_string_falloc;
 use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn dba_open_dbm(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,

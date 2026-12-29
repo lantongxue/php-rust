@@ -1,12 +1,41 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_dba_libinifile_inifile::inifile_version;
+use crate::ext_dba_libinifile_inifile::inifile_alloc;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn inifile_val_free(val: *mut val_type);
+    fn inifile_replace(
+        dba: *mut inifile,
+        key: *const key_type,
+        val: *const val_type,
+    ) -> ::core::ffi::c_int;
+    fn inifile_nextkey(dba: *mut inifile) -> ::core::ffi::c_int;
+    fn inifile_key_string(key: *const key_type) -> *mut ::core::ffi::c_char;
+    fn inifile_key_split(group_name: *const ::core::ffi::c_char) -> key_type;
+    fn inifile_key_free(key: *mut key_type);
+    fn inifile_free(dba: *mut inifile, persistent: ::core::ffi::c_int);
+    fn inifile_firstkey(dba: *mut inifile) -> ::core::ffi::c_int;
+    fn inifile_fetch(
+        dba: *mut inifile,
+        key: *const key_type,
+        skip: ::core::ffi::c_int,
+    ) -> val_type;
+    fn inifile_delete_ex(
+        dba: *mut inifile,
+        key: *const key_type,
+        found: *mut bool,
+    ) -> ::core::ffi::c_int;
+    fn inifile_append(
+        dba: *mut inifile,
+        key: *const key_type,
+        val: *const val_type,
+    ) -> ::core::ffi::c_int;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -56,39 +85,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn inifile_fetch(
-        dba: *mut inifile,
-        key: *const key_type,
-        skip: ::core::ffi::c_int,
-    ) -> val_type;
-    fn inifile_firstkey(dba: *mut inifile) -> ::core::ffi::c_int;
-    fn inifile_nextkey(dba: *mut inifile) -> ::core::ffi::c_int;
-    fn inifile_delete_ex(
-        dba: *mut inifile,
-        key: *const key_type,
-        found: *mut bool,
-    ) -> ::core::ffi::c_int;
-    fn inifile_replace(
-        dba: *mut inifile,
-        key: *const key_type,
-        val: *const val_type,
-    ) -> ::core::ffi::c_int;
-    fn inifile_append(
-        dba: *mut inifile,
-        key: *const key_type,
-        val: *const val_type,
-    ) -> ::core::ffi::c_int;
-    fn inifile_version() -> *const ::core::ffi::c_char;
-    fn inifile_key_split(group_name: *const ::core::ffi::c_char) -> key_type;
-    fn inifile_key_string(key: *const key_type) -> *mut ::core::ffi::c_char;
-    fn inifile_key_free(key: *mut key_type);
-    fn inifile_val_free(val: *mut val_type);
-    fn inifile_alloc(
-        fp: *mut php_stream,
-        readonly: ::core::ffi::c_int,
-        persistent: ::core::ffi::c_int,
-    ) -> *mut inifile;
-    fn inifile_free(dba: *mut inifile, persistent: ::core::ffi::c_int);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

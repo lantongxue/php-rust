@@ -415,7 +415,6 @@ unsafe fn cdf_getuint32(mut p: *const uint8_t, mut offs: size_t) -> uint32_t {
         rv
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
     return (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2(sv) as ::core::ffi::c_int

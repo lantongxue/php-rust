@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_dblib_pdo_dblib::dblib_globals;
+use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_error_handler;
+use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_err_dtor;
+use crate::ext_pdo_pdo::php_pdo_parse_data_source;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 #[repr(C)]
@@ -9,6 +13,26 @@ pub struct tds_dblib_loginrec {
 }
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
+    fn php_pdo_get_exception() -> *mut zend_class_entry;
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
+    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
+    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
+    fn pdo_dblib_msg_handler(
+        dbproc: *mut DBPROCESS,
+        msgno: DBINT,
+        msgstate: ::core::ffi::c_int,
+        severity: ::core::ffi::c_int,
+        msgtext: *mut ::core::ffi::c_char,
+        srvname: *mut ::core::ffi::c_char,
+        procname: *mut ::core::ffi::c_char,
+        line: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    static dblib_stmt_methods: pdo_stmt_methods;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -73,21 +97,6 @@ extern "C" {
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn php_pdo_parse_data_source(
-        data_source: *const ::core::ffi::c_char,
-        data_source_len: zend_ulong,
-        parsed: *mut pdo_data_src_parser,
-        nparams: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     fn dbcancel(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbcanquery(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbclose(dbproc: *mut DBPROCESS);
@@ -138,27 +147,6 @@ extern "C" {
         which: ::core::ffi::c_int,
     ) -> RETCODE;
     fn dbsetlversion(login: *mut LOGINREC, version: BYTE) -> RETCODE;
-    fn pdo_dblib_error_handler(
-        dbproc: *mut DBPROCESS,
-        severity: ::core::ffi::c_int,
-        dberr: ::core::ffi::c_int,
-        oserr: ::core::ffi::c_int,
-        dberrstr: *mut ::core::ffi::c_char,
-        oserrstr: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn pdo_dblib_msg_handler(
-        dbproc: *mut DBPROCESS,
-        msgno: DBINT,
-        msgstate: ::core::ffi::c_int,
-        severity: ::core::ffi::c_int,
-        msgtext: *mut ::core::ffi::c_char,
-        srvname: *mut ::core::ffi::c_char,
-        procname: *mut ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    static dblib_stmt_methods: pdo_stmt_methods;
-    fn pdo_dblib_err_dtor(err: *mut pdo_dblib_err);
-    static mut dblib_globals: zend_dblib_globals;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

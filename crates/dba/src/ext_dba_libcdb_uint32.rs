@@ -1,5 +1,4 @@
 pub type uint32 = ::core::ffi::c_uint;
-#[no_mangle]
 pub unsafe extern "C" fn uint32_pack(
     mut out: *mut ::core::ffi::c_char,
     mut in_0: uint32,
@@ -11,7 +10,6 @@ pub unsafe extern "C" fn uint32_pack(
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn uint32_unpack(
     mut in_0: *const ::core::ffi::c_char,
     mut out: *mut uint32,

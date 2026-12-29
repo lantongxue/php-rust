@@ -368,7 +368,6 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
 pub const PHP_STREAM_OPTION_TRUNCATE_API: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const PHP_STREAM_TRUNCATE_SUPPORTED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHP_STREAM_OPTION_RETURN_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub extern "C" fn inifile_version() -> *const ::core::ffi::c_char {
     return b"1.0, $Id: 4dc687ea6681ffc42006a5fa64ac97f828c52ce1 $\0" as *const u8
         as *const ::core::ffi::c_char;
@@ -403,7 +402,6 @@ pub unsafe extern "C" fn inifile_line_free(mut ln: *mut line_type) {
     inifile_val_free(&raw mut (*ln).val);
     (*ln).pos = 0 as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn inifile_alloc(
     mut fp: *mut php_stream,
     mut readonly: ::core::ffi::c_int,

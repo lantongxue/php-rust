@@ -1,6 +1,28 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_apcu_apc::apc_find_serializer;
+use crate::ext_apcu_apc_lock::apc_lock_create;
+use crate::ext_apcu_apc_lock::apc_lock_wunlock;
+use crate::ext_apcu_apc_lock::apc_lock_runlock;
+use crate::ext_apcu_apc_lock::apc_lock_wlock;
+use crate::ext_apcu_apc_lock::apc_lock_rlock;
+use crate::ext_apcu_apc_persist::apc_persist;
+use crate::ext_apcu_apc_persist::apc_unpersist;
+use crate::ext_apcu_apc_sma::apc_sma_check_avail;
+use crate::ext_apcu_apc_sma::apc_sma_check_avail_contiguous;
+use crate::ext_apcu_php_apc::apcu_globals;
+use crate::ext_apcu_php_apc::apc_str_mem_size;
+use crate::ext_apcu_php_apc::apc_str_info;
+use crate::ext_apcu_php_apc::apc_str_mtime;
+use crate::ext_apcu_php_apc::apc_str_num_hits;
+use crate::ext_apcu_php_apc::apc_str_ref_count;
+use crate::ext_apcu_php_apc::apc_str_refs;
+use crate::ext_apcu_php_apc::apc_str_ttl;
+use crate::ext_apcu_php_apc::apc_str_creation_time;
+use crate::ext_apcu_php_apc::apc_str_access_time;
+use crate::ext_apcu_php_apc::apc_str_deletion_time;
+use crate::ext_apcu_php_apc::apc_str_hits;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -12,6 +34,18 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn apc_time() -> time_t;
+    fn apc_sma_malloc(
+        sma: *mut apc_sma_t,
+        size: size_t,
+        init_callback: apc_sma_malloc_init_f,
+    ) -> *mut ::core::ffi::c_void;
+    fn apc_sma_free(sma: *mut apc_sma_t, p: *mut ::core::ffi::c_void);
+    fn apc_sma_defrag(
+        sma: *mut apc_sma_t,
+        data: *mut ::core::ffi::c_void,
+        move_0: apc_sma_move_f,
+    );
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -173,49 +207,6 @@ extern "C" {
         __e1: *mut *const dirent,
         __e2: *mut *const dirent,
     ) -> ::core::ffi::c_int;
-    fn apc_find_serializer(name: *const ::core::ffi::c_char) -> *mut apc_serializer_t;
-    fn apc_persist(
-        sma: *mut apc_sma_t,
-        serializer: *mut apc_serializer_t,
-        key: *mut zend_string,
-        val: *const zval,
-    ) -> *mut apc_cache_entry_t;
-    fn apc_unpersist(
-        dst: *mut zval,
-        entry: *const apc_cache_entry_t,
-        serializer: *mut apc_serializer_t,
-    ) -> zend_bool;
-    fn apc_sma_malloc(
-        sma: *mut apc_sma_t,
-        size: size_t,
-        init_callback: apc_sma_malloc_init_f,
-    ) -> *mut ::core::ffi::c_void;
-    fn apc_sma_free(sma: *mut apc_sma_t, p: *mut ::core::ffi::c_void);
-    fn apc_sma_check_avail(sma: *mut apc_sma_t, size: size_t) -> zend_bool;
-    fn apc_sma_check_avail_contiguous(sma: *mut apc_sma_t, size: size_t) -> zend_bool;
-    fn apc_sma_defrag(
-        sma: *mut apc_sma_t,
-        data: *mut ::core::ffi::c_void,
-        move_0: apc_sma_move_f,
-    );
-    fn apc_lock_create(lock: *mut apc_lock_t) -> zend_bool;
-    fn apc_lock_rlock(lock: *mut apc_lock_t) -> zend_bool;
-    fn apc_lock_wlock(lock: *mut apc_lock_t) -> zend_bool;
-    fn apc_lock_runlock(lock: *mut apc_lock_t) -> zend_bool;
-    fn apc_lock_wunlock(lock: *mut apc_lock_t) -> zend_bool;
-    static mut apcu_globals: zend_apcu_globals;
-    static mut apc_str_refs: *mut zend_string;
-    static mut apc_str_mem_size: *mut zend_string;
-    static mut apc_str_ref_count: *mut zend_string;
-    static mut apc_str_access_time: *mut zend_string;
-    static mut apc_str_deletion_time: *mut zend_string;
-    static mut apc_str_creation_time: *mut zend_string;
-    static mut apc_str_mtime: *mut zend_string;
-    static mut apc_str_num_hits: *mut zend_string;
-    static mut apc_str_info: *mut zend_string;
-    static mut apc_str_ttl: *mut zend_string;
-    static mut apc_str_hits: *mut zend_string;
-    fn apc_time() -> time_t;
     static mut basic_globals: php_basic_globals;
     fn php_var_serialize(
         buf: *mut smart_str,
@@ -784,7 +775,6 @@ unsafe fn apc_cache_wlocked_gc(mut cache: *mut apc_cache_t) {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_apc_serializer(
     mut buf: *mut *mut ::core::ffi::c_uchar,
     mut buf_len: *mut size_t,
@@ -821,7 +811,6 @@ pub unsafe extern "C" fn php_apc_serializer(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_apc_unserializer(
     mut value: *mut zval,
     mut buf: *mut ::core::ffi::c_uchar,
@@ -857,7 +846,6 @@ pub unsafe extern "C" fn php_apc_unserializer(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_create(
     mut sma: *mut apc_sma_t,
     mut serializer: *mut apc_serializer_t,
@@ -1140,7 +1128,6 @@ unsafe fn apc_cache_rlocked_find_incref(
     ::core::sync::atomic::AtomicI64::from_ptr(fresh4).fetch_add(fresh5, ::core::sync::atomic::Ordering::SeqCst) + fresh5;
     return entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_store(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
@@ -5419,7 +5406,6 @@ unsafe fn apc_load_data(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_preload(
     mut cache: *mut apc_cache_t,
     mut path: *const ::core::ffi::c_char,
@@ -9589,7 +9575,6 @@ pub unsafe extern "C" fn apc_cache_entry_release(
     let fresh1 = 1 as ::core::ffi::c_int as zend_long;
     ::core::sync::atomic::AtomicI64::from_ptr(fresh0).fetch_sub(fresh1, ::core::sync::atomic::Ordering::SeqCst) - fresh1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_detach(mut cache: *mut apc_cache_t) {
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return;
@@ -9623,7 +9608,6 @@ unsafe fn apc_cache_wlocked_real_expunge(mut cache: *mut apc_cache_t) {
         ::core::mem::size_of::<apc_cache_slam_key_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_clear(mut cache: *mut apc_cache_t) {
     if php_zend_type_core::ptr_is_absent(cache.is_null()) {
         return;
@@ -9638,7 +9622,6 @@ pub unsafe extern "C" fn apc_cache_clear(mut cache: *mut apc_cache_t) {
     (*(*cache).header).nexpunges = 0 as zend_long;
     apc_cache_wunlock(cache);
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_default_expunge(
     mut cache: *mut apc_cache_t,
     mut size: size_t,
@@ -9712,7 +9695,6 @@ pub unsafe extern "C" fn apc_cache_default_expunge(
     apc_cache_wunlock(cache);
     return true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_fetch(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
@@ -9759,7 +9741,6 @@ pub unsafe extern "C" fn apc_cache_fetch(
     }
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_exists(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
@@ -9820,7 +9801,6 @@ pub unsafe extern "C" fn apc_cache_update(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_atomic_update_long(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
@@ -9896,7 +9876,6 @@ pub unsafe extern "C" fn apc_cache_delete(
     apc_cache_wunlock(cache);
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_entry_fetch_zval(
     mut cache: *mut apc_cache_t,
     mut entry: *mut apc_cache_entry_t,
@@ -10001,7 +9980,6 @@ unsafe fn apc_cache_link_info(
     array_add_long(&raw mut link, apc_str_mem_size, (*p).mem_size);
     return link;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_info(
     mut info: *mut zval,
     mut cache: *mut apc_cache_t,
@@ -10207,7 +10185,6 @@ pub unsafe extern "C" fn apc_cache_info(
     }
     return true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_stat(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,
@@ -10305,7 +10282,6 @@ pub unsafe extern "C" fn apc_cache_defense(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_serializer(
     mut cache: *mut apc_cache_t,
     mut name: *const ::core::ffi::c_char,
@@ -10314,7 +10290,6 @@ pub unsafe extern "C" fn apc_cache_serializer(
         (*cache).serializer = apc_find_serializer(name);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_entry(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,

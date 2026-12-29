@@ -1,7 +1,4 @@
 extern "C" {
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn file_printf(
         _: *mut magic_set,
         _: *const ::core::ffi::c_char,
@@ -13,6 +10,9 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     );
+    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
+    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

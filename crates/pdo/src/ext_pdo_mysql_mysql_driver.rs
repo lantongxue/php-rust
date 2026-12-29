@@ -1,4 +1,16 @@
+use crate::ext_pdo_mysql_mysql_sql_parser::pdo_mysql_scanner;
+use crate::ext_pdo_mysql_pdo_mysql::pdo_mysql_globals;
+use crate::ext_pdo_pdo::php_pdo_parse_data_source;
+use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 extern "C" {
+    fn pdo_parse_params(
+        stmt: *mut pdo_stmt_t,
+        inquery: *mut zend_string,
+        outquery: *mut *mut zend_string,
+    ) -> ::core::ffi::c_int;
+    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
+    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
+    static mysql_stmt_methods: pdo_stmt_methods;
 
 
 
@@ -108,24 +120,6 @@ extern "C" {
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_u64_to_str(num: uint64_t) -> *mut zend_string;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_pdo_parse_data_source(
-        data_source: *const ::core::ffi::c_char,
-        data_source_len: zend_ulong,
-        parsed: *mut pdo_data_src_parser,
-        nparams: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn pdo_parse_params(
-        stmt: *mut pdo_stmt_t,
-        inquery: *mut zend_string,
-        outquery: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    fn pdo_throw_exception(
-        driver_errcode: ::core::ffi::c_uint,
-        driver_errmsg: *mut ::core::ffi::c_char,
-        pdo_error: *mut pdo_error_type,
-    );
     fn mysqlnd_connection_init(
         client_flags: size_t,
         persistent: bool,
@@ -145,9 +139,6 @@ extern "C" {
         client_api_flags: ::core::ffi::c_uint,
     ) -> *mut MYSQLND;
     fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
-    static mut pdo_mysql_globals: zend_pdo_mysql_globals;
-    fn pdo_mysql_scanner(s: *mut pdo_scanner_t) -> ::core::ffi::c_int;
-    static mysql_stmt_methods: pdo_stmt_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

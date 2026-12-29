@@ -1,9 +1,43 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_apcu_apc::_apc_register_serializer;
+use crate::ext_apcu_apc::apc_get_serializers;
+use crate::ext_apcu_apc::apc_find_serializer;
+use crate::ext_apcu_apc_cache::php_apc_serializer;
+use crate::ext_apcu_apc_cache::php_apc_unserializer;
+use crate::ext_apcu_apc_cache::apc_cache_create;
+use crate::ext_apcu_apc_cache::apc_cache_store;
+use crate::ext_apcu_apc_cache::apc_cache_preload;
+use crate::ext_apcu_apc_cache::apc_cache_detach;
+use crate::ext_apcu_apc_cache::apc_cache_clear;
+use crate::ext_apcu_apc_cache::apc_cache_default_expunge;
+use crate::ext_apcu_apc_cache::apc_cache_fetch;
+use crate::ext_apcu_apc_cache::apc_cache_exists;
+use crate::ext_apcu_apc_cache::apc_cache_atomic_update_long;
+use crate::ext_apcu_apc_cache::apc_cache_info;
+use crate::ext_apcu_apc_cache::apc_cache_stat;
+use crate::ext_apcu_apc_cache::apc_cache_serializer;
+use crate::ext_apcu_apc_cache::apc_cache_entry;
+use crate::ext_apcu_apc_iterator::apc_iterator_init;
+use crate::ext_apcu_apc_iterator::apc_iterator_shutdown;
+use crate::ext_apcu_apc_iterator::apc_iterator_delete;
+use crate::ext_apcu_apc_lock::apc_lock_init;
+use crate::ext_apcu_apc_lock::apc_lock_cleanup;
+use crate::ext_apcu_apc_mutex::apc_mutex_init;
+use crate::ext_apcu_apc_mutex::apc_mutex_cleanup;
+use crate::ext_apcu_apc_signal::apc_set_signals;
+use crate::ext_apcu_apc_signal::apc_shutdown_signals;
+use crate::ext_apcu_apc_sma::apc_sma_init;
+use crate::ext_apcu_apc_sma::apc_sma_detach;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn apc_time() -> time_t;
+    fn apc_sma_info(sma: *mut apc_sma_t, limited: zend_bool) -> *mut apc_sma_info_t;
+    fn apc_sma_get_avail_mem(sma: *mut apc_sma_t) -> size_t;
+    fn apc_sma_free_info(sma: *mut apc_sma_t, info: *mut apc_sma_info_t);
+    fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
     fn __assert_fail(
         __assertion: *const ::core::ffi::c_char,
         __file: *const ::core::ffi::c_char,
@@ -222,114 +256,12 @@ extern "C" {
         ...
     );
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
-    fn _apc_register_serializer(
-        name: *const ::core::ffi::c_char,
-        serialize: apc_serialize_t,
-        unserialize: apc_unserialize_t,
-        config: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn apc_get_serializers() -> *mut apc_serializer_t;
-    fn apc_find_serializer(name: *const ::core::ffi::c_char) -> *mut apc_serializer_t;
-    fn php_apc_serializer(
-        buf: *mut *mut ::core::ffi::c_uchar,
-        buf_len: *mut size_t,
-        value: *const zval,
-        config: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn php_apc_unserializer(
-        value: *mut zval,
-        buf: *mut ::core::ffi::c_uchar,
-        buf_len: size_t,
-        config: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn apc_lock_init() -> zend_bool;
-    fn apc_lock_cleanup();
-    fn apc_cache_create(
-        sma: *mut apc_sma_t,
-        serializer: *mut apc_serializer_t,
-        size_hint: zend_long,
-        gc_ttl: zend_long,
-        ttl: zend_long,
-        expunge_threshold: ::core::ffi::c_double,
-        defend: zend_bool,
-    ) -> *mut apc_cache_t;
-    fn apc_cache_preload(
-        cache: *mut apc_cache_t,
-        path: *const ::core::ffi::c_char,
-    ) -> zend_bool;
-    fn apc_cache_detach(cache: *mut apc_cache_t);
-    fn apc_cache_clear(cache: *mut apc_cache_t);
-    fn apc_cache_store(
-        cache: *mut apc_cache_t,
-        key: *mut zend_string,
-        val: *const zval,
-        ttl: zend_long,
-        exclusive: zend_bool,
-    ) -> zend_bool;
-    fn apc_cache_atomic_update_long(
-        cache: *mut apc_cache_t,
-        key: *mut zend_string,
-        updater: apc_cache_atomic_updater_t,
-        data: *mut ::core::ffi::c_void,
-        insert_if_not_found: zend_bool,
-        ttl: zend_long,
-    ) -> zend_bool;
-    fn apc_cache_fetch(
-        cache: *mut apc_cache_t,
-        key: *mut zend_string,
-        t: time_t,
-        dst: *mut zval,
-    ) -> zend_bool;
-    fn apc_cache_exists(
-        cache: *mut apc_cache_t,
-        key: *mut zend_string,
-        t: time_t,
-    ) -> zend_bool;
-    fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
-    fn apc_cache_info(
-        info: *mut zval,
-        cache: *mut apc_cache_t,
-        limited: zend_bool,
-    ) -> zend_bool;
-    fn apc_cache_stat(cache: *mut apc_cache_t, key: *mut zend_string, stat: *mut zval);
-    fn apc_cache_serializer(cache: *mut apc_cache_t, name: *const ::core::ffi::c_char);
-    fn apc_cache_default_expunge(cache: *mut apc_cache_t, size: size_t) -> zend_bool;
-    fn apc_cache_entry(
-        cache: *mut apc_cache_t,
-        key: *mut zend_string,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        ttl: zend_long,
-        now: zend_long,
-        return_value: *mut zval,
-    );
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn apc_iterator_init(module_number: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn apc_iterator_shutdown(module_number: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn apc_iterator_delete(key: *mut zval) -> ::core::ffi::c_int;
-    fn apc_mutex_init() -> zend_bool;
-    fn apc_mutex_cleanup();
-    fn apc_time() -> time_t;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn apc_sma_init(
-        sma: *mut apc_sma_t,
-        data: *mut *mut ::core::ffi::c_void,
-        expunge: apc_sma_expunge_f,
-        size: size_t,
-        min_alloc_size: size_t,
-        mask: *mut ::core::ffi::c_char,
-        hugepage_size: zend_long,
-    );
-    fn apc_sma_detach(sma: *mut apc_sma_t);
-    fn apc_sma_info(sma: *mut apc_sma_t, limited: zend_bool) -> *mut apc_sma_info_t;
-    fn apc_sma_free_info(sma: *mut apc_sma_t, info: *mut apc_sma_info_t);
-    fn apc_sma_get_avail_mem(sma: *mut apc_sma_t) -> size_t;
     static mut sapi_module: sapi_module_struct;
-    fn apc_set_signals();
-    fn apc_shutdown_signals();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -747,7 +679,6 @@ use php_zend_helpers::zend_string_release;
 
 use php_zend_helpers::zend_string_release_ex;
 
-#[no_mangle]
 pub static mut apcu_globals: zend_apcu_globals = _zend_apcu_globals {
     enabled: false,
     shm_size: 0,
@@ -781,51 +712,36 @@ pub static mut apc_sma: apc_sma_t = _apc_sma_t {
     max_alloc_size: 0,
     shmaddr: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
 };
-#[no_mangle]
 pub static mut apc_str_key: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_mem_size: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_info: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_mtime: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_num_hits: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_ref_count: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_refs: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_ttl: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_type: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_value: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_user: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_creation_time: *mut zend_string = ::core::ptr::null::<
     zend_string,
 >() as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_access_time: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_deletion_time: *mut zend_string = ::core::ptr::null::<
     zend_string,
 >() as *mut zend_string;
-#[no_mangle]
 pub static mut apc_str_hits: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
 pub unsafe extern "C" fn php_apc_init_globals(mut apcu_globals_0: *mut zend_apcu_globals) {

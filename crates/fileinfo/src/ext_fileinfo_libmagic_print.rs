@@ -1,10 +1,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_fileinfo_libmagic_apprentice::file_nnames;
+use crate::ext_fileinfo_libmagic_apprentice::file_showstr;
+use crate::ext_fileinfo_libmagic_apprentice::file_varint2uintmax_t;
+use crate::ext_fileinfo_libmagic_cdf_time::cdf_timestamp_to_timespec;
+use crate::ext_fileinfo_libmagic_funcs::file_print_guid;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
+    static mut file_names: [*const ::core::ffi::c_char; 0];
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -63,23 +69,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn tzset();
-    fn file_print_guid(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const uint64_t,
-    ) -> ::core::ffi::c_int;
-    fn file_varint2uintmax_t(
-        _: *const ::core::ffi::c_uchar,
-        _: ::core::ffi::c_int,
-        _: *mut size_t,
-    ) -> uintmax_t;
-    fn file_showstr(_: *mut FILE, _: *const ::core::ffi::c_char, _: size_t);
-    static mut file_names: [*const ::core::ffi::c_char; 0];
-    static file_nnames: size_t;
-    fn cdf_timestamp_to_timespec(
-        _: *mut timespec,
-        _: cdf_timestamp_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -594,7 +583,6 @@ unsafe fn file_vmagwarn(
         free(expanded_format as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_magwarn1(
     mut f: *const ::core::ffi::c_char,
     mut args: ...
@@ -627,7 +615,6 @@ pub unsafe extern "C" fn file_fmtvarint(
     );
     return buf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_fmtdatetime(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
@@ -691,7 +678,6 @@ pub unsafe extern "C" fn file_fmtdatetime(
     );
     return buf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_fmtdate(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
@@ -737,7 +723,6 @@ pub unsafe extern "C" fn file_fmtdate(
         return buf
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_fmttime(
     mut buf: *mut ::core::ffi::c_char,
     mut bsize: size_t,
@@ -783,7 +768,6 @@ pub unsafe extern "C" fn file_fmttime(
         return buf
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_fmtnum(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,

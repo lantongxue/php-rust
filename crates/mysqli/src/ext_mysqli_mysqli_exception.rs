@@ -1,4 +1,6 @@
+use crate::ext_mysqli_mysqli::mysqli_exception_class_entry;
 extern "C" {
+    static mut mysqli_globals: zend_mysqli_globals;
 
 
     fn zend_vspprintf(
@@ -39,8 +41,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut mysqli_exception_class_entry: *mut zend_class_entry;
-    static mut mysqli_globals: zend_mysqli_globals;
     fn zend_throw_exception_object(exception: *mut zval);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
@@ -227,7 +227,6 @@ use php_zend_helpers::zval_get_string;
 use php_zend_helpers::zend_string_copy;
 
 pub const MYSQLI_REPORT_STRICT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
     mut sqlstate: *mut ::core::ffi::c_char,
     mut errorno: ::core::ffi::c_int,
@@ -295,7 +294,6 @@ pub unsafe extern "C" fn php_mysqli_throw_sql_exception(
     );
     zend_throw_exception_object(&raw mut sql_ex);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_mysqli_sql_exception_getSqlState(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_err_dtor;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 #[repr(C)]
@@ -9,6 +10,12 @@ pub struct tds_dblib_loginrec {
 }
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -84,12 +91,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
     fn dbcancel(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbcmd(dbproc: *mut DBPROCESS, cmdstring: *const ::core::ffi::c_char) -> RETCODE;
     fn dbcollen(dbproc: *mut DBPROCESS, column: ::core::ffi::c_int) -> DBINT;
@@ -136,7 +137,6 @@ extern "C" {
         srctype: ::core::ffi::c_int,
         desttype: ::core::ffi::c_int,
     ) -> DBBOOL;
-    fn pdo_dblib_err_dtor(err: *mut pdo_dblib_err);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,9 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_apcu_apc_sma::apc_sma_detach;
+use crate::ext_apcu_php_apc::apcu_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    static mut apc_user_cache: *mut _apc_cache_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn getpid() -> __pid_t;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
@@ -61,9 +64,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut apcu_globals: zend_apcu_globals;
-    static mut apc_user_cache: *mut _apc_cache_t;
-    fn apc_sma_detach(sma: *mut apc_sma_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -568,7 +568,6 @@ unsafe fn apc_register_signal(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_set_signals() {
     if apc_signal_info.installed == 0 as ::core::ffi::c_int {
         if apcu_globals.coredump_unmap {
@@ -652,7 +651,6 @@ pub unsafe extern "C" fn apc_set_signals() {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_shutdown_signals() {
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if apc_signal_info.installed > 0 as ::core::ffi::c_int {

@@ -7,6 +7,22 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
+    fn php_firebird_set_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        state: *const ::core::ffi::c_char,
+        state_len: size_t,
+        msg: *const ::core::ffi::c_char,
+        msg_len: size_t,
+    );
+    fn php_firebird_commit_transaction(dbh: *mut pdo_dbh_t, retain: bool) -> bool;
+    fn pdo_raise_impl_error(
+        dbh: *mut pdo_dbh_t,
+        stmt: *mut pdo_stmt_t,
+        sqlstate: *mut ::core::ffi::c_char,
+        supp: *const ::core::ffi::c_char,
+    );
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -165,13 +181,6 @@ extern "C" {
         maxlen: size_t,
         persistent: bool,
     ) -> *mut zend_string;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
-    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn isc_blob_info(
         _: *mut ISC_STATUS,
         _: *mut isc_blob_handle,
@@ -252,15 +261,6 @@ extern "C" {
         _: *const ISC_SCHAR,
     ) -> ISC_STATUS;
     fn isc_vax_integer(_: *const ISC_SCHAR, _: ::core::ffi::c_short) -> ISC_LONG;
-    fn php_firebird_set_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        state: *const ::core::ffi::c_char,
-        state_len: size_t,
-        msg: *const ::core::ffi::c_char,
-        msg_len: size_t,
-    );
-    fn php_firebird_commit_transaction(dbh: *mut pdo_dbh_t, retain: bool) -> bool;
     fn strftime(
         __s: *mut ::core::ffi::c_char,
         __maxsize: size_t,

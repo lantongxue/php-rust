@@ -1,4 +1,5 @@
 extern "C" {
+    fn file_oomem(_: *mut magic_set, _: size_t);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
@@ -34,7 +35,6 @@ extern "C" {
     fn _emalloc_24() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn file_oomem(_: *mut magic_set, _: size_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -914,7 +914,6 @@ static mut accept_ranges: [accept_range; 16] = [
     accept_range { lo: 0, hi: 0 },
     accept_range { lo: 0, hi: 0 },
 ];
-#[no_mangle]
 pub unsafe extern "C" fn file_looks_utf8(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,

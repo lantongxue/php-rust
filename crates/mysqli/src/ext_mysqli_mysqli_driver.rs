@@ -1,4 +1,5 @@
 extern "C" {
+    static mut mysqli_globals: zend_mysqli_globals;
 
 
     fn memcpy(
@@ -45,7 +46,6 @@ extern "C" {
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
     fn mysqlnd_get_client_version() -> ::core::ffi::c_ulong;
-    static mut mysqli_globals: zend_mysqli_globals;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -287,7 +287,6 @@ unsafe extern "C" fn driver_driver_version_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub static mysqli_driver_property_entries: php_zend_helpers::SyncStatic<[mysqli_property_entry; 5]> = php_zend_helpers::SyncStatic([
         _mysqli_property_entry {
             pname: b"client_info\0" as *const u8 as *const ::core::ffi::c_char,

@@ -1,4 +1,9 @@
 extern "C" {
+    fn php_mysqli_fetch_into_hash_aux(
+        return_value: *mut zval,
+        result: *mut MYSQLND_RES,
+        fetchtype: zend_long,
+    );
 
 
 
@@ -29,11 +34,6 @@ extern "C" {
     fn zend_iterator_init(iter: *mut zend_object_iterator);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_mysqli_fetch_into_hash_aux(
-        return_value: *mut zval,
-        result: *mut MYSQLND_RES,
-        fetchtype: zend_long,
-    );
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -999,7 +999,6 @@ use php_zend_helpers::zval_addref_p;
 
 use php_zend_helpers::php_mysqli_fetch_object;
 
-#[no_mangle]
 pub unsafe extern "C" fn php_mysqli_result_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,

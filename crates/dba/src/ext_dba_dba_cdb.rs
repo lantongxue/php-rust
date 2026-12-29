@@ -1,12 +1,42 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_dba_libcdb_cdb::cdb_version;
+use crate::ext_dba_libcdb_cdb_make::cdb_make_version;
+use crate::ext_dba_libcdb_uint32::uint32_unpack;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn cdb_read(
+        _: *mut cdb,
+        _: *mut ::core::ffi::c_char,
+        _: ::core::ffi::c_uint,
+        _: uint32,
+    ) -> ::core::ffi::c_int;
+    fn cdb_make_start(_: *mut cdb_make, _: *mut php_stream) -> ::core::ffi::c_int;
+    fn cdb_make_finish(_: *mut cdb_make) -> ::core::ffi::c_int;
+    fn cdb_make_add(
+        _: *mut cdb_make,
+        _: *mut ::core::ffi::c_char,
+        _: ::core::ffi::c_uint,
+        _: *mut ::core::ffi::c_char,
+        _: ::core::ffi::c_uint,
+    ) -> ::core::ffi::c_int;
+    fn cdb_init(_: *mut cdb, fp: *mut php_stream);
+    fn cdb_free(_: *mut cdb);
+    fn cdb_findnext(
+        _: *mut cdb,
+        _: *mut ::core::ffi::c_char,
+        _: ::core::ffi::c_uint,
+    ) -> ::core::ffi::c_int;
+    fn cdb_find(
+        _: *mut cdb,
+        _: *mut ::core::ffi::c_char,
+        _: ::core::ffi::c_uint,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -65,36 +95,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn uint32_unpack(in_0: *const ::core::ffi::c_char, out: *mut uint32);
-    fn cdb_free(_: *mut cdb);
-    fn cdb_init(_: *mut cdb, fp: *mut php_stream);
-    fn cdb_read(
-        _: *mut cdb,
-        _: *mut ::core::ffi::c_char,
-        _: ::core::ffi::c_uint,
-        _: uint32,
-    ) -> ::core::ffi::c_int;
-    fn cdb_findnext(
-        _: *mut cdb,
-        _: *mut ::core::ffi::c_char,
-        _: ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_int;
-    fn cdb_find(
-        _: *mut cdb,
-        _: *mut ::core::ffi::c_char,
-        _: ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_int;
-    fn cdb_version() -> *const ::core::ffi::c_char;
-    fn cdb_make_start(_: *mut cdb_make, _: *mut php_stream) -> ::core::ffi::c_int;
-    fn cdb_make_add(
-        _: *mut cdb_make,
-        _: *mut ::core::ffi::c_char,
-        _: ::core::ffi::c_uint,
-        _: *mut ::core::ffi::c_char,
-        _: ::core::ffi::c_uint,
-    ) -> ::core::ffi::c_int;
-    fn cdb_make_finish(_: *mut cdb_make) -> ::core::ffi::c_int;
-    fn cdb_make_version() -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -398,8 +398,8 @@ use php_zend_helpers::zend_string_falloc;
 use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_release_ex;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn dba_open_cdb(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,

@@ -1,4 +1,42 @@
 extern "C" {
+    fn file_softmagic(
+        _: *mut magic_set,
+        _: *const buffer,
+        _: *mut uint16_t,
+        _: *mut uint16_t,
+        _: ::core::ffi::c_int,
+        _: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn file_separator(_: *mut magic_set) -> ::core::ffi::c_int;
+    fn file_replace(
+        _: *mut magic_set,
+        _: *const ::core::ffi::c_char,
+        _: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn file_printf(
+        _: *mut magic_set,
+        _: *const ::core::ffi::c_char,
+        ...
+    ) -> ::core::ffi::c_int;
+    fn file_printedlen(_: *const magic_set) -> size_t;
+    fn file_oomem(_: *mut magic_set, _: size_t);
+    fn file_encoding(
+        _: *mut magic_set,
+        _: *const buffer,
+        _: *mut *mut file_unichar_t,
+        _: *mut size_t,
+        _: *mut *const ::core::ffi::c_char,
+        _: *mut *const ::core::ffi::c_char,
+        _: *mut *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn buffer_init(
+        _: *mut buffer,
+        _: ::core::ffi::c_int,
+        _: *const zend_stat_t,
+        _: *const ::core::ffi::c_void,
+        _: size_t,
+    );
+    fn buffer_fini(_: *mut buffer);
     fn strcmp(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -37,44 +75,6 @@ extern "C" {
     fn _emalloc_24() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn file_separator(_: *mut magic_set) -> ::core::ffi::c_int;
-    fn file_printedlen(_: *const magic_set) -> size_t;
-    fn file_replace(
-        _: *mut magic_set,
-        _: *const ::core::ffi::c_char,
-        _: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn file_printf(
-        _: *mut magic_set,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn file_encoding(
-        _: *mut magic_set,
-        _: *const buffer,
-        _: *mut *mut file_unichar_t,
-        _: *mut size_t,
-        _: *mut *const ::core::ffi::c_char,
-        _: *mut *const ::core::ffi::c_char,
-        _: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn file_softmagic(
-        _: *mut magic_set,
-        _: *const buffer,
-        _: *mut uint16_t,
-        _: *mut uint16_t,
-        _: ::core::ffi::c_int,
-        _: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn file_oomem(_: *mut magic_set, _: size_t);
-    fn buffer_init(
-        _: *mut buffer,
-        _: ::core::ffi::c_int,
-        _: *const zend_stat_t,
-        _: *const ::core::ffi::c_void,
-        _: size_t,
-    );
-    fn buffer_fini(_: *mut buffer);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -5,6 +5,16 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
+    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
+    fn php_pdo_register_driver_specific_ce(
+        driver: *const pdo_driver_t,
+        ce: *mut zend_class_entry,
+    ) -> zend_result;
+    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
+    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
+    static pdo_dblib_driver: pdo_driver_t;
+    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
+    static mut pdo_dbh_ce: *mut zend_class_entry;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -52,21 +62,11 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut pdo_dbh_ce: *mut zend_class_entry;
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
-    fn php_pdo_unregister_driver(driver: *const pdo_driver_t);
-    fn php_pdo_register_driver_specific_ce(
-        driver: *const pdo_driver_t,
-        ce: *mut zend_class_entry,
-    ) -> zend_result;
-    fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     fn dberrhandle(handler: EHANDLEFUNC) -> EHANDLEFUNC;
     fn dbexit();
     fn dbgetuserdata(dbproc: *mut DBPROCESS) -> *mut BYTE;
     fn dbinit() -> RETCODE;
     fn dbmsghandle(handler: MHANDLEFUNC) -> MHANDLEFUNC;
-    static pdo_dblib_driver: pdo_driver_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -629,7 +629,6 @@ use php_zend_helpers::zend_add_class_constant_attribute;
 
 use php_zend_helpers::pdo_declare_deprecated_class_constant_long;
 
-#[no_mangle]
 pub static mut dblib_globals: zend_dblib_globals = _zend_dblib_globals {
     err: pdo_dblib_err {
         severity: 0,
@@ -707,7 +706,6 @@ pub static mut pdo_dblib_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn pdo_dblib_error_handler(
     mut dbproc: *mut DBPROCESS,
     mut severity: ::core::ffi::c_int,
@@ -788,7 +786,6 @@ pub unsafe extern "C" fn pdo_dblib_msg_handler(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn pdo_dblib_err_dtor(mut err: *mut pdo_dblib_err) {
     if php_zend_type_core::ptr_is_absent(err.is_null()) {
         return;

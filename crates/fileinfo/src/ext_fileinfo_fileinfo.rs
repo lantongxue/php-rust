@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_fileinfo_libmagic_magic::magic_version;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -15,6 +16,19 @@ pub struct magic_set {
     _private: [u8; 0],
 }
 extern "C" {
+    fn magic_stream(_: magic_t, _: *mut php_stream) -> *const ::core::ffi::c_char;
+    fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn magic_open(_: ::core::ffi::c_int) -> magic_t;
+    fn magic_load(_: magic_t, _: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
+    fn magic_getflags(_: magic_t) -> ::core::ffi::c_int;
+    fn magic_error(_: magic_t) -> *const ::core::ffi::c_char;
+    fn magic_errno(_: magic_t) -> ::core::ffi::c_int;
+    fn magic_close(_: magic_t);
+    fn magic_buffer(
+        _: magic_t,
+        _: *const ::core::ffi::c_void,
+        _: size_t,
+    ) -> *const ::core::ffi::c_char;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -179,20 +193,6 @@ extern "C" {
         use_realpath: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn magic_open(_: ::core::ffi::c_int) -> magic_t;
-    fn magic_close(_: magic_t);
-    fn magic_stream(_: magic_t, _: *mut php_stream) -> *const ::core::ffi::c_char;
-    fn magic_buffer(
-        _: magic_t,
-        _: *const ::core::ffi::c_void,
-        _: size_t,
-    ) -> *const ::core::ffi::c_char;
-    fn magic_error(_: magic_t) -> *const ::core::ffi::c_char;
-    fn magic_getflags(_: magic_t) -> ::core::ffi::c_int;
-    fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn magic_version() -> ::core::ffi::c_int;
-    fn magic_load(_: magic_t, _: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn magic_errno(_: magic_t) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,

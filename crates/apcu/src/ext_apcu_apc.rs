@@ -227,7 +227,6 @@ pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-#[no_mangle]
 pub unsafe extern "C" fn apc_flip_hash(mut hash: *mut HashTable) -> *mut HashTable {
     let mut data: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -456,7 +455,6 @@ static mut apc_serializers: [apc_serializer_t; 16] = [
         config: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
     },
 ];
-#[no_mangle]
 pub unsafe extern "C" fn _apc_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut serialize: apc_serialize_t,
@@ -487,12 +485,10 @@ pub unsafe extern "C" fn _apc_register_serializer(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_get_serializers() -> *mut apc_serializer_t {
     return (&raw mut apc_serializers as *mut apc_serializer_t)
         .offset(0 as ::core::ffi::c_int as isize) as *mut apc_serializer_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_find_serializer(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut apc_serializer_t {

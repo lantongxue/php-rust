@@ -1,6 +1,23 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_apcu_apc::apc_flip_hash;
+use crate::ext_apcu_apc_cache::apc_cache_entry_fetch_zval;
+use crate::ext_apcu_apc_lock::apc_lock_runlock;
+use crate::ext_apcu_apc_lock::apc_lock_rlock;
+use crate::ext_apcu_php_apc::apcu_globals;
+use crate::ext_apcu_php_apc::apc_str_key;
+use crate::ext_apcu_php_apc::apc_str_mem_size;
+use crate::ext_apcu_php_apc::apc_str_mtime;
+use crate::ext_apcu_php_apc::apc_str_num_hits;
+use crate::ext_apcu_php_apc::apc_str_ref_count;
+use crate::ext_apcu_php_apc::apc_str_ttl;
+use crate::ext_apcu_php_apc::apc_str_type;
+use crate::ext_apcu_php_apc::apc_str_value;
+use crate::ext_apcu_php_apc::apc_str_user;
+use crate::ext_apcu_php_apc::apc_str_creation_time;
+use crate::ext_apcu_php_apc::apc_str_access_time;
+use crate::ext_apcu_php_apc::apc_str_deletion_time;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -16,6 +33,17 @@ pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    static mut apc_user_cache: *mut _apc_cache_t;
+    fn apc_time() -> time_t;
+    fn apc_stack_size(stack: *mut apc_stack_t) -> ::core::ffi::c_int;
+    fn apc_stack_push(stack: *mut apc_stack_t, item: *mut ::core::ffi::c_void);
+    fn apc_stack_pop(stack: *mut apc_stack_t) -> *mut ::core::ffi::c_void;
+    fn apc_stack_get(stack: *mut apc_stack_t, n: size_t) -> *mut ::core::ffi::c_void;
+    fn apc_stack_destroy(stack: *mut apc_stack_t);
+    fn apc_stack_create(size_hint: size_t) -> *mut apc_stack_t;
+    fn apc_cache_entry_release(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
+    fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
+    fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -141,25 +169,6 @@ extern "C" {
         ...
     );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn apc_flip_hash(hash: *mut HashTable) -> *mut HashTable;
-    static mut apcu_globals: zend_apcu_globals;
-    static mut apc_user_cache: *mut _apc_cache_t;
-    fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
-    fn apc_cache_entry_fetch_zval(
-        cache: *mut apc_cache_t,
-        entry: *mut apc_cache_entry_t,
-        dst: *mut zval,
-    ) -> zend_bool;
-    fn apc_cache_entry_release(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
-    fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
-    fn apc_lock_rlock(lock: *mut apc_lock_t) -> zend_bool;
-    fn apc_lock_runlock(lock: *mut apc_lock_t) -> zend_bool;
-    fn apc_stack_create(size_hint: size_t) -> *mut apc_stack_t;
-    fn apc_stack_destroy(stack: *mut apc_stack_t);
-    fn apc_stack_push(stack: *mut apc_stack_t, item: *mut ::core::ffi::c_void);
-    fn apc_stack_pop(stack: *mut apc_stack_t) -> *mut ::core::ffi::c_void;
-    fn apc_stack_get(stack: *mut apc_stack_t, n: size_t) -> *mut ::core::ffi::c_void;
-    fn apc_stack_size(stack: *mut apc_stack_t) -> ::core::ffi::c_int;
     #[link_name = "pcre2_match_data_create_from_pattern_8"]
     fn php_pcre2_match_data_create_from_pattern(
         _: *const pcre2_code_8,
@@ -182,19 +191,6 @@ extern "C" {
     fn php_pcre_gctx() -> *mut pcre2_general_context_8;
     fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
     static mut zend_ce_iterator: *mut zend_class_entry;
-    fn apc_time() -> time_t;
-    static mut apc_str_num_hits: *mut zend_string;
-    static mut apc_str_type: *mut zend_string;
-    static mut apc_str_access_time: *mut zend_string;
-    static mut apc_str_ref_count: *mut zend_string;
-    static mut apc_str_user: *mut zend_string;
-    static mut apc_str_key: *mut zend_string;
-    static mut apc_str_mtime: *mut zend_string;
-    static mut apc_str_mem_size: *mut zend_string;
-    static mut apc_str_value: *mut zend_string;
-    static mut apc_str_ttl: *mut zend_string;
-    static mut apc_str_creation_time: *mut zend_string;
-    static mut apc_str_deletion_time: *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1912,7 +1908,6 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalCount(
     (*__z).value.lval = (*iterator).count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_iterator_init(
     mut module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -2205,13 +2200,11 @@ pub unsafe extern "C" fn apc_iterator_init(
         as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub extern "C" fn apc_iterator_shutdown(
     mut module_number: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_iterator_delete(mut zobj: *mut zval) -> ::core::ffi::c_int {
     let mut iterator: *mut apc_iterator_t = ::core::ptr::null_mut::<apc_iterator_t>();
     let mut ce: *mut zend_class_entry = (*(*zobj).value.obj).ce as *mut zend_class_entry;

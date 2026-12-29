@@ -1,6 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_fileinfo_libmagic_encoding::file_looks_utf8;
+use crate::ext_fileinfo_libmagic_funcs::file_badread;
+use crate::ext_fileinfo_libmagic_funcs::file_check_mem;
+use crate::ext_fileinfo_libmagic_funcs::file_parse_guid;
+use crate::ext_fileinfo_libmagic_print::file_magwarn1;
+use crate::ext_fileinfo_php_libmagic::convert_libmagic_pattern;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -8,6 +14,25 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn file_reset(_: *mut magic_set, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
+    fn file_printable(
+        _: *mut magic_set,
+        _: *mut ::core::ffi::c_char,
+        _: size_t,
+        _: *const ::core::ffi::c_char,
+        _: size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn file_oomem(_: *mut magic_set, _: size_t);
+    fn file_mdump(_: *mut magic);
+    fn file_magwarn(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
+    fn file_magerror(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
+    fn file_error(
+        _: *mut magic_set,
+        _: ::core::ffi::c_int,
+        _: *const ::core::ffi::c_char,
+        ...
+    );
     fn strtod(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -195,43 +220,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn convert_libmagic_pattern(
-        val: *const ::core::ffi::c_char,
-        len: size_t,
-        options: uint32_t,
-    ) -> *mut zend_string;
-    fn file_parse_guid(
-        _: *const ::core::ffi::c_char,
-        _: *mut uint64_t,
-    ) -> ::core::ffi::c_int;
-    fn file_reset(_: *mut magic_set, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn file_badread(_: *mut magic_set);
-    fn file_oomem(_: *mut magic_set, _: size_t);
-    fn file_error(
-        _: *mut magic_set,
-        _: ::core::ffi::c_int,
-        _: *const ::core::ffi::c_char,
-        ...
-    );
-    fn file_magerror(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
-    fn file_magwarn(_: *mut magic_set, _: *const ::core::ffi::c_char, ...);
-    fn file_magwarn1(_: *const ::core::ffi::c_char, ...);
-    fn file_mdump(_: *mut magic);
-    fn file_check_mem(_: *mut magic_set, _: ::core::ffi::c_uint) -> ::core::ffi::c_int;
-    fn file_looks_utf8(
-        _: *const ::core::ffi::c_uchar,
-        _: size_t,
-        _: *mut file_unichar_t,
-        _: *mut size_t,
-    ) -> ::core::ffi::c_int;
-    fn file_printable(
-        _: *mut magic_set,
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        _: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -722,7 +710,6 @@ static file_nformats: size_t = FILE_NAMES_SIZE as size_t;
 pub static mut file_names: [*const ::core::ffi::c_char; 60] = [::core::ptr::null::<
     ::core::ffi::c_char,
 >(); 60];
-#[no_mangle]
 pub static file_nnames: size_t = FILE_NAMES_SIZE as size_t;
 static magicsize: size_t = ::core::mem::size_of::<magic>() as size_t;
 static usg_hdr: [::core::ffi::c_char; 40] = { const __S: &[u8; 40] = b"cont\toffset\ttype\topcode\tmask\tvalue\tdesc\0"; let mut __a = [0 as ::core::ffi::c_char; 40]; let mut __i = 0usize; while __i < 40 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
@@ -2009,7 +1996,6 @@ unsafe fn apprentice_magic_strength_1(mut m: *const magic) -> ssize_t {
     return val;
 }
 pub const MULT: ::core::ffi::c_uint = 10 as ::core::ffi::c_uint;
-#[no_mangle]
 pub unsafe extern "C" fn file_magic_strength(
     mut m: *const magic,
     mut nmagic: size_t,
@@ -5333,7 +5319,6 @@ unsafe fn hextoint(mut c: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_showstr(
     mut fp: *mut FILE,
     mut s: *const ::core::ffi::c_char,
@@ -6196,7 +6181,6 @@ unsafe fn byteswap(mut magic: *mut magic, mut nmagic: uint32_t) {
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole2 as swap2;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole4 as swap4;
 use crate::ext_fileinfo_libmagic_cdf::_cdf_tole8 as swap8;
-#[no_mangle]
 pub unsafe extern "C" fn file_varint2uintmax_t(
     mut us: *const ::core::ffi::c_uchar,
     mut t: ::core::ffi::c_int,
@@ -6265,7 +6249,6 @@ unsafe fn bs1(mut m: *mut magic) {
         (*m)._u._mask = swap8((*m)._u._mask);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_pstring_length_size(
     mut ms: *mut magic_set,
     mut m: *const magic,
@@ -6286,7 +6269,6 @@ pub unsafe extern "C" fn file_pstring_length_size(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_pstring_get_length(
     mut ms: *mut magic_set,
     mut m_0: *const magic,
@@ -6349,7 +6331,6 @@ pub unsafe extern "C" fn file_pstring_get_length(
     }
     return len_0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_magicfind(
     mut ms: *mut magic_set,
     mut name: *const ::core::ffi::c_char,

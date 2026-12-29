@@ -1,4 +1,13 @@
+use crate::ext_apcu_apc_mmap::apc_unmap;
 extern "C" {
+    fn apc_mutex_unlock(lock: *mut apc_mutex_t) -> zend_bool;
+    fn apc_mutex_lock(lock: *mut apc_mutex_t) -> zend_bool;
+    fn apc_mutex_create(lock: *mut apc_mutex_t) -> zend_bool;
+    fn apc_mmap(
+        file_mask: *mut ::core::ffi::c_char,
+        size: size_t,
+        hugepage_size: zend_long,
+    ) -> *mut ::core::ffi::c_void;
     fn __assert_fail(
         __assertion: *const ::core::ffi::c_char,
         __file: *const ::core::ffi::c_char,
@@ -50,15 +59,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn apc_mutex_create(lock: *mut apc_mutex_t) -> zend_bool;
-    fn apc_mutex_lock(lock: *mut apc_mutex_t) -> zend_bool;
-    fn apc_mutex_unlock(lock: *mut apc_mutex_t) -> zend_bool;
-    fn apc_mmap(
-        file_mask: *mut ::core::ffi::c_char,
-        size: size_t,
-        hugepage_size: zend_long,
-    ) -> *mut ::core::ffi::c_void;
-    fn apc_unmap(shmaddr: *mut ::core::ffi::c_void, size: size_t);
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -339,7 +339,6 @@ unsafe fn sma_deallocate(
     link_free_block_at_start(smaheader, cur);
     return size;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_sma_init(
     mut sma: *mut apc_sma_t,
     mut data: *mut *mut ::core::ffi::c_void,
@@ -441,7 +440,6 @@ pub unsafe extern "C" fn apc_sma_init(
         as size_t;
     (*last).prev_size = (*empty).size;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_sma_detach(mut sma: *mut apc_sma_t) {
     '_c2rust_label: {
         if (*sma).initialized {} else {
@@ -769,7 +767,6 @@ pub unsafe extern "C" fn apc_sma_free_info(
 pub unsafe extern "C" fn apc_sma_get_avail_mem(mut sma: *mut apc_sma_t) -> size_t {
     return (*((*sma).shmaddr as *mut sma_header_t)).avail;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_sma_check_avail(
     mut sma: *mut apc_sma_t,
     mut size: size_t,
@@ -785,7 +782,6 @@ pub unsafe extern "C" fn apc_sma_check_avail(
             .wrapping_add(ZEND_MM_ALIGNMENT)
             .wrapping_sub(1 as size_t) & ZEND_MM_ALIGNMENT_MASK;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_sma_check_avail_contiguous(
     mut sma: *mut apc_sma_t,
     mut size: size_t,

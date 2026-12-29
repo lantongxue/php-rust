@@ -980,7 +980,6 @@ pub unsafe extern "C" fn flatfile_nextkey(mut dba: *mut flatfile) -> datum {
     res.dsize = 0 as size_t;
     return res;
 }
-#[no_mangle]
 pub extern "C" fn flatfile_version() -> *const ::core::ffi::c_char {
     return b"1.0, $Id: a68fed7e38c4318d938b19f5644d9962fe0beb49 $\0" as *const u8
         as *const ::core::ffi::c_char;
