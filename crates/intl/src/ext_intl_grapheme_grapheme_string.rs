@@ -937,7 +937,7 @@ pub unsafe extern "C" fn zif_grapheme_extract(
             return;
         }
     }
-    if !(0..=2).contains(&extract_type) {
+    if !crate::intl_core::grapheme_extract_type_valid(extract_type) {
         zend_argument_value_error(
             3,
             b"must be one of GRAPHEME_EXTR_COUNT, GRAPHEME_EXTR_MAXBYTES, or GRAPHEME_EXTR_MAXCHARS\0"
@@ -954,7 +954,7 @@ pub unsafe extern "C" fn zif_grapheme_extract(
         retval_bool(return_value, false);
         return;
     }
-    if php_zend_type_core::value_is_negative(size) {
+    if !crate::intl_core::grapheme_size_valid(size) {
         zend_argument_value_error(
             2,
             b"must be greater than or equal to 0\0".as_ptr()
@@ -1060,7 +1060,7 @@ pub unsafe extern "C" fn zif_grapheme_str_split(
     {
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(split_len) || split_len > (u32::MAX / 4) as i64 {
+    if !crate::intl_core::grapheme_split_cost_valid(split_len) {
         zend_argument_value_error(
             2,
             b"must be greater than 0 and less than or equal to %d\0".as_ptr()
@@ -1157,7 +1157,7 @@ pub unsafe extern "C" fn zif_grapheme_levenshtein(
         return;
     }
     for (arg, cost) in [(3u32, cost_ins), (4, cost_rep), (5, cost_del)] {
-        if php_zend_type_core::value_is_nonpositive(cost) || cost > (u32::MAX / 4) as i64 {
+        if !crate::intl_core::grapheme_split_cost_valid(cost) {
             zend_argument_value_error(
                 arg,
                 b"must be greater than 0 and less than or equal to %d\0".as_ptr()

@@ -60,6 +60,15 @@ pub fn int32_arg_valid(v: i64) -> bool {
     (i32::MIN as i64..=i32::MAX as i64).contains(&v)
 }
 
+
+/// grapheme_extract $type: GRAPHEME_EXTR_COUNT/MAXBYTES/MAXCHARS.
+pub fn grapheme_extract_type_valid(t: i64) -> bool { (0..=2).contains(&t) }
+/// grapheme_extract $size must be non-negative.
+pub fn grapheme_size_valid(size: i64) -> bool { size >= 0 }
+/// grapheme_str_split length and grapheme_levenshtein costs:
+/// 1..=UINT32_MAX/4 (allocation headroom upstream).
+pub fn grapheme_split_cost_valid(v: i64) -> bool { (1..=(u32::MAX/4) as i64).contains(&v) }
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -94,5 +103,10 @@ mod tests {
         assert_eq!(transliterate_range_error(3, 2), 3);
         assert!(int32_arg_valid(-2147483648) && int32_arg_valid(2147483647));
         assert!(!int32_arg_valid(-2147483649) && !int32_arg_valid(2147483648));
+        assert!(grapheme_extract_type_valid(0) && grapheme_extract_type_valid(2));
+        assert!(!grapheme_extract_type_valid(-1) && !grapheme_extract_type_valid(3));
+        assert!(grapheme_size_valid(0) && !grapheme_size_valid(-1));
+        assert!(grapheme_split_cost_valid(1) && grapheme_split_cost_valid(1073741823));
+        assert!(!grapheme_split_cost_valid(0) && !grapheme_split_cost_valid(1073741824));
     }
 }
