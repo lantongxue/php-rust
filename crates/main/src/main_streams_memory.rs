@@ -766,7 +766,7 @@ unsafe extern "C" fn php_stream_memory_set_option(
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
 #[no_mangle]
-pub static mut php_stream_memory_ops: php_stream_ops = {
+pub static php_stream_memory_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_stream_memory_write
@@ -801,7 +801,7 @@ pub static mut php_stream_memory_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn php_stream_mode_from_str(
     mut mode: *const ::core::ffi::c_char,
@@ -904,7 +904,7 @@ pub unsafe extern "C" fn _php_stream_memory_create(
     (*self_0).fpos = 0 as size_t;
     (*self_0).mode = mode;
     stream = _php_stream_alloc(
-        &raw const php_stream_memory_ops,
+        &raw const php_stream_memory_ops as *const _,
         self_0 as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         _php_stream_mode_to_str(mode),
@@ -941,7 +941,7 @@ unsafe extern "C" fn php_stream_temp_write(
     if php_zend_type_core::ptr_is_absent((*ts).innerstream.is_null()) {
         return -(1 as ::core::ffi::c_int) as ssize_t;
     }
-    if (*(*ts).innerstream).ops == &raw const php_stream_memory_ops {
+    if (*(*ts).innerstream).ops == &raw const php_stream_memory_ops as *const _ {
         let mut pos: zend_off_t = _php_stream_tell((*ts).innerstream);
         if (pos as size_t).wrapping_add(count) >= (*ts).smax {
             let mut membuf: *mut zend_string = _php_stream_memory_get_buffer((*ts).innerstream);
@@ -1126,7 +1126,7 @@ unsafe extern "C" fn php_stream_temp_set_option(
     };
 }
 #[no_mangle]
-pub static mut php_stream_temp_ops: php_stream_ops = {
+pub static php_stream_temp_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_stream_temp_write
@@ -1161,7 +1161,7 @@ pub static mut php_stream_temp_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn _php_stream_temp_create_ex(
     mut mode: ::core::ffi::c_int,
@@ -1181,7 +1181,7 @@ pub unsafe extern "C" fn _php_stream_temp_create_ex(
         (*self_0).tmpdir = _estrdup(tmpdir);
     }
     stream = _php_stream_alloc(
-        &raw const php_stream_temp_ops,
+        &raw const php_stream_temp_ops as *const _,
         self_0 as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         _php_stream_mode_to_str(mode),
@@ -1222,7 +1222,7 @@ pub unsafe extern "C" fn _php_stream_temp_open(
     }
     return stream;
 }
-pub static mut php_stream_rfc2397_ops: php_stream_ops = {
+pub static php_stream_rfc2397_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: None,
         read: Some(
@@ -1254,7 +1254,7 @@ pub static mut php_stream_rfc2397_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn php_stream_url_wrap_rfc2397(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
@@ -1513,7 +1513,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
             vlen,
         );
         (*stream).mode[vlen as usize] = '\0' as i32 as ::core::ffi::c_char;
-        (*stream).ops = &raw const php_stream_rfc2397_ops;
+        (*stream).ops = &raw const php_stream_rfc2397_ops as *const _;
         ts = (*stream).abstract_0 as *mut php_stream_temp_data;
         (*ts).mode = if *mode.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 'r' as i32
@@ -1537,7 +1537,7 @@ unsafe extern "C" fn php_stream_url_wrap_rfc2397(
     }
     return stream;
 }
-pub static mut php_stream_rfc2397_wops: php_stream_wrapper_ops = {
+pub static php_stream_rfc2397_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_rfc2397
@@ -1554,15 +1554,15 @@ pub static mut php_stream_rfc2397_wops: php_stream_wrapper_ops = {
         stream_rmdir: None,
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_rfc2397_wrapper: php_stream_wrapper = {
+pub static php_stream_rfc2397_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const php_stream_rfc2397_wops,
+        wops: &raw const php_stream_rfc2397_wops as *const _,
         abstract_0: NULL_0,
         is_url: 1 as ::core::ffi::c_int,
     }
-};
+});
 pub const TEMP_STREAM_DEFAULT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TEMP_STREAM_READONLY: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const TEMP_STREAM_APPEND: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;

@@ -288,7 +288,7 @@ pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lex
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-static mut lxb_css_blank_list_rules: lxb_css_syntax_cb_list_rules_t = {
+static lxb_css_blank_list_rules: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_list_rules_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_list_rules {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -313,8 +313,8 @@ static mut lxb_css_blank_list_rules: lxb_css_syntax_cb_list_rules_t = {
                ,
         ),
     }
-};
-static mut lxb_css_blank_at_rule: lxb_css_syntax_cb_at_rule_t = {
+});
+static lxb_css_blank_at_rule: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_at_rule_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -339,8 +339,8 @@ static mut lxb_css_blank_at_rule: lxb_css_syntax_cb_at_rule_t = {
                ,
         ),
     }
-};
-static mut lxb_css_blank_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = {
+});
+static lxb_css_blank_qualified_rule: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_qualified_rule_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_qualified_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -365,8 +365,8 @@ static mut lxb_css_blank_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = {
                ,
         ),
     }
-};
-static mut lxb_css_blank_block: lxb_css_syntax_cb_block_t = {
+});
+static lxb_css_blank_block: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_block_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_block {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -395,8 +395,8 @@ static mut lxb_css_blank_block: lxb_css_syntax_cb_block_t = {
                ,
         ),
     }
-};
-static mut lxb_css_blank_declaration: lxb_css_syntax_cb_declarations_t = {
+});
+static lxb_css_blank_declaration: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_declarations_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_declarations {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -417,21 +417,21 @@ static mut lxb_css_blank_declaration: lxb_css_syntax_cb_declarations_t = {
                ,
         ),
     }
-};
+});
 pub extern "C" fn lxb_css_blank_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t {
-    return &raw const lxb_css_blank_list_rules;
+    return &raw const lxb_css_blank_list_rules as *const _;
 }
 pub extern "C" fn lxb_css_blank_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
-    return &raw const lxb_css_blank_at_rule;
+    return &raw const lxb_css_blank_at_rule as *const _;
 }
 pub extern "C" fn lxb_css_blank_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
-    return &raw const lxb_css_blank_qualified_rule;
+    return &raw const lxb_css_blank_qualified_rule as *const _;
 }
 pub extern "C" fn lxb_css_blank_cb_block() -> *const lxb_css_syntax_cb_block_t {
-    return &raw const lxb_css_blank_block;
+    return &raw const lxb_css_blank_block as *const _;
 }
 pub extern "C" fn lxb_css_blank_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t {
-    return &raw const lxb_css_blank_declaration;
+    return &raw const lxb_css_blank_declaration as *const _;
 }
 unsafe extern "C" fn lxb_css_blank_list_rules_next(
     mut parser: *mut lxb_css_parser_t,
@@ -454,7 +454,7 @@ extern "C" fn lxb_css_blank_at_rule_begin(
     mut ctx: *mut ::core::ffi::c_void,
     mut out_rule: *mut *mut ::core::ffi::c_void,
 ) -> *const lxb_css_syntax_cb_at_rule_t {
-    return &raw const lxb_css_blank_at_rule;
+    return &raw const lxb_css_blank_at_rule as *const _;
 }
 pub(crate) unsafe extern "C" fn lxb_css_blank_at_rule_prelude(
     mut parser: *mut lxb_css_parser_t,
@@ -484,7 +484,7 @@ extern "C" fn lxb_css_blank_at_rule_block_begin(
     mut ctx: *mut ::core::ffi::c_void,
     mut out_rule: *mut *mut ::core::ffi::c_void,
 ) -> *const lxb_css_syntax_cb_block_t {
-    return &raw const lxb_css_blank_block;
+    return &raw const lxb_css_blank_block as *const _;
 }
 use self::lxb_css_blank_at_rule_prelude as lxb_css_blank_at_rule_prelude_failed;
 extern "C" fn lxb_css_blank_at_rule_end(
@@ -501,7 +501,7 @@ extern "C" fn lxb_css_blank_qualified_rule_begin(
     mut ctx: *mut ::core::ffi::c_void,
     mut out_rule: *mut *mut ::core::ffi::c_void,
 ) -> *const lxb_css_syntax_cb_qualified_rule_t {
-    return &raw const lxb_css_blank_qualified_rule;
+    return &raw const lxb_css_blank_qualified_rule as *const _;
 }
 use self::lxb_css_blank_at_rule_prelude as lxb_css_blank_qualified_rule_prelude;
 extern "C" fn lxb_css_blank_qualified_rule_prelude_end(
@@ -518,7 +518,7 @@ extern "C" fn lxb_css_blank_qualified_rule_block_begin(
     mut ctx: *mut ::core::ffi::c_void,
     mut out_rule: *mut *mut ::core::ffi::c_void,
 ) -> *const lxb_css_syntax_cb_block_t {
-    return &raw const lxb_css_blank_block;
+    return &raw const lxb_css_blank_block as *const _;
 }
 use self::lxb_css_blank_at_rule_prelude as lxb_css_blank_qualified_rule_prelude_failed;
 extern "C" fn lxb_css_blank_qualified_rule_end(
@@ -544,7 +544,7 @@ extern "C" fn lxb_css_blank_declarations_begin(
     mut ctx: *mut ::core::ffi::c_void,
     mut out_rule: *mut *mut ::core::ffi::c_void,
 ) -> *const lxb_css_syntax_cb_declarations_t {
-    return &raw const lxb_css_blank_declaration;
+    return &raw const lxb_css_blank_declaration as *const _;
 }
 extern "C" fn lxb_css_blank_declaration_name(
     mut parser: *mut lxb_css_parser_t,

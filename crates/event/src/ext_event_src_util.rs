@@ -453,8 +453,8 @@ pub unsafe extern "C" fn php_event_zval_to_fd(mut pfd: *mut zval) -> php_socket_
             php_file_le_pstream(),
         ) as *mut php_stream;
         if !stream.is_null() {
-            if (*stream).ops == &raw const php_stream_memory_ops
-                || (*stream).ops == &raw const php_stream_temp_ops
+            if (*stream).ops == &raw const php_stream_memory_ops as *const _
+                || (*stream).ops == &raw const php_stream_temp_ops as *const _
             {
                 zend_throw_exception(
                     zend_ce_exception,

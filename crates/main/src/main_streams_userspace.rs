@@ -608,7 +608,7 @@ pub const PHP_STREAM_META_GROUP_NAME: ::core::ffi::c_int = 4;
 pub const PHP_STREAM_META_GROUP: ::core::ffi::c_int = 5;
 pub const PHP_STREAM_META_ACCESS: ::core::ffi::c_int = 6;
 static mut le_protocols: ::core::ffi::c_int = 0;
-static mut user_stream_wops: php_stream_wrapper_ops = {
+static user_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             user_wrapper_opener
@@ -649,7 +649,7 @@ static mut user_stream_wops: php_stream_wrapper_ops = {
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
     let mut uwrap: *mut php_user_stream_wrapper = (*rsrc).ptr as *mut php_user_stream_wrapper;
     _efree((*uwrap).protoname as *mut ::core::ffi::c_void);
@@ -971,7 +971,7 @@ unsafe extern "C" fn user_wrapper_opener(
         } else {
             if zend_is_true(&raw mut zretval) {
                 stream = _php_stream_alloc(
-                    &raw const php_stream_userspace_ops,
+                    &raw const php_stream_userspace_ops as *const _,
                     us as *mut ::core::ffi::c_void,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     mode,
@@ -1187,7 +1187,7 @@ unsafe extern "C" fn user_wrapper_opendir(
         {
             if zend_is_true(&raw mut zretval) {
                 stream = _php_stream_alloc(
-                    &raw const php_stream_userspace_dir_ops,
+                    &raw const php_stream_userspace_dir_ops as *const _,
                     us as *mut ::core::ffi::c_void,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     mode,
@@ -1251,7 +1251,7 @@ pub unsafe extern "C" fn zif_stream_wrapper_register(
         &raw mut (*protocol).val as *mut ::core::ffi::c_char,
         (*protocol).len,
     );
-    (*uwrap).wrapper.wops = &raw const user_stream_wops;
+    (*uwrap).wrapper.wops = &raw const user_stream_wops as *const _;
     (*uwrap).wrapper.abstract_0 = uwrap as *mut ::core::ffi::c_void;
     (*uwrap).wrapper.is_url =
         (php_zend_type_core::flags_any_set(flags, PHP_STREAM_IS_URL as zend_long)) as ::core::ffi::c_int;
@@ -1318,7 +1318,7 @@ pub unsafe extern "C" fn zif_stream_wrapper_unregister(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if (*wrapper).wops == &raw const user_stream_wops {
+    if (*wrapper).wops == &raw const user_stream_wops as *const _ {
         let mut uwrap: *mut php_user_stream_wrapper = wrapper as *mut php_user_stream_wrapper;
         zend_list_delete((*uwrap).resource);
     }
@@ -3019,7 +3019,7 @@ unsafe extern "C" fn php_userstreamop_cast(
     return ret;
 }
 #[no_mangle]
-pub static mut php_stream_userspace_ops: php_stream_ops = {
+pub static php_stream_userspace_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_userstreamop_write
@@ -3054,8 +3054,8 @@ pub static mut php_stream_userspace_ops: php_stream_ops = {
                ,
         ),
     }
-};
-pub static mut php_stream_userspace_dir_ops: php_stream_ops = {
+});
+pub static php_stream_userspace_dir_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: None,
         read: Some(
@@ -3076,7 +3076,7 @@ pub static mut php_stream_userspace_dir_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 pub const LOCK_SH: ::core::ffi::c_int = 1;
 pub const LOCK_EX: ::core::ffi::c_int = 2;
 pub const LOCK_UN: ::core::ffi::c_int = 8;

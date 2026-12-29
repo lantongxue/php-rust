@@ -5359,7 +5359,7 @@ unsafe extern "C" fn php_iconv_stream_filter_cleanup(
         _efree((*filter).abstract_0.value.ptr);
     };
 }
-static mut php_iconv_stream_filter_ops: php_stream_filter_ops = {
+static php_iconv_stream_filter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(
             php_iconv_stream_filter_do_filter
@@ -5371,7 +5371,7 @@ static mut php_iconv_stream_filter_ops: php_stream_filter_ops = {
         ),
         label: b"convert.iconv.*\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe extern "C" fn php_iconv_stream_filter_factory_create(
     mut name: *const ::core::ffi::c_char,
     mut params: *mut zval,
@@ -5563,7 +5563,7 @@ unsafe extern "C" fn php_iconv_stream_filter_factory_create(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     return _php_stream_filter_alloc(
-        &raw const php_iconv_stream_filter_ops,
+        &raw const php_iconv_stream_filter_ops as *const _,
         inst as *mut ::core::ffi::c_void,
         persistent,
     );

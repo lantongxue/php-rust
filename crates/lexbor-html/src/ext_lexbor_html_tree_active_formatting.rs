@@ -275,10 +275,10 @@ static mut lxb_html_tree_active_formatting_marker_static: lxb_html_element_t = l
         custom_state: LXB_DOM_ELEMENT_CUSTOM_STATE_UNDEFINED,
     },
 };
-static mut lxb_html_tree_active_formatting_marker_node_static: *mut lxb_dom_node_t = {
+static lxb_html_tree_active_formatting_marker_node_static: php_zend_helpers::SyncStatic<*mut lxb_dom_node_t> = php_zend_helpers::SyncStatic({
     &raw const lxb_html_tree_active_formatting_marker_static as *mut lxb_html_element_t
         as *mut lxb_dom_node_t
-};
+});
 #[no_mangle]
 pub extern "C" fn lxb_html_tree_active_formatting_marker() -> *mut lxb_html_element_t {
     return &raw mut lxb_html_tree_active_formatting_marker_static;
@@ -455,7 +455,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_between_last_marker(
     while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         if *list.offset(idx as isize)
-            == lxb_html_tree_active_formatting_marker_node_static
+            == *lxb_html_tree_active_formatting_marker_node_static
         {
             return ::core::ptr::null_mut::<lxb_dom_node_t>();
         }
@@ -488,7 +488,7 @@ pub unsafe extern "C" fn lxb_html_tree_active_formatting_push_with_check_dupl(
     while php_zend_type_core::value_is_nonzero(idx) {
         idx = idx.wrapping_sub(1);
         if *list.offset(idx as isize)
-            == lxb_html_tree_active_formatting_marker_node_static
+            == *lxb_html_tree_active_formatting_marker_node_static
         {
             break;
         }

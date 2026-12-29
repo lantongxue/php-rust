@@ -1125,7 +1125,7 @@ pub unsafe extern "C" fn transliterator_register_Transliterator_class() {
     (*Transliterator_ce_ptr).default_object_handlers =
         &raw const Transliterator_handlers as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
-        &raw const std_object_handlers,
+        &raw const std_object_handlers as *const _,
         &raw mut Transliterator_handlers,
         1,
     );

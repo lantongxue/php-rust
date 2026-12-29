@@ -1820,7 +1820,7 @@ pub unsafe extern "C" fn php_json_parser_error_code(
 ) -> php_json_error_code {
     return (*parser).scanner.errcode;
 }
-static mut default_parser_methods: php_json_parser_methods = {
+static default_parser_methods: php_zend_helpers::SyncStatic<php_json_parser_methods> = php_zend_helpers::SyncStatic({
     _php_json_parser_methods {
         array_create: Some(
             php_json_parser_array_create
@@ -1843,8 +1843,8 @@ static mut default_parser_methods: php_json_parser_methods = {
         object_start: None,
         object_end: None,
     }
-};
-static mut validate_parser_methods: php_json_parser_methods = {
+});
+static validate_parser_methods: php_zend_helpers::SyncStatic<php_json_parser_methods> = php_zend_helpers::SyncStatic({
     _php_json_parser_methods {
         array_create: Some(
             php_json_parser_array_create_validate as _,
@@ -1863,7 +1863,7 @@ static mut validate_parser_methods: php_json_parser_methods = {
         object_start: None,
         object_end: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn php_json_parser_init_ex(
     mut parser: *mut php_json_parser,
@@ -1905,7 +1905,7 @@ pub unsafe extern "C" fn php_json_parser_init(
         str_len,
         options,
         max_depth,
-        &raw const default_parser_methods,
+        &raw const default_parser_methods as *const _,
     );
 }
 pub unsafe extern "C" fn php_json_parse(mut parser: *mut php_json_parser) -> ::core::ffi::c_int {
@@ -1913,7 +1913,7 @@ pub unsafe extern "C" fn php_json_parse(mut parser: *mut php_json_parser) -> ::c
 }
 #[no_mangle]
 pub extern "C" fn php_json_get_validate_methods() -> *const php_json_parser_methods {
-    return &raw const validate_parser_methods;
+    return &raw const validate_parser_methods as *const _;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

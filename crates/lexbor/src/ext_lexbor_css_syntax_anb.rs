@@ -375,7 +375,7 @@ unsafe extern "C" fn lxb_css_parser_buffer_set(
 ) {
     lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
 }
-static mut lxb_css_syntax_anb_pipe: lxb_css_syntax_cb_pipe_t = {
+static lxb_css_syntax_anb_pipe: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_pipe_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_pipe {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -392,7 +392,7 @@ static mut lxb_css_syntax_anb_pipe: lxb_css_syntax_cb_pipe_t = {
                ,
         ),
     }
-};
+});
 pub unsafe extern "C" fn lxb_css_syntax_anb_parse(
     mut parser: *mut lxb_css_parser_t,
     mut data: *const lxb_char_t,
@@ -423,7 +423,7 @@ pub unsafe extern "C" fn lxb_css_syntax_anb_parse(
     lxb_css_parser_buffer_set(parser, data, length);
     rule = lxb_css_syntax_parser_pipe_push(
         parser,
-        &raw const lxb_css_syntax_anb_pipe,
+        &raw const lxb_css_syntax_anb_pipe as *const _,
         None,
         &raw mut anb as *mut ::core::ffi::c_void,
         LXB_CSS_SYNTAX_TOKEN_UNDEF,

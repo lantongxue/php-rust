@@ -1798,7 +1798,7 @@ unsafe extern "C" fn php_plain_files_dirstream_rewind(
     rewinddir((*stream).abstract_0 as *mut DIR);
     return 0 as ::core::ffi::c_int;
 }
-static mut php_plain_files_dirstream_ops: php_stream_ops = {
+static php_plain_files_dirstream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: None,
         read: Some(
@@ -1819,7 +1819,7 @@ static mut php_plain_files_dirstream_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 unsafe extern "C" fn php_plain_files_dir_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
@@ -1850,7 +1850,7 @@ unsafe extern "C" fn php_plain_files_dir_opener(
     dir = opendir(path);
     if php_zend_type_core::ptr_is_present(dir.is_null()) {
         stream = _php_stream_alloc(
-            &raw const php_plain_files_dirstream_ops,
+            &raw const php_plain_files_dirstream_ops as *const _,
             dir as *mut ::core::ffi::c_void,
             ::core::ptr::null::<::core::ffi::c_char>(),
             mode,
@@ -2606,7 +2606,7 @@ unsafe extern "C" fn php_plain_files_metadata(
     );
     return 1 as ::core::ffi::c_int;
 }
-static mut php_plain_files_wrapper_ops: php_stream_wrapper_ops = {
+static php_plain_files_wrapper_ops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_plain_files_stream_opener
@@ -2644,11 +2644,11 @@ static mut php_plain_files_wrapper_ops: php_stream_wrapper_ops = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub static mut php_plain_files_wrapper: php_stream_wrapper = {
     _php_stream_wrapper {
-        wops: &raw const php_plain_files_wrapper_ops,
+        wops: &raw const php_plain_files_wrapper_ops as *const _,
         abstract_0: NULL,
         is_url: 0 as ::core::ffi::c_int,
     }

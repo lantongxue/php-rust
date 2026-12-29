@@ -32426,7 +32426,7 @@ unsafe fn register_class_DOMDocumentType(
         strlen(b"DOMDocumentType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -32748,7 +32748,7 @@ unsafe fn register_class_DOMCdataSection(
         strlen(b"DOMCdataSection\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMCdataSection_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -32910,7 +32910,7 @@ unsafe fn register_class_DOMComment(
         strlen(b"DOMComment\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMComment_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -33070,7 +33070,7 @@ unsafe fn register_class_DOMParentNode() -> *mut zend_class_entry {
         strlen(b"DOMParentNode\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMParentNode_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
@@ -33226,7 +33226,7 @@ unsafe fn register_class_DOMChildNode() -> *mut zend_class_entry {
         strlen(b"DOMChildNode\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMChildNode_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
@@ -33382,7 +33382,7 @@ unsafe fn register_class_DOMNode() -> *mut zend_class_entry {
         strlen(b"DOMNode\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMNode_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -34255,7 +34255,7 @@ unsafe fn register_class_DOMNameSpaceNode() -> *mut zend_class_entry {
         strlen(b"DOMNameSpaceNode\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMNameSpaceNode_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -34692,7 +34692,7 @@ unsafe fn register_class_DOMImplementation() -> *mut zend_class_entry {
         strlen(b"DOMImplementation\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMImplementation_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -34855,7 +34855,7 @@ unsafe fn register_class_DOMDocumentFragment(
         strlen(b"DOMDocumentFragment\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMDocumentFragment_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -35117,7 +35117,7 @@ unsafe fn register_class_DOMNodeList(
         strlen(b"DOMNodeList\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMNodeList_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -35310,7 +35310,7 @@ unsafe fn register_class_DOMCharacterData(
         strlen(b"DOMCharacterData\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMCharacterData_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -35597,7 +35597,7 @@ unsafe fn register_class_DOMAttr(
         strlen(b"DOMAttr\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMAttr_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -35889,7 +35889,7 @@ unsafe fn register_class_DOMElement(
         strlen(b"DOMElement\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMElement_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -36328,7 +36328,7 @@ unsafe fn register_class_DOMDocument(
         strlen(b"DOMDocument\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMDocument_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -37102,7 +37102,7 @@ unsafe fn register_class_DOMException(
         strlen(b"DOMException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -37287,7 +37287,7 @@ unsafe fn register_class_DOMText(
         strlen(b"DOMText\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMText_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -37474,7 +37474,7 @@ unsafe fn register_class_DOMNamedNodeMap(
         strlen(b"DOMNamedNodeMap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMNamedNodeMap_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -37666,7 +37666,7 @@ unsafe fn register_class_DOMEntity(
         strlen(b"DOMEntity\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -37977,7 +37977,7 @@ unsafe fn register_class_DOMEntityReference(
         strlen(b"DOMEntityReference\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMEntityReference_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -38139,7 +38139,7 @@ unsafe fn register_class_DOMNotation(
         strlen(b"DOMNotation\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -38348,7 +38348,7 @@ unsafe fn register_class_DOMProcessingInstruction(
         strlen(b"DOMProcessingInstruction\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMProcessingInstruction_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -38556,7 +38556,7 @@ unsafe fn register_class_DOMXPath() -> *mut zend_class_entry {
         strlen(b"DOMXPath\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DOMXPath_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -38776,7 +38776,7 @@ unsafe fn register_class_Dom_ParentNode() -> *mut zend_class_entry {
         strlen(b"Dom\\ParentNode\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_ParentNode_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
@@ -38932,7 +38932,7 @@ unsafe fn register_class_Dom_ChildNode() -> *mut zend_class_entry {
         strlen(b"Dom\\ChildNode\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_ChildNode_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
@@ -39088,7 +39088,7 @@ unsafe fn register_class_Dom_Implementation() -> *mut zend_class_entry {
         strlen(b"Dom\\Implementation\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_Implementation_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -39248,7 +39248,7 @@ unsafe fn register_class_Dom_Node() -> *mut zend_class_entry {
         strlen(b"Dom\\Node\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_Node_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -40015,7 +40015,7 @@ unsafe fn register_class_Dom_NodeList(
         strlen(b"Dom\\NodeList\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_NodeList_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -40208,7 +40208,7 @@ unsafe fn register_class_Dom_NamedNodeMap(
         strlen(b"Dom\\NamedNodeMap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_NamedNodeMap_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -40401,7 +40401,7 @@ unsafe fn register_class_Dom_DtdNamedNodeMap(
         strlen(b"Dom\\DtdNamedNodeMap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_DtdNamedNodeMap_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -40594,7 +40594,7 @@ unsafe fn register_class_Dom_HTMLCollection(
         strlen(b"Dom\\HTMLCollection\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_HTMLCollection_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -40892,7 +40892,7 @@ unsafe fn register_class_Dom_Element(
         strlen(b"Dom\\Element\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_Element_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -41550,7 +41550,7 @@ unsafe fn register_class_Dom_HTMLElement(
         strlen(b"Dom\\HTMLElement\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -41711,7 +41711,7 @@ unsafe fn register_class_Dom_Attr(
         strlen(b"Dom\\Attr\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_Attr_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -42044,7 +42044,7 @@ unsafe fn register_class_Dom_CharacterData(
         strlen(b"Dom\\CharacterData\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_CharacterData_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -42331,7 +42331,7 @@ unsafe fn register_class_Dom_Text(
         strlen(b"Dom\\Text\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_Text_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -42517,7 +42517,7 @@ unsafe fn register_class_Dom_CDATASection(
         strlen(b"Dom\\CDATASection\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -42680,7 +42680,7 @@ unsafe fn register_class_Dom_ProcessingInstruction(
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -42865,7 +42865,7 @@ unsafe fn register_class_Dom_Comment(
         strlen(b"Dom\\Comment\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -43027,7 +43027,7 @@ unsafe fn register_class_Dom_DocumentType(
         strlen(b"Dom\\DocumentType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_DocumentType_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -43357,7 +43357,7 @@ unsafe fn register_class_Dom_DocumentFragment(
         strlen(b"Dom\\DocumentFragment\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_DocumentFragment_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -43654,7 +43654,7 @@ unsafe fn register_class_Dom_Entity(
         strlen(b"Dom\\Entity\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -43890,7 +43890,7 @@ unsafe fn register_class_Dom_EntityReference(
         strlen(b"Dom\\EntityReference\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -44051,7 +44051,7 @@ unsafe fn register_class_Dom_Notation(
         strlen(b"Dom\\Notation\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -44261,7 +44261,7 @@ unsafe fn register_class_Dom_Document(
         strlen(b"Dom\\Document\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_Document_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -44878,7 +44878,7 @@ unsafe fn register_class_Dom_HTMLDocument(
         strlen(b"Dom\\HTMLDocument\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_HTMLDocument_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -45040,7 +45040,7 @@ unsafe fn register_class_Dom_XMLDocument(
         strlen(b"Dom\\XMLDocument\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_XMLDocument_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -45301,7 +45301,7 @@ unsafe fn register_class_Dom_TokenList(
         strlen(b"Dom\\TokenList\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_TokenList_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -45510,7 +45510,7 @@ unsafe fn register_class_Dom_NamespaceInfo() -> *mut zend_class_entry {
         strlen(b"Dom\\NamespaceInfo\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_NamespaceInfo_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -45756,7 +45756,7 @@ unsafe fn register_class_Dom_XPath() -> *mut zend_class_entry {
         strlen(b"Dom\\XPath\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Dom_XPath_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(

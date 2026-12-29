@@ -184,7 +184,7 @@ unsafe fn register_class_normalizer() -> *mut zend_class_entry {
         10,
         true,
     );
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.builtin_functions = &raw const CLASS_NORMALIZER_METHODS as *const zend_function_entry;
     let class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, ::core::ptr::null_mut(), 0);

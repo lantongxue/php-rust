@@ -845,7 +845,7 @@ unsafe extern "C" fn lxb_css_syntax_returned(
 ) -> *mut ::core::ffi::c_void {
     return (*(*parser).rules).returned;
 }
-static mut lxb_css_state_list_rules: lxb_css_syntax_cb_list_rules_t = {
+static lxb_css_state_list_rules: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_list_rules_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_list_rules {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -870,8 +870,8 @@ static mut lxb_css_state_list_rules: lxb_css_syntax_cb_list_rules_t = {
                ,
         ),
     }
-};
-static mut lxb_css_state_at_rule: lxb_css_syntax_cb_at_rule_t = {
+});
+static lxb_css_state_at_rule: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_at_rule_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -896,8 +896,8 @@ static mut lxb_css_state_at_rule: lxb_css_syntax_cb_at_rule_t = {
                ,
         ),
     }
-};
-static mut lxb_css_state_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = {
+});
+static lxb_css_state_qualified_rule: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_qualified_rule_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_qualified_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -922,8 +922,8 @@ static mut lxb_css_state_qualified_rule: lxb_css_syntax_cb_qualified_rule_t = {
                ,
         ),
     }
-};
-static mut lxb_css_state_block: lxb_css_syntax_cb_block_t = {
+});
+static lxb_css_state_block: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_block_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_block {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -952,8 +952,8 @@ static mut lxb_css_state_block: lxb_css_syntax_cb_block_t = {
                ,
         ),
     }
-};
-static mut lxb_css_state_declaration: lxb_css_syntax_cb_declarations_t = {
+});
+static lxb_css_state_declaration: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_declarations_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_declarations {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -974,7 +974,7 @@ static mut lxb_css_state_declaration: lxb_css_syntax_cb_declarations_t = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_state_success(
     mut parser: *mut lxb_css_parser_t,
@@ -1023,20 +1023,20 @@ pub unsafe extern "C" fn lxb_css_state_blank(
 }
 #[no_mangle]
 pub extern "C" fn lxb_css_state_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t {
-    return &raw const lxb_css_state_list_rules;
+    return &raw const lxb_css_state_list_rules as *const _;
 }
 pub extern "C" fn lxb_css_state_cb_at_rule() -> *const lxb_css_syntax_cb_at_rule_t {
-    return &raw const lxb_css_state_at_rule;
+    return &raw const lxb_css_state_at_rule as *const _;
 }
 pub extern "C" fn lxb_css_state_cb_qualified_rule() -> *const lxb_css_syntax_cb_qualified_rule_t {
-    return &raw const lxb_css_state_qualified_rule;
+    return &raw const lxb_css_state_qualified_rule as *const _;
 }
 pub extern "C" fn lxb_css_state_cb_block() -> *const lxb_css_syntax_cb_block_t {
-    return &raw const lxb_css_state_block;
+    return &raw const lxb_css_state_block as *const _;
 }
 #[no_mangle]
 pub extern "C" fn lxb_css_state_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t {
-    return &raw const lxb_css_state_declaration;
+    return &raw const lxb_css_state_declaration as *const _;
 }
 unsafe extern "C" fn lxb_css_state_list_rules_next(
     mut parser: *mut lxb_css_parser_t,
@@ -1139,7 +1139,7 @@ pub unsafe extern "C" fn lxb_css_state_at_rule_block_begin(
             as *const lxb_css_syntax_cb_block_t;
     }
     *out_rule = list as *mut ::core::ffi::c_void;
-    return &raw const lxb_css_state_block;
+    return &raw const lxb_css_state_block as *const _;
 }
 unsafe extern "C" fn lxb_css_state_at_rule_prelude_failed(
     mut parser: *mut lxb_css_parser_t,
@@ -1183,7 +1183,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_begin(
             as *const lxb_css_syntax_cb_qualified_rule_t;
     }
     *out_rule = style as *mut ::core::ffi::c_void;
-    return &raw const lxb_css_state_qualified_rule;
+    return &raw const lxb_css_state_qualified_rule as *const _;
 }
 unsafe extern "C" fn lxb_css_state_qualified_rule_prelude(
     mut parser: *mut lxb_css_parser_t,
@@ -1251,7 +1251,7 @@ unsafe extern "C" fn lxb_css_state_qualified_rule_block_begin(
             as *const lxb_css_syntax_cb_block_t;
     }
     *out_rule = list as *mut ::core::ffi::c_void;
-    return &raw const lxb_css_state_block;
+    return &raw const lxb_css_state_block as *const _;
 }
 use self::lxb_css_state_at_rule_prelude_failed as lxb_css_state_qualified_rule_prelude_failed;
 unsafe extern "C" fn lxb_css_state_qualified_rule_end(
@@ -1343,7 +1343,7 @@ unsafe extern "C" fn lxb_css_state_declarations_begin(
             as *const lxb_css_syntax_cb_declarations_t;
     }
     *out_rule = list as *mut ::core::ffi::c_void;
-    return &raw const lxb_css_state_declaration;
+    return &raw const lxb_css_state_declaration as *const _;
 }
 unsafe extern "C" fn lxb_css_state_declaration_name(
     mut parser: *mut lxb_css_parser_t,

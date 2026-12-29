@@ -524,7 +524,7 @@ unsafe extern "C" fn php_glob_stream_rewind(
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub static mut php_glob_stream_ops: php_stream_ops = {
+pub static php_glob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: None,
         read: Some(
@@ -545,7 +545,7 @@ pub static mut php_glob_stream_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 unsafe extern "C" fn php_glob_stream_opener(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
@@ -634,13 +634,13 @@ unsafe extern "C" fn php_glob_stream_opener(
         php_glob_stream_path_split(pglob, path, 1 as ::core::ffi::c_int, &raw mut tmp);
     }
     return _php_stream_alloc(
-        &raw const php_glob_stream_ops,
+        &raw const php_glob_stream_ops as *const _,
         pglob as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
     );
 }
-static mut php_glob_stream_wrapper_ops: php_stream_wrapper_ops = {
+static php_glob_stream_wrapper_ops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: None,
         stream_closer: None,
@@ -657,15 +657,15 @@ static mut php_glob_stream_wrapper_ops: php_stream_wrapper_ops = {
         stream_rmdir: None,
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_glob_stream_wrapper: php_stream_wrapper = {
+pub static php_glob_stream_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const php_glob_stream_wrapper_ops,
+        wops: &raw const php_glob_stream_wrapper_ops as *const _,
         abstract_0: NULL,
         is_url: 0 as ::core::ffi::c_int,
     }
-};
+});
 pub const PHP_GLOB_APPEND: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_GLOB_NOMATCH: ::core::ffi::c_int = -(3 as ::core::ffi::c_int);
 pub const PHP_GLOB_ONLYDIR: ::core::ffi::c_int =

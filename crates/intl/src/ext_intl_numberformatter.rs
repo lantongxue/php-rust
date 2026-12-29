@@ -1130,7 +1130,7 @@ pub unsafe extern "C" fn formatter_register_class() {
     (*ce).default_object_handlers =
         &raw const NUMBERFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
-        &raw const std_object_handlers,
+        &raw const std_object_handlers as *const _,
         &raw mut NUMBERFORMATTER_HANDLERS,
         1,
     );

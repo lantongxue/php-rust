@@ -364,7 +364,7 @@ unsafe extern "C" fn lxb_css_parser_state_set(
 ) {
     (*(*parser).rules).state = state;
 }
-static mut lxb_css_selectors_comp: lxb_css_syntax_cb_components_t = {
+static lxb_css_selectors_comp: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -381,7 +381,7 @@ static mut lxb_css_selectors_comp: lxb_css_syntax_cb_components_t = {
                ,
         ),
     }
-};
+});
 #[inline]
 unsafe fn lxb_css_selectors_state_pseudo_anb_begin(
     mut parser: *mut lxb_css_parser_t,
@@ -831,7 +831,7 @@ unsafe fn lxb_css_selectors_state_pseudo_of_begin(
             }
             rule = lxb_css_syntax_parser_components_push(
                 parser,
-                &raw const lxb_css_selectors_comp,
+                &raw const lxb_css_selectors_comp as *const _,
                 Some(
                     lxb_css_selectors_state_pseudo_of_back
                        ,

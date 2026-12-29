@@ -263,7 +263,7 @@ pub unsafe extern "C" fn collator_register_Collator_symbols(module_number: ::cor
     (*Collator_ce_ptr).default_object_handlers =
         &raw const COLLATOR_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
-        &raw const std_object_handlers,
+        &raw const std_object_handlers as *const _,
         &raw mut COLLATOR_HANDLERS,
         1,
     );

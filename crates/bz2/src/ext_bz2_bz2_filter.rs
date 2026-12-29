@@ -658,7 +658,7 @@ unsafe extern "C" fn php_bz2_decompress_dtor(mut thisfilter: *mut php_stream_fil
         };
     }
 }
-static mut php_bz2_decompress_ops: php_stream_filter_ops = {
+static php_bz2_decompress_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(
             php_bz2_decompress_filter
@@ -669,7 +669,7 @@ static mut php_bz2_decompress_ops: php_stream_filter_ops = {
         ),
         label: b"bzip2.decompress\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe extern "C" fn php_bz2_compress_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
@@ -814,7 +814,7 @@ unsafe extern "C" fn php_bz2_compress_dtor(mut thisfilter: *mut php_stream_filte
         };
     }
 }
-static mut php_bz2_compress_ops: php_stream_filter_ops = {
+static php_bz2_compress_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(
             php_bz2_compress_filter
@@ -825,7 +825,7 @@ static mut php_bz2_compress_ops: php_stream_filter_ops = {
         ),
         label: b"bzip2.compress\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe extern "C" fn php_bz2_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
@@ -1064,7 +1064,7 @@ unsafe extern "C" fn php_bz2_filter_create(
             }
         }
         (*data).status = PHP_BZ2_UNINITIALIZED;
-        fops = &raw const php_bz2_decompress_ops;
+        fops = &raw const php_bz2_decompress_ops as *const _;
     } else if crate::bz2_core::filter_kind(::core::slice::from_raw_parts(
         filtername as *const u8,
         strlen(filtername),
@@ -1140,7 +1140,7 @@ unsafe extern "C" fn php_bz2_filter_create(
             workFactor,
         );
         (*data).set_is_flushed(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
-        fops = &raw const php_bz2_compress_ops;
+        fops = &raw const php_bz2_compress_ops as *const _;
     } else {
         status = BZ_DATA_ERROR;
     }

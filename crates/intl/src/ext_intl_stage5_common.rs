@@ -741,7 +741,7 @@ pub unsafe fn init_handlers(
     dtor_obj: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
     clone_obj: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void>,
 ) {
-    ::core::ptr::copy_nonoverlapping(&raw const std_object_handlers, handlers, 1);
+    ::core::ptr::copy_nonoverlapping(&raw const std_object_handlers as *const _, handlers, 1);
     (*handlers).offset = offset;
     (*handlers).free_obj = free_obj;
     if dtor_obj.is_some() {

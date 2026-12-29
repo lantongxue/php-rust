@@ -9655,12 +9655,12 @@ static mut default_format_map: [timelib_format_specifier; 47] = [
         code: TIMELIB_FORMAT_END,
     },
 ];
-static mut default_format_config: timelib_format_config = {
+static default_format_config: php_zend_helpers::SyncStatic<timelib_format_config> = php_zend_helpers::SyncStatic({
     _timelib_format_config {
         format_map: &raw const default_format_map as *const timelib_format_specifier,
         prefix_char: '\0' as i32 as ::core::ffi::c_char,
     }
-};
+});
 unsafe fn timelib_lookup_format(
     mut input: ::core::ffi::c_char,
     mut format_map: *const timelib_format_specifier,
@@ -9698,7 +9698,7 @@ pub unsafe extern "C" fn timelib_parse_from_format(
         errors,
         tzdb,
         tz_get_wrapper,
-        &raw const default_format_config,
+        &raw const default_format_config as *const _,
     );
 }
 pub unsafe extern "C" fn timelib_parse_from_format_with_map(

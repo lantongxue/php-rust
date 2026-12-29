@@ -1915,7 +1915,7 @@ pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
     (*sock).timeout.tv_usec = 0 as __suseconds_t;
     (*sock).socket = socket_0;
     stream = _php_stream_alloc(
-        &raw const php_stream_generic_socket_ops,
+        &raw const php_stream_generic_socket_ops as *const _,
         sock as *mut ::core::ffi::c_void,
         persistent_id,
         b"r+\0" as *const u8 as *const ::core::ffi::c_char,

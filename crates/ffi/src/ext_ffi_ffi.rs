@@ -5383,7 +5383,7 @@ unsafe extern "C" fn zend_ffi_cdata_it_rewind(mut it: *mut zend_object_iterator)
     let mut iter: *mut zend_ffi_cdata_iterator = it as *mut zend_ffi_cdata_iterator;
     (*iter).key = 0 as zend_long;
 }
-static mut zend_ffi_cdata_it_funcs: zend_object_iterator_funcs = {
+static zend_ffi_cdata_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             zend_ffi_cdata_it_dtor
@@ -5412,7 +5412,7 @@ static mut zend_ffi_cdata_it_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn zend_ffi_cdata_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -5568,7 +5568,7 @@ unsafe extern "C" fn zend_ffi_cdata_get_iterator(
     let mut __z: *mut zval = &raw mut (*iter).it.data;
     (*__z).value.obj = (*object).value.obj;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iter).it.funcs = &raw const zend_ffi_cdata_it_funcs;
+    (*iter).it.funcs = &raw const zend_ffi_cdata_it_funcs as *const _;
     (*iter).key = 0 as zend_long;
     (*iter).by_ref = php_zend_type_core::value_is_nonzero(by_ref);
     (*iter).value.u1.type_info = IS_UNDEF as uint32_t;
@@ -16705,7 +16705,7 @@ static mut zend_ffi_type_long_double: zend_ffi_type = _zend_ffi_type {
         },
     },
 };
-static mut zend_ffi_type_ptr: zend_ffi_type = {
+static zend_ffi_type_ptr: php_zend_helpers::SyncStatic<zend_ffi_type> = php_zend_helpers::SyncStatic({
     _zend_ffi_type {
         kind: ZEND_FFI_TYPE_POINTER,
         size: ::core::mem::size_of::<*mut ::core::ffi::c_void>() as size_t,
@@ -16717,7 +16717,7 @@ static mut zend_ffi_type_ptr: zend_ffi_type = {
             },
         },
     }
-};
+});
 static zend_ffi_types: php_zend_helpers::SyncStatic<[C2RustUnnamed_21; 23]> = php_zend_helpers::SyncStatic({
     [
         C2RustUnnamed_21 {
@@ -16802,15 +16802,15 @@ static zend_ffi_types: php_zend_helpers::SyncStatic<[C2RustUnnamed_21; 23]> = ph
         },
         C2RustUnnamed_21 {
             name: b"va_list\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_ptr,
+            type_0: &raw const zend_ffi_type_ptr as *const _,
         },
         C2RustUnnamed_21 {
             name: b"__builtin_va_list\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_ptr,
+            type_0: &raw const zend_ffi_type_ptr as *const _,
         },
         C2RustUnnamed_21 {
             name: b"__gnuc_va_list\0" as *const u8 as *const ::core::ffi::c_char,
-            type_0: &raw const zend_ffi_type_ptr,
+            type_0: &raw const zend_ffi_type_ptr as *const _,
         },
     ]
 });
@@ -26951,7 +26951,7 @@ unsafe extern "C" fn register_class_FFI() -> *mut zend_class_entry {
         strlen(b"FFI\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_FFI_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -27140,7 +27140,7 @@ unsafe extern "C" fn register_class_FFI_CData() -> *mut zend_class_entry {
         strlen(b"FFI\\CData\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -27299,7 +27299,7 @@ unsafe extern "C" fn register_class_FFI_CType() -> *mut zend_class_entry {
         strlen(b"FFI\\CType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_FFI_CType_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -28572,7 +28572,7 @@ unsafe extern "C" fn register_class_FFI_Exception(
         strlen(b"FFI\\Exception\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -28733,7 +28733,7 @@ unsafe extern "C" fn register_class_FFI_ParserException(
         strlen(b"FFI\\ParserException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

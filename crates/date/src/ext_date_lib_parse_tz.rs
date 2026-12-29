@@ -2746,7 +2746,7 @@ unsafe fn seek_to_tz_position(
 }
 #[no_mangle]
 pub extern "C" fn timelib_builtin_db() -> *const timelib_tzdb {
-    return &raw const timezonedb_builtin;
+    return &raw const timezonedb_builtin as *const _;
 }
 #[no_mangle]
 pub unsafe extern "C" fn timelib_timezone_identifiers_list(
@@ -363864,14 +363864,14 @@ pub static timelib_timezone_db_data_builtin: [::core::ffi::c_uchar; 356818] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub static mut timezonedb_builtin: timelib_tzdb = {
+pub static timezonedb_builtin: php_zend_helpers::SyncStatic<timelib_tzdb> = php_zend_helpers::SyncStatic({
     _timelib_tzdb {
         version: b"2026.6\0" as *const u8 as *const ::core::ffi::c_char,
         index_size: 598 as ::core::ffi::c_int,
         index: &raw const timezonedb_idx_builtin as *const timelib_tzdb_index_entry,
         data: &raw const timelib_timezone_db_data_builtin as *const ::core::ffi::c_uchar,
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

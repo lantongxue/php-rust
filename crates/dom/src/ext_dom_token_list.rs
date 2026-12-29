@@ -2240,7 +2240,7 @@ unsafe extern "C" fn dom_token_list_it_move_forward(
         zend_hash_move_forward_ex(token_set, &raw mut (*iterator).pos);
     };
 }
-static mut dom_token_list_it_funcs: zend_object_iterator_funcs = {
+static dom_token_list_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             dom_token_list_it_dtor
@@ -2269,7 +2269,7 @@ static mut dom_token_list_it_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn dom_token_list_get_iterator(
     mut ce: *mut zend_class_entry,
@@ -2365,7 +2365,7 @@ pub unsafe extern "C" fn dom_token_list_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).it.funcs = &raw const dom_token_list_it_funcs;
+    (*iterator).it.funcs = &raw const dom_token_list_it_funcs as *const _;
     (*iterator).cache_tag = (*intern).cache_tag;
     return &raw mut (*iterator).it;
 }

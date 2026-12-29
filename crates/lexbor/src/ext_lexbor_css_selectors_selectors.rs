@@ -368,7 +368,7 @@ unsafe extern "C" fn lxb_css_parser_buffer_set(
 ) {
     lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
 }
-static mut lxb_css_selectors_complex_list_cb: lxb_css_syntax_cb_components_t = {
+static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -385,8 +385,8 @@ static mut lxb_css_selectors_complex_list_cb: lxb_css_syntax_cb_components_t = {
                ,
         ),
     }
-};
-static mut lxb_css_selectors_compound_list_cb: lxb_css_syntax_cb_components_t = {
+});
+static lxb_css_selectors_compound_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -403,8 +403,8 @@ static mut lxb_css_selectors_compound_list_cb: lxb_css_syntax_cb_components_t = 
                ,
         ),
     }
-};
-static mut lxb_css_selectors_simple_list_cb: lxb_css_syntax_cb_components_t = {
+});
+static lxb_css_selectors_simple_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -421,8 +421,8 @@ static mut lxb_css_selectors_simple_list_cb: lxb_css_syntax_cb_components_t = {
                ,
         ),
     }
-};
-static mut lxb_css_selectors_relative_list_cb: lxb_css_syntax_cb_components_t = {
+});
+static lxb_css_selectors_relative_list_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -439,8 +439,8 @@ static mut lxb_css_selectors_relative_list_cb: lxb_css_syntax_cb_components_t = 
                ,
         ),
     }
-};
-static mut lxb_css_selectors_complex_cb: lxb_css_syntax_cb_components_t = {
+});
+static lxb_css_selectors_complex_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -457,8 +457,8 @@ static mut lxb_css_selectors_complex_cb: lxb_css_syntax_cb_components_t = {
                ,
         ),
     }
-};
-static mut lxb_css_selectors_compound_cb: lxb_css_syntax_cb_components_t = {
+});
+static lxb_css_selectors_compound_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -475,8 +475,8 @@ static mut lxb_css_selectors_compound_cb: lxb_css_syntax_cb_components_t = {
                ,
         ),
     }
-};
-static mut lxb_css_selectors_simple_cb: lxb_css_syntax_cb_components_t = {
+});
+static lxb_css_selectors_simple_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -493,8 +493,8 @@ static mut lxb_css_selectors_simple_cb: lxb_css_syntax_cb_components_t = {
                ,
         ),
     }
-};
-static mut lxb_css_selectors_relative_cb: lxb_css_syntax_cb_components_t = {
+});
+static lxb_css_selectors_relative_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_components_t> = php_zend_helpers::SyncStatic({
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
@@ -511,7 +511,7 @@ static mut lxb_css_selectors_relative_cb: lxb_css_syntax_cb_components_t = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t {
     return lexbor_calloc(
@@ -580,7 +580,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_complex_list(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_complex_list_cb,
+        &raw const lxb_css_selectors_complex_list_cb as *const _,
         data,
         length,
     );
@@ -592,7 +592,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_compound_list(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_compound_list_cb,
+        &raw const lxb_css_selectors_compound_list_cb as *const _,
         data,
         length,
     );
@@ -604,7 +604,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_simple_list(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_simple_list_cb,
+        &raw const lxb_css_selectors_simple_list_cb as *const _,
         data,
         length,
     );
@@ -616,7 +616,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_relative_list(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_relative_list_cb,
+        &raw const lxb_css_selectors_relative_list_cb as *const _,
         data,
         length,
     );
@@ -750,7 +750,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_complex(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_complex_cb,
+        &raw const lxb_css_selectors_complex_cb as *const _,
         data,
         length,
     );
@@ -762,7 +762,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_compound(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_compound_cb,
+        &raw const lxb_css_selectors_compound_cb as *const _,
         data,
         length,
     );
@@ -774,7 +774,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_simple(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_simple_cb,
+        &raw const lxb_css_selectors_simple_cb as *const _,
         data,
         length,
     );
@@ -786,7 +786,7 @@ pub unsafe extern "C" fn lxb_css_selectors_parse_relative(
 ) -> *mut lxb_css_selector_list_t {
     return lxb_css_selectors_parse_list(
         parser,
-        &raw const lxb_css_selectors_relative_cb,
+        &raw const lxb_css_selectors_relative_cb as *const _,
         data,
         length,
     );

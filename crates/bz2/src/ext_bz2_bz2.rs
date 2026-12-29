@@ -926,7 +926,7 @@ unsafe extern "C" fn php_bz2iop_flush(
         as *mut php_bz2_stream_data_t;
     return BZ2_bzflush((*self_0).bz_file);
 }
-pub static mut php_stream_bz2io_ops: php_stream_ops = {
+pub static php_stream_bz2io_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_bz2iop_write
@@ -950,7 +950,7 @@ pub static mut php_stream_bz2io_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 unsafe fn php_bz2_bzdopen(
     mut fd: php_socket_t,
     mut mode: *const ::core::ffi::c_char,
@@ -1100,7 +1100,7 @@ pub unsafe extern "C" fn _php_stream_bz2open_from_BZFILE(
     }
     (*self_0).bz_file = bz;
     return _php_stream_alloc(
-        &raw const php_stream_bz2io_ops,
+        &raw const php_stream_bz2io_ops as *const _,
         self_0 as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
@@ -1186,7 +1186,7 @@ pub unsafe extern "C" fn _php_stream_bz2open(
     }
     return ::core::ptr::null_mut::<php_stream>();
 }
-static mut bzip2_stream_wops: php_stream_wrapper_ops = {
+static bzip2_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             _php_stream_bz2open
@@ -1203,21 +1203,21 @@ static mut bzip2_stream_wops: php_stream_wrapper_ops = {
         stream_rmdir: None,
         stream_metadata: None,
     }
-};
-pub static mut php_stream_bzip2_wrapper: php_stream_wrapper = {
+});
+pub static php_stream_bzip2_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const bzip2_stream_wops,
+        wops: &raw const bzip2_stream_wops as *const _,
         abstract_0: NULL_0,
         is_url: 0 as ::core::ffi::c_int,
     }
-};
+});
 pub unsafe extern "C" fn zm_startup_bz2(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_register_url_stream_wrapper(
         b"compress.bzip2\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_bzip2_wrapper,
+        &raw const php_stream_bzip2_wrapper as *const _,
     );
     php_stream_filter_register_factory(
         b"bzip2.*\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1949,7 +1949,7 @@ unsafe fn php_bz2_error(
         }
         return;
     }
-    if !((*stream).ops == &raw const php_stream_bz2io_ops) {
+    if !((*stream).ops == &raw const php_stream_bz2io_ops as *const _) {
         zend_argument_type_error(
             1 as uint32_t,
             b"must be a bz2 stream\0" as *const u8 as *const ::core::ffi::c_char,

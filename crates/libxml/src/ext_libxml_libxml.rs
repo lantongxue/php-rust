@@ -2241,7 +2241,7 @@ pub static mut libxml_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-static mut php_libxml_default_document_handlers: php_libxml_document_handlers = {
+static php_libxml_default_document_handlers: php_zend_helpers::SyncStatic<php_libxml_document_handlers> = php_zend_helpers::SyncStatic({
     php_libxml_document_handlers {
         dump_node_to_str: Some(
             php_libxml_default_dump_node_to_str
@@ -2260,7 +2260,7 @@ static mut php_libxml_default_document_handlers: php_libxml_document_handlers = 
                ,
         ),
     }
-};
+});
 unsafe fn php_libxml_set_old_ns_list(
     mut doc: xmlDocPtr,
     mut first: xmlNsPtr,
@@ -4772,7 +4772,7 @@ pub unsafe extern "C" fn php_libxml_increment_doc_ref(
         >();
         (*(*object).document)
             .set_class_type(PHP_LIBXML_CLASS_UNSET as php_libxml_class_type);
-        (*(*object).document).handlers = &raw const php_libxml_default_document_handlers;
+        (*(*object).document).handlers = &raw const php_libxml_default_document_handlers as *const _;
         (*(*object).document)
             .set_quirks_mode(PHP_LIBXML_NO_QUIRKS as php_libxml_quirks_mode);
     }
@@ -6208,7 +6208,7 @@ unsafe fn register_class_LibXMLError() -> *mut zend_class_entry {
         strlen(b"LibXMLError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

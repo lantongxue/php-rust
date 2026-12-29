@@ -371,7 +371,7 @@ pub unsafe extern "C" fn listformatter_register_class() {
     }
     (*ce).create_object = Some(listformatter_create_object);
     ::core::ptr::copy_nonoverlapping(
-        &raw const std_object_handlers,
+        &raw const std_object_handlers as *const _,
         &raw mut LISTFORMATTER_HANDLERS,
         1,
     );

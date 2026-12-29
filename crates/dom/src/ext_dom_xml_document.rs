@@ -1074,7 +1074,7 @@ unsafe extern "C" fn php_new_dom_dump_doc_to_file(
         encoding,
     );
 }
-static mut php_new_dom_default_document_handlers: php_libxml_document_handlers = {
+static php_new_dom_default_document_handlers: php_zend_helpers::SyncStatic<php_libxml_document_handlers> = php_zend_helpers::SyncStatic({
     php_libxml_document_handlers {
         dump_node_to_str: Some(
             php_new_dom_dump_node_to_str
@@ -1093,11 +1093,11 @@ static mut php_new_dom_default_document_handlers: php_libxml_document_handlers =
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn dom_set_xml_class(mut document: *mut php_libxml_ref_obj) {
     (*document).set_class_type(PHP_LIBXML_CLASS_MODERN as php_libxml_class_type);
-    (*document).handlers = &raw const php_new_dom_default_document_handlers;
+    (*document).handlers = &raw const php_new_dom_default_document_handlers as *const _;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

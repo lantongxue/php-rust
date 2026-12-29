@@ -588,7 +588,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_get_info(
     let mut status: zend_result = php_libxml_svg_image_handle(stream, &raw mut result);
     return result;
 }
-static mut svg_image_handler: php_image_handler = {
+static svg_image_handler: php_zend_helpers::SyncStatic<php_image_handler> = php_zend_helpers::SyncStatic({
     php_image_handler {
         mime_type: b"image/svg+xml\0" as *const u8 as *const ::core::ffi::c_char,
         extension: b".svg\0" as *const u8 as *const ::core::ffi::c_char,
@@ -602,10 +602,10 @@ static mut svg_image_handler: php_image_handler = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn php_libxml_register_image_svg_handler() {
-    svg_image_type_id = php_image_register_handler(&raw const svg_image_handler);
+    svg_image_type_id = php_image_register_handler(&raw const svg_image_handler as *const _);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_libxml_unregister_image_svg_handler() -> zend_result {

@@ -2521,7 +2521,7 @@ unsafe extern "C" fn read_property(
             retval = &raw mut executor_globals.uninitialized_zval;
         }
     } else {
-        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers;
+        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers as *const _;
         retval = (*std_hnd)
             .read_property
             .expect(
@@ -2548,7 +2548,7 @@ unsafe extern "C" fn write_property(
     if !hnd.is_null() {
         (*hnd).write_func.expect("non-null function pointer")(obj, value);
     } else {
-        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers;
+        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers as *const _;
         (*std_hnd)
             .write_property
             .expect(
@@ -2633,7 +2633,7 @@ unsafe fn object_has_property(
             }
         }
     } else {
-        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers;
+        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers as *const _;
         ret = (*std_hnd)
             .has_property
             .expect(
@@ -2806,7 +2806,7 @@ unsafe extern "C" fn get_property_ptr_ptr(
     if !hnd.is_null() && (*hnd).get_ptr_ptr_func.is_some() {
         retval = (*hnd).get_ptr_ptr_func.expect("non-null function pointer")(obj);
     } else {
-        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers;
+        let mut std_hnd: *const zend_object_handlers = &raw const std_object_handlers as *const _;
         retval = (*std_hnd)
             .get_property_ptr_ptr
             .expect("non-null function pointer")(object, member, type_0, cache_slot)
@@ -6137,7 +6137,7 @@ unsafe fn register_classes() {
         strlen(b"Event\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce.info.internal.builtin_functions = &raw const class_Event_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce.c2rust_unnamed_0.create_object = Some(
@@ -6344,7 +6344,7 @@ unsafe fn register_classes() {
         strlen(b"EventBase\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_0.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_0.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_0.info.internal.builtin_functions = &raw const class_EventBase_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_0.c2rust_unnamed_0.create_object = Some(
@@ -6500,7 +6500,7 @@ unsafe fn register_classes() {
         strlen(b"EventConfig\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_1.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_1.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_1.info.internal.builtin_functions = &raw const class_EventConfig_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_1.c2rust_unnamed_0.create_object = Some(
@@ -6656,7 +6656,7 @@ unsafe fn register_classes() {
         strlen(b"EventBufferEvent\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_2.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_2.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_2.info.internal.builtin_functions = &raw const class_EventBufferEvent_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_2.c2rust_unnamed_0.create_object = Some(
@@ -6890,7 +6890,7 @@ unsafe fn register_classes() {
         strlen(b"EventBuffer\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_3.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_3.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_3.info.internal.builtin_functions = &raw const class_EventBuffer_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_3.c2rust_unnamed_0.create_object = Some(
@@ -7102,7 +7102,7 @@ unsafe fn register_classes() {
         strlen(b"EventDnsBase\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_4.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_4.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_4.info.internal.builtin_functions = &raw const class_EventDnsBase_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_4.c2rust_unnamed_0.create_object = Some(
@@ -7258,7 +7258,7 @@ unsafe fn register_classes() {
         strlen(b"EventListener\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_5.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_5.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_5.info.internal.builtin_functions = &raw const class_EventListener_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_5.c2rust_unnamed_0.create_object = Some(
@@ -7464,7 +7464,7 @@ unsafe fn register_classes() {
         strlen(b"EventHttpConnection\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_6.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_6.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_6.info.internal.builtin_functions = &raw const class_EventHttpConnection_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_6.c2rust_unnamed_0.create_object = Some(
@@ -7620,7 +7620,7 @@ unsafe fn register_classes() {
         strlen(b"EventHttp\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_7.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_7.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_7.info.internal.builtin_functions = &raw const class_EventHttp_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_7.c2rust_unnamed_0.create_object = Some(
@@ -7776,7 +7776,7 @@ unsafe fn register_classes() {
         strlen(b"EventHttpRequest\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_8.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_8.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_8.info.internal.builtin_functions = &raw const class_EventHttpRequest_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_8.c2rust_unnamed_0.create_object = Some(
@@ -7932,7 +7932,7 @@ unsafe fn register_classes() {
         strlen(b"EventUtil\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_9.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_9.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_9.info.internal.builtin_functions = &raw const class_EventUtil_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_9.c2rust_unnamed_0.create_object = Some(
@@ -8088,7 +8088,7 @@ unsafe fn register_classes() {
         strlen(b"EventSslContext\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    tmp_ce_10.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce_10.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce_10.info.internal.builtin_functions = &raw const class_EventSslContext_methods
         as *const zend_function_entry as *const _zend_function_entry;
     tmp_ce_10.c2rust_unnamed_0.create_object = Some(
@@ -8168,7 +8168,7 @@ unsafe fn register_classes() {
         strlen(b"EventException\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    ce_exception.default_object_handlers = &raw const std_object_handlers;
+    ce_exception.default_object_handlers = &raw const std_object_handlers as *const _;
     ce_exception.info.internal.builtin_functions = ::core::ptr::null::<
         _zend_function_entry,
     >();

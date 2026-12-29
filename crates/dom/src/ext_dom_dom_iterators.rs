@@ -580,7 +580,7 @@ unsafe extern "C" fn php_dom_iterator_move_forward(mut iter: *mut zend_object_it
     }
     zval_ptr_dtor(&raw mut garbage);
 }
-static mut php_dom_iterator_funcs: zend_object_iterator_funcs = {
+static php_dom_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             php_dom_iterator_dtor
@@ -606,7 +606,7 @@ static mut php_dom_iterator_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn php_dom_get_iterator(
     mut ce: *mut zend_class_entry,
@@ -710,7 +710,7 @@ pub unsafe extern "C" fn php_dom_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const php_dom_iterator_funcs;
+    (*iterator).intern.funcs = &raw const php_dom_iterator_funcs as *const _;
     intern = php_dom_obj_from_obj((*object).value.obj as *mut zend_object);
     objmap = (*intern).ptr as *mut dom_nnodemap_object;
     (*(*objmap).handler)

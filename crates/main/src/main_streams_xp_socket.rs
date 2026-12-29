@@ -623,7 +623,7 @@ pub const PF_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PF_UNIX: ::core::ffi::c_int = PF_LOCAL;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
 #[no_mangle]
-pub static mut php_stream_generic_socket_ops: php_stream_ops = {
+pub static php_stream_generic_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -655,9 +655,9 @@ pub static mut php_stream_generic_socket_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_socket_ops: php_stream_ops = {
+pub static php_stream_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -689,7 +689,7 @@ pub static mut php_stream_socket_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn php_sockop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
@@ -1428,7 +1428,7 @@ unsafe extern "C" fn php_sockop_cast(
         _ => return FAILURE as ::core::ffi::c_int,
     };
 }
-static mut php_stream_udp_socket_ops: php_stream_ops = {
+static php_stream_udp_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -1460,8 +1460,8 @@ static mut php_stream_udp_socket_ops: php_stream_ops = {
                ,
         ),
     }
-};
-static mut php_stream_unix_socket_ops: php_stream_ops = {
+});
+static php_stream_unix_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -1493,8 +1493,8 @@ static mut php_stream_unix_socket_ops: php_stream_ops = {
                ,
         ),
     }
-};
-static mut php_stream_unixdg_socket_ops: php_stream_ops = {
+});
+static php_stream_unixdg_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_sockop_write
@@ -1526,7 +1526,7 @@ static mut php_stream_unixdg_socket_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 #[inline]
 unsafe fn parse_unix_address(
     mut xparam: *mut php_stream_xport_param,
@@ -1698,8 +1698,8 @@ unsafe fn php_tcp_sockop_bind(
     let mut err: ::core::ffi::c_int = 0;
     let mut sockopts: ::core::ffi::c_long = STREAM_SOCKOP_NONE as ::core::ffi::c_long;
     let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
-    if (*stream).ops == &raw const php_stream_unix_socket_ops
-        || (*stream).ops == &raw const php_stream_unixdg_socket_ops
+    if (*stream).ops == &raw const php_stream_unix_socket_ops as *const _
+        || (*stream).ops == &raw const php_stream_unixdg_socket_ops as *const _
     {
         let mut unix_addr: sockaddr_un = sockaddr_un {
             sun_family: 0,
@@ -1707,7 +1707,7 @@ unsafe fn php_tcp_sockop_bind(
         };
         (*sock).socket = socket(
             PF_UNIX,
-            if (*stream).ops == &raw const php_stream_unix_socket_ops {
+            if (*stream).ops == &raw const php_stream_unix_socket_ops as *const _ {
                 SOCK_STREAM as ::core::ffi::c_int
             } else {
                 SOCK_DGRAM as ::core::ffi::c_int
@@ -1721,7 +1721,7 @@ unsafe fn php_tcp_sockop_bind(
                     0 as size_t,
                     b"Failed to create unix%s socket %s\0" as *const u8
                         as *const ::core::ffi::c_char,
-                    if (*stream).ops == &raw const php_stream_unix_socket_ops {
+                    if (*stream).ops == &raw const php_stream_unix_socket_ops as *const _ {
                         b"\0" as *const u8 as *const ::core::ffi::c_char
                     } else {
                         b"datagram\0" as *const u8 as *const ::core::ffi::c_char
@@ -1796,7 +1796,7 @@ unsafe fn php_tcp_sockop_bind(
     {
         sockopts |= STREAM_SOCKOP_SO_REUSEPORT as ::core::ffi::c_long;
     }
-    if (*stream).ops == &raw const php_stream_udp_socket_ops
+    if (*stream).ops == &raw const php_stream_udp_socket_ops as *const _
         && !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
             (*(*stream).ctx).ptr
         } else {
@@ -1822,7 +1822,7 @@ unsafe fn php_tcp_sockop_bind(
     (*sock).socket = php_network_bind_socket_to_local_addr(
         host,
         portno as ::core::ffi::c_uint,
-        if (*stream).ops == &raw const php_stream_udp_socket_ops {
+        if (*stream).ops == &raw const php_stream_udp_socket_ops as *const _ {
             SOCK_DGRAM as ::core::ffi::c_int
         } else {
             SOCK_STREAM as ::core::ffi::c_int
@@ -1858,8 +1858,8 @@ unsafe fn php_tcp_sockop_connect(
     let mut ret: ::core::ffi::c_int = 0;
     let mut tmpzval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut sockopts: ::core::ffi::c_long = STREAM_SOCKOP_NONE as ::core::ffi::c_long;
-    if (*stream).ops == &raw const php_stream_unix_socket_ops
-        || (*stream).ops == &raw const php_stream_unixdg_socket_ops
+    if (*stream).ops == &raw const php_stream_unix_socket_ops as *const _
+        || (*stream).ops == &raw const php_stream_unixdg_socket_ops as *const _
     {
         let mut unix_addr: sockaddr_un = sockaddr_un {
             sun_family: 0,
@@ -1867,7 +1867,7 @@ unsafe fn php_tcp_sockop_connect(
         };
         (*sock).socket = socket(
             PF_UNIX,
-            if (*stream).ops == &raw const php_stream_unix_socket_ops {
+            if (*stream).ops == &raw const php_stream_unix_socket_ops as *const _ {
                 SOCK_STREAM as ::core::ffi::c_int
             } else {
                 SOCK_DGRAM as ::core::ffi::c_int
@@ -1944,7 +1944,7 @@ unsafe fn php_tcp_sockop_connect(
                 &raw mut (*xparam).outputs.error_text,
             );
         }
-        if (*stream).ops == &raw const php_stream_udp_socket_ops
+        if (*stream).ops == &raw const php_stream_udp_socket_ops as *const _
             && !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
                 (*(*stream).ctx).ptr
             } else {
@@ -1967,9 +1967,9 @@ unsafe fn php_tcp_sockop_connect(
         {
             sockopts |= STREAM_SOCKOP_SO_BROADCAST as ::core::ffi::c_long;
         }
-        if (*stream).ops != &raw const php_stream_udp_socket_ops
-            && (*stream).ops != &raw const php_stream_unix_socket_ops
-            && (*stream).ops != &raw const php_stream_unixdg_socket_ops
+        if (*stream).ops != &raw const php_stream_udp_socket_ops as *const _
+            && (*stream).ops != &raw const php_stream_unix_socket_ops as *const _
+            && (*stream).ops != &raw const php_stream_unixdg_socket_ops as *const _
             && !((if php_zend_type_core::ptr_is_present((*stream).ctx.is_null()) {
                 (*(*stream).ctx).ptr
             } else {
@@ -1995,7 +1995,7 @@ unsafe fn php_tcp_sockop_connect(
         (*sock).socket = php_network_connect_socket_to_host(
             host,
             portno as ::core::ffi::c_ushort,
-            if (*stream).ops == &raw const php_stream_udp_socket_ops {
+            if (*stream).ops == &raw const php_stream_udp_socket_ops as *const _ {
                 SOCK_DGRAM as ::core::ffi::c_int
             } else {
                 SOCK_STREAM as ::core::ffi::c_int
@@ -2243,28 +2243,28 @@ pub unsafe extern "C" fn php_stream_generic_socket_factory(
         protolen,
     ) == 0 as ::core::ffi::c_int
     {
-        ops = &raw const php_stream_socket_ops;
+        ops = &raw const php_stream_socket_ops as *const _;
     } else if strncmp(
         proto,
         b"udp\0" as *const u8 as *const ::core::ffi::c_char,
         protolen,
     ) == 0 as ::core::ffi::c_int
     {
-        ops = &raw const php_stream_udp_socket_ops;
+        ops = &raw const php_stream_udp_socket_ops as *const _;
     } else if strncmp(
         proto,
         b"unix\0" as *const u8 as *const ::core::ffi::c_char,
         protolen,
     ) == 0 as ::core::ffi::c_int
     {
-        ops = &raw const php_stream_unix_socket_ops;
+        ops = &raw const php_stream_unix_socket_ops as *const _;
     } else if strncmp(
         proto,
         b"udg\0" as *const u8 as *const ::core::ffi::c_char,
         protolen,
     ) == 0 as ::core::ffi::c_int
     {
-        ops = &raw const php_stream_unixdg_socket_ops;
+        ops = &raw const php_stream_unixdg_socket_ops as *const _;
     } else {
         return ::core::ptr::null_mut::<php_stream>();
     }

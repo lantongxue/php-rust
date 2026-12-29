@@ -397,7 +397,7 @@ unsafe extern "C" fn stream_cookie_closer(
             | 8 as ::core::ffi::c_int,
     );
 }
-static mut stream_cookie_functions: cookie_io_functions_t = {
+static stream_cookie_functions: php_zend_helpers::SyncStatic<cookie_io_functions_t> = php_zend_helpers::SyncStatic({
     _IO_cookie_io_functions_t {
         read: Some(
             stream_cookie_reader
@@ -416,7 +416,7 @@ static mut stream_cookie_functions: cookie_io_functions_t = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn php_stream_mode_sanitize_fdopen_fopencookie(
     mut stream: *mut php_stream,
@@ -511,7 +511,7 @@ pub unsafe extern "C" fn _php_stream_cast(
                 *fresh1 = fopencookie(
                     stream as *mut ::core::ffi::c_void,
                     &raw mut fixed_mode as *mut ::core::ffi::c_char,
-                    stream_cookie_functions,
+                    *stream_cookie_functions,
                 );
                 if php_zend_type_core::ptr_is_present((*ret).is_null()) {
                     let mut pos: zend_off_t = 0;

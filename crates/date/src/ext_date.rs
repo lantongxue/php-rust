@@ -4959,7 +4959,7 @@ unsafe extern "C" fn date_period_it_rewind(mut iter: *mut zend_object_iterator) 
     }
     date_period_it_invalidate_current(iter);
 }
-static mut date_period_it_funcs: zend_object_iterator_funcs = {
+static date_period_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(date_period_it_dtor),
         valid: Some(
@@ -4986,7 +4986,7 @@ static mut date_period_it_funcs: zend_object_iterator_funcs = {
         ),
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn date_object_period_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -5076,7 +5076,7 @@ unsafe extern "C" fn date_object_period_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const date_period_it_funcs;
+    (*iterator).intern.funcs = &raw const date_period_it_funcs as *const _;
     (*iterator).object = php_period_obj_from_obj((*object).value.obj as *mut zend_object);
     (*iterator).current.u1.type_info = IS_UNDEF as uint32_t;
     return iterator as *mut zend_object_iterator;
@@ -26889,7 +26889,7 @@ unsafe fn register_class_DateTimeInterface() -> *mut zend_class_entry {
         strlen(b"DateTimeInterface\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DateTimeInterface_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -27676,7 +27676,7 @@ unsafe fn register_class_DateTime(
         strlen(b"DateTime\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DateTime_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -27897,7 +27897,7 @@ unsafe fn register_class_DateTimeImmutable(
         strlen(b"DateTimeImmutable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DateTimeImmutable_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -28528,7 +28528,7 @@ unsafe fn register_class_DateTimeZone() -> *mut zend_class_entry {
         strlen(b"DateTimeZone\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DateTimeZone_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -29106,7 +29106,7 @@ unsafe fn register_class_DateInterval() -> *mut zend_class_entry {
         strlen(b"DateInterval\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DateInterval_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -29322,7 +29322,7 @@ unsafe fn register_class_DatePeriod(
         strlen(b"DatePeriod\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DatePeriod_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -29804,7 +29804,7 @@ unsafe fn register_class_DateError(
         strlen(b"DateError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -29960,7 +29960,7 @@ unsafe fn register_class_DateObjectError(
         strlen(b"DateObjectError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -30116,7 +30116,7 @@ unsafe fn register_class_DateRangeError(
         strlen(b"DateRangeError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -30272,7 +30272,7 @@ unsafe fn register_class_DateException(
         strlen(b"DateException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -30428,7 +30428,7 @@ unsafe fn register_class_DateInvalidTimeZoneException(
         strlen(b"DateInvalidTimeZoneException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -30584,7 +30584,7 @@ unsafe fn register_class_DateInvalidOperationException(
         strlen(b"DateInvalidOperationException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -30740,7 +30740,7 @@ unsafe fn register_class_DateMalformedStringException(
         strlen(b"DateMalformedStringException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -30898,7 +30898,7 @@ unsafe fn register_class_DateMalformedIntervalStringException(
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -31054,7 +31054,7 @@ unsafe fn register_class_DateMalformedPeriodStringException(
         strlen(b"DateMalformedPeriodStringException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

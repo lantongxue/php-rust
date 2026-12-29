@@ -2062,7 +2062,7 @@ pub unsafe extern "C" fn apc_iterator_init(
         strlen(b"APCUIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_APCUIterator_methods
         as *const zend_function_entry as *const _zend_function_entry;
     apc_iterator_ce = zend_register_internal_class(&raw mut ce);

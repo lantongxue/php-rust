@@ -2185,8 +2185,8 @@ pub unsafe extern "C" fn _php_stream_read(
         size = size.wrapping_sub(toread as size_t);
         (*stream).set_has_buffered_data(1 as uint16_t as uint16_t);
         if (*stream).wrapper != &raw mut php_plain_files_wrapper
-            && (*stream).ops != &raw const php_stream_memory_ops
-            && (*stream).ops != &raw const php_stream_temp_ops
+            && (*stream).ops != &raw const php_stream_memory_ops as *const _
+            && (*stream).ops != &raw const php_stream_temp_ops as *const _
         {
             break;
         }
@@ -2620,7 +2620,7 @@ unsafe fn _php_stream_write_buffer(
     }
     let mut old_eof: bool = (*stream).eof() != 0;
     let mut chunk_size: size_t = count;
-    if (*stream).ops == &raw const php_stream_userspace_ops {
+    if (*stream).ops == &raw const php_stream_userspace_ops as *const _ {
         chunk_size = (*stream).chunk_size;
     }
     loop {

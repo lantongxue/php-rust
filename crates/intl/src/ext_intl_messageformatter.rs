@@ -2400,7 +2400,7 @@ pub unsafe extern "C" fn msgformat_register_class() {
     (*ce).default_object_handlers =
         &raw const MESSAGEFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
-        &raw const std_object_handlers,
+        &raw const std_object_handlers as *const _,
         &raw mut MESSAGEFORMATTER_HANDLERS,
         1,
     );

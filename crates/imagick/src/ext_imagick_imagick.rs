@@ -2863,21 +2863,21 @@ static mut php_imagick_functions: [zend_function_entry; 1] = [
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ];
-pub static mut php_imagickdraw_class_methods: *const zend_function_entry = {
+pub static php_imagickdraw_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_ImagickDraw_methods as *const zend_function_entry
-};
-pub static mut php_imagickpixeliterator_class_methods: *const zend_function_entry = {
+});
+pub static php_imagickpixeliterator_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_ImagickPixelIterator_methods as *const zend_function_entry
-};
-pub static mut php_imagickpixel_class_methods: *const zend_function_entry = {
+});
+pub static php_imagickpixel_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_ImagickPixel_methods as *const zend_function_entry
-};
-pub static mut php_imagick_class_methods: *const zend_function_entry = {
+});
+pub static php_imagick_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_Imagick_methods as *const zend_function_entry
-};
-pub static mut php_imagickkernel_class_methods: *const zend_function_entry = {
+});
+pub static php_imagickkernel_class_methods: php_zend_helpers::SyncStatic<*const zend_function_entry> = php_zend_helpers::SyncStatic({
     &raw const class_ImagickKernel_methods as *const zend_function_entry
-};
+});
 unsafe extern "C" fn php_imagick_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut php_imagick_object = php_imagick_fetch_object(object);
     if php_zend_type_core::ptr_is_absent(intern.is_null()) {
@@ -3146,7 +3146,7 @@ unsafe extern "C" fn php_imagick_read_property(
     let mut std_hnd: *const zend_object_handlers = ::core::ptr::null::<
         zend_object_handlers,
     >();
-    std_hnd = &raw const std_object_handlers;
+    std_hnd = &raw const std_object_handlers as *const _;
     ret = (*std_hnd)
         .has_property
         .expect("non-null function pointer")(object, member, type_0, cache_slot);
@@ -3559,7 +3559,7 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagick_exception_class_entry = zend_register_internal_class_ex(
         &raw mut ce,
@@ -3578,7 +3578,7 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickDrawException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickdraw_exception_class_entry = zend_register_internal_class_ex(
         &raw mut ce,
@@ -3599,7 +3599,7 @@ pub unsafe extern "C" fn zm_startup_imagick(
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickpixeliterator_exception_class_entry = zend_register_internal_class_ex(
         &raw mut ce,
@@ -3618,7 +3618,7 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickPixelException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickpixel_exception_class_entry = zend_register_internal_class_ex(
         &raw mut ce,
@@ -3637,7 +3637,7 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickKernelException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     php_imagickkernel_exception_class_entry = zend_register_internal_class_ex(
         &raw mut ce,
@@ -3656,8 +3656,8 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"Imagick\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
-    ce.info.internal.builtin_functions = php_imagick_class_methods
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = *php_imagick_class_methods
         as *const _zend_function_entry;
     imagick_object_handlers.clone_obj = Some(
         php_imagick_clone_imagick_object
@@ -3705,8 +3705,8 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickDraw\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
-    ce.info.internal.builtin_functions = php_imagickdraw_class_methods
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = *php_imagickdraw_class_methods
         as *const _zend_function_entry;
     imagickdraw_object_handlers.clone_obj = Some(
         php_imagick_clone_imagickdraw_object
@@ -3736,8 +3736,8 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickPixelIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
-    ce.info.internal.builtin_functions = php_imagickpixeliterator_class_methods
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = *php_imagickpixeliterator_class_methods
         as *const _zend_function_entry;
     imagickpixeliterator_object_handlers.clone_obj = None;
     imagickpixeliterator_object_handlers.offset = 16 as ::core::ffi::c_ulong
@@ -3770,8 +3770,8 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickPixel\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
-    ce.info.internal.builtin_functions = php_imagickpixel_class_methods
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = *php_imagickpixel_class_methods
         as *const _zend_function_entry;
     imagickpixel_object_handlers.clone_obj = Some(
         php_imagick_clone_imagickpixel_object
@@ -3802,8 +3802,8 @@ pub unsafe extern "C" fn zm_startup_imagick(
         strlen(b"ImagickKernel\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
-    ce.info.internal.builtin_functions = php_imagickkernel_class_methods
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = *php_imagickkernel_class_methods
         as *const _zend_function_entry;
     imagickkernel_object_handlers.get_debug_info = Some(
         php_imagickkernel_get_debug_info
