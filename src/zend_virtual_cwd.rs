@@ -432,12 +432,10 @@ pub unsafe extern "C" fn virtual_cwd_main_cwd_init(mut reinit: uint8_t) {
     main_cwd_state.cwd_length = strlen(&raw mut cwd as *mut ::core::ffi::c_char);
     main_cwd_state.cwd = strdup(&raw mut cwd as *mut ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn virtual_cwd_startup() {
     virtual_cwd_main_cwd_init(0 as uint8_t);
     cwd_globals_ctor(&raw mut cwd_globals);
 }
-#[no_mangle]
 pub unsafe extern "C" fn virtual_cwd_shutdown() {
     cwd_globals_dtor(&raw mut cwd_globals);
     free(main_cwd_state.cwd as *mut ::core::ffi::c_void);

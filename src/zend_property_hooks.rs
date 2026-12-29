@@ -830,7 +830,6 @@ unsafe fn zho_build_properties_ex(
     }
     return properties;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hooked_object_build_properties(
     mut zobj: *mut zend_object,
 ) -> *mut zend_array {

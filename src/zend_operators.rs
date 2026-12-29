@@ -1,3 +1,4 @@
+use crate::zend_object_handlers::zend_std_build_object_properties_array;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi8, _mm_and_si128, _mm_cmpgt_epi8, _mm_cmplt_epi8,
@@ -100,7 +101,6 @@ extern "C" {
         writeobj: *mut zval,
         type_0: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zend_std_build_object_properties_array(zobj: *mut zend_object) -> *mut HashTable;
     fn zend_get_properties_for(
         obj: *mut zval,
         purpose: zend_prop_purpose,
@@ -2711,7 +2711,6 @@ pub unsafe extern "C" fn zend_incompatible_double_to_long_error(
         d,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_incompatible_string_to_long_error(
     mut s: *const zend_string,
 ) {
@@ -4002,7 +4001,6 @@ pub unsafe extern "C" fn mod_function(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn boolean_xor_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -4078,7 +4076,6 @@ pub unsafe extern "C" fn boolean_xor_function(
         crate::zend_type_core::xor_result_type(vals[0], vals[1]) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn boolean_not_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -4132,7 +4129,6 @@ pub unsafe extern "C" fn boolean_not_function(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn bitwise_not_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -5917,7 +5913,6 @@ pub unsafe extern "C" fn zend_is_identical(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn is_identical_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -5928,7 +5923,6 @@ pub unsafe extern "C" fn is_identical_function(
     ) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn is_not_identical_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -5939,7 +5933,6 @@ pub unsafe extern "C" fn is_not_identical_function(
     ) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn is_equal_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -5950,7 +5943,6 @@ pub unsafe extern "C" fn is_equal_function(
     ) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn is_not_equal_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -5961,7 +5953,6 @@ pub unsafe extern "C" fn is_not_equal_function(
     ) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn is_smaller_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -5972,7 +5963,6 @@ pub unsafe extern "C" fn is_smaller_function(
     ) as uint32_t;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn is_smaller_or_equal_function(
     mut result: *mut zval,
     mut op1: *mut zval,
@@ -7140,7 +7130,6 @@ pub unsafe extern "C" fn zend_binary_strcmp(
         ::core::slice::from_raw_parts(s2 as *const u8, len2),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_binary_strncmp(
     mut s1: *const ::core::ffi::c_char,
     mut len1: size_t,

@@ -615,7 +615,6 @@ pub unsafe fn zend_init_interned_strings_ht(
         zend_hash_real_init_mixed(interned_strings);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_interned_strings_init() {
     let mut s: [::core::ffi::c_char; 2] = [0; 2];
     interned_string_request_handler = Some(

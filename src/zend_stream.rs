@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_fopen;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -65,8 +66,6 @@ extern "C" {
         __stream: *mut FILE,
     ) -> ::core::ffi::c_ulong;
     fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
-    static mut zend_fopen:
-        php_zend_layout::OptExternFn2<*mut zend_string, *mut *mut zend_string, *mut FILE>;
     static mut zend_stream_open_function:
         php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result>;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;

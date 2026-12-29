@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_dfg::zend_build_dfg;
+use crate::zend_dump::zend_dump_dfg;
+use crate::zend_dump::zend_dump_phi_placement;
+use crate::zend_optimizer::zend_optimizer_get_class_entry;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -78,20 +82,7 @@ extern "C" {
     fn _emalloc_48() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_build_dfg(
-        op_array: *const zend_op_array,
-        cfg: *const zend_cfg,
-        dfg: *mut zend_dfg,
-        build_flags: uint32_t,
-    );
-    fn zend_dump_dfg(op_array: *const zend_op_array, cfg: *const zend_cfg, dfg: *const zend_dfg);
-    fn zend_dump_phi_placement(op_array: *const zend_op_array, ssa: *const zend_ssa);
     fn zend_array_type_info(zv: *const zval) -> uint32_t;
-    fn zend_optimizer_get_class_entry(
-        script: *const zend_script,
-        op_array: *const zend_op_array,
-        lcname: *mut zend_string,
-    ) -> *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -6199,7 +6190,6 @@ pub unsafe extern "C" fn zend_ssa_replace_use_chain(
     }
     unreachable!();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ssa_remove_instr(
     mut ssa: *mut zend_ssa,
     mut opline: *mut zend_op,
@@ -6316,7 +6306,6 @@ unsafe fn zend_ssa_remove_phi_from_block(
     }
     *cur = (**cur).next;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ssa_remove_defs_of_instr(
     mut ssa: *mut zend_ssa,
     mut ssa_op: *mut zend_ssa_op,
@@ -6380,7 +6369,6 @@ unsafe fn zend_ssa_remove_phi_source(
     }
     zend_ssa_remove_use_of_phi_source(ssa, phi, var_num, next_phi);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ssa_remove_phi(mut ssa: *mut zend_ssa, mut phi: *mut zend_ssa_phi) {
     zend_ssa_remove_uses_of_phi_sources(ssa, phi);
     zend_ssa_remove_phi_from_block(ssa, phi);
@@ -6388,7 +6376,6 @@ pub unsafe extern "C" fn zend_ssa_remove_phi(mut ssa: *mut zend_ssa, mut phi: *m
     *fresh23 = ::core::ptr::null_mut::<zend_ssa_phi>();
     (*phi).ssa_var = -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ssa_remove_uses_of_var(
     mut ssa: *mut zend_ssa,
     mut var_num: ::core::ffi::c_int,
@@ -6442,7 +6429,6 @@ pub unsafe extern "C" fn zend_ssa_remove_uses_of_var(
     }
     (*var).use_chain = -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ssa_remove_predecessor(
     mut ssa: *mut zend_ssa,
     mut from: ::core::ffi::c_int,
@@ -6504,7 +6490,6 @@ pub unsafe extern "C" fn zend_ssa_remove_predecessor(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ssa_remove_block(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,
@@ -6537,7 +6522,6 @@ pub unsafe extern "C" fn zend_ssa_remove_block(
     }
     zend_ssa_remove_block_from_cfg(ssa, i);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ssa_remove_block_from_cfg(
     mut ssa: *mut zend_ssa,
     mut i: ::core::ffi::c_int,

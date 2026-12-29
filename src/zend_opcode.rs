@@ -1,6 +1,18 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_compile::zend_resolve_goto_label;
+use crate::zend_extensions::zend_extension_flags;
+use crate::zend_extensions::zend_op_array_extension_handles;
+use crate::zend_operators::boolean_xor_function;
+use crate::zend_operators::boolean_not_function;
+use crate::zend_operators::bitwise_not_function;
+use crate::zend_operators::is_identical_function;
+use crate::zend_operators::is_not_identical_function;
+use crate::zend_operators::is_equal_function;
+use crate::zend_operators::is_not_equal_function;
+use crate::zend_operators::is_smaller_function;
+use crate::zend_operators::is_smaller_or_equal_function;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -41,7 +53,6 @@ extern "C" {
         ...
     ) -> !;
     fn zend_get_compiled_filename() -> *mut zend_string;
-    fn zend_resolve_goto_label(op_array: *mut zend_op_array, opline: *mut zend_op);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
@@ -132,34 +143,19 @@ extern "C" {
     fn pow_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn div_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn mod_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn boolean_xor_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn boolean_not_function(result: *mut zval, op1: *mut zval) -> zend_result;
-    fn bitwise_not_function(result: *mut zval, op1: *mut zval) -> zend_result;
     fn bitwise_or_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn bitwise_and_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn bitwise_xor_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn shift_left_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn shift_right_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_equal_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_identical_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_not_identical_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_not_equal_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_smaller_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_smaller_or_equal_function(
-        result: *mut zval,
-        op1: *mut zval,
-        op2: *mut zval,
-    ) -> zend_result;
     fn compare_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     static mut compiler_globals: _zend_compiler_globals;
     fn zend_ref_del_type_source(
         source_list: *mut zend_property_info_source_list,
         prop: *const zend_property_info,
     );
-    static mut zend_op_array_extension_handles: ::core::ffi::c_int;
     static mut zend_extensions: zend_llist;
-    static mut zend_extension_flags: uint32_t;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
 }
@@ -927,7 +923,6 @@ pub unsafe extern "C" fn destroy_zend_function(mut function: *mut zend_function)
     tmp.u1.type_info = IS_PTR as uint32_t;
     zend_function_dtor(&raw mut tmp);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_type_release(mut type_0: zend_type, mut persistent: bool) {
     if type_0.type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list_type: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
@@ -1007,7 +1002,6 @@ pub unsafe extern "C" fn zend_function_dtor(mut zv: *mut zval) {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_cleanup_internal_class_data(mut ce: *mut zend_class_entry) {
     if crate::zend_type_core::ptr_is_present((*ce).static_members_table__ptr.is_null())
         && !((if (*ce).static_members_table__ptr as uintptr_t
@@ -1178,7 +1172,6 @@ unsafe fn _destroy_zend_class_traits_info(mut ce: *mut zend_class_entry) {
         _efree((*ce).trait_precedences as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_cleanup_mutable_class_data(mut ce: *mut zend_class_entry) {
     let mut mutable_data: *mut zend_class_mutable_data =
         *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
@@ -2561,7 +2554,6 @@ unsafe fn zend_calc_live_ranges(
         _efree(last_use as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_recalc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
@@ -2571,7 +2563,6 @@ pub unsafe extern "C" fn zend_recalc_live_ranges(
     (*op_array).last_live_range = 0 as ::core::ffi::c_int;
     zend_calc_live_ranges(op_array, needs_live_range);
 }
-#[no_mangle]
 pub unsafe extern "C" fn pass_two(mut op_array: *mut zend_op_array) {
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
     let mut end: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
@@ -2877,7 +2868,6 @@ pub unsafe extern "C" fn pass_two(mut op_array: *mut zend_op_array) {
     }
     zend_calc_live_ranges(op_array, None);
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
     match opcode {
         ZEND_BW_NOT => {

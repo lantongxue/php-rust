@@ -33,7 +33,6 @@ pub unsafe extern "C" fn zend_ptr_stack_init_ex(
     (*stack).top = (*stack).max;
     (*stack).persistent = persistent;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_init(mut stack: *mut zend_ptr_stack) {
     zend_ptr_stack_init_ex(stack, false);
 }
@@ -118,7 +117,6 @@ pub unsafe extern "C" fn zend_ptr_stack_apply(
         func.expect("non-null function pointer")(*(*stack).elements.offset(i as isize));
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_reverse_apply(
     mut stack: *mut zend_ptr_stack,
     mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,

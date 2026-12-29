@@ -306,7 +306,6 @@ pub const Big0: ::core::ffi::c_int = Frac_mask1
 pub const Big1: ::core::ffi::c_uint = 0xffffffff as ::core::ffi::c_uint;
 pub const FFFFFFFF: ::core::ffi::c_ulong = 0xffffffff as ::core::ffi::c_ulong;
 pub const Kmax: ::core::ffi::c_int = ZEND_STRTOD_K_MAX;
-#[no_mangle]
 pub unsafe extern "C" fn zend_shutdown_strtod() -> ::core::ffi::c_int {
     destroy_freelist();
     free_p5s();
@@ -3367,7 +3366,6 @@ pub unsafe extern "C" fn zend_dtoa(
     }
     return s0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hex_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
@@ -3422,7 +3420,6 @@ pub unsafe extern "C" fn zend_hex_strtod(
     }
     return value;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_oct_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,
@@ -3464,7 +3461,6 @@ pub unsafe extern "C" fn zend_oct_strtod(
     }
     return value;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_bin_strtod(
     mut str: *const ::core::ffi::c_char,
     mut endptr: *mut *const ::core::ffi::c_char,

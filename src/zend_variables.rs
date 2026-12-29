@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_ast::zend_ast_ref_destroy;
+use crate::zend_list::zend_list_free;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -25,7 +27,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn zend_ast_ref_destroy(ast: *mut zend_ast_ref);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_24() -> *mut ::core::ffi::c_void;
@@ -98,7 +99,6 @@ extern "C" {
     fn zend_array_destroy(ht: *mut HashTable);
     fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn zend_objects_store_del(object: *mut zend_object);
-    fn zend_list_free(res: *mut zend_resource);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

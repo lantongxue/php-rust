@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_ast::zend_ast_process;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -29,6 +30,10 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
+    fn compile_file(
+        file_handle: *mut zend_file_handle,
+        type_0: ::core::ffi::c_int,
+    ) -> *mut zend_op_array;
     fn PHP_MD5Update(
         ctx: *mut PHP_MD5_CTX,
         data: *const ::core::ffi::c_void,
@@ -43,11 +48,6 @@ extern "C" {
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut zend_interrupt_function: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
     static mut zend_compile_file: php_zend_layout::OptExternFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    fn compile_file(
-        file_handle: *mut zend_file_handle,
-        type_0: ::core::ffi::c_int,
-    ) -> *mut zend_op_array;
-    static mut zend_ast_process: zend_ast_process_t;
     static mut module_registry: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     static mut zend_execute_ex: php_zend_layout::OptExternFn1<*mut zend_execute_data, ()>;
