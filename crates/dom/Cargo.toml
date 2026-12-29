@@ -10,6 +10,7 @@ name = "php_c2rust_dom"
 path = "src/lib.rs"
 
 [dependencies]
+php-c2rust-main = { path = "../main" } # pure-rust round 150 cross-crate use
 php-dom-helpers = { path = "../dom-helpers" } # pure-Rust line round 114
 php-lexbor-helpers = { path = "../lexbor-helpers" } # pure-Rust line round 114
 php-zend-helpers = { path = "../zend-helpers" } # pure-Rust line round 111

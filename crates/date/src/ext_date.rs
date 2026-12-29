@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_php_ini::cfg_get_entry;
+use php_c2rust_main::main_snprintf::ap_php_slprintf;
 use crate::ext_date_lib_dow::timelib_iso_day_of_week;
 use crate::ext_date_lib_dow::timelib_days_in_month;
 use crate::ext_date_lib_dow::timelib_isoweek_from_date;
@@ -562,12 +564,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn ap_php_slprintf(
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
@@ -578,7 +574,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn cfg_get_entry(name: *const ::core::ffi::c_char, name_length: size_t) -> *mut zval;
     fn time(__timer: *mut time_t) -> time_t;
     fn strftime(
         __s: *mut ::core::ffi::c_char,

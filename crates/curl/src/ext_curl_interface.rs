@@ -1,3 +1,8 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_streams::_php_stream_stat;
+use php_c2rust_main::main_streams::_php_stream_flush;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_curl_curl_file::curl_CURLFile_class;
 use crate::ext_curl_curl_file::curl_CURLStringFile_class;
 use crate::ext_curl_curl_file::zif_curl_file_create;
@@ -43,6 +48,24 @@ pub struct curl_mimepart {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -365,39 +388,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_flush(
-        stream: *mut php_stream,
-        closing: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_stat(
-        stream: *mut php_stream,
-        ssb: *mut php_stream_statbuf,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -2598,7 +2588,6 @@ pub unsafe extern "C" fn zm_startup_curl(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_curl(&raw mut curl_globals);

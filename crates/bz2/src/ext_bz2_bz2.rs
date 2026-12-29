@@ -1,6 +1,13 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_streams::php_stream_read_to_str;
+use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
+use php_c2rust_main::main_streams::php_unregister_url_stream_wrapper;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
+use php_c2rust_main::main_streams_filter::php_stream_filter_register_factory;
+use php_c2rust_main::main_streams_filter::php_stream_filter_unregister_factory;
 use crate::ext_bz2_bz2_filter::php_bz2_filter_factory;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -11,6 +18,19 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -170,45 +190,10 @@ extern "C" {
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_stream_read_to_str(stream: *mut php_stream, len: size_t) -> *mut zend_string;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn php_register_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-        wrapper: *const php_stream_wrapper,
-    ) -> zend_result;
-    fn php_unregister_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_stream_filter_register_factory(
-        filterpattern: *const ::core::ffi::c_char,
-        factory: *const php_stream_filter_factory,
-    ) -> zend_result;
-    fn php_stream_filter_unregister_factory(
-        filterpattern: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn zif_fwrite(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_fflush(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_fclose(execute_data: *mut zend_execute_data, return_value: *mut zval);

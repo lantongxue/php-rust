@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_bcmath_libbcmath_src_add::bc_add;
 use crate::ext_bcmath_libbcmath_src_compare::bc_compare;
 use crate::ext_bcmath_libbcmath_src_div::bc_divide;
@@ -3638,7 +3639,6 @@ pub unsafe extern "C" fn zm_startup_bcmath(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_bcmath(&raw mut bcmath_globals);

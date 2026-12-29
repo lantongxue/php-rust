@@ -15,6 +15,7 @@ path = "src/lib.rs"
 # MagickWand/MagickCore system libraries are linked from
 # build.rs, exactly as the oracle shared imagick.so links them.
 [dependencies]
+php-c2rust-main = { path = "../main" } # pure-rust round 150 cross-crate use
 php-zend-helpers = { path = "../zend-helpers" } # pure-Rust line round 111
 php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 72
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 60
