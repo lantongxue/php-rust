@@ -1,6 +1,34 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
+use php_c2rust_main::main_network::php_socket_strerror;
+use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
+use php_c2rust_main::main_streams::php_file_le_stream_filter;
+use php_c2rust_main::main_streams::_php_stream_get_url_stream_wrappers_hash;
+use php_c2rust_main::main_streams::php_stream_escape_persistent_key;
+use php_c2rust_main::main_streams::php_stream_get_record;
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams::_php_stream_set_option;
+use php_c2rust_main::main_streams::_php_stream_copy_to_stream_ex;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams::php_stream_notification_alloc;
+use php_c2rust_main::main_streams::php_stream_notification_free;
+use php_c2rust_main::main_streams::php_stream_context_get_option;
+use php_c2rust_main::main_streams::php_stream_context_set_option;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
+use php_c2rust_main::main_streams_filter::php_stream_filter_prepend_ex;
+use php_c2rust_main::main_streams_filter::php_stream_filter_append_ex;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_flush;
+use php_c2rust_main::main_streams_filter::php_stream_filter_remove;
+use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
+use php_c2rust_main::main_streams_transports::php_stream_xport_accept;
+use php_c2rust_main::main_streams_transports::php_stream_xport_get_name;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
+use php_c2rust_main::main_streams_transports::php_stream_xport_recvfrom;
+use php_c2rust_main::main_streams_transports::php_stream_xport_sendto;
+use php_c2rust_main::main_streams_transports::php_stream_xport_shutdown;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -39,6 +67,26 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn php_stream_filter_create(
+        filtername: *const ::core::ffi::c_char,
+        filterparams: *mut zval,
+        persistent: uint8_t,
+    ) -> *mut php_stream_filter;
+    fn _php_stream_sock_open_from_socket(
+        socket: php_socket_t,
+        persistent_id: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn select(
         __nfds: ::core::ffi::c_int,
         __readfds: *mut fd_set,
@@ -235,173 +283,26 @@ extern "C" {
         ...
     );
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
-    fn php_stream_context_get_option(
-        context: *const php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn php_stream_context_set_option(
-        context: *mut php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-        optionvalue: *mut zval,
-    );
-    fn php_stream_notification_alloc() -> *mut php_stream_notifier;
-    fn php_stream_notification_free(notifier: *mut php_stream_notifier);
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn php_file_le_stream_filter() -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn php_stream_get_record(
-        stream: *mut php_stream,
-        maxlen: size_t,
-        delim: *const ::core::ffi::c_char,
-        delim_len: size_t,
-    ) -> *mut zend_string;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_stream_ex(
-        src: *mut php_stream,
-        dest: *mut php_stream,
-        maxlen: size_t,
-        len: *mut size_t,
-    ) -> zend_result;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    fn _php_stream_get_url_stream_wrappers_hash() -> *mut HashTable;
-    fn php_stream_filter_prepend_ex(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
-    fn php_stream_filter_append_ex(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    ) -> zend_result;
-    fn _php_stream_filter_flush(filter: *mut php_stream_filter, finish: bool) -> zend_result;
-    fn php_stream_filter_remove(
-        filter: *mut php_stream_filter,
-        call_dtor: bool,
-    ) -> *mut php_stream_filter;
-    fn php_stream_filter_create(
-        filtername: *const ::core::ffi::c_char,
-        filterparams: *mut zval,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
     fn socketpair(
         __domain: ::core::ffi::c_int,
         __type: ::core::ffi::c_int,
         __protocol: ::core::ffi::c_int,
         __fds: *mut ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_xport_create(
-        name: *const ::core::ffi::c_char,
-        namelen: size_t,
-        options: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        timeout: *mut timeval,
-        context: *mut php_stream_context,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> *mut php_stream;
-    fn php_stream_xport_accept(
-        stream: *mut php_stream,
-        client: *mut *mut php_stream,
-        textaddr: *mut *mut zend_string,
-        addr: *mut *mut ::core::ffi::c_void,
-        addrlen: *mut socklen_t,
-        timeout: *mut timeval,
-        error_text: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_get_name(
-        stream: *mut php_stream,
-        want_peer: ::core::ffi::c_int,
-        textaddr: *mut *mut zend_string,
-        addr: *mut *mut ::core::ffi::c_void,
-        addrlen: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_recvfrom(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        buflen: size_t,
-        flags: ::core::ffi::c_int,
-        addr: *mut *mut ::core::ffi::c_void,
-        addrlen: *mut socklen_t,
-        textaddr: *mut *mut zend_string,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_sendto(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        buflen: size_t,
-        flags: ::core::ffi::c_int,
-        addr: *mut ::core::ffi::c_void,
-        addrlen: socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_shutdown(
-        stream: *mut php_stream,
-        how: stream_shutdown_t,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_crypto_setup(
-        stream: *mut php_stream,
-        crypto_method: php_stream_xport_crypt_method_t,
-        session_stream: *mut php_stream,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_crypto_enable(
-        stream: *mut php_stream,
-        activate: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn php_stream_xport_get_hash() -> *mut HashTable;
-    fn php_socket_strerror(
-        err: ::core::ffi::c_long,
-        buf: *mut ::core::ffi::c_char,
-        bufsize: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_emit_fd_setsize_warning(max_fd: ::core::ffi::c_int);
-    fn _php_stream_sock_open_from_socket(
-        socket: php_socket_t,
-        persistent_id: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn php_network_parse_network_address_with_port(
-        addr: *const ::core::ffi::c_char,
-        addrlen: size_t,
-        sa: *mut sockaddr,
-        sl: *mut socklen_t,
-    ) -> zend_result;
     static mut file_globals: php_file_globals;
     fn php_addslashes(str: *mut zend_string) -> *mut zend_string;
-    fn php_stream_escape_persistent_key(
-        host: *const ::core::ffi::c_char,
-        hostlen: size_t,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

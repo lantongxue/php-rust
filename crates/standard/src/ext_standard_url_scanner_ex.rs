@@ -1,3 +1,4 @@
+use php_c2rust_main::main_output::php_output_start_internal;
 use crate::ext_standard_url::php_raw_url_encode;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -178,13 +179,6 @@ extern "C" {
         ...
     );
     fn __ctype_tolower_loc() -> *mut *const __int32_t;
-    fn php_output_start_internal(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        output_handler: php_output_handler_func_t,
-        chunk_size: size_t,
-        flags: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mut basic_globals: php_basic_globals;

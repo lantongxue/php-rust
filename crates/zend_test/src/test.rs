@@ -6,6 +6,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_log_err_with_severity;
+use php_c2rust_main::main_printf::php_printf;
+use php_c2rust_main::main_rfc1867::destroy_uploaded_files_hash;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::fiber::zend_test_fiber_init;
 use crate::iterators::zend_test_iterators_init;
 use crate::object_handlers::zend_test_object_handlers_init;
@@ -26,6 +30,11 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -533,11 +542,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
-    fn php_log_err_with_severity(
-        log_message: *const ::core::ffi::c_char,
-        syslog_type_int: ::core::ffi::c_int,
-    );
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -599,7 +603,6 @@ extern "C" {
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
     fn sapi_read_post_data();
-    fn destroy_uploaded_files_hash();
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -617,17 +620,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn php_uri_parse(
         uri_parser: *const php_uri_parser,

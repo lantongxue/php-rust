@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -34,6 +36,13 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -189,19 +198,11 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    static mut php_plain_files_wrapper: php_stream_wrapper;
     fn utime(
         __file: *const ::core::ffi::c_char,
         __file_times: *const utimbuf,
@@ -210,7 +211,6 @@ extern "C" {
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn realpath_cache_clean();
     fn realpath_cache_del(path: *const ::core::ffi::c_char, path_len: size_t);
     fn realpath_cache_size() -> zend_long;

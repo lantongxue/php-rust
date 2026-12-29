@@ -1,3 +1,12 @@
+use php_c2rust_main::main_main::php_build_date;
+use php_c2rust_main::main_main::php_build_provider;
+use php_c2rust_main::main_output::php_output_end;
+use php_c2rust_main::main_output::php_output_start_default;
+use php_c2rust_main::main_php_ini::php_ini_opened_path;
+use php_c2rust_main::main_php_ini::php_ini_scanned_path;
+use php_c2rust_main::main_php_ini::php_ini_scanned_files;
+use php_c2rust_main::main_streams::_php_stream_get_url_stream_wrappers_hash;
+use php_c2rust_main::main_streams_filter::_php_get_stream_filters_hash;
 use crate::ext_standard_credits::php_print_credits;
 use crate::ext_standard_css::php_info_print_css;
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs)
@@ -35,6 +44,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -176,18 +186,12 @@ extern "C" {
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
-    static php_build_date: [::core::ffi::c_char; 0];
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn _php_stream_get_url_stream_wrappers_hash() -> *mut HashTable;
-    fn _php_get_stream_filters_hash() -> *mut HashTable;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_output_end() -> zend_result;
-    fn php_output_start_default() -> zend_result;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     fn php_escape_html_entities(
         old: *const ::core::ffi::c_uchar,
@@ -196,11 +200,7 @@ extern "C" {
         flags: ::core::ffi::c_int,
         hint_charset: *const ::core::ffi::c_char,
     ) -> *mut zend_string;
-    static mut php_ini_opened_path: *mut ::core::ffi::c_char;
-    static mut php_ini_scanned_path: *mut ::core::ffi::c_char;
-    static mut php_ini_scanned_files: *mut ::core::ffi::c_char;
     static mut sapi_module: sapi_module_struct;
-    fn php_build_provider() -> *const ::core::ffi::c_char;
     fn time(__timer: *mut time_t) -> time_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);

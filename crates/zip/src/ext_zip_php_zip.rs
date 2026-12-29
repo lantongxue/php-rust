@@ -1,3 +1,9 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
+use php_c2rust_main::main_streams::php_unregister_url_stream_wrapper;
+use php_c2rust_main::main_streams::_php_stream_mkdir;
+use php_c2rust_main::main_streams::php_stream_dirent_alphasort;
+use php_c2rust_main::main_streams::_php_stream_scandir;
 use crate::ext_zip_zip_stream::php_stream_zip_wrapper;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -24,6 +30,18 @@ pub struct zip_source {
     _private: [u8; 0],
 }
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn php_stream_zip_open(
         obj: *mut ze_zip_object,
         sb: *mut zip_stat,
@@ -326,53 +344,16 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_mkdir(
-        path: *const ::core::ffi::c_char,
-        mode: ::core::ffi::c_int,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_dirent_alphasort(
-        a: *mut *const zend_string,
-        b: *mut *const zend_string,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_scandir(
-        dirname: *const ::core::ffi::c_char,
-        namelist: *mut *mut *mut zend_string,
-        flags: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-        compare: php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
-    ) -> ::core::ffi::c_int;
-    fn php_register_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-        wrapper: *const php_stream_wrapper,
-    ) -> zend_result;
-    fn php_unregister_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn virtual_file_ex(
         state: *mut cwd_state,
         path: *const ::core::ffi::c_char,

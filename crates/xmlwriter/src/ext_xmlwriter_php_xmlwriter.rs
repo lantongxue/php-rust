@@ -10,6 +10,11 @@ pub struct _xmlTextWriter {
 pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -176,11 +181,6 @@ extern "C" {
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,

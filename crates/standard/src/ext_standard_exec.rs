@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_output::php_output_get_level;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -24,6 +25,28 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_fopen_from_pipe(
+        file: *mut FILE,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn popen(
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
@@ -154,29 +177,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_output_get_level() -> ::core::ffi::c_int;
-    fn _php_stream_fopen_from_pipe(
-        file: *mut FILE,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn sapi_flush() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -24,6 +24,11 @@ pub struct _xmlRelaxNGParserCtxt {
     _private: [u8; 0],
 }
 extern "C" {
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -294,11 +299,6 @@ extern "C" {
     fn xmlLineNumbersDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn xmlNewTextReader(
         input: xmlParserInputBufferPtr,
         URI: *const ::core::ffi::c_char,

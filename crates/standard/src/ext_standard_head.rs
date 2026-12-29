@@ -1,3 +1,5 @@
+use php_c2rust_main::main_output::php_output_get_start_filename;
+use php_c2rust_main::main_output::php_output_get_start_lineno;
 use crate::ext_standard_url::php_raw_url_encode;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -136,8 +138,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_output_get_start_filename() -> *const ::core::ffi::c_char;
-    fn php_output_get_start_lineno() -> ::core::ffi::c_int;
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
     fn php_time() -> time_t;
     fn php_format_date(

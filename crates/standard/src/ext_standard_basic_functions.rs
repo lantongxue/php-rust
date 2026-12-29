@@ -1,3 +1,41 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_getopt::php_optidx;
+use php_c2rust_main::main_getopt::php_getopt;
+use php_c2rust_main::main_main::php_log_err_with_severity;
+use php_c2rust_main::main_main::php_get_current_user;
+use php_c2rust_main::main_main::zif_set_time_limit;
+use php_c2rust_main::main_output::php_output_end;
+use php_c2rust_main::main_output::php_output_discard;
+use php_c2rust_main::main_output::php_output_get_contents;
+use php_c2rust_main::main_output::php_output_start_default;
+use php_c2rust_main::main_output::zif_ob_start;
+use php_c2rust_main::main_output::zif_ob_flush;
+use php_c2rust_main::main_output::zif_ob_clean;
+use php_c2rust_main::main_output::zif_ob_end_flush;
+use php_c2rust_main::main_output::zif_ob_end_clean;
+use php_c2rust_main::main_output::zif_ob_get_flush;
+use php_c2rust_main::main_output::zif_ob_get_clean;
+use php_c2rust_main::main_output::zif_ob_get_contents;
+use php_c2rust_main::main_output::zif_ob_get_level;
+use php_c2rust_main::main_output::zif_ob_get_length;
+use php_c2rust_main::main_output::zif_ob_list_handlers;
+use php_c2rust_main::main_output::zif_ob_get_status;
+use php_c2rust_main::main_output::zif_ob_implicit_flush;
+use php_c2rust_main::main_output::zif_output_reset_rewrite_vars;
+use php_c2rust_main::main_output::zif_output_add_rewrite_var;
+use php_c2rust_main::main_php_ini::cfg_get_entry_ex;
+use php_c2rust_main::main_streams::zm_post_zend_deactivate_streams;
+use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
+use php_c2rust_main::main_streams::php_unregister_url_stream_wrapper;
+use php_c2rust_main::main_streams_glob_wrapper::php_glob_stream_wrapper;
+use php_c2rust_main::main_streams_memory::php_stream_rfc2397_wrapper;
+use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
+use php_c2rust_main::main_streams_userspace::zm_startup_user_streams;
+use php_c2rust_main::main_streams_userspace::zif_stream_wrapper_register;
+use php_c2rust_main::main_streams_userspace::zif_stream_wrapper_unregister;
+use php_c2rust_main::main_streams_userspace::zif_stream_wrapper_restore;
+use php_c2rust_main::main_ticks::php_add_tick_function;
+use php_c2rust_main::main_variables::php_load_environment_variables;
 use crate::ext_standard_array::zm_startup_array;
 use crate::ext_standard_array::zm_shutdown_array;
 use crate::ext_standard_array::zif_krsort;
@@ -561,6 +599,18 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -972,54 +1022,21 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_log_err_with_severity(
-        log_message: *const ::core::ffi::c_char,
-        syslog_type_int: ::core::ffi::c_int,
-    );
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_get_current_user() -> *mut ::core::ffi::c_char;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn zm_post_zend_deactivate_streams() -> zend_result;
-    fn php_register_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-        wrapper: *const php_stream_wrapper,
-    ) -> zend_result;
-    fn php_unregister_url_stream_wrapper(protocol: *const ::core::ffi::c_char) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_output_end() -> zend_result;
-    fn php_output_discard() -> zend_result;
-    fn php_output_get_contents(p: *mut zval) -> zend_result;
-    fn php_output_start_default() -> zend_result;
     fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
-    static mut php_plain_files_wrapper: php_stream_wrapper;
-    static php_glob_stream_wrapper: php_stream_wrapper;
-    static php_stream_rfc2397_wrapper: php_stream_wrapper;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn cfg_get_entry_ex(name: *mut zend_string) -> *mut zval;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_flush() -> ::core::ffi::c_int;
     fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char;
-    static mut php_load_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()>;
     static mut core_globals: _php_core_globals;
     fn tzset();
     fn nanosleep(
@@ -1074,24 +1091,10 @@ extern "C" {
     fn zif_ftell(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_fseek(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_fpassthru(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zm_startup_user_streams(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut file_globals: php_file_globals;
     fn php_info_print_table_start();
     fn php_info_print_table_end();
     static mut php_ce_incomplete_class: *mut zend_class_entry;
-    static mut php_optidx: ::core::ffi::c_int;
-    fn php_getopt(
-        argc: ::core::ffi::c_int,
-        argv: *const *mut ::core::ffi::c_char,
-        opts: *const opt_struct,
-        optarg: *mut *mut ::core::ffi::c_char,
-        optind: *mut ::core::ffi::c_int,
-        show_err: ::core::ffi::c_int,
-        arg_start: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut zend_ce_error: *mut zend_class_entry;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
@@ -1124,32 +1127,9 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __len: socklen_t,
     ) -> *const ::core::ffi::c_char;
-    fn php_add_tick_function(
-        func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-        arg: *mut ::core::ffi::c_void,
-    );
     static php_stream_http_wrapper: php_stream_wrapper;
     static php_stream_ftp_wrapper: php_stream_wrapper;
-    fn zif_set_time_limit(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_start(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_flush(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_clean(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_end_flush(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_end_clean(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_get_flush(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_get_clean(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_get_contents(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_get_level(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_get_length(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_list_handlers(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_get_status(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ob_implicit_flush(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_output_reset_rewrite_vars(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_output_add_rewrite_var(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_wrapper_register(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_wrapper_unregister(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_wrapper_restore(execute_data: *mut zend_execute_data, return_value: *mut zval);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

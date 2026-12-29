@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -39,7 +40,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn ftok(__pathname: *const ::core::ffi::c_char, __proj_id: ::core::ffi::c_int) -> key_t;
 }
 pub type size_t = usize;

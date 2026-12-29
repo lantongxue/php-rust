@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_printf::php_printf;
 use crate::test::zend_test_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -116,7 +117,6 @@ extern "C" {
         handler: user_opcode_handler_t,
     ) -> zend_result;
     static mut zend_ce_fiber: *mut zend_class_entry;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn zend_observer_fcall_register(_: zend_observer_fcall_init);
     fn zend_observer_add_begin_handler(
         function: *mut zend_function,

@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_printf::php_printf;
+use php_c2rust_main::main_printf::php_printf_unchecked;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -29,6 +31,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_var_unserialize_set_max_depth(d: php_unserialize_data_t, max_depth: zend_long);
     fn php_var_unserialize_set_cur_depth(d: php_unserialize_data_t, cur_depth: zend_long);
     fn php_var_unserialize_set_allowed_classes(d: php_unserialize_data_t, classes: *mut HashTable);
@@ -270,15 +273,12 @@ extern "C" {
         slot: *mut zval,
     ) -> *mut zend_property_info;
     fn zend_rsrc_list_get_rsrc_type(res: *mut zend_resource) -> *const ::core::ffi::c_char;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
-    fn php_printf_unchecked(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut core_globals: _php_core_globals;
     fn php_addcslashes_str(
         str: *const ::core::ffi::c_char,

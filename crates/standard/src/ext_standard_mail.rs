@@ -1,3 +1,4 @@
+use php_c2rust_main::main_php_syslog::php_syslog;
 use crate::ext_standard_pageinfo::php_getuid;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -40,6 +41,18 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn fprintf(
@@ -165,24 +178,11 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_syslog(_: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     static mut core_globals: _php_core_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_basename(

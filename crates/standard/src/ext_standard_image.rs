@@ -1,3 +1,5 @@
+use php_c2rust_main::main_streams::_php_stream_getc;
+use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
 use crate::ext_standard_libavifinfo_avifinfo::AvifInfoIdentifyStream;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -40,6 +42,31 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_copy_to_mem(src: *mut php_stream, maxlen: size_t, persistent: bool) -> *mut zend_string;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn AvifInfoGetFeaturesStream(
         stream: *mut ::core::ffi::c_void,
         read: read_stream_t,
@@ -223,36 +250,9 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_getc(stream: *mut php_stream) -> ::core::ffi::c_int;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_memory_open(mode: ::core::ffi::c_int, buf: *mut zend_string) -> *mut php_stream;
     static mut basic_functions_module: zend_module_entry;
     fn _safe_ferealloc(ptr: *mut ::core::ffi::c_void, nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_erealloc(ptr: *mut ::core::ffi::c_void, nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _php_stream_copy_to_mem(src: *mut php_stream, maxlen: size_t, persistent: bool) -> *mut zend_string;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn uncompress(
         dest: *mut ::core::ffi::c_uchar,

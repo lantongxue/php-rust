@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_php_syslog::php_syslog_str;
+use php_c2rust_main::main_php_syslog::php_openlog;
+use php_c2rust_main::main_php_syslog::php_closelog;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -47,9 +50,6 @@ extern "C" {
     ) -> bool;
     fn zend_strndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn php_syslog_str(priority: ::core::ffi::c_int, message: *const zend_string);
-    fn php_openlog(_: *const ::core::ffi::c_char, _: ::core::ffi::c_int, _: ::core::ffi::c_int);
-    fn php_closelog();
     static mut core_globals: _php_core_globals;
     static mut basic_globals: php_basic_globals;
 }

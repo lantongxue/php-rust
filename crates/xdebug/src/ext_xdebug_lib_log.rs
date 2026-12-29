@@ -1,3 +1,7 @@
+use php_c2rust_main::main_main::php_log_err_with_severity;
+use php_c2rust_main::main_php_ini::php_ini_opened_path;
+use php_c2rust_main::main_php_ini::php_ini_scanned_path;
+use php_c2rust_main::main_php_ini::php_ini_scanned_files;
 use crate::ext_xdebug_lib_compat::xdebug_get_pid;
 use crate::ext_xdebug_lib_str::xdebug_str_add;
 use crate::ext_xdebug_lib_str::xdebug_str_addl;
@@ -18,6 +22,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
@@ -127,17 +132,12 @@ extern "C" {
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn php_log_err_with_severity(
-        log_message: *const ::core::ffi::c_char,
-        syslog_type_int: ::core::ffi::c_int,
-    );
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     static mut sapi_module: sapi_module_struct;
     fn php_info_print_table_colspan_header(
@@ -148,9 +148,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    static mut php_ini_opened_path: *mut ::core::ffi::c_char;
-    static mut php_ini_scanned_path: *mut ::core::ffi::c_char;
-    static mut php_ini_scanned_files: *mut ::core::ffi::c_char;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

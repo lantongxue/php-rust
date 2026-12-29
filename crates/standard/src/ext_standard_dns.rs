@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_network::php_network_gethostbyname;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -196,7 +197,6 @@ extern "C" {
         _: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn __res_nclose(_: res_state);
-    fn php_network_gethostbyname(name: *const ::core::ffi::c_char) -> *mut hostent;
 }
 pub type size_t = usize;
 pub type __u_short = ::core::ffi::c_ushort;

@@ -1,6 +1,16 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams_filter::_php_get_stream_filters_hash;
+use php_c2rust_main::main_streams_filter::php_stream_filter_register_factory_volatile;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_new;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_make_writeable;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_delref;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_prepend;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_append;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_unlink;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_alloc;
+use php_c2rust_main::main_streams_filter::php_stream_filter_free;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -288,35 +298,6 @@ extern "C" {
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_get_stream_filters_hash() -> *mut HashTable;
-    fn php_stream_bucket_new(
-        stream: *const php_stream,
-        buf: *mut ::core::ffi::c_char,
-        buflen: size_t,
-        own_buf: uint8_t,
-        buf_persistent: uint8_t,
-    ) -> *mut php_stream_bucket;
-    fn php_stream_bucket_delref(bucket: *mut php_stream_bucket);
-    fn php_stream_bucket_prepend(
-        brigade: *mut php_stream_bucket_brigade,
-        bucket: *mut php_stream_bucket,
-    );
-    fn php_stream_bucket_append(
-        brigade: *mut php_stream_bucket_brigade,
-        bucket: *mut php_stream_bucket,
-    );
-    fn php_stream_bucket_unlink(bucket: *mut php_stream_bucket);
-    fn php_stream_bucket_make_writeable(bucket: *mut php_stream_bucket) -> *mut php_stream_bucket;
-    fn php_stream_filter_free(filter: *mut php_stream_filter);
-    fn _php_stream_filter_alloc(
-        fops: *const php_stream_filter_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
-    fn php_stream_filter_register_factory_volatile(
-        filterpattern: *mut zend_string,
-        factory: *const php_stream_filter_factory,
-    ) -> zend_result;
     static mut basic_globals: php_basic_globals;
 }
 pub type size_t = usize;

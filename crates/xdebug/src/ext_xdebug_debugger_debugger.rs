@@ -1,3 +1,4 @@
+use php_c2rust_main::main_printf::php_printf;
 use crate::ext_xdebug_debugger_com::xdebug_close_socket;
 use crate::ext_xdebug_debugger_com::xdebug_restart_debugger;
 use crate::ext_xdebug_debugger_com::xdebug_mark_debug_connection_not_active;
@@ -135,7 +136,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

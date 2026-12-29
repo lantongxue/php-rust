@@ -1,3 +1,5 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_streams::php_stream_context_get_option;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -12,6 +14,12 @@ pub struct zip_file {
     _private: [u8; 0],
 }
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
     fn php_zip_archive_release(archive: *mut php_zip_archive);
     fn php_zip_archive_addref(archive: *mut php_zip_archive);
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -83,18 +91,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_stream_context_get_option(
-        context: *const php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn php_basename(
         s: *const ::core::ffi::c_char,
         len: size_t,

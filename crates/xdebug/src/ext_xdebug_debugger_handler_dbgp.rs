@@ -1,3 +1,5 @@
+use php_c2rust_main::main_network::php_socket_strerror;
+use php_c2rust_main::main_streams::_php_stream_stat;
 use crate::ext_xdebug_debugger_com::xdebug_abort_debugger;
 use crate::ext_xdebug_debugger_com::xdebug_mark_debug_connection_active;
 use crate::ext_xdebug_debugger_com::xdebug_mark_debug_connection_not_active;
@@ -66,6 +68,20 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn xdebug_xml_node_init_ex(
         tag: *const ::core::ffi::c_char,
         free_tag: ::core::ffi::c_int,
@@ -237,24 +253,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_stat(
-        stream: *mut php_stream,
-        ssb: *mut php_stream_statbuf,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn zend_hash_apply_with_arguments(
         ht: *mut HashTable,
         apply_func: apply_func_args_t,
@@ -270,11 +268,6 @@ extern "C" {
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_socket_strerror(
-        err: ::core::ffi::c_long,
-        buf: *mut ::core::ffi::c_char,
-        bufsize: size_t,
     ) -> *mut ::core::ffi::c_char;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
 }

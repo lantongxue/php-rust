@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams::php_stream_escape_persistent_key;
+use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -121,22 +123,7 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn _php_stream_xport_create(
-        name: *const ::core::ffi::c_char,
-        namelen: size_t,
-        options: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        timeout: *mut timeval,
-        context: *mut php_stream_context,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> *mut php_stream;
     static mut file_globals: php_file_globals;
-    fn php_stream_escape_persistent_key(
-        host: *const ::core::ffi::c_char,
-        hostlen: size_t,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

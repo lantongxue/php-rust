@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_php_ini::cfg_get_long;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
@@ -136,10 +137,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn cfg_get_long(
-        varname: *const ::core::ffi::c_char,
-        result: *mut zend_long,
-    ) -> zend_result;
     fn shmctl(
         __shmid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

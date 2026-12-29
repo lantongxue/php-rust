@@ -10,8 +10,8 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn php_info_print_table_colspan_header(
         num_cols: ::core::ffi::c_int,
         header: *const ::core::ffi::c_char,

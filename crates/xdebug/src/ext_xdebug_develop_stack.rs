@@ -1,3 +1,6 @@
+use php_c2rust_main::main_main::php_get_module_initialized;
+use php_c2rust_main::main_main::php_log_err_with_severity;
+use php_c2rust_main::main_printf::php_printf;
 use crate::ext_xdebug_debugger_debugger::xdebug_debugger_error_cb;
 use crate::ext_xdebug_develop_superglobals::xdebug_get_printable_superglobals;
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
@@ -226,12 +229,6 @@ extern "C" {
     ) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
-    fn php_get_module_initialized() -> bool;
-    fn php_log_err_with_severity(
-        log_message: *const ::core::ffi::c_char,
-        syslog_type_int: ::core::ffi::c_int,
-    );
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(

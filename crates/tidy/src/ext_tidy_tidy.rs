@@ -1,12 +1,31 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_output::php_output_get_status;
+use php_c2rust_main::main_output::php_output_handler_create_internal;
+use php_c2rust_main::main_output::php_output_handler_start;
+use php_c2rust_main::main_output::php_output_handler_started;
+use php_c2rust_main::main_output::php_output_handler_alias_register;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -277,37 +296,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_output_get_status() -> ::core::ffi::c_int;
-    fn php_output_handler_create_internal(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        handler: php_output_handler_context_func_t,
-        chunk_size: size_t,
-        flags: ::core::ffi::c_int,
-    ) -> *mut php_output_handler;
-    fn php_output_handler_start(handler: *mut php_output_handler) -> zend_result;
-    fn php_output_handler_started(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> bool;
-    fn php_output_handler_alias_register(
-        handler_name: *const ::core::ffi::c_char,
-        handler_name_len: size_t,
-        func: php_output_handler_alias_ctor_t,
-    ) -> zend_result;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -3029,7 +3017,6 @@ pub unsafe extern "C" fn zm_startup_tidy(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zend_register_ini_entries_ex(

@@ -1,6 +1,6 @@
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
 }
 pub type size_t = usize;
 pub unsafe extern "C" fn php_info_print_css() {

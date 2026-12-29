@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_network::php_socket_error_str;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -32,6 +34,23 @@ pub struct __spawn_action {
 }
 
 extern "C" {
+    fn _php_stream_fopen_from_fd(
+        fd: ::core::ffi::c_int,
+        mode: *const ::core::ffi::c_char,
+        persistent_id: *const ::core::ffi::c_char,
+        zero_position: bool,
+    ) -> *mut php_stream;
+    fn _php_stream_sock_open_from_socket(
+        socket: php_socket_t,
+        persistent_id: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -213,36 +232,12 @@ extern "C" {
         ...
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn socketpair(
         __domain: ::core::ffi::c_int,
         __type: ::core::ffi::c_int,
         __protocol: ::core::ffi::c_int,
         __fds: *mut ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_fopen_from_fd(
-        fd: ::core::ffi::c_int,
-        mode: *const ::core::ffi::c_char,
-        persistent_id: *const ::core::ffi::c_char,
-        zero_position: bool,
-    ) -> *mut php_stream;
-    fn php_socket_error_str(err: ::core::ffi::c_long) -> *mut zend_string;
-    fn _php_stream_sock_open_from_socket(
-        socket: php_socket_t,
-        persistent_id: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     static mut file_globals: php_file_globals;
     fn waitpid(
         __pid: __pid_t,

@@ -1,3 +1,4 @@
+use php_c2rust_main::main_printf::php_printf;
 use crate::ext_xdebug_base_base::xdebug_include_or_eval_handler;
 use crate::ext_xdebug_base_base::xdebug_base_minit;
 use crate::ext_xdebug_base_base::xdebug_base_post_startup;
@@ -235,7 +236,6 @@ extern "C" {
     fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

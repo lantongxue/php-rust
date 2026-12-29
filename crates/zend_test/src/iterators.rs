@@ -9,6 +9,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -73,7 +74,6 @@ extern "C" {
         return_value: *mut zval,
         obj: *mut zval,
     ) -> zend_result;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
 }
 pub type zval = php_zend_layout::NominalZval;
 pub type _zval_struct = php_zend_layout::NominalZval;

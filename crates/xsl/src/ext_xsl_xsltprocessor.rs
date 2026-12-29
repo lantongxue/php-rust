@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use crate::ext_xsl_php_xsl::xsl_prop_max_template_depth;
 use crate::ext_xsl_php_xsl::xsl_prop_max_template_vars;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -185,7 +186,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlFreeDoc(cur: xmlDocPtr);

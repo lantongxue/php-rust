@@ -1,4 +1,22 @@
 // The format strings below need a static, NUL-terminated status message.
+use php_c2rust_main::main_output::php_output_get_status;
+use php_c2rust_main::main_output::php_output_get_level;
+use php_c2rust_main::main_output::php_output_start_user;
+use php_c2rust_main::main_output::php_output_handler_create_internal;
+use php_c2rust_main::main_output::php_output_handler_set_context;
+use php_c2rust_main::main_output::php_output_handler_start;
+use php_c2rust_main::main_output::php_output_handler_started;
+use php_c2rust_main::main_output::php_output_handler_conflict;
+use php_c2rust_main::main_output::php_output_handler_conflict_register;
+use php_c2rust_main::main_output::php_output_handler_alias_register;
+use php_c2rust_main::main_output::php_output_handler_hook;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
+use php_c2rust_main::main_streams::php_unregister_url_stream_wrapper;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams_filter::php_stream_filter_register_factory;
+use php_c2rust_main::main_streams_filter::php_stream_filter_unregister_factory;
 use crate::ext_zlib_zlib_filter::php_zlib_filter_factory;
 use crate::ext_zlib_zlib_fopen_wrapper::php_stream_gzopen;
 use crate::ext_zlib_zlib_fopen_wrapper::php_stream_gzip_wrapper;
@@ -20,6 +38,12 @@ pub struct internal_state {
     _private: [u8; 0],
 }
 extern "C" {
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -240,76 +264,10 @@ extern "C" {
         ...
     );
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_passthru(src: *mut php_stream) -> ssize_t;
-    fn php_register_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-        wrapper: *const php_stream_wrapper,
-    ) -> zend_result;
-    fn php_unregister_url_stream_wrapper(
-        protocol: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn php_output_get_status() -> ::core::ffi::c_int;
-    fn php_output_get_level() -> ::core::ffi::c_int;
-    fn php_output_start_user(
-        output_handler: *mut zval,
-        chunk_size: size_t,
-        flags: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn php_output_handler_create_internal(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        handler: php_output_handler_context_func_t,
-        chunk_size: size_t,
-        flags: ::core::ffi::c_int,
-    ) -> *mut php_output_handler;
-    fn php_output_handler_set_context(
-        handler: *mut php_output_handler,
-        opaq: *mut ::core::ffi::c_void,
-        dtor: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
-    );
-    fn php_output_handler_start(handler: *mut php_output_handler) -> zend_result;
-    fn php_output_handler_started(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> bool;
-    fn php_output_handler_hook(
-        type_0: php_output_handler_hook_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
-    fn php_output_handler_conflict(
-        handler_new: *const ::core::ffi::c_char,
-        handler_new_len: size_t,
-        handler_set: *const ::core::ffi::c_char,
-        handler_set_len: size_t,
-    ) -> bool;
-    fn php_output_handler_conflict_register(
-        handler_name: *const ::core::ffi::c_char,
-        handler_name_len: size_t,
-        check_func: php_output_handler_conflict_check_t,
-    ) -> zend_result;
-    fn php_output_handler_alias_register(
-        handler_name: *const ::core::ffi::c_char,
-        handler_name_len: size_t,
-        func: php_output_handler_alias_ctor_t,
-    ) -> zend_result;
-    fn php_stream_filter_register_factory(
-        filterpattern: *const ::core::ffi::c_char,
-        factory: *const php_stream_filter_factory,
-    ) -> zend_result;
-    fn php_stream_filter_unregister_factory(
-        filterpattern: *const ::core::ffi::c_char,
-    ) -> zend_result;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,
@@ -15122,7 +15080,6 @@ pub unsafe extern "C" fn zm_startup_zlib(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_zlib(&raw mut zlib_globals);

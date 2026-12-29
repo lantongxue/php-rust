@@ -1,3 +1,15 @@
+use php_c2rust_main::main_snprintf::ap_php_slprintf;
+use php_c2rust_main::main_streams::_php_stream_set_option;
+use php_c2rust_main::main_streams::php_stream_context_set;
+use php_c2rust_main::main_streams::php_stream_notification_notify;
+use php_c2rust_main::main_streams::php_stream_context_get_option;
+use php_c2rust_main::main_streams::php_stream_context_set_option;
+use php_c2rust_main::main_streams::php_stream_context_unset_option;
+use php_c2rust_main::main_streams::php_stream_context_get_uri_parser;
+use php_c2rust_main::main_streams_filter::php_stream_filter_free;
+use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
+use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
 use crate::ext_standard_url::php_url_decode_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -35,6 +47,40 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    fn php_stream_wrapper_log_error(
+        wrapper: *const php_stream_wrapper,
+        options: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    fn php_stream_filter_create(
+        filtername: *const ::core::ffi::c_char,
+        filterparams: *mut zval,
+        persistent: uint8_t,
+    ) -> *mut php_stream_filter;
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_filter_append(
+        chain: *mut php_stream_filter_chain,
+        filter: *mut php_stream_filter,
+    );
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -198,110 +244,9 @@ extern "C" {
         ...
     );
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn ap_php_slprintf(
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn php_stream_context_get_option(
-        context: *const php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn php_stream_context_set_option(
-        context: *mut php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-        optionvalue: *mut zval,
-    );
-    fn php_stream_context_unset_option(
-        context: *mut php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    );
-    fn php_stream_context_get_uri_parser(
-        wrappername: *const ::core::ffi::c_char,
-        context: *mut php_stream_context,
-    ) -> *const php_uri_parser;
-    fn php_stream_notification_notify(
-        context: *mut php_stream_context,
-        notifycode: ::core::ffi::c_int,
-        severity: ::core::ffi::c_int,
-        xmsg: *mut ::core::ffi::c_char,
-        xcode: ::core::ffi::c_int,
-        bytes_sofar: size_t,
-        bytes_max: size_t,
-        ptr: *mut ::core::ffi::c_void,
-    );
-    fn php_stream_context_set(
-        stream: *mut php_stream,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream_context;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
-    fn php_stream_filter_free(filter: *mut php_stream_filter);
-    fn php_stream_filter_create(
-        filtername: *const ::core::ffi::c_char,
-        filterparams: *mut zval,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
-    fn _php_stream_xport_create(
-        name: *const ::core::ffi::c_char,
-        namelen: size_t,
-        options: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        timeout: *mut timeval,
-        context: *mut php_stream_context,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> *mut php_stream;
-    fn php_stream_xport_crypto_setup(
-        stream: *mut php_stream,
-        crypto_method: php_stream_xport_crypt_method_t,
-        session_stream: *mut php_stream,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_xport_crypto_enable(
-        stream: *mut php_stream,
-        activate: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut basic_globals: php_basic_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;

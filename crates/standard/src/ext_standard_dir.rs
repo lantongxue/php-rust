@@ -1,6 +1,14 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_c2rust_main::main_streams::_php_stream_opendir;
+use php_c2rust_main::main_streams::_php_stream_readdir;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams::php_stream_dirent_alphasort;
+use php_c2rust_main::main_streams::php_stream_dirent_alphasortr;
+use php_c2rust_main::main_streams::_php_stream_scandir;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -49,6 +57,11 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -191,43 +204,8 @@ extern "C" {
         ...
     );
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_opendir(
-        path: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_readdir(
-        dirstream: *mut php_stream,
-        ent: *mut php_stream_dirent,
-    ) -> *mut php_stream_dirent;
-    fn php_stream_dirent_alphasort(
-        a: *mut *const zend_string,
-        b: *mut *const zend_string,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_dirent_alphasortr(
-        a: *mut *const zend_string,
-        b: *mut *const zend_string,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_scandir(
-        dirname: *const ::core::ffi::c_char,
-        namelist: *mut *mut *mut zend_string,
-        flags: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-        compare: php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
-    ) -> ::core::ffi::c_int;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_check_open_basedir_ex(
-        path: *const ::core::ffi::c_char,
-        warn: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
     fn php_glob(

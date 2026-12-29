@@ -1,6 +1,28 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_main::php_error_docref2;
+use php_c2rust_main::main_open_temporary_file::php_get_temporary_directory;
+use php_c2rust_main::main_open_temporary_file::php_open_temporary_fd_ex;
+use php_c2rust_main::main_streams::php_stream_read_to_str;
+use php_c2rust_main::main_streams::_php_stream_getc;
+use php_c2rust_main::main_streams::_php_stream_stat;
+use php_c2rust_main::main_streams::php_stream_locate_eol;
+use php_c2rust_main::main_streams::_php_stream_flush;
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams::_php_stream_set_option;
+use php_c2rust_main::main_streams::_php_stream_sync;
+use php_c2rust_main::main_streams::_php_stream_truncate_set_size;
+use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_c2rust_main::main_streams::_php_stream_copy_to_stream_ex;
+use php_c2rust_main::main_streams::_php_stream_mkdir;
+use php_c2rust_main::main_streams::_php_stream_rmdir;
+use php_c2rust_main::main_streams::php_stream_context_free;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_c2rust_main::main_streams_plain_wrapper::_php_stream_fopen_tmpfile;
+use php_c2rust_main::main_streams_plain_wrapper::php_stream_stdio_ops;
+use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -49,6 +71,39 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_fopen_from_pipe(
+        file: *mut FILE,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn mblen(__s: *const ::core::ffi::c_char, __n: size_t) -> ::core::ffi::c_int;
     fn memcpy(
@@ -307,51 +362,12 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_error_docref2(
-        docref: *const ::core::ffi::c_char,
-        param1: *const ::core::ffi::c_char,
-        param2: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn php_stream_context_free(context: *mut php_stream_context);
-    fn php_stream_context_alloc() -> *mut php_stream_context;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn php_stream_read_to_str(stream: *mut php_stream, len: size_t) -> *mut zend_string;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_getc(stream: *mut php_stream) -> ::core::ffi::c_int;
-    fn _php_stream_flush(
-        stream: *mut php_stream,
-        closing: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_sync(stream: *mut php_stream, data_only: bool) -> ::core::ffi::c_int;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_stat(
-        stream: *mut php_stream,
-        ssb: *mut php_stream_statbuf,
     ) -> ::core::ffi::c_int;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
@@ -359,73 +375,15 @@ extern "C" {
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_mkdir(
-        path: *const ::core::ffi::c_char,
-        mode: ::core::ffi::c_int,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_rmdir(
-        path: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_truncate_set_size(
-        stream: *mut php_stream,
-        newsize: size_t,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_stream_ex(
-        src: *mut php_stream,
-        dest: *mut php_stream,
-        maxlen: size_t,
-        len: *mut size_t,
-    ) -> zend_result;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_passthru(src: *mut php_stream) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    fn php_stream_locate_eol(
-        stream: *mut php_stream,
-        buf: *mut zend_string,
-    ) -> *const ::core::ffi::c_char;
-    static mut php_stream_stdio_ops: php_stream_ops;
-    static mut php_plain_files_wrapper: php_stream_wrapper;
-    fn _php_stream_fopen_from_pipe(
-        file: *mut FILE,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn _php_stream_fopen_tmpfile(dummy: ::core::ffi::c_int) -> *mut php_stream;
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_open_temporary_fd_ex(
-        dir: *const ::core::ffi::c_char,
-        pfx: *const ::core::ffi::c_char,
-        opened_path_p: *mut *mut zend_string,
-        flags: uint32_t,
-    ) -> ::core::ffi::c_int;
-    fn php_get_temporary_directory() -> *const ::core::ffi::c_char;
     static mut basic_globals: php_basic_globals;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
@@ -460,7 +418,6 @@ extern "C" {
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

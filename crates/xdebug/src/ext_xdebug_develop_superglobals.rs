@@ -1,3 +1,4 @@
+use php_c2rust_main::main_printf::php_printf;
 use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
 use crate::ext_xdebug_lib_str::xdebug_str_addl;
 use crate::ext_xdebug_lib_str::xdebug_str_add_str;
@@ -65,7 +66,6 @@ extern "C" {
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

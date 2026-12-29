@@ -1,3 +1,12 @@
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams_filter::php_stream_filter_register_factory;
+use php_c2rust_main::main_streams_filter::php_stream_filter_unregister_factory;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_new;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_make_writeable;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_delref;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_append;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_unlink;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_alloc;
 use crate::ext_standard_string::php_strtr;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -25,6 +34,11 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -104,38 +118,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn php_stream_bucket_new(
-        stream: *const php_stream,
-        buf: *mut ::core::ffi::c_char,
-        buflen: size_t,
-        own_buf: uint8_t,
-        buf_persistent: uint8_t,
-    ) -> *mut php_stream_bucket;
-    fn php_stream_bucket_delref(bucket: *mut php_stream_bucket);
-    fn php_stream_bucket_append(
-        brigade: *mut php_stream_bucket_brigade,
-        bucket: *mut php_stream_bucket,
-    );
-    fn php_stream_bucket_unlink(bucket: *mut php_stream_bucket);
-    fn php_stream_bucket_make_writeable(bucket: *mut php_stream_bucket) -> *mut php_stream_bucket;
-    fn _php_stream_filter_alloc(
-        fops: *const php_stream_filter_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
-    fn php_stream_filter_register_factory(
-        filterpattern: *const ::core::ffi::c_char,
-        factory: *const php_stream_filter_factory,
-    ) -> zend_result;
-    fn php_stream_filter_unregister_factory(
-        filterpattern: *const ::core::ffi::c_char,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
