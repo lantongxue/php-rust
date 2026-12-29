@@ -5294,16 +5294,14 @@ pub unsafe extern "C" fn zif_gmp_root(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(nth) {
+    if crate::gmp_core::root_nth_error(nth, crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0) == 1 {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if nth % 2 as zend_long == 0 as zend_long
-        && crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0 as ::core::ffi::c_int
-    {
+    if crate::gmp_core::root_nth_error(nth, crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0) == 2 {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be odd if argument #1 ($a) is negative\0" as *const u8
@@ -5433,7 +5431,7 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(nth) {
+    if crate::gmp_core::root_nth_error(nth, crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0) == 1 {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 1\0" as *const u8
@@ -5441,9 +5439,7 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
         );
         return;
     }
-    if nth % 2 as zend_long == 0 as zend_long
-        && crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0 as ::core::ffi::c_int
-    {
+    if crate::gmp_core::root_nth_error(nth, crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0) == 2 {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be odd if argument #1 ($a) is negative\0" as *const u8
@@ -6661,7 +6657,7 @@ pub unsafe extern "C" fn zif_gmp_random_bits(
         return;
     }
     let maxbits: zend_long = INT_MAX as zend_long;
-    if php_zend_type_core::value_is_nonpositive(bits) || bits > maxbits {
+    if !crate::gmp_core::random_bits_valid(bits, maxbits) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 1 and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6811,8 +6807,7 @@ pub unsafe extern "C" fn zif_gmp_random_range(
     __gmpz_add(gmpnum_result, gmpnum_result as mpz_srcptr, gmpnum_min as mpz_srcptr);
 }
 extern "C" fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
-    return php_zend_type_core::value_is_nonnegative(index)
-        && (index / GMP_NUMB_BITS as zend_long) < INT_MAX as zend_long;
+    return crate::gmp_core::bit_index_valid(index, GMP_NUMB_BITS as zend_long);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_gmp_setbit(

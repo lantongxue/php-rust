@@ -103,6 +103,31 @@ pub fn word_size_valid(size: i64) -> bool {
     size >= 1
 }
 
+
+/// gmp_random_bits count must lie in 1..=maxbits (INT_MAX).
+pub fn random_bits_valid(bits: i64, maxbits: i64) -> bool {
+    bits >= 1 && bits <= maxbits
+}
+
+/// gmp_setbit/clrbit/testbit index: non-negative and the
+/// limb index stays below INT_MAX.
+pub fn bit_index_valid(index: i64, numb_bits: i64) -> bool {
+    index >= 0 && index / numb_bits < i32::MAX as i64
+}
+
+/// gmp_root/rootrem nth classification: 1 non-positive,
+/// 2 even nth with negative radicand, else 0. The two
+/// callers keep their different non-positive messages.
+pub fn root_nth_error(nth: i64, radicand_negative: bool) -> i32 {
+    if nth <= 0 {
+        1
+    } else if nth % 2 == 0 && radicand_negative {
+        2
+    } else {
+        0
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -159,5 +184,18 @@ mod tests {
         assert!(!nonnegative_arg_valid(-1));
         assert!(word_size_valid(1));
         assert!(!word_size_valid(0));
+        assert!(random_bits_valid(1, 2147483647));
+        assert!(random_bits_valid(2147483647, 2147483647));
+        assert!(!random_bits_valid(0, 2147483647));
+        assert!(!random_bits_valid(2147483648, 2147483647));
+        assert!(bit_index_valid(0, 64));
+        assert!(!bit_index_valid(-1, 64));
+        assert!(bit_index_valid(64 * 2147483646, 64));
+        assert!(!bit_index_valid(64 * 2147483647, 64));
+        assert_eq!(root_nth_error(0, false), 1);
+        assert_eq!(root_nth_error(-2, true), 1);
+        assert_eq!(root_nth_error(2, true), 2);
+        assert_eq!(root_nth_error(3, true), 0);
+        assert_eq!(root_nth_error(2, false), 0);
     }
 }
