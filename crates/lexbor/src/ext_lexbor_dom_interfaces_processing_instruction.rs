@@ -133,7 +133,7 @@ pub(crate) unsafe extern "C" fn lxb_dom_processing_instruction_target(
     }
     return (*pi).target.data;
 }
-pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_create(
+pub unsafe fn lxb_dom_processing_instruction_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_processing_instruction_t {
     let mut element: *mut lxb_dom_processing_instruction_t = ::core::ptr::null_mut::<
@@ -187,7 +187,7 @@ pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_destroy(
     lexbor_str_destroy(&raw mut target, text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
 }
-pub unsafe extern "C" fn lxb_dom_processing_instruction_copy(
+pub unsafe fn lxb_dom_processing_instruction_copy(
     mut dst: *mut lxb_dom_processing_instruction_t,
     mut src: *const lxb_dom_processing_instruction_t,
 ) -> lxb_status_t {
@@ -206,7 +206,7 @@ pub unsafe extern "C" fn lxb_dom_processing_instruction_copy(
         &raw const (*src).char_data,
     );
 }
-pub unsafe extern "C" fn lxb_dom_processing_instruction_target_noi(
+pub unsafe fn lxb_dom_processing_instruction_target_noi(
     mut pi: *mut lxb_dom_processing_instruction_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {

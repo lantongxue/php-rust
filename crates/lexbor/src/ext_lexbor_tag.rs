@@ -2900,7 +2900,7 @@ static mut lxb_tag_res_shs_data_default: [lexbor_shs_entry_t; 263] = [lexbor_shs
     key_len: 0,
     next: 0,
 }; 263];
-pub unsafe extern "C" fn lxb_tag_append(
+pub unsafe fn lxb_tag_append(
     mut hash: *mut lexbor_hash_t,
     mut tag_id: lxb_tag_id_t,
     mut name: *const lxb_char_t,
@@ -2952,7 +2952,7 @@ pub unsafe extern "C" fn lxb_tag_append_lower(
     (*data).tag_id = data as lxb_tag_id_t;
     return data;
 }
-pub unsafe extern "C" fn lxb_tag_data_by_id(
+pub unsafe fn lxb_tag_data_by_id(
     mut tag_id: lxb_tag_id_t,
 ) -> *const lxb_tag_data_t {
     if tag_id >= LXB_TAG__LAST_ENTRY as ::core::ffi::c_int as lxb_tag_id_t {
@@ -2964,7 +2964,7 @@ pub unsafe extern "C" fn lxb_tag_data_by_id(
     return (&raw const lxb_tag_res_data_default as *const lxb_tag_data_t)
         .offset(tag_id as isize) as *const lxb_tag_data_t;
 }
-pub unsafe extern "C" fn lxb_tag_data_by_name(
+pub unsafe fn lxb_tag_data_by_name(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut len: size_t,
@@ -2984,26 +2984,26 @@ pub unsafe extern "C" fn lxb_tag_data_by_name(
     return lexbor_hash_search(hash, lexbor_hash_search_lower, name, len)
         as *const lxb_tag_data_t;
 }
-pub unsafe extern "C" fn lxb_tag_name_by_id_noi(
+pub unsafe fn lxb_tag_name_by_id_noi(
     mut tag_id: lxb_tag_id_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_tag_name_by_id(tag_id, len);
 }
-pub unsafe extern "C" fn lxb_tag_name_upper_by_id_noi(
+pub unsafe fn lxb_tag_name_upper_by_id_noi(
     mut tag_id: lxb_tag_id_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
     return lxb_tag_name_upper_by_id(tag_id, len);
 }
-pub unsafe extern "C" fn lxb_tag_id_by_name_noi(
+pub unsafe fn lxb_tag_id_by_name_noi(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,
     mut len: size_t,
 ) -> lxb_tag_id_t {
     return lxb_tag_id_by_name(hash, name, len);
 }
-pub unsafe extern "C" fn lxb_tag_mraw_noi(
+pub unsafe fn lxb_tag_mraw_noi(
     mut hash: *mut lexbor_hash_t,
 ) -> *mut lexbor_mraw_t {
     return lxb_tag_mraw(hash);

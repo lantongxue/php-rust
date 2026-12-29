@@ -20,7 +20,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub unsafe extern "C" fn uriParseIpFourAddressA(
+pub unsafe fn uriParseIpFourAddressA(
     mut octetOutput: *mut ::core::ffi::c_uchar,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -240,7 +240,7 @@ unsafe fn uriParseDecOctetFourA(
         _ => return first,
     };
 }
-pub unsafe extern "C" fn uriParseIpFourAddressW(
+pub unsafe fn uriParseIpFourAddressW(
     mut octetOutput: *mut ::core::ffi::c_uchar,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

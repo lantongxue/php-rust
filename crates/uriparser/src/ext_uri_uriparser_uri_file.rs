@@ -258,25 +258,25 @@ unsafe fn uriUriStringToFilenameA(
     }
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriUnixFilenameToUriStringA(
+pub unsafe fn uriUnixFilenameToUriStringA(
     mut filename: *const ::core::ffi::c_char,
     mut uriString: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringA(filename, uriString, URI_TRUE);
 }
-pub unsafe extern "C" fn uriWindowsFilenameToUriStringA(
+pub unsafe fn uriWindowsFilenameToUriStringA(
     mut filename: *const ::core::ffi::c_char,
     mut uriString: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringA(filename, uriString, URI_FALSE);
 }
-pub unsafe extern "C" fn uriUriStringToUnixFilenameA(
+pub unsafe fn uriUriStringToUnixFilenameA(
     mut uriString: *const ::core::ffi::c_char,
     mut filename: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return uriUriStringToFilenameA(uriString, filename, URI_TRUE);
 }
-pub unsafe extern "C" fn uriUriStringToWindowsFilenameA(
+pub unsafe fn uriUriStringToWindowsFilenameA(
     mut uriString: *const ::core::ffi::c_char,
     mut filename: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -497,25 +497,25 @@ unsafe fn uriUriStringToFilenameW(
     }
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriUnixFilenameToUriStringW(
+pub unsafe fn uriUnixFilenameToUriStringW(
     mut filename: *const wchar_t,
     mut uriString: *mut wchar_t,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringW(filename, uriString, URI_TRUE);
 }
-pub unsafe extern "C" fn uriWindowsFilenameToUriStringW(
+pub unsafe fn uriWindowsFilenameToUriStringW(
     mut filename: *const wchar_t,
     mut uriString: *mut wchar_t,
 ) -> ::core::ffi::c_int {
     return uriFilenameToUriStringW(filename, uriString, URI_FALSE);
 }
-pub unsafe extern "C" fn uriUriStringToUnixFilenameW(
+pub unsafe fn uriUriStringToUnixFilenameW(
     mut uriString: *const wchar_t,
     mut filename: *mut wchar_t,
 ) -> ::core::ffi::c_int {
     return uriUriStringToFilenameW(uriString, filename, URI_TRUE);
 }
-pub unsafe extern "C" fn uriUriStringToWindowsFilenameW(
+pub unsafe fn uriUriStringToWindowsFilenameW(
     mut uriString: *const wchar_t,
     mut filename: *mut wchar_t,
 ) -> ::core::ffi::c_int {

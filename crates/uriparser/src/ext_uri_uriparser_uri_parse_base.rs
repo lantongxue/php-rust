@@ -1,4 +1,4 @@
-pub unsafe extern "C" fn uriWriteQuadToDoubleByte(
+pub unsafe fn uriWriteQuadToDoubleByte(
     mut hexDigits: *const ::core::ffi::c_uchar,
     mut digitCount: ::core::ffi::c_int,
     mut output: *mut ::core::ffi::c_uchar,
@@ -41,7 +41,7 @@ pub unsafe extern "C" fn uriWriteQuadToDoubleByte(
         _ => {}
     };
 }
-pub unsafe extern "C" fn uriGetOctetValue(
+pub unsafe fn uriGetOctetValue(
     mut digits: *const ::core::ffi::c_uchar,
     mut digitCount: ::core::ffi::c_int,
 ) -> ::core::ffi::c_uchar {

@@ -611,18 +611,18 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteA(
     }
     return uriRemoveDotSegmentsExA(uri, ABSOLUTE, (*uri).owner, memory);
 }
-pub unsafe extern "C" fn uriHexdigToIntA(
+pub unsafe fn uriHexdigToIntA(
     mut hexdig: ::core::ffi::c_char,
 ) -> ::core::ffi::c_uchar {
     return crate::uriparser_core::hexdig_to_int(hexdig as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn uriHexToLetterExA(
+pub unsafe fn uriHexToLetterExA(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,
 ) -> ::core::ffi::c_char {
     return crate::uriparser_core::hex_to_letter(value, uppercase == URI_TRUE);
 }
-pub unsafe extern "C" fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
+pub unsafe fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
     return (php_zend_type_core::ptr_is_present(uri.is_null())
         && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())
             || php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
@@ -1405,7 +1405,7 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteW(
     }
     return uriRemoveDotSegmentsExW(uri, ABSOLUTE, (*uri).owner, memory);
 }
-pub unsafe extern "C" fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
+pub unsafe fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
     match hexdig {
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
             return (9 as wchar_t).wrapping_add(hexdig).wrapping_sub('9' as i32)
@@ -1422,7 +1422,7 @@ pub unsafe extern "C" fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_
         _ => return 0 as ::core::ffi::c_uchar,
     };
 }
-pub unsafe extern "C" fn uriHexToLetterExW(
+pub unsafe fn uriHexToLetterExW(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,
 ) -> wchar_t {

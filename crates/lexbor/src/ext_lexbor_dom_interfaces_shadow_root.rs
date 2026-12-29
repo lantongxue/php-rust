@@ -114,7 +114,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-pub unsafe extern "C" fn lxb_dom_shadow_root_interface_create(
+pub unsafe fn lxb_dom_shadow_root_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_shadow_root_t {
     let mut element: *mut lxb_dom_shadow_root_t = ::core::ptr::null_mut::<
@@ -132,7 +132,7 @@ pub unsafe extern "C" fn lxb_dom_shadow_root_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_SHADOW_ROOT;
     return element;
 }
-pub unsafe extern "C" fn lxb_dom_shadow_root_interface_destroy(
+pub unsafe fn lxb_dom_shadow_root_interface_destroy(
     mut shadow_root: *mut lxb_dom_shadow_root_t,
 ) -> *mut lxb_dom_shadow_root_t {
     lxb_dom_document_fragment_interface_destroy(

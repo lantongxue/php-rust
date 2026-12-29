@@ -283,7 +283,7 @@ unsafe extern "C" fn uriDecorateFree(
             ) as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn uriCompleteMemoryManager(
+pub unsafe fn uriCompleteMemoryManager(
     mut memory: *mut UriMemoryManager,
     mut backend: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
@@ -316,7 +316,7 @@ pub unsafe extern "C" fn uriCompleteMemoryManager(
     (*memory).userData = backend as *mut ::core::ffi::c_void;
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriTestMemoryManagerEx(
+pub unsafe fn uriTestMemoryManagerEx(
     mut memory: *mut UriMemoryManager,
     mut challengeAlignment: UriBool,
 ) -> ::core::ffi::c_int {
@@ -711,7 +711,7 @@ pub unsafe extern "C" fn uriTestMemoryManagerEx(
     }
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriTestMemoryManager(
+pub unsafe fn uriTestMemoryManager(
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
     return uriTestMemoryManagerEx(memory, URI_FALSE);

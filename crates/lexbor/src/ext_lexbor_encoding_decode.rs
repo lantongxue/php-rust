@@ -5877,7 +5877,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_valid_utf_8_single(
     }
     return cp;
 }
-pub unsafe extern "C" fn lxb_encoding_decode_valid_utf_8_single_reverse(
+pub unsafe fn lxb_encoding_decode_valid_utf_8_single_reverse(
     mut end: *mut *const lxb_char_t,
     mut begin: *const lxb_char_t,
 ) -> lxb_codepoint_t {

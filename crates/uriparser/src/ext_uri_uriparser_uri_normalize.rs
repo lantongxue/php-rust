@@ -639,7 +639,7 @@ unsafe fn uriMakeOwnerEngineA(
     }
     return URI_TRUE;
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredA(
+pub unsafe fn uriNormalizeSyntaxMaskRequiredA(
     mut uri: *const UriUriA,
 ) -> ::core::ffi::c_uint {
     let mut outMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
@@ -647,7 +647,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredA(
     uriNormalizeSyntaxMaskRequiredExA(uri, &raw mut outMask);
     return outMask;
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredExA(
+pub unsafe fn uriNormalizeSyntaxMaskRequiredExA(
     mut uri: *const UriUriA,
     mut outMask: *mut ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
@@ -707,7 +707,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredExA(
     );
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxExA(
+pub unsafe fn uriNormalizeSyntaxExA(
     mut uri: *mut UriUriA,
     mut mask: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
@@ -735,7 +735,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxExMmA(
         memory,
     );
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxA(
+pub unsafe fn uriNormalizeSyntaxA(
     mut uri: *mut UriUriA,
 ) -> ::core::ffi::c_int {
     return uriNormalizeSyntaxExA(uri, -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint);
@@ -1142,7 +1142,7 @@ pub unsafe extern "C" fn uriMakeOwnerMmA(
     (*uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriMakeOwnerA(mut uri: *mut UriUriA) -> ::core::ffi::c_int {
+pub unsafe fn uriMakeOwnerA(mut uri: *mut UriUriA) -> ::core::ffi::c_int {
     return uriMakeOwnerMmA(uri, ::core::ptr::null_mut::<UriMemoryManager>());
 }
 #[no_mangle]
@@ -1658,7 +1658,7 @@ unsafe fn uriMakeOwnerEngineW(
     }
     return URI_TRUE;
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredW(
+pub unsafe fn uriNormalizeSyntaxMaskRequiredW(
     mut uri: *const UriUriW,
 ) -> ::core::ffi::c_uint {
     let mut outMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
@@ -1666,7 +1666,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredW(
     uriNormalizeSyntaxMaskRequiredExW(uri, &raw mut outMask);
     return outMask;
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredExW(
+pub unsafe fn uriNormalizeSyntaxMaskRequiredExW(
     mut uri: *const UriUriW,
     mut outMask: *mut ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
@@ -1726,7 +1726,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxMaskRequiredExW(
     );
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxExW(
+pub unsafe fn uriNormalizeSyntaxExW(
     mut uri: *mut UriUriW,
     mut mask: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_int {
@@ -1736,7 +1736,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxExW(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxExMmW(
+pub unsafe fn uriNormalizeSyntaxExMmW(
     mut uri: *mut UriUriW,
     mut mask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
@@ -1753,7 +1753,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxExMmW(
         memory,
     );
 }
-pub unsafe extern "C" fn uriNormalizeSyntaxW(
+pub unsafe fn uriNormalizeSyntaxW(
     mut uri: *mut UriUriW,
 ) -> ::core::ffi::c_int {
     return uriNormalizeSyntaxExW(uri, -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint);
@@ -2157,7 +2157,7 @@ pub unsafe extern "C" fn uriMakeOwnerMmW(
     (*uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriMakeOwnerW(mut uri: *mut UriUriW) -> ::core::ffi::c_int {
+pub unsafe fn uriMakeOwnerW(mut uri: *mut UriUriW) -> ::core::ffi::c_int {
     return uriMakeOwnerMmW(uri, ::core::ptr::null_mut::<UriMemoryManager>());
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

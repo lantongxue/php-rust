@@ -67,7 +67,7 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-pub unsafe extern "C" fn uriIsWellFormedFragmentA(
+pub unsafe fn uriIsWellFormedFragmentA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
@@ -165,7 +165,7 @@ pub unsafe extern "C" fn uriSetFragmentMmA(
     }
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriSetFragmentA(
+pub unsafe fn uriSetFragmentA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -177,7 +177,7 @@ pub unsafe extern "C" fn uriSetFragmentA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriIsWellFormedFragmentW(
+pub unsafe fn uriIsWellFormedFragmentW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
@@ -216,7 +216,7 @@ pub unsafe extern "C" fn uriIsWellFormedFragmentW(
     }
     return URI_TRUE;
 }
-pub unsafe extern "C" fn uriSetFragmentMmW(
+pub unsafe fn uriSetFragmentMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -270,7 +270,7 @@ pub unsafe extern "C" fn uriSetFragmentMmW(
     }
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriSetFragmentW(
+pub unsafe fn uriSetFragmentW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

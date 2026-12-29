@@ -221,7 +221,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmA(
         )(memory as *mut UriMemoryManagerStruct, candidate as *mut ::core::ffi::c_void);
     return res;
 }
-pub unsafe extern "C" fn uriIsWellFormedHostIpFutureA(
+pub unsafe fn uriIsWellFormedHostIpFutureA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -231,7 +231,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriSetHostIpFutureMmA(
+pub unsafe fn uriSetHostIpFutureMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -239,7 +239,7 @@ pub unsafe extern "C" fn uriSetHostIpFutureMmA(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_IPFUTURE, first, afterLast, memory);
 }
-pub unsafe extern "C" fn uriSetHostIpFutureA(
+pub unsafe fn uriSetHostIpFutureA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -375,7 +375,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmW(
         )(memory as *mut UriMemoryManagerStruct, candidate as *mut ::core::ffi::c_void);
     return res;
 }
-pub unsafe extern "C" fn uriIsWellFormedHostIpFutureW(
+pub unsafe fn uriIsWellFormedHostIpFutureW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> ::core::ffi::c_int {
@@ -385,7 +385,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureW(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriSetHostIpFutureMmW(
+pub unsafe fn uriSetHostIpFutureMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -393,7 +393,7 @@ pub unsafe extern "C" fn uriSetHostIpFutureMmW(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_IPFUTURE, first, afterLast, memory);
 }
-pub unsafe extern "C" fn uriSetHostIpFutureW(
+pub unsafe fn uriSetHostIpFutureW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

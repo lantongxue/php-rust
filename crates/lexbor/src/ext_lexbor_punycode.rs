@@ -223,13 +223,13 @@ unsafe fn lxb_punycode_decode_realloc(
     *end = tmp.offset(nsize as isize);
     return tmp.offset(cur_size as isize);
 }
-extern "C" fn lxb_punycode_encode_digit(mut d: size_t) -> ::core::ffi::c_char {
+fn lxb_punycode_encode_digit(mut d: size_t) -> ::core::ffi::c_char {
     return crate::lexbor_core::punycode_encode_digit(d);
 }
-extern "C" fn lxb_punycode_decode_digit(mut cp: lxb_codepoint_t) -> size_t {
+fn lxb_punycode_decode_digit(mut cp: lxb_codepoint_t) -> size_t {
     return crate::lexbor_core::punycode_decode_digit(cp);
 }
-extern "C" fn lxb_punycode_adapt(
+fn lxb_punycode_adapt(
     mut delta: size_t,
     mut numpoints: size_t,
     mut firsttime: bool,
@@ -428,7 +428,7 @@ unsafe fn lxb_punycode_encode_body(
     }
     return status;
 }
-pub unsafe extern "C" fn lxb_punycode_encode(
+pub unsafe fn lxb_punycode_encode(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lxb_punycode_encode_cb_f,
@@ -540,7 +540,7 @@ pub unsafe extern "C" fn lxb_punycode_encode(
     }
     return status;
 }
-pub unsafe extern "C" fn lxb_punycode_encode_cp(
+pub unsafe fn lxb_punycode_encode_cp(
     mut cps: *const lxb_codepoint_t,
     mut length: size_t,
     mut cb: lxb_punycode_encode_cb_f,
@@ -592,7 +592,7 @@ pub unsafe extern "C" fn lxb_punycode_encode_cp(
         ctx,
     );
 }
-pub unsafe extern "C" fn lxb_punycode_decode(
+pub unsafe fn lxb_punycode_decode(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_f,
@@ -676,7 +676,7 @@ unsafe extern "C" fn lxb_punycode_callback_cp(
     }
     return status;
 }
-pub unsafe extern "C" fn lxb_punycode_decode_cp(
+pub unsafe fn lxb_punycode_decode_cp(
     mut data: *const lxb_codepoint_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_cp_f,
@@ -893,7 +893,7 @@ pub unsafe extern "C" fn lxb_punycode_decode_cp(
     }
     return status;
 }
-pub unsafe extern "C" fn lxb_punycode_decode_cb_cp(
+pub unsafe fn lxb_punycode_decode_cb_cp(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut cb: lexbor_serialize_cb_cp_f,

@@ -156,7 +156,7 @@ pub unsafe extern "C" fn lxb_dom_text_interface_destroy(
     lxb_dom_character_data_interface_destroy(text as *mut lxb_dom_character_data_t);
     return ::core::ptr::null_mut::<lxb_dom_text_t>();
 }
-pub unsafe extern "C" fn lxb_dom_text_interface_copy(
+pub unsafe fn lxb_dom_text_interface_copy(
     mut dst: *mut lxb_dom_text_t,
     mut src: *const lxb_dom_text_t,
 ) -> lxb_status_t {

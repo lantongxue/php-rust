@@ -155,7 +155,7 @@ unsafe fn lexbor_shs_hash_get_static(
 pub const LXB_ENCODING_RANGE_INDEX_GB18030_SIZE: ::core::ffi::c_int = 207
     as ::core::ffi::c_int;
 #[inline]
-extern "C" fn lxb_encoding_multi_big5_index(mut cp: lxb_codepoint_t) -> uint16_t {
+fn lxb_encoding_multi_big5_index(mut cp: lxb_codepoint_t) -> uint16_t {
     if cp > 0x2f8a7 as lxb_codepoint_t {
         return UINT16_MAX as uint16_t;
     }
@@ -186,7 +186,7 @@ extern "C" fn lxb_encoding_multi_big5_index(mut cp: lxb_codepoint_t) -> uint16_t
     return UINT16_MAX as uint16_t;
 }
 #[inline]
-extern "C" fn lxb_encoding_multi_euc_kr_index(
+fn lxb_encoding_multi_euc_kr_index(
     mut cp: lxb_codepoint_t,
 ) -> uint16_t {
     if cp > 0xffe7 as lxb_codepoint_t {
@@ -214,7 +214,7 @@ extern "C" fn lxb_encoding_multi_euc_kr_index(
     return UINT16_MAX as uint16_t;
 }
 #[inline]
-extern "C" fn lxb_encoding_multi_gb18030_index(
+fn lxb_encoding_multi_gb18030_index(
     mut cp: lxb_codepoint_t,
 ) -> uint16_t {
     if cp > 0xffe6 as lxb_codepoint_t {
@@ -237,7 +237,7 @@ extern "C" fn lxb_encoding_multi_gb18030_index(
     return UINT16_MAX as uint16_t;
 }
 #[inline]
-extern "C" fn lxb_encoding_multi_jis0208_index(
+fn lxb_encoding_multi_jis0208_index(
     mut cp: lxb_codepoint_t,
 ) -> uint16_t {
     if cp > 0xffe6 as lxb_codepoint_t {
@@ -1848,7 +1848,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_koi8_u(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[inline]
-extern "C" fn lxb_encoding_encode_shift_jis_index(
+fn lxb_encoding_encode_shift_jis_index(
     mut cp: lxb_codepoint_t,
 ) -> uint16_t {
     let mut index: uint16_t = 0;
@@ -4176,7 +4176,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_utf_8_single(
     }
     return LXB_ENCODING_ENCODE_ERROR as ::core::ffi::c_int as int8_t;
 }
-pub extern "C" fn lxb_encoding_encode_utf_8_length(
+pub fn lxb_encoding_encode_utf_8_length(
     mut cp: lxb_codepoint_t,
 ) -> int8_t {
     return crate::lexbor_core::encode_utf8_length(cp);

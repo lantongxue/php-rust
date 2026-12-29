@@ -305,7 +305,7 @@ pub unsafe extern "C" fn uriCopyUriMmA(
     (*destUri).reserved = NULL;
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriCopyUriA(
+pub unsafe fn uriCopyUriA(
     mut destUri: *mut UriUriA,
     mut sourceUri: *const UriUriA,
 ) -> ::core::ffi::c_int {
@@ -358,7 +358,7 @@ unsafe fn uriPreventLeakageAfterCopyW(
         (*uri).portText.afterLast = ::core::ptr::null::<wchar_t>();
     }
 }
-pub unsafe extern "C" fn uriCopyUriMmW(
+pub unsafe fn uriCopyUriMmW(
     mut destUri: *mut UriUriW,
     mut sourceUri: *const UriUriW,
     mut memory: *mut UriMemoryManager,
@@ -539,7 +539,7 @@ pub unsafe extern "C" fn uriCopyUriMmW(
     (*destUri).reserved = NULL_0;
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriCopyUriW(
+pub unsafe fn uriCopyUriW(
     mut destUri: *mut UriUriW,
     mut sourceUri: *const UriUriW,
 ) -> ::core::ffi::c_int {

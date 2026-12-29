@@ -61,7 +61,7 @@ pub type UriUriStructW = php_zend_layout::Uriuristructw<UriTextRangeW, UriHostDa
 pub type UriUriW = UriUriStructW;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe extern "C" fn uriIsWellFormedHostRegNameA(
+pub unsafe fn uriIsWellFormedHostRegNameA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
@@ -113,7 +113,7 @@ pub unsafe extern "C" fn uriSetHostRegNameMmA(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
 }
-pub unsafe extern "C" fn uriSetHostRegNameA(
+pub unsafe fn uriSetHostRegNameA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -125,7 +125,7 @@ pub unsafe extern "C" fn uriSetHostRegNameA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriIsWellFormedHostRegNameW(
+pub unsafe fn uriIsWellFormedHostRegNameW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {
@@ -173,7 +173,7 @@ pub unsafe extern "C" fn uriSetHostRegNameMmW(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_REGNAME, first, afterLast, memory);
 }
-pub unsafe extern "C" fn uriSetHostRegNameW(
+pub unsafe fn uriSetHostRegNameW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

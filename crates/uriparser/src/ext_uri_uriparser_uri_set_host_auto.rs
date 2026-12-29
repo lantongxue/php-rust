@@ -138,7 +138,7 @@ pub unsafe extern "C" fn uriSetHostAutoMmA(
     }
     return uriInternalSetHostMmA(uri, hostType, first, afterLast, memory);
 }
-pub unsafe extern "C" fn uriSetHostAutoA(
+pub unsafe fn uriSetHostAutoA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -150,7 +150,7 @@ pub unsafe extern "C" fn uriSetHostAutoA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriSetHostAutoMmW(
+pub unsafe fn uriSetHostAutoMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -198,7 +198,7 @@ pub unsafe extern "C" fn uriSetHostAutoMmW(
     }
     return uriInternalSetHostMmW(uri, hostType, first, afterLast, memory);
 }
-pub unsafe extern "C" fn uriSetHostAutoW(
+pub unsafe fn uriSetHostAutoW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

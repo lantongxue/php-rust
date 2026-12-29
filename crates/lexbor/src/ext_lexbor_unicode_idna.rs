@@ -277,7 +277,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_destroy(
     }
     return idna;
 }
-pub unsafe extern "C" fn lxb_unicode_idna_realloc(
+pub unsafe fn lxb_unicode_idna_realloc(
     mut buf: *mut lxb_codepoint_t,
     mut buffer: *const lxb_codepoint_t,
     mut buf_p: *mut *mut lxb_codepoint_t,
@@ -315,7 +315,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_realloc(
     *buf_end = tmp.offset(nlen as isize);
     return tmp;
 }
-pub unsafe extern "C" fn lxb_unicode_idna_processing(
+pub unsafe fn lxb_unicode_idna_processing(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const lxb_char_t,
     mut length: size_t,
@@ -333,7 +333,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_processing(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn lxb_unicode_idna_processing_cp(
+pub unsafe fn lxb_unicode_idna_processing_cp(
     mut idna: *mut lxb_unicode_idna_t,
     mut cps: *const lxb_codepoint_t,
     mut length: size_t,
@@ -660,7 +660,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn lxb_unicode_idna_to_ascii_cp(
+pub unsafe fn lxb_unicode_idna_to_ascii_cp(
     mut idna: *mut lxb_unicode_idna_t,
     mut cps: *const lxb_codepoint_t,
     mut length: size_t,
@@ -819,7 +819,7 @@ unsafe extern "C" fn lxb_unicode_idna_ascii_puny_cb(
     *(*asc).p = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_unicode_idna_validity_criteria(
+pub unsafe fn lxb_unicode_idna_validity_criteria(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut flags: lxb_unicode_idna_flag_t,
@@ -831,7 +831,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_validity_criteria(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn lxb_unicode_idna_validity_criteria_cp(
+pub unsafe fn lxb_unicode_idna_validity_criteria_cp(
     mut data: *const lxb_codepoint_t,
     mut length: size_t,
     mut flags: lxb_unicode_idna_flag_t,
@@ -1000,7 +1000,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn lxb_unicode_idna_to_unicode_cp(
+pub unsafe fn lxb_unicode_idna_to_unicode_cp(
     mut idna: *mut lxb_unicode_idna_t,
     mut cps: *const lxb_codepoint_t,
     mut length: size_t,

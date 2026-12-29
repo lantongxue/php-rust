@@ -523,7 +523,7 @@ pub unsafe extern "C" fn lxb_dom_document_interface_destroy(
     lxb_dom_node_interface_destroy(document as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_dom_document_t>();
 }
-pub unsafe extern "C" fn lxb_dom_document_create(
+pub unsafe fn lxb_dom_document_create(
     mut owner: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_t {
     if php_zend_type_core::ptr_is_present(owner.is_null()) {
@@ -730,7 +730,7 @@ pub unsafe extern "C" fn lxb_dom_document_destroy_element(
 ) -> *mut lxb_dom_element_t {
     return lxb_dom_element_destroy(element);
 }
-pub unsafe extern "C" fn lxb_dom_document_create_document_fragment(
+pub unsafe fn lxb_dom_document_create_document_fragment(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_document_fragment_t {
     return lxb_dom_document_fragment_interface_create(document);
@@ -754,7 +754,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_text_node(
     lexbor_str_append(&raw mut (*text).char_data.data, (*document).text, data, len);
     return text;
 }
-pub unsafe extern "C" fn lxb_dom_document_create_cdata_section(
+pub unsafe fn lxb_dom_document_create_cdata_section(
     mut document: *mut lxb_dom_document_t,
     mut data: *const lxb_char_t,
     mut len: size_t,
@@ -810,7 +810,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_cdata_section(
     );
     return cdata;
 }
-pub unsafe extern "C" fn lxb_dom_document_create_processing_instruction(
+pub unsafe fn lxb_dom_document_create_processing_instruction(
     mut document: *mut lxb_dom_document_t,
     mut target: *const lxb_char_t,
     mut target_len: size_t,
@@ -868,7 +868,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_processing_instruction(
     lexbor_str_append(&raw mut (*pi).target, (*document).text, target, target_len);
     return pi;
 }
-pub unsafe extern "C" fn lxb_dom_document_create_comment(
+pub unsafe fn lxb_dom_document_create_comment(
     mut document: *mut lxb_dom_document_t,
     mut data: *const lxb_char_t,
     mut len: size_t,
@@ -888,7 +888,7 @@ pub unsafe extern "C" fn lxb_dom_document_create_comment(
     lexbor_str_append(&raw mut (*comment).char_data.data, (*document).text, data, len);
     return comment;
 }
-pub unsafe extern "C" fn lxb_dom_document_root(
+pub unsafe fn lxb_dom_document_root(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_node_t {
     let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -953,58 +953,58 @@ pub unsafe extern "C" fn lxb_dom_document_import_node(
     }
     return new;
 }
-pub unsafe extern "C" fn lxb_dom_document_set_default_node_cb(
+pub unsafe fn lxb_dom_document_set_default_node_cb(
     mut document: *mut lxb_dom_document_t,
 ) {
     (*document).node_cb = &raw const lxb_dom_document_node_cbs;
 }
-pub unsafe extern "C" fn lxb_dom_document_create_interface_noi(
+pub unsafe fn lxb_dom_document_create_interface_noi(
     mut document: *mut lxb_dom_document_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
 ) -> *mut ::core::ffi::c_void {
     return lxb_dom_document_create_interface(document, tag_id, ns);
 }
-pub unsafe extern "C" fn lxb_dom_document_destroy_interface_noi(
+pub unsafe fn lxb_dom_document_destroy_interface_noi(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     return lxb_dom_document_destroy_interface(intrfc);
 }
-pub unsafe extern "C" fn lxb_dom_document_create_struct_noi(
+pub unsafe fn lxb_dom_document_create_struct_noi(
     mut document: *mut lxb_dom_document_t,
     mut struct_size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return lxb_dom_document_create_struct(document, struct_size);
 }
-pub unsafe extern "C" fn lxb_dom_document_destroy_struct_noi(
+pub unsafe fn lxb_dom_document_destroy_struct_noi(
     mut document: *mut lxb_dom_document_t,
     mut structure: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     return lxb_dom_document_destroy_struct(document, structure);
 }
-pub unsafe extern "C" fn lxb_dom_document_create_text_noi(
+pub unsafe fn lxb_dom_document_create_text_noi(
     mut document: *mut lxb_dom_document_t,
     mut len: size_t,
 ) -> *mut lxb_char_t {
     return lxb_dom_document_create_text(document, len);
 }
-pub unsafe extern "C" fn lxb_dom_document_destroy_text_noi(
+pub unsafe fn lxb_dom_document_destroy_text_noi(
     mut document: *mut lxb_dom_document_t,
     mut text: *mut lxb_char_t,
 ) -> *mut ::core::ffi::c_void {
     return lxb_dom_document_destroy_text(document, text);
 }
-pub unsafe extern "C" fn lxb_dom_document_element_noi(
+pub unsafe fn lxb_dom_document_element_noi(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_element_t {
     return lxb_dom_document_element(&*(document));
 }
-pub unsafe extern "C" fn lxb_dom_document_scripting_noi(
+pub unsafe fn lxb_dom_document_scripting_noi(
     mut document: *mut lxb_dom_document_t,
 ) -> bool {
     return lxb_dom_document_scripting(&*(document));
 }
-pub unsafe extern "C" fn lxb_dom_document_scripting_set_noi(
+pub unsafe fn lxb_dom_document_scripting_set_noi(
     mut document: *mut lxb_dom_document_t,
     mut scripting: bool,
 ) {

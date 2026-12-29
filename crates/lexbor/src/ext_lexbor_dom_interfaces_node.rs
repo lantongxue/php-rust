@@ -694,7 +694,7 @@ unsafe extern "C" fn lxb_dom_processing_instruction_target(
     }
     return (*pi).target.data;
 }
-pub unsafe extern "C" fn lxb_dom_node_interface_create(
+pub unsafe fn lxb_dom_node_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_node_t {
     let mut element: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
@@ -896,7 +896,7 @@ pub unsafe extern "C" fn lxb_dom_node_clone(
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_document_import_node((*node).owner_document, node, deep);
 }
-pub unsafe extern "C" fn lxb_dom_node_name(
+pub unsafe fn lxb_dom_node_name(
     mut node: *mut lxb_dom_node_t,
     mut len: *mut size_t,
 ) -> *const lxb_char_t {
@@ -1001,7 +1001,7 @@ pub unsafe extern "C" fn lxb_dom_node_insert_before_wo_events(
     (*node).prev = (*to).prev;
     (*to).prev = node;
 }
-pub unsafe extern "C" fn lxb_dom_node_insert_before(
+pub unsafe fn lxb_dom_node_insert_before(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) {
@@ -1012,7 +1012,7 @@ pub unsafe extern "C" fn lxb_dom_node_insert_before(
             .expect("non-null function pointer")(node);
     }
 }
-pub unsafe extern "C" fn lxb_dom_node_insert_after_wo_events(
+pub unsafe fn lxb_dom_node_insert_after_wo_events(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) {
@@ -1026,7 +1026,7 @@ pub unsafe extern "C" fn lxb_dom_node_insert_after_wo_events(
     (*node).prev = to;
     (*to).next = node;
 }
-pub unsafe extern "C" fn lxb_dom_node_insert_after(
+pub unsafe fn lxb_dom_node_insert_after(
     mut to: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) {
@@ -1037,7 +1037,7 @@ pub unsafe extern "C" fn lxb_dom_node_insert_after(
             .expect("non-null function pointer")(node);
     }
 }
-pub unsafe extern "C" fn lxb_dom_node_pre_insert_validity(
+pub unsafe fn lxb_dom_node_pre_insert_validity(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut child: *mut lxb_dom_node_t,
@@ -1189,7 +1189,7 @@ pub unsafe extern "C" fn lxb_dom_node_pre_insert_validity(
     }
     return LXB_DOM_EXCEPTION_OK;
 }
-pub unsafe extern "C" fn lxb_dom_node_pre_insert(
+pub unsafe fn lxb_dom_node_pre_insert(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut child: *mut lxb_dom_node_t,
@@ -1223,7 +1223,7 @@ unsafe fn lxb_dom_node_insert_node(
     }
     return LXB_DOM_EXCEPTION_OK;
 }
-pub unsafe extern "C" fn lxb_dom_node_insert(
+pub unsafe fn lxb_dom_node_insert(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut child: *mut lxb_dom_node_t,
@@ -1257,14 +1257,14 @@ pub unsafe extern "C" fn lxb_dom_node_insert(
     }
     return LXB_DOM_EXCEPTION_OK;
 }
-pub unsafe extern "C" fn lxb_dom_node_insert_before_spec(
+pub unsafe fn lxb_dom_node_insert_before_spec(
     mut dst: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut child: *mut lxb_dom_node_t,
 ) -> lxb_dom_exception_code_t {
     return lxb_dom_node_pre_insert(dst, node, child);
 }
-pub unsafe extern "C" fn lxb_dom_node_append_child(
+pub unsafe fn lxb_dom_node_append_child(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_dom_exception_code_t {
@@ -1274,7 +1274,7 @@ pub unsafe extern "C" fn lxb_dom_node_append_child(
         ::core::ptr::null_mut::<lxb_dom_node_t>(),
     );
 }
-pub unsafe extern "C" fn lxb_dom_node_remove_child(
+pub unsafe fn lxb_dom_node_remove_child(
     mut parent: *mut lxb_dom_node_t,
     mut child: *mut lxb_dom_node_t,
 ) -> lxb_dom_exception_code_t {
@@ -1283,7 +1283,7 @@ pub unsafe extern "C" fn lxb_dom_node_remove_child(
     }
     return lxb_dom_node_remove_spec(child, false_0 != 0);
 }
-pub unsafe extern "C" fn lxb_dom_node_replace_child(
+pub unsafe fn lxb_dom_node_replace_child(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
     mut child: *mut lxb_dom_node_t,
@@ -1342,7 +1342,7 @@ pub unsafe extern "C" fn lxb_dom_node_replace_all_spec(
     }
     return lxb_dom_node_append_child(parent, node);
 }
-pub unsafe extern "C" fn lxb_dom_node_remove_spec(
+pub unsafe fn lxb_dom_node_remove_spec(
     mut node: *mut lxb_dom_node_t,
     mut suppress_observers: bool,
 ) -> lxb_dom_exception_code_t {
@@ -1381,7 +1381,7 @@ pub unsafe extern "C" fn lxb_dom_node_remove(mut node: *mut lxb_dom_node_t) {
     }
     lxb_dom_node_remove_wo_events(node);
 }
-pub unsafe extern "C" fn lxb_dom_node_replace_all(
+pub unsafe fn lxb_dom_node_replace_all(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_status_t {
@@ -2149,7 +2149,7 @@ unsafe extern "C" fn lxb_dom_node_by_attr_cmp_contain_case(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-pub unsafe extern "C" fn lxb_dom_node_text_content(
+pub unsafe fn lxb_dom_node_text_content(
     mut node: *mut lxb_dom_node_t,
     mut len: *mut size_t,
 ) -> *mut lxb_char_t {
@@ -2332,7 +2332,7 @@ pub unsafe extern "C" fn lxb_dom_node_text_content_set(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_dom_node_is_empty(mut root: *const lxb_dom_node_t) -> bool {
+pub unsafe fn lxb_dom_node_is_empty(mut root: *const lxb_dom_node_t) -> bool {
     let mut chr: lxb_char_t = 0;
     let mut str: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
     let mut data: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
@@ -2374,7 +2374,7 @@ pub unsafe extern "C" fn lxb_dom_node_is_empty(mut root: *const lxb_dom_node_t) 
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn lxb_dom_node_host_including_inclusive_ancestor(
+pub unsafe fn lxb_dom_node_host_including_inclusive_ancestor(
     mut node: *const lxb_dom_node_t,
     mut parent: *const lxb_dom_node_t,
 ) -> bool {
@@ -2396,7 +2396,7 @@ pub unsafe extern "C" fn lxb_dom_node_host_including_inclusive_ancestor(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn lxb_dom_node_adopt(
+pub unsafe fn lxb_dom_node_adopt(
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_dom_exception_code_t {
     let mut code: lxb_dom_exception_code_t = LXB_DOM_EXCEPTION_ERR;
@@ -2408,37 +2408,37 @@ pub unsafe extern "C" fn lxb_dom_node_adopt(
     }
     return LXB_DOM_EXCEPTION_OK;
 }
-pub unsafe extern "C" fn lxb_dom_node_tag_id_noi(
+pub unsafe fn lxb_dom_node_tag_id_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_tag_id_t {
     return lxb_dom_node_tag_id(&mut *(node));
 }
-pub unsafe extern "C" fn lxb_dom_node_next_noi(
+pub unsafe fn lxb_dom_node_next_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_node_next(&*(node));
 }
-pub unsafe extern "C" fn lxb_dom_node_prev_noi(
+pub unsafe fn lxb_dom_node_prev_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_node_prev(&*(node));
 }
-pub unsafe extern "C" fn lxb_dom_node_parent_noi(
+pub unsafe fn lxb_dom_node_parent_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_node_parent(&*(node));
 }
-pub unsafe extern "C" fn lxb_dom_node_first_child_noi(
+pub unsafe fn lxb_dom_node_first_child_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_node_first_child(&*(node));
 }
-pub unsafe extern "C" fn lxb_dom_node_last_child_noi(
+pub unsafe fn lxb_dom_node_last_child_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_node_last_child(&*(node));
 }
-pub unsafe extern "C" fn lxb_dom_node_type_noi(
+pub unsafe fn lxb_dom_node_type_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_dom_node_type_t {
     return lxb_dom_node_type(&*(node));

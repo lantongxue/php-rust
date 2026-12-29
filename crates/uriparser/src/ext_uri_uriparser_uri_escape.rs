@@ -17,7 +17,7 @@ pub const URI_BR_TO_LF: UriBreakConversionEnum = 0;
 pub type UriBreakConversion = UriBreakConversionEnum;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe extern "C" fn uriEscapeA(
+pub unsafe fn uriEscapeA(
     mut in_0: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_char,
     mut spaceToPlus: UriBool,
@@ -31,7 +31,7 @@ pub unsafe extern "C" fn uriEscapeA(
         normalizeBreaks,
     );
 }
-pub unsafe extern "C" fn uriEscapeExA(
+pub unsafe fn uriEscapeExA(
     mut inFirst: *const ::core::ffi::c_char,
     mut inAfterLast: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_char,
@@ -164,12 +164,12 @@ pub unsafe extern "C" fn uriEscapeExA(
         read = read.offset(1);
     };
 }
-pub unsafe extern "C" fn uriUnescapeInPlaceA(
+pub unsafe fn uriUnescapeInPlaceA(
     mut inout: *mut ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
     return uriUnescapeInPlaceExA(inout, URI_FALSE, URI_BR_DONT_TOUCH);
 }
-pub unsafe extern "C" fn uriUnescapeInPlaceExA(
+pub unsafe fn uriUnescapeInPlaceExA(
     mut inout: *mut ::core::ffi::c_char,
     mut plusToSpace: UriBool,
     mut breakConversion: UriBreakConversion,
@@ -326,7 +326,7 @@ pub unsafe extern "C" fn uriUnescapeInPlaceExA(
         }
     };
 }
-pub unsafe extern "C" fn uriEscapeW(
+pub unsafe fn uriEscapeW(
     mut in_0: *const wchar_t,
     mut out: *mut wchar_t,
     mut spaceToPlus: UriBool,
@@ -340,7 +340,7 @@ pub unsafe extern "C" fn uriEscapeW(
         normalizeBreaks,
     );
 }
-pub unsafe extern "C" fn uriEscapeExW(
+pub unsafe fn uriEscapeExW(
     mut inFirst: *const wchar_t,
     mut inAfterLast: *const wchar_t,
     mut out: *mut wchar_t,
@@ -469,10 +469,10 @@ pub unsafe extern "C" fn uriEscapeExW(
         read = read.offset(1);
     };
 }
-pub unsafe extern "C" fn uriUnescapeInPlaceW(mut inout: *mut wchar_t) -> *const wchar_t {
+pub unsafe fn uriUnescapeInPlaceW(mut inout: *mut wchar_t) -> *const wchar_t {
     return uriUnescapeInPlaceExW(inout, URI_FALSE, URI_BR_DONT_TOUCH);
 }
-pub unsafe extern "C" fn uriUnescapeInPlaceExW(
+pub unsafe fn uriUnescapeInPlaceExW(
     mut inout: *mut wchar_t,
     mut plusToSpace: UriBool,
     mut breakConversion: UriBreakConversion,

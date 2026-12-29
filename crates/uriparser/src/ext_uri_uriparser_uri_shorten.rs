@@ -303,7 +303,7 @@ unsafe fn uriRemoveBaseUriImplA(
     (*dest).fragment = (*absSource).fragment;
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriRemoveBaseUriA(
+pub unsafe fn uriRemoveBaseUriA(
     mut dest: *mut UriUriA,
     mut absSource: *const UriUriA,
     mut absBase: *const UriUriA,
@@ -317,7 +317,7 @@ pub unsafe extern "C" fn uriRemoveBaseUriA(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriRemoveBaseUriMmA(
+pub unsafe fn uriRemoveBaseUriMmA(
     mut dest: *mut UriUriA,
     mut absSource: *const UriUriA,
     mut absBase: *const UriUriA,
@@ -546,7 +546,7 @@ unsafe fn uriRemoveBaseUriImplW(
     (*dest).fragment = (*absSource).fragment;
     return URI_SUCCESS;
 }
-pub unsafe extern "C" fn uriRemoveBaseUriW(
+pub unsafe fn uriRemoveBaseUriW(
     mut dest: *mut UriUriW,
     mut absSource: *const UriUriW,
     mut absBase: *const UriUriW,
@@ -560,7 +560,7 @@ pub unsafe extern "C" fn uriRemoveBaseUriW(
         ::core::ptr::null_mut::<UriMemoryManager>(),
     );
 }
-pub unsafe extern "C" fn uriRemoveBaseUriMmW(
+pub unsafe fn uriRemoveBaseUriMmW(
     mut dest: *mut UriUriW,
     mut absSource: *const UriUriW,
     mut absBase: *const UriUriW,
