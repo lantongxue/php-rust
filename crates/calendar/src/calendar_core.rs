@@ -34,6 +34,24 @@ pub fn calendar_id_valid(cal: i64) -> bool {
     (0..4).contains(&cal)
 }
 
+
+/// cal_days_in_month/cal_to_jd month guard: 1..=INT32_MAX-1
+/// (the +1 month step in cal_days_in_month must stay in i32).
+pub fn month_arg_valid(month: i64) -> bool {
+    (1..=i32::MAX as i64 - 1).contains(&month)
+}
+
+/// cal_days_in_month/cal_to_jd year guard: only an upper bound,
+/// negative years are accepted upstream.
+pub fn year_arg_valid(year: i64) -> bool {
+    year <= i32::MAX as i64 - 1
+}
+
+/// Full i32 range guard (cal_to_jd day, jewishtojd year).
+pub fn int32_arg_valid(v: i64) -> bool {
+    (i32::MIN as i64..=i32::MAX as i64).contains(&v)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -57,5 +75,11 @@ mod tests {
         assert_eq!(jewish_leap(20, &table), false);
         assert!(calendar_id_valid(0) && calendar_id_valid(3));
         assert!(!calendar_id_valid(-1) && !calendar_id_valid(4));
+        assert!(month_arg_valid(1) && month_arg_valid(2147483646));
+        assert!(!month_arg_valid(0) && !month_arg_valid(2147483647));
+        assert!(year_arg_valid(-100000) && year_arg_valid(2147483646));
+        assert!(!year_arg_valid(2147483647));
+        assert!(int32_arg_valid(-2147483648) && int32_arg_valid(2147483647));
+        assert!(!int32_arg_valid(-2147483649) && !int32_arg_valid(2147483648));
     }
 }

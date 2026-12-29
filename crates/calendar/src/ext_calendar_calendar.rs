@@ -680,10 +680,7 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
         );
         return;
     }
-    if (php_zend_type_core::value_is_nonpositive(month)
-        || month
-            > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-    {
+    if !crate::calendar_core::month_arg_valid(month) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 1 and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -691,8 +688,7 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
         );
         return;
     }
-    if (year > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-    {
+    if !crate::calendar_core::year_arg_valid(year) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be less than %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -771,10 +767,7 @@ pub unsafe extern "C" fn zif_cal_to_jd(
         );
         return;
     }
-    if (php_zend_type_core::value_is_nonpositive(month)
-        || month
-            > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-    {
+    if !crate::calendar_core::month_arg_valid(month) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be between 1 and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -782,13 +775,7 @@ pub unsafe extern "C" fn zif_cal_to_jd(
         );
         return;
     }
-    if (((day > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-        || (day
-            < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long))) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
+    if !crate::calendar_core::int32_arg_valid(day) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -797,8 +784,7 @@ pub unsafe extern "C" fn zif_cal_to_jd(
         );
         return;
     }
-    if (year > (2147483647 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) as zend_long)
-    {
+    if !crate::calendar_core::year_arg_valid(year) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be less than %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1160,12 +1146,7 @@ pub unsafe extern "C" fn zif_jewishtojd(
     {
         return;
     }
-    if ((year > 2147483647 as ::core::ffi::c_int as zend_long) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-        || (year
-            < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long))
-    {
+    if !crate::calendar_core::int32_arg_valid(year) {
         zend_argument_value_error(
             3 as uint32_t,
             b"must be between %d and %d\0" as *const u8 as *const ::core::ffi::c_char,
