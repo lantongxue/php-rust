@@ -510,8 +510,8 @@ fn lxb_css_parser_log(parser: &lxb_css_parser_t) -> *mut lxb_css_log_t {
     return parser.log;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_token_end(
-    mut parser: *mut lxb_css_parser_t,
+extern "C" fn lxb_css_parser_token_end(
+    parser: &mut lxb_css_parser_t,
     mut offset: size_t,
 ) -> *const lxb_css_syntax_token_t {
     (*parser).token_end.offset = offset as uintptr_t;
@@ -1085,7 +1085,7 @@ pub unsafe extern "C" fn lxb_css_parser_token_end_noi(
     mut parser: *mut lxb_css_parser_t,
     mut offset: size_t,
 ) -> *const lxb_css_syntax_token_t {
-    return lxb_css_parser_token_end(parser, offset);
+    return lxb_css_parser_token_end(&mut *(parser), offset);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_parser_set_context_noi(

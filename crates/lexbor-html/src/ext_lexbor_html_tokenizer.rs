@@ -548,13 +548,13 @@ fn lxb_html_tokenizer_tags(tkz: &lxb_html_tokenizer_t) -> *mut lexbor_hash_t {
     return tkz.tags;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
+extern "C" fn lxb_html_tokenizer_callback_token_done_set(
+    tkz: &mut lxb_html_tokenizer_t,
     mut call_func: lxb_html_tokenizer_token_f,
-    mut ctx: *mut ::core::ffi::c_void,
+    ctx: &mut ::core::ffi::c_void,
 ) {
     (*tkz).callback_token_done = call_func;
-    (*tkz).callback_token_ctx = ctx;
+    (*tkz).callback_token_ctx = (ctx as *mut ::core::ffi::c_void);
 }
 #[inline]
 fn lxb_html_tokenizer_callback_token_done_ctx(tkz: &lxb_html_tokenizer_t) -> *mut ::core::ffi::c_void {
@@ -1612,7 +1612,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set_noi(
     mut call_func: lxb_html_tokenizer_token_f,
     mut ctx: *mut ::core::ffi::c_void,
 ) {
-    lxb_html_tokenizer_callback_token_done_set(tkz, call_func, ctx);
+    lxb_html_tokenizer_callback_token_done_set(&mut *(tkz), call_func, &mut *(ctx));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_ctx_noi(

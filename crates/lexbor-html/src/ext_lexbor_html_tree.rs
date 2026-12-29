@@ -766,13 +766,13 @@ unsafe fn lexbor_array_obj_last(
         ) as *mut ::core::ffi::c_void;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tokenizer_callback_token_done_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
+extern "C" fn lxb_html_tokenizer_callback_token_done_set(
+    tkz: &mut lxb_html_tokenizer_t,
     mut call_func: lxb_html_tokenizer_token_f,
-    mut ctx: *mut ::core::ffi::c_void,
+    ctx: &mut ::core::ffi::c_void,
 ) {
     (*tkz).callback_token_done = call_func;
-    (*tkz).callback_token_ctx = ctx;
+    (*tkz).callback_token_ctx = (ctx as *mut ::core::ffi::c_void);
 }
 #[inline]
 fn lxb_html_tokenizer_state_set(tkz: &mut lxb_html_tokenizer_t, mut state: lxb_html_tokenizer_state_f) {
@@ -1381,14 +1381,10 @@ pub unsafe extern "C" fn lxb_html_tree_init(
     (*tree).before_append_attr = None;
     (*tree).status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
     (*tree).ref_count = 1 as size_t;
-    lxb_html_tokenizer_callback_token_done_set(
-        tkz,
-        Some(
+    lxb_html_tokenizer_callback_token_done_set(&mut *(tkz), Some(
             lxb_html_tree_token_callback
                ,
-        ),
-        tree as *mut ::core::ffi::c_void,
-    );
+        ), &mut *(tree as *mut ::core::ffi::c_void));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]

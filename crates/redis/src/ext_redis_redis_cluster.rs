@@ -2064,12 +2064,12 @@ unsafe extern "C" fn cluster_slot_master_sock(
     return (*cluster_slot(&*(c), slot)).sock;
 }
 #[inline(always)]
-unsafe extern "C" fn cluster_node_is_master(
-    mut c: *const redisCluster,
-    mut node: *const redisClusterNode,
+extern "C" fn cluster_node_is_master(
+    c: &redisCluster,
+    node: &redisClusterNode,
 ) -> zend_bool {
     return php_zend_type_core::value_is_positive((*node).slots.count)
-        || (*c).master[(*node).slot as usize] == node as *mut redisClusterNode;
+        || (*c).master[(*node).slot as usize] == (node as *const redisClusterNode) as *mut redisClusterNode;
 }
 #[inline(always)]
 unsafe extern "C" fn cluster_is_atomic(mut c: *const redisCluster) -> zend_bool {
@@ -5167,7 +5167,7 @@ pub unsafe extern "C" fn zim_RedisCluster_keys(
         if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
         {
             node = (*_z).value.ptr as *const redisClusterNode;
-            if !(php_zend_type_core::ptr_is_absent(node.is_null()) || !cluster_node_is_master(c, node)) {
+            if !(php_zend_type_core::ptr_is_absent(node.is_null()) || !cluster_node_is_master(&*(c), &*(node))) {
                 if cluster_send_slot_cmd(c, (*node).slot, cmd, TYPE_MULTIBULK)
                     < 0 as ::core::ffi::c_int
                 {
@@ -10725,7 +10725,7 @@ pub unsafe extern "C" fn zim_RedisCluster__masters(
             if php_zend_type_core::ptr_is_absent(node.is_null()) {
                 break;
             }
-            if cluster_node_is_master(c, node) {
+            if cluster_node_is_master(&*(c), &*(node)) {
                 let mut z_sub: zval = _zval_struct {
                     value: _zend_value { lval: 0 },
                     u1: C2RustUnnamed_0 { type_info: 0 },

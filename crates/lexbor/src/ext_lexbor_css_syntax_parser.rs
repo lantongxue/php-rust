@@ -333,8 +333,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_css_parser_token_end(
-    mut parser: *mut lxb_css_parser_t,
+extern "C" fn lxb_css_parser_token_end(
+    parser: &mut lxb_css_parser_t,
     mut offset: size_t,
 ) -> *const lxb_css_syntax_token_t {
     (*parser).token_end.offset = offset as uintptr_t;
@@ -912,7 +912,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules(
                 lxb_css_syntax_parser_end
                    ,
             );
-            return lxb_css_parser_token_end(parser, 0 as size_t);
+            return lxb_css_parser_token_end(&mut *(parser), 0 as size_t);
         }
         1856101646708284338 => {
             (*rule).phase = Some(
@@ -1094,7 +1094,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
                            ,
                     );
                     (*rule).skip_consume = true_0 != 0;
-                    return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+                    return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
                 }
                 status = lxb_css_parser_types_push(
                     parser,
@@ -1179,7 +1179,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
         }
     }
     (*rule).skip_consume = true_0 != 0;
-    return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+    return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
 unsafe extern "C" fn lxb_css_syntax_parser_at_block(
     mut parser: *mut lxb_css_parser_t,
@@ -1333,10 +1333,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                    ,
                             );
                             (*rule).skip_consume = true_0 != 0;
-                            return lxb_css_parser_token_end(
-                                parser,
-                                (*token).offset as size_t,
-                            );
+                            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
                         }
                         status = lxb_css_parser_types_push(
                             parser,
@@ -1433,10 +1430,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                    ,
                             );
                             (*rule).skip_consume = true_0 != 0;
-                            return lxb_css_parser_token_end(
-                                parser,
-                                (*token).offset as size_t,
-                            );
+                            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
                         }
                         status = lxb_css_parser_types_push(
                             parser,
@@ -1533,10 +1527,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                    ,
                             );
                             (*rule).skip_consume = true_0 != 0;
-                            return lxb_css_parser_token_end(
-                                parser,
-                                (*token).offset as size_t,
-                            );
+                            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
                         }
                         status = lxb_css_parser_types_push(
                             parser,
@@ -1633,10 +1624,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                    ,
                             );
                             (*rule).skip_consume = true_0 != 0;
-                            return lxb_css_parser_token_end(
-                                parser,
-                                (*token).offset as size_t,
-                            );
+                            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
                         }
                         status = lxb_css_parser_types_push(
                             parser,
@@ -1733,10 +1721,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                    ,
                             );
                             (*rule).skip_consume = true_0 != 0;
-                            return lxb_css_parser_token_end(
-                                parser,
-                                (*token).offset as size_t,
-                            );
+                            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
                         }
                         status = lxb_css_parser_types_push(
                             parser,
@@ -1834,10 +1819,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
                                    ,
                             );
                             (*rule).skip_consume = true_0 != 0;
-                            return lxb_css_parser_token_end(
-                                parser,
-                                (*token).offset as size_t,
-                            );
+                            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
                         }
                         status = lxb_css_parser_types_push(
                             parser,
@@ -1892,7 +1874,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
            ,
     );
     (*rule).skip_consume = true_0 != 0;
-    return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+    return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
 unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule_block(
     mut parser: *mut lxb_css_parser_t,
@@ -2085,7 +2067,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block(
         _ => {}
     }
     (*rule).skip_consume = true_0 != 0;
-    return lxb_css_parser_token_end(parser, 0 as size_t);
+    return lxb_css_parser_token_end(&mut *(parser), 0 as size_t);
 }
 unsafe extern "C" fn lxb_css_syntax_parser_block_at(
     mut parser: *mut lxb_css_parser_t,
@@ -2394,7 +2376,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                         (*parser).offset.important_end = 0 as size_t;
                     }
                     lxb_css_syntax_token_consume((*parser).tkz);
-                    return lxb_css_parser_token_end(parser, offset);
+                    return lxb_css_parser_token_end(&mut *(parser), offset);
                 }
                 return token;
             }
@@ -2504,7 +2486,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
                    ,
             );
             (*rule).skip_consume = true_0 != 0;
-            return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
         }
         _ => {
             if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -2577,7 +2559,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                                 (*parser).offset.important_end = 0 as size_t;
                             }
                             lxb_css_syntax_token_consume((*parser).tkz);
-                            return lxb_css_parser_token_end(parser, offset);
+                            return lxb_css_parser_token_end(&mut *(parser), offset);
                         }
                         return token;
                     }
@@ -2671,7 +2653,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                                 (*parser).offset.important_end = 0 as size_t;
                             }
                             lxb_css_syntax_token_consume((*parser).tkz);
-                            return lxb_css_parser_token_end(parser, offset);
+                            return lxb_css_parser_token_end(&mut *(parser), offset);
                         }
                         return token;
                     }
@@ -2765,7 +2747,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                                 (*parser).offset.important_end = 0 as size_t;
                             }
                             lxb_css_syntax_token_consume((*parser).tkz);
-                            return lxb_css_parser_token_end(parser, offset);
+                            return lxb_css_parser_token_end(&mut *(parser), offset);
                         }
                         return token;
                     }
@@ -2859,7 +2841,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                                 (*parser).offset.important_end = 0 as size_t;
                             }
                             lxb_css_syntax_token_consume((*parser).tkz);
-                            return lxb_css_parser_token_end(parser, offset);
+                            return lxb_css_parser_token_end(&mut *(parser), offset);
                         }
                         return token;
                     }
@@ -2953,7 +2935,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                                 (*parser).offset.important_end = 0 as size_t;
                             }
                             lxb_css_syntax_token_consume((*parser).tkz);
-                            return lxb_css_parser_token_end(parser, offset);
+                            return lxb_css_parser_token_end(&mut *(parser), offset);
                         }
                         return token;
                     }
@@ -3047,7 +3029,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                                 (*parser).offset.important_end = 0 as size_t;
                             }
                             lxb_css_syntax_token_consume((*parser).tkz);
-                            return lxb_css_parser_token_end(parser, offset);
+                            return lxb_css_parser_token_end(&mut *(parser), offset);
                         }
                         return token;
                     }
@@ -3142,7 +3124,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
                                 (*parser).offset.important_end = 0 as size_t;
                             }
                             lxb_css_syntax_token_consume((*parser).tkz);
-                            return lxb_css_parser_token_end(parser, offset);
+                            return lxb_css_parser_token_end(&mut *(parser), offset);
                         }
                         return token;
                     }
@@ -3207,7 +3189,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
            ,
     );
     (*rule).skip_consume = true_0 != 0;
-    return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+    return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
 unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
     mut parser: *mut lxb_css_parser_t,
@@ -3226,7 +3208,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
         )
     {
         (*rule).skip_consume = true_0 != 0;
-        return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+        return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
     }
     status = (*(*rule).cbx.declarations)
         .end
@@ -3363,7 +3345,7 @@ unsafe fn lxb_css_syntax_parser_declaration_end_handler(
         )
     {
         (*rule).skip_consume = true_0 != 0;
-        return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+        return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
     }
     status = (*(*rule).cbx.declarations)
         .end
@@ -3651,7 +3633,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
            ,
     );
     (*rule).skip_consume = true_0 != 0;
-    return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+    return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
 unsafe extern "C" fn lxb_css_syntax_parser_components_back_to_value(
     mut parser: *mut lxb_css_parser_t,
@@ -3735,7 +3717,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_function(
     match current_block {
         3301674529067098861 => {
             (*rule).skip_consume = true_0 != 0;
-            return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+            return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
         }
         _ => {
             if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -3774,7 +3756,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_pipe(
                ,
         );
         (*rule).skip_consume = true_0 != 0;
-        return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+        return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
     }
     return token;
 }
@@ -3823,7 +3805,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end(
                ,
         )
     {
-        return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+        return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
     }
     base = (*rule).cbx.user as *mut lxb_css_syntax_cb_base_t;
     status = (*base)
@@ -3854,7 +3836,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end_consume_token(
                ,
         )
     {
-        return lxb_css_parser_token_end(parser, (*token).offset as size_t);
+        return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
     }
     base = (*rule).cbx.user as *mut lxb_css_syntax_cb_base_t;
     status = (*base)
