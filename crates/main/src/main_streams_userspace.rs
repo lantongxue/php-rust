@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_streams::_php_stream_get_url_stream_wrappers_hash;
+use crate::main_streams::php_register_url_stream_wrapper_volatile;
+use crate::main_streams::php_unregister_url_stream_wrapper_volatile;
+use crate::main_streams_cast::_php_stream_cast;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -39,6 +43,18 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn php_stream_wrapper_log_error(
+        wrapper: *const php_stream_wrapper,
+        options: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -178,30 +194,6 @@ extern "C" {
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn php_register_url_stream_wrapper_volatile(
-        protocol: *mut zend_string,
-        wrapper: *mut php_stream_wrapper,
-    ) -> zend_result;
-    fn php_unregister_url_stream_wrapper_volatile(protocol: *mut zend_string) -> zend_result;
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn _php_stream_get_url_stream_wrappers_hash() -> *mut HashTable;
     fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
@@ -655,7 +647,6 @@ unsafe extern "C" fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
     _efree((*uwrap).protoname as *mut ::core::ffi::c_void);
     _efree(uwrap as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_user_streams(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1220,7 +1211,6 @@ unsafe extern "C" fn user_wrapper_opendir(
     }
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_wrapper_register(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1287,7 +1277,6 @@ pub unsafe extern "C" fn zif_stream_wrapper_register(
     zend_list_delete(rsrc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_wrapper_unregister(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1324,7 +1313,6 @@ pub unsafe extern "C" fn zif_stream_wrapper_unregister(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_stream_wrapper_restore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3018,7 +3006,6 @@ unsafe extern "C" fn php_userstreamop_cast(
     (*stream).flags |= orig_no_fclose;
     return ret;
 }
-#[no_mangle]
 pub static php_stream_userspace_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(

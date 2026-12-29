@@ -1,6 +1,9 @@
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs)
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
+use crate::main_snprintf::ap_php_conv_10;
+use crate::main_snprintf::php_conv_fp;
+use crate::main_snprintf::ap_php_conv_p2;
 use crate::zend_API::VaListImpl;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -44,30 +47,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn php_conv_fp(
-        format: ::core::ffi::c_char,
-        num: ::core::ffi::c_double,
-        add_dp: bool,
-        precision: ::core::ffi::c_int,
-        dec_point: ::core::ffi::c_char,
-        is_negative: *mut bool,
-        buf: *mut ::core::ffi::c_char,
-        len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn ap_php_conv_10(
-        num: int64_t,
-        is_unsigned: bool,
-        is_negative: *mut bool,
-        buf_end: *mut ::core::ffi::c_char,
-        len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn ap_php_conv_p2(
-        num: uint64_t,
-        nbits: ::core::ffi::c_int,
-        format: ::core::ffi::c_char,
-        buf_end: *mut ::core::ffi::c_char,
-        len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn localeconv() -> *mut lconv;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
@@ -2013,7 +1992,6 @@ unsafe fn xbuf_format_converter(
         fmt = fmt.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_printf_to_smart_string(
     mut buf: *mut smart_string,
     mut format: *const ::core::ffi::c_char,
@@ -2028,7 +2006,6 @@ pub unsafe extern "C" fn php_printf_to_smart_string(
         ap.as_va_list(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_printf_to_smart_str(
     mut buf: *mut smart_str,
     mut format: *const ::core::ffi::c_char,

@@ -45,7 +45,6 @@ extern "C" {
     static mut zend_write: zend_write_func_t;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn php_printf(
     format: *const c_char,
     mut args: ...
@@ -60,7 +59,6 @@ pub unsafe extern "C" fn php_printf(
     ret
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn php_printf_unchecked(
     format: *const c_char,
     mut args: ...

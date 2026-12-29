@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fastcgi::fcgi_terminate;
+use php_c2rust_main::main_fastcgi::fcgi_set_allowed_clients;
+use php_c2rust_main::main_sapi::sapi_shutdown;
 use crate::fpm_cleanup::fpm_cleanup_add;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -21,6 +24,7 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_module_shutdown();
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -95,17 +99,13 @@ extern "C" {
     ) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
     fn php_child_init();
-    fn php_module_shutdown();
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_shutdown();
     fn php_dl(
         file: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         return_value: *mut zval,
         start_now: ::core::ffi::c_int,
     );
-    fn fcgi_terminate();
-    fn fcgi_set_allowed_clients(ip: *mut ::core::ffi::c_char);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

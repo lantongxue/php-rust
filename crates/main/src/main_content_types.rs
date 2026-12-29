@@ -7,6 +7,10 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use crate::main_rfc1867::rfc1867_post_handler;
+use crate::main_variables::php_std_post_handler;
+use crate::main_variables::php_default_input_filter;
+use crate::main_variables::php_default_treat_data;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -30,26 +34,6 @@ extern "C" {
         input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
     ) -> ::core::ffi::c_int;
     fn sapi_read_standard_form_data();
-    fn php_default_treat_data(
-        arg: ::core::ffi::c_int,
-        str: *mut ::core::ffi::c_char,
-        destArray: *mut zval,
-    );
-    fn php_default_input_filter(
-        arg: ::core::ffi::c_int,
-        var: *const ::core::ffi::c_char,
-        val: *mut *mut ::core::ffi::c_char,
-        val_len: size_t,
-        new_val_len: *mut size_t,
-    ) -> ::core::ffi::c_uint;
-    fn rfc1867_post_handler(
-        content_type_dup: *mut ::core::ffi::c_char,
-        arg: *mut ::core::ffi::c_void,
-    );
-    fn php_std_post_handler(
-        content_type_dup: *mut ::core::ffi::c_char,
-        arg: *mut ::core::ffi::c_void,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -318,7 +302,6 @@ pub unsafe extern "C" fn php_default_post_reader() {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_startup_sapi_content_types() -> ::core::ffi::c_int {
     sapi_register_default_post_reader(Some(
         php_default_post_reader,
@@ -336,7 +319,6 @@ pub unsafe extern "C" fn php_startup_sapi_content_types() -> ::core::ffi::c_int 
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
     sapi_register_post_entries(&raw const php_post_entries.0 as *const sapi_post_entry);
     return SUCCESS as ::core::ffi::c_int;

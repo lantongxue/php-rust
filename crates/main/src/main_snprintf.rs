@@ -391,7 +391,6 @@ pub const S_NULL: [::core::ffi::c_char; 7] =
 pub const S_NULL_LEN: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const FLOAT_DIGITS: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const EXPONENT_LENGTH: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn ap_php_conv_10(
     mut num: int64_t,
     mut is_unsigned: bool,
@@ -428,7 +427,6 @@ pub unsafe extern "C" fn ap_php_conv_10(
     return p;
 }
 pub const NDIG: ::core::ffi::c_int = 320 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_conv_fp(
     mut format: ::core::ffi::c_char,
     mut num: ::core::ffi::c_double,
@@ -604,7 +602,6 @@ pub unsafe extern "C" fn php_conv_fp(
     free(p_orig as *mut ::core::ffi::c_void);
     return buf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ap_php_conv_p2(
     mut num: uint64_t,
     mut nbits: ::core::ffi::c_int,
@@ -2293,7 +2290,6 @@ unsafe fn strx_printv(
     }
     return cc;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ap_php_slprintf(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -2338,7 +2334,6 @@ pub unsafe extern "C" fn ap_php_snprintf(
     cc = strx_printv(buf, len, format, ap.as_va_list());
     return cc as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ap_php_vsnprintf(
     mut buf: *mut ::core::ffi::c_char,
     mut len: size_t,

@@ -1,3 +1,12 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_main::php_write;
+use php_c2rust_main::main_main::php_verror;
+use php_c2rust_main::main_open_temporary_file::php_open_temporary_file;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
+use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
+use php_c2rust_main::main_streams_plain_wrapper::php_stream_stdio_ops;
 use crate::ext_gd_gd_compat::overflow2;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -6,6 +15,34 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_copy_to_mem(
+        src: *mut php_stream,
+        maxlen: size_t,
+        persistent: bool,
+    ) -> *mut zend_string;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -260,14 +297,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_write(buf: *mut ::core::ffi::c_void, size: size_t) -> size_t;
-    fn php_verror(
-        docref: *const ::core::ffi::c_char,
-        params: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        args: ::core::ffi::VaList,
-    );
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -280,47 +309,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    static mut php_stream_stdio_ops: php_stream_ops;
-    fn _php_stream_memory_open(
-        mode: ::core::ffi::c_int,
-        buf: *mut zend_string,
-    ) -> *mut php_stream;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static php_sig_gif: [::core::ffi::c_char; 3];
     static php_sig_jpg: [::core::ffi::c_char; 3];
     static php_sig_png: [::core::ffi::c_char; 8];
@@ -820,11 +808,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_open_temporary_file(
-        dir: *const ::core::ffi::c_char,
-        pfx: *const ::core::ffi::c_char,
-        opened_path_p: *mut *mut zend_string,
-    ) -> *mut FILE;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -1911,7 +1894,6 @@ pub unsafe extern "C" fn zm_startup_gd(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zend_register_ini_entries_ex(

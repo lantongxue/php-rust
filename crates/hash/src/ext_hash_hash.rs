@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_safe_bcmp::php_safe_bcmp;
+use php_c2rust_main::main_snprintf::ap_php_slprintf;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -44,6 +47,18 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     static php_hash_xxh64_ops: php_hash_ops;
     static php_hash_xxh3_64_ops: php_hash_ops;
     static php_hash_xxh3_128_ops: php_hash_ops;
@@ -261,34 +276,14 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_safe_bcmp(a: *const zend_string, b: *const zend_string) -> ::core::ffi::c_int;
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn ap_php_slprintf(
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

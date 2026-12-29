@@ -10,6 +10,7 @@
 // round 521 stage 4 adds NumberFormatter + MessageFormatter +
 // IntlListFormatter (87 functions, 8/22 classes); absent
 // 14 classes / 100 functions listed in NOTES R521.
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_intl_collator_collator_class::collator_register_Collator_symbols;
 use crate::ext_intl_common_common_enum::intl_register_common_symbols;
 use crate::ext_intl_common_common_error::zif_intl_get_error_code;
@@ -1491,7 +1492,6 @@ pub unsafe extern "C" fn zm_startup_intl(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_intl(&raw mut intl_globals);

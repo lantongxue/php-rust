@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_fileinfo_php_libmagic::convert_libmagic_pattern;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -136,12 +137,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
     fn pcre_get_compiled_regex_cache_ex(
         regex: *mut zend_string,
         locale_aware: bool,

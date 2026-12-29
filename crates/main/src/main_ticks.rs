@@ -204,7 +204,6 @@ pub struct st_tick_function {
     pub func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     pub arg: *mut ::core::ffi::c_void,
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_startup_ticks() {
     zend_llist_init(
         &raw mut core_globals.tick_functions,
@@ -213,11 +212,9 @@ pub unsafe extern "C" fn php_startup_ticks() {
         1 as ::core::ffi::c_uchar,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_deactivate_ticks() {
     zend_llist_clean(&raw mut core_globals.tick_functions);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {
     zend_llist_destroy(&raw mut (*core_globals_0).tick_functions);
 }
@@ -229,7 +226,6 @@ unsafe extern "C" fn php_compare_tick_functions(
     let mut e2: *mut st_tick_function = elem2 as *mut st_tick_function;
     return ((*e1).func == (*e2).func && (*e1).arg == (*e2).arg) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_add_tick_function(
     mut func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
@@ -270,7 +266,6 @@ unsafe extern "C" fn php_tick_iterator(
         (*data).arg,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_run_ticks(mut count: ::core::ffi::c_int) {
     zend_llist_apply_with_argument(
         &raw mut core_globals.tick_functions,

@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::main_network::php_network_gethostbyname;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -204,7 +205,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __len: socklen_t,
     ) -> *const ::core::ffi::c_char;
-    fn php_network_gethostbyname(name: *const ::core::ffi::c_char) -> *mut hostent;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -954,7 +954,6 @@ pub unsafe extern "C" fn fcgi_set_in_shutdown(mut new_value: ::core::ffi::c_int)
 pub unsafe extern "C" fn fcgi_in_shutdown() -> ::core::ffi::c_int {
     return in_shutdown;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_terminate() {
     in_shutdown = 1 as ::core::ffi::c_int;
 }
@@ -982,7 +981,6 @@ pub unsafe extern "C" fn fcgi_log_default(
     ap = crate::zend_API::VaListImpl::from_va_list(args.clone());
     vfprintf(stderr, format, ap.as_va_list());
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_init() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero(is_initialized) {
         let mut sa: sa_t = _sa_t {
@@ -1293,7 +1291,6 @@ pub unsafe extern "C" fn fcgi_listen(
     fcgi_setup_signals();
     return listen_socket;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
     let mut cur: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -2713,7 +2710,6 @@ pub unsafe extern "C" fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
         _efree((*zv).value.str_0 as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
     static mut str: [::core::ffi::c_char; 46] = [0; 46];
     if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET {

@@ -1,3 +1,6 @@
+use php_c2rust_main::main_streams_cast::_php_stream_cast;
+use php_c2rust_main::main_streams_memory::php_stream_memory_ops;
+use php_c2rust_main::main_streams_memory::php_stream_temp_ops;
 use crate::ext_event_php_event::php_event_get_exception;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -96,19 +99,11 @@ extern "C" {
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
     fn getsockname(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    static php_stream_memory_ops: php_stream_ops;
-    static php_stream_temp_ops: php_stream_ops;
     static mut socket_ce: *mut zend_class_entry;
     fn evutil_inet_ntop(
         af: ::core::ffi::c_int,

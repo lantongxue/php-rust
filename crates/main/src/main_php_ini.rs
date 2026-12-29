@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_fopen_wrappers::php_fopen_with_path;
+use crate::main_main::php_html_puts;
+use crate::main_sapi::PHP_C2RUST_REAL_STARTUP;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -39,6 +42,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -207,18 +211,11 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut core_globals: _php_core_globals;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_fopen_with_path(
-        filename: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        path: *const ::core::ffi::c_char,
-        opened_path: *mut *mut zend_string,
-    ) -> *mut FILE;
     fn scandir(
         __dir: *const ::core::ffi::c_char,
         __namelist: *mut *mut *mut dirent,
@@ -244,7 +241,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
     ) -> zend_result;
     static mut sapi_module: sapi_module_struct;
-    fn php_html_puts(str: *const ::core::ffi::c_char, siz: size_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -595,7 +591,6 @@ pub static mut configuration_hash: HashTable = _zend_array {
 };
 static mut has_per_dir_config: bool = false_0 != 0;
 static mut has_per_host_config: bool = false_0 != 0;
-#[no_mangle]
 pub static mut php_ini_opened_path: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 static mut extension_lists: php_extension_lists = php_extension_lists {
@@ -618,10 +613,8 @@ static mut extension_lists: php_extension_lists = php_extension_lists {
         traverse_ptr: ::core::ptr::null::<zend_llist_element>() as *mut zend_llist_element,
     },
 };
-#[no_mangle]
 pub static mut php_ini_scanned_path: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
-#[no_mangle]
 pub static mut php_ini_scanned_files: *mut ::core::ffi::c_char =
     ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char;
 unsafe extern "C" fn php_ini_displayer_cb(
@@ -770,7 +763,6 @@ pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry)
         php_info_print_table_end();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn config_zval_dtor(mut zvalue: *mut zval) {
     if zval_get_type(zvalue) as ::core::ffi::c_int == IS_ARRAY {
         zend_hash_destroy((*zvalue).value.arr as *mut HashTable);
@@ -1004,7 +996,6 @@ unsafe extern "C" fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void
     // MINIT after the internal modules (starting now crashed
     // zend_test's MINIT on unregistered SPL interfaces).
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     php_load_extension(
         *(arg as *mut *mut ::core::ffi::c_char),
@@ -1123,7 +1114,6 @@ unsafe fn append_ini_path(
     }
     strlcat(php_ini_search_path, path, search_path_size);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_init_config() {
     let mut php_ini_file_name: *mut ::core::ffi::c_char =
         ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1685,7 +1675,6 @@ pub unsafe extern "C" fn php_init_config() {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_shutdown_config() {
     zend_hash_destroy(&raw mut configuration_hash);
     if php_zend_type_core::ptr_is_present(php_ini_opened_path.is_null()) {
@@ -1697,7 +1686,6 @@ pub unsafe extern "C" fn php_shutdown_config() {
         php_ini_scanned_files = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_ini_register_extensions() {
     zend_llist_apply(
         &raw mut extension_lists.engine,
@@ -1710,7 +1698,6 @@ pub unsafe extern "C" fn php_ini_register_extensions() {
     zend_llist_destroy(&raw mut extension_lists.engine);
     zend_llist_destroy(&raw mut extension_lists.functions);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_parse_user_ini_file(
     mut dirname: *const ::core::ffi::c_char,
     mut ini_filename: *const ::core::ffi::c_char,
@@ -1798,7 +1785,6 @@ pub unsafe extern "C" fn php_parse_user_ini_file(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_ini_activate_config(
     mut source_hash: *const HashTable,
     mut modify_type: ::core::ffi::c_int,
@@ -1833,7 +1819,6 @@ pub unsafe extern "C" fn php_ini_activate_config(
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_ini_has_per_dir_config() -> bool {
     return has_per_dir_config;
 }
@@ -1868,7 +1853,6 @@ pub unsafe extern "C" fn php_ini_activate_per_dir_config(
 pub unsafe extern "C" fn php_ini_has_per_host_config() -> bool {
     return has_per_host_config;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_ini_activate_per_host_config(
     mut host: *const ::core::ffi::c_char,
     mut host_len: size_t,
@@ -1881,18 +1865,15 @@ pub unsafe extern "C" fn php_ini_activate_per_host_config(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn cfg_get_entry_ex(mut name: *mut zend_string) -> *mut zval {
     return zend_hash_find(&raw mut configuration_hash, name as *mut zend_string) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cfg_get_entry(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
 ) -> *mut zval {
     return zend_hash_str_find(&raw mut configuration_hash, name, name_length) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cfg_get_long(
     mut varname: *const ::core::ffi::c_char,
     mut result: *mut zend_long,
@@ -1919,7 +1900,6 @@ pub unsafe extern "C" fn cfg_get_double(
     *result = zval_get_double(tmp);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cfg_get_string(
     mut varname: *const ::core::ffi::c_char,
     mut result: *mut *mut ::core::ffi::c_char,

@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams::_php_stream_stat;
+use php_c2rust_main::main_streams::_php_stream_opendir;
+use php_c2rust_main::main_streams::_php_stream_readdir;
 use crate::ext_fileinfo_libmagic_encoding::file_looks_utf8;
 use crate::ext_fileinfo_libmagic_funcs::file_badread;
 use crate::ext_fileinfo_libmagic_funcs::file_check_mem;
@@ -14,6 +17,29 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn file_reset(_: *mut magic_set, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn file_printable(
@@ -183,42 +209,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_stat(
-        stream: *mut php_stream,
-        ssb: *mut php_stream_statbuf,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_opendir(
-        path: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_readdir(
-        dirstream: *mut php_stream,
-        ent: *mut php_stream_dirent,
-    ) -> *mut php_stream_dirent;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
 }
 pub type size_t = usize;

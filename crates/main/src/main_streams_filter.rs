@@ -379,7 +379,6 @@ static mut stream_filters_hash: HashTable = _zend_array {
 pub extern "C" fn php_get_stream_filters_hash_global() -> *mut HashTable {
     return &raw mut stream_filters_hash;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_get_stream_filters_hash() -> *mut HashTable {
     return if php_zend_type_core::ptr_is_present(file_globals.stream_filters.is_null()) {
         file_globals.stream_filters
@@ -387,7 +386,6 @@ pub unsafe extern "C" fn _php_get_stream_filters_hash() -> *mut HashTable {
         &raw mut stream_filters_hash
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_register_factory(
     mut filterpattern: *const ::core::ffi::c_char,
     mut factory: *const php_stream_filter_factory,
@@ -412,7 +410,6 @@ pub unsafe extern "C" fn php_stream_filter_register_factory(
     zend_string_release_ex(str as *mut zend_string, true_0 != 0);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_unregister_factory(
     mut filterpattern: *const ::core::ffi::c_char,
 ) -> zend_result {
@@ -422,7 +419,6 @@ pub unsafe extern "C" fn php_stream_filter_unregister_factory(
         strlen(filterpattern),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_register_factory_volatile(
     mut filterpattern: *mut zend_string,
     mut factory: *const php_stream_filter_factory,
@@ -521,7 +517,6 @@ pub unsafe extern "C" fn php_stream_filter_register_factory_volatile(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_bucket_new(
     mut stream: *const php_stream,
     mut buf: *mut ::core::ffi::c_char,
@@ -693,7 +688,6 @@ pub unsafe extern "C" fn php_stream_bucket_new(
     (*bucket).brigade = ::core::ptr::null_mut::<php_stream_bucket_brigade>();
     return bucket;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_bucket_make_writeable(
     mut bucket: *mut php_stream_bucket,
 ) -> *mut php_stream_bucket {
@@ -1050,7 +1044,6 @@ pub unsafe extern "C" fn php_stream_bucket_split(
     (**right).is_persistent = (*in_0).is_persistent;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_bucket_delref(mut bucket: *mut php_stream_bucket) {
     (*bucket).refcount -= 1;
     if (*bucket).refcount == 0 as ::core::ffi::c_int {
@@ -1068,7 +1061,6 @@ pub unsafe extern "C" fn php_stream_bucket_delref(mut bucket: *mut php_stream_bu
         };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_bucket_prepend(
     mut brigade: *mut php_stream_bucket_brigade,
     mut bucket: *mut php_stream_bucket,
@@ -1083,7 +1075,6 @@ pub unsafe extern "C" fn php_stream_bucket_prepend(
     (*brigade).head = bucket;
     (*bucket).brigade = brigade;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_bucket_append(
     mut brigade: *mut php_stream_bucket_brigade,
     mut bucket: *mut php_stream_bucket,
@@ -1101,7 +1092,6 @@ pub unsafe extern "C" fn php_stream_bucket_append(
     (*brigade).tail = bucket;
     (*bucket).brigade = brigade;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_bucket_unlink(mut bucket: *mut php_stream_bucket) {
     if php_zend_type_core::ptr_is_present((*bucket).prev.is_null()) {
         (*(*bucket).prev).next = (*bucket).next;
@@ -1195,7 +1185,6 @@ pub unsafe extern "C" fn php_stream_filter_create(
     }
     return filter;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_filter_alloc(
     mut fops: *const php_stream_filter_ops,
     mut abstract_0: *mut ::core::ffi::c_void,
@@ -1283,7 +1272,6 @@ pub unsafe extern "C" fn _php_stream_filter_alloc(
     (*filter).is_persistent = persistent as ::core::ffi::c_int;
     return filter;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_free(mut filter: *mut php_stream_filter) {
     if (*(*filter).fops).dtor.is_some() {
         (*(*filter).fops).dtor.expect("non-null function pointer")(filter);
@@ -1294,7 +1282,6 @@ pub unsafe extern "C" fn php_stream_filter_free(mut filter: *mut php_stream_filt
         _efree(filter as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_prepend_ex(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,
@@ -1315,7 +1302,6 @@ pub unsafe extern "C" fn _php_stream_filter_prepend(
 ) {
     php_stream_filter_prepend_ex(chain, filter);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_append_ex(
     mut chain: *mut php_stream_filter_chain,
     mut filter: *mut php_stream_filter,
@@ -1460,7 +1446,6 @@ pub unsafe extern "C" fn _php_stream_filter_append(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_filter_flush(
     mut filter: *mut php_stream_filter,
     mut finish: bool,
@@ -1612,7 +1597,6 @@ pub unsafe extern "C" fn _php_stream_filter_flush(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_filter_remove(
     mut filter: *mut php_stream_filter,
     mut call_dtor: bool,

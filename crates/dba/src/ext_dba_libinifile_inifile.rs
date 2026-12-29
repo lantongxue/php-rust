@@ -1,12 +1,33 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams::_php_stream_flush;
+use php_c2rust_main::main_streams::_php_stream_printf;
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams::_php_stream_set_option;
+use php_c2rust_main::main_streams::_php_stream_truncate_set_size;
+use php_c2rust_main::main_streams::_php_stream_copy_to_stream_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn _php_stream_temp_create(
+        mode: ::core::ffi::c_int,
+        max_memory_usage: size_t,
+    ) -> *mut php_stream;
+    fn _php_stream_get_line(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        maxlen: size_t,
+        returned_len: *mut size_t,
+    ) -> *mut ::core::ffi::c_char;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
@@ -83,47 +104,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn _php_stream_printf(
-        stream: *mut php_stream,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ssize_t;
-    fn _php_stream_flush(
-        stream: *mut php_stream,
-        closing: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_truncate_set_size(
-        stream: *mut php_stream,
-        newsize: size_t,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_stream_ex(
-        src: *mut php_stream,
-        dest: *mut php_stream,
-        maxlen: size_t,
-        len: *mut size_t,
-    ) -> zend_result;
-    fn _php_stream_temp_create(
-        mode: ::core::ffi::c_int,
-        max_memory_usage: size_t,
-    ) -> *mut php_stream;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

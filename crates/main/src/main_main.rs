@@ -1,6 +1,46 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_content_types::php_startup_sapi_content_types;
+use crate::main_fopen_wrappers::OnUpdateBaseDir;
+use crate::main_fopen_wrappers::php_check_open_basedir;
+use crate::main_fopen_wrappers::php_resolve_path;
+use crate::main_fopen_wrappers::php_strip_url_passwd;
+use crate::main_output::php_output_startup;
+use crate::main_output::php_output_shutdown;
+use crate::main_output::php_output_activate;
+use crate::main_output::php_output_deactivate;
+use crate::main_output::php_output_get_status;
+use crate::main_output::php_output_discard_all;
+use crate::main_output::php_output_start_user;
+use crate::main_output::php_output_set_implicit_flush;
+use crate::main_php_ini::php_init_config;
+use crate::main_php_ini::php_shutdown_config;
+use crate::main_php_ini::php_ini_register_extensions;
+use crate::main_php_ini::cfg_get_entry_ex;
+use crate::main_php_ini::cfg_get_long;
+use crate::main_php_syslog::php_syslog;
+use crate::main_printf::php_printf;
+use crate::main_printf::php_printf_unchecked;
+use crate::main_sapi::sapi_deactivate_module;
+use crate::main_sapi::sapi_deactivate_destroy;
+use crate::main_sapi::sapi_deactivate;
+use crate::main_sapi::sapi_initialize_empty_request;
+use crate::main_sapi::php_register_internal_extensions;
+use crate::main_spprintf::php_printf_to_smart_string;
+use crate::main_spprintf::php_printf_to_smart_str;
+use crate::main_streams::_php_stream_stat;
+use crate::main_streams::_php_stream_set_option;
+use crate::main_streams::php_shutdown_stream_hashes;
+use crate::main_streams::php_init_stream_wrappers;
+use crate::main_streams::php_shutdown_stream_wrappers;
+use crate::main_streams_cast::_php_stream_open_wrapper_as_file;
+use crate::main_ticks::php_startup_ticks;
+use crate::main_ticks::php_deactivate_ticks;
+use crate::main_ticks::php_shutdown_ticks;
+use crate::main_ticks::php_run_ticks;
+use crate::main_variables::php_hash_environment;
+use crate::main_variables::php_startup_auto_globals;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -44,6 +84,19 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 use crate::zend_API::VaListImpl;
 
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -420,7 +473,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn php_register_internal_extensions() -> ::core::ffi::c_int;
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
@@ -428,33 +480,8 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_printf_to_smart_string(
-        buf: *mut smart_string,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    );
-    fn php_printf_to_smart_str(
-        buf: *mut smart_str,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    );
-    fn php_output_startup();
-    fn php_output_shutdown();
-    fn php_output_activate() -> ::core::ffi::c_int;
-    fn php_output_deactivate();
     fn php_output_set_status(status: ::core::ffi::c_int);
-    fn php_output_get_status() -> ::core::ffi::c_int;
-    fn php_output_set_implicit_flush(flush: ::core::ffi::c_int);
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_printf(format: *const ::core::ffi::c_char, ...) -> size_t;
-    fn php_printf_unchecked(format: *const ::core::ffi::c_char, ...) -> size_t;
     fn php_output_end_all();
-    fn php_output_discard_all();
-    fn php_output_start_user(
-        output_handler: *mut zval,
-        chunk_size: size_t,
-        flags: ::core::ffi::c_int,
-    ) -> zend_result;
     fn OnChangeBrowscap(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,
@@ -467,56 +494,10 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_stat(
-        stream: *mut php_stream,
-        ssb: *mut php_stream_statbuf,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn php_init_stream_wrappers(module_number: ::core::ffi::c_int) -> zend_result;
-    fn php_shutdown_stream_wrappers(module_number: ::core::ffi::c_int);
-    fn php_shutdown_stream_hashes();
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_syslog(_: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn php_resolve_path(
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-        path: *const ::core::ffi::c_char,
-    ) -> *mut zend_string;
-    fn php_strip_url_passwd(path: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn OnUpdateBaseDir(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_init_config();
-    fn php_shutdown_config();
-    fn php_ini_register_extensions();
-    fn cfg_get_entry_ex(name: *mut zend_string) -> *mut zval;
-    fn cfg_get_long(varname: *const ::core::ffi::c_char, result: *mut zend_long) -> zend_result;
     fn virtual_cwd_activate();
     fn virtual_cwd_deactivate();
     fn virtual_chdir_file(
@@ -538,10 +519,6 @@ extern "C" {
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_activate();
-    fn sapi_deactivate_module();
-    fn sapi_deactivate_destroy();
-    fn sapi_deactivate();
-    fn sapi_initialize_empty_request();
     fn sapi_header_op(op: sapi_header_op_enum, arg: *mut ::core::ffi::c_void)
         -> ::core::ffi::c_int;
     fn sapi_add_header_ex(
@@ -597,8 +574,6 @@ extern "C" {
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
     );
-    fn php_startup_auto_globals();
-    fn php_hash_environment() -> zend_result;
     fn zend_throw_error_exception(
         exception_ce: *mut zend_class_entry,
         message: *mut zend_string,
@@ -620,17 +595,6 @@ extern "C" {
     fn smart_string_append_printf(dest: *mut smart_string, format: *const ::core::ffi::c_char, ...);
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
-    fn php_startup_sapi_content_types() -> ::core::ffi::c_int;
-    fn php_startup_ticks();
-    fn php_deactivate_ticks();
-    fn php_shutdown_ticks(core_globals_0: *mut php_core_globals);
-    fn php_run_ticks(count: ::core::ffi::c_int);
-    fn _php_stream_open_wrapper_as_file(
-        path: *mut ::core::ffi::c_char,
-        mode: *mut ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-    ) -> *mut FILE;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -1378,7 +1342,6 @@ pub static mut core_globals: php_core_globals = _php_core_globals {
     syslog_filter: 0,
     error_log_mode: 0,
 };
-#[no_mangle]
 pub static php_build_date: [::core::ffi::c_char; 21] = unsafe {
     ::core::mem::transmute::<[u8; 21], [::core::ffi::c_char; 21]>(build_date_bytes())
 };
@@ -1409,11 +1372,9 @@ pub extern "C" fn php_version() -> *const ::core::ffi::c_char {
 pub extern "C" fn php_version_id() -> ::core::ffi::c_uint {
     return PHP_VERSION_ID as ::core::ffi::c_uint;
 }
-#[no_mangle]
 pub extern "C" fn php_build_provider() -> *const ::core::ffi::c_char {
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_version(
     mut sapi_module_0: *mut sapi_module_struct,
 ) -> *mut ::core::ffi::c_char {
@@ -1452,7 +1413,6 @@ pub unsafe extern "C" fn php_get_version(
     smart_string_0(&raw mut version_info);
     return version_info.c;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_print_version(mut sapi_module_0: *mut sapi_module_struct) {
     let mut version_info: *mut ::core::ffi::c_char = php_get_version(sapi_module_0);
     php_printf(
@@ -2351,7 +2311,6 @@ unsafe extern "C" fn display_errors_mode(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_internal_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.internal_encoding.is_null())
         && *core_globals
@@ -2370,7 +2329,6 @@ pub unsafe extern "C" fn php_get_internal_encoding() -> *const ::core::ffi::c_ch
     }
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_input_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.input_encoding.is_null())
         && *core_globals
@@ -2389,7 +2347,6 @@ pub unsafe extern "C" fn php_get_input_encoding() -> *const ::core::ffi::c_char 
     }
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_output_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.output_encoding.is_null())
         && *core_globals
@@ -2408,7 +2365,6 @@ pub unsafe extern "C" fn php_get_output_encoding() -> *const ::core::ffi::c_char
     }
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub static mut php_internal_encoding_changed: php_zend_layout::OptExternFn0<()> = None;
 unsafe extern "C" fn OnUpdateDefaultCharset(
     mut entry: *mut zend_ini_entry,
@@ -2657,7 +2613,6 @@ pub unsafe extern "C" fn php_during_module_startup() -> bool {
 pub unsafe extern "C" fn php_during_module_shutdown() -> bool {
     return module_shutdown;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_module_initialized() -> bool {
     return module_initialized;
 }
@@ -2698,7 +2653,6 @@ pub unsafe extern "C" fn php_harness_module_startup_begin() {
     module_startup = true;
     module_initialized = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_log_err_with_severity(
     mut log_message: *const ::core::ffi::c_char,
     mut syslog_type_int: ::core::ffi::c_int,
@@ -2770,7 +2724,6 @@ pub unsafe extern "C" fn php_log_err_with_severity(
     }
     core_globals.in_error_log = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_write(mut buf: *mut ::core::ffi::c_void, mut size: size_t) -> size_t {
     return php_output_write(buf as *const ::core::ffi::c_char, size);
 }
@@ -2805,7 +2758,6 @@ unsafe fn escape_html(
     }
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_verror(
     mut docref: *const ::core::ffi::c_char,
     mut params: *const ::core::ffi::c_char,
@@ -3057,7 +3009,6 @@ pub unsafe extern "C" fn php_error_docref(
         args_0.as_va_list(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_error_docref_unchecked(
     mut docref: *const ::core::ffi::c_char,
     mut type_0: ::core::ffi::c_int,
@@ -3074,7 +3025,6 @@ pub unsafe extern "C" fn php_error_docref_unchecked(
         args_0.as_va_list(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_error_docref1(
     mut docref: *const ::core::ffi::c_char,
     mut param1: *const ::core::ffi::c_char,
@@ -3086,7 +3036,6 @@ pub unsafe extern "C" fn php_error_docref1(
     args_0 = VaListImpl::from_va_list(args.clone());
     php_verror(docref, param1, type_0, format, args_0.as_va_list());
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_error_docref2(
     mut docref: *const ::core::ffi::c_char,
     mut param1: *const ::core::ffi::c_char,
@@ -3120,7 +3069,6 @@ pub unsafe extern "C" fn php_error_docref2(
         _efree(params as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_html_puts(mut str: *const ::core::ffi::c_char, mut size: size_t) {
     zend_html_puts(str, size);
 }
@@ -3492,7 +3440,6 @@ unsafe extern "C" fn php_error_cb(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_current_user() -> *mut ::core::ffi::c_char {
     let mut pstat: *mut zend_stat_t = ::core::ptr::null_mut::<zend_stat_t>();
     if php_zend_type_core::ptr_is_present(sapi_globals.request_info.current_user.is_null()) {
@@ -3516,7 +3463,6 @@ pub unsafe extern "C" fn php_get_current_user() -> *mut ::core::ffi::c_char {
         return sapi_globals.request_info.current_user;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_set_time_limit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4125,7 +4071,6 @@ pub unsafe extern "C" fn php_register_extensions(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_module_startup(
     mut sf: *mut sapi_module_struct,
     mut additional_module: *mut zend_module_entry,
@@ -4433,7 +4378,6 @@ pub unsafe extern "C" fn php_module_startup(
     zend_interned_strings_switch_storage(true);
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_module_shutdown_wrapper(
     mut sapi_globals_0: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {

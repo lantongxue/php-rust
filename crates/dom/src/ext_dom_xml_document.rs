@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams::_php_stream_tell;
 use crate::ext_dom_document::dom_document_parser;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -116,7 +117,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlOutputBufferCreateFilename(

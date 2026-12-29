@@ -1,6 +1,17 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_network::php_network_connect_socket;
+use crate::main_network::php_network_bind_socket_to_local_addr;
+use crate::main_network::php_network_populate_name_from_sockaddr;
+use crate::main_network::php_network_get_peer_name;
+use crate::main_network::php_network_get_sock_name;
+use crate::main_network::php_network_accept_incoming;
+use crate::main_network::php_network_connect_socket_to_host;
+use crate::main_network::php_socket_strerror;
+use crate::main_network::php_set_sock_blocking;
+use crate::main_streams::php_stream_notification_notify;
+use crate::main_streams::php_stream_context_get_option;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -69,6 +80,12 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -151,27 +168,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_stream_context_get_option(
-        context: *const php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn php_stream_notification_notify(
-        context: *mut php_stream_context,
-        notifycode: ::core::ffi::c_int,
-        severity: ::core::ffi::c_int,
-        xmsg: *mut ::core::ffi::c_char,
-        xcode: ::core::ffi::c_int,
-        bytes_sofar: size_t,
-        bytes_max: size_t,
-        ptr: *mut ::core::ffi::c_void,
-    );
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn socket(
         __domain: ::core::ffi::c_int,
         __type: ::core::ffi::c_int,
@@ -212,70 +208,6 @@ extern "C" {
     ) -> ssize_t;
     fn listen(__fd: ::core::ffi::c_int, __n: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn shutdown(__fd: ::core::ffi::c_int, __how: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn php_socket_strerror(
-        err: ::core::ffi::c_long,
-        buf: *mut ::core::ffi::c_char,
-        bufsize: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_network_connect_socket_to_host(
-        host: *const ::core::ffi::c_char,
-        port: ::core::ffi::c_ushort,
-        socktype: ::core::ffi::c_int,
-        asynchronous: ::core::ffi::c_int,
-        timeout: *mut timeval,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-        bindto: *const ::core::ffi::c_char,
-        bindport: ::core::ffi::c_ushort,
-        sockopts: ::core::ffi::c_long,
-    ) -> php_socket_t;
-    fn php_network_connect_socket(
-        sockfd: php_socket_t,
-        addr: *const sockaddr,
-        addrlen: socklen_t,
-        asynchronous: ::core::ffi::c_int,
-        timeout: *mut timeval,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_network_bind_socket_to_local_addr(
-        host: *const ::core::ffi::c_char,
-        port: ::core::ffi::c_uint,
-        socktype: ::core::ffi::c_int,
-        sockopts: ::core::ffi::c_long,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> php_socket_t;
-    fn php_network_accept_incoming(
-        srvsock: php_socket_t,
-        textaddr: *mut *mut zend_string,
-        addr: *mut *mut sockaddr,
-        addrlen: *mut socklen_t,
-        timeout: *mut timeval,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-        tcp_nodelay: ::core::ffi::c_int,
-    ) -> php_socket_t;
-    fn php_network_get_sock_name(
-        sock: php_socket_t,
-        textaddr: *mut *mut zend_string,
-        addr: *mut *mut sockaddr,
-        addrlen: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn php_network_get_peer_name(
-        sock: php_socket_t,
-        textaddr: *mut *mut zend_string,
-        addr: *mut *mut sockaddr,
-        addrlen: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn php_network_populate_name_from_sockaddr(
-        sa: *mut sockaddr,
-        sl: socklen_t,
-        textaddr: *mut *mut zend_string,
-        addr: *mut *mut sockaddr,
-        addrlen: *mut socklen_t,
-    );
-    fn php_set_sock_blocking(socketd: php_socket_t, block: bool) -> zend_result;
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,
@@ -622,7 +554,6 @@ pub const PHP_STREAM_AS_FD_FOR_SELECT: ::core::ffi::c_int = 3;
 pub const PF_LOCAL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PF_UNIX: ::core::ffi::c_int = PF_LOCAL;
 pub const AF_UNIX: ::core::ffi::c_int = PF_UNIX;
-#[no_mangle]
 pub static php_stream_generic_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
@@ -2222,7 +2153,6 @@ unsafe extern "C" fn php_tcp_sockop_set_option(
     }
     return php_sockop_set_option(stream, option, value, ptrparam);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_generic_socket_factory(
     mut proto: *const ::core::ffi::c_char,
     mut protolen: size_t,

@@ -5,6 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_php_syslog::php_openlog;
+use php_c2rust_main::main_php_syslog::php_closelog;
 use crate::fpm_events::fpm_event_set;
 use crate::fpm_events::fpm_event_add;
 use crate::fpm_events::fpm_event_del;
@@ -75,12 +77,6 @@ extern "C" {
     fn dup2(__fd: ::core::ffi::c_int, __fd2: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn php_openlog(
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-        _: ::core::ffi::c_int,
-    );
-    fn php_closelog();
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

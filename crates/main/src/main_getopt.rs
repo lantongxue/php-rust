@@ -91,9 +91,7 @@ unsafe fn php_opt_error(
     }
     return PHP_GETOPT_INVALID_ARG;
 }
-#[no_mangle]
 pub static mut php_optidx: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-#[no_mangle]
 pub unsafe extern "C" fn php_getopt(
     mut argc: ::core::ffi::c_int,
     mut argv: *const *mut ::core::ffi::c_char,

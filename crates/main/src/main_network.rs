@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_streams_transports::_php_stream_xport_create;
+use crate::main_streams_xp_socket::php_stream_generic_socket_ops;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -69,6 +71,12 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -163,12 +171,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn socket(
         __domain: ::core::ffi::c_int,
@@ -215,17 +217,6 @@ extern "C" {
         __addr_len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
     static in6addr_any: in6_addr;
-    fn _php_stream_xport_create(
-        name: *const ::core::ffi::c_char,
-        namelen: size_t,
-        options: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        persistent_id: *const ::core::ffi::c_char,
-        timeout: *mut timeval,
-        context: *mut php_stream_context,
-        error_string: *mut *mut zend_string,
-        error_code: *mut ::core::ffi::c_int,
-    ) -> *mut php_stream;
     fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn poll(
         __fds: *mut pollfd,
@@ -259,7 +250,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __len: socklen_t,
     ) -> *const ::core::ffi::c_char;
-    static php_stream_generic_socket_ops: php_stream_ops;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;
@@ -588,7 +578,6 @@ pub const TCP_NODELAY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const SOCK_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const SOCK_CONN_ERR: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const PHP_TIMEOUT_ERROR_VALUE: ::core::ffi::c_int = ETIMEDOUT;
-#[no_mangle]
 pub unsafe extern "C" fn php_network_freeaddresses(mut sal: *mut *mut sockaddr) {
     let mut sap: *mut *mut sockaddr = ::core::ptr::null_mut::<*mut sockaddr>();
     if php_zend_type_core::ptr_is_absent(sal.is_null()) {
@@ -601,7 +590,6 @@ pub unsafe extern "C" fn php_network_freeaddresses(mut sal: *mut *mut sockaddr) 
     }
     _efree(sal as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_getaddresses(
     mut host: *const ::core::ffi::c_char,
     mut socktype: ::core::ffi::c_int,
@@ -842,7 +830,6 @@ unsafe fn php_network_set_limit_time(
         (*limit_time).tv_sec += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_connect_socket(
     mut sockfd: php_socket_t,
     mut addr: *const sockaddr,
@@ -987,7 +974,6 @@ pub unsafe extern "C" fn php_network_connect_socket(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
     mut host: *const ::core::ffi::c_char,
     mut port: ::core::ffi::c_uint,
@@ -1123,7 +1109,6 @@ pub unsafe extern "C" fn php_network_bind_socket_to_local_addr(
     php_network_freeaddresses(psal);
     return sock;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_parse_network_address_with_port(
     mut addr: *const ::core::ffi::c_char,
     mut addrlen: size_t,
@@ -1240,7 +1225,6 @@ pub unsafe extern "C" fn php_network_parse_network_address_with_port(
     _efree(tmp as *mut ::core::ffi::c_void);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
     mut sa: *mut sockaddr,
     mut sl: socklen_t,
@@ -1391,7 +1375,6 @@ pub unsafe extern "C" fn php_network_populate_name_from_sockaddr(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_get_peer_name(
     mut sock: php_socket_t,
     mut textaddr: *mut *mut zend_string,
@@ -1428,7 +1411,6 @@ pub unsafe extern "C" fn php_network_get_peer_name(
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_get_sock_name(
     mut sock: php_socket_t,
     mut textaddr: *mut *mut zend_string,
@@ -1465,7 +1447,6 @@ pub unsafe extern "C" fn php_network_get_sock_name(
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_accept_incoming(
     mut srvsock: php_socket_t,
     mut textaddr: *mut *mut zend_string,
@@ -1528,7 +1509,6 @@ pub unsafe extern "C" fn php_network_accept_incoming(
     }
     return clisock;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_connect_socket_to_host(
     mut host: *const ::core::ffi::c_char,
     mut port: ::core::ffi::c_ushort,
@@ -1755,7 +1735,6 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
     php_network_freeaddresses(psal);
     return sock;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_any_addr(
     mut family: ::core::ffi::c_int,
     mut addr: *mut php_sockaddr_storage,
@@ -1782,7 +1761,6 @@ pub unsafe extern "C" fn php_any_addr(
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_sockaddr_size(mut addr: *mut php_sockaddr_storage) -> socklen_t {
     match (*(addr as *mut sockaddr)).sa_family as ::core::ffi::c_int {
         AF_INET => return ::core::mem::size_of::<sockaddr_in>() as socklen_t,
@@ -1791,7 +1769,6 @@ pub unsafe extern "C" fn php_sockaddr_size(mut addr: *mut php_sockaddr_storage) 
         _ => return 0 as socklen_t,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_socket_strerror(
     mut err: ::core::ffi::c_long,
     mut buf: *mut ::core::ffi::c_char,
@@ -1810,7 +1787,6 @@ pub unsafe extern "C" fn php_socket_strerror(
     }
     return buf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_socket_error_str(mut err: ::core::ffi::c_long) -> *mut zend_string {
     let mut ebuf: [::core::ffi::c_char; 1024] = [0; 1024];
     let mut errstr: *mut ::core::ffi::c_char = strerror_r(
@@ -1936,7 +1912,6 @@ pub unsafe extern "C" fn _php_stream_sock_open_from_socket(
     }
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_sock_open_host(
     mut host: *const ::core::ffi::c_char,
     mut port: ::core::ffi::c_ushort,
@@ -1968,7 +1943,6 @@ pub unsafe extern "C" fn _php_stream_sock_open_host(
     _efree(res as *mut ::core::ffi::c_void);
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_set_sock_blocking(
     mut socketd: php_socket_t,
     mut block: bool,
@@ -1987,7 +1961,6 @@ pub unsafe extern "C" fn php_set_sock_blocking(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_emit_fd_setsize_warning(mut max_fd: ::core::ffi::c_int) {
     php_error_docref(
         ::core::ptr::null::<::core::ffi::c_char>(),
@@ -2033,7 +2006,6 @@ unsafe fn gethostname_re(
     }
     return hp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_network_gethostbyname(
     mut name: *const ::core::ffi::c_char,
 ) -> *mut hostent {

@@ -1,3 +1,5 @@
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_variables::php_register_variable_ex;
 use crate::ext_filter_callback_filter::php_filter_callback;
 use crate::ext_filter_logical_filters::php_filter_int;
 use crate::ext_filter_logical_filters::php_filter_boolean;
@@ -231,11 +233,6 @@ extern "C" {
         input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
         input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
     ) -> ::core::ffi::c_int;
-    fn php_register_variable_ex(
-        var: *const ::core::ffi::c_char,
-        val: *mut zval,
-        track_vars_array: *mut zval,
-    );
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -1113,7 +1110,6 @@ pub unsafe extern "C" fn zm_startup_filter(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         php_filter_init_globals(&mut filter_globals);

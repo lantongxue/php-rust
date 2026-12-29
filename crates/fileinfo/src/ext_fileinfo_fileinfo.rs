@@ -1,6 +1,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_fopen_wrappers::expand_filepath_with_mode;
+use php_c2rust_main::main_streams::_php_stream_stat;
+use php_c2rust_main::main_streams::_php_stream_tell;
+use php_c2rust_main::main_streams::php_stream_context_alloc;
 use crate::ext_fileinfo_libmagic_magic::magic_version;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -16,6 +21,18 @@ pub struct magic_set {
     _private: [u8; 0],
 }
 extern "C" {
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
     fn magic_stream(_: magic_t, _: *mut php_stream) -> *const ::core::ffi::c_char;
     fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn magic_open(_: ::core::ffi::c_int) -> magic_t;
@@ -156,43 +173,17 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_context_alloc() -> *mut php_stream_context;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn _php_stream_stat(
-        stream: *mut php_stream,
-        ssb: *mut php_stream_statbuf,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    fn expand_filepath_with_mode(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-        relative_to: *const ::core::ffi::c_char,
-        relative_to_len: size_t,
-        use_realpath: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,

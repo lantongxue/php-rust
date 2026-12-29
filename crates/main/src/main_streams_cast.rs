@@ -1,6 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_streams::_php_stream_flush;
+use crate::main_streams::_php_stream_tell;
+use crate::main_streams::_php_stream_copy_to_stream_ex;
+use crate::main_streams_plain_wrapper::_php_stream_fopen_tmpfile;
+use crate::main_streams_plain_wrapper::php_stream_stdio_ops;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -24,6 +29,32 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_temp_create(
+        mode: ::core::ffi::c_int,
+        max_memory_usage: size_t,
+    ) -> *mut php_stream;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn fopencookie(
         __magic_cookie: *mut ::core::ffi::c_void,
@@ -47,45 +78,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_flush(
-        stream: *mut php_stream,
-        closing: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_copy_to_stream_ex(
-        src: *mut php_stream,
-        dest: *mut php_stream,
-        maxlen: size_t,
-        len: *mut size_t,
-    ) -> zend_result;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    static mut php_stream_stdio_ops: php_stream_ops;
-    fn _php_stream_fopen_tmpfile(dummy: ::core::ffi::c_int) -> *mut php_stream;
-    fn _php_stream_temp_create(
-        mode: ::core::ffi::c_int,
-        max_memory_usage: size_t,
-    ) -> *mut php_stream;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -417,7 +409,6 @@ static stream_cookie_functions: php_zend_helpers::SyncStatic<cookie_io_functions
         ),
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_mode_sanitize_fdopen_fopencookie(
     mut stream: *mut php_stream,
     mut result: *mut ::core::ffi::c_char,
@@ -463,7 +454,6 @@ pub unsafe extern "C" fn php_stream_mode_sanitize_fdopen_fopencookie(
     }
     *result.offset(res_curs as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
@@ -587,7 +577,6 @@ pub unsafe extern "C" fn _php_stream_cast(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(
     mut path: *mut ::core::ffi::c_char,
     mut mode: *mut ::core::ffi::c_char,
@@ -625,7 +614,6 @@ pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(
     }
     return fp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_make_seekable(
     mut origstream: *mut php_stream,
     mut newstream: *mut *mut php_stream,

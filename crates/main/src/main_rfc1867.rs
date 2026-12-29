@@ -7,6 +7,8 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use crate::main_open_temporary_file::php_open_temporary_fd_ex;
+use crate::main_variables::php_register_variable_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -17,6 +19,12 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    fn php_register_variable_safe(
+        var: *const ::core::ffi::c_char,
+        val: *const ::core::ffi::c_char,
+        val_len: size_t,
+        track_vars_array: *mut zval,
+    );
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -232,25 +240,8 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn php_open_temporary_fd_ex(
-        dir: *const ::core::ffi::c_char,
-        pfx: *const ::core::ffi::c_char,
-        opened_path_p: *mut *mut zend_string,
-        flags: uint32_t,
-    ) -> ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn php_register_variable_safe(
-        var: *const ::core::ffi::c_char,
-        val: *const ::core::ffi::c_char,
-        val_len: size_t,
-        track_vars_array: *mut zval,
-    );
-    fn php_register_variable_ex(
-        var: *const ::core::ffi::c_char,
-        val: *mut zval,
-        track_vars_array: *mut zval,
-    );
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
     static mut zend_ce_request_parse_body_exception: *mut zend_class_entry;
@@ -732,7 +723,6 @@ static mut php_rfc1867_getword_conf: php_rfc1867_getword_conf_t = {
     )
 };
 static mut php_rfc1867_basename: php_rfc1867_basename_t = None;
-#[no_mangle]
 pub static mut php_rfc1867_callback: php_zend_layout::OptExternFn3<::core::ffi::c_uint, *mut ::core::ffi::c_void, *mut *mut ::core::ffi::c_void, zend_result> = None;
 pub const MAX_SIZE_OF_INDEX: usize = ::core::mem::size_of::<[::core::ffi::c_char; 12]>();
 pub const MAX_SIZE_ANONNAME: ::core::ffi::c_int = 33 as ::core::ffi::c_int;
@@ -870,7 +860,6 @@ unsafe extern "C" fn free_filename(mut el: *mut zval) {
     let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;
     zend_string_release_ex(filename as *mut zend_string, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn destroy_uploaded_files_hash() {
     let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = sapi_globals.rfc1867_uploaded_files;
@@ -1619,7 +1608,6 @@ unsafe fn multipart_buffer_read_body(
     *len = total_bytes;
     return out;
 }
-#[no_mangle]
 pub unsafe extern "C" fn rfc1867_post_handler(
     mut content_type_dup: *mut ::core::ffi::c_char,
     mut arg: *mut ::core::ffi::c_void,
@@ -3297,7 +3285,6 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         _efree(mbuff as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_rfc1867_set_multibyte_callbacks(
     mut encoding_translation: php_rfc1867_encoding_translation_t,
     mut get_detect_order: php_rfc1867_get_detect_order_t,

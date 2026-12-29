@@ -761,7 +761,6 @@ unsafe extern "C" fn reverse_conflict_dtor(mut zv: *mut zval) {
     let mut ht: *mut HashTable = (*zv).value.ptr as *mut HashTable;
     zend_hash_destroy(ht);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_startup() {
     php_output_init_globals(&raw mut output_globals);
     _zend_hash_init(
@@ -787,7 +786,6 @@ pub unsafe extern "C" fn php_output_startup() {
     )
        ;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_shutdown() {
     php_output_direct = Some(
         php_output_stderr,
@@ -797,7 +795,6 @@ pub unsafe extern "C" fn php_output_shutdown() {
     zend_hash_destroy(&raw mut php_output_handler_conflicts);
     zend_hash_destroy(&raw mut php_output_handler_reverse_conflicts);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_activate() -> ::core::ffi::c_int {
     memset(
         &raw mut output_globals as *mut ::core::ffi::c_void,
@@ -811,7 +808,6 @@ pub unsafe extern "C" fn php_output_activate() -> ::core::ffi::c_int {
     output_globals.flags |= PHP_OUTPUT_ACTIVATED;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_deactivate() {
     let mut handler: *mut *mut php_output_handler =
         ::core::ptr::null_mut::<*mut php_output_handler>();
@@ -844,7 +840,6 @@ pub unsafe extern "C" fn php_output_set_status(mut status: ::core::ffi::c_int) {
     output_globals.flags =
         output_globals.flags & !(0xf as ::core::ffi::c_int) | status & 0xf as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_get_status() -> ::core::ffi::c_int {
     return (output_globals.flags
         | (if php_zend_type_core::ptr_is_present(output_globals.active.is_null()) {
@@ -859,7 +854,6 @@ pub unsafe extern "C" fn php_output_get_status() -> ::core::ffi::c_int {
         }))
         & 0xff as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_write_unbuffered(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -987,7 +981,6 @@ pub unsafe extern "C" fn php_output_clean_all() {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_end() -> zend_result {
     if php_output_stack_pop(PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
@@ -998,20 +991,17 @@ pub unsafe extern "C" fn php_output_end() -> zend_result {
 pub unsafe extern "C" fn php_output_end_all() {
     while php_zend_type_core::ptr_is_present(output_globals.active.is_null()) && php_output_stack_pop(PHP_OUTPUT_POP_FORCE) != 0 {}
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_discard() -> zend_result {
     if php_output_stack_pop(PHP_OUTPUT_POP_DISCARD | PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_discard_all() {
     while php_zend_type_core::ptr_is_present(output_globals.active.is_null()) {
         php_output_stack_pop(PHP_OUTPUT_POP_DISCARD | PHP_OUTPUT_POP_FORCE);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_get_level() -> ::core::ffi::c_int {
     return if php_zend_type_core::ptr_is_present(output_globals.active.is_null()) {
         zend_stack_count(&raw mut output_globals.handlers)
@@ -1019,7 +1009,6 @@ pub unsafe extern "C" fn php_output_get_level() -> ::core::ffi::c_int {
         0 as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_get_contents(mut p: *mut zval) -> zend_result {
     if php_zend_type_core::ptr_is_present(output_globals.active.is_null()) {
         if php_zend_type_core::value_is_nonzero((*output_globals.active).buffer.used) {
@@ -1043,7 +1032,6 @@ pub unsafe extern "C" fn php_output_get_contents(mut p: *mut zval) -> zend_resul
         return FAILURE;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_get_length(mut p: *mut zval) -> zend_result {
     if php_zend_type_core::ptr_is_present(output_globals.active.is_null()) {
         let mut __z: *mut zval = p;
@@ -1058,7 +1046,6 @@ pub unsafe extern "C" fn php_output_get_length(mut p: *mut zval) -> zend_result 
 pub unsafe extern "C" fn php_output_get_active_handler() -> *mut php_output_handler {
     return output_globals.active;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_start_default() -> zend_result {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     handler = php_output_handler_create_internal(
@@ -1095,7 +1082,6 @@ pub unsafe extern "C" fn php_output_start_devnull() -> zend_result {
     php_output_handler_free(&raw mut handler);
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_start_user(
     mut output_handler: *mut zval,
     mut chunk_size: size_t,
@@ -1123,7 +1109,6 @@ pub unsafe extern "C" fn php_output_start_user(
     php_output_handler_free(&raw mut handler);
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_start_internal(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -1259,7 +1244,6 @@ pub unsafe extern "C" fn php_output_handler_create_user(
     }
     return handler;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_create_internal(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -1279,7 +1263,6 @@ pub unsafe extern "C" fn php_output_handler_create_internal(
     zend_string_release_ex(str as *mut zend_string, false);
     return handler;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_set_context(
     mut handler: *mut php_output_handler,
     mut opaq: *mut ::core::ffi::c_void,
@@ -1291,7 +1274,6 @@ pub unsafe extern "C" fn php_output_handler_set_context(
     (*handler).dtor = dtor;
     (*handler).opaq = opaq;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_start(
     mut handler: *mut php_output_handler,
 ) -> zend_result {
@@ -1364,7 +1346,6 @@ pub unsafe extern "C" fn php_output_handler_start(
     output_globals.active = handler;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_started(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -1386,7 +1367,6 @@ pub unsafe extern "C" fn php_output_handler_started(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_conflict(
     mut handler_new: *const ::core::ffi::c_char,
     mut handler_new_len: size_t,
@@ -1422,7 +1402,6 @@ pub unsafe extern "C" fn php_output_handler_conflict(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_conflict_register(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -1548,7 +1527,6 @@ pub unsafe extern "C" fn php_output_handler_alias(
         zend_hash_str_find_ptr(&raw mut php_output_handler_aliases, name, name_len),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_alias_register(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -1575,7 +1553,6 @@ pub unsafe extern "C" fn php_output_handler_alias_register(
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_hook(
     mut type_0: php_output_handler_hook_t,
     mut arg: *mut ::core::ffi::c_void,
@@ -1640,7 +1617,6 @@ pub unsafe extern "C" fn php_output_handler_free(mut h: *mut *mut php_output_han
         _efree(handler as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_set_implicit_flush(mut flush: ::core::ffi::c_int) {
     if php_zend_type_core::value_is_nonzero(flush) {
         output_globals.flags |= PHP_OUTPUT_IMPLICITFLUSH;
@@ -1648,7 +1624,6 @@ pub unsafe extern "C" fn php_output_set_implicit_flush(mut flush: ::core::ffi::c
         output_globals.flags &= !PHP_OUTPUT_IMPLICITFLUSH;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_get_start_filename() -> *const ::core::ffi::c_char {
     return if php_zend_type_core::ptr_is_present(output_globals.output_start_filename.is_null()) {
         &raw mut (*output_globals.output_start_filename).val as *mut ::core::ffi::c_char
@@ -1656,7 +1631,6 @@ pub unsafe extern "C" fn php_output_get_start_filename() -> *const ::core::ffi::
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_get_start_lineno() -> ::core::ffi::c_int {
     return output_globals.output_start_lineno;
 }
@@ -2446,7 +2420,6 @@ extern "C" fn php_output_handler_devnull_func(
 ) -> zend_result {
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2485,7 +2458,6 @@ pub unsafe extern "C" fn zif_ob_start(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2525,7 +2497,6 @@ pub unsafe extern "C" fn zif_ob_flush(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2565,7 +2536,6 @@ pub unsafe extern "C" fn zif_ob_clean(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_end_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2599,7 +2569,6 @@ pub unsafe extern "C" fn zif_ob_end_flush(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_end_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2633,7 +2602,6 @@ pub unsafe extern "C" fn zif_ob_end_clean(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_get_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2671,7 +2639,6 @@ pub unsafe extern "C" fn zif_ob_get_flush(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_get_clean(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2713,7 +2680,6 @@ pub unsafe extern "C" fn zif_ob_get_clean(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_get_contents(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2736,7 +2702,6 @@ pub unsafe extern "C" fn zif_ob_get_contents(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_get_level(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2757,7 +2722,6 @@ pub unsafe extern "C" fn zif_ob_get_level(
     (*__z).value.lval = php_output_get_level() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_get_length(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2779,7 +2743,6 @@ pub unsafe extern "C" fn zif_ob_get_length(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_list_handlers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2821,7 +2784,6 @@ pub unsafe extern "C" fn zif_ob_list_handlers(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2877,7 +2839,6 @@ pub unsafe extern "C" fn zif_ob_get_status(
         php_output_handler_status(output_globals.active, return_value);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ob_implicit_flush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2894,7 +2855,6 @@ pub unsafe extern "C" fn zif_ob_implicit_flush(
     }
     php_output_set_implicit_flush(flag as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_output_reset_rewrite_vars(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2919,7 +2879,6 @@ pub unsafe extern "C" fn zif_output_reset_rewrite_vars(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_output_add_rewrite_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

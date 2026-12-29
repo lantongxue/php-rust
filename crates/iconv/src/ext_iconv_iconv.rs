@@ -1,3 +1,21 @@
+use php_c2rust_main::main_main::php_get_internal_encoding;
+use php_c2rust_main::main_main::php_get_input_encoding;
+use php_c2rust_main::main_main::php_get_output_encoding;
+use php_c2rust_main::main_output::php_output_get_status;
+use php_c2rust_main::main_output::php_output_get_level;
+use php_c2rust_main::main_output::php_output_handler_create_internal;
+use php_c2rust_main::main_output::php_output_handler_conflict;
+use php_c2rust_main::main_output::php_output_handler_conflict_register;
+use php_c2rust_main::main_output::php_output_handler_alias_register;
+use php_c2rust_main::main_output::php_output_handler_hook;
+use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_streams_filter::php_stream_filter_register_factory;
+use php_c2rust_main::main_streams_filter::php_stream_filter_unregister_factory;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_new;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_delref;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_append;
+use php_c2rust_main::main_streams_filter::php_stream_bucket_unlink;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_alloc;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -236,63 +254,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_get_internal_encoding() -> *const ::core::ffi::c_char;
-    fn php_get_input_encoding() -> *const ::core::ffi::c_char;
-    fn php_get_output_encoding() -> *const ::core::ffi::c_char;
-    fn php_output_get_status() -> ::core::ffi::c_int;
-    fn php_output_get_level() -> ::core::ffi::c_int;
-    fn php_output_handler_create_internal(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        handler: php_output_handler_context_func_t,
-        chunk_size: size_t,
-        flags: ::core::ffi::c_int,
-    ) -> *mut php_output_handler;
-    fn php_output_handler_hook(
-        type_0: php_output_handler_hook_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
-    fn php_output_handler_conflict(
-        handler_new: *const ::core::ffi::c_char,
-        handler_new_len: size_t,
-        handler_set: *const ::core::ffi::c_char,
-        handler_set_len: size_t,
-    ) -> bool;
-    fn php_output_handler_conflict_register(
-        handler_name: *const ::core::ffi::c_char,
-        handler_name_len: size_t,
-        check_func: php_output_handler_conflict_check_t,
-    ) -> zend_result;
-    fn php_output_handler_alias_register(
-        handler_name: *const ::core::ffi::c_char,
-        handler_name_len: size_t,
-        func: php_output_handler_alias_ctor_t,
-    ) -> zend_result;
-    fn php_stream_bucket_new(
-        stream: *const php_stream,
-        buf: *mut ::core::ffi::c_char,
-        buflen: size_t,
-        own_buf: uint8_t,
-        buf_persistent: uint8_t,
-    ) -> *mut php_stream_bucket;
-    fn php_stream_bucket_delref(bucket: *mut php_stream_bucket);
-    fn php_stream_bucket_append(
-        brigade: *mut php_stream_bucket_brigade,
-        bucket: *mut php_stream_bucket,
-    );
-    fn php_stream_bucket_unlink(bucket: *mut php_stream_bucket);
-    fn _php_stream_filter_alloc(
-        fops: *const php_stream_filter_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
-    fn php_stream_filter_register_factory(
-        filterpattern: *const ::core::ffi::c_char,
-        factory: *const php_stream_filter_factory,
-    ) -> zend_result;
-    fn php_stream_filter_unregister_factory(
-        filterpattern: *const ::core::ffi::c_char,
-    ) -> zend_result;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -997,7 +958,6 @@ pub unsafe extern "C" fn zm_startup_miconv(
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
     extern "C" {
-        static PHP_C2RUST_REAL_STARTUP: bool;
     }
     if PHP_C2RUST_REAL_STARTUP {
         zm_globals_ctor_iconv(&raw mut iconv_globals);

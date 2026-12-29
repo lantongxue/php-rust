@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_streams::php_stream_from_persistent_id;
+use crate::main_streams::_php_stream_set_option;
+use crate::main_streams::php_stream_context_set;
+use crate::main_streams::php_stream_context_get_option;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -88,28 +92,9 @@ extern "C" {
         ...
     );
     fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn php_stream_context_get_option(
-        context: *const php_stream_context,
-        wrappername: *const ::core::ffi::c_char,
-        optionname: *const ::core::ffi::c_char,
-    ) -> *mut zval;
-    fn php_stream_context_set(
-        stream: *mut php_stream,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream_context;
-    fn php_stream_from_persistent_id(
-        persistent_id: *const ::core::ffi::c_char,
-        stream: *mut *mut php_stream,
-    ) -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
 }
@@ -505,7 +490,6 @@ static mut xport_hash: HashTable = _zend_array {
 pub extern "C" fn php_stream_xport_get_hash() -> *mut HashTable {
     return &raw mut xport_hash;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_register(
     mut protocol: *const ::core::ffi::c_char,
     mut factory: php_stream_transport_factory,
@@ -523,14 +507,12 @@ pub unsafe extern "C" fn php_stream_xport_register(
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_unregister(
     mut protocol: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return zend_hash_str_del(&raw mut xport_hash, protocol, strlen(protocol))
         as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_xport_create(
     mut name: *const ::core::ffi::c_char,
     mut namelen: size_t,
@@ -1034,7 +1016,6 @@ pub unsafe extern "C" fn php_stream_xport_listen(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_accept(
     mut stream: *mut php_stream,
     mut client: *mut *mut php_stream,
@@ -1120,7 +1101,6 @@ pub unsafe extern "C" fn php_stream_xport_accept(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_get_name(
     mut stream: *mut php_stream,
     mut want_peer: ::core::ffi::c_int,
@@ -1196,7 +1176,6 @@ pub unsafe extern "C" fn php_stream_xport_get_name(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_crypto_setup(
     mut stream: *mut php_stream,
     mut crypto_method: php_stream_xport_crypt_method_t,
@@ -1236,7 +1215,6 @@ pub unsafe extern "C" fn php_stream_xport_crypto_setup(
     );
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_crypto_enable(
     mut stream: *mut php_stream,
     mut activate: ::core::ffi::c_int,
@@ -1274,7 +1252,6 @@ pub unsafe extern "C" fn php_stream_xport_crypto_enable(
     );
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_recvfrom(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
@@ -1356,7 +1333,6 @@ pub unsafe extern "C" fn php_stream_xport_recvfrom(
         -(1 as ::core::ffi::c_int)
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_sendto(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
@@ -1432,7 +1408,6 @@ pub unsafe extern "C" fn php_stream_xport_sendto(
     }
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_xport_shutdown(
     mut stream: *mut php_stream,
     mut how: stream_shutdown_t,

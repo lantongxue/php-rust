@@ -1,3 +1,4 @@
+use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
 use crate::ext_event_php_event::php_event_base_ce;
 use crate::ext_event_php_event::php_event_get_exception;
 use crate::ext_event_src_util::php_event_zval_to_fd;
@@ -99,12 +100,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_network_parse_network_address_with_port(
-        addr: *const ::core::ffi::c_char,
-        addrlen: size_t,
-        sa: *mut sockaddr,
-        sl: *mut socklen_t,
-    ) -> zend_result;
     fn evutil_make_socket_nonblocking(sock: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn evutil_closesocket(sock: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn evutil_inet_ntop(

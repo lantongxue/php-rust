@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_streams::_php_stream_set_option;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -28,12 +29,6 @@ extern "C" {
         stream: *mut php_stream,
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
@@ -260,7 +255,6 @@ pub struct php_stream_mmap_range {
     pub mapped: *mut ::core::ffi::c_char,
 }
 pub const PHP_STREAM_OPTION_RETURN_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_mmap_range(
     mut stream: *mut php_stream,
     mut offset: size_t,
@@ -293,7 +287,6 @@ pub unsafe extern "C" fn _php_stream_mmap_range(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_mmap_unmap(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return (_php_stream_set_option(
         stream,
@@ -302,7 +295,6 @@ pub unsafe extern "C" fn _php_stream_mmap_unmap(mut stream: *mut php_stream) -> 
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
     ) == PHP_STREAM_OPTION_RETURN_OK) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_mmap_unmap_ex(
     mut stream: *mut php_stream,
     mut readden: zend_off_t,

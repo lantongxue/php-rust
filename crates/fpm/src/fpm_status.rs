@@ -17,6 +17,7 @@ pub struct fpm_child_s {
 }
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -121,7 +122,6 @@ extern "C" {
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,

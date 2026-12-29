@@ -11,11 +11,14 @@
 //! these now carry the real C behaviour. The php/php-cgi bins
 //! do not call them (harness path unchanged).
 
+use crate::main_content_types::php_setup_sapi_content_types;
+use crate::main_rfc1867::destroy_uploaded_files_hash;
 use ::core::ffi::{c_char, c_int, c_void};
 use php_c2rust_opcache::ext_opcache_zend_accelerator::{sapi_globals_struct, sapi_module_struct, HashTable, zval}; // pure-Rust line round 12
 use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 extern "C" {
+    fn php_register_extensions(modules: *mut *mut c_void, count: c_int) -> c_int;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: u32,
@@ -23,12 +26,9 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn php_setup_sapi_content_types() -> c_int;
     fn zend_llist_destroy(l: *mut c_void);
     fn sapi_read_post_block(buffer: *mut c_char, buflen: usize) -> usize;
-    fn destroy_uploaded_files_hash();
     fn _efree(ptr: *mut c_void);
-    fn php_register_extensions(modules: *mut *mut c_void, count: c_int) -> c_int;
     fn add_assoc_stringl_ex(
         arg: *mut zval,
         key: *const c_char,
@@ -140,14 +140,12 @@ pub unsafe extern "C" fn sapi_startup(sf: *mut sapi_module_struct) {
     sapi_globals_ctor(&raw mut sapi_globals);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn sapi_shutdown() {
     sapi_globals_dtor(&raw mut sapi_globals);
 }
 
 // main/SAPI.c:502-572 (sapi_deactivate_module /
 // sapi_deactivate_destroy / sapi_deactivate).
-#[no_mangle]
 pub unsafe extern "C" fn sapi_deactivate_module() {
     let sg = &raw mut sapi_globals;
     zend_llist_destroy(&raw mut (*sg).sapi_headers.headers as *mut c_void);
@@ -188,7 +186,6 @@ pub unsafe extern "C" fn sapi_deactivate_module() {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn sapi_deactivate_destroy() {
     let sg = &raw mut sapi_globals;
     if php_zend_type_core::ptr_is_present((*sg).rfc1867_uploaded_files.is_null()) {
@@ -209,14 +206,12 @@ pub unsafe extern "C" fn sapi_deactivate_destroy() {
     (*sg).global_request_time = 0.0;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn sapi_deactivate() {
     sapi_deactivate_module();
     sapi_deactivate_destroy();
 }
 
 // main/SAPI.c:565-572 (sapi_initialize_empty_request).
-#[no_mangle]
 pub unsafe extern "C" fn sapi_initialize_empty_request() {
     let sg = &raw mut sapi_globals;
     (*sg).server_context = std::ptr::null_mut();
@@ -242,8 +237,8 @@ pub struct php_ini_builder {
 unsafe fn php_ini_builder_realloc(b: *mut php_ini_builder, delta: usize) {
     (*b).value = libc::realloc((*b).value as *mut c_void, (*b).length + delta + 1) as *mut c_char;
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn php_ini_builder_prepend(
     b: *mut php_ini_builder,
     src: *const c_char,
@@ -256,8 +251,8 @@ pub unsafe extern "C" fn php_ini_builder_prepend(
     std::ptr::copy_nonoverlapping(src, (*b).value, length);
     (*b).length += length;
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn php_ini_builder_unquoted(
     b: *mut php_ini_builder,
     name: *const c_char,
@@ -297,8 +292,8 @@ pub unsafe extern "C" fn php_ini_builder_quoted(
     *(*b).value.add((*b).length) = b'\n' as c_char;
     (*b).length += 1;
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const c_char) {
     let len = libc::strlen(arg);
     let val = libc::strchr(arg, b'=' as c_int);
@@ -332,7 +327,6 @@ pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *c
 // basic_functions_module, ftp/gettext/zlib carry the php_
 // prefix); redis is a PECL extension and, like the oracle
 // phpdbg, is not in this table.
-#[no_mangle]
 pub unsafe extern "C" fn php_register_internal_extensions() -> c_int {
     static mut BUILTIN: [*mut c_void; 67] = [
         &raw mut date_module_entry as *mut ::core::ffi::c_void, // phpext_date_ptr
@@ -413,7 +407,6 @@ pub unsafe extern "C" fn php_register_internal_extensions() -> c_int {
 // MSHUTDOWN+MINIT cycles in one process, where those guards
 // must not skip re-initialisation (soap's encoding hashes
 // are destroyed by MSHUTDOWN and rebuilt by MINIT in C).
-#[no_mangle]
 pub static mut PHP_C2RUST_REAL_STARTUP: bool = false;
 
 // Round 551: main/SAPI.c sapi_add_request_header, needed by

@@ -1,3 +1,4 @@
+use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use crate::ext_imagick_imagick::imagick_globals;
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
 use crate::ext_imagick_imagick::php_imagick_exception_class_entry;
@@ -124,10 +125,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_check_open_basedir_ex(
-        path: *const ::core::ffi::c_char,
-        warn: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn MagickGetException(
         _: *const MagickWand,
         _: *mut ExceptionType,

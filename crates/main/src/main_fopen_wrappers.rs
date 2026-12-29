@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_streams_plain_wrapper::php_plain_files_wrapper;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -177,7 +178,6 @@ extern "C" {
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    static mut php_plain_files_wrapper: php_stream_wrapper;
     static mut core_globals: _php_core_globals;
     fn open(
         __file: *const ::core::ffi::c_char,
@@ -545,7 +545,6 @@ pub const PHP_INI_STAGE_STARTUP: ::core::ffi::c_int = ZEND_INI_STAGE_STARTUP;
 pub const PHP_INI_STAGE_SHUTDOWN: ::core::ffi::c_int = ZEND_INI_STAGE_SHUTDOWN;
 pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const PHP_INI_STAGE_DEACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_DEACTIVATE;
-#[no_mangle]
 pub unsafe extern "C" fn OnUpdateBaseDir(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -627,7 +626,6 @@ pub unsafe extern "C" fn OnUpdateBaseDir(
     zend_string_release(tmp as *mut zend_string);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_check_specific_open_basedir(
     mut basedir: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
@@ -782,13 +780,11 @@ pub unsafe extern "C" fn php_check_specific_open_basedir(
         return -(1 as ::core::ffi::c_int);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_check_open_basedir(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return php_check_open_basedir_ex(path, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_check_open_basedir_ex(
     mut path: *const ::core::ffi::c_char,
     mut warn: ::core::ffi::c_int,
@@ -868,7 +864,6 @@ unsafe fn php_fopen_and_set_opened_path(
     }
     return fp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_fopen_primary_script(
     mut file_handle: *mut zend_file_handle,
 ) -> ::core::ffi::c_int {
@@ -1025,7 +1020,6 @@ unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_s
     _efree(realpath as *mut ::core::ffi::c_void);
     return realpath_str;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_resolve_path(
     mut filename: *const ::core::ffi::c_char,
     mut filename_length: size_t,
@@ -1357,7 +1351,6 @@ pub unsafe extern "C" fn php_resolve_path(
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_fopen_with_path(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
@@ -1708,7 +1701,6 @@ pub unsafe extern "C" fn php_fopen_with_path(
     _efree(pathbuf as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<FILE>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_strip_url_passwd(
     mut url: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -1779,7 +1771,6 @@ pub unsafe extern "C" fn expand_filepath_ex(
         CWD_FILEPATH,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn expand_filepath_with_mode(
     mut filepath: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,

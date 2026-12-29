@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_fopen_wrappers::php_check_open_basedir_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -24,6 +25,12 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -78,16 +85,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn php_check_open_basedir_ex(
-        path: *const ::core::ffi::c_char,
-        warn: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
@@ -346,7 +343,6 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 pub const STREAM_DISABLE_OPEN_BASEDIR: ::core::ffi::c_int = 0x400 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn _php_glob_stream_get_path(
     mut stream: *mut php_stream,
     mut plen: *mut size_t,
@@ -391,7 +387,6 @@ fn php_glob_stream_get_result_count(
         (*pglob).glob.gl_pathc
     }) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_glob_stream_get_count(
     mut stream: *mut php_stream,
     mut pflags: *mut ::core::ffi::c_int,
@@ -523,7 +518,6 @@ unsafe extern "C" fn php_glob_stream_rewind(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static php_glob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: None,
@@ -658,7 +652,6 @@ static php_glob_stream_wrapper_ops: php_zend_helpers::SyncStatic<php_stream_wrap
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_glob_stream_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const php_glob_stream_wrapper_ops as *const _,

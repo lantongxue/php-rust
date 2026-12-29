@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
 use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
 use crate::zlog::zlog_stream_start;
 use crate::zlog::zlog_stream_format;
@@ -23,6 +24,11 @@ pub struct fpm_child_s {
 }
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
+    fn fcgi_getenv(
+        req: *mut fcgi_request,
+        var: *const ::core::ffi::c_char,
+        var_len: ::core::ffi::c_int,
+    ) -> *mut ::core::ffi::c_char;
     fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
     fn zlog_stream_init_ex(
         stream: *mut zlog_stream,
@@ -101,12 +107,6 @@ extern "C" {
         __tp: *const tm,
     ) -> size_t;
     fn localtime(__timer: *const time_t) -> *mut tm;
-    fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char;
-    fn fcgi_getenv(
-        req: *mut fcgi_request,
-        var: *const ::core::ffi::c_char,
-        var_len: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

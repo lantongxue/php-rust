@@ -1,6 +1,16 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::main_streams::php_stream_encloses;
+use crate::main_streams::_php_stream_free_enclosed;
+use crate::main_streams::_php_stream_stat;
+use crate::main_streams::_php_stream_flush;
+use crate::main_streams::_php_stream_tell;
+use crate::main_streams::_php_stream_set_option;
+use crate::main_streams_cast::_php_stream_cast;
+use crate::main_streams_plain_wrapper::_php_stream_fopen_temporary_file;
+use crate::main_streams_plain_wrapper::_php_stream_fopen_tmpfile;
+use crate::main_streams_plain_wrapper::php_stream_stdio_ops;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -24,6 +34,33 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn _php_stream_alloc(
+        ops: *const php_stream_ops,
+        abstract_0: *mut ::core::ffi::c_void,
+        persistent_id: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn php_stream_wrapper_log_error(
+        wrapper: *const php_stream_wrapper,
+        options: ::core::ffi::c_int,
+        fmt: *const ::core::ffi::c_char,
+        ...
+    );
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_seek(
+        stream: *mut php_stream,
+        offset: zend_off_t,
+        whence: ::core::ffi::c_int,
+    ) -> ::core::ffi::c_int;
+    fn _php_stream_read(
+        stream: *mut php_stream,
+        buf: *mut ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -131,69 +168,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn php_stream_encloses(
-        enclosing: *mut php_stream,
-        enclosed: *mut php_stream,
-    ) -> *mut php_stream;
-    fn _php_stream_free_enclosed(
-        stream_enclosed: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_tell(stream: *const php_stream) -> zend_off_t;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_flush(
-        stream: *mut php_stream,
-        closing: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_stat(
-        stream: *mut php_stream,
-        ssb: *mut php_stream_statbuf,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_set_option(
-        stream: *mut php_stream,
-        option: ::core::ffi::c_int,
-        value: ::core::ffi::c_int,
-        ptrparam: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_cast(
-        stream: *mut php_stream,
-        castas: ::core::ffi::c_int,
-        ret: *mut *mut ::core::ffi::c_void,
-        show_err: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    static mut php_stream_stdio_ops: php_stream_ops;
-    fn _php_stream_fopen_tmpfile(dummy: ::core::ffi::c_int) -> *mut php_stream;
-    fn _php_stream_fopen_temporary_file(
-        dir: *const ::core::ffi::c_char,
-        pfx: *const ::core::ffi::c_char,
-        opened_path: *mut *mut zend_string,
-    ) -> *mut php_stream;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_base64_decode_ex(_: *const ::core::ffi::c_uchar, _: size_t, _: bool)
         -> *mut zend_string;
@@ -765,7 +739,6 @@ unsafe extern "C" fn php_stream_memory_set_option(
     }
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
-#[no_mangle]
 pub static php_stream_memory_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
@@ -912,7 +885,6 @@ pub unsafe extern "C" fn _php_stream_memory_create(
     (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t;
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_memory_open(
     mut mode: ::core::ffi::c_int,
     mut buf: *mut zend_string,
@@ -1125,7 +1097,6 @@ unsafe extern "C" fn php_stream_temp_set_option(
         }
     };
 }
-#[no_mangle]
 pub static php_stream_temp_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
@@ -1555,7 +1526,6 @@ pub static php_stream_rfc2397_wops: php_zend_helpers::SyncStatic<php_stream_wrap
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_stream_rfc2397_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const php_stream_rfc2397_wops as *const _,
