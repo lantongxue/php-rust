@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{strcmp, strlen, strncmp};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -5,16 +6,6 @@ pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

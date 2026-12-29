@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_get_stream_context;
+use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, strstr};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_pretend_ctx_error_ex;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_uses_internal_errors;
@@ -154,30 +155,6 @@ extern "C" {
         tree: *mut lxb_html_tree_t,
         observations: *mut lexbor_libxml2_bridge_extracted_observations,
     );
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

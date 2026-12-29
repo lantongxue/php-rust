@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_trace::fpm_trace_get_strz;
+use php_zend_helpers::sys::{memcpy};
 use crate::fpm_trace_ptrace::fpm_trace_ready;
 use crate::fpm_trace_ptrace::fpm_trace_close;
 use crate::fpm_trace_ptrace::fpm_trace_get_long;
@@ -39,11 +40,6 @@ extern "C" {
         scoreboard: *mut fpm_scoreboard_s,
     );
     fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn gettimeofday(
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,

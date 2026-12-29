@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_events::fpm_event_fire;
+use php_zend_helpers::sys::{close, free, getpid, malloc, memset};
 extern "C" {
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
@@ -12,15 +13,6 @@ extern "C" {
         ...
     );
     static mut fpm_globals: fpm_globals_s;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn getpid() -> __pid_t;
     fn epoll_create(__size: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn epoll_ctl(
         __epfd: ::core::ffi::c_int,

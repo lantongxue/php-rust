@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
+use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_base_ce;
 use crate::ext_event_php_event::php_event_get_exception;
 use crate::ext_event_src_util::php_event_zval_to_fd;
@@ -9,12 +10,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,

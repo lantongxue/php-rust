@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_bevent_ce;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_buffer_ce;
 use crate::ext_event_php_event::php_event_http_conn_ce;
 use crate::ext_event_php_event::php_event_get_exception;
@@ -9,7 +10,6 @@ pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evhttp_connection = php_zend_layout::EvhttpConnection;
 pub type evhttp_request = php_zend_layout::EvhttpRequest;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

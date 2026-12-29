@@ -1,12 +1,11 @@
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{strerror, strlen};
 use php_c2rust_sockets::ext_sockets_sockets::socket_import_file_descriptor;
 use crate::ext_event_src_util::php_event_zval_to_fd;
 use crate::ext_event_src_util::_php_event_getsockname;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

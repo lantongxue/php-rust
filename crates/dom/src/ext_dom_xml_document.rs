@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_tell;
+use php_zend_helpers::sys::{strlen, strncmp, strstr};
 use crate::ext_dom_document::dom_document_parser;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -30,16 +31,6 @@ extern "C" {
         require_well_formed: bool,
         private_data: *mut php_dom_private_data,
     ) -> ::core::ffi::c_int;
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_children::fpm_children_init_main;
+use php_zend_helpers::sys::{strdup};
 use crate::fpm_cleanup::fpm_cleanups_run;
 use crate::fpm_conf::fpm_conf_write_pid;
 use crate::fpm_events::fpm_event_loop;
@@ -32,7 +33,6 @@ extern "C" {
         force_daemon: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn fpm_children_create_initial(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

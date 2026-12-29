@@ -1,4 +1,5 @@
 use crate::ext_filter_sanitizing_filters::php_filter_url;
+use php_zend_helpers::sys::{memchr, strcmp};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -27,15 +28,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn strpbrk(
         __s: *const ::core::ffi::c_char,
         __accept: *const ::core::ffi::c_char,

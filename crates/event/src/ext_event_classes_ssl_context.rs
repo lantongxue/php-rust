@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_ssl_data_index;
+use php_zend_helpers::sys::{memcpy};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type ssl_st = php_zend_layout::SslSt;
@@ -11,11 +12,6 @@ pub struct stack_st_X509_NAME {
 }
 pub type ssl_method_st = php_zend_layout::SslMethodSt;
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

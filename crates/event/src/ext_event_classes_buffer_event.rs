@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_bevent_ce;
 use crate::ext_event_php_event::php_event_buffer_ce;
 use crate::ext_event_php_event::php_event_dns_base_ce;
@@ -19,12 +20,6 @@ pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
     fn strlcpy(
         __dest: *mut ::core::ffi::c_char,

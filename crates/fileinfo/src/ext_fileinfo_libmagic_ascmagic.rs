@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{strcmp};
 extern "C" {
     fn file_softmagic(
         _: *mut magic_set,
@@ -37,10 +38,6 @@ extern "C" {
         _: size_t,
     );
     fn buffer_fini(_: *mut buffer);
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_896() -> *mut ::core::ffi::c_void;

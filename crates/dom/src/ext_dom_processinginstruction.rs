@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_zend_helpers::sys::{strlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_php_dom::dom_object_get_node;
@@ -7,7 +8,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_ce;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_config_ce;
 use crate::ext_event_php_event::php_event_get_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -7,7 +8,6 @@ pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
 pub type event_config = php_zend_layout::EventConfig;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

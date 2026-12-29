@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
+use php_zend_helpers::sys::{calloc, close, getpid, memcpy, memset, strcasecmp, strcmp, strdup, strlen, strstr};
 use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
 use crate::zlog::zlog_stream_start;
 use crate::zlog::zlog_stream_format;
@@ -51,31 +52,6 @@ extern "C" {
     ) -> *mut fpm_scoreboard_proc_s;
     fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
     fn fpm_pctl_kill_all(signo: ::core::ffi::c_int);
-    fn calloc(__nmemb: size_t, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
@@ -84,9 +60,7 @@ extern "C" {
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
-    fn close(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn dup2(__fd: ::core::ffi::c_int, __fd2: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn getpid() -> __pid_t;
     fn getppid() -> __pid_t;
     static mut sapi_globals: sapi_globals_struct;
     fn fcntl(

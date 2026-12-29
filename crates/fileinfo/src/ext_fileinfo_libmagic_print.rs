@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_fileinfo_libmagic_apprentice::file_nnames;
+use php_zend_helpers::sys::{free, memset};
 use crate::ext_fileinfo_libmagic_apprentice::file_showstr;
 use crate::ext_fileinfo_libmagic_apprentice::file_varint2uintmax_t;
 use crate::ext_fileinfo_libmagic_cdf_time::cdf_timestamp_to_timespec;
@@ -16,12 +17,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strcspn(
         __s: *const ::core::ffi::c_char,
         __reject: *const ::core::ffi::c_char,

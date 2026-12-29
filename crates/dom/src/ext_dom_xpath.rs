@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{memchr, memcpy, strlen};
 use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
 use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_dtor;
 use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_get_gc_for_whole_object;
@@ -71,17 +72,6 @@ extern "C" {
     ) -> php_dom_in_scope_ns;
     static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

@@ -1,4 +1,5 @@
 use php_c2rust_lexbor::ext_lexbor_ns::lxb_ns_data_by_link;
+use php_zend_helpers::sys::{memset, strlen};
 use php_c2rust_lexbor::ext_lexbor_tag::lxb_tag_data_by_name;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -93,12 +94,6 @@ extern "C" {
         ctx: *mut dom_html5_serialize_context,
         node: *const xmlNode,
     ) -> zend_result;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;

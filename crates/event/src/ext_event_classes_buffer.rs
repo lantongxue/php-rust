@@ -1,15 +1,10 @@
 use crate::ext_event_php_event::php_event_buffer_ce;
+use php_zend_helpers::sys::{free, memcpy};
 use crate::ext_event_src_util::php_event_zval_to_fd;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type evbuffer = php_zend_layout::Evbuffer;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

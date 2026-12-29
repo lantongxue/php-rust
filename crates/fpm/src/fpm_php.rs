@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use php_zend_helpers::sys::{strcmp, strlen};
 use php_c2rust_standard::ext_standard_dl::php_dl;
 use php_c2rust_main::main_fastcgi::fcgi_terminate;
 use php_c2rust_main::main_fastcgi::fcgi_set_allowed_clients;
@@ -36,11 +37,6 @@ extern "C" {
     fn fpm_worker_pool_free_limit_extensions(
         limit_extensions_0: *mut *mut ::core::ffi::c_char,
     );
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
     fn zend_collect_module_handlers();
     fn zend_disable_functions(function_list: *const ::core::ffi::c_char);

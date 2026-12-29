@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_object_get_node;
 use crate::ext_dom_php_dom::php_dom_create_fake_namespace_decl;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -10,7 +11,6 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_gc(
         object: *mut zend_object,

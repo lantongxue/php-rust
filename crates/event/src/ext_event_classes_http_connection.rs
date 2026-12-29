@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_dns_base_ce;
 use crate::ext_event_php_event::php_event_http_req_ce;
 use crate::ext_event_php_event::php_event_ssl_context_ce;
@@ -15,7 +16,6 @@ pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

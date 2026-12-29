@@ -1,4 +1,5 @@
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use crate::ext_event_classes_base::zim_EventBase___construct;
 use crate::ext_event_classes_base::zim_EventBase___sleep;
 use crate::ext_event_classes_base::zim_EventBase___wakeup;
@@ -203,18 +204,6 @@ pub struct stack_st_void {
 }
 extern "C" {
     fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_register_internal_class(

@@ -2,6 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{memcpy, strcmp, strlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
 use crate::ext_dom_attr::dom_attr_value_will_change;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
@@ -70,16 +71,6 @@ extern "C" {
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
     static php_dom_obj_map_attributes: php_dom_obj_map_handler;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

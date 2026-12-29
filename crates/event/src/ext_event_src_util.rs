@@ -1,4 +1,5 @@
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{strlen};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use php_c2rust_main::main_streams_memory::php_stream_memory_ops;
 use php_c2rust_main::main_streams_memory::php_stream_temp_ops;
@@ -22,7 +23,6 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type event_base = php_zend_layout::EventBase;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn zend_call_function(
         fci: *mut zend_fcall_info,

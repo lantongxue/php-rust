@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{strerror};
 extern "C" {
     fn file_printf(
         _: *mut magic_set,
@@ -10,7 +11,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     );
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn __errno_location() -> *mut ::core::ffi::c_int;
 }
