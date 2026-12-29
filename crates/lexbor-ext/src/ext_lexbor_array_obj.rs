@@ -1,4 +1,11 @@
 extern "C" {
+    fn lexbor_realloc(
+        dst: *mut ::core::ffi::c_void,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn memmove(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -9,13 +16,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -180,7 +180,6 @@ pub unsafe extern "C" fn lexbor_array_obj_push(
     memset(entry, 0 as ::core::ffi::c_int, (*array).struct_size);
     return entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_push_wo_cls(
     mut array: *mut lexbor_array_obj_t,
 ) -> *mut ::core::ffi::c_void {

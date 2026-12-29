@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_image::php_image_type_to_mime_type;
+use php_c2rust_standard::ext_standard_image::php_getimagetype;
+use php_c2rust_standard::ext_standard_string::php_basename;
 use php_c2rust_main::main_main::php_verror;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_c2rust_main::main_streams::_php_stream_getc;
@@ -339,20 +342,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_getimagetype(
-        stream: *mut php_stream,
-        input: *const ::core::ffi::c_char,
-        filetype: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn php_image_type_to_mime_type(
-        image_type: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn php_basename(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        suffix: *const ::core::ffi::c_char,
-        sufflen: size_t,
-    ) -> *mut zend_string;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

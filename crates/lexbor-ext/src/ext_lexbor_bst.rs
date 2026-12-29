@@ -1,32 +1,21 @@
+use crate::ext_lexbor_conv::lexbor_conv_int64_to_data;
+use crate::ext_lexbor_dobject::lexbor_dobject_create;
+use crate::ext_lexbor_dobject::lexbor_dobject_init;
+use crate::ext_lexbor_dobject::lexbor_dobject_clean;
+use crate::ext_lexbor_dobject::lexbor_dobject_destroy;
 extern "C" {
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_free(
+        dobject: *mut lexbor_dobject_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_create() -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_init(
-        dobject: *mut lexbor_dobject_t,
-        chunk_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_dobject_clean(dobject: *mut lexbor_dobject_t);
-    fn lexbor_dobject_destroy(
-        dobject: *mut lexbor_dobject_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_conv_int64_to_data(
-        num: int64_t,
-        buf: *mut lxb_char_t,
-        len: size_t,
-    ) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

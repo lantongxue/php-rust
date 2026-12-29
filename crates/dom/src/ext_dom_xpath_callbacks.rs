@@ -1,3 +1,4 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
 use crate::ext_dom_php_dom::dom_object_get_node;
 use crate::ext_dom_php_dom::php_dom_create_fake_namespace_decl;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -192,11 +193,6 @@ extern "C" {
     fn xmlXPathNewBoolean(val: ::core::ffi::c_int) -> xmlXPathObjectPtr;
     fn xmlXPathNewNodeSet(val: xmlNodePtr) -> xmlXPathObjectPtr;
     static mut dom_node_class_entry: *mut zend_class_entry;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;
@@ -716,7 +712,6 @@ pub unsafe extern "C" fn php_dom_xpath_callback_ns_dtor(
 ) {
     zend_hash_destroy(&raw mut (*ns).functions);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_ctor(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
@@ -724,7 +719,6 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_ctor(
     (*registry).namespaces = ::core::ptr::null_mut::<HashTable>();
     (*registry).node_list = ::core::ptr::null_mut::<HashTable>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_node_list(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
@@ -822,7 +816,6 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_clean_argument_stack(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_dtor(
     mut registry: *mut php_dom_xpath_callbacks,
 ) {
@@ -1010,7 +1003,6 @@ pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc_for_whole_object(
     mut registry: *mut php_dom_xpath_callbacks,
     mut object: *mut zend_object,
@@ -1087,7 +1079,6 @@ unsafe fn php_dom_xpath_is_callback_name_valid_and_throw(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_delayed_lib_registration(
     mut registry: *const php_dom_xpath_callbacks,
     mut ctxt: *mut ::core::ffi::c_void,

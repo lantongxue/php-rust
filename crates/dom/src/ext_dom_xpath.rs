@@ -1,3 +1,9 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
+use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
+use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_dtor;
+use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_get_gc_for_whole_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_namespace_compat::php_dom_get_in_scope_ns_legacy;
@@ -20,6 +26,44 @@ pub struct php_dom_libxml_ns_mapper {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_dom_xpath_callbacks_update_single_method_handler(
+        registry: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathContextPtr,
+        ns: *mut zend_string,
+        name: *mut zend_string,
+        fcc: *const zend_fcall_info_cache,
+        name_validation: php_dom_xpath_callback_name_validation,
+        register_func: php_dom_xpath_callbacks_register_func_ctx,
+    ) -> zend_result;
+    fn php_dom_xpath_callbacks_update_method_handler(
+        registry: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathContextPtr,
+        ns: *mut zend_string,
+        name: *mut zend_string,
+        callable_ht: *const HashTable,
+        name_validation: php_dom_xpath_callback_name_validation,
+        register_func: php_dom_xpath_callbacks_register_func_ctx,
+    ) -> zend_result;
+    fn php_dom_xpath_callbacks_clean_argument_stack(
+        ctxt: xmlXPathParserContextPtr,
+        num_args: uint32_t,
+    );
+    fn php_dom_xpath_callbacks_call_php_ns(
+        xpath_callbacks: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathParserContextPtr,
+        num_args: ::core::ffi::c_int,
+        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
+        intern: *mut dom_object,
+        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
+    ) -> zend_result;
+    fn php_dom_xpath_callbacks_call_custom_ns(
+        xpath_callbacks: *mut php_dom_xpath_callbacks,
+        ctxt: xmlXPathParserContextPtr,
+        num_args: ::core::ffi::c_int,
+        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
+        intern: *mut dom_object,
+        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
+    ) -> zend_result;
     fn php_dom_get_in_scope_ns(
         ns_mapper: *mut php_dom_libxml_ns_mapper,
         node: *const xmlNode,
@@ -195,67 +239,9 @@ extern "C" {
         ns_uri: *const xmlChar,
         f: xmlXPathFunction,
     ) -> ::core::ffi::c_int;
-    fn php_libxml_increment_doc_ref(
-        object: *mut php_libxml_node_object,
-        docp: xmlDocPtr,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_doc_ref(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     static mut dom_node_class_entry: *mut zend_class_entry;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    fn php_dom_xpath_callbacks_ctor(registry: *mut php_dom_xpath_callbacks);
-    fn php_dom_xpath_callbacks_dtor(registry: *mut php_dom_xpath_callbacks);
-    fn php_dom_xpath_callbacks_clean_argument_stack(
-        ctxt: xmlXPathParserContextPtr,
-        num_args: uint32_t,
-    );
-    fn php_dom_xpath_callbacks_get_gc_for_whole_object(
-        registry: *mut php_dom_xpath_callbacks,
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
-    fn php_dom_xpath_callbacks_update_method_handler(
-        registry: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathContextPtr,
-        ns: *mut zend_string,
-        name: *mut zend_string,
-        callable_ht: *const HashTable,
-        name_validation: php_dom_xpath_callback_name_validation,
-        register_func: php_dom_xpath_callbacks_register_func_ctx,
-    ) -> zend_result;
-    fn php_dom_xpath_callbacks_update_single_method_handler(
-        registry: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathContextPtr,
-        ns: *mut zend_string,
-        name: *mut zend_string,
-        fcc: *const zend_fcall_info_cache,
-        name_validation: php_dom_xpath_callback_name_validation,
-        register_func: php_dom_xpath_callbacks_register_func_ctx,
-    ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_php_ns(
-        xpath_callbacks: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathParserContextPtr,
-        num_args: ::core::ffi::c_int,
-        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
-        intern: *mut dom_object,
-        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
-    ) -> zend_result;
-    fn php_dom_xpath_callbacks_call_custom_ns(
-        xpath_callbacks: *mut php_dom_xpath_callbacks,
-        ctxt: xmlXPathParserContextPtr,
-        num_args: ::core::ffi::c_int,
-        evaluation_mode: php_dom_xpath_nodeset_evaluation_mode,
-        intern: *mut dom_object,
-        proxy_factory: php_dom_xpath_callbacks_proxy_factory,
-    ) -> zend_result;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;

@@ -359,7 +359,6 @@ unsafe fn lexbor_strtod_diyfp_strtod(
     }
     return lexbor_diyfp_2d(rounded);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_strtod_internal(
     mut start: *const lxb_char_t,
     mut length: size_t,

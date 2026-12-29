@@ -15,6 +15,11 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
     static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -167,11 +172,6 @@ extern "C" {
     fn xmlSaveDoc(ctxt: xmlSaveCtxtPtr, doc: xmlDocPtr) -> ::core::ffi::c_long;
     fn xmlSaveTree(ctxt: xmlSaveCtxtPtr, node: xmlNodePtr) -> ::core::ffi::c_long;
     fn xmlSaveFlush(ctxt: xmlSaveCtxtPtr) -> ::core::ffi::c_int;
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,6 +1,32 @@
+use crate::ext_lexbor_dobject::lexbor_dobject_create;
+use crate::ext_lexbor_dobject::lexbor_dobject_init;
+use crate::ext_lexbor_dobject::lexbor_dobject_clean;
+use crate::ext_lexbor_dobject::lexbor_dobject_destroy;
+use crate::ext_lexbor_mraw::lexbor_mraw_create;
+use crate::ext_lexbor_mraw::lexbor_mraw_clean;
+use crate::ext_lexbor_mraw::lexbor_mraw_destroy;
+use crate::ext_lexbor_str::lexbor_str_res_map_lowercase;
+use crate::ext_lexbor_str::lexbor_str_data_nlocmp_right;
 use crate::ext_lexbor_str::lexbor_str_res_map_uppercase;
 use crate::ext_lexbor_str::lexbor_str_data_nupcmp_right;
 extern "C" {
+    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
+    fn lexbor_str_data_ncmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_free(
+        dobject: *mut lexbor_dobject_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -11,50 +37,10 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_create() -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_init(
-        dobject: *mut lexbor_dobject_t,
-        chunk_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_dobject_clean(dobject: *mut lexbor_dobject_t);
-    fn lexbor_dobject_destroy(
-        dobject: *mut lexbor_dobject_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_create() -> *mut lexbor_mraw_t;
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_mraw_clean(mraw: *mut lexbor_mraw_t);
-    fn lexbor_mraw_destroy(
-        mraw: *mut lexbor_mraw_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_mraw_t;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_str_data_nlocmp_right(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    static lexbor_str_res_map_lowercase: [lxb_char_t; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -272,12 +258,10 @@ unsafe fn _lexbor_hash_entry_create(
     }
     return entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_create() -> *mut lexbor_hash_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lexbor_hash_t>() as size_t)
         as *mut lexbor_hash_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_init(
     mut hash: *mut lexbor_hash_t,
     mut table_size: size_t,
@@ -310,13 +294,11 @@ pub unsafe extern "C" fn lexbor_hash_init(
     (*hash).struct_size = struct_size;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_clean(mut hash: *mut lexbor_hash_t) {
     lexbor_dobject_clean((*hash).entries);
     lexbor_mraw_clean((*hash).mraw);
     lexbor_hash_table_clean(hash);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_destroy(
     mut hash: *mut lexbor_hash_t,
     mut destroy_obj: bool,

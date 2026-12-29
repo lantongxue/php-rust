@@ -1,17 +1,17 @@
 extern "C" {
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lexbor_array_obj_init(
         array: *mut lexbor_array_obj_t,
         size: size_t,
         struct_size: size_t,
     ) -> lxb_status_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lexbor_array_obj_destroy(
         array: *mut lexbor_array_obj_t,
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -84,7 +84,6 @@ unsafe fn lexbor_plog_push(
 unsafe fn lexbor_plog_length(mut plog: *mut lexbor_plog_t) -> size_t {
     return lexbor_array_obj_length(&raw mut (*plog).list);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_plog_init(
     mut plog: *mut lexbor_plog_t,
     mut init_size: size_t,

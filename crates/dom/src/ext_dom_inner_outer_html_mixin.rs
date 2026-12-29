@@ -1,3 +1,5 @@
+use php_c2rust_lexbor::ext_lexbor_ns::lxb_ns_data_by_link;
+use php_c2rust_lexbor::ext_lexbor_tag::lxb_tag_data_by_name;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_namespace_compat::php_dom_in_scope_ns_destroy;
@@ -31,6 +33,35 @@ pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
+    fn lxb_html_document_parse_fragment_chunk_end(
+        document: *mut lxb_html_document_t,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_html_document_parse_fragment_chunk_begin(
+        document: *mut lxb_html_document_t,
+        element: *mut lxb_dom_element_t,
+    ) -> lxb_status_t;
+    fn lxb_html_document_parse_fragment_chunk(
+        document: *mut lxb_html_document_t,
+        html: *const lxb_char_t,
+        size: size_t,
+    ) -> lxb_status_t;
+    fn lxb_html_document_create() -> *mut lxb_html_document_t;
+    fn lxb_html_document_destroy(
+        document: *mut lxb_html_document_t,
+    ) -> *mut lxb_html_document_t;
+    fn lxb_encoding_decode_utf_8_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
+    fn lxb_dom_element_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_element_t;
     fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
@@ -183,45 +214,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
-    fn lxb_dom_element_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_element_t;
-    fn lxb_encoding_decode_utf_8_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn lxb_html_document_create() -> *mut lxb_html_document_t;
-    fn lxb_html_document_destroy(
-        document: *mut lxb_html_document_t,
-    ) -> *mut lxb_html_document_t;
-    fn lxb_html_document_parse_fragment_chunk_begin(
-        document: *mut lxb_html_document_t,
-        element: *mut lxb_dom_element_t,
-    ) -> lxb_status_t;
-    fn lxb_html_document_parse_fragment_chunk(
-        document: *mut lxb_html_document_t,
-        html: *const lxb_char_t,
-        size: size_t,
-    ) -> lxb_status_t;
-    fn lxb_html_document_parse_fragment_chunk_end(
-        document: *mut lxb_html_document_t,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_tag_data_by_name(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        len: size_t,
-    ) -> *const lxb_tag_data_t;
-    fn lxb_ns_data_by_link(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_ns_data_t;
     fn xmlSaveToIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,

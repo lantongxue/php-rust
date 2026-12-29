@@ -1,3 +1,10 @@
+use php_c2rust_standard::ext_standard_image::php_sig_gif;
+use php_c2rust_standard::ext_standard_image::php_sig_bmp;
+use php_c2rust_standard::ext_standard_image::php_sig_jpg;
+use php_c2rust_standard::ext_standard_image::php_sig_png;
+use php_c2rust_standard::ext_standard_image::php_sig_riff;
+use php_c2rust_standard::ext_standard_image::php_sig_webp;
+use php_c2rust_standard::ext_standard_image::php_is_image_avif;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_main::php_write;
 use php_c2rust_main::main_main::php_verror;
@@ -309,12 +316,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static php_sig_gif: [::core::ffi::c_char; 3];
-    static php_sig_jpg: [::core::ffi::c_char; 3];
-    static php_sig_png: [::core::ffi::c_char; 8];
-    static php_sig_bmp: [::core::ffi::c_char; 2];
-    static php_sig_riff: [::core::ffi::c_char; 4];
-    static php_sig_webp: [::core::ffi::c_char; 4];
     fn gdSetErrorMethod(_: gdErrorMethod);
     fn gdImageCreate(sx: ::core::ffi::c_int, sy: ::core::ffi::c_int) -> gdImagePtr;
     fn gdImageCreateTrueColor(
@@ -804,7 +805,6 @@ extern "C" {
         affine: *const ::core::ffi::c_double,
     ) -> ::core::ffi::c_int;
     fn gdVersionString() -> *const ::core::ffi::c_char;
-    fn php_is_image_avif(stream: *mut php_stream) -> bool;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

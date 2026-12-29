@@ -1,3 +1,4 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
 use crate::ext_dom_node::dom_node_get_node_name_attribute_or_element;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -67,11 +68,6 @@ extern "C" {
         data: *mut ::core::ffi::c_void,
     );
     static mut xmlMalloc: xmlMallocFunc;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

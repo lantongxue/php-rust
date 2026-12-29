@@ -1,3 +1,13 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_warning;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_error_handler;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
 use crate::ext_dom_attr::dom_compare_value;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -375,44 +385,7 @@ extern "C" {
         encoding: *const ::core::ffi::c_char,
         format: ::core::ffi::c_int,
     );
-    fn php_libxml_increment_node_ptr(
-        object: *mut php_libxml_node_object,
-        node: xmlNodePtr,
-        private_data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_node_ptr(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_increment_doc_ref(
-        object: *mut php_libxml_node_object,
-        docp: xmlDocPtr,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_doc_ref(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_node_free_resource(node: xmlNodePtr);
-    fn php_libxml_error_handler(
-        ctx: *mut ::core::ffi::c_void,
-        msg: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_libxml_ctx_warning(
-        ctx: *mut ::core::ffi::c_void,
-        msg: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_libxml_ctx_error(
-        ctx: *mut ::core::ffi::c_void,
-        msg: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_libxml_set_old_ns(doc: xmlDocPtr, ns: xmlNsPtr);
     static mut dom_node_class_entry: *mut zend_class_entry;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
     fn xmlRelaxNGNewParserCtxt(
         URL: *const ::core::ffi::c_char,

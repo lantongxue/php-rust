@@ -1,10 +1,6 @@
+use crate::ext_lexbor_strtod::lexbor_strtod_internal;
 use crate::ext_lexbor_dtoa::lexbor_dtoa;
 extern "C" {
-    fn lexbor_strtod_internal(
-        start: *const lxb_char_t,
-        length: size_t,
-        exp: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_double;
 }
 pub type __uint32_t = u32;
 pub type __int64_t = i64;
@@ -12,7 +8,6 @@ pub type size_t = usize;
 pub type int64_t = __int64_t;
 pub type uint32_t = __uint32_t;
 pub type lxb_char_t = ::core::ffi::c_uchar;
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_float_to_data(
     mut num: ::core::ffi::c_double,
     mut buf: *mut lxb_char_t,
@@ -20,7 +15,6 @@ pub unsafe extern "C" fn lexbor_conv_float_to_data(
 ) -> size_t {
     return lexbor_dtoa(num, buf, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_long_to_data(
     mut num: ::core::ffi::c_long,
     mut buf: *mut lxb_char_t,
@@ -28,7 +22,6 @@ pub unsafe extern "C" fn lexbor_conv_long_to_data(
 ) -> size_t {
     return lexbor_conv_int64_to_data(num as int64_t, buf, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_int64_to_data(
     mut num: int64_t,
     mut buf: *mut lxb_char_t,
@@ -222,7 +215,6 @@ pub unsafe extern "C" fn lexbor_conv_data_to_ulong(
     *data = p;
     return number;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_data_to_long(
     mut data: *mut *const lxb_char_t,
     mut length: size_t,
@@ -303,7 +295,6 @@ pub unsafe extern "C" fn lexbor_conv_data_to_uint(
     *data = p;
     return number;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_conv_dec_to_hex(
     mut number: uint32_t,
     mut out: *mut lxb_char_t,

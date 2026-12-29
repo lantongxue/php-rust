@@ -1,3 +1,4 @@
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_push_wo_cls;
 use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_ensure_prefixless_xmlns_ns;
 use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_get_ns;
 use crate::ext_dom_php_dom::php_dom_create_html_doc;
@@ -17,6 +18,29 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 extern "C" {
+    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
+    fn lxb_dom_element_qualified_name(
+        element: *mut lxb_dom_element_t,
+        len: *mut size_t,
+    ) -> *const lxb_char_t;
+    fn lxb_dom_attr_qualified_name(
+        attr: *mut lxb_dom_attr_t,
+        len: *mut size_t,
+    ) -> *const lxb_char_t;
+    fn lxb_dom_attr_data_by_id(
+        hash: *mut lexbor_hash_t,
+        attr_id: lxb_dom_attr_id_t,
+    ) -> *const lxb_dom_attr_data_t;
+    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_init(
+        array: *mut lexbor_array_obj_t,
+        size: size_t,
+        struct_size: size_t,
+    ) -> lxb_status_t;
+    fn lexbor_array_obj_destroy(
+        array: *mut lexbor_array_obj_t,
+        self_destroy: bool,
+    ) -> *mut lexbor_array_obj_t;
     fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
         mapper: *mut php_dom_libxml_ns_mapper,
         prefix: *const ::core::ffi::c_char,
@@ -121,32 +145,6 @@ extern "C" {
     ) -> xmlIDPtr;
     static mut xmlMalloc: xmlMallocFunc;
     static xmlStringText: [xmlChar; 0];
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn lxb_dom_attr_data_by_id(
-        hash: *mut lexbor_hash_t,
-        attr_id: lxb_dom_attr_id_t,
-    ) -> *const lxb_dom_attr_data_t;
-    fn lxb_dom_attr_qualified_name(
-        attr: *mut lxb_dom_attr_t,
-        len: *mut size_t,
-    ) -> *const lxb_char_t;
-    fn lexbor_array_obj_init(
-        array: *mut lexbor_array_obj_t,
-        size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_array_obj_destroy(
-        array: *mut lexbor_array_obj_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_push_wo_cls(
-        array: *mut lexbor_array_obj_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_element_qualified_name(
-        element: *mut lxb_dom_element_t,
-        len: *mut size_t,
-    ) -> *const lxb_char_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_quot_print::php_quot_print_decode;
 use php_c2rust_main::main_main::php_get_internal_encoding;
 use php_c2rust_main::main_main::php_get_input_encoding;
 use php_c2rust_main::main_main::php_get_output_encoding;
@@ -288,11 +289,6 @@ extern "C" {
         _: *const ::core::ffi::c_uchar,
         _: size_t,
         _: bool,
-    ) -> *mut zend_string;
-    fn php_quot_print_decode(
-        str: *const ::core::ffi::c_uchar,
-        length: size_t,
-        replace_us_by_ws: ::core::ffi::c_int,
     ) -> *mut zend_string;
 }
 pub type size_t = usize;

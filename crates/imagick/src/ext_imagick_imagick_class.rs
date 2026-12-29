@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_string::php_trim;
 use crate::ext_imagick_imagick::imagick_globals;
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
 use crate::ext_imagick_imagick::php_imagick_exception_class_entry;
@@ -1551,12 +1552,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn php_trim(
-        str: *mut zend_string,
-        what: *const ::core::ffi::c_char,
-        what_len: size_t,
-        mode: ::core::ffi::c_int,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

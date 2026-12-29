@@ -1,3 +1,6 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_php_dom::dom_object_get_node;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -93,19 +96,8 @@ extern "C" {
     fn xmlAddNextSibling(cur: xmlNodePtr, elem: xmlNodePtr) -> xmlNodePtr;
     fn xmlNodeSetContent(cur: xmlNodePtr, content: *const xmlChar);
     static mut xmlFree: xmlFreeFunc;
-    fn php_libxml_increment_node_ptr(
-        object: *mut php_libxml_node_object,
-        node: xmlNodePtr,
-        private_data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

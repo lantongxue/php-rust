@@ -9,6 +9,9 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn PHP_MD5Update(ctx: *mut PHP_MD5_CTX, data: *const ::core::ffi::c_void, size: size_t);
+    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
+    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn php_hash_unserialize_spec(
         hash: *mut php_hashcontext_object,
         zv: *const zval,
@@ -29,9 +32,6 @@ extern "C" {
         orig_context: *const ::core::ffi::c_void,
         dest_context: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Update(ctx: *mut PHP_MD5_CTX, data: *const ::core::ffi::c_void, size: size_t);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

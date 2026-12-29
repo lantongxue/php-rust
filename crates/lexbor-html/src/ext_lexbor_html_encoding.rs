@@ -7,30 +7,30 @@
     unused_mut
 )]
 extern "C" {
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_init(
-        array: *mut lexbor_array_obj_t,
-        size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
-    fn lexbor_array_obj_destroy(
-        array: *mut lexbor_array_obj_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lexbor_str_data_ncasecmp(
         first: *const lxb_char_t,
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_array_obj_init(
+        array: *mut lexbor_array_obj_t,
+        size: size_t,
+        struct_size: size_t,
+    ) -> lxb_status_t;
+    fn lexbor_array_obj_destroy(
+        array: *mut lexbor_array_obj_t,
+        self_destroy: bool,
+    ) -> *mut lexbor_array_obj_t;
+    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
+    fn memchr(
+        __s: *const ::core::ffi::c_void,
+        __c: ::core::ffi::c_int,
+        __n: size_t,
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_dl::php_dl;
 use php_c2rust_main::main_fastcgi::fcgi_terminate;
 use php_c2rust_main::main_fastcgi::fcgi_set_allowed_clients;
 use php_c2rust_main::main_sapi::sapi_shutdown;
@@ -100,12 +101,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn php_child_init();
     static mut sapi_globals: sapi_globals_struct;
-    fn php_dl(
-        file: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        return_value: *mut zval,
-        start_now: ::core::ffi::c_int,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

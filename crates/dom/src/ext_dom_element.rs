@@ -1,3 +1,7 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_attr::dom_attr_value_will_change;
 use crate::ext_dom_css_selectors::dom_parent_node_query_selector;
 use crate::ext_dom_css_selectors::dom_parent_node_query_selector_all;
@@ -56,6 +60,11 @@ pub struct php_dom_libxml_ns_mapper {
 }
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
     static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler;
     static php_dom_obj_map_by_class_name: php_dom_obj_map_handler;
     static mut dom_html_collection_class_entry: *mut zend_class_entry;
@@ -334,23 +343,6 @@ extern "C" {
     fn xmlDictOwns(dict: xmlDictPtr, str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlRemoveID(doc: xmlDocPtr, attr: xmlAttrPtr) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn php_libxml_increment_node_ptr(
-        object: *mut php_libxml_node_object,
-        node: xmlNodePtr,
-        private_data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
-    fn php_libxml_set_old_ns(doc: xmlDocPtr, ns: xmlNsPtr);
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -25,6 +25,27 @@ pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
+    fn php_pcre_match_impl(
+        pce: *mut pcre_cache_entry,
+        subject_str: *mut zend_string,
+        return_value: *mut zval,
+        subpats: *mut zval,
+        global: bool,
+        flags: zend_long,
+        start_offset: zend_off_t,
+    );
+    fn pcre_get_compiled_regex_cache_ex(
+        regex: *mut zend_string,
+        locale_aware: bool,
+    ) -> *mut pcre_cache_entry;
+    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    fn php_pcre_create_match_data(
+        _: uint32_t,
+        _: *mut pcre2_code_8,
+    ) -> *mut pcre2_match_data_8;
     fn file_signextend(_: *mut magic_set, _: *mut magic, _: uint64_t) -> uint64_t;
     fn file_separator(_: *mut magic_set) -> ::core::ffi::c_int;
     fn file_push_buffer(_: *mut magic_set) -> *mut file_pushbuf_t;
@@ -177,27 +198,6 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn pcre_get_compiled_regex_cache_ex(
-        regex: *mut zend_string,
-        locale_aware: bool,
-    ) -> *mut pcre_cache_entry;
-    fn php_pcre_match_impl(
-        pce: *mut pcre_cache_entry,
-        subject_str: *mut zend_string,
-        return_value: *mut zval,
-        subpats: *mut zval,
-        global: bool,
-        flags: zend_long,
-        start_offset: zend_off_t,
-    );
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
-    fn php_pcre_create_match_data(
-        _: uint32_t,
-        _: *mut pcre2_code_8,
-    ) -> *mut pcre2_match_data_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

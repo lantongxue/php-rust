@@ -1,6 +1,17 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_list;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_import_node;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_node_ptr;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 use crate::ext_dom_attr::zim_DOMAttr___construct;
 use crate::ext_dom_attr::dom_attr_name_read;
 use crate::ext_dom_attr::dom_attr_specified_read;
@@ -329,6 +340,10 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
     fn zim_DOMElement_getElementsByTagNameNS(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -726,36 +741,7 @@ extern "C" {
     fn xmlDictFree(dict: xmlDictPtr);
     static mut xmlFree: xmlFreeFunc;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
-    fn php_libxml_increment_node_ptr(
-        object: *mut php_libxml_node_object,
-        node: xmlNodePtr,
-        private_data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_node_ptr(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_increment_doc_ref(
-        object: *mut php_libxml_node_object,
-        docp: xmlDocPtr,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_doc_ref(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_import_node(object: *mut zval) -> xmlNodePtr;
-    fn php_libxml_register_export(
-        ce: *const zend_class_entry,
-        export_function: php_libxml_export_node,
-    ) -> *mut zval;
-    fn php_libxml_node_free_list(node: xmlNodePtr);
-    fn php_libxml_node_decrement_resource(object: *mut php_libxml_node_object);
-    fn php_libxml_set_old_ns(doc: xmlDocPtr, ns: xmlNsPtr);
-    fn php_libxml_attr_value(attr: *const xmlAttr, free_0: *mut bool) -> *mut xmlChar;
     static mut zend_ce_exception: *mut zend_class_entry;
-    fn php_dom_xpath_callbacks_ctor(registry: *mut php_dom_xpath_callbacks);
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -8140,7 +8126,6 @@ pub unsafe extern "C" fn php_dom_create_nullable_object(
     }
     return php_dom_create_object(obj, return_value, domobj);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_create_object(
     mut obj: xmlNodePtr,
     mut return_value: *mut zval,

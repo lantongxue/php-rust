@@ -1,3 +1,11 @@
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_clean;
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp_contain;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_nlocmp_right;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp_contain;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 use crate::ext_dom_attr::dom_compare_value;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_namespace_compat::php_dom_ns_is_html_and_document_is_html;
@@ -9,6 +17,21 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
+    fn lexbor_str_data_ncmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_str_data_ncasecmp(
+        first: *const lxb_char_t,
+        sec: *const lxb_char_t,
+        size: size_t,
+    ) -> bool;
+    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn strcmp(
@@ -19,52 +42,8 @@ extern "C" {
     fn trunc(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static mut executor_globals: zend_executor_globals;
-    fn lexbor_str_data_ncasecmp_contain(
-        where_0: *const lxb_char_t,
-        where_size: size_t,
-        what: *const lxb_char_t,
-        what_size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_nlocmp_right(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncmp_contain(
-        where_0: *const lxb_char_t,
-        where_size: size_t,
-        what: *const lxb_char_t,
-        what_size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_dobject_create() -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_init(
-        dobject: *mut lexbor_dobject_t,
-        chunk_size: size_t,
-        struct_size: size_t,
-    ) -> lxb_status_t;
-    fn lexbor_dobject_clean(dobject: *mut lexbor_dobject_t);
-    fn lexbor_dobject_destroy(
-        dobject: *mut lexbor_dobject_t,
-        destroy_self: bool,
-    ) -> *mut lexbor_dobject_t;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
     fn xmlHasProp(node: *const xmlNode, name: *const xmlChar) -> xmlAttrPtr;
-    fn php_libxml_attr_value(attr: *const xmlAttr, free: *mut bool) -> *mut xmlChar;
     static mut xmlFree: xmlFreeFunc;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
 }
 pub type xmlChar = ::core::ffi::c_uchar;
 pub type size_t = usize;

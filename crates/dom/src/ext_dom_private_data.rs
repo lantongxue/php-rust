@@ -1,3 +1,4 @@
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -98,7 +99,6 @@ extern "C" {
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlNewDocFragment(doc: xmlDocPtr) -> xmlNodePtr;
     fn xmlFreeNode(cur: xmlNodePtr);
-    fn php_libxml_set_old_ns(doc: xmlDocPtr, ns: xmlNsPtr);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -349,7 +349,6 @@ pub unsafe extern "C" fn zm_startup_lexbor(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub static mut lexbor_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

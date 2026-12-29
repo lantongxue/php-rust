@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_html::php_next_utf8_char;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -81,12 +82,6 @@ extern "C" {
     ) -> uint8_t;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
-    fn php_next_utf8_char(
-        str: *const ::core::ffi::c_uchar,
-        str_len: size_t,
-        cursor: *mut size_t,
-        status: *mut zend_result,
-    ) -> ::core::ffi::c_uint;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     static mut php_json_serializable_ce: *mut zend_class_entry;

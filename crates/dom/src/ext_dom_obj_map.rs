@@ -1,3 +1,5 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 use crate::ext_dom_dom_iterators::create_notation;
 use crate::ext_dom_dom_iterators::php_dom_libxml_hash_iter;
 use crate::ext_dom_nodelist::dom_nodelist_iter_start_first_child;
@@ -41,12 +43,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn xmlHashSize(table: xmlHashTablePtr) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn php_libxml_attr_value(attr: *const xmlAttr, free: *mut bool) -> *mut xmlChar;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
 use crate::ext_dom_attr::dom_compare_value;
 use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
 use crate::ext_dom_php_dom::dom_object_get_node;
@@ -7,6 +8,10 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_obj_map_get_item_into_zval(
         objmap: *mut dom_nnodemap_object,
@@ -58,15 +63,6 @@ extern "C" {
         name: *const xmlChar,
         nameSpace: *const xmlChar,
     ) -> xmlAttrPtr;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

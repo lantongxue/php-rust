@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_string::php_addslashes;
+use php_c2rust_standard::ext_standard_string::php_strip_tags_ex;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -88,14 +90,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn php_addslashes(str: *mut zend_string) -> *mut zend_string;
-    fn php_strip_tags_ex(
-        rbuf: *mut ::core::ffi::c_char,
-        len: size_t,
-        allow: *const ::core::ffi::c_char,
-        allow_len: size_t,
-        allow_tag_spaces: bool,
-    ) -> size_t;
     fn php_escape_html_entities_ex(
         old: *const ::core::ffi::c_uchar,
         oldlen: size_t,

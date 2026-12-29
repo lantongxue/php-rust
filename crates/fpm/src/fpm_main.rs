@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_info::php_print_info;
 use php_c2rust_main::main_fastcgi::fcgi_init;
 use php_c2rust_main::main_fopen_wrappers::php_fopen_primary_script;
 use php_c2rust_main::main_getopt::php_getopt;
@@ -378,7 +379,6 @@ extern "C" {
     fn php_request_startup() -> zend_result;
     fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
     fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_print_info(flag: ::core::ffi::c_int);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

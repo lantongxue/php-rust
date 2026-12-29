@@ -9,6 +9,73 @@
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 extern "C" {
+    fn lxb_dom_text_interface_destroy(text: *mut lxb_dom_text_t) -> *mut lxb_dom_text_t;
+    fn lxb_dom_text_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_text_t;
+    fn lxb_dom_text_interface_clone(
+        document: *mut lxb_dom_document_t,
+        text: *const lxb_dom_text_t,
+    ) -> *mut lxb_dom_text_t;
+    fn lxb_dom_processing_instruction_interface_destroy(
+        processing_instruction: *mut lxb_dom_processing_instruction_t,
+    ) -> *mut lxb_dom_processing_instruction_t;
+    fn lxb_dom_processing_instruction_interface_clone(
+        document: *mut lxb_dom_document_t,
+        processing_instruction: *const lxb_dom_processing_instruction_t,
+    ) -> *mut lxb_dom_processing_instruction_t;
+    fn lxb_dom_node_interface_clone(
+        document: *mut lxb_dom_document_t,
+        node: *const lxb_dom_node_t,
+        is_attr: bool,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_dom_element_interface_destroy(
+        element: *mut lxb_dom_element_t,
+    ) -> *mut lxb_dom_element_t;
+    fn lxb_dom_element_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_element_t;
+    fn lxb_dom_element_interface_copy(
+        dst: *mut lxb_dom_element_t,
+        src: *const lxb_dom_element_t,
+    ) -> lxb_status_t;
+    fn lxb_dom_document_type_interface_destroy(
+        document_type: *mut lxb_dom_document_type_t,
+    ) -> *mut lxb_dom_document_type_t;
+    fn lxb_dom_document_type_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_document_type_t;
+    fn lxb_dom_document_type_interface_clone(
+        document: *mut lxb_dom_document_t,
+        dtype: *const lxb_dom_document_type_t,
+    ) -> *mut lxb_dom_document_type_t;
+    fn lxb_dom_document_interface_destroy(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_document_t;
+    fn lxb_dom_document_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_document_t;
+    fn lxb_dom_document_interface_clone(
+        document: *mut lxb_dom_document_t,
+        doc: *const lxb_dom_document_t,
+    ) -> *mut lxb_dom_document_t;
+    fn lxb_dom_document_fragment_interface_destroy(
+        document_fragment: *mut lxb_dom_document_fragment_t,
+    ) -> *mut lxb_dom_document_fragment_t;
+    fn lxb_dom_comment_interface_destroy(
+        comment: *mut lxb_dom_comment_t,
+    ) -> *mut lxb_dom_comment_t;
+    fn lxb_dom_comment_interface_create(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_comment_t;
+    fn lxb_dom_comment_interface_clone(
+        document: *mut lxb_dom_document_t,
+        text: *const lxb_dom_comment_t,
+    ) -> *mut lxb_dom_comment_t;
+    fn lxb_dom_cdata_section_interface_destroy(
+        cdata_section: *mut lxb_dom_cdata_section_t,
+    ) -> *mut lxb_dom_cdata_section_t;
+    fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
     fn lxb_html_video_element_interface_destroy(
         video_element: *mut lxb_html_video_element_t,
     ) -> *mut lxb_html_video_element_t;
@@ -447,73 +514,6 @@ extern "C" {
     fn lxb_html_anchor_element_interface_create(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_anchor_element_t;
-    fn lxb_dom_node_interface_clone(
-        document: *mut lxb_dom_document_t,
-        node: *const lxb_dom_node_t,
-        is_attr: bool,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_dom_document_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_interface_clone(
-        document: *mut lxb_dom_document_t,
-        doc: *const lxb_dom_document_t,
-    ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_interface_destroy(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_text_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_text_t;
-    fn lxb_dom_text_interface_clone(
-        document: *mut lxb_dom_document_t,
-        text: *const lxb_dom_text_t,
-    ) -> *mut lxb_dom_text_t;
-    fn lxb_dom_text_interface_destroy(text: *mut lxb_dom_text_t) -> *mut lxb_dom_text_t;
-    fn lxb_dom_cdata_section_interface_destroy(
-        cdata_section: *mut lxb_dom_cdata_section_t,
-    ) -> *mut lxb_dom_cdata_section_t;
-    fn lxb_dom_comment_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_comment_interface_clone(
-        document: *mut lxb_dom_document_t,
-        text: *const lxb_dom_comment_t,
-    ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_comment_interface_destroy(
-        comment: *mut lxb_dom_comment_t,
-    ) -> *mut lxb_dom_comment_t;
-    fn lxb_dom_document_fragment_interface_destroy(
-        document_fragment: *mut lxb_dom_document_fragment_t,
-    ) -> *mut lxb_dom_document_fragment_t;
-    fn lxb_dom_document_type_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_document_type_interface_clone(
-        document: *mut lxb_dom_document_t,
-        dtype: *const lxb_dom_document_type_t,
-    ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_document_type_interface_destroy(
-        document_type: *mut lxb_dom_document_type_t,
-    ) -> *mut lxb_dom_document_type_t;
-    fn lxb_dom_element_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_element_interface_destroy(
-        element: *mut lxb_dom_element_t,
-    ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_element_interface_copy(
-        dst: *mut lxb_dom_element_t,
-        src: *const lxb_dom_element_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_processing_instruction_interface_clone(
-        document: *mut lxb_dom_document_t,
-        processing_instruction: *const lxb_dom_processing_instruction_t,
-    ) -> *mut lxb_dom_processing_instruction_t;
-    fn lxb_dom_processing_instruction_interface_destroy(
-        processing_instruction: *mut lxb_dom_processing_instruction_t,
-    ) -> *mut lxb_dom_processing_instruction_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use crate::ext_event_classes_base::zim_EventBase___construct;
 use crate::ext_event_classes_base::zim_EventBase___sleep;
 use crate::ext_event_classes_base::zim_EventBase___wakeup;
@@ -402,7 +403,6 @@ extern "C" {
         settings: *const OPENSSL_INIT_SETTINGS,
     ) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
-    static mut spl_ce_RuntimeException: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

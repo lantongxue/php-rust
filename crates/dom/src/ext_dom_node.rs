@@ -1,6 +1,8 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use crate::ext_dom_php_dom::php_dom_create_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
 use crate::ext_dom_attr::dom_attr_value_will_change;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -56,6 +58,7 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_create_obj_map(
         basenode: *mut dom_object,
         intern: *mut dom_object,
@@ -292,13 +295,7 @@ extern "C" {
         prefix: *const xmlChar,
         ns_uri: *const xmlChar,
     ) -> ::core::ffi::c_int;
-    fn php_libxml_node_free_resource(node: xmlNodePtr);
     static mut dom_node_class_entry: *mut zend_class_entry;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,
@@ -306,7 +303,6 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

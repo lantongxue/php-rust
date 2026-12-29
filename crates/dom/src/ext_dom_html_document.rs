@@ -1,3 +1,8 @@
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_get_stream_context;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_pretend_ctx_error_ex;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_uses_internal_errors;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
 use php_c2rust_main::main_streams::_php_stream_tell;
 use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
 use crate::ext_dom_document::php_dom_adopt_node;
@@ -40,6 +45,64 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElement;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElement;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElement;
 extern "C" {
+    fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
+    fn lxb_html_encoding_init(em: *mut lxb_html_encoding_t) -> lxb_status_t;
+    fn lxb_html_encoding_determine(
+        em: *mut lxb_html_encoding_t,
+        data: *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_html_encoding_destroy(
+        em: *mut lxb_html_encoding_t,
+        self_destroy: bool,
+    ) -> *mut lxb_html_encoding_t;
+    fn lxb_html_document_parse_chunk_end(
+        document: *mut lxb_html_document_t,
+    ) -> lxb_status_t;
+    fn lxb_html_document_parse_chunk_begin(
+        document: *mut lxb_html_document_t,
+    ) -> lxb_status_t;
+    fn lxb_html_document_parse_chunk(
+        document: *mut lxb_html_document_t,
+        html: *const lxb_char_t,
+        size: size_t,
+    ) -> lxb_status_t;
+    fn lxb_html_document_create() -> *mut lxb_html_document_t;
+    fn lxb_encoding_data_by_pre_name(
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_encoding_data_t;
+    fn lxb_encoding_data_by_name(
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_encoding_data_t;
+    fn lxb_html_document_destroy(
+        document: *mut lxb_html_document_t,
+    ) -> *mut lxb_html_document_t;
+    fn lxb_encoding_encode_utf_8_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_iso_2022_jp_eof(
+        ctx: *mut lxb_encoding_encode_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_utf_8_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_utf_8(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -215,22 +278,6 @@ extern "C" {
     fn xmlFreeNode(cur: xmlNodePtr);
     static mut xmlFree: xmlFreeFunc;
     fn xmlPathToURI(path: *const xmlChar) -> *mut xmlChar;
-    fn php_libxml_node_free_resource(node: xmlNodePtr);
-    fn php_libxml_pretend_ctx_error_ex(
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        column: ::core::ffi::c_int,
-        msg: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_libxml_ctx_error(
-        ctx: *mut ::core::ffi::c_void,
-        msg: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_libxml_get_stream_context() -> *mut php_stream_context;
-    fn php_libxml_uses_internal_errors() -> bool;
-    fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn zend_throw_exception_ex(
@@ -240,63 +287,6 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
-    fn lxb_html_encoding_init(em: *mut lxb_html_encoding_t) -> lxb_status_t;
-    fn lxb_html_encoding_destroy(
-        em: *mut lxb_html_encoding_t,
-        self_destroy: bool,
-    ) -> *mut lxb_html_encoding_t;
-    fn lxb_html_encoding_determine(
-        em: *mut lxb_html_encoding_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_2022_jp_eof(
-        ctx: *mut lxb_encoding_encode_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_utf_8_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_decode_utf_8(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_utf_8_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_data_by_pre_name(
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_encoding_data_t;
-    fn lxb_encoding_data_by_name(
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_encoding_data_t;
-    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn lxb_html_document_create() -> *mut lxb_html_document_t;
-    fn lxb_html_document_destroy(
-        document: *mut lxb_html_document_t,
-    ) -> *mut lxb_html_document_t;
-    fn lxb_html_document_parse_chunk_begin(
-        document: *mut lxb_html_document_t,
-    ) -> lxb_status_t;
-    fn lxb_html_document_parse_chunk(
-        document: *mut lxb_html_document_t,
-        html: *const lxb_char_t,
-        size: size_t,
-    ) -> lxb_status_t;
-    fn lxb_html_document_parse_chunk_end(
-        document: *mut lxb_html_document_t,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

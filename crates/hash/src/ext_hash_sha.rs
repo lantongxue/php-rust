@@ -10,6 +10,9 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
+    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
+    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
+    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     fn php_hash_unserialize(
         context: *mut php_hashcontext_object,
         magic: zend_long,
@@ -31,9 +34,6 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
-    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
-    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
-    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn SHA256_Transform_shani(state: *mut uint32_t, block: *const uint8_t);
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]

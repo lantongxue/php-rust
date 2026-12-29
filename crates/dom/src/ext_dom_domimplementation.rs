@@ -1,3 +1,5 @@
+use crate::ext_dom_php_dom::php_dom_create_object;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
 use crate::ext_dom_document::php_dom_adopt_node;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_php_dom::dom_html_document_class_entry;
@@ -91,15 +93,6 @@ extern "C" {
     static mut xmlFree: xmlFreeFunc;
     fn xmlParseURI(str: *const ::core::ffi::c_char) -> xmlURIPtr;
     fn xmlFreeURI(uri: xmlURIPtr);
-    fn php_libxml_increment_doc_ref(
-        object: *mut php_libxml_node_object,
-        docp: xmlDocPtr,
-    ) -> ::core::ffi::c_uint;
-    fn php_dom_create_object(
-        obj: xmlNodePtr,
-        return_value: *mut zval,
-        domobj: *mut dom_object,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

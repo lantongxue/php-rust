@@ -1,3 +1,7 @@
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_node_ptr_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_infra::ascii_whitespace;
 use crate::ext_dom_php_dom::dom_set_attribute_value;
@@ -194,14 +198,6 @@ extern "C" {
         nameSpace: *const xmlChar,
     ) -> xmlAttrPtr;
     static mut xmlFree: xmlFreeFunc;
-    fn php_libxml_decrement_node_ptr_ref(
-        ptr: *mut php_libxml_node_ptr,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_decrement_doc_ref(
-        object: *mut php_libxml_node_object,
-    ) -> ::core::ffi::c_uint;
-    fn php_libxml_node_free_resource(node: xmlNodePtr);
-    fn php_libxml_attr_value(attr: *const xmlAttr, free_0: *mut bool) -> *mut xmlChar;
     static mut zend_ce_type_error: *mut zend_class_entry;
     fn zend_create_internal_iterator_zval(
         return_value: *mut zval,

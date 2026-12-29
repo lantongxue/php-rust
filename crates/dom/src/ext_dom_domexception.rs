@@ -1,11 +1,8 @@
+use php_c2rust_libxml::ext_libxml_libxml::php_libxml_issue_error;
 use crate::ext_dom_php_dom::dom_domexception_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn php_libxml_issue_error(
-        level: ::core::ffi::c_int,
-        msg: *const ::core::ffi::c_char,
-    );
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,

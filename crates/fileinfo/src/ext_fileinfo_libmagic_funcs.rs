@@ -10,6 +10,19 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _pcre_cache_entry = php_zend_layout::PcreCacheEntry;
 extern "C" {
+    fn php_pcre_replace_impl(
+        pce: *mut pcre_cache_entry,
+        subject_str: *mut zend_string,
+        subject: *const ::core::ffi::c_char,
+        subject_len: size_t,
+        replace_str: *mut zend_string,
+        limit: size_t,
+        replace_count: *mut size_t,
+    ) -> *mut zend_string;
+    fn pcre_get_compiled_regex_cache_ex(
+        regex: *mut zend_string,
+        locale_aware: bool,
+    ) -> *mut pcre_cache_entry;
     fn file_trycdf(_: *mut magic_set, _: *const buffer) -> ::core::ffi::c_int;
     fn file_softmagic(
         _: *mut magic_set,
@@ -137,19 +150,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn pcre_get_compiled_regex_cache_ex(
-        regex: *mut zend_string,
-        locale_aware: bool,
-    ) -> *mut pcre_cache_entry;
-    fn php_pcre_replace_impl(
-        pce: *mut pcre_cache_entry,
-        subject_str: *mut zend_string,
-        subject: *const ::core::ffi::c_char,
-        subject_len: size_t,
-        replace_str: *mut zend_string,
-        limit: size_t,
-        replace_count: *mut size_t,
-    ) -> *mut zend_string;
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

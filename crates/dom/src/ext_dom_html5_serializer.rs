@@ -4,6 +4,11 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
+    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
+    fn php_dom_ns_is_fast(
+        nodep: *const xmlNode,
+        magic_token: *const php_dom_ns_magic_token,
+    ) -> bool;
     static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_xlink_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_svg_magic_token: *const php_dom_ns_magic_token;
@@ -24,11 +29,6 @@ extern "C" {
     ) -> ::core::ffi::c_ulong;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

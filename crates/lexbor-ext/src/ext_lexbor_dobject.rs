@@ -1,28 +1,25 @@
+use crate::ext_lexbor_array::lexbor_array_create;
+use crate::ext_lexbor_array::lexbor_array_init;
+use crate::ext_lexbor_array::lexbor_array_clean;
+use crate::ext_lexbor_array::lexbor_array_destroy;
 use crate::ext_lexbor_mem::lexbor_mem_create;
 use crate::ext_lexbor_mem::lexbor_mem_init;
 use crate::ext_lexbor_mem::lexbor_mem_clean;
 use crate::ext_lexbor_mem::lexbor_mem_destroy;
 use crate::ext_lexbor_mem::lexbor_mem_alloc;
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_create() -> *mut lexbor_array_t;
-    fn lexbor_array_init(array: *mut lexbor_array_t, size: size_t) -> lxb_status_t;
-    fn lexbor_array_clean(array: *mut lexbor_array_t);
-    fn lexbor_array_destroy(
-        array: *mut lexbor_array_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_array_t;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_array_push(
         array: *mut lexbor_array_t,
         value: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
     fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
+    fn memset(
+        __s: *mut ::core::ffi::c_void,
+        __c: ::core::ffi::c_int,
+        __n: size_t,
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -86,14 +83,12 @@ unsafe fn lexbor_dobject_cache_length(
 ) -> size_t {
     return lexbor_array_length((*dobject).cache);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_create() -> *mut lexbor_dobject_t {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lexbor_dobject_t>() as size_t,
     ) as *mut lexbor_dobject_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_init(
     mut dobject: *mut lexbor_dobject_t,
     mut chunk_size: size_t,
@@ -123,7 +118,6 @@ pub unsafe extern "C" fn lexbor_dobject_init(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t) {
     if php_zend_type_core::ptr_is_present(dobject.is_null()) {
         (*dobject).allocated = 0 as ::core::ffi::c_ulong as size_t;
@@ -131,7 +125,6 @@ pub unsafe extern "C" fn lexbor_dobject_clean(mut dobject: *mut lexbor_dobject_t
         lexbor_array_clean((*dobject).cache);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_dobject_destroy(
     mut dobject: *mut lexbor_dobject_t,
     mut destroy_self: bool,

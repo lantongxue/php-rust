@@ -8,6 +8,25 @@ pub type pcre2_real_match_data_8 = php_zend_layout::Pcre2RealMatchData8;
 pub type pcre2_real_match_context_8 = php_zend_layout::Pcre2RealMatchContext8;
 pub type pcre2_real_code_8 = php_zend_layout::Pcre2RealCode8;
 extern "C" {
+    fn pcre_get_compiled_regex(
+        regex: *mut zend_string,
+        capture_count: *mut uint32_t,
+    ) -> *mut pcre2_code_8;
+    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
+    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
+    fn php_pcre_create_match_data(
+        _: uint32_t,
+        _: *mut pcre2_code_8,
+    ) -> *mut pcre2_match_data_8;
+    fn php_uri_struct_free(uri: *mut php_uri);
+    fn php_uri_parse_to_struct(
+        uri_parser: *const php_uri_parser,
+        uri_str: *const ::core::ffi::c_char,
+        uri_str_len: size_t,
+        read_mode: php_uri_component_read_mode,
+        silent: bool,
+    ) -> *mut php_uri;
+    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -111,25 +130,6 @@ extern "C" {
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
     ) -> ::core::ffi::c_int;
-    fn pcre_get_compiled_regex(
-        regex: *mut zend_string,
-        capture_count: *mut uint32_t,
-    ) -> *mut pcre2_code_8;
-    fn php_pcre_mctx() -> *mut pcre2_match_context_8;
-    fn php_pcre_create_match_data(
-        _: uint32_t,
-        _: *mut pcre2_code_8,
-    ) -> *mut pcre2_match_data_8;
-    fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_struct_free(uri: *mut php_uri);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
