@@ -887,7 +887,7 @@ unsafe fn function_stack_entry_dtor(mut elem: *mut ::core::ffi::c_void) {
         (*e).profile.call_list = ::core::ptr::null_mut::<xdebug_llist>();
     }
 }
-pub unsafe extern "C" fn xdebug_include_or_eval_handler(
+pub unsafe fn xdebug_include_or_eval_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut opline: *const zend_op = (*execute_data).opline;

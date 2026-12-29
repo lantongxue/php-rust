@@ -21644,7 +21644,7 @@ pub struct NominalHandlers {
 /// pointers instead of the c_void handler field used by
 /// every other TU, so its op/execute_data get VM nominal
 /// forms with identical layout.
-pub type NominalVmOpcodeHandler = OptExternFn2<*mut NominalVmExecuteData, *const NominalVmOp, *const NominalVmOp>;
+pub type NominalVmOpcodeHandler = OptRustFn2<*mut NominalVmExecuteData, *const NominalVmOp, *const NominalVmOp>;
 /// zend_op, VM nominal form (fn-pointer handler).
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -21959,7 +21959,7 @@ pub type ZendStreamCloserT = OptRustFn1<*mut core::ffi::c_void, ()>;
 pub type LxbHtmlTokenizerTokenF<LxbHtmlTokenizerT, LxbHtmlTokenT> = OptExternFn3<*mut LxbHtmlTokenizerT, *mut LxbHtmlTokenT, *mut core::ffi::c_void, *mut LxbHtmlTokenT>;
 pub type LxbHtmlTokenizerStateF<LxbHtmlTokenizerT, LxbCharT> = OptExternFn3<*mut LxbHtmlTokenizerT, *const LxbCharT, *const LxbCharT, *const LxbCharT>;
 pub type XdebugLlistDtor = OptRustFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
-pub type UserOpcodeHandlerT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, core::ffi::c_int>;
+pub type UserOpcodeHandlerT<ZendExecuteData> = OptRustFn1<*mut ZendExecuteData, core::ffi::c_int>;
 pub type XdebugHashDtorT = OptRustFn1<*mut core::ffi::c_void, ()>;
 pub type XdebugHashApplySorterT = OptRustFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
 pub type XdebugVectorDtor = OptRustFn1<*mut core::ffi::c_void, ()>;

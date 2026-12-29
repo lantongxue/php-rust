@@ -1528,7 +1528,7 @@ pub unsafe fn xdebug_set_opcode_handler(
     );
     zend_set_user_opcode_handler(opcode as uint8_t, handler);
 }
-unsafe extern "C" fn xdebug_opcode_multi_handler(
+unsafe fn xdebug_opcode_multi_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut cur_opcode: *const zend_op = (*execute_data).opline;

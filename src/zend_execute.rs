@@ -636,7 +636,7 @@ pub type _zend_op = php_zend_layout::NominalVmOp;
 pub type znode_op = _znode_op;
 pub type _znode_op = php_zend_layout::ZnodeOp;
 pub type zend_vm_opcode_handler_t =
-    php_zend_layout::OptExternFn2<*mut _zend_execute_data, *const _zend_op, *const _zend_op>;
+    php_zend_layout::OptRustFn2<*mut _zend_execute_data, *const _zend_op, *const _zend_op>;
 pub type _zend_module_dep = php_zend_layout::ZendModuleDep;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type zend_ini_entry_def = _zend_ini_entry_def;
@@ -871,7 +871,7 @@ pub type zend_strtod_bigint = _zend_strtod_bigint;
 pub type _zend_strtod_state = php_zend_layout::ZendStrtodState<zend_strtod_bigint>;
 pub type zend_strtod_state = _zend_strtod_state;
 pub type zend_vm_opcode_handler_func_t =
-    php_zend_layout::OptExternFn2<*mut _zend_execute_data, *const _zend_op, *const _zend_op>;
+    php_zend_layout::OptRustFn2<*mut _zend_execute_data, *const _zend_op, *const _zend_op>;
 pub type zend_frameless_function_0 = php_zend_layout::OptExternFn1<*mut zval, ()>;
 pub type zend_frameless_function_1 = php_zend_layout::OptExternFn2<*mut zval, *mut zval, ()>;
 pub type zend_frameless_function_2 =
@@ -12139,7 +12139,7 @@ pub unsafe extern "C" fn zend_free_extra_named_params(mut extra_named_params: *m
 #[no_mangle]
 pub static mut zend_touch_vm_stack_data: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()> = None;
 #[no_mangle]
-pub unsafe extern "C" fn zend_set_user_opcode_handler(
+pub unsafe fn zend_set_user_opcode_handler(
     mut opcode: zend_uchar,
     mut handler: user_opcode_handler_t,
 ) -> zend_result {
@@ -13177,7 +13177,7 @@ unsafe fn zend_undefined_function_helper_SPEC(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_OP_SPEC_HANDLER(
+unsafe fn ZEND_ASSIGN_STATIC_PROP_OP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13306,7 +13306,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_OP_SPEC_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_STATIC_PROP_SPEC_HANDLER(
+unsafe fn ZEND_PRE_INC_STATIC_PROP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13370,7 +13370,7 @@ unsafe extern "C" fn ZEND_PRE_INC_STATIC_PROP_SPEC_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_STATIC_PROP_SPEC_HANDLER(
+unsafe fn ZEND_POST_INC_STATIC_PROP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13537,25 +13537,25 @@ unsafe fn zend_fetch_static_prop_helper_SPEC(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_R_SPEC_HANDLER(
+unsafe fn ZEND_FETCH_STATIC_PROP_R_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 0 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_W_SPEC_HANDLER(
+unsafe fn ZEND_FETCH_STATIC_PROP_W_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_RW_SPEC_HANDLER(
+unsafe fn ZEND_FETCH_STATIC_PROP_RW_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 2 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_FUNC_ARG_SPEC_HANDLER(
+unsafe fn ZEND_FETCH_STATIC_PROP_FUNC_ARG_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13566,13 +13566,13 @@ unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_FUNC_ARG_SPEC_HANDLER(
         return ZEND_FETCH_STATIC_PROP_R_SPEC_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_UNSET_SPEC_HANDLER(
+unsafe fn ZEND_FETCH_STATIC_PROP_UNSET_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
     return zend_fetch_static_prop_helper_SPEC(execute_data, opline, 5 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn ZEND_FETCH_STATIC_PROP_IS_SPEC_HANDLER(
+unsafe fn ZEND_FETCH_STATIC_PROP_IS_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13637,7 +13637,7 @@ unsafe fn zend_use_undef_in_read_context_helper_SPEC(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13708,7 +13708,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13783,7 +13783,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13858,7 +13858,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -13928,7 +13928,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_REF_SPEC_HANDLER(
+unsafe fn ZEND_ASSIGN_STATIC_PROP_REF_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14314,7 +14314,7 @@ unsafe fn zend_leave_helper_SPEC(
         return ZEND_VM_ENTER_BIT as *const zend_op;
     };
 }
-unsafe extern "C" fn ZEND_JMP_SPEC_HANDLER(
+unsafe fn ZEND_JMP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14335,7 +14335,7 @@ unsafe extern "C" fn ZEND_JMP_SPEC_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_ICALL_SPEC_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_DO_ICALL_SPEC_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14393,7 +14393,7 @@ unsafe extern "C" fn ZEND_DO_ICALL_SPEC_RETVAL_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER(
+unsafe fn ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14451,7 +14451,7 @@ unsafe extern "C" fn ZEND_DO_ICALL_SPEC_RETVAL_USED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_ICALL_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_DO_ICALL_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14518,7 +14518,7 @@ unsafe extern "C" fn ZEND_DO_ICALL_SPEC_OBSERVER_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_DO_UCALL_SPEC_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14539,7 +14539,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_UNUSED_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return crate::zend_type_core::vm_set_enter_bit(opline as uintptr_t) as *mut zend_op;
 }
-unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
+unsafe fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14562,7 +14562,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_RETVAL_USED_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return crate::zend_type_core::vm_set_enter_bit(opline as uintptr_t) as *mut zend_op;
 }
-unsafe extern "C" fn ZEND_DO_UCALL_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_DO_UCALL_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14589,7 +14589,7 @@ unsafe extern "C" fn ZEND_DO_UCALL_SPEC_OBSERVER_HANDLER(
     zend_observer_fcall_begin_specialized(execute_data, crate::zend_type_core::c_bool_is_true(false_0));
     return crate::zend_type_core::vm_set_enter_bit(opline as uintptr_t) as *mut zend_op;
 }
-unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14709,7 +14709,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_USED_HANDLER(
+unsafe fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14832,7 +14832,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_RETVAL_USED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_DO_FCALL_BY_NAME_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -14969,7 +14969,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_BY_NAME_SPEC_OBSERVER_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -15124,7 +15124,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
+unsafe fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -15282,7 +15282,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_RETVAL_USED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -15455,7 +15455,7 @@ unsafe extern "C" fn ZEND_DO_FCALL_SPEC_OBSERVER_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
+unsafe fn ZEND_GENERATOR_CREATE_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -15713,7 +15713,7 @@ unsafe fn zend_cannot_pass_by_ref_helper_SPEC(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
+unsafe fn ZEND_SEND_UNPACK_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -16818,7 +16818,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
+unsafe fn ZEND_SEND_ARRAY_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -17423,7 +17423,7 @@ unsafe fn zend_verify_recv_arg_type_helper_SPEC(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_RECV_NOTYPE_SPEC_HANDLER(
+unsafe fn ZEND_RECV_NOTYPE_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -17510,7 +17510,7 @@ unsafe fn zend_case_helper_SPEC(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -17839,7 +17839,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_UNPACK_SPEC_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_STATIC_PROP_SPEC_HANDLER(
+unsafe fn ZEND_UNSET_STATIC_PROP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18222,7 +18222,7 @@ unsafe fn zend_fe_fetch_object_helper_SPEC(
         }
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_STATIC_PROP_SPEC_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_STATIC_PROP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18299,7 +18299,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_STATIC_PROP_SPEC_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_BEGIN_SILENCE_SPEC_HANDLER(
+unsafe fn ZEND_BEGIN_SILENCE_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18437,7 +18437,7 @@ unsafe extern "C" fn ZEND_BEGIN_SILENCE_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_EXT_STMT_SPEC_HANDLER(
+unsafe fn ZEND_EXT_STMT_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18462,7 +18462,7 @@ unsafe extern "C" fn ZEND_EXT_STMT_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_EXT_FCALL_BEGIN_SPEC_HANDLER(
+unsafe fn ZEND_EXT_FCALL_BEGIN_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18487,7 +18487,7 @@ unsafe extern "C" fn ZEND_EXT_FCALL_BEGIN_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_EXT_FCALL_END_SPEC_HANDLER(
+unsafe fn ZEND_EXT_FCALL_END_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18512,7 +18512,7 @@ unsafe extern "C" fn ZEND_EXT_FCALL_END_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DECLARE_ANON_CLASS_SPEC_HANDLER(
+unsafe fn ZEND_DECLARE_ANON_CLASS_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18564,7 +18564,7 @@ unsafe extern "C" fn ZEND_DECLARE_ANON_CLASS_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DECLARE_FUNCTION_SPEC_HANDLER(
+unsafe fn ZEND_DECLARE_FUNCTION_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18584,7 +18584,7 @@ unsafe extern "C" fn ZEND_DECLARE_FUNCTION_SPEC_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_TICKS_SPEC_HANDLER(
+unsafe fn ZEND_TICKS_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18610,7 +18610,7 @@ unsafe extern "C" fn ZEND_TICKS_SPEC_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_EXT_NOP_SPEC_HANDLER(
+unsafe fn ZEND_EXT_NOP_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18756,7 +18756,7 @@ unsafe fn zend_dispatch_try_catch_finally_helper_SPEC(
         return zend_leave_helper_SPEC(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_HANDLE_EXCEPTION_SPEC_HANDLER(
+unsafe fn ZEND_HANDLE_EXCEPTION_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18824,7 +18824,7 @@ unsafe extern "C" fn ZEND_HANDLE_EXCEPTION_SPEC_HANDLER(
         throw_op_num,
     );
 }
-unsafe extern "C" fn ZEND_USER_OPCODE_SPEC_HANDLER(
+unsafe fn ZEND_USER_OPCODE_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18907,7 +18907,7 @@ unsafe fn zend_yield_in_closed_generator_helper_SPEC(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_DISCARD_EXCEPTION_SPEC_HANDLER(
+unsafe fn ZEND_DISCARD_EXCEPTION_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18944,7 +18944,7 @@ unsafe extern "C" fn ZEND_DISCARD_EXCEPTION_SPEC_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CALL_SPEC_HANDLER(
+unsafe fn ZEND_FAST_CALL_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -18971,7 +18971,7 @@ unsafe extern "C" fn ZEND_FAST_CALL_SPEC_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_RET_SPEC_HANDLER(
+unsafe fn ZEND_FAST_RET_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19006,7 +19006,7 @@ unsafe extern "C" fn ZEND_FAST_RET_SPEC_HANDLER(
         current_op_num,
     );
 }
-unsafe extern "C" fn ZEND_ASSERT_CHECK_SPEC_HANDLER(
+unsafe fn ZEND_ASSERT_CHECK_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19040,7 +19040,7 @@ unsafe extern "C" fn ZEND_ASSERT_CHECK_SPEC_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
+unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19267,7 +19267,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_HANDLER(
     opline = opline.offset(1);
     return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
 }
-unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19506,7 +19506,7 @@ unsafe extern "C" fn ZEND_CALL_TRAMPOLINE_SPEC_OBSERVER_HANDLER(
     opline = opline.offset(1);
     return (opline as uintptr_t | ZEND_VM_ENTER_BIT) as *mut zend_op;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_2_SPEC_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_2_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19581,7 +19581,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_2_SPEC_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_2_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_2_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19691,7 +19691,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_2_SPEC_OBSERVER_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_3_SPEC_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_3_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19796,7 +19796,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_3_SPEC_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_3_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_3_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19936,7 +19936,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_3_SPEC_OBSERVER_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_JMP_FORWARD_SPEC_HANDLER(
+unsafe fn ZEND_JMP_FORWARD_SPEC_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -19988,7 +19988,7 @@ unsafe fn zend_interrupt_helper_SPEC(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_FCALL_BY_NAME_SPEC_CONST_HANDLER(
+unsafe fn ZEND_INIT_FCALL_BY_NAME_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20045,7 +20045,7 @@ unsafe extern "C" fn ZEND_INIT_FCALL_BY_NAME_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
+unsafe fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20137,7 +20137,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_NS_FCALL_BY_NAME_SPEC_CONST_HANDLER(
+unsafe fn ZEND_INIT_NS_FCALL_BY_NAME_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20201,7 +20201,7 @@ unsafe extern "C" fn ZEND_INIT_NS_FCALL_BY_NAME_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_FCALL_SPEC_CONST_HANDLER(
+unsafe fn ZEND_INIT_FCALL_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20251,7 +20251,7 @@ unsafe extern "C" fn ZEND_INIT_FCALL_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_FCALL_OFFSET_SPEC_CONST_HANDLER(
+unsafe fn ZEND_INIT_FCALL_OFFSET_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20292,7 +20292,7 @@ unsafe extern "C" fn ZEND_INIT_FCALL_OFFSET_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_RECV_INIT_SPEC_CONST_HANDLER(
+unsafe fn ZEND_RECV_INIT_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20401,7 +20401,7 @@ unsafe extern "C" fn ZEND_RECV_INIT_SPEC_CONST_HANDLER(
     opline = opline;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20496,7 +20496,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_RECV_SPEC_UNUSED_HANDLER(
+unsafe fn ZEND_RECV_SPEC_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20519,7 +20519,7 @@ unsafe extern "C" fn ZEND_RECV_SPEC_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
+unsafe fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20746,7 +20746,7 @@ unsafe extern "C" fn ZEND_RECV_VARIADIC_SPEC_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_1_SPEC_UNUSED_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_1_SPEC_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20795,7 +20795,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_1_SPEC_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_1_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_1_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20879,7 +20879,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_1_SPEC_OBSERVER_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
+unsafe fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20971,7 +20971,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BW_NOT_SPEC_CONST_HANDLER(
+unsafe fn ZEND_BW_NOT_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -20989,7 +20989,7 @@ unsafe extern "C" fn ZEND_BW_NOT_SPEC_CONST_HANDLER(
     }
     return zend_bw_not_helper_SPEC(execute_data, opline, op1);
 }
-unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_CONST_HANDLER(
+unsafe fn ZEND_BOOL_NOT_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21039,7 +21039,7 @@ unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ECHO_SPEC_CONST_HANDLER(
+unsafe fn ZEND_ECHO_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21074,7 +21074,7 @@ unsafe extern "C" fn ZEND_ECHO_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPZ_SPEC_CONST_HANDLER(
+unsafe fn ZEND_JMPZ_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21142,7 +21142,7 @@ unsafe extern "C" fn ZEND_JMPZ_SPEC_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPNZ_SPEC_CONST_HANDLER(
+unsafe fn ZEND_JMPNZ_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21210,7 +21210,7 @@ unsafe extern "C" fn ZEND_JMPNZ_SPEC_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPZ_EX_SPEC_CONST_HANDLER(
+unsafe fn ZEND_JMPZ_EX_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21295,7 +21295,7 @@ unsafe extern "C" fn ZEND_JMPZ_EX_SPEC_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPNZ_EX_SPEC_CONST_HANDLER(
+unsafe fn ZEND_JMPNZ_EX_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21380,7 +21380,7 @@ unsafe extern "C" fn ZEND_JMPNZ_EX_SPEC_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
+unsafe fn ZEND_RETURN_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21578,7 +21578,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CONST_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -21794,7 +21794,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_OBSERVER_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
+unsafe fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -22196,7 +22196,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CONST_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -22640,7 +22640,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_OBSERVER_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
+unsafe fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -22790,7 +22790,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
     zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -22949,7 +22949,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
     zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_THROW_SPEC_CONST_HANDLER(
+unsafe fn ZEND_THROW_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -23008,7 +23008,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_CONST_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CATCH_SPEC_CONST_HANDLER(
+unsafe fn ZEND_CATCH_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -23115,7 +23115,7 @@ unsafe extern "C" fn ZEND_CATCH_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_USER_SPEC_CONST_HANDLER(
+unsafe fn ZEND_SEND_USER_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -23229,7 +23229,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_SPEC_CONST_HANDLER(
+unsafe fn ZEND_BOOL_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -23279,7 +23279,7 @@ unsafe extern "C" fn ZEND_BOOL_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CLONE_SPEC_CONST_HANDLER(
+unsafe fn ZEND_CLONE_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -23392,7 +23392,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CAST_SPEC_CONST_HANDLER(
+unsafe fn ZEND_CAST_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -23467,7 +23467,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
+unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -23826,7 +23826,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -24218,7 +24218,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_OBSERVER_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_CONST_HANDLER(
+unsafe fn ZEND_FE_RESET_R_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -24386,7 +24386,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CONST_HANDLER(
+unsafe fn ZEND_FE_RESET_RW_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -24881,7 +24881,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_JMP_SET_SPEC_CONST_HANDLER(
+unsafe fn ZEND_JMP_SET_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25036,7 +25036,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
+unsafe fn ZEND_COALESCE_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25264,7 +25264,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CONST_HANDLER(
+unsafe fn ZEND_JMP_NULL_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25326,7 +25326,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CONST_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25488,7 +25488,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DECLARE_CLASS_SPEC_CONST_HANDLER(
+unsafe fn ZEND_DECLARE_CLASS_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25510,7 +25510,7 @@ unsafe extern "C" fn ZEND_DECLARE_CLASS_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_DECLARE_LAMBDA_FUNCTION_SPEC_CONST_HANDLER(
+unsafe fn ZEND_DECLARE_LAMBDA_FUNCTION_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25550,7 +25550,7 @@ unsafe extern "C" fn ZEND_DECLARE_LAMBDA_FUNCTION_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
+unsafe fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25745,7 +25745,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_STRLEN_SPEC_CONST_HANDLER(
+unsafe fn ZEND_STRLEN_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -25867,7 +25867,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
+unsafe fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26027,7 +26027,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_DEFINED_SPEC_CONST_HANDLER(
+unsafe fn ZEND_DEFINED_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26143,7 +26143,7 @@ unsafe extern "C" fn ZEND_DEFINED_SPEC_CONST_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_JMP_FRAMELESS_SPEC_CONST_HANDLER(
+unsafe fn ZEND_JMP_FRAMELESS_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26182,7 +26182,7 @@ unsafe extern "C" fn ZEND_JMP_FRAMELESS_SPEC_CONST_HANDLER(
         }
     }
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_LONG_SPEC_CONST_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_LONG_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26197,7 +26197,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_LONG_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_DOUBLE_SPEC_CONST_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_DOUBLE_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26212,7 +26212,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_DOUBLE_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_NOREF_SPEC_CONST_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_NOREF_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26230,7 +26230,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_NOREF_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_SIMPLE_SPEC_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAL_SIMPLE_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26249,7 +26249,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SIMPLE_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_EX_SIMPLE_SPEC_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAL_EX_SIMPLE_SPEC_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26278,7 +26278,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SIMPLE_SPEC_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_ADD_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26351,7 +26351,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_CONST_HANDLER(
     }
     return zend_add_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SUB_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SUB_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26424,7 +26424,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_CONST_HANDLER(
     }
     return zend_sub_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26510,7 +26510,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_CONST_CONST_HANDLER(
     }
     return zend_mul_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_DIV_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26532,7 +26532,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_MOD_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_MOD_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26573,7 +26573,7 @@ unsafe extern "C" fn ZEND_MOD_SPEC_CONST_CONST_HANDLER(
     }
     return zend_mod_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26601,7 +26601,7 @@ unsafe extern "C" fn ZEND_SL_SPEC_CONST_CONST_HANDLER(
     }
     return zend_shift_left_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SR_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SR_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26628,7 +26628,7 @@ unsafe extern "C" fn ZEND_SR_SPEC_CONST_CONST_HANDLER(
     }
     return zend_shift_right_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_POW_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_POW_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26650,7 +26650,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26717,7 +26717,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CONST_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26784,7 +26784,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CONST_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -26956,7 +26956,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CONST_CONST_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27128,7 +27128,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CONST_CONST_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27284,7 +27284,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_CONST_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27440,7 +27440,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_CONST_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27462,7 +27462,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BW_OR_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_BW_OR_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27487,7 +27487,7 @@ unsafe extern "C" fn ZEND_BW_OR_SPEC_CONST_CONST_HANDLER(
     }
     return zend_bw_or_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_AND_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_BW_AND_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27512,7 +27512,7 @@ unsafe extern "C" fn ZEND_BW_AND_SPEC_CONST_CONST_HANDLER(
     }
     return zend_bw_and_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_XOR_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_BW_XOR_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27537,7 +27537,7 @@ unsafe extern "C" fn ZEND_BW_XOR_SPEC_CONST_CONST_HANDLER(
     }
     return zend_bw_xor_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_BOOL_XOR_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27559,7 +27559,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27640,7 +27640,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27661,7 +27661,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -27678,7 +27678,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_CONST_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -28103,7 +28103,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -28470,7 +28470,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -28484,7 +28484,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CONST_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_CONST_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_LIST_R_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -28505,7 +28505,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -28789,7 +28789,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -29153,7 +29153,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -29411,7 +29411,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -29523,7 +29523,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAL_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -29568,7 +29568,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_CONST_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAL_EX_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -29635,7 +29635,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -29940,7 +29940,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -30341,7 +30341,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -30385,7 +30385,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -30655,7 +30655,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -30786,7 +30786,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -30887,7 +30887,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_DECLARE_CLASS_DELAYED_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_DECLARE_CLASS_DELAYED_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -30930,7 +30930,7 @@ unsafe extern "C" fn ZEND_DECLARE_CLASS_DELAYED_SPEC_CONST_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DECLARE_CONST_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_DECLARE_CONST_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -30982,7 +30982,7 @@ unsafe extern "C" fn ZEND_DECLARE_CONST_SPEC_CONST_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_DECLARE_ATTRIBUTED_CONST_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_DECLARE_ATTRIBUTED_CONST_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -31050,7 +31050,7 @@ unsafe extern "C" fn ZEND_DECLARE_ATTRIBUTED_CONST_SPEC_CONST_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -31362,7 +31362,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_SWITCH_LONG_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SWITCH_LONG_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -31410,7 +31410,7 @@ unsafe extern "C" fn ZEND_SWITCH_LONG_SPEC_CONST_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SWITCH_STRING_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_SWITCH_STRING_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -31467,7 +31467,7 @@ unsafe extern "C" fn ZEND_SWITCH_STRING_SPEC_CONST_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_MATCH_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_MATCH_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -31540,7 +31540,7 @@ unsafe extern "C" fn ZEND_MATCH_SPEC_CONST_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
+unsafe fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32077,7 +32077,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CONST_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_ADD_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32153,7 +32153,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_CONST_TMPVARCV_HANDLER(
     }
     return zend_add_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SUB_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32229,7 +32229,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_CONST_TMPVARCV_HANDLER(
     }
     return zend_sub_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_MOD_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_MOD_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32273,7 +32273,7 @@ unsafe extern "C" fn ZEND_MOD_SPEC_CONST_TMPVARCV_HANDLER(
     }
     return zend_mod_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SL_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_SL_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32304,7 +32304,7 @@ unsafe extern "C" fn ZEND_SL_SPEC_CONST_TMPVARCV_HANDLER(
     }
     return zend_shift_left_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SR_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_SR_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32334,7 +32334,7 @@ unsafe extern "C" fn ZEND_SR_SPEC_CONST_TMPVARCV_HANDLER(
     }
     return zend_shift_right_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32433,7 +32433,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32533,7 +32533,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32633,7 +32633,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32732,7 +32732,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32832,7 +32832,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -32932,7 +32932,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33319,7 +33319,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_CONST_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33338,7 +33338,7 @@ unsafe extern "C" fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_CONST_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_LONG_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_LONG_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33355,7 +33355,7 @@ unsafe extern "C" fn ZEND_SUB_LONG_SPEC_CONST_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33374,7 +33374,7 @@ unsafe extern "C" fn ZEND_SUB_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33397,7 +33397,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33431,7 +33431,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33465,7 +33465,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33488,7 +33488,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33522,7 +33522,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33556,7 +33556,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33579,7 +33579,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33613,7 +33613,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_JMPZ_HAND
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33647,7 +33647,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_CONST_TMPVARCV_JMPNZ_HAN
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33670,7 +33670,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_HANDLER
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33704,7 +33704,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_JMPZ_HA
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33738,7 +33738,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_CONST_TMPVARCV_JMPNZ_H
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CONST_TMPVARCV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_INDEX_SPEC_CONST_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33881,7 +33881,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CONST_TMPVARCV_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_DIV_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33906,7 +33906,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_POW_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -33931,7 +33931,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -34118,7 +34118,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -34143,7 +34143,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -34235,7 +34235,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -34259,7 +34259,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -34276,7 +34276,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_CONST_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -34697,7 +34697,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -35062,7 +35062,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -35076,7 +35076,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_TMPVAR_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_LIST_R_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -35100,7 +35100,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -35387,7 +35387,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -35771,7 +35771,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -36053,7 +36053,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -36177,7 +36177,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -36578,7 +36578,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -36622,7 +36622,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -36902,7 +36902,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37036,7 +37036,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37140,7 +37140,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37642,7 +37642,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_CONST_UNUSED(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_R_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_R_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37652,7 +37652,7 @@ unsafe extern "C" fn ZEND_FETCH_R_SPEC_CONST_UNUSED_HANDLER(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_W_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_W_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37662,7 +37662,7 @@ unsafe extern "C" fn ZEND_FETCH_W_SPEC_CONST_UNUSED_HANDLER(
         1 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_RW_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_RW_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37672,7 +37672,7 @@ unsafe extern "C" fn ZEND_FETCH_RW_SPEC_CONST_UNUSED_HANDLER(
         2 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37685,7 +37685,7 @@ unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
         };
     return zend_fetch_var_address_helper_SPEC_CONST_UNUSED(execute_data, opline, fetch_type);
 }
-unsafe extern "C" fn ZEND_FETCH_UNSET_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_UNSET_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37695,7 +37695,7 @@ unsafe extern "C" fn ZEND_FETCH_UNSET_SPEC_CONST_UNUSED_HANDLER(
         5 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_IS_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_IS_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37705,7 +37705,7 @@ unsafe extern "C" fn ZEND_FETCH_IS_SPEC_CONST_UNUSED_HANDLER(
         3 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37722,7 +37722,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_UNUSED_HANDLER(
         return ZEND_NULL_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -37982,7 +37982,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_VERIFY_RETURN_TYPE_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -38210,7 +38210,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CONST_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SEND_VAL_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAL_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -38258,7 +38258,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_CONST_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -38331,7 +38331,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_QUICK_HANDLER(
+unsafe fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_QUICK_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -38404,7 +38404,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_QUICK_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_NEW_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_NEW_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -38526,7 +38526,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_CONST_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -38925,7 +38925,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -38969,7 +38969,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_VAR_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_UNSET_VAR_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39009,7 +39009,7 @@ unsafe extern "C" fn ZEND_UNSET_VAR_SPEC_CONST_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39106,7 +39106,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CONST_UNUSED_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39416,7 +39416,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_MATCH_ERROR_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_MATCH_ERROR_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39428,7 +39428,7 @@ unsafe extern "C" fn ZEND_MATCH_ERROR_SPEC_CONST_UNUSED_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39514,7 +39514,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CONST_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_GET_CLASS_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39609,7 +39609,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CONST_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_GET_TYPE_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_GET_TYPE_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39642,7 +39642,7 @@ unsafe extern "C" fn ZEND_GET_TYPE_SPEC_CONST_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39775,7 +39775,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_CONST_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_PARENT_PROPERTY_HOOK_CALL_SPEC_CONST_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_PARENT_PROPERTY_HOOK_CALL_SPEC_CONST_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39901,7 +39901,7 @@ unsafe extern "C" fn ZEND_INIT_PARENT_PROPERTY_HOOK_CALL_SPEC_CONST_UNUSED_HANDL
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_DIV_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39922,7 +39922,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_POW_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -39943,7 +39943,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -40127,7 +40127,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -40148,7 +40148,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -40229,7 +40229,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -40250,7 +40250,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -40267,7 +40267,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CONST_CV_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_CONST_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -40684,7 +40684,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -41045,7 +41045,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -41059,7 +41059,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CONST_CV_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_CONST_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FETCH_LIST_R_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -41080,7 +41080,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -41364,7 +41364,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -41735,7 +41735,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -41997,7 +41997,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -42110,7 +42110,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -42510,7 +42510,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -42554,7 +42554,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CONST_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -42822,7 +42822,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -42952,7 +42952,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43053,7 +43053,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43363,7 +43363,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_BW_NOT_SPEC_TMPVARCV_HANDLER(
+unsafe fn ZEND_BW_NOT_SPEC_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43381,7 +43381,7 @@ unsafe extern "C" fn ZEND_BW_NOT_SPEC_TMPVARCV_HANDLER(
     }
     return zend_bw_not_helper_SPEC(execute_data, opline, op1);
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_LONG_SPEC_TMPVARCV_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_LONG_SPEC_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43396,7 +43396,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_LONG_SPEC_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_DOUBLE_SPEC_TMPVARCV_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_DOUBLE_SPEC_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43411,7 +43411,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_DOUBLE_SPEC_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_NOREF_SPEC_TMPVARCV_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_NOREF_SPEC_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43429,7 +43429,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_NOREF_SPEC_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_ADD_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43505,7 +43505,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_add_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SUB_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43581,7 +43581,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_sub_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43670,7 +43670,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_mul_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_MOD_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_MOD_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43714,7 +43714,7 @@ unsafe extern "C" fn ZEND_MOD_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_mod_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SL_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SL_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43745,7 +43745,7 @@ unsafe extern "C" fn ZEND_SL_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_shift_left_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SR_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SR_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43775,7 +43775,7 @@ unsafe extern "C" fn ZEND_SR_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_shift_right_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43874,7 +43874,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -43974,7 +43974,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44074,7 +44074,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44173,7 +44173,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44273,7 +44273,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44373,7 +44373,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_OR_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_BW_OR_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44401,7 +44401,7 @@ unsafe extern "C" fn ZEND_BW_OR_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_bw_or_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_AND_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_BW_AND_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44429,7 +44429,7 @@ unsafe extern "C" fn ZEND_BW_AND_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_bw_and_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_XOR_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_BW_XOR_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44457,7 +44457,7 @@ unsafe extern "C" fn ZEND_BW_XOR_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return zend_bw_xor_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44478,7 +44478,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SWITCH_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SWITCH_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44526,7 +44526,7 @@ unsafe extern "C" fn ZEND_SWITCH_LONG_SPEC_TMPVARCV_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SWITCH_STRING_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SWITCH_STRING_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44583,7 +44583,7 @@ unsafe extern "C" fn ZEND_SWITCH_STRING_SPEC_TMPVARCV_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_MATCH_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_MATCH_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44658,7 +44658,7 @@ unsafe extern "C" fn ZEND_MATCH_SPEC_TMPVARCV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_ADD_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44677,7 +44677,7 @@ unsafe extern "C" fn ZEND_ADD_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_ADD_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44694,7 +44694,7 @@ unsafe extern "C" fn ZEND_ADD_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_ADD_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44713,7 +44713,7 @@ unsafe extern "C" fn ZEND_ADD_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44732,7 +44732,7 @@ unsafe extern "C" fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SUB_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44749,7 +44749,7 @@ unsafe extern "C" fn ZEND_SUB_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_SUB_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44768,7 +44768,7 @@ unsafe extern "C" fn ZEND_SUB_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_MUL_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_MUL_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44787,7 +44787,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_NO_OVERFLOW_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_MUL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44816,7 +44816,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_MUL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_MUL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44835,7 +44835,7 @@ unsafe extern "C" fn ZEND_MUL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44858,7 +44858,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44892,7 +44892,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44926,7 +44926,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44949,7 +44949,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -44983,7 +44983,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45017,7 +45017,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45040,7 +45040,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45074,7 +45074,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45108,7 +45108,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45131,7 +45131,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45165,7 +45165,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45199,7 +45199,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45230,7 +45230,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45272,7 +45272,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPZ_HAND
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45314,7 +45314,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPNZ_HAN
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45345,7 +45345,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_HANDL
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45387,7 +45387,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPZ_
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45429,7 +45429,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_EMPTY_ARRAY_SPEC_TMPVARCV_CONST_JMPNZ
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45452,7 +45452,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45486,7 +45486,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45520,7 +45520,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45543,7 +45543,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45577,7 +45577,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45611,7 +45611,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45634,7 +45634,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45668,7 +45668,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPZ_HAND
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45702,7 +45702,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_CONST_JMPNZ_HAN
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45725,7 +45725,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_HANDLER
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45759,7 +45759,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPZ_HA
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45793,7 +45793,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_CONST_JMPNZ_H
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_ADD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45869,7 +45869,7 @@ unsafe extern "C" fn ZEND_ADD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_add_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -45945,7 +45945,7 @@ unsafe extern "C" fn ZEND_SUB_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_sub_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46034,7 +46034,7 @@ unsafe extern "C" fn ZEND_MUL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_mul_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_MOD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_MOD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46078,7 +46078,7 @@ unsafe extern "C" fn ZEND_MOD_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_mod_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_SL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46109,7 +46109,7 @@ unsafe extern "C" fn ZEND_SL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_shift_left_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_SR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46139,7 +46139,7 @@ unsafe extern "C" fn ZEND_SR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_shift_right_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46238,7 +46238,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46338,7 +46338,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46438,7 +46438,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     }
     return zend_is_smaller_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46537,7 +46537,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46637,7 +46637,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLE
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46737,7 +46737,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDL
     }
     return zend_is_smaller_or_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_OR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_BW_OR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46765,7 +46765,7 @@ unsafe extern "C" fn ZEND_BW_OR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_bw_or_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_AND_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_BW_AND_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46793,7 +46793,7 @@ unsafe extern "C" fn ZEND_BW_AND_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_bw_and_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_BW_XOR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_BW_XOR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46821,7 +46821,7 @@ unsafe extern "C" fn ZEND_BW_XOR_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     }
     return zend_bw_xor_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_ADD_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_ADD_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46840,7 +46840,7 @@ unsafe extern "C" fn ZEND_ADD_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_ADD_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46857,7 +46857,7 @@ unsafe extern "C" fn ZEND_ADD_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_ADD_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46876,7 +46876,7 @@ unsafe extern "C" fn ZEND_ADD_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46895,7 +46895,7 @@ unsafe extern "C" fn ZEND_SUB_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46912,7 +46912,7 @@ unsafe extern "C" fn ZEND_SUB_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SUB_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_SUB_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46931,7 +46931,7 @@ unsafe extern "C" fn ZEND_SUB_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_MUL_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_MUL_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46950,7 +46950,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_NO_OVERFLOW_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_MUL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46979,7 +46979,7 @@ unsafe extern "C" fn ZEND_MUL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_MUL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_MUL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -46998,7 +46998,7 @@ unsafe extern "C" fn ZEND_MUL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47021,7 +47021,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47055,7 +47055,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47089,7 +47089,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47112,7 +47112,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47146,7 +47146,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47180,7 +47180,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47203,7 +47203,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47237,7 +47237,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47271,7 +47271,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47294,7 +47294,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47328,7 +47328,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLE
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47362,7 +47362,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDL
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47385,7 +47385,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47419,7 +47419,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47453,7 +47453,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47476,7 +47476,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47510,7 +47510,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47544,7 +47544,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47567,7 +47567,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_HANDLE
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47601,7 +47601,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPZ_H
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47635,7 +47635,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_LONG_SPEC_TMPVARCV_TMPVARCV_JMPNZ_
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47658,7 +47658,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_HAND
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47692,7 +47692,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPZ
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47726,7 +47726,7 @@ unsafe extern "C" fn ZEND_IS_SMALLER_OR_EQUAL_DOUBLE_SPEC_TMPVARCV_TMPVARCV_JMPN
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47750,7 +47750,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_MATCH_ERROR_SPEC_TMPVARCV_UNUSED_HANDLER(
+unsafe fn ZEND_MATCH_ERROR_SPEC_TMPVARCV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47762,7 +47762,7 @@ unsafe extern "C" fn ZEND_MATCH_ERROR_SPEC_TMPVARCV_UNUSED_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_CV_HANDLER(
+unsafe fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47783,7 +47783,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_BOOL_NOT_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47836,7 +47836,7 @@ unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ECHO_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_ECHO_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47874,7 +47874,7 @@ unsafe extern "C" fn ZEND_ECHO_SPEC_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPZ_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_JMPZ_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -47941,7 +47941,7 @@ unsafe extern "C" fn ZEND_JMPZ_SPEC_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPNZ_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_JMPNZ_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48008,7 +48008,7 @@ unsafe extern "C" fn ZEND_JMPNZ_SPEC_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPZ_EX_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_JMPZ_EX_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48096,7 +48096,7 @@ unsafe extern "C" fn ZEND_JMPZ_EX_SPEC_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPNZ_EX_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_JMPNZ_EX_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48184,7 +48184,7 @@ unsafe extern "C" fn ZEND_JMPNZ_EX_SPEC_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FREE_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_FREE_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48198,7 +48198,7 @@ unsafe extern "C" fn ZEND_FREE_SPEC_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FE_FREE_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_FE_FREE_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48229,7 +48229,7 @@ unsafe extern "C" fn ZEND_FE_FREE_SPEC_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_THROW_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_THROW_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48296,7 +48296,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_TMPVAR_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_BOOL_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48349,7 +48349,7 @@ unsafe extern "C" fn ZEND_BOOL_SPEC_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CLONE_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_CLONE_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48483,7 +48483,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -48859,7 +48859,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49077,7 +49077,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_STRLEN_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_STRLEN_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49207,7 +49207,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49370,7 +49370,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49516,7 +49516,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_DIV_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49541,7 +49541,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_POW_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49566,7 +49566,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49753,7 +49753,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49864,7 +49864,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -49976,7 +49976,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50088,7 +50088,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50199,7 +50199,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50311,7 +50311,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50423,7 +50423,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50448,7 +50448,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_BOOL_XOR_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50473,7 +50473,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50557,7 +50557,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -50581,7 +50581,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -51009,7 +51009,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -51379,7 +51379,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -51666,7 +51666,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -52051,7 +52051,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAL_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -52103,7 +52103,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_CASE_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -52247,7 +52247,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CONST_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -52520,7 +52520,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -52654,7 +52654,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -52758,7 +52758,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_INSTANCEOF_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -52897,7 +52897,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53050,7 +53050,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_CONST_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_TMPVARCV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53211,7 +53211,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_TMPVARCV_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_DIV_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53239,7 +53239,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_POW_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53267,7 +53267,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53457,7 +53457,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53570,7 +53570,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53684,7 +53684,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53798,7 +53798,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -53911,7 +53911,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -54025,7 +54025,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -54139,7 +54139,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -54167,7 +54167,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_BOOL_XOR_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -54195,7 +54195,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -54290,7 +54290,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -54317,7 +54317,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -54741,7 +54741,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -55109,7 +55109,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -55399,7 +55399,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -55804,7 +55804,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_CASE_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -55952,7 +55952,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_TMPVAR_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56235,7 +56235,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56372,7 +56372,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_TMPVAR_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56479,7 +56479,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_VAR_HANDLER(
+unsafe fn ZEND_INSTANCEOF_SPEC_TMPVAR_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56816,7 +56816,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_R_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_R_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56826,7 +56826,7 @@ unsafe extern "C" fn ZEND_FETCH_R_SPEC_TMPVAR_UNUSED_HANDLER(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_W_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_W_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56836,7 +56836,7 @@ unsafe extern "C" fn ZEND_FETCH_W_SPEC_TMPVAR_UNUSED_HANDLER(
         1 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_RW_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_RW_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56846,7 +56846,7 @@ unsafe extern "C" fn ZEND_FETCH_RW_SPEC_TMPVAR_UNUSED_HANDLER(
         2 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_FUNC_ARG_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56859,7 +56859,7 @@ unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_TMPVAR_UNUSED_HANDLER(
         };
     return zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(execute_data, opline, fetch_type);
 }
-unsafe extern "C" fn ZEND_FETCH_UNSET_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_UNSET_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56869,7 +56869,7 @@ unsafe extern "C" fn ZEND_FETCH_UNSET_SPEC_TMPVAR_UNUSED_HANDLER(
         5 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_IS_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_IS_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56879,7 +56879,7 @@ unsafe extern "C" fn ZEND_FETCH_IS_SPEC_TMPVAR_UNUSED_HANDLER(
         3 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAL_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56931,7 +56931,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_UNSET_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -56979,7 +56979,7 @@ unsafe extern "C" fn ZEND_UNSET_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57079,7 +57079,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_INSTANCEOF_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57218,7 +57218,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_UNUSED_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57307,7 +57307,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_COUNT_ARRAY_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57333,7 +57333,7 @@ unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_TMPVAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_GET_CLASS_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_GET_CLASS_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57431,7 +57431,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_TMPVAR_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_COPY_TMP_SPEC_TMPVAR_UNUSED_HANDLER(
+unsafe fn ZEND_COPY_TMP_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57451,7 +57451,7 @@ unsafe extern "C" fn ZEND_COPY_TMP_SPEC_TMPVAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_DIV_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57475,7 +57475,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_POW_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57499,7 +57499,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57686,7 +57686,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57710,7 +57710,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57794,7 +57794,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -57818,7 +57818,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -58238,7 +58238,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -58602,7 +58602,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -58889,7 +58889,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -59274,7 +59274,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_CASE_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -59418,7 +59418,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CV_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -59689,7 +59689,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -59822,7 +59822,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CV_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -59926,7 +59926,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
+unsafe fn ZEND_RETURN_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -60123,7 +60123,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
+unsafe fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -60539,7 +60539,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
+unsafe fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -60688,7 +60688,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
     zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
+unsafe fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -60805,7 +60805,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CAST_SPEC_TMP_HANDLER(
+unsafe fn ZEND_CAST_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -60883,7 +60883,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_TMP_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_TMP_HANDLER(
+unsafe fn ZEND_FE_RESET_R_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -61059,7 +61059,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_TMP_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
+unsafe fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -61562,7 +61562,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_END_SILENCE_SPEC_TMP_HANDLER(
+unsafe fn ZEND_END_SILENCE_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -61583,7 +61583,7 @@ unsafe extern "C" fn ZEND_END_SILENCE_SPEC_TMP_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
+unsafe fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -61745,7 +61745,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
+unsafe fn ZEND_COALESCE_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -61972,7 +61972,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_JMP_NULL_SPEC_TMP_HANDLER(
+unsafe fn ZEND_JMP_NULL_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62038,7 +62038,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_TMP_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_SPEC_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62199,7 +62199,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_TMP_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62269,7 +62269,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_TMP_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62335,7 +62335,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62405,7 +62405,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62422,7 +62422,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_TMPVAR_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62436,7 +62436,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CONST_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_ROPE_ADD_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62485,7 +62485,7 @@ unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_ROPE_END_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62591,7 +62591,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAL_EX_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -62668,7 +62668,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -63072,7 +63072,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -63116,7 +63116,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -63429,7 +63429,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
+unsafe fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -63989,7 +63989,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -64006,7 +64006,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_TMPVAR_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -64020,7 +64020,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_TMPVAR_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_TMPVAR_HANDLER(
+unsafe fn ZEND_ROPE_ADD_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -64072,7 +64072,7 @@ unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_TMPVAR_HANDLER(
+unsafe fn ZEND_ROPE_END_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -64181,7 +64181,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -64585,7 +64585,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -64629,7 +64629,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -64944,7 +64944,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_TMP_TMP_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_TMP_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65017,7 +65017,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_TMP_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_TMP_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_TMP_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65086,7 +65086,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_TMP_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65159,7 +65159,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_VAR_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_TMP_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65228,7 +65228,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65245,7 +65245,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_UNUSED_HANDLER(
         return ZEND_NULL_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_TMP_UNUSED_HANDLER(
+unsafe fn ZEND_VERIFY_RETURN_TYPE_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65472,7 +65472,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_TMP_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65549,7 +65549,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_QUICK_HANDLER(
+unsafe fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_QUICK_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -65626,7 +65626,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_QUICK_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66028,7 +66028,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66072,7 +66072,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66383,7 +66383,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_GET_TYPE_SPEC_TMP_UNUSED_HANDLER(
+unsafe fn ZEND_GET_TYPE_SPEC_TMP_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66419,7 +66419,7 @@ unsafe extern "C" fn ZEND_GET_TYPE_SPEC_TMP_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66484,7 +66484,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66501,7 +66501,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_TMP_CV_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_TMPVAR_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66515,7 +66515,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_TMP_CV_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_ROPE_ADD_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66563,7 +66563,7 @@ unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_ROPE_END_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -66668,7 +66668,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67071,7 +67071,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67115,7 +67115,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_TMP_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67426,7 +67426,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_BIND_LEXICAL_SPEC_TMP_CV_HANDLER(
+unsafe fn ZEND_BIND_LEXICAL_SPEC_TMP_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67610,7 +67610,7 @@ unsafe fn zend_pre_inc_helper_SPEC_VAR(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_INC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67634,7 +67634,7 @@ unsafe extern "C" fn ZEND_PRE_INC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
     }
     return zend_pre_inc_helper_SPEC_VAR(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_PRE_INC_SPEC_VAR_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_INC_SPEC_VAR_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67715,7 +67715,7 @@ unsafe fn zend_pre_dec_helper_SPEC_VAR(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_DEC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_DEC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67739,7 +67739,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_SPEC_VAR_RETVAL_UNUSED_HANDLER(
     }
     return zend_pre_dec_helper_SPEC_VAR(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_PRE_DEC_SPEC_VAR_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_DEC_SPEC_VAR_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67824,7 +67824,7 @@ unsafe fn zend_post_inc_helper_SPEC_VAR(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_SPEC_VAR_HANDLER(
+unsafe fn ZEND_POST_INC_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67904,7 +67904,7 @@ unsafe fn zend_post_dec_helper_SPEC_VAR(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_DEC_SPEC_VAR_HANDLER(
+unsafe fn ZEND_POST_DEC_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -67923,7 +67923,7 @@ unsafe extern "C" fn ZEND_POST_DEC_SPEC_VAR_HANDLER(
     }
     return zend_post_dec_helper_SPEC_VAR(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
+unsafe fn ZEND_RETURN_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -68120,7 +68120,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
+unsafe fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -68536,7 +68536,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
+unsafe fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -68685,7 +68685,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
     zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_SEND_USER_SPEC_VAR_HANDLER(
+unsafe fn ZEND_SEND_USER_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -68802,7 +68802,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_VAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CAST_SPEC_VAR_HANDLER(
+unsafe fn ZEND_CAST_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -68885,7 +68885,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_VAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_VAR_HANDLER(
+unsafe fn ZEND_FE_RESET_R_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -69080,7 +69080,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_VAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
+unsafe fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -69602,7 +69602,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
+unsafe fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -69727,7 +69727,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SPEC_VAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
+unsafe fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -70497,7 +70497,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_RW_SPEC_VAR_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
+unsafe fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -70659,7 +70659,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
+unsafe fn ZEND_COALESCE_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -70885,7 +70885,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_JMP_NULL_SPEC_VAR_HANDLER(
+unsafe fn ZEND_JMP_NULL_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -70951,7 +70951,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_VAR_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71112,7 +71112,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_VAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_SIMPLE_SPEC_VAR_HANDLER(
+unsafe fn ZEND_SEND_VAR_SIMPLE_SPEC_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71142,7 +71142,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SIMPLE_SPEC_VAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71212,7 +71212,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_VAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71278,7 +71278,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71348,7 +71348,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71560,7 +71560,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71793,7 +71793,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OP_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71846,7 +71846,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -71987,7 +71987,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72119,7 +72119,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72169,7 +72169,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72219,7 +72219,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72236,7 +72236,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_TMPVAR_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72286,7 +72286,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72353,7 +72353,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72420,7 +72420,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72434,7 +72434,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72501,7 +72501,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_W_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_LIST_W_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -72531,7 +72531,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_W_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -73237,7 +73237,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -73947,7 +73947,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -74657,7 +74657,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -75362,7 +75362,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -75722,7 +75722,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -76078,7 +76078,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -76434,7 +76434,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -76782,7 +76782,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -76841,7 +76841,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -76900,7 +76900,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CONST_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -76962,7 +76962,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -77021,7 +77021,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -77283,7 +77283,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAR_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -77455,7 +77455,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -77592,7 +77592,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -77902,7 +77902,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_SEND_REF_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -78032,7 +78032,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -78326,7 +78326,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -78566,7 +78566,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -78871,7 +78871,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -79275,7 +79275,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -79319,7 +79319,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -79517,7 +79517,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -79597,7 +79597,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -79916,7 +79916,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
+unsafe fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -80476,7 +80476,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -80863,7 +80863,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_VAR_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81078,7 +81078,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81312,7 +81312,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OP_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81368,7 +81368,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81512,7 +81512,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81647,7 +81647,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81700,7 +81700,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81753,7 +81753,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81770,7 +81770,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_TMPVAR_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81823,7 +81823,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81893,7 +81893,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81963,7 +81963,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -81977,7 +81977,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_TMPVAR_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -82047,7 +82047,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_W_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_LIST_W_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -82086,7 +82086,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_W_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -82788,7 +82788,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -83494,7 +83494,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -84200,7 +84200,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -84901,7 +84901,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -85256,7 +85256,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -85607,7 +85607,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -85958,7 +85958,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -86301,7 +86301,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -86366,7 +86366,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -86428,7 +86428,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -86714,7 +86714,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87118,7 +87118,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87162,7 +87162,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87365,7 +87365,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87448,7 +87448,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87769,7 +87769,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_VAR_TMP_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_VAR_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87842,7 +87842,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_VAR_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_TMP_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_VAR_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87911,7 +87911,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_TMP_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -87984,7 +87984,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88042,7 +88042,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88100,7 +88100,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_VAR_VAR_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_VAR_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88173,7 +88173,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_VAR_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_VAR_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_VAR_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88242,7 +88242,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_VAR_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88315,7 +88315,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88373,7 +88373,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88431,7 +88431,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_REF_SPEC_VAR_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88501,7 +88501,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_VAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88729,7 +88729,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_UNUSED_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88778,7 +88778,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88827,7 +88827,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -88844,7 +88844,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
         return ZEND_NULL_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -89194,7 +89194,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -89540,7 +89540,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -89886,7 +89886,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -90224,7 +90224,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -90484,7 +90484,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_VERIFY_RETURN_TYPE_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -90711,7 +90711,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_VAR_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -90883,7 +90883,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -91020,7 +91020,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -91330,7 +91330,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
+unsafe fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -91640,7 +91640,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_REF_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -91770,7 +91770,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -92064,7 +92064,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -92358,7 +92358,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -92598,7 +92598,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_NEW_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_NEW_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -92720,7 +92720,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -93122,7 +93122,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -93166,7 +93166,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SEPARATE_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEPARATE_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -93268,7 +93268,7 @@ unsafe extern "C" fn ZEND_SEPARATE_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -93585,7 +93585,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_MAKE_REF_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_MAKE_REF_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -93881,7 +93881,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_GET_TYPE_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_GET_TYPE_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -93917,7 +93917,7 @@ unsafe extern "C" fn ZEND_GET_TYPE_SPEC_VAR_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SIMPLE_SPEC_VAR_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SIMPLE_SPEC_VAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -93957,7 +93957,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SIMPLE_SPEC_VAR_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_CASE_STRICT_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94022,7 +94022,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94233,7 +94233,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94465,7 +94465,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OP_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94517,7 +94517,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94657,7 +94657,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94788,7 +94788,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94838,7 +94838,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94888,7 +94888,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94905,7 +94905,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_VAR_CV_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_TMPVAR_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -94955,7 +94955,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -95021,7 +95021,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -95087,7 +95087,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -95101,7 +95101,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_VAR_CV_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -95167,7 +95167,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_LIST_W_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_FETCH_LIST_W_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -95197,7 +95197,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_W_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -95895,7 +95895,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -96597,7 +96597,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -97299,7 +97299,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -97996,7 +97996,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -98350,7 +98350,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -98700,7 +98700,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99050,7 +99050,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99392,7 +99392,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99450,7 +99450,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99508,7 +99508,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_CV_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_REF_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99574,7 +99574,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99635,7 +99635,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99693,7 +99693,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -99955,7 +99955,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -100358,7 +100358,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -100402,7 +100402,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_VAR_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -100600,7 +100600,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -100679,7 +100679,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -100996,7 +100996,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -101069,7 +101069,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -101166,7 +101166,7 @@ unsafe extern "C" fn ZEND_FE_FETCH_R_SIMPLE_SPEC_VAR_CV_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CLONE_SPEC_UNUSED_HANDLER(
+unsafe fn ZEND_CLONE_SPEC_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -101278,7 +101278,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -101415,7 +101415,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -101623,7 +101623,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -101760,7 +101760,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -102313,13 +102313,13 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
     return ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_INLINE_HANDLER(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -102386,7 +102386,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -102453,7 +102453,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -102819,7 +102819,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -102833,7 +102833,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_UNUSED_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -102900,7 +102900,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -103602,7 +103602,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -104308,7 +104308,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -105014,7 +105014,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -105715,7 +105715,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -105773,7 +105773,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -105828,7 +105828,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_ROPE_INIT_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -105877,7 +105877,7 @@ unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -105978,7 +105978,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -106348,7 +106348,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -106610,7 +106610,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -106670,7 +106670,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -106720,7 +106720,7 @@ unsafe extern "C" fn ZEND_FETCH_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -107025,7 +107025,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -107069,7 +107069,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -107145,7 +107145,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -107275,7 +107275,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -107583,7 +107583,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -107970,7 +107970,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_CONSTANT_SPEC_UNUSED_TMPVARCV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -108181,7 +108181,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -108321,7 +108321,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -108452,7 +108452,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -108872,7 +108872,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -108942,7 +108942,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -109012,7 +109012,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -109376,7 +109376,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -109390,7 +109390,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_TMPVAR_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -109460,7 +109460,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -110158,7 +110158,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -110860,7 +110860,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -111562,7 +111562,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -112259,7 +112259,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -112320,7 +112320,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -112378,7 +112378,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_ROPE_INIT_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -112430,7 +112430,7 @@ unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -112532,7 +112532,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -112922,7 +112922,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -113209,7 +113209,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     return opline;
 }
 use self::ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER as ZEND_INIT_ARRAY_SPEC_UNUSED_TMPVAR_HANDLER;
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -113288,7 +113288,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -113421,7 +113421,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -113731,7 +113731,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -113829,7 +113829,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114089,7 +114089,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_VERIFY_RETURN_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114101,7 +114101,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
     }
     panic!("Reached end of non-void function without returning");
 }
-unsafe extern "C" fn ZEND_VERIFY_NEVER_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_VERIFY_NEVER_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114110,7 +114110,7 @@ unsafe extern "C" fn ZEND_VERIFY_NEVER_TYPE_SPEC_UNUSED_UNUSED_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114170,7 +114170,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_QUICK_HANDLER(
+unsafe fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_QUICK_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114230,7 +114230,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_QUICK_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CHECK_UNDEF_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_CHECK_UNDEF_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114249,7 +114249,7 @@ unsafe extern "C" fn ZEND_CHECK_UNDEF_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114372,7 +114372,7 @@ unsafe extern "C" fn ZEND_NEW_SPEC_UNUSED_UNUSED_HANDLER(
     return opline;
 }
 use self::ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER as ZEND_INIT_ARRAY_SPEC_UNUSED_UNUSED_HANDLER;
-unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114678,7 +114678,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_FETCH_THIS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_THIS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114698,7 +114698,7 @@ unsafe extern "C" fn ZEND_FETCH_THIS_SPEC_UNUSED_UNUSED_HANDLER(
         return zend_this_not_in_object_context_helper_SPEC(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_GLOBALS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_GLOBALS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114714,7 +114714,7 @@ unsafe extern "C" fn ZEND_FETCH_GLOBALS_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_THIS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_THIS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114734,7 +114734,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_THIS_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_GET_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_GET_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114828,7 +114828,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_GET_CALLED_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_GET_CALLED_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114874,7 +114874,7 @@ unsafe extern "C" fn ZEND_GET_CALLED_CLASS_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FUNC_NUM_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_FUNC_NUM_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -114886,7 +114886,7 @@ unsafe extern "C" fn ZEND_FUNC_NUM_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -115019,7 +115019,7 @@ unsafe extern "C" fn ZEND_FUNC_GET_ARGS_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CALLABLE_CONVERT_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_CALLABLE_CONVERT_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -115037,7 +115037,7 @@ unsafe extern "C" fn ZEND_CALLABLE_CONVERT_SPEC_UNUSED_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_0_SPEC_UNUSED_UNUSED_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_0_SPEC_UNUSED_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -115065,7 +115065,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_0_SPEC_UNUSED_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FRAMELESS_ICALL_0_SPEC_OBSERVER_HANDLER(
+unsafe fn ZEND_FRAMELESS_ICALL_0_SPEC_OBSERVER_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -115129,7 +115129,7 @@ unsafe extern "C" fn ZEND_FRAMELESS_ICALL_0_SPEC_OBSERVER_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -115336,7 +115336,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -115472,7 +115472,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -115599,7 +115599,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -116015,7 +116015,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -116081,7 +116081,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -116147,7 +116147,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -116507,7 +116507,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -116521,7 +116521,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_UNUSED_CV_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_UNUSED_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -116587,7 +116587,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -117281,7 +117281,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -117979,7 +117979,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -118677,7 +118677,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -119370,7 +119370,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -119427,7 +119427,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -119481,7 +119481,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_ROPE_INIT_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -119529,7 +119529,7 @@ unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -119631,7 +119631,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120001,7 +120001,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120264,7 +120264,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_CV_HANDLER(
     return opline;
 }
 use self::ZEND_INIT_ARRAY_SPEC_UNUSED_CONST_HANDLER as ZEND_INIT_ARRAY_SPEC_UNUSED_CV_HANDLER;
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120339,7 +120339,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120468,7 +120468,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120774,7 +120774,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_CV_HANDLER(
+unsafe fn ZEND_BOOL_NOT_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120878,7 +120878,7 @@ unsafe fn zend_pre_inc_helper_SPEC_CV(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_SPEC_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_INC_SPEC_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120903,7 +120903,7 @@ unsafe extern "C" fn ZEND_PRE_INC_SPEC_CV_RETVAL_UNUSED_HANDLER(
     }
     return zend_pre_inc_helper_SPEC_CV(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_PRE_INC_SPEC_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_INC_SPEC_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -120982,7 +120982,7 @@ unsafe fn zend_pre_dec_helper_SPEC_CV(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_DEC_SPEC_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_DEC_SPEC_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121007,7 +121007,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_SPEC_CV_RETVAL_UNUSED_HANDLER(
     }
     return zend_pre_dec_helper_SPEC_CV(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_PRE_DEC_SPEC_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_DEC_SPEC_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121090,7 +121090,7 @@ unsafe fn zend_post_inc_helper_SPEC_CV(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_SPEC_CV_HANDLER(
+unsafe fn ZEND_POST_INC_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121168,7 +121168,7 @@ unsafe fn zend_post_dec_helper_SPEC_CV(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_DEC_SPEC_CV_HANDLER(
+unsafe fn ZEND_POST_DEC_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121188,7 +121188,7 @@ unsafe extern "C" fn ZEND_POST_DEC_SPEC_CV_HANDLER(
     }
     return zend_post_dec_helper_SPEC_CV(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_ECHO_SPEC_CV_HANDLER(
+unsafe fn ZEND_ECHO_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121223,7 +121223,7 @@ unsafe extern "C" fn ZEND_ECHO_SPEC_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPZ_SPEC_CV_HANDLER(
+unsafe fn ZEND_JMPZ_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121291,7 +121291,7 @@ unsafe extern "C" fn ZEND_JMPZ_SPEC_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPNZ_SPEC_CV_HANDLER(
+unsafe fn ZEND_JMPNZ_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121359,7 +121359,7 @@ unsafe extern "C" fn ZEND_JMPNZ_SPEC_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPZ_EX_SPEC_CV_HANDLER(
+unsafe fn ZEND_JMPZ_EX_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121444,7 +121444,7 @@ unsafe extern "C" fn ZEND_JMPZ_EX_SPEC_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_JMPNZ_EX_SPEC_CV_HANDLER(
+unsafe fn ZEND_JMPNZ_EX_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121529,7 +121529,7 @@ unsafe extern "C" fn ZEND_JMPNZ_EX_SPEC_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
+unsafe fn ZEND_RETURN_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -121727,7 +121727,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_CV_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
+unsafe fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -122128,7 +122128,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_CV_HANDLER(
     }
     return zend_leave_helper_SPEC(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
+unsafe fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -122277,7 +122277,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
     zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_THROW_SPEC_CV_HANDLER(
+unsafe fn ZEND_THROW_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -122336,7 +122336,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_CV_HANDLER(
     opline = (*execute_data).opline as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_USER_SPEC_CV_HANDLER(
+unsafe fn ZEND_SEND_USER_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -122449,7 +122449,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_SPEC_CV_HANDLER(
+unsafe fn ZEND_BOOL_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -122499,7 +122499,7 @@ unsafe extern "C" fn ZEND_BOOL_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_CLONE_SPEC_CV_HANDLER(
+unsafe fn ZEND_CLONE_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -122611,7 +122611,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CAST_SPEC_CV_HANDLER(
+unsafe fn ZEND_CAST_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -122685,7 +122685,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
+unsafe fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -123043,7 +123043,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_CV_HANDLER(
+unsafe fn ZEND_FE_RESET_R_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -123210,7 +123210,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CV_HANDLER(
+unsafe fn ZEND_FE_RESET_RW_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -123704,7 +123704,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_JMP_SET_SPEC_CV_HANDLER(
+unsafe fn ZEND_JMP_SET_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -123858,7 +123858,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
+unsafe fn ZEND_COALESCE_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -124083,7 +124083,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CV_HANDLER(
+unsafe fn ZEND_JMP_NULL_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -124145,7 +124145,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CV_HANDLER(
+unsafe fn ZEND_QM_ASSIGN_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -124307,7 +124307,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
+unsafe fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -124501,7 +124501,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_STRLEN_SPEC_CV_HANDLER(
+unsafe fn ZEND_STRLEN_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -124623,7 +124623,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
+unsafe fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -124783,7 +124783,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
+unsafe fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -124920,7 +124920,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
+unsafe fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125107,7 +125107,7 @@ unsafe extern "C" fn ZEND_BIND_STATIC_SPEC_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BIND_INIT_STATIC_OR_JMP_SPEC_CV_HANDLER(
+unsafe fn ZEND_BIND_INIT_STATIC_OR_JMP_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125160,7 +125160,7 @@ unsafe extern "C" fn ZEND_BIND_INIT_STATIC_OR_JMP_SPEC_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_PRE_INC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_INC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125178,7 +125178,7 @@ unsafe extern "C" fn ZEND_PRE_INC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_UNUSED_HANDLER
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_INC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125196,7 +125196,7 @@ unsafe extern "C" fn ZEND_PRE_INC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_USED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_LONG_SPEC_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_INC_LONG_SPEC_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125217,7 +125217,7 @@ unsafe extern "C" fn ZEND_PRE_INC_LONG_SPEC_CV_RETVAL_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_LONG_SPEC_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_INC_LONG_SPEC_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125238,7 +125238,7 @@ unsafe extern "C" fn ZEND_PRE_INC_LONG_SPEC_CV_RETVAL_USED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_DEC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_DEC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125256,7 +125256,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_UNUSED_HANDLER
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_DEC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_DEC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125274,7 +125274,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_LONG_NO_OVERFLOW_SPEC_CV_RETVAL_USED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_DEC_LONG_SPEC_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_PRE_DEC_LONG_SPEC_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125295,7 +125295,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_LONG_SPEC_CV_RETVAL_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_DEC_LONG_SPEC_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_PRE_DEC_LONG_SPEC_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125316,7 +125316,7 @@ unsafe extern "C" fn ZEND_PRE_DEC_LONG_SPEC_CV_RETVAL_USED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_LONG_NO_OVERFLOW_SPEC_CV_HANDLER(
+unsafe fn ZEND_POST_INC_LONG_NO_OVERFLOW_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125332,7 +125332,7 @@ unsafe extern "C" fn ZEND_POST_INC_LONG_NO_OVERFLOW_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_LONG_SPEC_CV_HANDLER(
+unsafe fn ZEND_POST_INC_LONG_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125348,7 +125348,7 @@ unsafe extern "C" fn ZEND_POST_INC_LONG_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_DEC_LONG_NO_OVERFLOW_SPEC_CV_HANDLER(
+unsafe fn ZEND_POST_DEC_LONG_NO_OVERFLOW_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125364,7 +125364,7 @@ unsafe extern "C" fn ZEND_POST_DEC_LONG_NO_OVERFLOW_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_DEC_LONG_SPEC_CV_HANDLER(
+unsafe fn ZEND_POST_DEC_LONG_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125380,7 +125380,7 @@ unsafe extern "C" fn ZEND_POST_DEC_LONG_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_SIMPLE_SPEC_CV_HANDLER(
+unsafe fn ZEND_SEND_VAR_SIMPLE_SPEC_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125411,7 +125411,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SIMPLE_SPEC_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_DIV_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125432,7 +125432,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_POW_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125453,7 +125453,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125637,7 +125637,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125703,7 +125703,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125769,7 +125769,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125881,7 +125881,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -125994,7 +125994,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126107,7 +126107,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126219,7 +126219,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126332,7 +126332,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126445,7 +126445,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CONST_JMPNZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126466,7 +126466,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_BOOL_XOR_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126487,7 +126487,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126696,7 +126696,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126926,7 +126926,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OP_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -126975,7 +126975,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127113,7 +127113,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127242,7 +127242,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127323,7 +127323,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127374,7 +127374,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127425,7 +127425,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127446,7 +127446,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127463,7 +127463,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CONST_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_CV_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_UNSET_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -127938,13 +127938,13 @@ unsafe fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
     return ZEND_FETCH_OBJ_R_SPEC_CV_CONST_INLINE_HANDLER(execute_data, opline);
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -128012,7 +128012,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -128080,7 +128080,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -128444,7 +128444,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -128458,7 +128458,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CONST_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_CV_CONST_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -128526,7 +128526,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -129229,7 +129229,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -129936,7 +129936,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -130643,7 +130643,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -131345,7 +131345,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -131702,7 +131702,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -132055,7 +132055,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -132408,7 +132408,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -132753,7 +132753,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -132809,7 +132809,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -132865,7 +132865,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CONST_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -132924,7 +132924,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -132980,7 +132980,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CONST_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -133264,7 +133264,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -133634,7 +133634,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAR_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -133802,7 +133802,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_SEND_REF_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -133923,7 +133923,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -134208,7 +134208,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -134608,7 +134608,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -134652,7 +134652,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CONST_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -134847,7 +134847,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -134924,7 +134924,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_CONST_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -135194,7 +135194,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -135324,7 +135324,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -135425,7 +135425,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_INSTANCEOF_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -135556,7 +135556,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -135865,7 +135865,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CONST_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -136086,7 +136086,7 @@ unsafe extern "C" fn ZEND_BIND_GLOBAL_SPEC_CV_CONST_HANDLER(
     opline = opline;
     return opline;
 }
-unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -136621,7 +136621,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_NOTHROW_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_NOTHROW_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -136687,7 +136687,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_NOTHROW_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_NOTHROW_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_NOTHROW_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -136749,7 +136749,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_NOTHROW_SPEC_CV_CONST_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_CONST_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -136884,7 +136884,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_CONST_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_TMPVARCV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_TMPVARCV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137027,7 +137027,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_CV_TMPVARCV_HANDLER(
         }
     };
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_DIV_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137051,7 +137051,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_POW_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137075,7 +137075,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137262,7 +137262,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137373,7 +137373,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137485,7 +137485,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137597,7 +137597,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137708,7 +137708,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137820,7 +137820,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137932,7 +137932,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137956,7 +137956,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_BOOL_XOR_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -137980,7 +137980,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138192,7 +138192,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138423,7 +138423,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OP_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138475,7 +138475,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138616,7 +138616,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138748,7 +138748,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138840,7 +138840,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138894,7 +138894,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138948,7 +138948,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138972,7 +138972,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -138989,7 +138989,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_CV_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_DIM_UNSET_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -139043,7 +139043,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -139462,7 +139462,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -139533,7 +139533,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -139604,7 +139604,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -139966,7 +139966,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -139980,7 +139980,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_TMPVAR_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -140051,7 +140051,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -140750,7 +140750,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -141453,7 +141453,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -142156,7 +142156,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -142854,7 +142854,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -143206,7 +143206,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -143554,7 +143554,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -143902,7 +143902,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -144242,7 +144242,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -144304,7 +144304,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -144363,7 +144363,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -144650,7 +144650,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -145040,7 +145040,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -145440,7 +145440,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -145484,7 +145484,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_TMPVAR_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -145684,7 +145684,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -145764,7 +145764,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_TMPVAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146044,7 +146044,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146177,7 +146177,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146281,7 +146281,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_TMPVAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146592,7 +146592,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_TMP_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_CV_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146661,7 +146661,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_TMP_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146730,7 +146730,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_TMP_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146785,7 +146785,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146840,7 +146840,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_VAR_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_CV_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146909,7 +146909,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_VAR_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -146978,7 +146978,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147033,7 +147033,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147088,7 +147088,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_REF_SPEC_CV_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147155,7 +147155,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_VAR_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_VAR_HANDLER(
+unsafe fn ZEND_INSTANCEOF_SPEC_CV_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147286,7 +147286,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_VAR_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147699,7 +147699,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_CV_UNUSED(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_R_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_R_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147709,7 +147709,7 @@ unsafe extern "C" fn ZEND_FETCH_R_SPEC_CV_UNUSED_HANDLER(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_W_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_W_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147719,7 +147719,7 @@ unsafe extern "C" fn ZEND_FETCH_W_SPEC_CV_UNUSED_HANDLER(
         1 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_RW_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_RW_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147729,7 +147729,7 @@ unsafe extern "C" fn ZEND_FETCH_RW_SPEC_CV_UNUSED_HANDLER(
         2 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147742,7 +147742,7 @@ unsafe extern "C" fn ZEND_FETCH_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
         };
     return zend_fetch_var_address_helper_SPEC_CV_UNUSED(execute_data, opline, fetch_type);
 }
-unsafe extern "C" fn ZEND_FETCH_UNSET_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_UNSET_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147752,7 +147752,7 @@ unsafe extern "C" fn ZEND_FETCH_UNSET_SPEC_CV_UNUSED_HANDLER(
         5 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_IS_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_IS_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147762,7 +147762,7 @@ unsafe extern "C" fn ZEND_FETCH_IS_SPEC_CV_UNUSED_HANDLER(
         3 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147812,7 +147812,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147862,7 +147862,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -147879,7 +147879,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_UNUSED_HANDLER(
         return ZEND_NULL_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -148226,7 +148226,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -148569,7 +148569,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -148912,7 +148912,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -149247,7 +149247,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_VERIFY_RETURN_TYPE_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -149476,7 +149476,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_CV_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -149644,7 +149644,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_REF_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -149765,7 +149765,7 @@ unsafe extern "C" fn ZEND_SEND_REF_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -150050,7 +150050,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -150335,7 +150335,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -150733,7 +150733,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -150777,7 +150777,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_CV_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_UNSET_CV_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -150804,7 +150804,7 @@ unsafe extern "C" fn ZEND_UNSET_CV_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_VAR_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_UNSET_VAR_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -150844,7 +150844,7 @@ unsafe extern "C" fn ZEND_UNSET_VAR_SPEC_CV_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_SET_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_SET_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -150977,7 +150977,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_SET_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_EMPTY_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_EMPTY_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -151110,7 +151110,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_CV_SPEC_CV_UNUSED_EMPTY_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -151206,7 +151206,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CV_UNUSED_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_INSTANCEOF_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -151337,7 +151337,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_CV_UNUSED_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -151644,7 +151644,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_UNUSED_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_CHECK_VAR_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_CHECK_VAR_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -151662,7 +151662,7 @@ unsafe extern "C" fn ZEND_CHECK_VAR_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_MAKE_REF_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_MAKE_REF_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -151958,7 +151958,7 @@ unsafe extern "C" fn ZEND_MAKE_REF_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152044,7 +152044,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_CV_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_COUNT_ARRAY_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152072,7 +152072,7 @@ unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_GET_CLASS_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152167,7 +152167,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_CV_UNUSED_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_GET_TYPE_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_GET_TYPE_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152199,7 +152199,7 @@ unsafe extern "C" fn ZEND_GET_TYPE_SPEC_CV_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_SEND_VAR_EX_SIMPLE_SPEC_CV_UNUSED_HANDLER(
+unsafe fn ZEND_SEND_VAR_EX_SIMPLE_SPEC_CV_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152240,7 +152240,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SIMPLE_SPEC_CV_UNUSED_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_DIV_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_DIV_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152260,7 +152260,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POW_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_POW_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152280,7 +152280,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152464,7 +152464,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152529,7 +152529,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152594,7 +152594,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152706,7 +152706,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152819,7 +152819,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -152932,7 +152932,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
     }
     return zend_is_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153044,7 +153044,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153157,7 +153157,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
+unsafe fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153270,7 +153270,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_CV_JMPNZ_HANDLER(
     }
     return zend_is_not_equal_helper_SPEC(execute_data, opline, op1, op2);
 }
-unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_SPACESHIP_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153290,7 +153290,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_BOOL_XOR_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153310,7 +153310,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153518,7 +153518,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153747,7 +153747,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OP_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153795,7 +153795,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -153932,7 +153932,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154060,7 +154060,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_R_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154141,7 +154141,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_W_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154192,7 +154192,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_RW_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154243,7 +154243,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_IS_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154264,7 +154264,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154281,7 +154281,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_FUNC_ARG_SPEC_CV_CV_HANDLER(
         return ZEND_FETCH_DIM_R_SPEC_CV_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_DIM_UNSET_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154332,7 +154332,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154747,7 +154747,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_W_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154814,7 +154814,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_RW_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -154881,7 +154881,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -155239,7 +155239,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -155253,7 +155253,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_FUNC_ARG_SPEC_CV_CV_HANDLER(
         return ZEND_FETCH_OBJ_R_SPEC_CV_CV_HANDLER(execute_data, opline);
     };
 }
-unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -155320,7 +155320,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -156015,7 +156015,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -156714,7 +156714,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -157413,7 +157413,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -158107,7 +158107,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -158458,7 +158458,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CONST_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -158805,7 +158805,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -159152,7 +159152,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -159491,7 +159491,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_UNUSED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -159546,7 +159546,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_UNUSED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_USED_HANDLER(
+unsafe fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_USED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -159601,7 +159601,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_CV_RETVAL_USED_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_REF_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -159664,7 +159664,7 @@ unsafe extern "C" fn ZEND_ASSIGN_REF_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -159722,7 +159722,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CV_OP_DATA_CV_HANDLER(
+unsafe fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CV_OP_DATA_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -159777,7 +159777,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_CV_OP_DATA_CV_HANDLER(
         .offset(2 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -160061,7 +160061,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -160431,7 +160431,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_CV_HANDLER(
     opline = opline.offset(1 as ::core::ffi::c_int as isize);
     return opline;
 }
-unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -160830,7 +160830,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_INIT_ARRAY_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -160874,7 +160874,7 @@ unsafe extern "C" fn ZEND_INIT_ARRAY_SPEC_CV_CV_HANDLER(
         return opline;
     };
 }
-unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -161069,7 +161069,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_UNSET_OBJ_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -161145,7 +161145,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_CV_HANDLER(
         .offset(1 as ::core::ffi::c_int as isize) as *const zend_op;
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -161413,7 +161413,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -161542,7 +161542,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -161643,7 +161643,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -161950,7 +161950,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
-unsafe extern "C" fn ZEND_IS_IDENTICAL_NOTHROW_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_IS_IDENTICAL_NOTHROW_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -162016,7 +162016,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_NOTHROW_SPEC_CV_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_NOTHROW_SPEC_CV_CV_HANDLER(
+unsafe fn ZEND_IS_NOT_IDENTICAL_NOTHROW_SPEC_CV_CV_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
@@ -162078,7 +162078,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_NOTHROW_SPEC_CV_CV_HANDLER(
     }
     return opline;
 }
-unsafe extern "C" fn ZEND_NULL_HANDLER(
+unsafe fn ZEND_NULL_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {

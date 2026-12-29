@@ -530,7 +530,7 @@ pub unsafe fn xdebug_develop_post_deactivate() {
         >();
     }
 }
-unsafe extern "C" fn xdebug_silence_handler(
+unsafe fn xdebug_silence_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;

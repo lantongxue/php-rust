@@ -1551,7 +1551,7 @@ unsafe fn xdebug_common_assign_dim_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_handler(
+pub unsafe fn xdebug_assign_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1559,7 +1559,7 @@ pub unsafe extern "C" fn xdebug_assign_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_qm_assign_handler(
+pub unsafe fn xdebug_qm_assign_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1567,7 +1567,7 @@ pub unsafe extern "C" fn xdebug_qm_assign_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_op_handler(
+pub unsafe fn xdebug_assign_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
@@ -1575,7 +1575,7 @@ pub unsafe extern "C" fn xdebug_assign_op_handler(
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
 }
-pub unsafe extern "C" fn xdebug_assign_dim_op_handler(
+pub unsafe fn xdebug_assign_dim_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
@@ -1583,7 +1583,7 @@ pub unsafe extern "C" fn xdebug_assign_dim_op_handler(
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
 }
-pub unsafe extern "C" fn xdebug_assign_obj_op_handler(
+pub unsafe fn xdebug_assign_obj_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
@@ -1591,7 +1591,7 @@ pub unsafe extern "C" fn xdebug_assign_obj_op_handler(
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
 }
-pub unsafe extern "C" fn xdebug_assign_static_prop_op_handler(
+pub unsafe fn xdebug_assign_static_prop_op_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op: *const ::core::ffi::c_char = get_assign_operation(
@@ -1599,7 +1599,7 @@ pub unsafe extern "C" fn xdebug_assign_static_prop_op_handler(
     );
     return xdebug_common_assign_dim_handler(op, execute_data);
 }
-pub unsafe extern "C" fn xdebug_pre_inc_handler(
+pub unsafe fn xdebug_pre_inc_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1607,7 +1607,7 @@ pub unsafe extern "C" fn xdebug_pre_inc_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_post_inc_handler(
+pub unsafe fn xdebug_post_inc_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1615,7 +1615,7 @@ pub unsafe extern "C" fn xdebug_post_inc_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_pre_dec_handler(
+pub unsafe fn xdebug_pre_dec_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1623,7 +1623,7 @@ pub unsafe extern "C" fn xdebug_pre_dec_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_post_dec_handler(
+pub unsafe fn xdebug_post_dec_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1631,7 +1631,7 @@ pub unsafe extern "C" fn xdebug_post_dec_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_pre_inc_obj_handler(
+pub unsafe fn xdebug_pre_inc_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1639,7 +1639,7 @@ pub unsafe extern "C" fn xdebug_pre_inc_obj_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_post_inc_obj_handler(
+pub unsafe fn xdebug_post_inc_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1647,7 +1647,7 @@ pub unsafe extern "C" fn xdebug_post_inc_obj_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_pre_dec_obj_handler(
+pub unsafe fn xdebug_pre_dec_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1655,7 +1655,7 @@ pub unsafe extern "C" fn xdebug_pre_dec_obj_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_post_dec_obj_handler(
+pub unsafe fn xdebug_post_dec_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1671,7 +1671,7 @@ pub unsafe fn xdebug_assign_concat_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_dim_handler(
+pub unsafe fn xdebug_assign_dim_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1679,7 +1679,7 @@ pub unsafe extern "C" fn xdebug_assign_dim_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_obj_handler(
+pub unsafe fn xdebug_assign_obj_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1687,7 +1687,7 @@ pub unsafe extern "C" fn xdebug_assign_obj_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_ref_handler(
+pub unsafe fn xdebug_assign_ref_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1695,7 +1695,7 @@ pub unsafe extern "C" fn xdebug_assign_ref_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_obj_ref_handler(
+pub unsafe fn xdebug_assign_obj_ref_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1703,7 +1703,7 @@ pub unsafe extern "C" fn xdebug_assign_obj_ref_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_static_prop_handler(
+pub unsafe fn xdebug_assign_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1711,7 +1711,7 @@ pub unsafe extern "C" fn xdebug_assign_static_prop_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_static_prop_ref_handler(
+pub unsafe fn xdebug_assign_static_prop_ref_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1719,7 +1719,7 @@ pub unsafe extern "C" fn xdebug_assign_static_prop_ref_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_pre_inc_static_prop_handler(
+pub unsafe fn xdebug_pre_inc_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1727,7 +1727,7 @@ pub unsafe extern "C" fn xdebug_pre_inc_static_prop_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_pre_dec_static_prop_handler(
+pub unsafe fn xdebug_pre_dec_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1735,7 +1735,7 @@ pub unsafe extern "C" fn xdebug_pre_dec_static_prop_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_post_inc_static_prop_handler(
+pub unsafe fn xdebug_post_inc_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1743,7 +1743,7 @@ pub unsafe extern "C" fn xdebug_post_inc_static_prop_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_post_dec_static_prop_handler(
+pub unsafe fn xdebug_post_dec_static_prop_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(

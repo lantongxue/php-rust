@@ -1015,7 +1015,7 @@ unsafe fn xdebug_print_opcode_info(
         opnr,
     );
 }
-unsafe extern "C" fn xdebug_check_branch_entry_handler(
+unsafe fn xdebug_check_branch_entry_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
@@ -1111,7 +1111,7 @@ unsafe fn xdebug_count_line(
         (*line).count += 1;
     };
 }
-unsafe extern "C" fn xdebug_common_override_handler(
+unsafe fn xdebug_common_override_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
@@ -1137,7 +1137,7 @@ unsafe extern "C" fn xdebug_common_override_handler(
         execute_data,
     );
 }
-unsafe extern "C" fn xdebug_coverage_include_or_eval_handler(
+unsafe fn xdebug_coverage_include_or_eval_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut op_array: *mut zend_op_array = &raw mut (*(*execute_data).func).op_array;
@@ -2586,7 +2586,7 @@ pub unsafe fn xdebug_coverage_init_oparray(mut op_array: *mut zend_op_array) {
         .reserved[xdebug_globals.globals.coverage.code_coverage_filter_offset
         as usize] = tmp_fse.filtered_code_coverage as size_t as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn xdebug_switch_handler(
+unsafe fn xdebug_switch_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     let mut cur_opcode: *const zend_op = (*execute_data).opline;
