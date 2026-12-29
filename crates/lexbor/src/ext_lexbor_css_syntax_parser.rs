@@ -3788,7 +3788,6 @@ unsafe extern "C" fn lxb_css_syntax_parser_end_back(
     );
     return token;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_parser_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
@@ -3819,7 +3818,6 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end(
     (*rule).skip_consume = false_0 != 0;
     return lxb_css_syntax_parser_call_back(parser, token);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_parser_end_consume_token(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,

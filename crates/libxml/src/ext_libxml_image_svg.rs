@@ -441,7 +441,6 @@ unsafe fn php_libxml_parse_dimension(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_libxml_svg_image_handle(
     mut stream: *mut php_stream,
     mut result: *mut *mut php_gfxinfo,

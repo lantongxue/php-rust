@@ -1016,7 +1016,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_name_str(
     lexbor_str_append(str, mraw, (*data).name, (*data).length);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__undef_create(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1124,7 +1123,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize_name(
     mut at: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -1226,7 +1224,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize_name(
     mut at: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,

@@ -5747,7 +5747,6 @@ pub unsafe extern "C" fn lxb_css_property__undef_create(
         ::core::mem::size_of::<lxb_css_property__undef_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property__undef_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,
@@ -5773,7 +5772,6 @@ pub unsafe extern "C" fn lxb_css_property__undef_serialize(
             "non-null function pointer",
         )((*undef).value.data, (*undef).value.length, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property__undef_serialize_name(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -5848,7 +5846,6 @@ pub unsafe extern "C" fn lxb_css_property__custom_serialize(
             "non-null function pointer",
         )((*custom).value.data, (*custom).value.length, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property__custom_serialize_name(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -6011,7 +6008,6 @@ pub unsafe extern "C" fn lxb_css_property_width_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, property, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_width_serialize(
     mut property: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -6178,7 +6174,6 @@ pub unsafe extern "C" fn lxb_css_property_margin_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, property, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_margin_serialize(
     mut property: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -6473,7 +6468,6 @@ pub unsafe extern "C" fn lxb_css_property_border_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, property, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_border_serialize(
     mut property: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -6740,7 +6734,6 @@ pub unsafe extern "C" fn lxb_css_property_color_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, property, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_color_serialize(
     mut property: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -6817,7 +6810,6 @@ pub unsafe extern "C" fn lxb_css_property_top_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_top_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -8165,7 +8157,6 @@ pub unsafe extern "C" fn lxb_css_property_flex_basis_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_flex_basis_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -8767,7 +8758,6 @@ pub unsafe extern "C" fn lxb_css_property_text_decoration_line_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_text_decoration_line_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -8873,7 +8863,6 @@ pub unsafe extern "C" fn lxb_css_property_text_decoration_style_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_text_decoration_style_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
@@ -8898,7 +8887,6 @@ pub unsafe extern "C" fn lxb_css_property_text_decoration_color_destroy(
 ) -> *mut ::core::ffi::c_void {
     return lxb_css_property__undef_destroy(memory, style, self_destroy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_property_text_decoration_color_serialize(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,

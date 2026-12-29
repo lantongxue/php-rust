@@ -16,9 +16,7 @@ use crate::ext_intl_stage5_handlers::{
     intl_iterator_from_strings, timezone_object_construct,
 };
 
-#[no_mangle]
 pub static mut Calendar_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-#[no_mangle]
 pub static mut GregorianCalendar_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 
 pub unsafe fn calendar_ce() -> *mut zend_class_entry {

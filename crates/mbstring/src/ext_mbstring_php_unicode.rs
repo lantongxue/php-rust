@@ -453,7 +453,6 @@ fn prop_lookup(
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_unicode_is_prop1(
     mut code: ::core::ffi::c_ulong,
     mut prop: ::core::ffi::c_int,

@@ -42,7 +42,6 @@ struct resourcebundle_layout {
 const RB_ZO_OFFSET: usize = 32;
 const RB_OBJECT_SIZE: usize = 88;
 
-#[no_mangle]
 pub static mut ResourceBundle_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut RB_HANDLERS: zend_object_handlers = handlers_box();
 
@@ -817,7 +816,6 @@ pub unsafe extern "C" fn resourcebundle_register_class() {
 // ================= IntlDatePatternGenerator =================
 // IntlDatePatternGenerator_object { intl_error err;
 // DateTimePatternGenerator *dtpg; zend_object zo; } zo@24.
-#[no_mangle]
 pub static mut IntlDatePatternGenerator_ce_ptr: *mut zend_class_entry =
     ::core::ptr::null_mut();
 static mut DTPG_HANDLERS: zend_object_handlers = handlers_box();

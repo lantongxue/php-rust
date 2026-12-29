@@ -1403,7 +1403,6 @@ const fn build_date_bytes() -> [u8; 21] {
     }
     out
 }
-#[no_mangle]
 pub extern "C" fn php_version() -> *const ::core::ffi::c_char {
     return PHP_VERSION.as_ptr();
 }
@@ -2652,7 +2651,6 @@ pub static mut ini_entries: [zend_ini_entry_def; 86] = [_zend_ini_entry_def {
 static mut module_initialized: bool = false_0 != 0;
 static mut module_startup: bool = true_0 != 0;
 static mut module_shutdown: bool = false_0 != 0;
-#[no_mangle]
 pub unsafe extern "C" fn php_during_module_startup() -> bool {
     return module_startup;
 }
@@ -2668,7 +2666,6 @@ pub unsafe extern "C" fn php_get_module_initialized() -> bool {
 /// harness never calls — flip the startup flags so php_verror reports
 /// runtime errors under the active function name instead of
 /// "PHP Startup".
-#[no_mangle]
 pub unsafe extern "C" fn php_harness_module_startup_done() {
     module_initialized = true;
     module_startup = false;
@@ -2697,7 +2694,6 @@ pub unsafe extern "C" fn php_harness_set_module_initialized() {
 /// the `_done` half — so without this the same errors are attributed
 /// to "Unknown" (e.g. the assert.* deprecation origin). Wrap the `-d`
 /// loop in run_script_inner with begin/done.
-#[no_mangle]
 pub unsafe extern "C" fn php_harness_module_startup_begin() {
     module_startup = true;
     module_initialized = false;
@@ -3619,7 +3615,6 @@ unsafe extern "C" fn php_zend_stream_fsizer(mut handle: *mut ::core::ffi::c_void
 // streams through the SAPI path instead of the zend_fopen
 // fallback (which fails for fopencookie streams: fstat on a
 // fileno of -1 makes zend_stream_fixup fail silently).
-#[no_mangle]
 pub unsafe extern "C" fn php_stream_open_for_zend(mut handle: *mut zend_file_handle) -> zend_result {
     return php_stream_open_for_zend_ex(handle, USE_PATH | REPORT_ERRORS | STREAM_OPEN_FOR_INCLUDE);
 }
@@ -3698,7 +3693,6 @@ unsafe fn php_free_request_globals() {
 // Round 18: made pub — the harness wires this to
 // zend_message_dispatcher_p (the zend_startup equivalent,
 // Zend/zend.c:968).
-#[no_mangle]
 pub unsafe extern "C" fn php_message_handler_for_zend(
     mut message: zend_long,
     mut data: *const ::core::ffi::c_void,
@@ -4103,7 +4097,6 @@ unsafe fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
     }
     php_shutdown_ticks(core_globals_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_php_core(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     // Round 606: php-rust display branding (see
@@ -4478,7 +4471,6 @@ pub unsafe extern "C" fn php_module_shutdown() {
     gc_globals_dtor();
     zend_observer_shutdown();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_execute_script_ex(
     mut primary_file: *mut zend_file_handle,
     mut retval: *mut zval,
@@ -4958,7 +4950,6 @@ pub unsafe extern "C" fn php_handle_auth_data(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_lint_script(mut file: *mut zend_file_handle) -> zend_result {
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut retval: zend_result = FAILURE;

@@ -3536,7 +3536,6 @@ pub unsafe extern "C" fn php_libxml_error_handler(
     args_0 = args.clone();
     php_libxml_error_handler_va(PHP_LIBXML_ERROR, ctx, msg, args_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_libxml_initialize() {
     if !php_libxml_initialized {
         xmlInitParser();

@@ -194,7 +194,6 @@ pub unsafe extern "C" fn zend_string_alloc(len: usize, _persistent: bool) -> *mu
     ret
 }
 /// zend_string_release_ex(s, false)
-#[no_mangle]
 pub unsafe extern "C" fn zend_string_release_ex(s: *mut zend_string, _persistent: bool) {
     if php_zend_type_core::ptr_is_absent(s.is_null()) {
         return;
@@ -210,12 +209,10 @@ pub unsafe extern "C" fn zend_string_release_ex(s: *mut zend_string, _persistent
     }
 }
 /// zend_string_efree
-#[no_mangle]
 pub unsafe extern "C" fn zend_string_efree(s: *mut zend_string) {
     _efree(s as *mut ::core::ffi::c_void);
 }
 /// zend_string_copy
-#[no_mangle]
 pub unsafe extern "C" fn zend_string_copy(s: *mut zend_string) -> *mut zend_string {
     let type_info = *((s as *const u8).add(4) as *const u32);
     if type_info & (1 << 6) == 0 {
@@ -225,7 +222,6 @@ pub unsafe extern "C" fn zend_string_copy(s: *mut zend_string) -> *mut zend_stri
     s
 }
 /// zend_string_extend(s, len, false): realloc to len, keep content
-#[no_mangle]
 pub unsafe extern "C" fn zend_string_extend(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
     if zstr_len(s) >= len {
         return s;
@@ -236,7 +232,6 @@ pub unsafe extern "C" fn zend_string_extend(s: *mut zend_string, len: usize, _pe
     ret
 }
 /// zend_string_realloc(s, len, false)
-#[no_mangle]
 pub unsafe extern "C" fn zend_string_realloc(s: *mut zend_string, len: usize, _persistent: bool) -> *mut zend_string {
     let size = (24 + len + 1 + 7) & !7usize;
     let ret = _erealloc(s as *mut ::core::ffi::c_void, size) as *mut zend_string;

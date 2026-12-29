@@ -348,7 +348,6 @@ pub unsafe extern "C" fn mbfl_memory_device_strcat(
 ) -> ::core::ffi::c_int {
     return mbfl_memory_device_strncat(device, psrc, strlen(psrc));
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_strncat(
     mut device: *mut mbfl_memory_device,
     mut psrc: *const ::core::ffi::c_char,

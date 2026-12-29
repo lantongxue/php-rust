@@ -221,7 +221,6 @@ use php_zend_helpers::mb_convert_buf_add3;
 
 use php_zend_helpers::mb_convert_buf_add4;
 
-#[no_mangle]
 pub static mblen_table_utf8: [::core::ffi::c_uchar; 256] = [
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     1 as ::core::ffi::c_int as ::core::ffi::c_uchar,

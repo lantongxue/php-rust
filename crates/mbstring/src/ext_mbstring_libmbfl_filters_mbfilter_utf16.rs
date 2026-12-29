@@ -628,7 +628,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf16_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_utf16be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -737,7 +736,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf16be_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf16be(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -822,7 +820,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf16be(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_filt_conv_utf16le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

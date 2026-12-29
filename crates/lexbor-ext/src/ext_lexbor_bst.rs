@@ -124,7 +124,6 @@ pub unsafe extern "C" fn lexbor_bst_destroy(
     }
     return bst;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_entry_make(
     mut bst: *mut lexbor_bst_t,
     mut size: size_t,
@@ -307,7 +306,6 @@ pub unsafe extern "C" fn lexbor_bst_remove_close(
     }
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_remove_by_pointer(
     mut bst: *mut lexbor_bst_t,
     mut entry: *mut lexbor_bst_entry_t,
@@ -420,7 +418,6 @@ pub unsafe extern "C" fn lexbor_bst_serialize(
 ) {
     lexbor_bst_serialize_entry((*bst).root, callback, ctx, 0 as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_bst_serialize_entry(
     mut entry: *mut lexbor_bst_entry_t,
     mut callback: lexbor_callback_f,

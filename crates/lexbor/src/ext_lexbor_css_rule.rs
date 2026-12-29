@@ -746,7 +746,6 @@ pub unsafe extern "C" fn lxb_css_rule_destroy(
     }
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_serialize(
     mut rule: *const lxb_css_rule_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1288,7 +1287,6 @@ pub unsafe extern "C" fn lxb_css_rule_declaration_list_destroy(
     (*list).last = ::core::ptr::null_mut::<lxb_css_rule_t>();
     return list;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_declaration_list_serialize(
     mut list: *const lxb_css_rule_declaration_list_t,
     mut cb: lexbor_serialize_cb_f,

@@ -1436,7 +1436,6 @@ pub const LDAP_MOD_BVALUES: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const LDAP_SASL_QUIET: ::core::ffi::c_uint = 2 as ::core::ffi::c_uint;
 pub const PHP_LDAP_ESCAPE_FILTER: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_LDAP_ESCAPE_DN: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ldap_globals: zend_ldap_globals = _zend_ldap_globals {
     num_links: 0,
     max_links: 0,
@@ -3159,7 +3158,6 @@ pub unsafe extern "C" fn zm_activate_ldap(
     ldap_globals.tls_newctx = true_0 != 0;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_ldap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3949,7 +3947,6 @@ pub unsafe extern "C" fn zif_ldap_sasl_bind(
     }
     _php_sasl_freedefs(ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_unbind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5728,7 +5725,6 @@ pub unsafe extern "C" fn zif_ldap_get_attributes(
         num_attrib as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_get_values_len(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6824,7 +6820,6 @@ pub unsafe extern "C" fn zif_ldap_add_ext(
 ) {
     php_ldap_do_modify(execute_data, return_value, PHP_LD_FULL_ADD, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ldap_mod_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

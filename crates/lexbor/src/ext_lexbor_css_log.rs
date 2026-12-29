@@ -297,7 +297,6 @@ pub unsafe extern "C" fn lxb_css_log_type_by_id(
     }
     return lxb_css_log_types_map[type_0 as usize].msg as *const lxb_char_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_serialize(
     mut log: *mut lxb_css_log_t,
     mut cb: lexbor_serialize_cb_f,
@@ -400,7 +399,6 @@ pub unsafe extern "C" fn lxb_css_log_serialize_char(
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_message_serialize(
     mut msg: *mut lxb_css_log_message_t,
     mut cb: lexbor_serialize_cb_f,

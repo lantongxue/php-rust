@@ -3363,7 +3363,6 @@ unsafe extern "C" fn zm_globals_dtor_mbstring(mut mbstring_globals_0: *mut zend_
     }
     php_mb_regex_globals_free((*mbstring_globals_0).mb_regex_globals as *mut zend_mb_regex_globals);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3437,7 +3436,6 @@ pub unsafe extern "C" fn zm_shutdown_mbstring(
     php_internal_encoding_changed = None;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3454,7 +3452,6 @@ pub unsafe extern "C" fn zm_activate_mbstring(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_mbstring(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8092,7 +8089,6 @@ extern "C" fn php_mb_is_unsupported_no_encoding(mut no_enc: mbfl_no_encoding) ->
         || no_enc as ::core::ffi::c_int >= mbfl_no_encoding_cp50220 as ::core::ffi::c_int
             && no_enc as ::core::ffi::c_int <= mbfl_no_encoding_cp50222 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_convert_encoding_ex(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -8114,7 +8110,6 @@ pub unsafe extern "C" fn php_mb_convert_encoding_ex(
         .wrapping_add(num_errors as size_t);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_convert_encoding(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
@@ -8156,7 +8151,6 @@ unsafe fn mb_check_stack_limit() -> bool {
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_convert_encoding_recursive(
     mut input: *mut HashTable,
     mut to_encoding: *const mbfl_encoding,
@@ -10737,7 +10731,6 @@ unsafe fn jp_kana_convert(
     }
     return mb_convert_buf_result(&raw mut buf, encoding);
 }
-#[no_mangle]
 pub static mb_convert_kana_flags: [::core::ffi::c_char; 17] = [
     'A' as i32 as ::core::ffi::c_char,
     'R' as i32 as ::core::ffi::c_char,
@@ -15223,7 +15216,6 @@ pub unsafe extern "C" fn php_mb_mbchar_bytes(
     }
     return 1 as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_safe_strrchr(
     mut s: *const ::core::ffi::c_char,
     mut c: ::core::ffi::c_uint,
@@ -15268,7 +15260,6 @@ pub unsafe extern "C" fn php_mb_safe_strrchr(
     }
     return last;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_stripos(
     mut mode: bool,
     mut haystack: *mut zend_string,

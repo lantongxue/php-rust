@@ -1861,7 +1861,6 @@ unsafe extern "C" fn php_plain_files_dir_opener(
     }
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_fopen(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,

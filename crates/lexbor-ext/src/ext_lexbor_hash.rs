@@ -509,7 +509,6 @@ pub unsafe extern "C" fn lexbor_hash_search_by_hash_id(
     }
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_make_id(
     mut key: *const lxb_char_t,
     mut length: size_t,
@@ -529,7 +528,6 @@ pub unsafe extern "C" fn lexbor_hash_make_id(
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_make_id_lower(
     mut key: *const lxb_char_t,
     mut length: size_t,
@@ -553,7 +551,6 @@ pub unsafe extern "C" fn lexbor_hash_make_id_lower(
     hash_id = hash_id.wrapping_add(hash_id << 15 as ::core::ffi::c_int);
     return hash_id;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_hash_make_id_upper(
     mut key: *const lxb_char_t,
     mut length: size_t,

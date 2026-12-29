@@ -1078,7 +1078,6 @@ pub unsafe extern "C" fn lxb_dom_node_insert_after(
             .expect("non-null function pointer")(node);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_pre_insert_validity(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
@@ -1231,7 +1230,6 @@ pub unsafe extern "C" fn lxb_dom_node_pre_insert_validity(
     }
     return LXB_DOM_EXCEPTION_OK;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_pre_insert(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
@@ -1385,7 +1383,6 @@ pub unsafe extern "C" fn lxb_dom_node_replace_all_spec(
     }
     return lxb_dom_node_append_child(parent, node);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_remove_spec(
     mut node: *mut lxb_dom_node_t,
     mut suppress_observers: bool,

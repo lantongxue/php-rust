@@ -6036,7 +6036,6 @@ pub unsafe extern "C" fn lxb_css_value_angle_sr(
     data = lxb_css_unit_by_id((*angle).unit as lxb_css_type_t);
     return cb.expect("non-null function pointer")((*data).name, (*data).length, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_value_hue_sr(
     mut hue: *const lxb_css_value_hue_t,
     mut cb: lexbor_serialize_cb_f,

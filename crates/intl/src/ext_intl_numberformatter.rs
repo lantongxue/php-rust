@@ -183,7 +183,6 @@ extern "C" {
     fn intl_convert_utf16_offset_to_utf8(src: *const u16, src_len: i32, offset: i32) -> i32;
 }
 
-#[no_mangle]
 pub static mut NumberFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut NUMBERFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
     offset: 0,

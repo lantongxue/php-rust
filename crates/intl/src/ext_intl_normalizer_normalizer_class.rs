@@ -174,7 +174,6 @@ static mut CLASS_NORMALIZER_METHODS: [zend_function_entry; 4] = [
     },
 ];
 
-#[no_mangle]
 pub static mut Normalizer_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 
 unsafe fn register_class_normalizer() -> *mut zend_class_entry {

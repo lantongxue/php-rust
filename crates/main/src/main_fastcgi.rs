@@ -1026,7 +1026,6 @@ pub unsafe extern "C" fn fcgi_init() -> ::core::ffi::c_int {
     }
     return is_fastcgi;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_is_fastcgi() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero(is_initialized) { return fcgi_init() } else { return is_fastcgi };
 }
@@ -2532,7 +2531,6 @@ pub unsafe extern "C" fn fcgi_finish_request(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
     return (php_zend_type_core::ptr_is_present(req.is_null()) && php_zend_type_core::value_is_nonzero((*req).has_env)) as ::core::ffi::c_int;
 }

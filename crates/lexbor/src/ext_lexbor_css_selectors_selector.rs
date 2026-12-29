@@ -1555,7 +1555,6 @@ extern "C" fn lxb_css_selector_destroy_pseudo_element_function(
     mut selector: *mut lxb_css_selector_t,
     mut mem: *mut lxb_css_memory_t,
 ) {}
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
@@ -1564,7 +1563,6 @@ pub unsafe extern "C" fn lxb_css_selector_serialize(
     return lxb_selector_serialize_map[(*selector).type_0 as usize]
         .expect("non-null function pointer")(selector, cb, ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize_chain(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
@@ -2388,7 +2386,6 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_anb_of(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_combinator(
     mut selector: *mut lxb_css_selector_t,
     mut out_length: *mut size_t,

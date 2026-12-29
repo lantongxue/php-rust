@@ -1512,7 +1512,6 @@ pub unsafe extern "C" fn zm_globals_ctor_intl(mut intl_globals_0: *mut zend_intl
         ::core::mem::size_of::<zend_intl_globals>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1587,7 +1586,6 @@ pub extern "C" fn zm_activate_intl(
 ) -> zend_result {
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_intl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

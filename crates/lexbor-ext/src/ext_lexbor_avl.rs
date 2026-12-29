@@ -514,7 +514,6 @@ pub unsafe extern "C" fn lexbor_avl_foreach(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_avl_foreach_recursion(
     mut avl: *mut lexbor_avl_t,
     mut scope: *mut lexbor_avl_node_t,

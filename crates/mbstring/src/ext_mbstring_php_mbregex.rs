@@ -1243,7 +1243,6 @@ pub unsafe extern "C" fn php_mb_regex_set_default_mbctype(
 pub unsafe extern "C" fn php_mb_regex_get_mbctype() -> *const ::core::ffi::c_char {
     return _php_mb_regex_mbctype2name((*mbstring_globals.mb_regex_globals).current_mbctype);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mb_regex_get_mbctype_encoding() -> *const mbfl_encoding {
     return (*mbstring_globals.mb_regex_globals).current_mbctype_mbfl_encoding;
 }

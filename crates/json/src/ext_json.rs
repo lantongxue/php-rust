@@ -523,10 +523,8 @@ use php_zend_helpers::smart_str_extract;
 #[no_mangle]
 pub static mut php_json_serializable_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_json_exception_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut json_globals: zend_json_globals = _zend_json_globals {
     encoder_depth: 0,
     encode_max_depth: 0,

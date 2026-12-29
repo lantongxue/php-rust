@@ -287,7 +287,6 @@ pub unsafe extern "C" fn lxb_unicode_idna_destroy(
     }
     return idna;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_realloc(
     mut buf: *mut lxb_codepoint_t,
     mut buffer: *const lxb_codepoint_t,
@@ -326,7 +325,6 @@ pub unsafe extern "C" fn lxb_unicode_idna_realloc(
     *buf_end = tmp.offset(nlen as isize);
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_processing(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const lxb_char_t,
@@ -345,7 +343,6 @@ pub unsafe extern "C" fn lxb_unicode_idna_processing(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_processing_cp(
     mut idna: *mut lxb_unicode_idna_t,
     mut cps: *const lxb_codepoint_t,
@@ -844,7 +841,6 @@ pub unsafe extern "C" fn lxb_unicode_idna_validity_criteria(
         false_0 != 0,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_unicode_idna_validity_criteria_cp(
     mut data: *const lxb_codepoint_t,
     mut length: size_t,

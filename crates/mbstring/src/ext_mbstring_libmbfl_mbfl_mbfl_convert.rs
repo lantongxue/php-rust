@@ -794,7 +794,6 @@ pub unsafe extern "C" fn mbfl_convert_filter_devcat(
 ) {
     mbfl_convert_filter_feed_string(filter, (*src).buffer, (*src).pos);
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_strcat(
     mut filter: *mut mbfl_convert_filter,
     mut p: *const ::core::ffi::c_uchar,
@@ -942,7 +941,6 @@ pub unsafe extern "C" fn mbfl_filt_conv_illegal_output(
     (*filter).num_illegalchar = (*filter).num_illegalchar.wrapping_add(1);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_get_vtbl(
     mut from: *const mbfl_encoding,
     mut to: *const mbfl_encoding,

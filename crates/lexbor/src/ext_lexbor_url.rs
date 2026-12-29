@@ -2190,7 +2190,6 @@ unsafe fn lxb_url_scheme_copy_special(
     (*dst).type_0 = (*src).type_0;
     return lxb_url_str_copy(&raw const (*src).name, &raw mut (*dst).name, dst_mraw);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_url_path_set_null(mut url: *mut lxb_url_t) {
     if php_zend_type_core::ptr_is_absent((*url).path.str_0.data.is_null()) {
         return;
@@ -2416,7 +2415,6 @@ unsafe fn lxb_url_host_destroy(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_url_host_set_empty(
     mut host: *mut lxb_url_host_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -6657,7 +6655,6 @@ unsafe fn lxb_url_percent_decode_plus(
     (*str).length = dp.offset_from((*str).data) as ::core::ffi::c_long as size_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_url_erase(mut url: *mut lxb_url_t) {
     if php_zend_type_core::ptr_is_absent(url.is_null()) {
         return;
@@ -7333,7 +7330,6 @@ pub unsafe extern "C" fn lxb_url_serialize_password(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_url_serialize_host(
     mut host: *const lxb_url_host_t,
     mut cb: lexbor_serialize_cb_f,
@@ -8185,7 +8181,6 @@ pub unsafe extern "C" fn lxb_url_search_params_match_entry(
     }
     return ::core::ptr::null_mut::<lxb_url_search_entry_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_url_search_params_match(
     mut search_params: *mut lxb_url_search_params_t,
     mut name: *const lxb_char_t,

@@ -813,7 +813,6 @@ pub unsafe extern "C" fn php_stream_mode_from_str(
     }
     return TEMP_STREAM_READONLY;
 }
-#[no_mangle]
 pub extern "C" fn _php_stream_mode_to_str(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
@@ -927,7 +926,6 @@ pub unsafe extern "C" fn _php_stream_memory_open(
     }
     return stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_memory_get_buffer(
     mut stream: *mut php_stream,
 ) -> *mut zend_string {

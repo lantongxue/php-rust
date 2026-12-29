@@ -27,7 +27,6 @@ use crate::ext_intl_stage5_calendar::{
 use crate::ext_intl_stage5_common::*;
 use crate::ext_intl_stage5_handlers::timezone_object_construct;
 
-#[no_mangle]
 pub static mut IntlDateFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 
 static mut DATEFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {

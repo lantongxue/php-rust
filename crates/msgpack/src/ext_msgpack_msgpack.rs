@@ -870,7 +870,6 @@ unsafe extern "C" fn zm_info_msgpack(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub static mut msgpack_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

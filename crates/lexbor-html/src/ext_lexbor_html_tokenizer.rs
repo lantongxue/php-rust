@@ -633,7 +633,6 @@ unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
 }
 pub const LXB_HTML_TKZ_TEMP_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut lxb_html_tokenizer_eof: *const lxb_char_t = b"\0\0" as *const u8
     as *const ::core::ffi::c_char as *const lxb_char_t;
 #[no_mangle]

@@ -952,7 +952,6 @@ pub unsafe extern "C" fn lxb_dom_element_attr_append(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_attr_remove(
     mut element: *mut lxb_dom_element_t,
     mut attr: *mut lxb_dom_attr_t,
@@ -960,7 +959,6 @@ pub unsafe extern "C" fn lxb_dom_element_attr_remove(
     lxb_dom_attr_remove(attr);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_attr_by_name(
     mut element: *mut lxb_dom_element_t,
     mut qualified_name: *const lxb_char_t,

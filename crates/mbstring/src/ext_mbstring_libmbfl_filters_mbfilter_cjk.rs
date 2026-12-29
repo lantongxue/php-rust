@@ -28658,7 +28658,6 @@ pub static mut mbfl_encoding_hz: mbfl_encoding = {
         cut: None,
     }
 };
-#[no_mangle]
 pub static mut jisx0208_ucs_table: [::core::ffi::c_ushort; 7808] = [
     0x3000 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x3001 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -36469,11 +36468,9 @@ pub static mut jisx0208_ucs_table: [::core::ffi::c_ushort; 7808] = [
     0x51dc as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x7199 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static jisx0208_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 7808]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut jisx0212_ucs_table: [::core::ffi::c_ushort; 7211] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -43687,11 +43684,9 @@ pub static mut jisx0212_ucs_table: [::core::ffi::c_ushort; 7211] = [
     0x9fa3 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x9fa5 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static jisx0212_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 7211]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_a1_jis_table: [::core::ffi::c_ushort; 1120] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -44814,14 +44809,11 @@ pub static mut ucs_a1_jis_table: [::core::ffi::c_ushort; 1120] = [
     0xa7fd as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa7fe as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a1_jis_table_min: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a1_jis_table_max: ::core::ffi::c_int = (0 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1120]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_a2_jis_table: [::core::ffi::c_ushort; 4352] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -49176,14 +49168,11 @@ pub static mut ucs_a2_jis_table: [::core::ffi::c_ushort; 4352] = [
     0x2134 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a2_jis_table_min: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a2_jis_table_max: ::core::ffi::c_int = (0x2000 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 4352]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_i_jis_table: [::core::ffi::c_ushort; 20992] = [
     0x306c as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x437a as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -70178,14 +70167,11 @@ pub static mut ucs_i_jis_table: [::core::ffi::c_ushort; 20992] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_i_jis_table_min: ::core::ffi::c_int = 0x4e00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_i_jis_table_max: ::core::ffi::c_int = (0x4e00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 20992]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_r_jis_table: [::core::ffi::c_ushort; 230] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x212a as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -70418,9 +70404,7 @@ pub static mut ucs_r_jis_table: [::core::ffi::c_ushort; 230] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x216f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_r_jis_table_min: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_r_jis_table_max: ::core::ffi::c_int = (0xff00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 230]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
@@ -146703,7 +146687,6 @@ static ucs_r2_big5_table_max: ::core::ffi::c_int = (0xfe00 as usize).wrapping_ad
         (::core::mem::size_of::<[::core::ffi::c_ushort; 486]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut cp932ext1_ucs_table: [::core::ffi::c_ushort; 94] = [
     0x2460 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2461 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -146800,17 +146783,14 @@ pub static mut cp932ext1_ucs_table: [::core::ffi::c_ushort; 94] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut cp932ext1_ucs_table_min: ::core::ffi::c_int =
     (13 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int;
-#[no_mangle]
 pub static cp932ext1_ucs_table_max: ::core::ffi::c_int = (((13 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
         * 94 as ::core::ffi::c_int) as usize)
         .wrapping_add(
             (::core::mem::size_of::<[::core::ffi::c_ushort; 94]>() as usize)
                 .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut cp932ext1_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 84] = [
     [
         0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -147149,7 +147129,6 @@ pub static mut cp932ext1_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 8
         66 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 ];
-#[no_mangle]
 pub static mut cp932ext2_ucs_table: [::core::ffi::c_ushort; 376] = [
     0x7e8a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x891c as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -147528,17 +147507,14 @@ pub static mut cp932ext2_ucs_table: [::core::ffi::c_ushort; 376] = [
     0xff07 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xff02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut cp932ext2_ucs_table_min: ::core::ffi::c_int =
     (89 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int;
-#[no_mangle]
 pub static cp932ext2_ucs_table_max: ::core::ffi::c_int = (((89 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
         * 94 as ::core::ffi::c_int) as usize)
         .wrapping_add(
             (::core::mem::size_of::<[::core::ffi::c_ushort; 376]>() as usize)
                 .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut cp932ext3_ucs_table: [::core::ffi::c_ushort; 388] = [
     0x2170 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x2171 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -147929,17 +147905,14 @@ pub static mut cp932ext3_ucs_table: [::core::ffi::c_ushort; 388] = [
     0x9e19 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x9ed1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut cp932ext3_ucs_table_min: ::core::ffi::c_int =
     (115 as ::core::ffi::c_int - 1 as ::core::ffi::c_int) * 94 as ::core::ffi::c_int;
-#[no_mangle]
 pub static cp932ext3_ucs_table_max: ::core::ffi::c_int = (((115 as ::core::ffi::c_int - 1 as ::core::ffi::c_int)
         * 94 as ::core::ffi::c_int) as usize)
         .wrapping_add(
             (::core::mem::size_of::<[::core::ffi::c_ushort; 388]>() as usize)
                 .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
         ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut cp932ext3_ucs_table_paired_sorted: [[::core::ffi::c_ushort; 2]; 388] = [
     [
         0x2116 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -197930,7 +197903,6 @@ static ucs_r_cns11643_table_max: ::core::ffi::c_int = (0xfe00 as usize).wrapping
         (::core::mem::size_of::<[::core::ffi::c_uint; 486]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_uint>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut cp936_ucs_table: [::core::ffi::c_ushort; 24096] = [
     0x4e02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x4e04 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -222032,7 +222004,6 @@ pub static mut cp936_ucs_table: [::core::ffi::c_ushort; 24096] = [
 pub static cp936_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 24096]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut cp936_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe766 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe767 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -223464,7 +223435,6 @@ pub static mut cp936_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe80f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut cp936_pua_tbl2: [::core::ffi::c_ushort; 5] = [
     0xe810 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe811 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -223555,7 +223525,6 @@ pub static mut cp936_pua_tbl3: [::core::ffi::c_ushort; 81] = [
     0xe863 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xe864 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a1_cp936_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -224664,14 +224633,11 @@ pub static mut ucs_a1_cp936_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa7d7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a1_cp936_table_min: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a1_cp936_table_max: ::core::ffi::c_int = (0 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1106]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_a2_cp936_table: [::core::ffi::c_ushort; 1603] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -226277,14 +226243,11 @@ pub static mut ucs_a2_cp936_table: [::core::ffi::c_ushort; 1603] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1e1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a2_cp936_table_min: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a2_cp936_table_max: ::core::ffi::c_int = (0x2000 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1603]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_a3_cp936_table: [::core::ffi::c_ushort; 982] = [
     0xa1a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1a2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -227269,14 +227232,11 @@ pub static mut ucs_a3_cp936_table: [::core::ffi::c_ushort; 982] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa954 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a3_cp936_table_min: ::core::ffi::c_int = 0x3000 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a3_cp936_table_max: ::core::ffi::c_int = (0x3000 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 982]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_i_cp936_table: [::core::ffi::c_ushort; 20992] = [
     0xd2bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xb6a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248271,9 +248231,7 @@ pub static mut ucs_i_cp936_table: [::core::ffi::c_ushort; 20992] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_i_cp936_table_min: ::core::ffi::c_int = 0x4e00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_i_cp936_table_max: ::core::ffi::c_int = (0x4e00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 20992]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
@@ -248584,11 +248542,8 @@ static ucs_ci_cp936_table: [::core::ffi::c_ushort; 304] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_ci_cp936_table_min: ::core::ffi::c_int = 0xf900 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_ci_cp936_table_max: ::core::ffi::c_int = 0xfa2f as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_ci_s_cp936_table: [::core::ffi::c_ushort; 30] = [
     0xfe40 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe41 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248621,7 +248576,6 @@ pub static mut ucs_ci_s_cp936_table: [::core::ffi::c_ushort; 30] = [
     0xfe4e as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfe4f as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_cf_cp936_table: [::core::ffi::c_ushort; 32] = [
     0xa955 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa6f2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248656,14 +248610,11 @@ pub static mut ucs_cf_cp936_table: [::core::ffi::c_ushort; 32] = [
     0xa96d as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa96e as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_cf_cp936_table_min: ::core::ffi::c_int = 0xfe30 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_cf_cp936_table_max: ::core::ffi::c_int = (0xfe30 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 32]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_sfv_cp936_table: [::core::ffi::c_ushort; 32] = [
     0xa96f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa970 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248698,14 +248649,11 @@ pub static mut ucs_sfv_cp936_table: [::core::ffi::c_ushort; 32] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_sfv_cp936_table_min: ::core::ffi::c_int = 0xfe50 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_sfv_cp936_table_max: ::core::ffi::c_int = (0xfe50 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 32]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_hff_s_cp936_table: [::core::ffi::c_ushort; 6] = [
     0xa1e9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa1ea as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -248714,9 +248662,7 @@ pub static mut ucs_hff_s_cp936_table: [::core::ffi::c_ushort; 6] = [
     0xa957 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa3a4 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_hff_cp936_table_min: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_hff_cp936_table_max: ::core::ffi::c_int = 0xffff as ::core::ffi::c_int;
 static mbfl_cp936_pua_tbl: [[::core::ffi::c_ushort; 3]; 27] = [
     [
@@ -252439,7 +252385,6 @@ pub static mut gb18030_2022_pua_tbl1: [::core::ffi::c_ushort; 1429] = [
     0xe80f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_i_gb2312_table: [::core::ffi::c_ushort; 20904] = [
     0xd2bb as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xb6a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -273346,14 +273291,11 @@ pub static mut ucs_i_gb2312_table: [::core::ffi::c_ushort; 20904] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_i_gb2312_table_min: ::core::ffi::c_int = 0x4e00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_i_gb2312_table_max: ::core::ffi::c_int = (0x4e00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 20904]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut uhc1_ucs_table: [::core::ffi::c_ushort; 13300] = [
     0xac02 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xac03 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -286659,7 +286601,6 @@ pub static mut uhc1_ucs_table: [::core::ffi::c_ushort; 13300] = [
 pub static uhc1_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 13300]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut uhc3_ucs_table: [::core::ffi::c_ushort; 5170] = [
     0xd408 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xd41d as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -291832,11 +291773,9 @@ pub static mut uhc3_ucs_table: [::core::ffi::c_ushort; 5170] = [
     0x7fb2 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x8a70 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static uhc3_ucs_table_size: ::core::ffi::c_int = (::core::mem::size_of::<[::core::ffi::c_ushort; 5170]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_a1_uhc_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0x1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -292945,14 +292884,11 @@ pub static mut ucs_a1_uhc_table: [::core::ffi::c_ushort; 1106] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xacd7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a1_uhc_table_min: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a1_uhc_table_max: ::core::ffi::c_int = (0 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1106]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_a2_uhc_table: [::core::ffi::c_ushort; 1646] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -294601,14 +294537,11 @@ pub static mut ucs_a2_uhc_table: [::core::ffi::c_ushort; 1646] = [
     0xa2dd as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa2da as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a2_uhc_table_min: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a2_uhc_table_max: ::core::ffi::c_int = (0x2000 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1646]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_a3_uhc_table: [::core::ffi::c_ushort; 1246] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -295857,14 +295790,11 @@ pub static mut ucs_a3_uhc_table: [::core::ffi::c_ushort; 1246] = [
     0xa7ee as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa7e9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_a3_uhc_table_min: ::core::ffi::c_int = 0x2f00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_a3_uhc_table_max: ::core::ffi::c_int = (0x2f00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 1246]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_i_uhc_table: [::core::ffi::c_ushort; 21149] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -317016,14 +316946,11 @@ pub static mut ucs_i_uhc_table: [::core::ffi::c_ushort; 21149] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xcfcf as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_i_uhc_table_min: ::core::ffi::c_int = 0x4d00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_i_uhc_table_max: ::core::ffi::c_int = (0x4d00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 21149]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_s_uhc_table: [::core::ffi::c_ushort; 11428] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -328454,14 +328381,11 @@ pub static mut ucs_s_uhc_table: [::core::ffi::c_ushort; 11428] = [
     0xc651 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xc652 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_s_uhc_table_min: ::core::ffi::c_int = 0xab00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_s_uhc_table_max: ::core::ffi::c_int = (0xab00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 11428]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_r1_uhc_table: [::core::ffi::c_ushort; 524] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -328988,14 +328912,11 @@ pub static mut ucs_r1_uhc_table: [::core::ffi::c_ushort; 524] = [
     0xfae6 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xfca9 as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_r1_uhc_table_min: ::core::ffi::c_int = 0xf800 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_r1_uhc_table_max: ::core::ffi::c_int = (0xf800 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 524]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),
     ) as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut ucs_r2_uhc_table: [::core::ffi::c_ushort; 231] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa3a1 as ::core::ffi::c_int as ::core::ffi::c_ushort,
@@ -329229,9 +329150,7 @@ pub static mut ucs_r2_uhc_table: [::core::ffi::c_ushort; 231] = [
     0xa1cd as ::core::ffi::c_int as ::core::ffi::c_ushort,
     0xa3dc as ::core::ffi::c_int as ::core::ffi::c_ushort,
 ];
-#[no_mangle]
 pub static mut ucs_r2_uhc_table_min: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
-#[no_mangle]
 pub static ucs_r2_uhc_table_max: ::core::ffi::c_int = (0xff00 as usize).wrapping_add(
         (::core::mem::size_of::<[::core::ffi::c_ushort; 231]>() as usize)
             .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize),

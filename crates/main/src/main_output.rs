@@ -628,7 +628,6 @@ pub static mut output_globals: zend_output_globals = _zend_output_globals {
     output_start_lineno: 0,
     flags: 0,
 };
-#[no_mangle]
 pub static php_output_default_handler_name: [::core::ffi::c_char; 23] = { const __S: &[u8; 23] = b"default output handler\0"; let mut __a = [0 as ::core::ffi::c_char; 23]; let mut __i = 0usize; while __i < 23 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub static php_output_devnull_handler_name: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"null output handler\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 static mut php_output_handler_aliases: HashTable = _zend_array {
@@ -1633,7 +1632,6 @@ pub unsafe extern "C" fn php_output_handler_dtor(mut handler: *mut php_output_ha
         ::core::mem::size_of::<php_output_handler>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_output_handler_free(mut h: *mut *mut php_output_handler) {
     let mut handler: *mut php_output_handler = *h;
     if php_zend_type_core::ptr_is_present(handler.is_null()) {

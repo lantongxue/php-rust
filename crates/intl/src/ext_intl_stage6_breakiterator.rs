@@ -70,12 +70,9 @@ struct BreakState {
     last_cp: i32,
 }
 
-#[no_mangle]
 pub static mut BreakIterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-#[no_mangle]
 pub static mut RuleBasedBreakIterator_ce_ptr: *mut zend_class_entry =
     ::core::ptr::null_mut();
-#[no_mangle]
 pub static mut CodePointBreakIterator_ce_ptr: *mut zend_class_entry =
     ::core::ptr::null_mut();
 static mut IntlPartsIterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();

@@ -615,7 +615,6 @@ unsafe fn msgpack_convert_string_to_properties(
     zend_string_release(prot_name as *mut zend_string);
     return return_code;
 }
-#[no_mangle]
 pub unsafe extern "C" fn msgpack_convert_array(
     mut return_value: *mut zval,
     mut tpl: *mut zval,

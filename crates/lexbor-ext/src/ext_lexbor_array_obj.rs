@@ -138,7 +138,6 @@ pub unsafe extern "C" fn lexbor_array_obj_destroy(
     }
     return array;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lexbor_array_obj_expand(
     mut array: *mut lexbor_array_obj_t,
     mut up_to: size_t,

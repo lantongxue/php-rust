@@ -193,7 +193,6 @@ impl FabricatedVaList {
     }
 }
 
-#[no_mangle]
 pub static mut MessageFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut MESSAGEFORMATTER_HANDLERS: zend_object_handlers = zend_object_handlers {
     offset: 0,

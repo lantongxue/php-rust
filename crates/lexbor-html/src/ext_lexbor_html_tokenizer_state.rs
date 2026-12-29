@@ -81450,7 +81450,6 @@ unsafe extern "C" fn lxb_html_tokenizer_state_markup_declaration_cdata(
     (*tkz).markup = pos;
     return end;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_state_cdata_section_before(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut data: *const lxb_char_t,

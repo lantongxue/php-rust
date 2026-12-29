@@ -1849,7 +1849,6 @@ pub unsafe extern "C" fn lxb_html_tree_adjust_svg_attributes(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_tree_adjust_foreign_attributes(
     mut tree: *mut lxb_html_tree_t,
     mut attr: *mut lxb_dom_attr_t,

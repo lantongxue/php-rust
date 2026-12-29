@@ -1567,7 +1567,6 @@ fn msgpack_unpacker_fetch_object(
 }
 static mut msgpack_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
-#[no_mangle]
 pub static mut msgpack_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -1838,7 +1837,6 @@ static mut msgpack_base_methods: [zend_function_entry; 6] = [_zend_function_entr
 static mut msgpack_unpacker_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut msgpack_unpacker_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,

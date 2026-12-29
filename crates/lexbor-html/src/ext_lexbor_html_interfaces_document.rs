@@ -679,7 +679,6 @@ pub unsafe extern "C" fn lxb_html_document_create() -> *mut lxb_html_document_t 
         ::core::ptr::null_mut::<lxb_html_document_t>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_html_document_clean(
     mut document: *mut lxb_html_document_t,
 ) {

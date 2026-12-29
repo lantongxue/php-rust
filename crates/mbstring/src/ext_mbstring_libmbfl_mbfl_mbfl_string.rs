@@ -131,7 +131,6 @@ pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 pub type _mbfl_string = php_zend_layout::MbflString<mbfl_encoding>;
 pub type mbfl_string = _mbfl_string;
-#[no_mangle]
 pub unsafe extern "C" fn mbfl_string_init_set(
     mut string: *mut mbfl_string,
     mut encoding: *const mbfl_encoding,

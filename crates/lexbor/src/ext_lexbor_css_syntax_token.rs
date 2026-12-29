@@ -1547,7 +1547,6 @@ pub unsafe extern "C" fn lxb_css_syntax_token_type_id_by_name(
     }
     return (*entry).value as uintptr_t as lxb_css_syntax_token_type_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_serialize(
     mut token: *const lxb_css_syntax_token_t,
     mut cb: lxb_css_syntax_token_cb_f,

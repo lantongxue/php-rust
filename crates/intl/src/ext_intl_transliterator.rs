@@ -66,9 +66,7 @@ extern "C" {
     fn uenum_close(en: *mut UEnumeration);
 }
 
-#[no_mangle]
 pub static mut Transliterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-#[no_mangle]
 pub static mut Transliterator_handlers: zend_object_handlers = zend_object_handlers {
     offset: 0,
     _pad: 0,

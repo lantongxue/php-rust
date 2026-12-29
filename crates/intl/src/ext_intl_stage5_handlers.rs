@@ -24,9 +24,7 @@ extern "C" {
     );
 }
 
-#[no_mangle]
 pub static mut TimeZone_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
-#[no_mangle]
 pub static mut IntlIterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 
 pub unsafe fn timezone_ce() -> *mut zend_class_entry {
