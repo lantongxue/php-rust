@@ -206,7 +206,7 @@ pub(crate) unsafe fn rt_constant(opline: *const zend_op, node: znode_op) -> *mut
 /// ZVAL_UNDEF(z) / ZVAL_NULL(z): Z_TYPE_INFO_P(z) = type
 /// (zend_types.h:1099-1106). The value word is left
 /// untouched, exactly as upstream.
-pub(crate) unsafe fn zval_set_type_info(mut z: *mut zval, type_info: u32) {
+pub(crate) fn zval_set_type_info(z: &mut zval, type_info: u32) {
     (*z).u1.type_info = type_info;
 }
 
@@ -579,7 +579,7 @@ pub unsafe extern "C" fn zend_jit_copy_extra_args_helper_ex_impl(
                 // (zend_types.h:1459-1467, 64-bit form).
                 (*dst).value.ptr = (*src).value.ptr;
                 (*dst).u1.type_info = (*src).u1.type_info;
-                zval_set_type_info(src, IS_UNDEF as u32);
+                zval_set_type_info(&mut *(src), IS_UNDEF as u32);
                 src = src.sub(1);
                 dst = dst.sub(1);
                 if src == end {
@@ -689,7 +689,7 @@ unsafe fn deprecated_nodiscard_common(
         // RETURN_VALUE_USED(opline): result_type !=
         // IS_UNUSED.
         if php_zend_type_core::ptr_is_present(opline.is_null()) && (*opline).result_type != IS_UNUSED {
-            zval_set_type_info(ex_var(execute_data, (*opline).result.var), IS_UNDEF as u32);
+            zval_set_type_info(&mut *(ex_var(execute_data, (*opline).result.var)), IS_UNDEF as u32);
         }
 
         zend_vm_stack_free_args(call);
@@ -811,7 +811,7 @@ pub unsafe extern "C" fn zend_jit_undefined_long_key_impl(execute_data: *mut zen
         c"Undefined array key %ld".as_ptr(),
         (*dim).value.lval,
     );
-    zval_set_type_info(result, IS_NULL as u32);
+    zval_set_type_info(&mut *(result), IS_NULL as u32);
 }
 
 #[no_mangle]
@@ -835,7 +835,7 @@ pub unsafe extern "C" fn zend_jit_undefined_long_key_ex_impl(
     let result = ex_var(execute_data, (*opline).result.var);
 
     zend_error(E_WARNING, c"Undefined array key %ld".as_ptr(), key);
-    zval_set_type_info(result, IS_NULL as u32);
+    zval_set_type_info(&mut *(result), IS_NULL as u32);
 }
 
 /// Upstream ABI: void (zend_long key); execute_data in
@@ -906,7 +906,7 @@ pub unsafe extern "C" fn zend_jit_undefined_string_key_impl(execute_data: *mut z
             (str_ as *const u8).add(24) as *const c_char,
         );
     }
-    zval_set_type_info(result, IS_NULL as u32);
+    zval_set_type_info(&mut *(result), IS_NULL as u32);
 }
 
 #[no_mangle]
@@ -983,7 +983,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
                 c"Undefined constant \"%s\"".as_ptr(),
                 ((*name_zv).value.ptr as *const u8).add(24) as *const c_char,
             );
-            zval_set_type_info(ex_var(execute_data, (*opline).result.var), IS_UNDEF as u32);
+            zval_set_type_info(&mut *(ex_var(execute_data, (*opline).result.var)), IS_UNDEF as u32);
         }
         // ENCODE_SPECIAL_CACHE_NUM(zend_hash_num_elements(&*(// EG(zend_constants)))): ((num << 1) | CACHE_SPECIAL);
         // zend_hash_num_elements is ht->nNumOfElements
@@ -1014,7 +1014,7 @@ pub unsafe extern "C" fn zend_quick_get_constant_impl(
                 );
                 *constant_flags &= !CONST_RECURSIVE; // CONST_UNPROTECT_RECURSION
                 if !eg_read_ptr(EG_EXCEPTION_OFFSET).is_null() {
-                    zval_set_type_info(ex_var(execute_data, (*opline).result.var), IS_UNDEF as u32);
+                    zval_set_type_info(&mut *(ex_var(execute_data, (*opline).result.var)), IS_UNDEF as u32);
                     return ::core::ptr::null_mut();
                 }
             }

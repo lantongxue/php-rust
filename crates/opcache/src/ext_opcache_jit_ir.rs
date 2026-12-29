@@ -1959,7 +1959,7 @@ pub fn ir_ntzl(num: u64) -> u32 {
     num.trailing_zeros()
 }
 
-pub(crate) unsafe fn set_optx(mut insn: *mut ir_insn, optx: u32) {
+pub(crate) fn set_optx(insn: &mut ir_insn, optx: u32) {
     (*insn).op = optx as u8;
     (*insn).type_ = (optx >> 8) as u8;
     (*insn).inputs_count = (optx >> 16) as u16;
@@ -2103,11 +2103,11 @@ pub unsafe extern "C" fn ir_init(
     ) as *mut ir_insn;
     (*ctx).ir_base = buf.offset(consts_limit as isize);
     make_nop(&mut *(base_insn(ctx, IR_UNUSED)));
-    set_optx(base_insn(ctx, IR_NULL), ir_opt(IR_C_ADDR as u32, IR_ADDR as u32));
+    set_optx(&mut *(base_insn(ctx, IR_NULL)), ir_opt(IR_C_ADDR as u32, IR_ADDR as u32));
     set_val_u64(&mut *(base_insn(ctx, IR_NULL)), 0);
-    set_optx(base_insn(ctx, IR_FALSE), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
+    set_optx(&mut *(base_insn(ctx, IR_FALSE)), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
     set_val_u64(&mut *(base_insn(ctx, IR_FALSE)), 0);
-    set_optx(base_insn(ctx, IR_TRUE), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
+    set_optx(&mut *(base_insn(ctx, IR_TRUE)), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
     set_val_u64(&mut *(base_insn(ctx, IR_TRUE)), 1);
 }
 
@@ -2184,7 +2184,7 @@ pub unsafe extern "C" fn ir_unique_const_addr(ctx: *mut ir_ctx, addr: usize) -> 
     let ref_ = ir_next_const(ctx);
     let insn = base_insn(ctx, ref_);
     // C: IR_OPT(IR_ADDR, IR_ADDR) — op 6 is IR_C_ADDR.
-    set_optx(insn, ir_opt(IR_ADDR as u32, IR_ADDR as u32));
+    set_optx(&mut *(insn), ir_opt(IR_ADDR as u32, IR_ADDR as u32));
     set_val_u64(&mut *(insn), addr as u64);
     (*insn).op1 = IR_UNUSED; // prev_const: not in the chain
     ref_
@@ -2244,7 +2244,7 @@ pub unsafe extern "C" fn ir_const_ex(
     ref_ = ir_next_const(ctx);
     let insn = base_insn(ctx, ref_);
     (*insn).op1 = prev; // prev_const
-    set_optx(insn, optx);
+    set_optx(&mut *(insn), optx);
     set_val_u64(&mut *(insn), val.u64_);
     ref_
 }
@@ -2467,7 +2467,7 @@ pub unsafe extern "C" fn ir_emit(
 ) -> ir_ref {
     let ref_ = ir_next_insn(ctx);
     let insn = base_insn(ctx, ref_);
-    set_optx(insn, opt);
+    set_optx(&mut *(insn), opt);
     (*insn).op1 = op1;
     (*insn).op2 = op2;
     (*insn).op3 = op3;
@@ -2512,7 +2512,7 @@ pub unsafe extern "C" fn ir_emit_n(ctx: *mut ir_ctx, opt: u32, count: i32) -> ir
     }
     (*ctx).insns_count = ref_ + 1 + count / 4;
     let insn = base_insn(ctx, ref_);
-    set_optx(insn, opt | ((count as u32) << IR_OPT_INPUTS_SHIFT));
+    set_optx(&mut *(insn), opt | ((count as u32) << IR_OPT_INPUTS_SHIFT));
     let mut i = 1;
     let mut p = (insn as *mut ir_ref).add(1);
     while i <= (count | 3) {
@@ -5297,7 +5297,7 @@ unsafe fn fold_emit(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: ir_ref, op3: i
     if php_zend_type_core::ptr_is_absent((*ctx).use_lists.is_null()) {
         FoldOutcome::Done(ir_emit(ctx, opt, op1, op2, op3))
     } else {
-        set_optx(&mut (*ctx).fold_insn, opt);
+        set_optx(&mut *(&mut (*ctx).fold_insn), opt);
         (*ctx).fold_insn.op1 = op1;
         (*ctx).fold_insn.op2 = op2;
         (*ctx).fold_insn.op3 = op3;
@@ -6042,7 +6042,7 @@ pub unsafe extern "C" fn ir_folding(
                             op3_insn = (*ctx).ir_base.offset(op3 as isize);
                             continue 'restart;
                         } else {
-                            set_optx(&mut (*ctx).fold_insn, opt);
+                            set_optx(&mut *(&mut (*ctx).fold_insn), opt);
                             (*ctx).fold_insn.op1 = op1;
                             (*ctx).fold_insn.op2 = op2;
                             (*ctx).fold_insn.op3 = op3;
@@ -6083,7 +6083,7 @@ pub unsafe extern "C" fn ir_folding(
             (*ctx).prev_insn_chain[op as usize] = ref_;
             return ref_;
         } else {
-            set_optx(&mut (*ctx).fold_insn, opt);
+            set_optx(&mut *(&mut (*ctx).fold_insn), opt);
             (*ctx).fold_insn.op1 = op1;
             (*ctx).fold_insn.op2 = op2;
             (*ctx).fold_insn.op3 = op3;

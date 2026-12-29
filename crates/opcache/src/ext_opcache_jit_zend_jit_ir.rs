@@ -60726,13 +60726,13 @@ pub unsafe extern "C" fn zend_jit_trace_exit(
                 debug_assert!(php_zend_type_core::ptr_is_present(op.is_null()));
                 op = op.sub(1);
                 if (*op).opcode == ZEND_FETCH_DIM_IS {
-                    zval_set_null(ex_var_num_ptr(execute_data, i));
+                    zval_set_null(&mut *(ex_var_num_ptr(execute_data, i)));
                 } else if (*op).opcode == ZEND_FETCH_OBJ_IS
                     && ((*val).u2 & (IS_PROP_LAZY | IS_PROP_UNINIT))
                         == IS_PROP_UNINIT
                 {
                     // Z_PROP_FLAG_P(val) is val->u2.extra
-                    zval_set_null(ex_var_num_ptr(execute_data, i));
+                    zval_set_null(&mut *(ex_var_num_ptr(execute_data, i)));
                 } else {
                     debug_assert!(
                         (*op).opcode == ZEND_FETCH_DIM_R
