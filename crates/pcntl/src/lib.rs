@@ -8,5 +8,6 @@
 //! modules so existing paths keep working and main-line merges
 //! stay small.
 
+pub mod pcntl_core;
 pub mod ext_pcntl_pcntl;
 pub mod ext_pcntl_php_signal;

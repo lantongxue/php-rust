@@ -3774,7 +3774,7 @@ pub unsafe extern "C" fn zif_pcntl_signal(
         }
         return;
     }
-    if signo < 1 as zend_long {
+    if !crate::pcntl_core::signo_at_least_one(signo) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be greater than or equal to 1\0" as *const u8
@@ -3782,7 +3782,7 @@ pub unsafe extern "C" fn zif_pcntl_signal(
         );
         return;
     }
-    if signo >= pcntl_globals.num_signals as zend_long {
+    if !crate::pcntl_core::signo_below(signo, pcntl_globals.num_signals as i64) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be less than %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4154,7 +4154,7 @@ pub unsafe extern "C" fn zif_pcntl_signal_get_handler(
     if sigmax < __libc_current_sigrtmax() {
         sigmax = __libc_current_sigrtmax();
     }
-    if signo < 1 as zend_long || signo > sigmax as zend_long {
+    if !crate::pcntl_core::signo_in_range(signo, sigmax as i64) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 1 and %d\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4248,7 +4248,7 @@ unsafe fn php_pcntl_set_user_signal_infos(
                 );
                 return false_0 != 0;
             }
-            if tmp < 1 as zend_long || tmp >= pcntl_globals.num_signals as zend_long {
+            if !crate::pcntl_core::signal_in_set(tmp, pcntl_globals.num_signals as i64) {
                 zend_argument_value_error(
                     arg_num as uint32_t,
                     b"signals must be between 1 and %d\0" as *const u8
@@ -4413,9 +4413,7 @@ pub unsafe extern "C" fn zif_pcntl_sigprocmask(
         }
         return;
     }
-    if how != SIG_BLOCK as zend_long && how != SIG_UNBLOCK as zend_long
-        && how != SIG_SETMASK as zend_long
-    {
+    if !crate::pcntl_core::how_valid(how) {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be one of SIG_BLOCK, SIG_UNBLOCK, or SIG_SETMASK\0" as *const u8
@@ -4809,7 +4807,7 @@ pub unsafe extern "C" fn zif_pcntl_sigtimedwait(
         );
         return;
     }
-    if php_zend_type_core::value_is_negative(tv_nsec) || tv_nsec >= 1000000000 as zend_long {
+    if !crate::pcntl_core::nsec_valid(tv_nsec) {
         zend_argument_value_error(
             4 as uint32_t,
             b"must be between 0 and 1e9\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6414,7 +6412,7 @@ pub unsafe extern "C" fn zif_pcntl_setcpuaffinity(
             } else {
                 cpu = (*ncpu).value.lval;
             }
-            if php_zend_type_core::value_is_negative(cpu) || cpu >= maxcpus {
+            if !crate::pcntl_core::cpu_valid(cpu, maxcpus) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"cpu id must be between 0 and %ld (%ld)\0" as *const u8
