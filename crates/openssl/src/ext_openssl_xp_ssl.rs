@@ -3922,7 +3922,7 @@ unsafe fn php_openssl_setup_crypto(
         }
     {
         let mut lval: zend_long = zval_get_long(val);
-        if php_zend_type_core::value_is_negative(lval) || lval > 5 as zend_long {
+        if !crate::openssl_core::security_level_valid(lval) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,

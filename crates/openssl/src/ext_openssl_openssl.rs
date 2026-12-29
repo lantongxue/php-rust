@@ -7152,9 +7152,10 @@ pub unsafe extern "C" fn zif_openssl_csr_sign(
                     b"Private key does not correspond to signing cert\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-            } else if php_zend_type_core::value_is_negative(num_days)
-                || num_days > LONG_MAX as zend_long / 86400 as zend_long
-            {
+            } else if !crate::openssl_core::cert_days_valid(
+                num_days,
+                LONG_MAX as zend_long / 86400 as zend_long,
+            ) {
                 php_error_docref(
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     E_WARNING,
@@ -8682,40 +8683,28 @@ pub unsafe extern "C" fn zif_openssl_pbkdf2(
     {
         return;
     }
-    if (password_len > 2147483647 as ::core::ffi::c_int as size_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
+    if crate::openssl_core::pbkdf2_len_too_long(password_len) {
         zend_argument_value_error(
             1 as uint32_t,
             b"password is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if (salt_len > 2147483647 as ::core::ffi::c_int as size_t) as ::core::ffi::c_int
-        as ::core::ffi::c_long != 0
-    {
+    if crate::openssl_core::pbkdf2_len_too_long(salt_len) {
         zend_argument_value_error(
             2 as uint32_t,
             b"salt is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if ((key_length > 2147483647 as ::core::ffi::c_int as zend_long)
-        || (key_length
-            < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long))
-    {
+    if !crate::openssl_core::int32_arg_valid(key_length) {
         zend_argument_value_error(
             3 as uint32_t,
             b"key is too long\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if ((iterations > 2147483647 as ::core::ffi::c_int as zend_long)
-        || (iterations
-            < (-(2147483647 as ::core::ffi::c_int) - 1 as ::core::ffi::c_int)
-                as zend_long))
-    {
+    if !crate::openssl_core::int32_arg_valid(iterations) {
         zend_argument_value_error(
             4 as uint32_t,
             b"iterations is too long\0" as *const u8 as *const ::core::ffi::c_char,
@@ -11114,7 +11103,7 @@ pub unsafe extern "C" fn zif_openssl_cms_encrypt(
                                             0 as ::core::ffi::c_long,
                                             NULL_0,
                                         );
-                                        match encoding {
+                                        match crate::openssl_core::encoding_kind(encoding) {
                                             1 => {
                                                 if SMIME_write_CMS(
                                                     outfile,
@@ -11958,7 +11947,7 @@ pub unsafe extern "C" fn zif_openssl_cms_sign(
                                 match current_block {
                                     8163445327554959210 => {}
                                     _ => {
-                                        match encoding {
+                                        match crate::openssl_core::encoding_kind(encoding) {
                                             1 => {
                                                 if SMIME_write_CMS(
                                                     outfile,
@@ -12352,7 +12341,7 @@ pub unsafe extern "C" fn zif_openssl_cms_decrypt(
                     b"w\0" as *const u8 as *const ::core::ffi::c_char,
                 );
                 if php_zend_type_core::ptr_is_present(out.is_null()) {
-                    match encoding {
+                    match crate::openssl_core::encoding_kind(encoding) {
                         0 => {
                             cms = php_openssl_d2i_bio_cms(in_0);
                             current_block = 12387625063048049585;

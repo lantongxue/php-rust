@@ -36,6 +36,23 @@ pub fn err_get_reason(errcode: u64, system_flag: u64, system_mask: u64) -> i32 {
     }
 }
 
+
+/// Certificate validity days: 0..=LONG_MAX/86400 (caller max).
+pub fn cert_days_valid(days: i64, max: i64) -> bool { (0..=max).contains(&days) }
+/// SSL security_level context option: 0..=5.
+pub fn security_level_valid(level: i64) -> bool { (0..=5).contains(&level) }
+/// OPENSSL_ENCODING_DER/SMIME/PEM = 0/1/2, else -1 sentinel
+/// (classification only; adapter keeps upstream check order).
+pub fn encoding_kind(encoding: i64) -> i64 {
+    if (0..=2).contains(&encoding) { encoding } else { -1 }
+}
+/// pbkdf2 password/salt length must fit i32.
+pub fn pbkdf2_len_too_long(len: usize) -> bool { len > i32::MAX as usize }
+/// pbkdf2 key_length/iterations must fit i32.
+pub fn int32_arg_valid(v: i64) -> bool {
+    (i32::MIN as i64..=i32::MAX as i64).contains(&v)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -57,5 +74,16 @@ mod tests {
             err_get_reason(flag | 0x12345678, flag, i32::MAX as u64),
             0x12345678
         );
+        assert!(cert_days_valid(0, 100) && cert_days_valid(100, 100));
+        assert!(!cert_days_valid(-1, 100) && !cert_days_valid(101, 100));
+        assert!(security_level_valid(0) && security_level_valid(5));
+        assert!(!security_level_valid(-1) && !security_level_valid(6));
+        assert_eq!(encoding_kind(0), 0);
+        assert_eq!(encoding_kind(2), 2);
+        assert_eq!(encoding_kind(3), -1);
+        assert_eq!(encoding_kind(-1), -1);
+        assert!(!pbkdf2_len_too_long(2147483647) && pbkdf2_len_too_long(2147483648));
+        assert!(int32_arg_valid(-2147483648) && int32_arg_valid(2147483647));
+        assert!(!int32_arg_valid(2147483648));
     }
 }
