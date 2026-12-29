@@ -13,6 +13,7 @@ path = "src/lib.rs"
 # to the rest of the translation through extern "C" declarations
 # (linker-resolved), like crates/ext.
 [dependencies]
+php-c2rust-lexbor-unicode = { path = "../lexbor-unicode" } # pure-rust round 150 cross-crate use
 php-c2rust-lexbor-ext = { path = "../lexbor-ext" } # pure-rust round 150 cross-crate use
 php-lexbor-helpers = { path = "../lexbor-helpers" } # pure-Rust line round 114
 php-lexbor-layout = { path = "../lexbor-layout" } # pure-Rust line round 78

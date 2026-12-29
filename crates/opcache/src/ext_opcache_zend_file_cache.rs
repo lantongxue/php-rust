@@ -1,3 +1,4 @@
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::file_cache_only;
 use crate::ext_opcache_zend_accelerator::zend_accel_schedule_restart_if_necessary;
@@ -131,7 +132,6 @@ extern "C" {
     fn zend_deserialize_opcode_handler(op: *mut zend_op);
     static mut zend_system_id: [::core::ffi::c_char; 32];
     static mut zend_enum_object_handlers: zend_object_handlers;
-    fn zend_shared_alloc_lock();
     static mut jit_globals: zend_jit_globals;
     fn open(
         __file: *const ::core::ffi::c_char,

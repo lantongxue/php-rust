@@ -10,6 +10,12 @@ name = "php_c2rust_main"
 path = "src/lib.rs"
 
 [dependencies]
+php-c2rust-tokenizer = { path = "../tokenizer" } # pure-rust round 150 cross-crate use
+php-c2rust-sysvsem = { path = "../sysvsem" } # pure-rust round 150 cross-crate use
+php-c2rust-shmop = { path = "../shmop" } # pure-rust round 150 cross-crate use
+php-c2rust-gettext = { path = "../gettext" } # pure-rust round 150 cross-crate use
+php-c2rust-ctype = { path = "../ctype" } # pure-rust round 150 cross-crate use
+php-c2rust-calendar = { path = "../calendar" } # pure-rust round 150 cross-crate use
 php-c2rust-pcre = { path = "../pcre" } # pure-rust round 150 cross-crate use
 php-c2rust-lexbor-ext = { path = "../lexbor-ext" } # pure-rust round 150 cross-crate use
 php-zend-helpers = { path = "../zend-helpers" } # pure-Rust line round 111

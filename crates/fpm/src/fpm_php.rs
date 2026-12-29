@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_module_shutdown;
 use php_c2rust_standard::ext_standard_dl::php_dl;
 use php_c2rust_main::main_fastcgi::fcgi_terminate;
 use php_c2rust_main::main_fastcgi::fcgi_set_allowed_clients;
@@ -25,7 +26,6 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
-    fn php_module_shutdown();
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,

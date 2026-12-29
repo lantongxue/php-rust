@@ -60,6 +60,7 @@ const U_INVALID_STATE_ERROR: UErrorCode = 27;
 const U_MEMORY_ALLOCATION_ERROR: UErrorCode = 7;
 
 extern "C" {
+    fn php_date_get_interface_ce() -> *mut zend_class_entry;
     #[link_name = "umsg_open_74"]
     fn umsg_open(
         pattern: *const u16,
@@ -107,7 +108,6 @@ extern "C" {
         instance_ce: *mut zend_class_entry,
         ce: *mut zend_class_entry,
     ) -> bool;
-    fn php_date_get_interface_ce() -> *mut zend_class_entry;
     fn get_timezone_info() -> *mut ::core::ffi::c_void; // timelib_tzinfo*, name@0
     fn zend_call_known_function(
         fn_: *mut ::core::ffi::c_void,

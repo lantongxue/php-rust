@@ -11,6 +11,12 @@
 //! these now carry the real C behaviour. The php/php-cgi bins
 //! do not call them (harness path unchanged).
 
+use php_c2rust_calendar::ext_calendar_calendar::calendar_module_entry;
+use php_c2rust_ctype::ext_ctype::ctype_module_entry;
+use php_c2rust_gettext::ext_gettext_gettext::php_gettext_module_entry;
+use php_c2rust_shmop::ext_shmop_shmop::shmop_module_entry;
+use php_c2rust_sysvsem::ext_sysvsem_sysvsem::sysvsem_module_entry;
+use php_c2rust_tokenizer::ext_tokenizer_tokenizer::tokenizer_module_entry;
 use php_c2rust_lexbor_ext::ext_lexbor_php_lexbor::lexbor_module_entry;
 use php_c2rust_opcache::ext_opcache_zend_accelerator_module::opcache_module_entry;
 use php_c2rust_pcre::ext_pcre::pcre_module_entry;
@@ -48,8 +54,6 @@ extern "C" {
     static mut php_zlib_module_entry: ::core::ffi::c_void;
     static mut bcmath_module_entry: ::core::ffi::c_void;
     static mut bz2_module_entry: ::core::ffi::c_void;
-    static mut calendar_module_entry: ::core::ffi::c_void;
-    static mut ctype_module_entry: ::core::ffi::c_void;
     static mut curl_module_entry: ::core::ffi::c_void;
     static mut dba_module_entry: ::core::ffi::c_void;
     static mut dom_module_entry: ::core::ffi::c_void;
@@ -61,7 +65,6 @@ extern "C" {
     static mut filter_module_entry: ::core::ffi::c_void;
     static mut php_ftp_module_entry: ::core::ffi::c_void;
     static mut gd_module_entry: ::core::ffi::c_void;
-    static mut php_gettext_module_entry: ::core::ffi::c_void;
     static mut gmp_module_entry: ::core::ffi::c_void;
     static mut hash_module_entry: ::core::ffi::c_void;
     static mut iconv_module_entry: ::core::ffi::c_void;
@@ -88,17 +91,14 @@ extern "C" {
     static mut readline_module_entry: ::core::ffi::c_void;
     static mut reflection_module_entry: ::core::ffi::c_void;
     static mut session_module_entry: ::core::ffi::c_void;
-    static mut shmop_module_entry: ::core::ffi::c_void;
     static mut simplexml_module_entry: ::core::ffi::c_void;
     static mut snmp_module_entry: ::core::ffi::c_void;
     static mut soap_module_entry: ::core::ffi::c_void;
     static mut sockets_module_entry: ::core::ffi::c_void;
     static mut sodium_module_entry: ::core::ffi::c_void;
     static mut sysvmsg_module_entry: ::core::ffi::c_void;
-    static mut sysvsem_module_entry: ::core::ffi::c_void;
     static mut sysvshm_module_entry: ::core::ffi::c_void;
     static mut tidy_module_entry: ::core::ffi::c_void;
-    static mut tokenizer_module_entry: ::core::ffi::c_void;
     static mut xml_module_entry: ::core::ffi::c_void;
     static mut xmlreader_module_entry: ::core::ffi::c_void;
     static mut xmlwriter_module_entry: ::core::ffi::c_void;
@@ -238,7 +238,6 @@ unsafe fn php_ini_builder_realloc(b: *mut php_ini_builder, delta: usize) {
     (*b).value = libc::realloc((*b).value as *mut c_void, (*b).length + delta + 1) as *mut c_char;
 }
 #[no_mangle]
-
 pub unsafe extern "C" fn php_ini_builder_prepend(
     b: *mut php_ini_builder,
     src: *const c_char,
@@ -252,7 +251,6 @@ pub unsafe extern "C" fn php_ini_builder_prepend(
     (*b).length += length;
 }
 #[no_mangle]
-
 pub unsafe extern "C" fn php_ini_builder_unquoted(
     b: *mut php_ini_builder,
     name: *const c_char,
@@ -293,7 +291,6 @@ pub unsafe extern "C" fn php_ini_builder_quoted(
     (*b).length += 1;
 }
 #[no_mangle]
-
 pub unsafe extern "C" fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const c_char) {
     let len = libc::strlen(arg);
     let val = libc::strchr(arg, b'=' as c_int);
@@ -414,7 +411,6 @@ pub static mut PHP_C2RUST_REAL_STARTUP: bool = false;
 // called it). Hand-translated faithfully: HTTP_* vars become
 // Title-Case-Dashed header names, CONTENT_TYPE/LENGTH map to
 // Content-Type/Content-Length, everything else is dropped.
-#[no_mangle]
 pub unsafe extern "C" fn sapi_add_request_header(
     var: *const c_char,
     var_len: u32,

@@ -1,3 +1,4 @@
+use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use php_c2rust_main::main_streams_memory::php_stream_memory_ops;
 use php_c2rust_main::main_streams_memory::php_stream_temp_ops;
@@ -104,7 +105,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    static mut socket_ce: *mut zend_class_entry;
     fn evutil_inet_ntop(
         af: ::core::ffi::c_int,
         src: *const ::core::ffi::c_void,

@@ -19,6 +19,10 @@ use crate::ext_lexbor_tag::lxb_tag_append;
 use crate::ext_lexbor_tag::lxb_tag_data_by_id;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 extern "C" {
+    fn lxb_dom_attr_qualified_name(
+        attr: *mut lxb_dom_attr_t,
+        len: *mut size_t,
+    ) -> *const lxb_char_t;
     fn lxb_ns_prefix_append(
         hash: *mut lexbor_hash_t,
         prefix: *const lxb_char_t,
@@ -33,10 +37,6 @@ extern "C" {
         node: *mut lxb_dom_node_t,
         deep: bool,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_dom_attr_qualified_name(
-        attr: *mut lxb_dom_attr_t,
-        len: *mut size_t,
-    ) -> *const lxb_char_t;
     fn lxb_dom_attr_local_name_append(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,

@@ -51,6 +51,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_var_serialize_init() -> php_serialize_data_t;
     fn php_var_serialize_destroy(d: php_serialize_data_t);
     fn php_var_serialize(
@@ -63,7 +64,6 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,

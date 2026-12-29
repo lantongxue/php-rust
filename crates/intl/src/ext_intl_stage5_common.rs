@@ -55,6 +55,9 @@ pub struct UDateFormat {
 pub type UEnumeration = php_zend_layout::Uenumeration;
 
 extern "C" {
+    pub fn php_date_get_timezone_ce() -> *mut zend_class_entry;
+    pub fn php_date_get_date_ce() -> *mut zend_class_entry;
+    pub fn php_date_get_interface_ce() -> *mut zend_class_entry;
     pub static mut IntlException_ce_ptr: *mut zend_class_entry;
     #[link_name = "ucal_open_74"]
     pub fn ucal_open(
@@ -343,9 +346,6 @@ extern "C" {
         instance_ce: *mut zend_class_entry,
         ce: *mut zend_class_entry,
     ) -> bool;
-    pub fn php_date_get_interface_ce() -> *mut zend_class_entry;
-    pub fn php_date_get_date_ce() -> *mut zend_class_entry;
-    pub fn php_date_get_timezone_ce() -> *mut zend_class_entry;
     pub fn get_timezone_info() -> *mut ::core::ffi::c_void; // timelib_tzinfo*, name@0
     pub fn zend_call_known_function(
         fn_: *mut ::core::ffi::c_void,

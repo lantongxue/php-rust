@@ -520,7 +520,6 @@ use php_zend_helpers::smart_str_extract_ex;
 
 use php_zend_helpers::smart_str_extract;
 
-#[no_mangle]
 pub static mut php_json_serializable_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut php_json_exception_ce: *mut zend_class_entry =
@@ -614,7 +613,6 @@ unsafe extern "C" fn zm_info_json(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_json_encode_string(
     mut s: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -656,7 +654,6 @@ pub unsafe extern "C" fn php_json_encode_ex(
     json_globals.error_code = encoder.error_code;
     return return_code;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_json_encode(
     mut buf: *mut smart_str,
     mut val: *mut zval,
@@ -675,7 +672,6 @@ extern "C" fn php_json_get_error_msg(
     return crate::json_core::error_msg(error_code as ::core::ffi::c_uint).as_ptr()
         as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_json_decode_ex(
     mut return_value: *mut zval,
     mut str: *const ::core::ffi::c_char,

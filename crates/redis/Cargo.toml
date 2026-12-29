@@ -13,6 +13,12 @@ path = "src/lib.rs"
 # to the rest of the translation through extern "C" declarations
 # (linker-resolved), plus the local valist module.
 [dependencies]
+php-c2rust-session = { path = "../session" } # pure-rust round 150 cross-crate use
+php-c2rust-random = { path = "../random" } # pure-rust round 150 cross-crate use
+php-c2rust-msgpack = { path = "../msgpack" } # pure-rust round 150 cross-crate use
+php-c2rust-json = { path = "../json" } # pure-rust round 150 cross-crate use
+php-c2rust-igbinary = { path = "../igbinary" } # pure-rust round 150 cross-crate use
+php-c2rust-hash = { path = "../hash" } # pure-rust round 150 cross-crate use
 php-c2rust-standard = { path = "../standard" } # pure-rust round 150 cross-crate use
 php-c2rust-spl = { path = "../spl" } # pure-rust round 150 cross-crate use
 php-c2rust-main = { path = "../main" } # pure-rust round 150 cross-crate use

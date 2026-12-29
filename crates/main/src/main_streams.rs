@@ -65,8 +65,8 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 use crate::zend_API::VaListImpl;
 
 extern "C" {
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn qsort(
         __base: *mut ::core::ffi::c_void,

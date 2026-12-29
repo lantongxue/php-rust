@@ -50,15 +50,15 @@ extern "C" {
         size: size_t,
     ) -> lxb_status_t;
     fn lxb_html_document_create() -> *mut lxb_html_document_t;
-    fn lxb_html_document_destroy(
-        document: *mut lxb_html_document_t,
-    ) -> *mut lxb_html_document_t;
     fn lxb_encoding_decode_utf_8_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
     fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
+    fn lxb_html_document_destroy(
+        document: *mut lxb_html_document_t,
+    ) -> *mut lxb_html_document_t;
     fn lxb_dom_element_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_element_t;

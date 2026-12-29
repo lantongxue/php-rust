@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_module_shutdown;
+use php_c2rust_main::main_main::php_handle_auth_data;
+use php_c2rust_main::main_sapi::sapi_add_request_header;
 use php_c2rust_standard::ext_standard_info::php_print_info;
 use php_c2rust_main::main_fastcgi::fcgi_init;
 use php_c2rust_main::main_fopen_wrappers::php_fopen_primary_script;
@@ -47,35 +50,41 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
     fn sapi_startup(sf: *mut sapi_module_struct);
-    fn sapi_add_request_header(
-        var: *const ::core::ffi::c_char,
-        var_len: ::core::ffi::c_uint,
-        val: *mut ::core::ffi::c_char,
-        val_len: ::core::ffi::c_uint,
-        arg: *mut ::core::ffi::c_void,
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
+    fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
+    fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
+    fn fcgi_shutdown();
+    fn fcgi_request_set_keep(req: *mut fcgi_request, new_value: ::core::ffi::c_int);
+    fn fcgi_is_closed(req: *mut fcgi_request) -> ::core::ffi::c_int;
+    fn fcgi_init_request(
+        listen_socket: ::core::ffi::c_int,
+        on_accept: php_zend_layout::OptExternFn0<()>,
+        on_read: php_zend_layout::OptExternFn0<()>,
+        on_close: php_zend_layout::OptExternFn0<()>,
+    ) -> *mut fcgi_request;
+    fn fcgi_end(req: *mut fcgi_request) -> ::core::ffi::c_int;
+    fn fcgi_destroy_request(req: *mut fcgi_request);
+    fn fcgi_close(
+        req: *mut fcgi_request,
+        force: ::core::ffi::c_int,
+        destroy: ::core::ffi::c_int,
     );
+    fn fcgi_accept_request(req: *mut fcgi_request) -> ::core::ffi::c_int;
     fn php_register_variable_safe(
         var: *const ::core::ffi::c_char,
         val: *const ::core::ffi::c_char,
         val_len: size_t,
         track_vars_array: *mut zval,
     );
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_module_shutdown();
     fn php_ini_has_per_host_config() -> bool;
-    fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
     fn php_ini_activate_per_dir_config(path: *mut ::core::ffi::c_char, path_len: size_t);
-    fn php_handle_auth_data(auth: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn php_handle_aborted_connection();
-    fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
     fn fcgi_write(
         req: *mut fcgi_request,
         type_0: fcgi_request_type,
         str: *const ::core::ffi::c_char,
         len: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn fcgi_shutdown();
-    fn fcgi_request_set_keep(req: *mut fcgi_request, new_value: ::core::ffi::c_int);
     fn fcgi_read(
         req: *mut fcgi_request,
         str: *mut ::core::ffi::c_char,
@@ -99,13 +108,6 @@ extern "C" {
         load_func: fcgi_apply_func,
         array: *mut zval,
     );
-    fn fcgi_is_closed(req: *mut fcgi_request) -> ::core::ffi::c_int;
-    fn fcgi_init_request(
-        listen_socket: ::core::ffi::c_int,
-        on_accept: php_zend_layout::OptExternFn0<()>,
-        on_read: php_zend_layout::OptExternFn0<()>,
-        on_close: php_zend_layout::OptExternFn0<()>,
-    ) -> *mut fcgi_request;
     fn fcgi_getenv(
         req: *mut fcgi_request,
         var: *const ::core::ffi::c_char,
@@ -116,14 +118,6 @@ extern "C" {
         req: *mut fcgi_request,
         force_close: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn fcgi_end(req: *mut fcgi_request) -> ::core::ffi::c_int;
-    fn fcgi_destroy_request(req: *mut fcgi_request);
-    fn fcgi_close(
-        req: *mut fcgi_request,
-        force: ::core::ffi::c_int,
-        destroy: ::core::ffi::c_int,
-    );
-    fn fcgi_accept_request(req: *mut fcgi_request) -> ::core::ffi::c_int;
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,

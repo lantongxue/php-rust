@@ -1,3 +1,4 @@
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::accel_startup_ok;
 use crate::ext_opcache_zend_accelerator::zps_api_failure_reason;
@@ -260,7 +261,6 @@ extern "C" {
         len: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
-    fn zend_shared_alloc_lock();
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);

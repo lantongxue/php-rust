@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::main_php_odbc_utils::php_odbc_connstr_is_quoted;
+use crate::main_php_odbc_utils::php_odbc_connstr_should_quote;
+use crate::main_php_odbc_utils::php_odbc_connstr_estimate_quote_length;
+use crate::main_php_odbc_utils::php_odbc_connstr_quote;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_printf::php_printf;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
@@ -669,16 +673,6 @@ extern "C" {
         cbValueMax: SQLLEN,
         pcbValue: *mut SQLLEN,
     ) -> SQLRETURN;
-    fn php_odbc_connstr_is_quoted(str: *const ::core::ffi::c_char) -> bool;
-    fn php_odbc_connstr_should_quote(str: *const ::core::ffi::c_char) -> bool;
-    fn php_odbc_connstr_estimate_quote_length(
-        in_str: *const ::core::ffi::c_char,
-    ) -> size_t;
-    fn php_odbc_connstr_quote(
-        out_str: *mut ::core::ffi::c_char,
-        in_str: *const ::core::ffi::c_char,
-        out_str_size: size_t,
-    ) -> size_t;
     fn open(
         __file: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,

@@ -21,6 +21,12 @@ pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
     static mut lexbor_hash_insert_upper: *const lexbor_hash_insert_t;
+    fn lexbor_hash_insert(
+        hash: *mut lexbor_hash_t,
+        insert: *const lexbor_hash_insert_t,
+        key: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_tag_append_lower(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,
@@ -57,12 +63,6 @@ extern "C" {
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_hash_insert(
-        hash: *mut lexbor_hash_t,
-        insert: *const lexbor_hash_insert_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lxb_dom_node_interface_copy(
         dst: *mut lxb_dom_node_t,

@@ -4384,7 +4384,6 @@ pub unsafe extern "C" fn php_module_shutdown_wrapper(
     php_module_shutdown();
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_module_shutdown() {
     let mut module_number: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     module_shutdown = true_0 != 0;
@@ -4813,7 +4812,6 @@ pub unsafe extern "C" fn php_handle_aborted_connection() {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_handle_auth_data(
     mut auth: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

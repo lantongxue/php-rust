@@ -1,3 +1,5 @@
+use crate::ext_msgpack_msgpack::php_msgpack_serialize;
+use crate::ext_msgpack_msgpack::php_msgpack_unserialize;
 use crate::ext_msgpack_msgpack::msgpack_globals;
 use crate::ext_msgpack_msgpack_convert::msgpack_convert_object;
 use crate::ext_msgpack_msgpack_convert::msgpack_convert_template;
@@ -123,12 +125,6 @@ extern "C" {
     fn zend_object_std_dtor(object: *mut zend_object);
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_msgpack_serialize(buf: *mut smart_str, val: *mut zval);
-    fn php_msgpack_unserialize(
-        return_value: *mut zval,
-        str: *mut ::core::ffi::c_char,
-        str_len: size_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

@@ -444,7 +444,6 @@ static mut cal_conversion_table: [CalendarEntry; 4] = {
 pub const CAL_JEWISH_ADD_ALAFIM_GERESH: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
 pub const CAL_JEWISH_ADD_ALAFIM: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const CAL_JEWISH_ADD_GERESHAYIM: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut calendar_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

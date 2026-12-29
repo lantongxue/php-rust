@@ -17,11 +17,15 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lxb_unicode_idna_t;
     fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
+    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
+    fn lexbor_plog_destroy(
+        plog: *mut lexbor_plog_t,
+        self_destroy: bool,
+    ) -> *mut lexbor_plog_t;
     fn lxb_encoding_decode_valid_utf_8_single(
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
     static lexbor_str_res_map_num: [lxb_char_t; 256];
     static lexbor_str_res_map_hex: [lxb_char_t; 256];
     static lexbor_str_res_alphanumeric_character: [size_t; 256];
@@ -56,10 +60,6 @@ extern "C" {
         dst: *mut ::core::ffi::c_void,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_plog_destroy(
-        plog: *mut lexbor_plog_t,
-        self_destroy: bool,
-    ) -> *mut lexbor_plog_t;
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,

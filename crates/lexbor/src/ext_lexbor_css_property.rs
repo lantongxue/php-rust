@@ -18,6 +18,11 @@ use crate::ext_lexbor_css_value::lxb_css_value_length_type_sr;
 use crate::ext_lexbor_css_value::lxb_css_value_percentage_type_sr;
 use crate::ext_lexbor_css_value::lxb_css_value_angle_sr;
 extern "C" {
+    fn lexbor_shs_entry_get_lower_static(
+        root: *const lexbor_shs_entry_t,
+        key: *const lxb_char_t,
+        key_len: size_t,
+    ) -> *const lexbor_shs_entry_t;
     fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
@@ -34,11 +39,6 @@ extern "C" {
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,

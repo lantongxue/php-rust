@@ -388,7 +388,6 @@ use php_zend_helpers::zend_string_equals_cstr;
 
 pub const LC_MESSAGES: ::core::ffi::c_int = __LC_MESSAGES;
 pub const LC_ALL: ::core::ffi::c_int = __LC_ALL;
-#[no_mangle]
 pub static mut php_gettext_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

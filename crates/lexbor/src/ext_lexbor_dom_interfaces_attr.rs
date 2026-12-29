@@ -11,6 +11,32 @@ use crate::ext_lexbor_ns::lxb_ns_append;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    fn lexbor_shs_entry_get_static(
+        tree: *const lexbor_shs_entry_t,
+        key: *const lxb_char_t,
+        size: size_t,
+    ) -> *const lexbor_shs_entry_t;
+    fn lexbor_shs_entry_get_lower_static(
+        root: *const lexbor_shs_entry_t,
+        key: *const lxb_char_t,
+        key_len: size_t,
+    ) -> *const lexbor_shs_entry_t;
+    static mut lexbor_hash_search_raw: *const lexbor_hash_search_t;
+    static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
+    fn lexbor_hash_search(
+        hash: *mut lexbor_hash_t,
+        search: *const lexbor_hash_search_t,
+        key: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t;
+    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
+    fn lexbor_hash_insert(
+        hash: *mut lexbor_hash_t,
+        insert: *const lexbor_hash_insert_t,
+        key: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_ns_prefix_append(
         hash: *mut lexbor_hash_t,
         prefix: *const lxb_char_t,
@@ -32,16 +58,6 @@ extern "C" {
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
-    fn lexbor_shs_entry_get_static(
-        tree: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        size: size_t,
-    ) -> *const lexbor_shs_entry_t;
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
@@ -49,22 +65,6 @@ extern "C" {
     fn lexbor_mraw_calloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    static mut lexbor_hash_search_raw: *const lexbor_hash_search_t;
-    static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
-    fn lexbor_hash_search(
-        hash: *mut lexbor_hash_t,
-        search: *const lexbor_hash_search_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t;
-    static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
-    fn lexbor_hash_insert(
-        hash: *mut lexbor_hash_t,
-        insert: *const lexbor_hash_insert_t,
-        key: *const lxb_char_t,
-        length: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn lxb_dom_node_interface_copy(
         dst: *mut lxb_dom_node_t,

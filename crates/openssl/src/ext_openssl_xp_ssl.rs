@@ -54,13 +54,13 @@ pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
 extern "C" {
-    static php_stream_socket_ops: php_stream_ops;
     fn _php_stream_alloc(
         ops: *const php_stream_ops,
         abstract_0: *mut ::core::ffi::c_void,
         persistent_id: *const ::core::ffi::c_char,
         mode: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
+    static php_stream_socket_ops: php_stream_ops;
     fn _php_stream_open_wrapper_ex(
         path: *const ::core::ffi::c_char,
         mode: *const ::core::ffi::c_char,

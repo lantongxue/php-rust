@@ -1,3 +1,6 @@
+use php_c2rust_session::ext_session_session::php_add_session_var;
+use php_c2rust_session::ext_session_session::php_set_session_var;
+use php_c2rust_session::ext_session_session::php_session_register_serializer;
 use crate::ext_msgpack_msgpack_class::msgpack_init_class;
 use crate::ext_msgpack_msgpack_convert::msgpack_convert_template;
 use crate::ext_msgpack_msgpack_pack::msgpack_serialize_var_init;
@@ -28,6 +31,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
+    static mut ps_globals: zend_ps_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -155,18 +159,6 @@ extern "C" {
     fn php_info_print_table_start();
     fn php_info_print_table_end();
     static mut core_globals: _php_core_globals;
-    fn php_add_session_var(name: *mut zend_string);
-    fn php_set_session_var(
-        name: *mut zend_string,
-        state_val: *mut zval,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> *mut zval;
-    fn php_session_register_serializer(
-        name: *const ::core::ffi::c_char,
-        encode: php_zend_layout::OptExternFn0<*mut zend_string>,
-        decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
-    ) -> zend_result;
-    static mut ps_globals: zend_ps_globals;
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;
@@ -976,7 +968,6 @@ pub unsafe extern "C" fn ps_srlzr_decode_msgpack(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_msgpack_serialize(
     mut buf: *mut smart_str,
     mut val: *mut zval,
@@ -986,7 +977,6 @@ pub unsafe extern "C" fn php_msgpack_serialize(
     msgpack_serialize_zval(buf, val, var_hash as *mut HashTable);
     msgpack_serialize_var_destroy(&raw mut var_hash);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_msgpack_unserialize(
     mut return_value: *mut zval,
     mut str: *mut ::core::ffi::c_char,

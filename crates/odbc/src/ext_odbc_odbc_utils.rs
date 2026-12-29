@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::main_php_odbc_utils::php_odbc_connstr_is_quoted;
+use crate::main_php_odbc_utils::php_odbc_connstr_should_quote;
+use crate::main_php_odbc_utils::php_odbc_connstr_estimate_quote_length;
+use crate::main_php_odbc_utils::php_odbc_connstr_quote;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -59,16 +63,6 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn php_odbc_connstr_is_quoted(str: *const ::core::ffi::c_char) -> bool;
-    fn php_odbc_connstr_should_quote(str: *const ::core::ffi::c_char) -> bool;
-    fn php_odbc_connstr_estimate_quote_length(
-        in_str: *const ::core::ffi::c_char,
-    ) -> size_t;
-    fn php_odbc_connstr_quote(
-        out_str: *mut ::core::ffi::c_char,
-        in_str: *const ::core::ffi::c_char,
-        out_str_size: size_t,
-    ) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

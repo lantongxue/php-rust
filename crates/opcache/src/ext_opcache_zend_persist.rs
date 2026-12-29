@@ -1,3 +1,5 @@
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_unprotect;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_protect;
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::file_cache_only;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_memdup_put_free;
@@ -119,8 +121,6 @@ extern "C" {
         script: *mut zend_script,
     ) -> ::core::ffi::c_int;
     fn zend_jit_script(script: *mut zend_script) -> ::core::ffi::c_int;
-    fn zend_jit_unprotect();
-    fn zend_jit_protect();
     fn zend_vm_set_opcode_handler_ex(
         opcode: *mut zend_op,
         op1_info: uint32_t,

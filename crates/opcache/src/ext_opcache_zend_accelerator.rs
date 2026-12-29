@@ -1,3 +1,10 @@
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_init;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_shutdown;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_activate;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_deactivate;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_restart;
+use crate::ext_opcache_jit_zend_jit_ir::zend_jit_save_restart_point;
 use php_c2rust_pcre::ext_pcre::pcre_globals;
 use crate::ext_opcache_zend_accelerator_blacklist::accel_blacklist;
 use crate::ext_opcache_zend_accelerator_blacklist::zend_accel_blacklist_init;
@@ -346,7 +353,6 @@ extern "C" {
     );
     static mut core_globals: _php_core_globals;
     fn time(__timer: *mut time_t) -> time_t;
-    fn zend_shared_alloc_lock();
     fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,
@@ -387,14 +393,8 @@ extern "C" {
     fn php_free_shutdown_functions();
     static mut zend_jit_startup_ok: bool;
     static mut jit_globals: zend_jit_globals;
-    fn zend_jit_init();
     fn zend_jit_check_support() -> ::core::ffi::c_int;
     fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
-    fn zend_jit_shutdown();
-    fn zend_jit_activate();
-    fn zend_jit_deactivate();
-    fn zend_jit_restart();
-    fn zend_jit_save_restart_point();
     static mut zend_func_info_rid: ::core::ffi::c_int;
     fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn waitpid(

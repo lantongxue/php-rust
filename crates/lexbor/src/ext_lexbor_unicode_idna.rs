@@ -2,6 +2,37 @@ use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
 use crate::ext_lexbor_punycode::lxb_punycode_encode_cp;
 use crate::ext_lexbor_punycode::lxb_punycode_decode_cp;
 extern "C" {
+    fn lxb_unicode_quick_check_cp(
+        uc: *mut lxb_unicode_normalizer_t,
+        cps: *const lxb_codepoint_t,
+        length: size_t,
+        is_last: bool,
+    ) -> bool;
+    fn lxb_unicode_normalizer_init(
+        uc: *mut lxb_unicode_normalizer_t,
+        form: lxb_unicode_form_t,
+    ) -> lxb_status_t;
+    fn lxb_unicode_normalizer_destroy(
+        uc: *mut lxb_unicode_normalizer_t,
+        self_destroy: bool,
+    ) -> *mut lxb_unicode_normalizer_t;
+    fn lxb_unicode_normalizer_clean(uc: *mut lxb_unicode_normalizer_t);
+    fn lxb_unicode_normalize_cp(
+        uc: *mut lxb_unicode_normalizer_t,
+        cps: *const lxb_codepoint_t,
+        length: size_t,
+        cb: lexbor_serialize_cb_cp_f,
+        ctx: *mut ::core::ffi::c_void,
+        is_last: bool,
+    ) -> lxb_status_t;
+    fn lxb_unicode_idna_type(cp: lxb_codepoint_t) -> lxb_unicode_idna_type_t;
+    fn lxb_unicode_idna_map(
+        entry: *const lxb_unicode_idna_entry_t,
+        out_length: *mut size_t,
+    ) -> *const lxb_codepoint_t;
+    fn lxb_unicode_idna_entry_by_cp(
+        cp: lxb_codepoint_t,
+    ) -> *const lxb_unicode_idna_entry_t;
     fn lxb_encoding_encode_utf_8_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
@@ -23,37 +54,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_unicode_normalizer_init(
-        uc: *mut lxb_unicode_normalizer_t,
-        form: lxb_unicode_form_t,
-    ) -> lxb_status_t;
-    fn lxb_unicode_normalizer_clean(uc: *mut lxb_unicode_normalizer_t);
-    fn lxb_unicode_normalizer_destroy(
-        uc: *mut lxb_unicode_normalizer_t,
-        self_destroy: bool,
-    ) -> *mut lxb_unicode_normalizer_t;
-    fn lxb_unicode_normalize_cp(
-        uc: *mut lxb_unicode_normalizer_t,
-        cps: *const lxb_codepoint_t,
-        length: size_t,
-        cb: lexbor_serialize_cb_cp_f,
-        ctx: *mut ::core::ffi::c_void,
-        is_last: bool,
-    ) -> lxb_status_t;
-    fn lxb_unicode_quick_check_cp(
-        uc: *mut lxb_unicode_normalizer_t,
-        cps: *const lxb_codepoint_t,
-        length: size_t,
-        is_last: bool,
-    ) -> bool;
-    fn lxb_unicode_idna_type(cp: lxb_codepoint_t) -> lxb_unicode_idna_type_t;
-    fn lxb_unicode_idna_entry_by_cp(
-        cp: lxb_codepoint_t,
-    ) -> *const lxb_unicode_idna_entry_t;
-    fn lxb_unicode_idna_map(
-        entry: *const lxb_unicode_idna_entry_t,
-        out_length: *mut size_t,
-    ) -> *const lxb_codepoint_t;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

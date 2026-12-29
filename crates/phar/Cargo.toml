@@ -10,6 +10,7 @@ name = "php_c2rust_phar"
 path = "src/lib.rs"
 
 [dependencies]
+php-c2rust-hash = { path = "../hash" } # pure-rust round 150 cross-crate use
 php-c2rust-standard = { path = "../standard" } # pure-rust round 150 cross-crate use
 php-c2rust-spl = { path = "../spl" } # pure-rust round 150 cross-crate use
 php-c2rust-main = { path = "../main" } # pure-rust round 150 cross-crate use

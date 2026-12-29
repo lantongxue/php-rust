@@ -80,15 +80,18 @@ extern "C" {
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_encoding_data_t;
-    fn lxb_html_document_destroy(
-        document: *mut lxb_html_document_t,
-    ) -> *mut lxb_html_document_t;
-    fn lxb_encoding_encode_utf_8_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
+    fn _php_stream_write(
+        stream: *mut php_stream,
+        buf: *const ::core::ffi::c_char,
+        count: size_t,
+    ) -> ssize_t;
+    fn _php_stream_open_wrapper_ex(
+        path: *const ::core::ffi::c_char,
+        mode: *const ::core::ffi::c_char,
+        options: ::core::ffi::c_int,
+        opened_path: *mut *mut zend_string,
+        context: *mut php_stream_context,
+    ) -> *mut php_stream;
     fn lxb_encoding_encode_iso_2022_jp_eof(
         ctx: *mut lxb_encoding_encode_t,
     ) -> lxb_status_t;
@@ -103,23 +106,20 @@ extern "C" {
         end: *const lxb_char_t,
     ) -> lxb_status_t;
     fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn _php_stream_read(
         stream: *mut php_stream,
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
+    fn lxb_html_document_destroy(
+        document: *mut lxb_html_document_t,
+    ) -> *mut lxb_html_document_t;
+    fn lxb_encoding_encode_utf_8_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,

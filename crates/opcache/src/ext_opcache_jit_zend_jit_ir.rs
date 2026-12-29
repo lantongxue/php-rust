@@ -70,6 +70,14 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_top_func_helper;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_func_helper;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_copy_extra_args_helper;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_copy_extra_args_helper_no_skip_recv;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_undefined_long_key;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_undefined_string_key;
+use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
 use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_init_func_run_time_cache_helper;
 use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_find_func_helper;
 use crate::ext_opcache_jit_zend_jit_helpers::zend_jit_jmp_frameless_helper;
@@ -3265,17 +3273,10 @@ extern "C" {
 // below only take their addresses as IR constants,
 // upstream zero-argument GCC-global-regs ABI.
 extern "C" {
-    fn zend_jit_leave_nested_func_helper();
-    fn zend_jit_leave_top_func_helper();
-    fn zend_jit_leave_func_helper();
-    fn zend_jit_copy_extra_args_helper();
-    fn zend_jit_copy_extra_args_helper_no_skip_recv();
     fn zend_jit_deprecated_helper() -> bool;
     fn zend_jit_nodiscard_helper() -> bool;
     fn zend_jit_deprecated_nodiscard_helper() -> bool;
-    fn zend_jit_undefined_long_key();
     fn zend_jit_undefined_long_key_ex(key: zend_long);
-    fn zend_jit_undefined_string_key();
     fn zend_jit_get_constant(key: *const zval, flags: u32) -> *mut zend_constant;
     fn zend_jit_check_constant(key: *const zval) -> *mut zend_constant;
 }
@@ -56406,7 +56407,6 @@ pub struct zend_persistent_script {
 
 extern "C" {
     // zend_shared_alloc.h:179-180.
-    fn zend_shared_alloc_lock();
     // ZendAccelerator.h:321 (ZCG, non-ZTS);
     // zend_jit.h:158-159; bodies zend_jit.c:
     // 3618/3653 land with that chunk (see

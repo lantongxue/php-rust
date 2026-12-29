@@ -10,6 +10,9 @@ name = "php_c2rust_soap"
 path = "src/lib.rs"
 
 [dependencies]
+php-c2rust-xdebug = { path = "../xdebug" } # pure-rust round 150 cross-crate use
+php-c2rust-session = { path = "../session" } # pure-rust round 150 cross-crate use
+php-c2rust-date = { path = "../date" } # pure-rust round 150 cross-crate use
 php-c2rust-uri = { path = "../uri" } # pure-rust round 150 cross-crate use
 php-c2rust-standard = { path = "../standard" } # pure-rust round 150 cross-crate use
 php-c2rust-libxml = { path = "../libxml" } # pure-rust round 150 cross-crate use

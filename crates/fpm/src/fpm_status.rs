@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_json::ext_json::php_json_encode_string;
 use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -145,11 +146,6 @@ extern "C" {
         hint_charset: *const ::core::ffi::c_char,
         double_encode: bool,
         quiet: bool,
-    ) -> *mut zend_string;
-    fn php_json_encode_string(
-        s: *const ::core::ffi::c_char,
-        len: size_t,
-        options: ::core::ffi::c_int,
     ) -> *mut zend_string;
 }
 pub type size_t = usize;

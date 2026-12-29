@@ -1,3 +1,5 @@
+use php_c2rust_session::ext_session_session::php_set_session_var;
+use php_c2rust_session::ext_session_session::php_session_register_serializer;
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_c2rust_standard::ext_standard_incomplete_class::php_lookup_class_name;
 use php_c2rust_standard::ext_standard_incomplete_class::php_store_class_name;
@@ -10,6 +12,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    static mut ps_globals: zend_ps_globals;
     fn php_var_unserialize_init() -> php_unserialize_data_t;
     fn php_var_unserialize_destroy(d: php_unserialize_data_t);
     static mut basic_globals: php_basic_globals;
@@ -314,17 +317,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_set_session_var(
-        name: *mut zend_string,
-        state_val: *mut zval,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> *mut zval;
-    fn php_session_register_serializer(
-        name: *const ::core::ffi::c_char,
-        encode: php_zend_layout::OptExternFn0<*mut zend_string>,
-        decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
-    ) -> zend_result;
-    static mut ps_globals: zend_ps_globals;
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;
@@ -1939,7 +1931,6 @@ unsafe fn igsd_defer_dtor(
     (*_z1).u1.type_info = _t;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn igbinary_serialize(
     mut ret: *mut *mut uint8_t,
     mut ret_len: *mut size_t,
@@ -2046,7 +2037,6 @@ pub unsafe extern "C" fn igbinary_serialize_ex(
     igbinary_serialize_data_deinit(&raw mut igsd);
     return return_code;
 }
-#[no_mangle]
 pub unsafe extern "C" fn igbinary_unserialize(
     mut buf: *const uint8_t,
     mut buf_len: size_t,
