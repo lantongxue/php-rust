@@ -239,6 +239,5 @@ pub unsafe extern "C" fn zend_init_fpu() {
 pub unsafe extern "C" fn zend_shutdown_fpu() {
     executor_globals.saved_fpu_cw_ptr = NULL;
 }
-#[no_mangle]
 pub extern "C" fn zend_ensure_fpu_mode() {}
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

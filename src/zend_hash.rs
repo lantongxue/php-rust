@@ -6267,7 +6267,6 @@ pub unsafe fn _zend_hash_str_add_or_update_i(
         .offset(nIndex as int32_t as isize) = idx;
     return &raw mut (*p).val;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_add_or_update(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
@@ -6351,7 +6350,6 @@ pub unsafe extern "C" fn zend_hash_lookup(
         HASH_LOOKUP as uint32_t,
     ) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_flookup(
     mut ht: *mut HashTable,
     mut key: *mut zend_string,
@@ -6363,7 +6361,6 @@ pub unsafe extern "C" fn zend_hash_flookup(
         (HASH_LOOKUP | HASH_FALLIBLE) as uint32_t,
     ) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_str_add_or_update(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
@@ -6696,7 +6693,6 @@ pub unsafe fn _zend_hash_index_add_or_update_i(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_index_add_or_update(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
@@ -6809,7 +6805,6 @@ pub unsafe extern "C" fn zend_hash_index_lookup(
         HASH_LOOKUP as uint32_t,
     ) as *mut zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_index_flookup(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
@@ -7797,7 +7792,6 @@ pub unsafe extern "C" fn zend_hash_del_ind(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_str_del_ind(
     mut ht: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
@@ -8465,7 +8459,6 @@ pub unsafe extern "C" fn zend_symtable_clean(mut ht: *mut HashTable) {
     (*ht).nNextFreeElement = ZEND_LONG_MIN as zend_long;
     (*ht).nInternalPointer = 0 as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_graceful_destroy(mut ht: *mut HashTable) {
     let mut idx: uint32_t = 0;
     if crate::zend_type_core::flags_any_set((*ht).u.flags, HASH_FLAG_PACKED as uint32_t) {
@@ -10914,7 +10907,6 @@ pub unsafe fn zend_hash_replace_checker_wrapper(
         pParam,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_merge_ex(
     mut target: *mut HashTable,
     mut source: *const HashTable,
@@ -11264,7 +11256,6 @@ pub unsafe extern "C" fn zend_hash_bucket_swap(mut p: *mut Bucket, mut q: *mut B
     (*q).h = h;
     (*q).key = key as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_bucket_renum_swap(mut p: *mut Bucket, mut q: *mut Bucket) {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -11275,7 +11266,6 @@ pub unsafe extern "C" fn zend_hash_bucket_renum_swap(mut p: *mut Bucket, mut q: 
     (*p).val = (*q).val;
     (*q).val = val as zval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_hash_bucket_packed_swap(mut p: *mut Bucket, mut q: *mut Bucket) {
     let mut val: zval = _zval_struct {
         value: _zend_value { lval: 0 },

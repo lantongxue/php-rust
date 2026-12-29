@@ -1038,7 +1038,6 @@ pub unsafe fn zend_add_interned_string(
     zend_hash_add_new(interned_strings, str as *mut zend_string, &raw mut val);
     return str;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_interned_string_find_permanent(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
@@ -1249,7 +1248,6 @@ pub unsafe extern "C" fn zend_interned_strings_switch_storage(mut request: bool)
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn _vgr00000ZU_NONE_zend_string_equal_val(
     mut s1: *const zend_string,
     mut s2: *const zend_string,

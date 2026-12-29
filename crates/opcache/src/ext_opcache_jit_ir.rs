@@ -221,7 +221,6 @@ pub const IR_ASM_GOTO: u8 = 119;
 pub const IR_EXITCALL: u8 = 120;
 pub const IR_LAST_OP: usize = 121;
 
-#[no_mangle]
 pub static ir_type_flags: [u8; IR_LAST_TYPE] = [0, ((1<<7)|(1<<5))|1, ((1<<5))|1, ((1<<5))|2, ((1<<5))|4, ((1<<5))|8, ((1<<7)|(1<<5))|8, ((1<<7)|(1<<4))|1, ((1<<4))|1, ((1<<4))|2, ((1<<4))|4, ((1<<4))|8, ((1<<6))|8, ((1<<6))|4];
 #[no_mangle]
 pub static ir_type_name: IrPtrTable<IR_LAST_TYPE> = IrPtrTable([c"void".as_ptr(), c"BOOL".as_ptr(), c"U8".as_ptr(), c"U16".as_ptr(), c"U32".as_ptr(), c"U64".as_ptr(), c"ADDR".as_ptr(), c"CHAR".as_ptr(), c"I8".as_ptr(), c"I16".as_ptr(), c"I32".as_ptr(), c"I64".as_ptr(), c"DOUBLE".as_ptr(), c"FLOAT".as_ptr()]);
@@ -1354,7 +1353,6 @@ unsafe extern "C" fn ir_hashtab_key_cmp(
         .wrapping_sub((*(b2 as *const ir_hashtab_bucket)).key) as c_int
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_hashtab_key_sort(tab: *mut ir_hashtab) {
     if php_zend_type_core::value_is_zero((*tab).count) {
         return;
@@ -1431,7 +1429,6 @@ unsafe fn ir_addrtab_resize(tab: *mut ir_hashtab) {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_addrtab_init(tab: *mut ir_hashtab, size: u32) {
     debug_assert!(php_zend_type_core::value_is_positive(size));
     let hash_size = ir_hashtab_hash_size(size);
@@ -1452,7 +1449,6 @@ pub unsafe extern "C" fn ir_addrtab_init(tab: *mut ir_hashtab, size: u32) {
     (*tab).pos = 0;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_addrtab_free(tab: *mut ir_hashtab) {
     let hash_size = (-((*tab).mask as i32)) as u32;
     let data = ((*tab).data as *mut c_char)
@@ -1461,7 +1457,6 @@ pub unsafe extern "C" fn ir_addrtab_free(tab: *mut ir_hashtab) {
     (*tab).data = ::core::ptr::null_mut();
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_addrtab_find(tab: *const ir_hashtab, key: u64) -> ir_ref {
     let data = (*tab).data as *const c_char;
     let mut pos = *hashtab_slot(data as *mut c_char, key as u32 | (*tab).mask);
@@ -1475,7 +1470,6 @@ pub unsafe extern "C" fn ir_addrtab_find(tab: *const ir_hashtab, key: u64) -> ir
     IR_INVALID_VAL as ir_ref
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_addrtab_set(
     tab: *mut ir_hashtab,
     mut key: u64,
@@ -1524,7 +1518,6 @@ pub unsafe extern "C" fn ir_mem_mmap(size: usize) -> *mut c_void {
     ret
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_mem_unmap(ptr: *mut c_void, size: usize) -> c_int {
     libc::munmap(ptr, size);
     1
@@ -2058,7 +2051,6 @@ unsafe fn ir_next_insn(ctx: *mut ir_ctx) -> ir_ref {
     ref_
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_truncate(ctx: *mut ir_ctx) {
     let buf = ir_mem_malloc(
         ((*ctx).consts_count + (*ctx).insns_count) as usize
@@ -2274,7 +2266,6 @@ ir_const_typed!(ir_const_u64, u64, IR_U64, |c: u64| c);
 ir_const_typed!(ir_const_char, c_char, IR_CHAR, |c: c_char| c as i64 as u64);
 ir_const_typed!(ir_const_double, f64, IR_DOUBLE, |c: f64| c.to_bits());
 
-#[no_mangle]
 pub extern "C" fn ir_const_bool(ctx: *mut ir_ctx, c: bool) -> ir_ref {
     let _ = ctx;
     if c { IR_TRUE } else { IR_FALSE }
@@ -2296,7 +2287,6 @@ pub unsafe extern "C" fn ir_const_addr(ctx: *mut ir_ctx, c: usize) -> ir_ref {
     ir_const(ctx, val, IR_ADDR)
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_const_func_addr(
     ctx: *mut ir_ctx,
     c: usize,
@@ -2315,7 +2305,6 @@ pub unsafe extern "C" fn ir_const_func_addr(
     )
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_const_func(
     ctx: *mut ir_ctx,
     str_: ir_ref,
@@ -2331,19 +2320,16 @@ pub unsafe extern "C" fn ir_const_func(
     )
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_const_sym(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
     let val = ir_val { u64_: str_ as i64 as u64 };
     ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_SYM as u32, IR_ADDR as u32, 0))
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_const_str(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
     let val = ir_val { u64_: str_ as i64 as u64 };
     ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_STR as u32, IR_ADDR as u32, 0))
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_const_label(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
     let val = ir_val { u64_: str_ as i64 as u64 };
     ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_LABEL as u32, IR_ADDR as u32, 0))
@@ -2367,7 +2353,6 @@ unsafe fn ir_proto_bytes(
     ir_strl(ctx, proto.as_ptr() as *const c_char, 3 + params.len())
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_proto_0(
     ctx: *mut ir_ctx,
     flags: u8,
@@ -2375,7 +2360,6 @@ pub unsafe extern "C" fn ir_proto_0(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[])
 }
-#[no_mangle]
 pub unsafe extern "C" fn ir_proto_1(
     ctx: *mut ir_ctx,
     flags: u8,
@@ -2394,7 +2378,6 @@ pub unsafe extern "C" fn ir_proto_2(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2])
 }
-#[no_mangle]
 pub unsafe extern "C" fn ir_proto_3(
     ctx: *mut ir_ctx,
     flags: u8,
@@ -2405,7 +2388,6 @@ pub unsafe extern "C" fn ir_proto_3(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3])
 }
-#[no_mangle]
 pub unsafe extern "C" fn ir_proto_4(
     ctx: *mut ir_ctx,
     flags: u8,
@@ -2417,7 +2399,6 @@ pub unsafe extern "C" fn ir_proto_4(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3, t4])
 }
-#[no_mangle]
 pub unsafe extern "C" fn ir_proto_5(
     ctx: *mut ir_ctx,
     flags: u8,
@@ -2431,7 +2412,6 @@ pub unsafe extern "C" fn ir_proto_5(
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3, t4, t5])
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_proto(
     ctx: *mut ir_ctx,
     flags: u8,
@@ -2473,7 +2453,6 @@ pub unsafe extern "C" fn ir_emit(
     (*insn).op3 = op3;
     ref_
 }
-#[no_mangle]
 pub unsafe extern "C" fn ir_emit0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
     ir_emit(ctx, opt, IR_UNUSED, IR_UNUSED, IR_UNUSED)
 }
@@ -2529,13 +2508,11 @@ pub unsafe extern "C" fn ir_set_op(ctx: *mut ir_ctx, ref_: ir_ref, n: i32, val: 
     ir_insn_set_op(insn, n, val);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_get_op(ctx: *const ir_ctx, ref_: ir_ref, n: i32) -> ir_ref {
     let insn = base_insn(&*(ctx), ref_);
     ir_insn_op(insn, n)
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_param(
     ctx: *mut ir_ctx,
     type_: ir_type,
@@ -2553,7 +2530,6 @@ pub unsafe extern "C" fn ir_param(
     )
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_var(
     ctx: *mut ir_ctx,
     type_: ir_type,
@@ -2763,7 +2739,6 @@ pub unsafe extern "C" fn ir_use_list_replace_one(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_use_list_replace_all(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -2839,7 +2814,6 @@ pub unsafe extern "C" fn ir_use_list_add(
     true
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_ref) {
     debug_assert!(ref_ != new_ref);
     let mut use_list = (*ctx).use_lists.offset(ref_ as isize);
@@ -2878,7 +2852,6 @@ pub unsafe extern "C" fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_update_op(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -3127,7 +3100,6 @@ pub unsafe extern "C" fn ir_array_grow(a: *mut ir_array, mut size: u32) {
     (*a).size = size;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_array_insert(a: *mut ir_array, i: u32, val: ir_ref) {
     debug_assert!(i < (*a).size);
     if *(*a).refs.add(((*a).size - 1) as usize) != 0 {
@@ -3141,7 +3113,6 @@ pub unsafe extern "C" fn ir_array_insert(a: *mut ir_array, i: u32, val: ir_ref) 
     *(*a).refs.add(i as usize) = val;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_array_remove(a: *mut ir_array, i: u32) {
     debug_assert!(i < (*a).size);
     libc::memmove(
@@ -3152,7 +3123,6 @@ pub unsafe extern "C" fn ir_array_remove(a: *mut ir_array, i: u32) {
     *(*a).refs.add(((*a).size - 1) as usize) = IR_UNUSED;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_list_insert(l: *mut ir_list, i: u32, val: ir_ref) {
     debug_assert!(i < (*l).len);
     if (*l).len >= (*l).a.size {
@@ -3167,7 +3137,6 @@ pub unsafe extern "C" fn ir_list_insert(l: *mut ir_list, i: u32, val: ir_ref) {
     (*l).len += 1;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_list_remove(l: *mut ir_list, i: u32) {
     debug_assert!(i < (*l).len);
     libc::memmove(
@@ -3178,7 +3147,6 @@ pub unsafe extern "C" fn ir_list_remove(l: *mut ir_list, i: u32) {
     (*l).len -= 1;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_list_find(l: *const ir_list, val: ir_ref) -> u32 {
     let mut i = 0;
     while i < (*l).len {
@@ -3404,7 +3372,6 @@ pub unsafe fn ir_find_aliasing_load_i(
     IR_UNUSED
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_find_aliasing_load(
     ctx: *const ir_ctx,
     ref_: ir_ref,
@@ -3492,7 +3459,6 @@ pub unsafe fn ir_find_aliasing_vload_i(
     IR_UNUSED
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_find_aliasing_vload(
     ctx: *const ir_ctx,
     ref_: ir_ref,
@@ -3594,7 +3560,6 @@ pub unsafe fn ir_find_aliasing_store_i(
     IR_UNUSED
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_find_aliasing_store(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -3687,7 +3652,6 @@ pub unsafe fn ir_find_aliasing_vstore_i(
     IR_UNUSED
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_find_aliasing_vstore(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
@@ -3928,7 +3892,6 @@ pub unsafe fn ir_check_dominating_predicates_i(
     condition
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_check_dominating_predicates(
     ctx: *const ir_ctx,
     ref_: ir_ref,

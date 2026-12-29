@@ -573,12 +573,10 @@ pub unsafe extern "C" fn zend_ini_startup() {
 pub unsafe extern "C" fn zend_ini_shutdown() {
     zend_ini_dtor(executor_globals.ini_directives);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
     zend_hash_destroy(ini_directives);
     free(ini_directives as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_global_shutdown() {
     zend_hash_destroy(registered_zend_ini_directives);
     free(registered_zend_ini_directives as *mut ::core::ffi::c_void);
@@ -1187,7 +1185,6 @@ pub unsafe extern "C" fn zend_restore_ini_entry(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ini_register_displayer(
     mut name: *const ::core::ffi::c_char,
     mut name_length: uint32_t,

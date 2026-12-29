@@ -413,7 +413,6 @@ static mut list_destructors: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn zend_list_insert(
     mut ptr: *mut ::core::ffi::c_void,
     mut type_0: ::core::ffi::c_int,
@@ -695,7 +694,6 @@ pub unsafe extern "C" fn zend_fetch_resource2_ex(
         resource_type2,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn list_entry_destructor(mut zv: *mut zval) {
     let mut res: *mut zend_resource = (*zv).value.res;
     (*zv).u1.type_info = IS_UNDEF as uint32_t;
@@ -778,7 +776,6 @@ pub unsafe extern "C" fn list_entry_destructor(mut zv: *mut zval) {
         _efree(res as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn plist_entry_destructor(mut zv: *mut zval) {
     let mut res: *mut zend_resource = (*zv).value.res;
     if (*res).type_0 >= 0 as ::core::ffi::c_int {

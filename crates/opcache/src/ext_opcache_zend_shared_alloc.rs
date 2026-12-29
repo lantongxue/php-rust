@@ -298,7 +298,6 @@ static mut handler_table: [zend_shared_memory_handler_entry; 4] = {
         },
     ]
 };
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_alloc_create_lock(
     mut lockfile_path: *mut ::core::ffi::c_char,
 ) {
@@ -864,7 +863,6 @@ unsafe extern "C" fn _zend_shared_memdup(
     }
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_memdup_get_put_free(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -885,7 +883,6 @@ pub unsafe extern "C" fn zend_shared_memdup_free(
 ) -> *mut ::core::ffi::c_void {
     return _zend_shared_memdup(source, size, false_0 != 0, false_0 != 0, true_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_shared_memdup_get_put(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,

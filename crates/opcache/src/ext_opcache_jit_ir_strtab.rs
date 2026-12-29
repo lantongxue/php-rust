@@ -305,7 +305,6 @@ pub unsafe extern "C" fn ir_strtab_lookup(
     val
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_update(
     strtab: *mut ir_strtab,
     str_: *const c_char,
@@ -332,7 +331,6 @@ pub unsafe extern "C" fn ir_strtab_update(
     0
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_str(
     strtab: *const ir_strtab,
     idx: ir_ref,
@@ -341,7 +339,6 @@ pub unsafe extern "C" fn ir_strtab_str(
     (*((*strtab).data as *const ir_strtab_bucket).add(idx as usize)).str_
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_strl(
     strtab: *const ir_strtab,
     idx: ir_ref,
@@ -366,7 +363,6 @@ pub unsafe extern "C" fn ir_strtab_free(strtab: *mut ir_strtab) {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_strtab_apply(
     strtab: *const ir_strtab,
     func: ir_strtab_apply_t,

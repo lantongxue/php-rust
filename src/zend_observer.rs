@@ -1059,7 +1059,6 @@ pub unsafe extern "C" fn _zend_observer_class_linked_notify(
         element = (*element).next as *mut zend_llist_element;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_observer_error_register(mut cb: zend_observer_error_cb) {
     zend_observer_errors_observed = true_0 != 0;
     zend_llist_add_element(

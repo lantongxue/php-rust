@@ -2306,7 +2306,6 @@ pub unsafe extern "C" fn zend_vm_stack_init() {
     executor_globals.vm_stack_top = (*executor_globals.vm_stack).top;
     executor_globals.vm_stack_end = (*executor_globals.vm_stack).end;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_vm_stack_init_ex(mut page_size: size_t) {
     executor_globals.vm_stack_page_size = page_size;
     executor_globals.vm_stack =
@@ -2347,7 +2346,6 @@ pub unsafe extern "C" fn zend_vm_stack_extend(mut size: size_t) -> *mut ::core::
     executor_globals.vm_stack_end = (*stack).end;
     return ptr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_compiled_variable_value(
     mut execute_data: *const zend_execute_data,
     mut var: uint32_t,
@@ -2355,7 +2353,6 @@ pub unsafe extern "C" fn zend_get_compiled_variable_value(
     return (execute_data as *mut ::core::ffi::c_char).offset(var as ::core::ffi::c_int as isize)
         as *mut zval;
 }
-#[no_mangle]
 pub extern "C" fn zend_gcc_global_regs() -> bool {
     return crate::zend_type_core::c_bool_is_true(1);
 }
@@ -3256,7 +3253,6 @@ pub unsafe extern "C" fn zend_verify_scalar_type_hint(
     }
     return zend_verify_weak_scalar_type_hint(type_mask, arg);
 }
-#[no_mangle]
 #[inline(never)]
 pub unsafe extern "C" fn zend_verify_class_constant_type_error(
     mut c: *const zend_class_constant,
@@ -3297,7 +3293,6 @@ pub unsafe extern "C" fn zend_verify_property_type_error(
     );
     zend_string_release(type_str as *mut zend_string);
 }
-#[no_mangle]
 #[inline(never)]
 pub unsafe extern "C" fn zend_magic_get_property_type_inconsistency_error(
     mut info: *const zend_property_info,
@@ -4125,7 +4120,6 @@ pub unsafe extern "C" fn zend_verify_return_error(
     );
     zend_string_release(need_msg as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_verify_never_error(mut zf: *const zend_function) {
     let mut func_name: *mut zend_string = get_function_or_method_name(zf);
     zend_type_error(
@@ -8991,7 +8985,6 @@ pub unsafe extern "C" fn zend_fetch_static_property(
     }
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_throw_ref_type_error_type(
     mut prop1: *const zend_property_info,
     mut prop2: *const zend_property_info,
@@ -9013,7 +9006,6 @@ pub unsafe extern "C" fn zend_throw_ref_type_error_type(
     zend_string_release(type1_str as *mut zend_string);
     zend_string_release(type2_str as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_throw_ref_type_error_zval(
     mut prop: *const zend_property_info,
     mut zv: *const zval,
@@ -9029,7 +9021,6 @@ pub unsafe extern "C" fn zend_throw_ref_type_error_zval(
     );
     zend_string_release(type_str as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_throw_conflicting_coercion_error(
     mut prop1: *const zend_property_info,
     mut prop2: *const zend_property_info,
@@ -9828,7 +9819,6 @@ unsafe fn zend_fetch_this_var(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn execute_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10228,7 +10218,6 @@ pub unsafe extern "C" fn zend_init_func_execute_data(
         execute_data,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_init_code_execute_data(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
@@ -10238,7 +10227,6 @@ pub unsafe extern "C" fn zend_init_code_execute_data(
         executor_globals.current_execute_data as *mut zend_execute_data;
     i_init_code_execute_data(execute_data, op_array, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_init_execute_data(
     mut execute_data: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
@@ -10313,7 +10301,6 @@ fn zend_get_running_generator(
     let mut generator: *mut zend_generator = (*execute_data).return_value as *mut zend_generator;
     return generator;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_unfinished_calls_gc(
     mut execute_data: *mut zend_execute_data,
     mut call: *mut zend_execute_data,
@@ -10789,7 +10776,6 @@ pub unsafe extern "C" fn zend_cleanup_unfinished_execution(
     cleanup_unfinished_calls(execute_data, op_num);
     cleanup_live_vars(execute_data, op_num, catch_op_num);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_unfinished_execution_gc(
     mut execute_data: *mut zend_execute_data,
     mut call: *mut zend_execute_data,

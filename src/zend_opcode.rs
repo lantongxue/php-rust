@@ -917,7 +917,6 @@ pub unsafe extern "C" fn init_op_array(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn destroy_zend_function(mut function: *mut zend_function) {
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1628,7 +1627,6 @@ pub unsafe extern "C" fn destroy_zend_class(mut zv: *mut zval) {
         _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_class_add_ref(mut zv: *mut zval) {
     let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
     if zval_get_type(zv) as ::core::ffi::c_int != IS_ALIAS_PTR

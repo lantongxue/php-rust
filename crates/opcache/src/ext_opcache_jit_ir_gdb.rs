@@ -748,7 +748,6 @@ pub unsafe extern "C" fn ir_gdb_register(
     ) as c_int
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_gdb_init() {
     /* This might enable registration of all JIT-ed code, but unfortunately,
      * in case of many functions, this takes enormous time. */

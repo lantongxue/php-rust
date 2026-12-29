@@ -1523,7 +1523,6 @@ pub unsafe extern "C" fn zend_adler32(
     }
     return s2 << 16 as ::core::ffi::c_int | s1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_script_checksum(
     mut persistent_script: *mut zend_persistent_script,
 ) -> ::core::ffi::c_uint {

@@ -1051,7 +1051,6 @@ pub unsafe extern "C" fn zend_llist_get_next_ex(
     }
     return NULL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_llist_get_prev_ex(
     mut l: *mut zend_llist,
     mut pos: *mut zend_llist_position,

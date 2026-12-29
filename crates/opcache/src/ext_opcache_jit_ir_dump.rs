@@ -94,7 +94,6 @@ pub unsafe extern "C" fn ir_dump(ctx: *const ir_ctx, f: *mut libc::FILE) {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_dump_dot(
     ctx: *const ir_ctx,
     name: *const c_char,
@@ -218,7 +217,6 @@ pub unsafe extern "C" fn ir_dump_dot(
     fprintf(f, c"}\n".as_ptr());
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_dump_use_lists(ctx: *const ir_ctx, f: *mut libc::FILE) {
     if php_zend_type_core::ptr_is_present((*ctx).use_lists.is_null()) {
         fprintf(f, c"{ # Use Lists\n".as_ptr());
@@ -434,7 +432,6 @@ unsafe fn ir_dump_cfg_block(ctx: *mut ir_ctx, f: *mut libc::FILE, b: u32, bb: *m
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_dump_cfg(ctx: *mut ir_ctx, f: *mut libc::FILE) {
     if php_zend_type_core::ptr_is_present((*ctx).cfg_blocks.is_null()) {
         let bb_count = (*ctx).cfg_blocks_count;
@@ -460,7 +457,6 @@ pub unsafe extern "C" fn ir_dump_cfg(ctx: *mut ir_ctx, f: *mut libc::FILE) {
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_dump_cfg_map(ctx: *const ir_ctx, f: *mut libc::FILE) {
     let blocks = (*ctx).cfg_map;
     if php_zend_type_core::ptr_is_present(blocks.is_null()) {

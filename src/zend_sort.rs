@@ -5,7 +5,6 @@ pub type size_t = usize;
 pub type compare_func_t = php_zend_layout::CompareFuncT;
 pub type swap_func_t = php_zend_layout::SwapFuncT;
 
-#[no_mangle]
 pub unsafe extern "C" fn zend_insert_sort(
     base: *mut ::core::ffi::c_void,
     nmemb: size_t,

@@ -1616,7 +1616,6 @@ pub unsafe extern "C" fn zim_Exception___wakeup(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ErrorException___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1893,7 +1892,6 @@ pub unsafe extern "C" fn zim_Exception_getTrace(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ErrorException_getSeverity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3106,7 +3104,6 @@ pub unsafe extern "C" fn zend_throw_exception_object(mut exception: *mut zval) {
     }
     zend_throw_exception_internal((*exception).value.obj as *mut zend_object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_create_unwind_exit() -> *mut zend_object {
     return zend_objects_new(&raw mut zend_ce_unwind_exit);
 }

@@ -82,7 +82,6 @@ unsafe fn _ir_add_predecessors(insn: *const ir_insn, worklist: *mut ir_worklist)
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_reset_cfg(ctx: *mut ir_ctx) {
     (*ctx).cfg_blocks_count = 0;
     (*ctx).cfg_edges_count = 0;
@@ -2340,7 +2339,6 @@ pub unsafe extern "C" fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32)
     _ir_skip_empty_blocks(ctx, b)
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn ir_next_block(ctx: *const ir_ctx, mut b: u32) -> u32 {
     if php_zend_type_core::ptr_is_present((*ctx).cfg_schedule.is_null()) {
         b += 1;

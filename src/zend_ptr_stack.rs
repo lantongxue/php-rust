@@ -37,7 +37,6 @@ pub unsafe extern "C" fn zend_ptr_stack_init_ex(
 pub unsafe extern "C" fn zend_ptr_stack_init(mut stack: *mut zend_ptr_stack) {
     zend_ptr_stack_init_ex(stack, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_n_push(
     mut stack: *mut zend_ptr_stack,
     mut count: ::core::ffi::c_int,
@@ -79,7 +78,6 @@ pub unsafe extern "C" fn zend_ptr_stack_n_push(
         count -= 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_n_pop(
     mut stack: *mut zend_ptr_stack,
     mut count: ::core::ffi::c_int,
@@ -107,7 +105,6 @@ pub unsafe extern "C" fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) 
         };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ptr_stack_apply(
     mut stack: *mut zend_ptr_stack,
     mut func: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,

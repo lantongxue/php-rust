@@ -1428,7 +1428,6 @@ pub unsafe extern "C" fn zend_ast_create_4(
     (*ast).lineno = lineno;
     return ast;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ast_create_5(
     mut kind: zend_ast_kind,
     mut child1: *mut zend_ast,
@@ -1791,7 +1790,6 @@ pub unsafe extern "C" fn zend_ast_evaluate_ex(
     }
     return r;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ast_evaluate_inner(
     mut result: *mut zval,
     mut ast: *mut zend_ast,
@@ -3267,7 +3265,6 @@ pub unsafe extern "C" fn zend_ast_evaluate_inner(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ast_evaluate(
     mut result: *mut zval,
     mut ast: *mut zend_ast,

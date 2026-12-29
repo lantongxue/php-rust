@@ -2050,7 +2050,6 @@ unsafe fn zend_generator_rewind(mut generator: *mut zend_generator) {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2066,7 +2065,6 @@ pub unsafe extern "C" fn zim_Generator_rewind(
     generator = (*execute_data).This.value.obj as *mut zend_generator;
     zend_generator_rewind(generator);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2091,7 +2089,6 @@ pub unsafe extern "C" fn zim_Generator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2134,7 +2131,6 @@ pub unsafe extern "C" fn zim_Generator_current(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2177,7 +2173,6 @@ pub unsafe extern "C" fn zim_Generator_key(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2194,7 +2189,6 @@ pub unsafe extern "C" fn zim_Generator_next(
     zend_generator_ensure_initialized(generator);
     zend_generator_resume(generator);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_send(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2296,7 +2290,6 @@ pub unsafe extern "C" fn zim_Generator_send(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_throw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2417,7 +2410,6 @@ pub unsafe extern "C" fn zim_Generator_throw(
         zend_throw_exception_object(exception);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator_getReturn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2454,7 +2446,6 @@ pub unsafe extern "C" fn zim_Generator_getReturn(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Generator___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

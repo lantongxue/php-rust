@@ -711,7 +711,6 @@ pub unsafe extern "C" fn zend_register_standard_constants() {
         (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t).wrapping_sub(1 as size_t),
     ) as *mut zend_constant;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_register_null_constant(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,

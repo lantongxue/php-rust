@@ -783,7 +783,6 @@ static mut closure_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn zim_Closure___invoke(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -941,7 +940,6 @@ unsafe fn zend_valid_closure_binding(
     }
     return true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Closure_call(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1413,7 +1411,6 @@ unsafe fn do_closure_bind(
         newthis,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Closure_bindTo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1695,7 +1692,6 @@ unsafe extern "C" fn zend_closure_call_magic(
     zend_call_function(&raw mut fci, &raw mut fcc);
     zval_ptr_dtor(fci.params.offset(1 as ::core::ffi::c_int as isize) as *mut zval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Closure_getCurrent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2251,7 +2247,6 @@ unsafe extern "C" fn zend_closure_get_gc(
         NULL
     }) as *mut HashTable;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Closure___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2353,7 +2348,6 @@ static trampoline_arg_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }]);
-#[no_mangle]
 pub unsafe extern "C" fn zend_closure_bind_var(
     mut closure_zv: *mut zval,
     mut var_name: *mut zend_string,
@@ -3547,7 +3541,6 @@ unsafe fn zend_create_closure_from_callable(
     return SUCCESS;
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Closure_fromCallable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3627,7 +3620,6 @@ pub unsafe extern "C" fn zim_Closure_fromCallable(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Closure_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -5964,7 +5964,6 @@ pub unsafe extern "C" fn zend_std_cast_object_tostring(
         _ => return FAILURE,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_std_get_closure(
     mut obj: *mut zend_object,
     mut ce_ptr: *mut *mut zend_class_entry,

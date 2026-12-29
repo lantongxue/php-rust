@@ -9463,7 +9463,6 @@ unsafe extern "C" fn accel_activate() {
 // its handlers). This mirrors the post_startup snippet exactly:
 // save the current (fresh) chdir handler as orig_chdir and replace
 // it with zif_accel_chdir. No-op unless the accelerator started.
-#[no_mangle]
 pub unsafe extern "C" fn accel_override_chdir() {
     if !accel_globals.enabled || !accel_startup_ok {
         return;
@@ -9498,7 +9497,6 @@ pub unsafe extern "C" fn accel_override_chdir() {
 // table half (the map_ptr half is the harness's fixed base,
 // captured after the preload cycle). No-op without a preload
 // script.
-#[no_mangle]
 pub unsafe extern "C" fn accel_preload_reload_tables() {
     if php_zend_type_core::ptr_is_absent(accel_shared_globals.is_null())
         || php_zend_type_core::ptr_is_absent((*accel_shared_globals).preload_script.is_null())
@@ -9555,7 +9553,6 @@ pub unsafe extern "C" fn accel_preload_reload_tables() {
 // Round 517 (harness): per-script extension activate hook
 // (accel_activate above), exposed for the harness's request startup;
 // C runs it via zend_activate_extensions in zend_activate.
-#[no_mangle]
 pub unsafe extern "C" fn accel_extension_activate() {
     accel_activate();
 }

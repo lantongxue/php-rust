@@ -1246,7 +1246,6 @@ pub static mut zend_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> 
 pub static mut zend_post_shutdown_cb: php_zend_layout::OptExternFn0<()> = None;
 #[no_mangle]
 pub static zend_accel_schedule_restart_hook: php_zend_layout::OptExternFn1<::core::ffi::c_int, ()> = None;
-#[no_mangle]
 pub static mut zend_random_bytes: php_zend_layout::OptExternFn4<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_char, size_t, zend_result> = None;
 #[no_mangle]
 pub static mut zend_random_bytes_insecure: php_zend_layout::OptExternFn3<*mut zend_random_bytes_insecure_state, *mut ::core::ffi::c_void, size_t, ()> = Some(zend_random_bytes_insecure_impl);
@@ -1520,7 +1519,6 @@ pub unsafe extern "C" fn zend_spprintf(
     let mut arg = VaListImpl::from_va_list(args.clone());
     zend_vspprintf(message, max_len, format, arg.as_va_list())
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_spprintf_unchecked(
     mut message: *mut *mut ::core::ffi::c_char,
     mut max_len: size_t,
@@ -1790,7 +1788,6 @@ unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashT
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_make_printable_zval(
     mut expr: *mut zval,
     mut expr_copy: *mut zval,
@@ -3165,7 +3162,6 @@ pub unsafe extern "C" fn zend_error_noreturn_unchecked(
     zend_error_va_list(type_0, filename, lineno, format, va.as_va_list());
     abort();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_strerror_noreturn(
     mut type_0: ::core::ffi::c_int,
     mut errn: ::core::ffi::c_int,
@@ -3383,7 +3379,6 @@ pub unsafe extern "C" fn zend_value_error(mut format: *const ::core::ffi::c_char
     zend_throw_exception(zend_ce_value_error, &raw mut (*message).val as *mut ::core::ffi::c_char, 0 as zend_long);
     zend_string_release(message as *mut zend_string);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_output_debug_string(
     mut trigger_break: bool,
     mut format: *const ::core::ffi::c_char,

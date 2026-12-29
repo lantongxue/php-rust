@@ -2600,7 +2600,6 @@ pub unsafe extern "C" fn zval_update_constant_ex(
     };
     return zval_update_constant_with_ctx(p, scope, &raw mut ctx);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zval_update_constant(mut pp: *mut zval) -> zend_result {
     return zval_update_constant_ex(
         pp,
@@ -4166,7 +4165,6 @@ pub unsafe extern "C" fn zend_eval_stringl_ex(
     }
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_eval_string_ex(
     mut str: *const ::core::ffi::c_char,
     mut retval_ptr: *mut zval,

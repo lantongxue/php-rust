@@ -3618,7 +3618,6 @@ pub unsafe extern "C" fn zend_add_anonymous_class_modifier(
     }
     return new_flags;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_add_member_modifier(
     mut flags: uint32_t,
     mut new_flag: uint32_t,
@@ -5422,7 +5421,6 @@ pub unsafe extern "C" fn zend_get_compiled_variable_name(
             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t as isize,
     ) as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_ast_append_str(
     mut left_ast: *mut zend_ast,
     mut right_ast: *mut zend_ast,

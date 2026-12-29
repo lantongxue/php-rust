@@ -2035,7 +2035,6 @@ unsafe extern "C" fn zm_shutdown_zend_accelerator(
     accel_shutdown();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_accel_info(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     if php_zend_type_core::value_is_nonzero(accel_globals.accelerator_enabled as ::core::ffi::c_int)
@@ -2980,7 +2979,6 @@ unsafe extern "C" fn add_blacklist_path(
     add_next_index_stringl(return_value, (*p).path, (*p).path_length as size_t);
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_get_configuration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3404,7 +3402,6 @@ pub unsafe extern "C" fn zif_opcache_get_configuration(
         &raw mut blacklist,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3434,7 +3431,6 @@ pub unsafe extern "C" fn zif_opcache_reset(
     zend_shared_alloc_unlock();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_invalidate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3465,7 +3461,6 @@ pub unsafe extern "C" fn zif_opcache_invalidate(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_compile_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3547,7 +3542,6 @@ pub unsafe extern "C" fn zif_opcache_compile_file(
     }
     zend_destroy_file_handle(&raw mut handle);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_is_script_cached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3629,7 +3623,6 @@ pub unsafe extern "C" fn zif_opcache_is_script_cached(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_is_script_cached_in_file_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4994,7 +4987,6 @@ struct ZendFuncInfoHead {
     flags: uint32_t,
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_opcache_jit_blacklist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

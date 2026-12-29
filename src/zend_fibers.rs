@@ -1193,7 +1193,6 @@ pub unsafe extern "C" fn zend_fiber_resume(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_fiber_resume_exception(
     mut fiber: *mut zend_fiber,
     mut exception: *mut zval,
@@ -1449,7 +1448,6 @@ unsafe extern "C" fn zend_fiber_object_gc(
     zend_get_gc_buffer_use(buf, table as *mut *mut zval, num);
     return lastSymTable;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1562,7 +1560,6 @@ pub unsafe extern "C" fn zim_Fiber___construct(
     (*fiber).fci_cache = fcc;
     zend_fiber_addref_callable(fiber);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_start(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1644,7 +1641,6 @@ pub unsafe extern "C" fn zim_Fiber_start(
         zend_fiber_resume_internal(fiber, ::core::ptr::null_mut::<zval>(), false_0 != 0);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_suspend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1732,7 +1728,6 @@ pub unsafe extern "C" fn zim_Fiber_suspend(
     let mut transfer: zend_fiber_transfer = zend_fiber_suspend_internal(fiber, value);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_resume(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1818,7 +1813,6 @@ pub unsafe extern "C" fn zim_Fiber_resume(
     let mut transfer: zend_fiber_transfer = zend_fiber_resume_internal(fiber, value, false_0 != 0);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_throw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1923,7 +1917,6 @@ pub unsafe extern "C" fn zim_Fiber_throw(
         zend_fiber_resume_internal(fiber, exception, true_0 != 0);
     zend_fiber_delegate_transfer_result(&raw mut transfer, execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_isStarted(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1945,7 +1938,6 @@ pub unsafe extern "C" fn zim_Fiber_isStarted(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_isSuspended(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1968,7 +1960,6 @@ pub unsafe extern "C" fn zim_Fiber_isSuspended(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_isRunning(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1991,7 +1982,6 @@ pub unsafe extern "C" fn zim_Fiber_isRunning(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_isTerminated(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2013,7 +2003,6 @@ pub unsafe extern "C" fn zim_Fiber_isTerminated(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_getReturn(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2073,7 +2062,6 @@ pub unsafe extern "C" fn zim_Fiber_getReturn(
         message,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Fiber_getCurrent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2096,7 +2084,6 @@ pub unsafe extern "C" fn zim_Fiber_getCurrent(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FiberError___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

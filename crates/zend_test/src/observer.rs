@@ -993,7 +993,6 @@ unsafe extern "C" fn fiber_suspend_observer(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn declared_function_observer(
     mut op_array: *mut zend_op_array,
     mut name: *mut zend_string,
@@ -1008,7 +1007,6 @@ pub unsafe extern "C" fn declared_function_observer(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn declared_class_observer(
     mut ce: *mut zend_class_entry,
     mut name: *mut zend_string,

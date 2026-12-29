@@ -2000,7 +2000,6 @@ unsafe extern "C" fn zend_enum_cases_func(
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_enum_get_case_by_value(
     mut result: *mut *mut zend_object,
     mut ce: *mut zend_class_entry,
@@ -2958,7 +2957,6 @@ unsafe fn create_enum_case_ast(
     }
     return ref_0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_enum_add_case(
     mut ce: *mut zend_class_entry,
     mut case_name: *mut zend_string,

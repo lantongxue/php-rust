@@ -473,7 +473,6 @@ static IR_CALL_CONV_X86_64_MS_INT_PARAMS: [i8; 4] =
     [IR_REG_RCX, IR_REG_RDX, IR_REG_R8, IR_REG_R9];
 static IR_CALL_CONV_X86_64_MS_FP_PARAMS: [i8; 4] =
     [IR_REG_XMM0, IR_REG_XMM1, IR_REG_XMM2, IR_REG_XMM3];
-#[no_mangle]
 pub static ir_call_conv_x86_64_ms: ir_call_conv_dsc = ir_call_conv_dsc {
     flags: 0b1000, // shadow_param_regs
     shadow_store_size: 32,
@@ -525,7 +524,6 @@ static IR_CALL_CONV_X86_64_PN_FP_PARAMS: [i8; 8] = [
     IR_REG_XMM0, IR_REG_XMM1, IR_REG_XMM2, IR_REG_XMM3,
     IR_REG_XMM4, IR_REG_XMM5, IR_REG_XMM6, IR_REG_XMM7,
 ];
-#[no_mangle]
 pub static ir_call_conv_x86_64_preserve_none: ir_call_conv_dsc = ir_call_conv_dsc {
     flags: 0b0110, // pass_struct_by_val | sysv_varargs
     shadow_store_size: 0,
@@ -1724,7 +1722,6 @@ pub unsafe extern "C" fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
 // ---- ir_ra.c ----
 
 /// ir_regs_number (ir_ra.c:30-33).
-#[no_mangle]
 pub extern "C" fn ir_regs_number() -> c_int {
     IR_REG_NUM as c_int
 }
@@ -3380,7 +3377,6 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_compute_dessa_moves (ir_ra.c:2118-2162).
-#[no_mangle]
 pub unsafe extern "C" fn ir_compute_dessa_moves(ctx: *mut ir_ctx) -> c_int {
     let mut b: u32 = 1;
     while b <= (*ctx).cfg_blocks_count {

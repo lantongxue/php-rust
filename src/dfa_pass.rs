@@ -1301,7 +1301,6 @@ unsafe fn variable_defined_or_used_in_range(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_dfa_optimize_calls(
     mut op_array: *mut zend_op_array,
     mut ssa: *mut zend_ssa,

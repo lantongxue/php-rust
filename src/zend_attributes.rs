@@ -908,7 +908,6 @@ unsafe extern "C" fn validate_deprecated(
     }
     ::core::ptr::null_mut::<zend_string>()
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Attribute___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -984,7 +983,6 @@ pub unsafe extern "C" fn zim_Attribute___construct(
     (*__z_0).value.lval = flags;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ReturnTypeWillChange___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -997,7 +995,6 @@ pub unsafe extern "C" fn zim_ReturnTypeWillChange___construct(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AllowDynamicProperties___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1010,7 +1007,6 @@ pub unsafe extern "C" fn zim_AllowDynamicProperties___construct(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SensitiveParameter___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1036,7 +1032,6 @@ pub unsafe extern "C" fn zend_sensitive_parameter_value_init(
         value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SensitiveParameterValue___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1093,7 +1088,6 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue___construct(
     }
     zend_sensitive_parameter_value_init((*execute_data).This.value.obj as *mut zend_object, value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SensitiveParameterValue_getValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1117,7 +1111,6 @@ pub unsafe extern "C" fn zim_SensitiveParameterValue_getValue(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SensitiveParameterValue___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1139,7 +1132,6 @@ extern "C" fn attributes_sensitive_parameter_value_get_properties_for(
 ) -> *mut HashTable {
     return ::core::ptr::null_mut::<HashTable>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Override___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1152,7 +1144,6 @@ pub unsafe extern "C" fn zim_Override___construct(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Deprecated___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1325,7 +1316,6 @@ unsafe extern "C" fn validate_nodiscard(
     (*op_array).fn_flags |= crate::zend_type_core::nodiscard_flag();
     return ::core::ptr::null_mut::<zend_string>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_NoDiscard___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1489,7 +1479,6 @@ unsafe fn get_attribute_str(
     }
     return ::core::ptr::null_mut::<zend_attribute>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_attribute(
     mut attributes: *mut HashTable,
     mut lcname: *mut zend_string,
@@ -1504,7 +1493,6 @@ pub unsafe extern "C" fn zend_get_attribute_str(
 ) -> *mut zend_attribute {
     return get_attribute_str(attributes, str, len, 0 as uint32_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_get_parameter_attribute(
     mut attributes: *mut HashTable,
     mut lcname: *mut zend_string,
@@ -2576,7 +2564,6 @@ pub unsafe extern "C" fn zend_mark_internal_attribute(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_internal_attribute_register(
     mut ce: *mut zend_class_entry,
     mut flags: uint32_t,

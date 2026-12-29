@@ -758,7 +758,6 @@ pub unsafe extern "C" fn zend_call_method(
     );
     return retval_ptr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_new_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -784,7 +783,6 @@ unsafe extern "C" fn zend_user_it_dtor(mut _iter: *mut zend_object_iterator) {
     zend_user_it_invalidate_current(_iter);
     zval_ptr_dtor(object as *mut zval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_valid(mut _iter: *mut zend_object_iterator) -> zend_result {
     if crate::zend_type_core::ptr_is_present(_iter.is_null()) {
         let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
@@ -809,7 +807,6 @@ pub unsafe extern "C" fn zend_user_it_valid(mut _iter: *mut zend_object_iterator
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_get_current_data(
     mut _iter: *mut zend_object_iterator,
 ) -> *mut zval {
@@ -824,7 +821,6 @@ pub unsafe extern "C" fn zend_user_it_get_current_data(
     }
     return &raw mut (*iter).value;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_get_current_key(
     mut _iter: *mut zend_object_iterator,
     mut key: *mut zval,
@@ -843,7 +839,6 @@ pub unsafe extern "C" fn zend_user_it_get_current_key(
         zend_unwrap_reference(key as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_move_forward(mut _iter: *mut zend_object_iterator) {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     let mut object: *mut zval = &raw mut (*iter).it.data;
@@ -854,7 +849,6 @@ pub unsafe extern "C" fn zend_user_it_move_forward(mut _iter: *mut zend_object_i
         ::core::ptr::null_mut::<zval>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_rewind(mut _iter: *mut zend_object_iterator) {
     let mut iter: *mut zend_user_iterator = _iter as *mut zend_user_iterator;
     let mut object: *mut zval = &raw mut (*iter).it.data;
@@ -865,7 +859,6 @@ pub unsafe extern "C" fn zend_user_it_rewind(mut _iter: *mut zend_object_iterato
         ::core::ptr::null_mut::<zval>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_it_get_gc(
     mut _iter: *mut zend_object_iterator,
     mut table: *mut *mut zval,
@@ -1554,7 +1547,6 @@ unsafe extern "C" fn zend_implement_arrayaccess(
     ) as *mut zend_function;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_serialize(
     mut object: *mut zval,
     mut buffer: *mut *mut ::core::ffi::c_uchar,
@@ -1607,7 +1599,6 @@ pub unsafe extern "C" fn zend_user_serialize(
     }
     return result as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_user_unserialize(
     mut object: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -1838,7 +1829,6 @@ unsafe fn zend_internal_iterator_ensure_rewound(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InternalIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1848,7 +1838,6 @@ pub unsafe extern "C" fn zim_InternalIterator___construct(
         b"Cannot manually construct InternalIterator\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InternalIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1899,7 +1888,6 @@ pub unsafe extern "C" fn zim_InternalIterator_current(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InternalIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1935,7 +1923,6 @@ pub unsafe extern "C" fn zim_InternalIterator_key(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InternalIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1962,7 +1949,6 @@ pub unsafe extern "C" fn zim_InternalIterator_next(
         .move_forward
         .expect("non-null function pointer")((*intern).iter as *mut zend_object_iterator);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InternalIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1996,7 +1982,6 @@ pub unsafe extern "C" fn zim_InternalIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InternalIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

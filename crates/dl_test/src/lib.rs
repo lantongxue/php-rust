@@ -463,7 +463,6 @@ pub static mut dl_test_globals: zend_dl_test_globals = _zend_dl_test_globals {
     long_value: 0,
     string_value: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 };
-#[no_mangle]
 pub unsafe extern "C" fn zif_dl_test_test1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -480,7 +479,6 @@ pub unsafe extern "C" fn zif_dl_test_test1(
         b"dl_test\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dl_test_test2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -576,7 +574,6 @@ pub unsafe extern "C" fn zif_dl_test_test2(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dl_test_frameless(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -655,7 +652,6 @@ pub unsafe extern "C" fn zif_dl_test_frameless(
     (*__z_0).value.lval = value;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_dl_test_frameless_1(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -726,7 +722,6 @@ static arginfo_dl_test_use_register_functions_directly: php_zend_helpers::SyncSt
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-#[no_mangle]
 pub unsafe extern "C" fn zif_dl_test_use_register_functions_directly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -769,7 +764,6 @@ static mut ini_entries: [zend_ini_entry_def; 3] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 3];
-#[no_mangle]
 pub unsafe extern "C" fn zim_DlTest_test(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -865,7 +859,6 @@ pub unsafe extern "C" fn zim_DlTest_test(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DlTestSuperClass_test(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -878,7 +871,6 @@ pub unsafe extern "C" fn zim_DlTestSuperClass_test(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_dl_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -951,7 +943,6 @@ unsafe extern "C" fn zm_shutdown_dl_test(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_dl_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -963,7 +954,6 @@ pub unsafe extern "C" fn zm_activate_dl_test(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_dl_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -978,7 +968,6 @@ pub unsafe extern "C" fn zm_deactivate_dl_test(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_dl_test(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -998,7 +987,6 @@ unsafe extern "C" fn zm_globals_ctor_dl_test(
         ::core::mem::size_of::<zend_dl_test_globals>() as size_t,
     );
 }
-#[no_mangle]
 pub static mut dl_test_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

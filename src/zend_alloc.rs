@@ -2586,7 +2586,6 @@ unsafe fn zend_mm_init_key(mut heap: *mut zend_mm_heap) {
     );
     zend_mm_refresh_key(heap);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_mm_refresh_key_child(mut heap: *mut zend_mm_heap) {
     let mut old_key: uintptr_t = (*heap).shadow_key;
     zend_mm_init_key(heap);
@@ -3021,7 +3020,6 @@ pub unsafe extern "C" fn _zend_mm_realloc(
 ) -> *mut ::core::ffi::c_void {
     return zend_mm_realloc_heap(heap, ptr, size, false, size);
 }
-#[no_mangle]
 pub unsafe extern "C" fn _zend_mm_realloc2(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
@@ -3036,7 +3034,6 @@ pub unsafe extern "C" fn _zend_mm_realloc2(
         copy_size,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn _zend_mm_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
@@ -5659,11 +5656,9 @@ pub unsafe extern "C" fn zend_mm_set_heap(
 pub unsafe extern "C" fn zend_mm_get_heap() -> *mut zend_mm_heap {
     return alloc_globals.mm_heap;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_mm_is_fallible() -> bool {
     return (*alloc_globals.mm_heap).fallible;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_mm_set_fallible(mut fallible: bool) {
     (*alloc_globals.mm_heap).fallible = fallible;
 }
@@ -5751,7 +5746,6 @@ pub unsafe extern "C" fn zend_mm_get_custom_handlers_ex(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_mm_get_storage(
     mut heap: *mut zend_mm_heap,
 ) -> *mut zend_mm_storage {

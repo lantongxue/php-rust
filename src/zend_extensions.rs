@@ -651,7 +651,6 @@ pub unsafe extern "C" fn zend_shutdown_extensions() {
     );
     zend_llist_destroy(&raw mut zend_extensions);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_extension_dtor(mut extension: *mut zend_extension) {
     if crate::zend_type_core::ptr_is_present((*extension).handle.is_null())
         && getenv(b"ZEND_DONT_UNLOAD_MODULES\0" as *const u8 as *const ::core::ffi::c_char)
@@ -677,7 +676,6 @@ unsafe extern "C" fn zend_extension_message_dispatcher(
         .message_handler
         .expect("non-null function pointer")(message, arg);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_extension_dispatch_message(
     mut message: ::core::ffi::c_int,
     mut arg: *mut ::core::ffi::c_void,

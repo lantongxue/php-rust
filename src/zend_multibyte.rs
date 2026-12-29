@@ -629,7 +629,6 @@ pub unsafe extern "C" fn zend_multibyte_get_internal_encoding() -> *const zend_e
         .internal_encoding_getter
         .expect("non-null function pointer")();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_multibyte_get_script_encoding() -> *const zend_encoding {
     return language_scanner_globals.script_encoding;
 }

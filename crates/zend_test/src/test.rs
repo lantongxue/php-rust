@@ -5869,19 +5869,16 @@ unsafe fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
         && (*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
         && php_zend_type_core::ptr_is_present((*execute_data).opline.is_null());
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_custom_malloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
     return _zend_mm_alloc(zend_test_globals.zend_orig_heap, len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_custom_free(mut ptr: *mut ::core::ffi::c_void) {
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
     _zend_mm_free(zend_test_globals.zend_orig_heap, ptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_test_custom_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut len: size_t,
@@ -7206,7 +7203,6 @@ unsafe extern "C" fn zend_test_class_static_method_get(
     return zend_std_get_static_method(ce, name, ::core::ptr::null::<zval>())
         as *mut zend_function;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_attribute_validate_zendtestattribute(
     mut attr: *mut zend_attribute,
     mut target: uint32_t,
@@ -8476,7 +8472,6 @@ unsafe fn register_dynamic_function_entries(
         module_type,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_zend_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8637,7 +8632,6 @@ pub unsafe extern "C" fn zm_startup_zend_test(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_zend_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8663,7 +8657,6 @@ pub unsafe extern "C" fn zm_shutdown_zend_test(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_zend_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8752,7 +8745,6 @@ pub unsafe extern "C" fn zm_activate_zend_test(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_zend_test(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8858,7 +8850,6 @@ unsafe extern "C" fn zm_globals_dtor_zend_test(
     zend_test_observer_gshutdown(zend_test_globals_0);
     zend_test_reset_heap(zend_test_globals_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_zend_test(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -8869,7 +8860,6 @@ pub unsafe extern "C" fn zm_info_zend_test(mut zend_module: *mut zend_module_ent
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub static mut zend_test_module_entry: zend_module_entry = unsafe {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -8933,7 +8923,6 @@ pub static mut zend_test_module_entry: zend_module_entry = unsafe {
 pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut zend_test_module_entry;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bug78270(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -8950,7 +8939,6 @@ pub extern "C" fn bug79096() -> bug79096 {
     b.b = 1 as uint64_t;
     return b;
 }
-#[no_mangle]
 pub unsafe extern "C" fn bug79532(mut array: *mut off_t, mut elems: size_t) {
     let mut i: size_t = 0 as size_t;
     while i < elems {
@@ -8958,35 +8946,25 @@ pub unsafe extern "C" fn bug79532(mut array: *mut off_t, mut elems: size_t) {
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub static bug79177_cb: php_zend_layout::OptExternFn0<*mut ::core::ffi::c_int> = None;
-#[no_mangle]
 pub unsafe extern "C" fn bug79177() {
     bug79177_cb.expect("non-null function pointer")();
 }
-#[no_mangle]
 pub extern "C" fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
     s.a.b = s.a.b.wrapping_add(10 as uint64_t);
     s.a.c -= 10.0f64;
     return s;
 }
-#[no_mangle]
 pub static bug_gh9090_void_none_ptr: php_zend_layout::OptExternFn0<()> = None;
-#[no_mangle]
 pub static bug_gh9090_void_int_char_ptr: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ()> = None;
-#[no_mangle]
 pub static mut bug_gh9090_void_int_char_var_ptr: Option<
     unsafe extern "C" fn(::core::ffi::c_int, *mut ::core::ffi::c_char, ...) -> (),
 > = None;
-#[no_mangle]
 pub static bug_gh9090_void_char_int_ptr: php_zend_layout::OptExternFn2<*mut ::core::ffi::c_char, ::core::ffi::c_int, ()> = None;
-#[no_mangle]
 pub static bug_gh9090_int_int_char_ptr: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
-#[no_mangle]
 pub unsafe extern "C" fn bug_gh9090_void_none() {
     php_printf(b"bug_gh9090_none\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn bug_gh9090_void_int_char(
     mut i: ::core::ffi::c_int,
     mut s: *mut ::core::ffi::c_char,
@@ -8997,7 +8975,6 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char(
         s,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
     mut i: ::core::ffi::c_int,
     mut fmt: *mut ::core::ffi::c_char,
@@ -9016,29 +8993,22 @@ pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
     );
     _efree(buffer as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub static gh11934b_ffi_var_test_cdata: ::core::ffi::c_int = 0;
-#[no_mangle]
 pub extern "C" fn bug_gh16013_return_char() -> ::core::ffi::c_char {
     return 'A' as i32 as ::core::ffi::c_char;
 }
-#[no_mangle]
 pub extern "C" fn bug_gh16013_return_bool() -> bool {
     return true_0 != 0;
 }
-#[no_mangle]
 pub extern "C" fn bug_gh16013_return_short() -> ::core::ffi::c_short {
     return 12345 as ::core::ffi::c_short;
 }
-#[no_mangle]
 pub extern "C" fn bug_gh16013_return_int() -> ::core::ffi::c_int {
     return 123456789 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub extern "C" fn bug_gh16013_return_enum() -> bug_gh16013_enum {
     return BUG_GH16013_B;
 }
-#[no_mangle]
 pub extern "C" fn bug_gh16013_return_struct() -> bug_gh16013_int_struct {
     let mut ret: bug_gh16013_int_struct = bug_gh16013_int_struct { field: 0 };
     ret.field = 123456789 as ::core::ffi::c_int;

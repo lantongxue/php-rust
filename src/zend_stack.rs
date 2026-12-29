@@ -95,7 +95,6 @@ pub unsafe extern "C" fn zend_stack_base(mut stack: *const zend_stack) -> *mut :
 pub unsafe extern "C" fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
     return (*stack).top;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zend_stack_apply(
     mut stack: *mut zend_stack,
     mut type_0: ::core::ffi::c_int,
