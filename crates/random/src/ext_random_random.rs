@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
 use crate::ext_random_csprng::php_random_int;
 use crate::ext_random_csprng::php_random_csprng_shutdown;
 use crate::ext_random_engine_mt19937::php_random_mt19937_seed32;
@@ -198,7 +199,6 @@ extern "C" {
         size: size_t,
         should_throw: bool,
     ) -> zend_result;
-    static php_random_algo_pcgoneseq128xslrr64: php_random_algo;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1133,7 +1133,6 @@ pub unsafe extern "C" fn php_random_engine_common_clone_object(
     zend_objects_clone_members(&raw mut (*new_engine).std, &raw mut (*old_engine).std);
     return &raw mut (*new_engine).std;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_range(
     mut engine: php_random_algo_with_state,
     mut min: zend_long,
@@ -1261,7 +1260,6 @@ pub unsafe extern "C" fn php_random_hex2bin_le(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_combined_lcg() -> ::core::ffi::c_double {
     let mut state: *mut int32_t = &raw mut random_globals.combined_lcg as *mut int32_t;
     if !random_globals.combined_lcg_seeded {
@@ -1317,7 +1315,6 @@ pub unsafe extern "C" fn php_mt_rand() -> uint32_t {
         .expect("non-null function pointer")(php_random_default_status())
     .result as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mt_rand_range(mut min: zend_long, mut max: zend_long) -> zend_long {
     return php_random_algo_mt19937
         .range

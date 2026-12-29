@@ -622,7 +622,6 @@ pub unsafe extern "C" fn uriHexToLetterExA(
 ) -> ::core::ffi::c_char {
     return crate::uriparser_core::hex_to_letter(value, uppercase == URI_TRUE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
     return (php_zend_type_core::ptr_is_present(uri.is_null())
         && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())

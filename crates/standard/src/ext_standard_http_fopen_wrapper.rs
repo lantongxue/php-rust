@@ -48,15 +48,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
-    fn php_uri_struct_free(uri: *mut php_uri);
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    static mut basic_globals: php_basic_globals;
     fn php_stream_wrapper_log_error(
         wrapper: *const php_stream_wrapper,
         options: ::core::ffi::c_int,
@@ -91,6 +82,15 @@ extern "C" {
         filter: *mut php_stream_filter,
     );
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
+    fn php_uri_struct_free(uri: *mut php_uri);
+    fn php_uri_parse_to_struct(
+        uri_parser: *const php_uri_parser,
+        uri_str: *const ::core::ffi::c_char,
+        uri_str_len: size_t,
+        read_mode: php_uri_component_read_mode,
+        silent: bool,
+    ) -> *mut php_uri;
+    static mut basic_globals: php_basic_globals;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

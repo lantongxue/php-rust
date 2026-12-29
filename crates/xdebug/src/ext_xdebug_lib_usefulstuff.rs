@@ -1,3 +1,4 @@
+use php_c2rust_random::ext_random_random::php_combined_lcg;
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
 use crate::ext_xdebug_lib_arg::xdebug_join;
@@ -82,7 +83,6 @@ extern "C" {
         verify_path: verify_path_func,
         use_realpath: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_combined_lcg() -> ::core::ffi::c_double;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -744,7 +744,6 @@ pub unsafe extern "C" fn PHP_SHA1InitArgs(context: *mut PHP_SHA1_CTX, _args: *mu
     { context.write(PHP_SHA1_CTX::new()) };
 }
 #[no_mangle]
-
 pub unsafe extern "C" fn PHP_SHA1Update(
     context: *mut PHP_SHA1_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -757,7 +756,6 @@ pub unsafe extern "C" fn PHP_SHA1Update(
     }
 }
 #[no_mangle]
-
 pub unsafe extern "C" fn PHP_SHA1Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_SHA1_CTX,

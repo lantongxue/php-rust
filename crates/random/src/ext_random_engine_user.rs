@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_random::php_random_range;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -35,11 +36,6 @@ extern "C" {
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
-    fn php_random_range(
-        engine: php_random_algo_with_state,
-        min: zend_long,
-        max: zend_long,
-    ) -> zend_long;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

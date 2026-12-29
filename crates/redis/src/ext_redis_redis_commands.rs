@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_json::ext_json::php_json_encode;
 use crate::ext_redis_cluster_library::cluster_hash_key;
 use crate::ext_redis_cluster_library::cluster_hash_key_zval;
 use crate::ext_redis_library::redis_extract_auth_info;
@@ -10,6 +11,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
     fn redis_unserialize(
         redis_sock: *const RedisSock,
         val: *const ::core::ffi::c_char,
@@ -359,13 +361,7 @@ extern "C" {
         __optval: *const ::core::ffi::c_void,
         __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
-    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
-    fn php_json_encode(
-        buf: *mut smart_str,
-        val: *mut zval,
-        options: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,

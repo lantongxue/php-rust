@@ -1,3 +1,4 @@
+use crate::ext_session_session::php_session_create_id;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_open_temporary_file::php_get_temporary_directory;
 use crate::ext_session_session::php_session_valid_key_ex;
@@ -117,9 +118,6 @@ extern "C" {
         __operation: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn time(__timer: *mut time_t) -> time_t;
-    fn php_session_create_id(
-        mod_data: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

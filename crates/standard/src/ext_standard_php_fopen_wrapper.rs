@@ -39,17 +39,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static php_stream_socket_ops: php_stream_ops;
-    fn _php_stream_fopen_from_file(
-        file: *mut FILE,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn _php_stream_fopen_from_fd(
-        fd: ::core::ffi::c_int,
-        mode: *const ::core::ffi::c_char,
-        persistent_id: *const ::core::ffi::c_char,
-        zero_position: bool,
-    ) -> *mut php_stream;
+    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn _php_stream_alloc(
         ops: *const php_stream_ops,
         abstract_0: *mut ::core::ffi::c_void,
@@ -62,13 +52,13 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
+    static php_stream_socket_ops: php_stream_ops;
     fn php_stream_mode_from_str(mode: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -95,6 +85,16 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn _php_stream_memory_create(mode: ::core::ffi::c_int) -> *mut php_stream;
+    fn _php_stream_fopen_from_file(
+        file: *mut FILE,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut php_stream;
+    fn _php_stream_fopen_from_fd(
+        fd: ::core::ffi::c_int,
+        mode: *const ::core::ffi::c_char,
+        persistent_id: *const ::core::ffi::c_char,
+        zero_position: bool,
+    ) -> *mut php_stream;
     fn _php_stream_filter_append(
         chain: *mut php_stream_filter_chain,
         filter: *mut php_stream_filter,

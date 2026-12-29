@@ -34,12 +34,6 @@ pub struct __spawn_action {
 }
 
 extern "C" {
-    fn _php_stream_fopen_from_fd(
-        fd: ::core::ffi::c_int,
-        mode: *const ::core::ffi::c_char,
-        persistent_id: *const ::core::ffi::c_char,
-        zero_position: bool,
-    ) -> *mut php_stream;
     fn _php_stream_sock_open_from_socket(
         socket: php_socket_t,
         persistent_id: *const ::core::ffi::c_char,
@@ -50,6 +44,12 @@ extern "C" {
         options: ::core::ffi::c_int,
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_fopen_from_fd(
+        fd: ::core::ffi::c_int,
+        mode: *const ::core::ffi::c_char,
+        persistent_id: *const ::core::ffi::c_char,
+        zero_position: bool,
     ) -> *mut php_stream;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(

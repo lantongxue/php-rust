@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_random::php_random_range;
 use crate::ext_random_random::random_ce_Random_RandomException;
 use crate::ext_random_random::php_random_bin2hex_le;
 use crate::ext_random_random::php_random_hex2bin_le;
@@ -47,11 +48,6 @@ extern "C" {
         size: size_t,
         should_throw: bool,
     ) -> zend_result;
-    fn php_random_range(
-        engine: php_random_algo_with_state,
-        min: zend_long,
-        max: zend_long,
-    ) -> zend_long;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -370,7 +366,6 @@ fn step(s: &mut php_random_status_state_pcgoneseq128xslrr64) {
 #[inline]
 // Round 489: non-static in C (ext/random/php_random.h); ext/session
 // calls it, so export it like the other cross-TU symbols.
-#[no_mangle]
 pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_seed128(
     mut s: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut seed: php_random_uint128_t,
@@ -481,7 +476,6 @@ unsafe extern "C" fn unserialize(
     );
     return true_0 != 0;
 }
-#[no_mangle]
 pub static php_random_algo_pcgoneseq128xslrr64: php_random_algo = {
     _php_random_algo {
         state_size: ::core::mem::size_of::<php_random_status_state_pcgoneseq128xslrr64>() as size_t,

@@ -73,7 +73,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
-    static mut basic_globals: php_basic_globals;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -107,6 +106,7 @@ extern "C" {
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
+    static mut basic_globals: php_basic_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn mblen(__s: *const ::core::ffi::c_char, __n: size_t) -> ::core::ffi::c_int;
     fn memcpy(

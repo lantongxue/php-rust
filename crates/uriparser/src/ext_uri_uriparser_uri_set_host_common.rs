@@ -1,8 +1,13 @@
+use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriIsWellFormedHostRegNameA;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriIsWellFormedHostRegNameW;
 extern "C" {
+    fn uriMakeOwnerMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
     fn uriParseIpSixAddressMmW(
         output: *mut UriIp6,
         first: *const wchar_t,
@@ -68,11 +73,6 @@ extern "C" {
         memory: *mut UriMemoryManager,
     ) -> UriBool;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn uriHasHostA(uri: *const UriUriA) -> UriBool;
-    fn uriMakeOwnerMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

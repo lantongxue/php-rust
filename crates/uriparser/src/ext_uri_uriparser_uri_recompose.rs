@@ -1,3 +1,4 @@
+use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExA;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
 extern "C" {
@@ -7,7 +8,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn uriHasHostA(uri: *const UriUriA) -> UriBool;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -40,7 +40,6 @@ pub const URI_ERROR_OUTPUT_TOO_LARGE: ::core::ffi::c_int = 4 as ::core::ffi::c_i
 pub const URI_ERROR_TOSTRING_TOO_LONG: ::core::ffi::c_int = URI_ERROR_OUTPUT_TOO_LARGE;
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
 pub const SIZE_MAX: usize = usize::MAX;
-#[no_mangle]
 pub unsafe extern "C" fn uriToStringCharsRequiredA(
     mut uri: *const UriUriA,
     mut charsRequired: *mut ::core::ffi::c_int,
@@ -55,7 +54,6 @@ pub unsafe extern "C" fn uriToStringCharsRequiredA(
         charsRequired,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn uriToStringA(
     mut dest: *mut ::core::ffi::c_char,
     mut uri: *const UriUriA,

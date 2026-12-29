@@ -21,22 +21,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
-    fn php_uri_struct_free(uri: *mut php_uri);
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn _php_stream_write(
         stream: *mut php_stream,
         buf: *const ::core::ffi::c_char,
@@ -48,12 +32,28 @@ extern "C" {
         maxlen: size_t,
         returned_len: *mut size_t,
     ) -> *mut ::core::ffi::c_char;
+    fn PHP_MD5Update(
+        ctx: *mut PHP_MD5_CTX,
+        data: *const ::core::ffi::c_void,
+        size: size_t,
+    );
+    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
+    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn _php_stream_read(
         stream: *mut php_stream,
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
+    fn php_uri_struct_free(uri: *mut php_uri);
+    fn php_uri_parse_to_struct(
+        uri_parser: *const php_uri_parser,
+        uri_str: *const ::core::ffi::c_char,
+        uri_str_len: size_t,
+        read_mode: php_uri_component_read_mode,
+        silent: bool,
+    ) -> *mut php_uri;
+    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

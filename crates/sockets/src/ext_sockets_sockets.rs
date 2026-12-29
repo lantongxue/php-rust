@@ -1014,7 +1014,6 @@ pub static mut sockets_globals: zend_sockets_globals = _zend_sockets_globals {
     last_error: 0,
     strerror_buf: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
 };
-#[no_mangle]
 pub static mut socket_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()
     as *mut zend_class_entry;
 static mut socket_object_handlers: zend_object_handlers = _zend_object_handlers {
@@ -9838,7 +9837,6 @@ pub unsafe extern "C" fn zif_socket_clear_error(
         sockets_globals.last_error = 0 as ::core::ffi::c_int;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn socket_import_file_descriptor(
     mut socket_0: PHP_SOCKET,
     mut retsock: *mut php_socket,

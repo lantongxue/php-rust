@@ -780,7 +780,6 @@ pub unsafe extern "C" fn PHP_MD5InitArgs(ctx: *mut PHP_MD5_CTX, _args: *mut Hash
     { ctx.write(PHP_MD5_CTX::new()) };
 }
 #[no_mangle]
-
 pub unsafe extern "C" fn PHP_MD5Update(
     ctx: *mut PHP_MD5_CTX,
     data: *const ::core::ffi::c_void,
@@ -792,7 +791,6 @@ pub unsafe extern "C" fn PHP_MD5Update(
     }
 }
 #[no_mangle]
-
 pub unsafe extern "C" fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX) {
     let digest = { (*ctx).finalize_and_clear() };
     // A C caller can give us uninitialized output storage.

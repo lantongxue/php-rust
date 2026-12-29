@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_c2rust_json::ext_json::php_json_serializable_ce;
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
 use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
@@ -189,7 +190,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut php_json_serializable_ce: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,6 @@
+use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_pcgoneseq128xslrr64_seed128;
+use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
+use php_c2rust_random::ext_random_random::php_random_range;
 use php_c2rust_standard::ext_standard_basic_functions::remove_user_shutdown_function;
 use php_c2rust_standard::ext_standard_url::php_url_encode;
 use php_c2rust_standard::ext_standard_url_scanner_ex::php_url_scanner_adapt_single_url;
@@ -502,16 +505,6 @@ extern "C" {
         should_throw: bool,
     ) -> zend_result;
     fn php_random_generate_fallback_seed() -> uint64_t;
-    static php_random_algo_pcgoneseq128xslrr64: php_random_algo;
-    fn php_random_range(
-        engine: php_random_algo_with_state,
-        min: zend_long,
-        max: zend_long,
-    ) -> zend_long;
-    fn php_random_pcgoneseq128xslrr64_seed128(
-        s: *mut php_random_status_state_pcgoneseq128xslrr64,
-        seed: php_random_uint128_t,
-    );
     fn php_format_date(
         format: *const ::core::ffi::c_char,
         format_len: size_t,
@@ -1586,7 +1579,6 @@ pub unsafe extern "C" fn php_session_destroy() -> zend_result {
     php_rinit_session_globals();
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_add_session_var(mut name: *mut zend_string) {
     if zval_get_type(&raw mut ps_globals.http_session_vars) as ::core::ffi::c_int
         == IS_REFERENCE
@@ -1624,7 +1616,6 @@ pub unsafe extern "C" fn php_add_session_var(mut name: *mut zend_string) {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_set_session_var(
     mut name: *mut zend_string,
     mut state_val: *mut zval,
@@ -1672,7 +1663,6 @@ pub unsafe extern "C" fn php_get_session_var(mut name: *mut zend_string) -> *mut
     }
     return ::core::ptr::null_mut::<zval>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_session_var_str(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
@@ -1919,7 +1909,6 @@ unsafe fn bin_to_readable(
     }
     *out = '\0' as i32 as ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_session_create_id(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
@@ -1976,7 +1965,6 @@ pub unsafe extern "C" fn php_session_valid_key_ex(
 ) -> zend_result {
     return php_session_valid_key_len(&raw const (*key).val as *const ::core::ffi::c_char, (*key).len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_session_valid_key(
     mut key: *const ::core::ffi::c_char,
 ) -> zend_result {
@@ -4021,7 +4009,6 @@ static mut ps_serializers: [ps_serializer; 33] = {
         },
     ]
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_session_register_serializer(
     mut name: *const ::core::ffi::c_char,
     mut encode: php_zend_layout::OptExternFn0<*mut zend_string>,
@@ -4084,7 +4071,6 @@ static mut ps_modules: [*const ps_module; 33] = {
         ::core::ptr::null::<ps_module>(),
     ]
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_session_register_module(
     mut ptr: *const ps_module,
 ) -> zend_result {
@@ -4919,7 +4905,6 @@ pub unsafe extern "C" fn php_session_reset_id() -> zend_result {
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_session_start() -> zend_result {
     let mut value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -5043,7 +5028,6 @@ pub unsafe extern "C" fn php_session_flush(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_get_session_status() -> php_session_status {
     return ps_globals.session_status;
 }

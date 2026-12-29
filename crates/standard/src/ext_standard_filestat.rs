@@ -36,7 +36,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
-    static mut basic_globals: php_basic_globals;
     fn _php_stream_open_wrapper_ex(
         path: *const ::core::ffi::c_char,
         mode: *const ::core::ffi::c_char,
@@ -44,6 +43,7 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
+    static mut basic_globals: php_basic_globals;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,

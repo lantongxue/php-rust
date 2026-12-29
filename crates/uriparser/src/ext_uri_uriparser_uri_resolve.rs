@@ -1,5 +1,10 @@
+use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
 extern "C" {
+    fn uriFreeUriMembersMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
     static uriSafeToPointToW: *const wchar_t;
     fn uriResetUriW(uri: *mut UriUriW);
     fn uriResetUriA(uri: *mut UriUriA);
@@ -44,11 +49,6 @@ extern "C" {
         memory: *mut UriMemoryManager,
     ) -> UriBool;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn uriHasHostA(uri: *const UriUriA) -> UriBool;
-    fn uriFreeUriMembersMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

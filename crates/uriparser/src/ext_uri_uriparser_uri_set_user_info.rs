@@ -1,4 +1,9 @@
+use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 extern "C" {
+    fn uriMakeOwnerMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
     fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     fn uriMakeOwnerMmW(
         uri: *mut UriUriW,
@@ -16,11 +21,6 @@ extern "C" {
         memory: *mut UriMemoryManager,
     ) -> UriBool;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn uriHasHostA(uri: *const UriUriA) -> UriBool;
-    fn uriMakeOwnerMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

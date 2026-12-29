@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_main::php_module_shutdown;
 use php_c2rust_main::main_getopt::php_getopt;
 use php_c2rust_main::main_main::php_get_version;
 use php_c2rust_main::main_main::php_module_startup;
@@ -55,15 +56,8 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn _php_stream_fopen_from_fd(
-        fd: ::core::ffi::c_int,
-        mode: *const ::core::ffi::c_char,
-        persistent_id: *const ::core::ffi::c_char,
-        zero_position: bool,
-    ) -> *mut php_stream;
     fn sapi_startup(sf: *mut sapi_module_struct);
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_module_shutdown();
     fn php_ini_builder_unquoted(
         b: *mut php_ini_builder,
         name: *const ::core::ffi::c_char,
@@ -83,6 +77,12 @@ extern "C" {
         options: ::core::ffi::c_int,
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
+    ) -> *mut php_stream;
+    fn _php_stream_fopen_from_fd(
+        fd: ::core::ffi::c_int,
+        mode: *const ::core::ffi::c_char,
+        persistent_id: *const ::core::ffi::c_char,
+        zero_position: bool,
     ) -> *mut php_stream;
     fn phpdbg_watchpoint_segfault_handler(
         info: *mut siginfo_t,

@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_session::ext_session_session::php_session_create_id;
+use php_c2rust_session::ext_session_session::php_session_valid_key;
 use php_c2rust_standard::ext_standard_url::php_url_free;
 use php_c2rust_standard::ext_standard_url::php_url_parse_ex;
 use crate::ext_redis_cluster_library::cluster_free_reply;
@@ -242,10 +244,6 @@ extern "C" {
         should_throw: bool,
     ) -> zend_result;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
-    fn php_session_create_id(
-        mod_data: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zend_string;
-    fn php_session_valid_key(key: *const ::core::ffi::c_char) -> zend_result;
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

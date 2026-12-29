@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_session::ext_session_session::php_session_register_module;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use crate::ext_redis_cluster_library::le_cluster_slot_cache;
 use crate::ext_redis_cluster_library::cluster_cache_free;
@@ -1527,7 +1528,6 @@ extern "C" {
     fn php_info_print_table_end();
     fn ZSTD_minCLevel() -> ::core::ffi::c_int;
     fn ZSTD_maxCLevel() -> ::core::ffi::c_int;
-    fn php_session_register_module(_: *const ps_module) -> zend_result;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

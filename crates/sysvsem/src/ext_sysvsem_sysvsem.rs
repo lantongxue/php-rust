@@ -926,7 +926,6 @@ unsafe fn register_class_SysvSemaphore() -> *mut zend_class_entry {
     );
     return class_entry;
 }
-#[no_mangle]
 pub static mut sysvsem_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

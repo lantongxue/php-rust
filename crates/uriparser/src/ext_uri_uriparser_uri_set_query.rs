@@ -1,4 +1,8 @@
 extern "C" {
+    fn uriMakeOwnerMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
     fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     fn uriMakeOwnerMmW(
         uri: *mut UriUriW,
@@ -15,10 +19,6 @@ extern "C" {
         memory: *mut UriMemoryManager,
     ) -> UriBool;
     static mut defaultMemoryManager: UriMemoryManager;
-    fn uriMakeOwnerMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_random::php_random_range;
 use crate::ext_random_random::random_ce_Random_RandomException;
 use crate::ext_random_random::php_random_bin2hex_le;
 use crate::ext_random_random::php_random_hex2bin_le;
@@ -96,11 +97,6 @@ extern "C" {
         should_throw: bool,
     ) -> zend_result;
     fn php_random_generate_fallback_seed() -> uint64_t;
-    fn php_random_range(
-        engine: php_random_algo_with_state,
-        min: zend_long,
-        max: zend_long,
-    ) -> zend_long;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,

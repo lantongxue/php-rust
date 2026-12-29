@@ -1,4 +1,15 @@
 extern "C" {
+    fn uriParseSingleUriExMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        errorPos: *mut *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriFreeUriMembersMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
     fn uriParseSingleUriExMmW(
         uri: *mut UriUriW,
         first: *const wchar_t,
@@ -31,17 +42,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn uriParseSingleUriExMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        errorPos: *mut *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;

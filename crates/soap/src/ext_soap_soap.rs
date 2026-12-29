@@ -1,6 +1,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_session::ext_session_session::php_set_session_var;
+use php_c2rust_session::ext_session_session::php_get_session_var_str;
+use php_c2rust_session::ext_session_session::php_session_start;
+use php_c2rust_session::ext_session_session::php_get_session_status;
+use php_c2rust_xdebug::ext_xdebug_base_base::xdebug_new_error_cb;
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -38,7 +43,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn php_uri_struct_free(uri: *mut php_uri);
     fn php_stream_filter_create(
         filtername: *const ::core::ffi::c_char,
         filterparams: *mut zval,
@@ -60,6 +64,7 @@ extern "C" {
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
+    fn php_uri_struct_free(uri: *mut php_uri);
     fn to_zval_user(
         ret: *mut zval,
         type_0: encodeTypePtr,
@@ -546,17 +551,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_set_session_var(
-        name: *mut zend_string,
-        state_val: *mut zval,
-        var_hash: *mut php_unserialize_data_t,
-    ) -> *mut zval;
-    fn php_get_session_var_str(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> *mut zval;
-    fn php_session_start() -> zend_result;
-    fn php_get_session_status() -> php_session_status;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     static mut sapi_globals: sapi_globals_struct;
@@ -1888,9 +1882,6 @@ pub static mut soap_globals: zend_soap_globals = _zend_soap_globals {
 };
 static mut old_error_handler: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
 extern "C" {
-    // Round 610: Xdebug's error cb, to avoid capturing it as
-    // soap's old handler (see zm_startup_soap).
-    static mut xdebug_new_error_cb: php_zend_layout::OptExternFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
 }
 static mut soap_deps: [zend_module_dep; 4] = [
     _zend_module_dep {

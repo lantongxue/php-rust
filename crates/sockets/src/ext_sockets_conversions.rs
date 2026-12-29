@@ -1,3 +1,5 @@
+use crate::ext_sockets_sockets::socket_ce;
+use crate::ext_sockets_sockets::socket_import_file_descriptor;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_sockets_sockaddr_conv::php_set_inet_addr;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -194,11 +196,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    static mut socket_ce: *mut zend_class_entry;
-    fn socket_import_file_descriptor(
-        socket: PHP_SOCKET,
-        retsock: *mut php_socket,
-    ) -> bool;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn inet_ntop(

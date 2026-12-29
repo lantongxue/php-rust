@@ -1,6 +1,10 @@
 use crate::ext_uri_uriparser_uri_common::uriConstPwdA;
 use crate::ext_uri_uriparser_uri_common::uriConstParentA;
 extern "C" {
+    fn uriFreeUriMembersMmA(
+        uri: *mut UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
     fn uriResetUriW(uri: *mut UriUriW);
     fn uriResetUriA(uri: *mut UriUriA);
     fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
@@ -39,10 +43,6 @@ extern "C" {
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
         __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
 }
 pub type UriBool = ::core::ffi::c_int;

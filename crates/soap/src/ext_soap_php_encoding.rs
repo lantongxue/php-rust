@@ -19,6 +19,12 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _tlinfo = php_zend_layout::TlinfoV2;
 pub type _ttinfo = php_zend_layout::TtinfoV2;
 extern "C" {
+    fn php_format_date_obj(
+        format: *const ::core::ffi::c_char,
+        format_len: size_t,
+        date_obj: *const php_date_obj,
+    ) -> *mut zend_string;
+    fn php_date_get_interface_ce() -> *mut zend_class_entry;
     static mut soap_globals: zend_soap_globals;
     fn parse_namespace(
         inval: *const xmlChar,
@@ -401,12 +407,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn xmlEncodeSpecialChars(doc: *const xmlDoc, input: *const xmlChar) -> *mut xmlChar;
     static mut xmlFree: xmlFreeFunc;
-    fn php_format_date_obj(
-        format: *const ::core::ffi::c_char,
-        format_len: size_t,
-        date_obj: *const php_date_obj,
-    ) -> *mut zend_string;
-    fn php_date_get_interface_ce() -> *mut zend_class_entry;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static xmlStringTextNoenc: [xmlChar; 0];
 }

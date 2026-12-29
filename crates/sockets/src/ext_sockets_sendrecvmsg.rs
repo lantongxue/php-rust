@@ -1,3 +1,4 @@
+use crate::ext_sockets_sockets::socket_ce;
 use crate::ext_sockets_conversions::allocations_dispose;
 use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -196,7 +197,6 @@ extern "C" {
         __optval: *const ::core::ffi::c_void,
         __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
-    static mut socket_ce: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

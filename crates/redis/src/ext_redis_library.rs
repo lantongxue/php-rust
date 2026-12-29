@@ -1,6 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
+use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_unserialize;
+use php_c2rust_json::ext_json::php_json_encode;
+use php_c2rust_json::ext_json::php_json_decode_ex;
+use php_c2rust_msgpack::ext_msgpack_msgpack::php_msgpack_serialize;
+use php_c2rust_msgpack::ext_msgpack_msgpack::php_msgpack_unserialize;
 use php_c2rust_main::main_streams::_php_stream_getc;
 use php_c2rust_main::main_streams::_php_stream_set_option;
 use php_c2rust_main::main_streams::php_stream_context_alloc;
@@ -28,6 +34,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
+    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
     fn php_var_serialize_init() -> php_serialize_data_t;
     fn php_var_serialize_destroy(d: php_serialize_data_t);
     fn php_var_serialize(
@@ -421,7 +428,6 @@ extern "C" {
         __optval: *const ::core::ffi::c_void,
         __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
-    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn poll(
@@ -481,37 +487,8 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
-    fn php_json_encode(
-        buf: *mut smart_str,
-        val: *mut zval,
-        options: ::core::ffi::c_int,
-    ) -> zend_result;
     // Round 623: HAVE_REDIS_IGBINARY / HAVE_REDIS_MSGPACK (library.c
-    // includes igbinary/igbinary.h and msgpack/php_msgpack.h); symbols
-    // provided by crates/igbinary and crates/msgpack.
-    fn igbinary_serialize(
-        ret: *mut *mut uint8_t,
-        ret_len: *mut size_t,
-        z: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn igbinary_unserialize(
-        buf: *const uint8_t,
-        buf_len: size_t,
-        z: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn php_msgpack_serialize(buf: *mut smart_str, val: *mut zval);
-    fn php_msgpack_unserialize(
-        return_value: *mut zval,
-        str: *mut ::core::ffi::c_char,
-        str_len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn php_json_decode_ex(
-        return_value: *mut zval,
-        str: *const ::core::ffi::c_char,
-        str_len: size_t,
-        options: zend_long,
-        depth: zend_long,
-    ) -> zend_result;
+    // includes igbinary/igbinary.h and msgpack/php_msgpack.h);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

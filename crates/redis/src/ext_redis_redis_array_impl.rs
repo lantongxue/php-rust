@@ -15,6 +15,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
     fn PHP_MD5Update(
         ctx: *mut PHP_MD5_CTX,
         data: *const ::core::ffi::c_void,
@@ -175,7 +176,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
-    fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
     static mut sapi_module: sapi_module_struct;
 }
 pub type __uint8_t = u8;

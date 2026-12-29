@@ -4,6 +4,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static mut ps_globals: zend_ps_globals;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
@@ -27,7 +28,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut ps_globals: zend_ps_globals;
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;

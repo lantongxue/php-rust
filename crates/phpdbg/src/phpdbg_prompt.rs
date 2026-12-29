@@ -56,11 +56,11 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static mut output_globals: zend_output_globals;
     fn php_stream_open_for_zend_ex(
         handle: *mut zend_file_handle,
         mode: ::core::ffi::c_int,
     ) -> zend_result;
-    static mut output_globals: zend_output_globals;
     fn phpdbg_stack_free(stack: *mut phpdbg_param_t);
     fn phpdbg_stack_execute(
         stack: *mut phpdbg_param_t,

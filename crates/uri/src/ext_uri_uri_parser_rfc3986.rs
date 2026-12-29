@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_uriparser::ext_uri_uriparser_uri_common::uriHasHostA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_recompose::uriToStringCharsRequiredA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_recompose::uriToStringA;
 use crate::ext_uri_php_uri::php_uri_ce_error;
 use crate::ext_uri_php_uri::php_uri_ce_invalid_uri_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -26,6 +29,75 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
+    fn uriSetUserInfoMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriSetSchemeMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriSetQueryMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriSetPortTextMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriSetPathMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriSetHostAutoMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriSetFragmentMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriNormalizeSyntaxExMmA(
+        uri: *mut UriUriA,
+        mask: ::core::ffi::c_uint,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriCopyUriMmA(
+        destUri: *mut UriUriA,
+        sourceUri: *const UriUriA,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriAddBaseUriExMmA(
+        absoluteDest: *mut UriUriA,
+        relativeSource: *const UriUriA,
+        absoluteBase: *const UriUriA,
+        options: UriResolutionOptions,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriParseSingleUriExMmA(
+        uri: *mut UriUriA,
+        first: *const ::core::ffi::c_char,
+        afterLast: *const ::core::ffi::c_char,
+        errorPos: *mut *const ::core::ffi::c_char,
+        memory: *mut UriMemoryManager,
+    ) -> ::core::ffi::c_int;
+    fn uriMakeOwnerMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int;
+    fn uriFreeUriMembersMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager)
+        -> ::core::ffi::c_int;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -118,86 +190,6 @@ extern "C" {
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn uriHasHostA(uri: *const UriUriA) -> UriBool;
-    fn uriParseSingleUriExMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        errorPos: *mut *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager)
-        -> ::core::ffi::c_int;
-    fn uriAddBaseUriExMmA(
-        absoluteDest: *mut UriUriA,
-        relativeSource: *const UriUriA,
-        absoluteBase: *const UriUriA,
-        options: UriResolutionOptions,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriToStringCharsRequiredA(
-        uri: *const UriUriA,
-        charsRequired: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn uriToStringA(
-        dest: *mut ::core::ffi::c_char,
-        uri: *const UriUriA,
-        maxChars: ::core::ffi::c_int,
-        charsWritten: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn uriCopyUriMmA(
-        destUri: *mut UriUriA,
-        sourceUri: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriNormalizeSyntaxExMmA(
-        uri: *mut UriUriA,
-        mask: ::core::ffi::c_uint,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriMakeOwnerMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int;
-    fn uriSetFragmentMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetHostAutoMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetPathMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetPortTextMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetQueryMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetSchemeMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetUserInfoMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn zend_throw_exception(

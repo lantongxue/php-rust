@@ -1,3 +1,4 @@
+use crate::ext_session_session::php_session_create_id;
 use crate::ext_session_session::php_session_validate_sid;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -5,6 +6,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
+    static mut ps_globals: zend_ps_globals;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -74,10 +76,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_session_create_id(
-        mod_data: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zend_string;
-    static mut ps_globals: zend_ps_globals;
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;
