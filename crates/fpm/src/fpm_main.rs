@@ -5370,7 +5370,6 @@ unsafe extern "C" fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_fastcgi_finish_request(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5439,7 +5438,6 @@ pub unsafe extern "C" fn zif_apache_request_headers(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_fpm_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

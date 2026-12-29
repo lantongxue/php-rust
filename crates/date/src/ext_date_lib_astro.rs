@@ -159,7 +159,6 @@ pub unsafe extern "C" fn timelib_astro_rise_set_altitude(
     (*t_loc).sse = old_sse;
     return rc;
 }
-#[no_mangle]
 pub extern "C" fn timelib_ts_to_julianday(mut ts: timelib_sll) -> ::core::ffi::c_double {
     let mut tmp: ::core::ffi::c_double = 0.;
     tmp = ts as ::core::ffi::c_double;
@@ -167,7 +166,6 @@ pub extern "C" fn timelib_ts_to_julianday(mut ts: timelib_sll) -> ::core::ffi::c
     tmp += 2440587.5f64;
     return tmp;
 }
-#[no_mangle]
 pub extern "C" fn timelib_ts_to_j2000(mut ts: timelib_sll) -> ::core::ffi::c_double {
     return timelib_ts_to_julianday(ts) - 2451545 as ::core::ffi::c_int as ::core::ffi::c_double;
 }

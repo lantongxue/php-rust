@@ -1148,7 +1148,6 @@ unsafe fn inifile_delete_replace_append(
     _php_stream_seek((*dba).fp, 0 as zend_off_t, 0 as ::core::ffi::c_int);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn inifile_delete(
     mut dba: *mut inifile,
     mut key: *const key_type,
@@ -1189,7 +1188,6 @@ pub unsafe extern "C" fn inifile_replace(
         ::core::ptr::null_mut::<bool>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn inifile_replace_ex(
     mut dba: *mut inifile,
     mut key: *const key_type,

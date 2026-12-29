@@ -1196,7 +1196,6 @@ pub unsafe extern "C" fn ftp_login(
     }
     return (*ftp).resp == 230 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ftp_reinit(mut ftp: *mut ftpbuf_t) -> bool {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return false_0 != 0;

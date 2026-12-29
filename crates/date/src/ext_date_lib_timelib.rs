@@ -65,7 +65,6 @@ pub const TIMELIB_SPECIAL_DAY_OF_WEEK_IN_MONTH: ::core::ffi::c_uint = 2 as ::cor
 pub const TIMELIB_SPECIAL_LAST_DAY_OF_WEEK_IN_MONTH: ::core::ffi::c_uint = 3 as ::core::ffi::c_uint;
 pub const MINS_PER_HOUR: ::core::ffi::c_int = 60 as ::core::ffi::c_int;
 pub const SECS_PER_HOUR: ::core::ffi::c_int = 3600 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut timelib_error_messages: [*const ::core::ffi::c_char; 10] = [
     b"No error\0" as *const u8 as *const ::core::ffi::c_char,
     b"Cannot allocate buffer for parsing\0" as *const u8 as *const ::core::ffi::c_char,
@@ -82,7 +81,6 @@ pub static mut timelib_error_messages: [*const ::core::ffi::c_char; 10] = [
     b"The embedded POSIX string is not valid\0" as *const u8 as *const ::core::ffi::c_char,
     b"The embedded POSIX string is empty\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-#[no_mangle]
 pub unsafe extern "C" fn timelib_get_error_message(
     mut error_code: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
@@ -242,7 +240,6 @@ pub unsafe extern "C" fn timelib_time_offset_dtor(mut t: *mut timelib_time_offse
         t = ::core::ptr::null_mut::<timelib_time_offset>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_get_tz_abbr_ptr(
     mut t: *mut timelib_time,
 ) -> *mut ::core::ffi::c_char {
@@ -288,7 +285,6 @@ pub unsafe extern "C" fn timelib_date_to_int(
     }
     return (*d).sse as timelib_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_decimal_hour_to_hms(
     mut h: ::core::ffi::c_double,
     mut hour: *mut ::core::ffi::c_int,
@@ -311,7 +307,6 @@ pub unsafe extern "C" fn timelib_decimal_hour_to_hms(
         *hour = 0 as ::core::ffi::c_int - *hour;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_hms_to_decimal_hour(
     mut hour: ::core::ffi::c_int,
     mut min: ::core::ffi::c_int,
@@ -693,7 +688,6 @@ pub unsafe extern "C" fn timelib_strncasecmp(
         .wrapping_sub((if length < len2 { length } else { len2 }))
         as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_dump_date(
     mut d: *mut timelib_time,
     mut options: ::core::ffi::c_int,
@@ -834,7 +828,6 @@ pub unsafe extern "C" fn timelib_dump_date(
     }
     printf(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
     printf(
         b"%3lldY %3lldM %3lldD / %3lldH %3lldM %3lldS (days: %lld)%s\0" as *const u8

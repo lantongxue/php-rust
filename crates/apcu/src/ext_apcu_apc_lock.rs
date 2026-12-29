@@ -120,7 +120,6 @@ pub unsafe extern "C" fn apc_lock_runlock(mut lock: *mut apc_lock_t) -> zend_boo
     pthread_rwlock_unlock(lock as *mut pthread_rwlock_t);
     return true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_lock_destroy(mut lock: *mut apc_lock_t) {
     pthread_rwlock_destroy(lock as *mut pthread_rwlock_t);
 }

@@ -929,7 +929,6 @@ unsafe fn zlog_stream_init_internal(
             );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zlog_stream_init(
     mut stream: *mut zlog_stream,
     mut flags: ::core::ffi::c_int,
@@ -1247,7 +1246,6 @@ pub unsafe extern "C" fn zlog_stream_prefix_ex(
         return written;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zlog_stream_vformat(
     mut stream: *mut zlog_stream,
     mut fmt: *const ::core::ffi::c_char,

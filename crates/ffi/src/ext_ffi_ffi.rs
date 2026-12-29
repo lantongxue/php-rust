@@ -9518,7 +9518,6 @@ unsafe extern "C" fn zend_ffi_validate_api_restriction(
     }
     return zend_ffi_disabled() != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_cdef(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10917,7 +10916,6 @@ unsafe extern "C" fn zend_ffi_load(
     ffi_globals.persistent = false;
     return ::core::ptr::null_mut::<zend_ffi>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_load(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11017,7 +11015,6 @@ pub unsafe extern "C" fn zim_FFI_load(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_scope(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11483,7 +11480,6 @@ unsafe extern "C" fn zend_ffi_tags_cleanup(mut dcl: *mut zend_ffi_dcl) {
     zend_hash_destroy(ffi_globals.tags);
     _efree(ffi_globals.tags as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_new(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11863,7 +11859,6 @@ pub unsafe extern "C" fn zim_FFI_new(
     (*__z_2).value.obj = &raw mut (*cdata).std as *mut zend_object;
     (*__z_2).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12021,7 +12016,6 @@ pub unsafe extern "C" fn zim_FFI_free(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_cast(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12482,7 +12476,6 @@ pub unsafe extern "C" fn zim_FFI_cast(
     (*__z_4).value.obj = &raw mut (*cdata).std as *mut zend_object;
     (*__z_4).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12627,7 +12620,6 @@ pub unsafe extern "C" fn zim_FFI_type(
     (*__z_0).value.obj = &raw mut (*ctype).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_typeof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12740,7 +12732,6 @@ pub unsafe extern "C" fn zim_FFI_typeof(
     (*__z_0).value.obj = &raw mut (*ctype).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_arrayType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13109,7 +13100,6 @@ pub unsafe extern "C" fn zim_FFI_arrayType(
     (*__z_1).value.obj = &raw mut (*ctype).std as *mut zend_object;
     (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_addr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13328,7 +13318,6 @@ pub unsafe extern "C" fn zim_FFI_addr(
     (*__z_0).value.obj = &raw mut (*new_cdata).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_sizeof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13427,7 +13416,6 @@ pub unsafe extern "C" fn zim_FFI_sizeof(
     (*__z_0).value.lval = (*type_0).size as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_alignof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13526,7 +13514,6 @@ pub unsafe extern "C" fn zim_FFI_alignof(
     (*__z_0).value.lval = (*type_0).align as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_memcpy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13769,7 +13756,6 @@ pub unsafe extern "C" fn zim_FFI_memcpy(
     }
     memcpy(ptr1, ptr2, size as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_memcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14026,7 +14012,6 @@ pub unsafe extern "C" fn zim_FFI_memcmp(
         (*__z_4).u1.type_info = IS_LONG as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_memset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14228,7 +14213,6 @@ pub unsafe extern "C" fn zim_FFI_memset(
     }
     memset(ptr, ch as ::core::ffi::c_int, size as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14441,7 +14425,6 @@ pub unsafe extern "C" fn zim_FFI_string(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_isNull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14547,7 +14530,6 @@ pub unsafe extern "C" fn zim_FFI_isNull(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14611,7 +14593,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getName(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getKind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14636,7 +14617,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getKind(
     (*__z).value.lval = (*type_0).kind as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14661,7 +14641,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getSize(
     (*__z).value.lval = (*type_0).size as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getAlignment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14686,7 +14665,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getAlignment(
     (*__z).value.lval = (*type_0).align as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getAttributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14711,7 +14689,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getAttributes(
     (*__z).value.lval = (*type_0).attr as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getEnumKind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14746,7 +14723,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getEnumKind(
     (*__z).value.lval = (*type_0).c2rust_unnamed.enumeration.kind as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getArrayElementType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14784,7 +14760,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getArrayElementType(
     (*__z).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getArrayLength(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14818,7 +14793,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getArrayLength(
     (*__z).value.lval = (*type_0).c2rust_unnamed.array.length;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getPointerType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14856,7 +14830,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getPointerType(
     (*__z).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getStructFieldNames(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14945,7 +14918,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldNames(
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getStructFieldOffset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15049,7 +15021,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldOffset(
     (*__z_0).value.lval = (*ptr).offset as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getStructFieldType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15157,7 +15128,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getStructFieldType(
     (*__z_0).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getFuncABI(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15191,7 +15161,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getFuncABI(
     (*__z).value.lval = (*type_0).c2rust_unnamed.func.abi as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getFuncReturnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15229,7 +15198,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getFuncReturnType(
     (*__z).value.obj = &raw mut (*ret).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getFuncParameterCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15267,7 +15235,6 @@ pub unsafe extern "C" fn zim_FFI_CType_getFuncParameterCount(
     }) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FFI_CType_getFuncParameterType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16562,7 +16529,6 @@ pub unsafe extern "C" fn zm_deactivate_ffi(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_ffi(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

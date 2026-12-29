@@ -280,7 +280,6 @@ pub unsafe extern "C" fn timelib_set_timezone(
     (*t).have_zone = 1 as ::core::ffi::c_uint;
     (*t).zone_type = TIMELIB_ZONETYPE_ID as ::core::ffi::c_uint;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_apply_localtime(
     mut t: *mut timelib_time,
     mut localtime: ::core::ffi::c_uint,

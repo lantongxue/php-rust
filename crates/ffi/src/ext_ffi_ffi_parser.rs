@@ -783,7 +783,6 @@ pub unsafe extern "C" fn yy_escape(
         return 1 as size_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn yy_escape_char(
     mut buf: *mut ::core::ffi::c_char,
     mut ch: ::core::ffi::c_uchar,
@@ -792,7 +791,6 @@ pub unsafe extern "C" fn yy_escape_char(
     *buf.offset(len as isize) = 0 as ::core::ffi::c_char;
     return buf;
 }
-#[no_mangle]
 pub unsafe extern "C" fn yy_escape_string(
     mut buf: *mut ::core::ffi::c_char,
     mut size: size_t,

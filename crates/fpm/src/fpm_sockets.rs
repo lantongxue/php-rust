@@ -1315,7 +1315,6 @@ pub unsafe extern "C" fn fpm_socket_get_listening_queue(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_socket_unix_test_connect(
     mut sock: *mut sockaddr_un,
     mut socklen: size_t,

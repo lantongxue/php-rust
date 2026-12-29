@@ -307,7 +307,6 @@ pub unsafe extern "C" fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int {
     if fpm_use_error_log() != 0 {
         if fpm_globals.error_log_fd == ZLOG_SYSLOG {

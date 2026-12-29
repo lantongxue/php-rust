@@ -2574,7 +2574,6 @@ unsafe fn format_offset_type(
     );
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_dump_tzinfo(mut tz: *mut timelib_tzinfo) {
     let mut i: uint32_t = 0;
     let mut date_str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -4072,7 +4071,6 @@ unsafe fn fetch_leaptime_offset(
     }
     return ::core::ptr::null_mut::<tlinfo>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_timestamp_is_in_dst(
     mut ts: timelib_sll,
     mut tz: *mut timelib_tzinfo,
@@ -4193,7 +4191,6 @@ pub unsafe extern "C" fn timelib_same_timezone(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static mut timezonedb_idx_builtin: [timelib_tzdb_index_entry; 598] = [
     _timelib_tzdb_index_entry {
         id: b"Africa/Abidjan\0" as *const u8 as *const ::core::ffi::c_char
@@ -7048,7 +7045,6 @@ pub static mut timezonedb_idx_builtin: [timelib_tzdb_index_entry; 598] = [
         pos: 0x57157 as ::core::ffi::c_int as ::core::ffi::c_uint,
     },
 ];
-#[no_mangle]
 pub static timelib_timezone_db_data_builtin: [::core::ffi::c_uchar; 356818] = [
     0x50 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0x48 as ::core::ffi::c_int as ::core::ffi::c_uchar,
@@ -363869,7 +363865,6 @@ pub static timelib_timezone_db_data_builtin: [::core::ffi::c_uchar; 356818] = [
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-#[no_mangle]
 pub static mut timezonedb_builtin: timelib_tzdb = {
     _timelib_tzdb {
         version: b"2026.6\0" as *const u8 as *const ::core::ffi::c_char,

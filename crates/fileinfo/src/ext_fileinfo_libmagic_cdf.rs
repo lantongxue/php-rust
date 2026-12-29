@@ -423,7 +423,6 @@ pub unsafe extern "C" fn cdf_tole2(mut sv: uint16_t) -> uint16_t {
         sv as ::core::ffi::c_int
     }) as uint16_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_tole4(mut sv: uint32_t) -> uint32_t {
     return if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4(sv)
@@ -431,7 +430,6 @@ pub unsafe extern "C" fn cdf_tole4(mut sv: uint32_t) -> uint32_t {
         sv
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_tole8(mut sv: uint64_t) -> uint64_t {
     return if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole8(sv)
@@ -439,7 +437,6 @@ pub unsafe extern "C" fn cdf_tole8(mut sv: uint64_t) -> uint64_t {
         sv
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_swap_header(mut h: *mut cdf_header_t) {
     let mut i: size_t = 0;
     (*h).h_magic = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
@@ -552,7 +549,6 @@ pub unsafe extern "C" fn cdf_swap_header(mut h: *mut cdf_header_t) {
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_unpack_header(
     mut h: *mut cdf_header_t,
     mut buf: *mut ::core::ffi::c_char,
@@ -738,7 +734,6 @@ pub unsafe extern "C" fn cdf_unpack_header(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_swap_dir(mut d: *mut cdf_directory_t) {
     (*d).d_namelen = (if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole2((*d).d_namelen) as ::core::ffi::c_int
@@ -802,7 +797,6 @@ pub unsafe extern "C" fn cdf_swap_dir(mut d: *mut cdf_directory_t) {
         (*d).d_size
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_swap_class(mut d: *mut cdf_classid_t) {
     (*d).cl_dword = if cdf_bo.u == 0x1020304 as ::core::ffi::c_int as uint32_t {
         _cdf_tole4((*d).cl_dword)
@@ -824,7 +818,6 @@ pub unsafe extern "C" fn cdf_swap_class(mut d: *mut cdf_classid_t) {
         (*d).cl_word[1 as ::core::ffi::c_int as usize] as ::core::ffi::c_int
     }) as uint16_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_unpack_dir(
     mut d: *mut cdf_directory_t,
     mut buf: *mut ::core::ffi::c_char,
@@ -1108,7 +1101,6 @@ pub unsafe extern "C" fn cdf_read_sector(
         len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_read_short_sector(
     mut sst: *const cdf_stream_t,
     mut buf: *mut ::core::ffi::c_void,
@@ -1445,7 +1437,6 @@ pub unsafe extern "C" fn cdf_read_long_sector_chain(
     *__errno_location() = EFTYPE;
     return cdf_zero_stream(scn);
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_read_short_sector_chain(
     mut h: *const cdf_header_t,
     mut ssat: *const cdf_sat_t,
@@ -1515,7 +1506,6 @@ pub unsafe extern "C" fn cdf_read_short_sector_chain(
     *__errno_location() = EFTYPE;
     return cdf_zero_stream(scn);
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_read_sector_chain(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,
@@ -2024,7 +2014,6 @@ unsafe fn cdf_copy_info(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_read_property_info(
     mut sst: *const cdf_stream_t,
     mut h: *const cdf_header_t,
@@ -3016,7 +3005,6 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
     (**cat).cat_num = j;
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_print_classid(
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,

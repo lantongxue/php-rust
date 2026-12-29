@@ -297,7 +297,6 @@ unsafe fn fpm_child_unlink(mut child: *mut fpm_child_s) {
         (*(*child).next).prev = (*child).prev;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();

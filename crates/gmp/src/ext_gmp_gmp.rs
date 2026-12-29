@@ -936,7 +936,6 @@ static mut gmp_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_gmp_class_entry() -> *mut zend_class_entry {
     return gmp_ce;
 }
@@ -1790,7 +1789,6 @@ pub unsafe extern "C" fn zm_deactivate_gmp(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_gmp(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1903,7 +1901,6 @@ unsafe fn gmp_initialize_number(
     __gmpz_set_si(gmp_number, arg_l as ::core::ffi::c_long);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2069,7 +2066,6 @@ unsafe fn gmp_import_export_validate(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_import(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2116,7 +2112,6 @@ pub unsafe extern "C" fn zif_gmp_import(
         data as *const ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2318,7 +2313,6 @@ pub unsafe extern "C" fn zif_gmp_export(
         (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_intval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2394,7 +2388,6 @@ pub unsafe extern "C" fn zif_gmp_intval(
     (*__z_0).value.lval = __gmpz_get_si(gmpnum as mpz_srcptr) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_strval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2513,7 +2506,6 @@ pub unsafe extern "C" fn zif_gmp_strval(
     }
     gmp_strval(return_value, gmpnum as *mut __mpz_struct, base as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_div_qr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2724,7 +2716,6 @@ pub unsafe extern "C" fn zif_gmp_div_qr(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_div_r(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3086,7 +3077,6 @@ pub unsafe extern "C" fn zif_gmp_div_q(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_mod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3207,7 +3197,6 @@ pub unsafe extern "C" fn zif_gmp_mod(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_mod(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_divexact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3328,7 +3317,6 @@ pub unsafe extern "C" fn zif_gmp_divexact(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_divexact(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_neg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3404,7 +3392,6 @@ pub unsafe extern "C" fn zif_gmp_neg(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_neg(gmpnum_result, gmpnum_a as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_abs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3480,7 +3467,6 @@ pub unsafe extern "C" fn zif_gmp_abs(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_abs(gmpnum_result, gmpnum_a as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_com(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3556,7 +3542,6 @@ pub unsafe extern "C" fn zif_gmp_com(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_com(gmpnum_result, gmpnum_a as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_nextprime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3632,7 +3617,6 @@ pub unsafe extern "C" fn zif_gmp_nextprime(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_nextprime(gmpnum_result, gmpnum_a as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3740,7 +3724,6 @@ pub unsafe extern "C" fn zif_gmp_add(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_add(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3848,7 +3831,6 @@ pub unsafe extern "C" fn zif_gmp_sub(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_sub(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_mul(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3956,7 +3938,6 @@ pub unsafe extern "C" fn zif_gmp_mul(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_mul(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_gcd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4064,7 +4045,6 @@ pub unsafe extern "C" fn zif_gmp_gcd(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_gcd(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_lcm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4172,7 +4152,6 @@ pub unsafe extern "C" fn zif_gmp_lcm(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_lcm(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_and(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4280,7 +4259,6 @@ pub unsafe extern "C" fn zif_gmp_and(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_and(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_xor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4388,7 +4366,6 @@ pub unsafe extern "C" fn zif_gmp_xor(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_xor(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_or(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4496,7 +4473,6 @@ pub unsafe extern "C" fn zif_gmp_or(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_ior(gmpnum_result, gmpnum_a as mpz_srcptr, gmpnum_b as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_fact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4581,7 +4557,6 @@ pub unsafe extern "C" fn zif_gmp_fact(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_fac_ui(gmpnum_result, __gmpz_get_ui(gmpnum as mpz_srcptr));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_binomial(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4700,7 +4675,6 @@ pub unsafe extern "C" fn zif_gmp_binomial(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_bin_ui(gmpnum_result, gmpnum_n as mpz_srcptr, k as ::core::ffi::c_ulong);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_pow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4819,7 +4793,6 @@ pub unsafe extern "C" fn zif_gmp_pow(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_pow_ui(gmpnum_result, gmpnum_base as mpz_srcptr, exp as ::core::ffi::c_ulong);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_powm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4999,7 +4972,6 @@ pub unsafe extern "C" fn zif_gmp_powm(
         gmpnum_mod as mpz_srcptr,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_sqrt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5084,7 +5056,6 @@ pub unsafe extern "C" fn zif_gmp_sqrt(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_sqrt(gmpnum_result, gmpnum_a as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_sqrtrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5186,7 +5157,6 @@ pub unsafe extern "C" fn zif_gmp_sqrtrem(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     __gmpz_sqrtrem(gmpnum_result1, gmpnum_result2, gmpnum_a as mpz_srcptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_root(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5312,7 +5282,6 @@ pub unsafe extern "C" fn zif_gmp_root(
     gmp_create(return_value, &raw mut gmpnum_result);
     __gmpz_root(gmpnum_result, gmpnum_a as mpz_srcptr, nth as ::core::ffi::c_ulong);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_rootrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5461,7 +5430,6 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
         nth as ::core::ffi::c_ulong,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_perfect_square(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5541,7 +5509,6 @@ pub unsafe extern "C" fn zif_gmp_perfect_square(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_perfect_power(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5621,7 +5588,6 @@ pub unsafe extern "C" fn zif_gmp_perfect_power(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_prob_prime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5736,7 +5702,6 @@ pub unsafe extern "C" fn zif_gmp_prob_prime(
     ) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_gcdext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5896,7 +5861,6 @@ pub unsafe extern "C" fn zif_gmp_gcdext(
         gmpnum_b as mpz_srcptr,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_invert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6027,7 +5991,6 @@ pub unsafe extern "C" fn zif_gmp_invert(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_jacobi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6136,7 +6099,6 @@ pub unsafe extern "C" fn zif_gmp_jacobi(
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_legendre(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6245,7 +6207,6 @@ pub unsafe extern "C" fn zif_gmp_legendre(
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_kronecker(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6354,7 +6315,6 @@ pub unsafe extern "C" fn zif_gmp_kronecker(
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_cmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6472,7 +6432,6 @@ pub unsafe extern "C" fn zif_gmp_cmp(
     }) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6563,7 +6522,6 @@ unsafe fn gmp_init_random() {
         gmp_globals.rand_initialized = true;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_random_seed(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6641,7 +6599,6 @@ pub unsafe extern "C" fn zif_gmp_random_seed(
         gmpnum_seed as mpz_srcptr,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_random_bits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6673,7 +6630,6 @@ pub unsafe extern "C" fn zif_gmp_random_bits(
         bits as mp_bitcnt_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_random_range(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6809,7 +6765,6 @@ pub unsafe extern "C" fn zif_gmp_random_range(
 extern "C" fn gmp_is_bit_index_valid(mut index: zend_long) -> bool {
     return crate::gmp_core::bit_index_valid(index, GMP_NUMB_BITS as zend_long);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_setbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6848,7 +6803,6 @@ pub unsafe extern "C" fn zif_gmp_setbit(
         __gmpz_clrbit(gmpnum_a, index as mp_bitcnt_t);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_clrbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6881,7 +6835,6 @@ pub unsafe extern "C" fn zif_gmp_clrbit(
         .num as *mut __mpz_struct as mpz_ptr;
     __gmpz_clrbit(gmpnum_a, index as mp_bitcnt_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_testbit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7008,7 +6961,6 @@ pub unsafe extern "C" fn zif_gmp_testbit(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_popcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7084,7 +7036,6 @@ pub unsafe extern "C" fn zif_gmp_popcount(
     (*__z_0).value.lval = __gmpz_popcount(gmpnum_a as mpz_srcptr) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_hamdist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7193,7 +7144,6 @@ pub unsafe extern "C" fn zif_gmp_hamdist(
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_scan0(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7315,7 +7265,6 @@ pub unsafe extern "C" fn zif_gmp_scan0(
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_scan1(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7437,7 +7386,6 @@ pub unsafe extern "C" fn zif_gmp_scan1(
         as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_GMP___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7563,7 +7511,6 @@ pub unsafe extern "C" fn zim_GMP___construct(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_GMP___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7614,7 +7561,6 @@ pub unsafe extern "C" fn zim_GMP___serialize(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_GMP___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

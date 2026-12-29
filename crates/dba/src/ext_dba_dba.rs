@@ -1974,7 +1974,6 @@ pub unsafe extern "C" fn zm_startup_dba(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1982,7 +1981,6 @@ pub unsafe extern "C" fn zm_shutdown_dba(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_dba(mut zend_module: *mut zend_module_entry) {
     let mut handlers: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -3006,21 +3004,18 @@ unsafe fn php_dba_open(
     zval_ptr_dtor(return_value as *mut zval);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_popen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_dba_open(execute_data, return_value, true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_dba_open(execute_data, return_value, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3067,7 +3062,6 @@ pub unsafe extern "C" fn zif_dba_close(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3216,7 +3210,6 @@ pub unsafe extern "C" fn zif_dba_exists(
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_fetch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3652,7 +3645,6 @@ pub unsafe extern "C" fn zif_dba_fetch(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_key_split(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3736,7 +3728,6 @@ pub unsafe extern "C" fn zif_dba_key_split(
         add_next_index_stringl(return_value, key, key_len);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_firstkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3778,7 +3769,6 @@ pub unsafe extern "C" fn zif_dba_firstkey(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_nextkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3820,7 +3810,6 @@ pub unsafe extern "C" fn zif_dba_nextkey(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3985,21 +3974,18 @@ pub unsafe extern "C" fn zif_dba_delete(
         zend_string_release_ex(key_str as *mut zend_string, false_0 != 0);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_insert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_dba_update(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_dba_update(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_optimize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4048,7 +4034,6 @@ pub unsafe extern "C" fn zif_dba_optimize(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_sync(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4081,7 +4066,6 @@ pub unsafe extern "C" fn zif_dba_sync(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_handlers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4123,7 +4107,6 @@ pub unsafe extern "C" fn zif_dba_handlers(
         hptr = hptr.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dba_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

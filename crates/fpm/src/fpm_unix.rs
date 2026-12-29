@@ -165,7 +165,6 @@ pub const RLIM_INFINITY: __rlim_t = -(1 as ::core::ffi::c_int) as __rlim_t;
 pub const PR_SET_DUMPABLE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const FPM_EXIT_OK: ::core::ffi::c_int = EX_OK;
 pub const FPM_EXIT_SOFTWARE: ::core::ffi::c_int = EX_SOFTWARE;
-#[no_mangle]
 pub static mut fpm_pagesize: size_t = 0;
 #[inline]
 unsafe extern "C" fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {

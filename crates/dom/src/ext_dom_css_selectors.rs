@@ -683,7 +683,6 @@ unsafe fn dom_quirks_opt(
     }
     return options;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_query_selector_find_single_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,
@@ -693,7 +692,6 @@ pub unsafe extern "C" fn dom_query_selector_find_single_callback(
     *result = node as xmlNodePtr;
     return LXB_STATUS_STOP as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_query_selector_find_array_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,

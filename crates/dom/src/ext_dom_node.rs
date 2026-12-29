@@ -1069,7 +1069,6 @@ pub unsafe extern "C" fn dom_node_get_node_name_attribute_or_element(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_is_node_connected(mut node: *const xmlNode) -> bool {
     loop {
         if (*node).type_0 as ::core::ffi::c_uint

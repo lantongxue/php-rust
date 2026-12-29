@@ -209,7 +209,6 @@ pub unsafe extern "C" fn timelib_isoweek_from_date(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_isodate_from_date(
     mut y: timelib_sll,
     mut m: timelib_sll,

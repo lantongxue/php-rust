@@ -353,7 +353,6 @@ pub unsafe extern "C" fn cdb_make_start(
     }
     return _php_stream_tell((*c).fp) as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdb_make_addend(
     mut c: *mut cdb_make,
     mut keylen: ::core::ffi::c_uint,
@@ -456,7 +455,6 @@ pub unsafe extern "C" fn cdb_make_addend(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdb_make_addbegin(
     mut c: *mut cdb_make,
     mut keylen: ::core::ffi::c_uint,

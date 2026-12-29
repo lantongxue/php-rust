@@ -777,7 +777,6 @@ pub static mut fileinfo_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_fileinfo(mut zend_module: *mut zend_module_entry) {
     let mut magic_ver: [::core::ffi::c_char; 15] = [0; 15];
     let mut raw_version: ::core::ffi::c_int = magic_version();
@@ -920,7 +919,6 @@ pub unsafe extern "C" fn zif_finfo_open(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_finfo_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1230,7 +1228,6 @@ pub unsafe extern "C" fn zif_finfo_buffer(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mime_content_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

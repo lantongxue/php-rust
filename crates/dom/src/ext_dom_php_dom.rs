@@ -3851,7 +3851,6 @@ pub unsafe extern "C" fn dom_set_doc_classmap(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_doc_classmap(
     mut document: *mut php_libxml_ref_obj,
     mut basece: *mut zend_class_entry,
@@ -3981,7 +3980,6 @@ unsafe fn dom_get_prop_handler(
     }
     return hnd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
@@ -4012,7 +4010,6 @@ pub unsafe extern "C" fn dom_read_property(
     }
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
@@ -4297,14 +4294,12 @@ unsafe fn dom_import_simplexml_common(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_import_simplexml_common(execute_data, return_value, PHP_LIBXML_CLASS_LEGACY);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_Dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8770,7 +8765,6 @@ pub unsafe extern "C" fn zm_startup_dom(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_dom(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -8972,7 +8966,6 @@ unsafe fn dom_zend_string_release_from_char_pointer(mut ptr: *mut xmlChar) {
         ptr.offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut zend_string,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_nnodemap_objects_free_storage(
     mut object: *mut zend_object,
 ) {
@@ -10498,7 +10491,6 @@ pub unsafe extern "C" fn php_dom_get_attribute_node(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_libxml_fix_file_path(
     mut path: *mut xmlChar,
 ) -> *mut xmlChar {

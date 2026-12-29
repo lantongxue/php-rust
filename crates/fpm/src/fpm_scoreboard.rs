@@ -687,7 +687,6 @@ unsafe fn fpm_scoreboard_proc_get_ex(
     return (&raw mut (*scoreboard).procs as *mut fpm_scoreboard_proc_s)
         .offset(child_index as isize) as *mut fpm_scoreboard_proc_s;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_proc_get(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
@@ -758,7 +757,6 @@ pub unsafe extern "C" fn fpm_scoreboard_acquire(
     }
     return s;
 }
-#[no_mangle]
 pub unsafe extern "C" fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;

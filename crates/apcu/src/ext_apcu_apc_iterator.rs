@@ -669,7 +669,6 @@ pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn apc_iterator_get_ce() -> *mut zend_class_entry {
     return apc_iterator_ce;
 }
@@ -815,7 +814,6 @@ unsafe extern "C" fn apc_iterator_free(mut object: *mut zend_object) {
     (*iterator).initialized = 0 as ::core::ffi::c_short;
     zend_object_std_dtor(object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_iterator_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -1262,7 +1260,6 @@ unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_iterator_obj_init(
     mut iterator: *mut apc_iterator_t,
     mut search: *mut zval,
@@ -1351,7 +1348,6 @@ pub unsafe extern "C" fn apc_iterator_obj_init(
     }
     (*iterator).initialized = 1 as ::core::ffi::c_short;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1543,7 +1539,6 @@ pub unsafe extern "C" fn zim_APCUIterator___construct(
     }
     apc_iterator_obj_init(iterator, search, format, chunk_size as size_t, list);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1583,7 +1578,6 @@ pub unsafe extern "C" fn zim_APCUIterator_rewind(
         .fetch
         .expect("non-null function pointer")(iterator as *mut _apc_iterator_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1634,7 +1628,6 @@ pub unsafe extern "C" fn zim_APCUIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1696,7 +1689,6 @@ pub unsafe extern "C" fn zim_APCUIterator_current(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1766,7 +1758,6 @@ pub unsafe extern "C" fn zim_APCUIterator_key(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1805,7 +1796,6 @@ pub unsafe extern "C" fn zim_APCUIterator_next(
     (*iterator).stack_idx += 1;
     (*iterator).key_idx += 1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_getTotalHits(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1845,7 +1835,6 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalHits(
     (*__z).value.lval = (*iterator).hits;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_getTotalSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1885,7 +1874,6 @@ pub unsafe extern "C" fn zim_APCUIterator_getTotalSize(
     (*__z).value.lval = (*iterator).size as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_APCUIterator_getTotalCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

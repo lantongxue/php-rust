@@ -1241,7 +1241,6 @@ pub unsafe extern "C" fn zm_startup_filter(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_filter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1286,7 +1285,6 @@ pub unsafe extern "C" fn zm_deactivate_filter(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_filter(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1828,7 +1826,6 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
     }
     return array_ptr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_filter_has_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2206,7 +2203,6 @@ unsafe fn php_filter_array_handler(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_filter_input(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2519,7 +2515,6 @@ pub unsafe extern "C" fn zif_filter_input(
         4 as uint32_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_filter_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2698,7 +2693,6 @@ pub unsafe extern "C" fn zif_filter_var(
         3 as uint32_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_filter_input_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2874,7 +2868,6 @@ pub unsafe extern "C" fn zif_filter_input_array(
     }
     php_filter_array_handler(array_input, op_ht, op_long, return_value, add_empty);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_filter_var_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3040,7 +3033,6 @@ pub unsafe extern "C" fn zif_filter_var_array(
     }
     php_filter_array_handler(array_input, op_ht, op_long, return_value, add_empty);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_filter_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3081,7 +3073,6 @@ pub unsafe extern "C" fn zif_filter_list(
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_filter_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

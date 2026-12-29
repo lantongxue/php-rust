@@ -486,7 +486,6 @@ pub unsafe extern "C" fn zm_startup_calendar(
     register_calendar_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_calendar(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -599,7 +598,6 @@ unsafe fn _php_cal_info(mut cal: ::core::ffi::c_int, mut ret: *mut zval) {
         (*calendar).symbol,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_cal_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -652,7 +650,6 @@ pub unsafe extern "C" fn zif_cal_info(
     }
     _php_cal_info(cal as ::core::ffi::c_int, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_cal_days_in_month(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -740,7 +737,6 @@ pub unsafe extern "C" fn zif_cal_days_in_month(
     (*__z).value.lval = sdn_next - sdn_start;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_cal_to_jd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -801,7 +797,6 @@ pub unsafe extern "C" fn zif_cal_to_jd(
     );
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_cal_from_jd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -949,7 +944,6 @@ pub unsafe extern "C" fn zif_cal_from_jd(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_jdtogregorian(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -978,7 +972,6 @@ pub unsafe extern "C" fn zif_jdtogregorian(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gregoriantojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1004,7 +997,6 @@ pub unsafe extern "C" fn zif_gregoriantojd(
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_jdtojulian(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1033,7 +1025,6 @@ pub unsafe extern "C" fn zif_jdtojulian(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_juliantojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1059,7 +1050,6 @@ pub unsafe extern "C" fn zif_juliantojd(
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_jdtojewish(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1128,7 +1118,6 @@ pub unsafe extern "C" fn zif_jdtojewish(
         (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_jewishtojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1160,7 +1149,6 @@ pub unsafe extern "C" fn zif_jewishtojd(
         hebrew_to_sdn(year as i32, month as i32, day as i32).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_jdtofrench(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1189,7 +1177,6 @@ pub unsafe extern "C" fn zif_jdtofrench(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_frenchtojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1215,7 +1202,6 @@ pub unsafe extern "C" fn zif_frenchtojd(
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_jddayofweek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1274,7 +1260,6 @@ pub unsafe extern "C" fn zif_jddayofweek(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_jdmonthname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

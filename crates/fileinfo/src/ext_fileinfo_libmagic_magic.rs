@@ -408,7 +408,6 @@ pub unsafe extern "C" fn magic_load(
     }
     return file_apprentice(ms, magicfile, FILE_LOAD);
 }
-#[no_mangle]
 pub unsafe extern "C" fn magic_compile(
     mut ms: *mut magic_set,
     mut magicfile: *const ::core::ffi::c_char,
@@ -418,7 +417,6 @@ pub unsafe extern "C" fn magic_compile(
     }
     return file_apprentice(ms, magicfile, FILE_COMPILE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn magic_check(
     mut ms: *mut magic_set,
     mut magicfile: *const ::core::ffi::c_char,
@@ -428,7 +426,6 @@ pub unsafe extern "C" fn magic_check(
     }
     return file_apprentice(ms, magicfile, FILE_CHECK);
 }
-#[no_mangle]
 pub unsafe extern "C" fn magic_list(
     mut ms: *mut magic_set,
     mut magicfile: *const ::core::ffi::c_char,
@@ -438,7 +435,6 @@ pub unsafe extern "C" fn magic_list(
     }
     return file_apprentice(ms, magicfile, FILE_LIST);
 }
-#[no_mangle]
 pub unsafe extern "C" fn magic_descriptor(
     mut ms: *mut magic_set,
     mut fd: ::core::ffi::c_int,
@@ -452,7 +448,6 @@ pub unsafe extern "C" fn magic_descriptor(
         ::core::ptr::null_mut::<php_stream>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn magic_file(
     mut ms: *mut magic_set,
     mut inname: *const ::core::ffi::c_char,
@@ -1008,7 +1003,6 @@ pub unsafe extern "C" fn magic_setflags(
 pub extern "C" fn magic_version() -> ::core::ffi::c_int {
     return MAGIC_VERSION;
 }
-#[no_mangle]
 pub unsafe extern "C" fn magic_setparam(
     mut ms: *mut magic_set,
     mut param: ::core::ffi::c_int,
@@ -1065,7 +1059,6 @@ pub unsafe extern "C" fn magic_setparam(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn magic_getparam(
     mut ms: *mut magic_set,
     mut param: ::core::ffi::c_int,

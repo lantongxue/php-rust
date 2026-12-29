@@ -471,7 +471,6 @@ unsafe extern "C" fn php_dom_iterator_valid(
         return FAILURE
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {

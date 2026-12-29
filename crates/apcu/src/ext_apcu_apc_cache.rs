@@ -9776,7 +9776,6 @@ pub unsafe extern "C" fn apc_cache_exists(
     apc_cache_runlock(cache);
     return php_zend_type_core::ptr_is_present(entry.is_null());
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_update(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,

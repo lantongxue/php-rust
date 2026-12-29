@@ -996,7 +996,6 @@ pub const PHP_STREAM_FREE_CLOSE: ::core::ffi::c_int = PHP_STREAM_FREE_CALL_DTOR
     | PHP_STREAM_FREE_RELEASE_STREAM;
 pub const MAX_IFD_NESTING_LEVEL: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const MAX_IFD_TAGS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1185,7 +1184,6 @@ pub unsafe extern "C" fn zm_startup_exif(
     register_exif_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -6758,7 +6756,6 @@ unsafe fn exif_process_SOFn(
     (*result).num_components = *Data.offset(7 as ::core::ffi::c_int as isize)
         as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_exif_tagname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10216,7 +10213,6 @@ unsafe fn exif_read_from_file(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_exif_read_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10915,7 +10911,6 @@ pub unsafe extern "C" fn zif_exif_read_data(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_exif_thumbnail(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11279,7 +11274,6 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
     }
     exif_discard_imageinfo(&raw mut ImageInfo);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_exif_imagetype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

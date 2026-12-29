@@ -207,14 +207,12 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 pub struct PHP_ADLER32_CTX {
     pub state: uint32_t,
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_ADLER32Init(
     mut context: *mut PHP_ADLER32_CTX,
     mut args: *mut HashTable,
 ) {
     (*context).state = php_hash_algorithms::ADLER32_INIT;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_ADLER32Update(
     mut context: *mut PHP_ADLER32_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -228,7 +226,6 @@ pub unsafe extern "C" fn PHP_ADLER32Update(
     };
     (*context).state = php_hash_algorithms::adler32_update((*context).state, input);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_ADLER32Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_ADLER32_CTX,
@@ -237,7 +234,6 @@ pub unsafe extern "C" fn PHP_ADLER32Final(
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     (*context).state = 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_ADLER32Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_ADLER32_CTX,

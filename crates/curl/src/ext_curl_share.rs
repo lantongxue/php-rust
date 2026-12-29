@@ -1254,7 +1254,6 @@ unsafe extern "C" fn curl_share_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn curl_share_free_obj(mut object: *mut zend_object) {
     let mut sh: *mut php_curlsh = curl_share_from_obj(object);
     curl_share_cleanup((*sh).share);

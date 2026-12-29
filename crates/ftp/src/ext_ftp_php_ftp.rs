@@ -1087,7 +1087,6 @@ pub unsafe extern "C" fn zm_startup_ftp(
     register_ftp_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1102,7 +1101,6 @@ pub unsafe extern "C" fn zm_info_ftp(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1155,7 +1153,6 @@ pub unsafe extern "C" fn zif_ftp_connect(
         .ftp;
     *fresh1 = ftp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_ssl_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1208,7 +1205,6 @@ pub unsafe extern "C" fn zif_ftp_ssl_connect(
         .ftp;
     *fresh0 = ftp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_login(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1260,7 +1256,6 @@ pub unsafe extern "C" fn zif_ftp_login(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_pwd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1310,7 +1305,6 @@ pub unsafe extern "C" fn zif_ftp_pwd(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_cdup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1350,7 +1344,6 @@ pub unsafe extern "C" fn zif_ftp_cdup(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_chdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1396,7 +1389,6 @@ pub unsafe extern "C" fn zif_ftp_chdir(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1442,7 +1434,6 @@ pub unsafe extern "C" fn zif_ftp_exec(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_raw(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1476,7 +1467,6 @@ pub unsafe extern "C" fn zif_ftp_raw(
     }
     ftp_raw(ftp, cmd, cmd_len, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_mkdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1532,7 +1522,6 @@ pub unsafe extern "C" fn zif_ftp_mkdir(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_rmdir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1578,7 +1567,6 @@ pub unsafe extern "C" fn zif_ftp_rmdir(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_chmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1628,7 +1616,6 @@ pub unsafe extern "C" fn zif_ftp_chmod(
     (*__z).value.lval = mode;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_alloc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1709,7 +1696,6 @@ pub unsafe extern "C" fn zif_ftp_alloc(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_nlist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1771,7 +1757,6 @@ pub unsafe extern "C" fn zif_ftp_nlist(
     }
     _efree(nlist as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_rawlist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1835,7 +1820,6 @@ pub unsafe extern "C" fn zif_ftp_rawlist(
     }
     _efree(llist as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_mlsd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1923,7 +1907,6 @@ pub unsafe extern "C" fn zif_ftp_mlsd(
     }
     _efree(llist as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_systype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1975,7 +1958,6 @@ pub unsafe extern "C" fn zif_ftp_systype(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_fget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2254,7 +2236,6 @@ pub unsafe extern "C" fn zif_ftp_fget(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_nb_fget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2551,7 +2532,6 @@ pub unsafe extern "C" fn zif_ftp_nb_fget(
     (*__z_5).value.lval = ret;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_pasv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2592,7 +2572,6 @@ pub unsafe extern "C" fn zif_ftp_pasv(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2725,7 +2704,6 @@ pub unsafe extern "C" fn zif_ftp_get(
     _php_stream_free(outstream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_nb_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2880,7 +2858,6 @@ pub unsafe extern "C" fn zif_ftp_nb_get(
     (*__z_0).value.lval = ret as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_nb_continue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2942,7 +2919,6 @@ pub unsafe extern "C" fn zif_ftp_nb_continue(
     (*__z_0).value.lval = ret;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_fput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3224,7 +3200,6 @@ pub unsafe extern "C" fn zif_ftp_fput(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_nb_fput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3524,7 +3499,6 @@ pub unsafe extern "C" fn zif_ftp_nb_fput(
     (*__z_5).value.lval = ret as zend_long;
     (*__z_5).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_put(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3622,7 +3596,6 @@ pub unsafe extern "C" fn zif_ftp_put(
     _php_stream_free(instream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3704,7 +3677,6 @@ pub unsafe extern "C" fn zif_ftp_append(
     _php_stream_free(instream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_nb_put(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3817,7 +3789,6 @@ pub unsafe extern "C" fn zif_ftp_nb_put(
     (*__z).value.lval = ret;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_size(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3853,7 +3824,6 @@ pub unsafe extern "C" fn zif_ftp_size(
     (*__z).value.lval = ftp_size(ftp, file, file_len);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_mdtm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3889,7 +3859,6 @@ pub unsafe extern "C" fn zif_ftp_mdtm(
     (*__z).value.lval = ftp_mdtm(ftp, file, file_len) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3941,7 +3910,6 @@ pub unsafe extern "C" fn zif_ftp_rename(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3987,7 +3955,6 @@ pub unsafe extern "C" fn zif_ftp_delete(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_site(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4070,7 +4037,6 @@ pub unsafe extern "C" fn zif_ftp_close(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_set_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4185,7 +4151,6 @@ pub unsafe extern "C" fn zif_ftp_set_option(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_get_option(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

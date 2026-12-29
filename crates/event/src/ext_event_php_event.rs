@@ -1940,7 +1940,6 @@ pub static mut event_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_event_get_exception_base(
     mut root: ::core::ffi::c_int,
 ) -> *mut zend_class_entry {
@@ -9562,7 +9561,6 @@ pub unsafe extern "C" fn zm_startup_event(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -9584,14 +9582,12 @@ pub extern "C" fn zm_activate_event(
 ) -> zend_result {
     return SUCCESS;
 }
-#[no_mangle]
 pub extern "C" fn zm_deactivate_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_event(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_header(

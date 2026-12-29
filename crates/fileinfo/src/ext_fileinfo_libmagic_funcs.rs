@@ -455,7 +455,6 @@ pub const COND_NONE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const EVENT_HAD_ERR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 #[used]
 static rcsid: [::core::ffi::c_char; 62] = { const __S: &[u8; 62] = b"@(#)$File: funcs.c,v 1.142 2023/07/30 14:41:14 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 62]; let mut __i = 0usize; while __i < 62 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub unsafe extern "C" fn file_copystr(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,
@@ -512,7 +511,6 @@ unsafe fn file_checkfield(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_checkfmt(
     mut msg: *mut ::core::ffi::c_char,
     mut mlen: size_t,
@@ -730,7 +728,6 @@ pub unsafe extern "C" fn file_oomem(mut ms: *mut magic_set, mut len: size_t) {
         len,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_badseek(mut ms: *mut magic_set) {
     file_error(
         ms,
@@ -784,7 +781,6 @@ unsafe fn checkdone(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_default(
     mut ms: *mut magic_set,
     mut nb: size_t,
@@ -1640,7 +1636,6 @@ pub unsafe extern "C" fn file_print_guid(
         (*g).data4[7 as ::core::ffi::c_int as usize] as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_clear_closexec(
     mut fd: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

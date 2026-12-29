@@ -981,7 +981,6 @@ unsafe fn php_dom_xpath_callback_ns_get_gc(
         _p = _p.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callbacks_get_gc(
     mut registry: *mut php_dom_xpath_callbacks,
     mut gc_buffer: *mut zend_get_gc_buffer,

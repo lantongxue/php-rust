@@ -276,7 +276,6 @@ pub unsafe extern "C" fn apc_stack_destroy(mut stack: *mut apc_stack_t) {
         _efree(stack as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_stack_clear(mut stack: *mut apc_stack_t) {
     '_c2rust_label: {
         if php_zend_type_core::ptr_is_present(stack.is_null()) {} else {
@@ -342,7 +341,6 @@ pub unsafe extern "C" fn apc_stack_pop(
     (*stack).size = (*stack).size.wrapping_sub(1);
     return *(*stack).data.offset((*stack).size as isize);
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_stack_top(
     mut stack: *mut apc_stack_t,
 ) -> *mut ::core::ffi::c_void {

@@ -776,7 +776,6 @@ pub unsafe extern "C" fn php_dom_remove_templated_content(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_get_template_count(
     mut private_data: *const php_dom_private_data,
 ) -> uint32_t {

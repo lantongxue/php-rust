@@ -1418,7 +1418,6 @@ pub unsafe extern "C" fn lxb_selectors_match_node(
     lxb_selectors_clean(selectors);
     return status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_selectors_find_reverse(
     mut selectors: *mut lxb_selectors_t,
     mut root: *const xmlNode,

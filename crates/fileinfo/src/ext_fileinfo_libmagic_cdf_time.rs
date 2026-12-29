@@ -148,7 +148,6 @@ pub unsafe extern "C" fn cdf_timestamp_to_timespec(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub extern "C" fn cdf_timespec_to_timestamp(
     mut t: *mut cdf_timestamp_t,
     mut ts: *const timespec,

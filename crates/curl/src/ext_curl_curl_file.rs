@@ -651,7 +651,6 @@ unsafe extern "C" fn curlfile_ctor(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CURLFile___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -795,7 +794,6 @@ unsafe fn curlfile_set_property(
         arg,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CURLFile_getFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -808,7 +806,6 @@ pub unsafe extern "C" fn zim_CURLFile_getFilename(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CURLFile_getMimeType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -821,7 +818,6 @@ pub unsafe extern "C" fn zim_CURLFile_getMimeType(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CURLFile_getPostFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -834,7 +830,6 @@ pub unsafe extern "C" fn zim_CURLFile_getPostFilename(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CURLFile_setMimeType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -847,7 +842,6 @@ pub unsafe extern "C" fn zim_CURLFile_setMimeType(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CURLFile_setPostFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -860,7 +854,6 @@ pub unsafe extern "C" fn zim_CURLFile_setPostFilename(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CURLStringFile___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -934,7 +934,6 @@ pub static mut ini_entries: [zend_ini_entry_def; 15] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 15];
-#[no_mangle]
 pub unsafe extern "C" fn apc_is_enabled() -> zend_bool {
     return apcu_globals.enabled;
 }
@@ -1348,7 +1347,6 @@ pub unsafe extern "C" fn zm_activate_apcu(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_clear_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1367,7 +1365,6 @@ pub unsafe extern "C" fn zif_apcu_clear_cache(
     apc_cache_clear(apc_user_cache);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_cache_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1454,7 +1451,6 @@ pub unsafe extern "C" fn zif_apcu_cache_info(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_key_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1530,7 +1526,6 @@ pub unsafe extern "C" fn zif_apcu_key_info(
     }
     apc_cache_stat(apc_user_cache, key, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_sma_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1988,7 +1983,6 @@ unsafe fn apc_store_helper(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_enabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2010,14 +2004,12 @@ pub unsafe extern "C" fn zif_apcu_enabled(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_store(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     apc_store_helper(execute_data, return_value, false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2035,7 +2027,6 @@ unsafe extern "C" fn php_inc_updater(
     (*args).rval = ::core::sync::atomic::AtomicI64::from_ptr(fresh0).fetch_add(fresh1, ::core::sync::atomic::Ordering::SeqCst) + fresh1;
     return true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_inc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2284,7 +2275,6 @@ pub unsafe extern "C" fn zif_apcu_inc(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_dec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2543,7 +2533,6 @@ unsafe extern "C" fn php_cas_updater(
     let mut new: zend_long = *vals.offset(1 as ::core::ffi::c_int as isize);
     return ::core::sync::atomic::AtomicI64::from_ptr(entry).compare_exchange(old, new, ::core::sync::atomic::Ordering::SeqCst, ::core::sync::atomic::Ordering::SeqCst).is_ok();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_cas(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2709,7 +2698,6 @@ pub unsafe extern "C" fn zif_apcu_cas(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_fetch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2926,7 +2914,6 @@ pub unsafe extern "C" fn zif_apcu_fetch(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3089,7 +3076,6 @@ pub unsafe extern "C" fn zif_apcu_exists(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_delete(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3252,7 +3238,6 @@ pub unsafe extern "C" fn zif_apcu_delete(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apcu_entry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3459,7 +3444,6 @@ pub static mut apcu_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub extern "C" fn get_module_apcu() -> *mut zend_module_entry {
     return &raw mut apcu_module_entry;
 }

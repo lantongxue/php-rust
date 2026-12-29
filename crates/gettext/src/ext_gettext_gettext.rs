@@ -419,7 +419,6 @@ pub static mut php_gettext_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_php_gettext(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -429,7 +428,6 @@ pub unsafe extern "C" fn zm_info_php_gettext(mut zend_module: *mut zend_module_e
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_textdomain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -661,7 +659,6 @@ pub unsafe extern "C" fn zif_gettext(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dgettext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -820,7 +817,6 @@ pub unsafe extern "C" fn zif_dgettext(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dcgettext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1022,7 +1018,6 @@ pub unsafe extern "C" fn zif_dcgettext(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_bindtextdomain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1206,7 +1201,6 @@ pub unsafe extern "C" fn zif_bindtextdomain(
     (*__z_2).value.str_0 = __s_0 as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ngettext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1386,7 +1380,6 @@ pub unsafe extern "C" fn zif_ngettext(
     (*__z_2).value.str_0 = __s as *mut zend_string;
     (*__z_2).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dngettext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1612,7 +1605,6 @@ pub unsafe extern "C" fn zif_dngettext(
     (*__z_3).value.str_0 = __s as *mut zend_string;
     (*__z_3).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_dcngettext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1882,7 +1874,6 @@ pub unsafe extern "C" fn zif_dcngettext(
     (*__z_4).value.str_0 = __s as *mut zend_string;
     (*__z_4).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_bind_textdomain_codeset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

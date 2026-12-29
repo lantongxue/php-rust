@@ -613,7 +613,6 @@ pub unsafe extern "C" fn file_magwarn(
     va = args.clone();
     file_vmagwarn(f, va.clone());
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_fmtvarint(
     mut buf: *mut ::core::ffi::c_char,
     mut blen: size_t,

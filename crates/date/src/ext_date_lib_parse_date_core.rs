@@ -9701,7 +9701,6 @@ pub unsafe extern "C" fn timelib_parse_from_format(
         &raw const default_format_config,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_parse_from_format_with_map(
     mut format: *const ::core::ffi::c_char,
     mut string: *const ::core::ffi::c_char,

@@ -574,7 +574,6 @@ unsafe fn dom_fragment_common_hierarchy_check_part(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_fragment_insertion_hierarchy_check_pre_insertion(
     mut parent: xmlNodePtr,
     mut node: xmlNodePtr,
