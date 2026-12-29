@@ -11,10 +11,20 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_engine_xoshiro256starstar::php_random_algo_xoshiro256starstar;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 
 extern "C" {
+    fn php_random_xoshiro256starstar_seed256(
+        state: *mut php_random_status_state_xoshiro256starstar,
+        s0: uint64_t,
+        s1: uint64_t,
+        s2: uint64_t,
+        s3: uint64_t,
+    );
+    fn php_random_generate_fallback_seed_ex(state: *mut php_random_fallback_seed_state)
+        -> uint64_t;
     fn mempcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -26,16 +36,6 @@ extern "C" {
         errstr: *mut ::core::ffi::c_char,
         errstr_size: size_t,
     ) -> zend_result;
-    fn php_random_generate_fallback_seed_ex(state: *mut php_random_fallback_seed_state)
-        -> uint64_t;
-    static php_random_algo_xoshiro256starstar: php_random_algo;
-    fn php_random_xoshiro256starstar_seed256(
-        state: *mut php_random_status_state_xoshiro256starstar,
-        s0: uint64_t,
-        s1: uint64_t,
-        s2: uint64_t,
-        s3: uint64_t,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

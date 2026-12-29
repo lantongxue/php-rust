@@ -11,6 +11,11 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_array::spl_ce_ArrayIterator;
+use crate::ext_spl_array::spl_array_iterator_append;
+use crate::ext_spl_array::spl_array_iterator_key;
+use crate::ext_spl_exceptions::spl_ce_LogicException;
+use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -323,13 +328,8 @@ extern "C" {
     fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
-    static mut spl_ce_ArrayIterator: *mut zend_class_entry;
-    fn spl_array_iterator_append(object: *mut zval, append_value: *mut zval);
-    fn spl_array_iterator_key(object: *mut zval, return_value: *mut zval);
-    static mut spl_ce_LogicException: *mut zend_class_entry;
     static mut spl_ce_BadMethodCallException: *mut zend_class_entry;
     static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_OutOfBoundsException: *mut zend_class_entry;
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
@@ -981,58 +981,41 @@ pub static mut spl_ce_RecursiveIterator: *mut zend_class_entry =
 #[no_mangle]
 pub static mut spl_ce_RecursiveIteratorIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_FilterIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_CallbackFilterIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveFilterIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveCallbackFilterIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_ParentIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SeekableIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_LimitIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_CachingIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveCachingIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_OuterIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_IteratorIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_NoRewindIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_InfiniteIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_EmptyIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_AppendIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
 pub static mut spl_ce_RegexIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveRegexIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveTreeIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut spl_handlers_rec_it_it: zend_object_handlers = _zend_object_handlers {
@@ -6759,7 +6742,6 @@ unsafe extern "C" fn spl_iterator_to_values_apply(
     add_next_index_zval(return_value, data);
     return ZEND_HASH_APPLY_KEEP;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iterator_to_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6923,7 +6905,6 @@ unsafe extern "C" fn spl_iterator_count_apply(
     *fresh11 += 1;
     return ZEND_HASH_APPLY_KEEP;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iterator_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7032,7 +7013,6 @@ unsafe extern "C" fn spl_iterator_func_apply(
     zval_ptr_dtor(&raw mut retval);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_iterator_apply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7094,7 +7074,6 @@ pub unsafe extern "C" fn zif_iterator_apply(
     (*__z).value.lval = apply_info.count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl_iterators(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

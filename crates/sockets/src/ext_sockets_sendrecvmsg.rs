@@ -1,3 +1,5 @@
+use crate::ext_sockets_conversions::allocations_dispose;
+use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 #[repr(C)]
@@ -9,6 +11,82 @@ pub struct _res_context {
     _private: [u8; 0],
 }
 extern "C" {
+    fn to_zval_run_conversions(
+        structure: *const ::core::ffi::c_char,
+        reader: Option<to_zval_read_field>,
+        top_name: *const ::core::ffi::c_char,
+        key_value_pairs: *const key_value,
+        err: *mut err_s,
+        zv: *mut zval,
+    ) -> *mut zval;
+    fn to_zval_read_ucred(
+        data: *const ::core::ffi::c_char,
+        zv: *mut zval,
+        ctx: *mut res_context,
+    );
+    fn to_zval_read_msghdr(
+        msghdr_c: *const ::core::ffi::c_char,
+        zv: *mut zval,
+        ctx: *mut res_context,
+    );
+    fn to_zval_read_int(
+        data: *const ::core::ffi::c_char,
+        zv: *mut zval,
+        ctx: *mut res_context,
+    );
+    fn to_zval_read_in6_pktinfo(
+        data: *const ::core::ffi::c_char,
+        zv: *mut zval,
+        ctx: *mut res_context,
+    );
+    fn to_zval_read_fd_array(
+        data: *const ::core::ffi::c_char,
+        zv: *mut zval,
+        ctx: *mut res_context,
+    );
+    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+    fn from_zval_write_ucred(
+        container: *const zval,
+        ucred_c: *mut ::core::ffi::c_char,
+        ctx: *mut ser_context,
+    );
+    fn from_zval_write_msghdr_send(
+        container: *const zval,
+        msghdr_c: *mut ::core::ffi::c_char,
+        ctx: *mut ser_context,
+    );
+    fn from_zval_write_msghdr_recv(
+        container: *const zval,
+        msghdr_c: *mut ::core::ffi::c_char,
+        ctx: *mut ser_context,
+    );
+    fn from_zval_write_int(
+        arr_value: *const zval,
+        field: *mut ::core::ffi::c_char,
+        ctx: *mut ser_context,
+    );
+    fn from_zval_write_in6_pktinfo(
+        container: *const zval,
+        in6_pktinfo_c: *mut ::core::ffi::c_char,
+        ctx: *mut ser_context,
+    );
+    fn from_zval_write_fd_array(
+        arr: *const zval,
+        int_arr: *mut ::core::ffi::c_char,
+        ctx: *mut ser_context,
+    );
+    fn from_zval_run_conversions(
+        container: *const zval,
+        sock: *mut php_socket,
+        writer: Option<from_zval_write_field>,
+        struct_size: size_t,
+        top_name: *const ::core::ffi::c_char,
+        allocations: *mut *mut zend_llist,
+        err: *mut err_s,
+    ) -> *mut ::core::ffi::c_void;
+    fn err_msg_dispose(err: *mut err_s);
+    static empty_key_value_list: [key_value; 0];
+    fn calculate_scm_rights_space(arr: *const zval, ctx: *mut ser_context) -> size_t;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -119,84 +197,6 @@ extern "C" {
         __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
     static mut socket_ce: *mut zend_class_entry;
-    static mut sockets_globals: zend_sockets_globals;
-    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    static empty_key_value_list: [key_value; 0];
-    fn err_msg_dispose(err: *mut err_s);
-    fn allocations_dispose(allocations: *mut *mut zend_llist);
-    fn from_zval_write_int(
-        arr_value: *const zval,
-        field: *mut ::core::ffi::c_char,
-        ctx: *mut ser_context,
-    );
-    fn to_zval_read_int(
-        data: *const ::core::ffi::c_char,
-        zv: *mut zval,
-        ctx: *mut res_context,
-    );
-    fn from_zval_write_in6_pktinfo(
-        container: *const zval,
-        in6_pktinfo_c: *mut ::core::ffi::c_char,
-        ctx: *mut ser_context,
-    );
-    fn to_zval_read_in6_pktinfo(
-        data: *const ::core::ffi::c_char,
-        zv: *mut zval,
-        ctx: *mut res_context,
-    );
-    fn from_zval_write_ucred(
-        container: *const zval,
-        ucred_c: *mut ::core::ffi::c_char,
-        ctx: *mut ser_context,
-    );
-    fn to_zval_read_ucred(
-        data: *const ::core::ffi::c_char,
-        zv: *mut zval,
-        ctx: *mut res_context,
-    );
-    fn calculate_scm_rights_space(arr: *const zval, ctx: *mut ser_context) -> size_t;
-    fn from_zval_write_fd_array(
-        arr: *const zval,
-        int_arr: *mut ::core::ffi::c_char,
-        ctx: *mut ser_context,
-    );
-    fn to_zval_read_fd_array(
-        data: *const ::core::ffi::c_char,
-        zv: *mut zval,
-        ctx: *mut res_context,
-    );
-    fn from_zval_write_msghdr_send(
-        container: *const zval,
-        msghdr_c: *mut ::core::ffi::c_char,
-        ctx: *mut ser_context,
-    );
-    fn from_zval_write_msghdr_recv(
-        container: *const zval,
-        msghdr_c: *mut ::core::ffi::c_char,
-        ctx: *mut ser_context,
-    );
-    fn to_zval_read_msghdr(
-        msghdr_c: *const ::core::ffi::c_char,
-        zv: *mut zval,
-        ctx: *mut res_context,
-    );
-    fn from_zval_run_conversions(
-        container: *const zval,
-        sock: *mut php_socket,
-        writer: Option<from_zval_write_field>,
-        struct_size: size_t,
-        top_name: *const ::core::ffi::c_char,
-        allocations: *mut *mut zend_llist,
-        err: *mut err_s,
-    ) -> *mut ::core::ffi::c_void;
-    fn to_zval_run_conversions(
-        structure: *const ::core::ffi::c_char,
-        reader: Option<to_zval_read_field>,
-        top_name: *const ::core::ffi::c_char,
-        key_value_pairs: *const key_value,
-        err: *mut err_s,
-        zv: *mut zval,
-    ) -> *mut zval;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -676,7 +676,6 @@ pub unsafe extern "C" fn get_ancillary_reg_entry(
         return ::core::ptr::null_mut::<ancillary_reg_entry>()
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_socket_sendmsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -767,7 +766,6 @@ pub unsafe extern "C" fn zif_socket_sendmsg(
     }
     allocations_dispose(&raw mut allocations);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_socket_recvmsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -896,7 +894,6 @@ pub unsafe extern "C" fn zif_socket_recvmsg(
     }
     allocations_dispose(&raw mut allocations);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_socket_cmsg_space(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1006,7 +1003,6 @@ pub unsafe extern "C" fn zif_socket_cmsg_space(
         ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_do_setsockopt_ipv6_rfc3542(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -1077,7 +1073,6 @@ pub unsafe extern "C" fn php_do_setsockopt_ipv6_rfc3542(
         _ => return 1 as ::core::ffi::c_int,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_do_getsockopt_ipv6_rfc3542(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -1162,12 +1157,10 @@ pub unsafe extern "C" fn php_do_getsockopt_ipv6_rfc3542(
         FAILURE as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub extern "C" fn php_socket_sendrecvmsg_init(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {}
-#[no_mangle]
 pub unsafe extern "C" fn php_socket_sendrecvmsg_shutdown(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

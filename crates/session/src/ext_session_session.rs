@@ -1,3 +1,12 @@
+use crate::ext_session_mod_files::ps_mod_files;
+use crate::ext_session_mod_user::ps_mod_user;
+use crate::ext_session_mod_user_class::zim_SessionHandler_open;
+use crate::ext_session_mod_user_class::zim_SessionHandler_close;
+use crate::ext_session_mod_user_class::zim_SessionHandler_read;
+use crate::ext_session_mod_user_class::zim_SessionHandler_write;
+use crate::ext_session_mod_user_class::zim_SessionHandler_destroy;
+use crate::ext_session_mod_user_class::zim_SessionHandler_gc;
+use crate::ext_session_mod_user_class::zim_SessionHandler_create_sid;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -514,34 +523,6 @@ extern "C" {
         incomplete_classes_only: bool,
     );
     fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
-    fn zim_SessionHandler_open(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_SessionHandler_close(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_SessionHandler_read(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_SessionHandler_write(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_SessionHandler_destroy(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_SessionHandler_gc(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_SessionHandler_create_sid(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
     fn php_random_generate_fallback_seed() -> uint64_t;
     static php_random_algo_pcgoneseq128xslrr64: php_random_algo;
     fn php_random_range(
@@ -565,8 +546,6 @@ extern "C" {
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn php_url_encode(s: *const ::core::ffi::c_char, len: size_t) -> *mut zend_string;
-    static ps_mod_files: ps_module;
-    static ps_mod_user: ps_module;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -2015,7 +1994,6 @@ unsafe fn php_session_valid_key_len(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_session_valid_key_ex(
     mut key: *const zend_string,
 ) -> zend_result {
@@ -4146,7 +4124,6 @@ pub unsafe extern "C" fn php_session_register_module(
     }
     return ret;
 }
-#[no_mangle]
 pub extern "C" fn php_session_validate_sid(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,

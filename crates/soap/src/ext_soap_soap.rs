@@ -1,6 +1,17 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_php_encoding::defaultEncoding;
+use crate::ext_soap_php_encoding::encode_add_ns;
+use crate::ext_soap_php_encoding::encode_reset_ns;
+use crate::ext_soap_php_encoding::encode_finish;
+use crate::ext_soap_php_encoding::delete_encoder;
+use crate::ext_soap_php_http::make_http_soap_request;
+use crate::ext_soap_php_packet_soap::parse_packet_soap;
+use crate::ext_soap_php_sdl::get_sdl;
+use crate::ext_soap_php_sdl::delete_sdl;
+use crate::ext_soap_php_xml::soap_xmlParseMemory;
+use crate::ext_soap_php_xml::attr_is_equal_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -14,6 +25,51 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn to_zval_user(
+        ret: *mut zval,
+        type_0: encodeTypePtr,
+        node: xmlNodePtr,
+    ) -> *mut zval;
+    fn to_xml_user(
+        type_0: encodeTypePtr,
+        data: *mut zval,
+        style: ::core::ffi::c_int,
+        parent: xmlNodePtr,
+    ) -> xmlNodePtr;
+    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
+    fn node_is_equal_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn master_to_zval(ret: *mut zval, encode: encodePtr, data: xmlNodePtr) -> *mut zval;
+    fn master_to_xml(
+        encode: encodePtr,
+        data: *mut zval,
+        style: ::core::ffi::c_int,
+        parent: xmlNodePtr,
+    ) -> xmlNodePtr;
+    fn get_node_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlNodePtr;
+    fn get_encoder_ex(
+        sdl: sdlPtr,
+        nscat: *const ::core::ffi::c_char,
+        len: size_t,
+    ) -> encodePtr;
+    fn get_encoder(
+        sdl: sdlPtr,
+        ns: *const ::core::ffi::c_char,
+        type_0: *const ::core::ffi::c_char,
+    ) -> encodePtr;
+    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
+    fn get_attribute_ex(
+        node: xmlAttrPtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlAttrPtr;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -583,86 +639,6 @@ extern "C" {
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn get_sdl(
-        this_ptr: *mut zval,
-        uri: *mut ::core::ffi::c_char,
-        cache_wsdl: zend_long,
-    ) -> sdlPtr;
-    fn get_encoder(
-        sdl: sdlPtr,
-        ns: *const ::core::ffi::c_char,
-        type_0: *const ::core::ffi::c_char,
-    ) -> encodePtr;
-    fn get_encoder_ex(
-        sdl: sdlPtr,
-        nscat: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> encodePtr;
-    fn delete_sdl(handle: *mut sdl);
-    fn master_to_xml(
-        encode: encodePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
-    fn master_to_zval(ret: *mut zval, encode: encodePtr, data: xmlNodePtr) -> *mut zval;
-    fn to_xml_user(
-        type_0: encodeTypePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
-    fn to_zval_user(
-        ret: *mut zval,
-        type_0: encodeTypePtr,
-        node: xmlNodePtr,
-    ) -> *mut zval;
-    fn encode_finish();
-    fn encode_reset_ns();
-    fn encode_add_ns(node: xmlNodePtr, ns: *const ::core::ffi::c_char) -> xmlNsPtr;
-    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
-    fn delete_encoder(zv: *mut zval);
-    static mut defaultEncoding: [encode; 0];
-    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
-    fn soap_xmlParseMemory(buf: *const ::core::ffi::c_void, size: size_t) -> xmlDocPtr;
-    fn attr_is_equal_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn node_is_equal_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn make_http_soap_request(
-        this_ptr: *mut zval,
-        buf: *mut zend_string,
-        location: *mut zend_string,
-        soapaction: *mut ::core::ffi::c_char,
-        soap_version: ::core::ffi::c_int,
-        uri_parser_class: *mut zend_string,
-        return_value: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn parse_packet_soap(
-        this_ptr: *mut zval,
-        buffer: *mut ::core::ffi::c_char,
-        buffer_size: ::core::ffi::c_int,
-        fn_0: sdlFunctionPtr,
-        fn_name: *mut ::core::ffi::c_char,
-        return_value: *mut zval,
-        soap_headers: *mut zval,
-    ) -> bool;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -1658,7 +1634,6 @@ extern "C" fn soap_url_object_fetch(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
 }
-#[no_mangle]
 pub static mut soap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1674,11 +1649,9 @@ static mut soap_header_class_entry: *mut zend_class_entry = ::core::ptr::null::<
 static mut soap_param_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut soap_var_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut soap_url_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1769,7 +1742,6 @@ static mut soap_sdl_object_handlers: zend_object_handlers = _zend_object_handler
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut soap_lang_en: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
 #[inline]
@@ -2069,7 +2041,6 @@ pub static mut ini_entries: [zend_ini_entry_def; 6] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 6];
-#[no_mangle]
 pub static mut php_soap_defEncNs: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -2094,7 +2065,6 @@ pub static mut php_soap_defEncNs: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub static mut php_soap_defEncIndex: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -2119,7 +2089,6 @@ pub static mut php_soap_defEncIndex: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub static mut php_soap_defEnc: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -9274,7 +9243,6 @@ unsafe fn add_soap_fault_ex_en(
         soap_lang_en,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn add_soap_fault(
     mut obj: *mut zval,
     mut fault_code: *mut ::core::ffi::c_char,

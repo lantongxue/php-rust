@@ -11,6 +11,18 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_engine_mt19937::php_random_algo_mt19937;
+use crate::ext_random_engine_user::php_random_algo_user;
+use crate::ext_random_gammasection::php_random_gammasection_closed_open;
+use crate::ext_random_gammasection::php_random_gammasection_closed_closed;
+use crate::ext_random_gammasection::php_random_gammasection_open_closed;
+use crate::ext_random_gammasection::php_random_gammasection_open_open;
+use crate::ext_random_random::random_ce_Random_Engine;
+use crate::ext_random_random::random_ce_Random_Engine_Secure;
+use crate::ext_random_random::random_ce_Random_Randomizer;
+use crate::ext_random_random::random_ce_Random_IntervalBoundary;
+use crate::ext_random_random::random_ce_Random_RandomException;
+use crate::ext_random_random::php_random_status_alloc;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -133,38 +145,7 @@ extern "C" {
     ) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_del(object: *mut zend_object);
-    static php_random_algo_mt19937: php_random_algo;
-    static php_random_algo_user: php_random_algo;
-    static mut random_ce_Random_Engine: *mut zend_class_entry;
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;
-    static mut random_ce_Random_RandomException: *mut zend_class_entry;
-    static mut random_ce_Random_Engine_Secure: *mut zend_class_entry;
-    static mut random_ce_Random_Randomizer: *mut zend_class_entry;
-    static mut random_ce_Random_IntervalBoundary: *mut zend_class_entry;
-    fn php_random_status_alloc(
-        algo: *const php_random_algo,
-        persistent: bool,
-    ) -> *mut ::core::ffi::c_void;
-    fn php_random_gammasection_closed_open(
-        engine: php_random_algo_with_state,
-        min: ::core::ffi::c_double,
-        max: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
-    fn php_random_gammasection_closed_closed(
-        engine: php_random_algo_with_state,
-        min: ::core::ffi::c_double,
-        max: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
-    fn php_random_gammasection_open_closed(
-        engine: php_random_algo_with_state,
-        min: ::core::ffi::c_double,
-        max: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
-    fn php_random_gammasection_open_open(
-        engine: php_random_algo_with_state,
-        min: ::core::ffi::c_double,
-        max: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
     fn php_array_data_shuffle(engine: php_random_algo_with_state, array: *mut zval) -> bool;
     fn php_array_pick_keys(
         engine: php_random_algo_with_state,
@@ -569,7 +550,6 @@ unsafe fn randomizer_common_init(
         (*randomizer).is_userland_algo = true_0 != 0;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -681,7 +661,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer___construct(
     }
     randomizer_common_init(randomizer, engine.value.obj as *mut zend_object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_nextFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -719,7 +698,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextFloat(
     (*__z).value.dval = step_size * result as ::core::ffi::c_double;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -979,7 +957,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getFloat(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_nextInt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1011,7 +988,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_nextInt(
     (*__z).value.lval = (result.result >> 1 as ::core::ffi::c_int) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_getInt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1154,7 +1130,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getInt(
     (*__z_1).value.lval = result as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_getBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1298,7 +1273,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytes(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_shuffleArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1376,7 +1350,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_shuffleArray(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_shuffleBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1469,7 +1442,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_shuffleBytes(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_pickArrayKeys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1612,7 +1584,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_pickArrayKeys(
         zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut t);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer_getBytesFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1802,7 +1773,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer_getBytesFromString(
     (*__z_1).value.str_0 = __s as *mut zend_string;
     (*__z_1).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1840,7 +1810,6 @@ pub unsafe extern "C" fn zim_Random_Randomizer___serialize(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     zend_hash_next_index_insert((*return_value).value.arr as *mut HashTable, &raw mut t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Randomizer___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

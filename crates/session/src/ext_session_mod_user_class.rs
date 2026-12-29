@@ -265,7 +265,6 @@ pub const IS_INTERNED_STRING_EX: ::core::ffi::c_int = IS_STRING;
 pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_INTERNED: ::core::ffi::c_int = GC_IMMUTABLE;
-#[no_mangle]
 pub unsafe extern "C" fn zim_SessionHandler_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -343,7 +342,6 @@ pub unsafe extern "C" fn zim_SessionHandler_open(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SessionHandler_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -413,7 +411,6 @@ pub unsafe extern "C" fn zim_SessionHandler_close(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SessionHandler_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -475,7 +472,6 @@ pub unsafe extern "C" fn zim_SessionHandler_read(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SessionHandler_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -531,7 +527,6 @@ pub unsafe extern "C" fn zim_SessionHandler_write(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SessionHandler_destroy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -583,7 +578,6 @@ pub unsafe extern "C" fn zim_SessionHandler_destroy(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SessionHandler_gc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -639,7 +633,6 @@ pub unsafe extern "C" fn zim_SessionHandler_gc(
     (*__z).value.lval = nrdels;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SessionHandler_create_sid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

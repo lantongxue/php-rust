@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_odbc_odbc_utils::zif_odbc_connection_string_is_quoted;
+use crate::ext_odbc_odbc_utils::zif_odbc_connection_string_should_quote;
+use crate::ext_odbc_odbc_utils::zif_odbc_connection_string_quote;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -680,18 +683,6 @@ extern "C" {
         __oflag: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn zif_odbc_connection_string_is_quoted(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_odbc_connection_string_should_quote(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_odbc_connection_string_quote(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

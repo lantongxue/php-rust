@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -188,7 +189,6 @@ extern "C" {
         lineno: uint32_t,
     ) -> *mut zend_attribute;
     static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_OutOfBoundsException: *mut zend_class_entry;
     static mut php_json_serializable_ce: *mut zend_class_entry;
 }
 pub type size_t = usize;
@@ -1792,7 +1792,6 @@ static mut spl_handler_SplFixedArray: zend_object_handlers = _zend_object_handle
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut spl_ce_SplFixedArray: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 extern "C" fn spl_fixed_array_from_obj(
@@ -3430,7 +3429,6 @@ unsafe extern "C" fn spl_fixedarray_get_iterator(
     (*iterator).intern.funcs = &raw const spl_fixedarray_it_funcs as *const _;
     return &raw mut (*iterator).intern;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl_fixedarray(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -1,3 +1,8 @@
+use crate::ext_openssl_openssl::openssl_globals;
+use crate::ext_openssl_openssl_backend_common::php_openssl_backend_init_common;
+use crate::ext_openssl_openssl_backend_common::php_openssl_pkey_derive;
+use crate::ext_openssl_openssl_backend_common::php_openssl_add_bn_to_array;
+use crate::ext_openssl_openssl_backend_common::php_openssl_dh_pub_from_priv;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type ASN1_VALUE_st = php_zend_layout::Asn1ValueSt;
@@ -58,6 +63,12 @@ pub struct CMS_ContentInfo_st {
     _private: [u8; 0],
 }
 extern "C" {
+    fn php_openssl_store_errors();
+    fn php_openssl_pkey_object_init(
+        zv: *mut zval,
+        pkey: *mut EVP_PKEY,
+        is_private: bool,
+    );
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -152,12 +163,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn php_openssl_store_errors();
-    fn php_openssl_pkey_object_init(
-        zv: *mut zval,
-        pkey: *mut EVP_PKEY,
-        is_private: bool,
-    );
     fn ASN1_OBJECT_free(a: *mut ASN1_OBJECT);
     fn X509_REQ_free(a: *mut X509_REQ);
     fn X509_REQ_new_ex(
@@ -248,22 +253,6 @@ extern "C" {
         opts: uint64_t,
         settings: *const OPENSSL_INIT_SETTINGS,
     ) -> ::core::ffi::c_int;
-    fn php_openssl_pkey_derive(
-        key: *mut EVP_PKEY,
-        peer_key: *mut EVP_PKEY,
-        requested_key_size: size_t,
-    ) -> *mut zend_string;
-    fn php_openssl_backend_init_common();
-    fn php_openssl_add_bn_to_array(
-        ary: *mut zval,
-        bn: *const BIGNUM,
-        name: *const ::core::ffi::c_char,
-    );
-    fn php_openssl_dh_pub_from_priv(
-        priv_key: *mut BIGNUM,
-        g: *mut BIGNUM,
-        p: *mut BIGNUM,
-    ) -> *mut BIGNUM;
     fn CMS_ContentInfo_free(a: *mut CMS_ContentInfo);
     fn CMS_ContentInfo_new_ex(
         libctx: *mut OSSL_LIB_CTX,
@@ -282,7 +271,6 @@ extern "C" {
         bcont: *mut *mut BIO,
         ci: *mut *mut CMS_ContentInfo,
     ) -> *mut CMS_ContentInfo;
-    static mut openssl_globals: zend_openssl_globals;
     fn OSSL_PARAM_BLD_new() -> *mut OSSL_PARAM_BLD;
     fn OSSL_PARAM_BLD_to_param(bld: *mut OSSL_PARAM_BLD) -> *mut OSSL_PARAM;
     fn OSSL_PARAM_BLD_free(bld: *mut OSSL_PARAM_BLD);
@@ -878,7 +866,6 @@ pub const OSSL_KEYMGMT_SELECT_OTHER_PARAMETERS: ::core::ffi::c_int = 0x80
     as ::core::ffi::c_int;
 pub const OSSL_KEYMGMT_SELECT_ALL_PARAMETERS: ::core::ffi::c_int = OSSL_KEYMGMT_SELECT_DOMAIN_PARAMETERS
     | OSSL_KEYMGMT_SELECT_OTHER_PARAMETERS;
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_backend_init() {
     OPENSSL_init_ssl(
         OPENSSL_INIT_LOAD_CONFIG as uint64_t,
@@ -886,7 +873,6 @@ pub unsafe extern "C" fn php_openssl_backend_init() {
     );
     php_openssl_backend_init_common();
 }
-#[no_mangle]
 pub extern "C" fn php_openssl_backend_shutdown() {}
 pub const PHP_OPENSSL_DEFAULT_CONF_MFLAGS: ::core::ffi::c_int = CONF_MFLAGS_DEFAULT_SECTION
     | CONF_MFLAGS_IGNORE_MISSING_FILE | CONF_MFLAGS_IGNORE_RETURN_CODES;
@@ -920,7 +906,6 @@ pub unsafe extern "C" fn php_openssl_backend_destroy_libctx(
         free((*ctx).propq as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_new_from_name(
     mut name: *const ::core::ffi::c_char,
     mut id: ::core::ffi::c_int,
@@ -931,7 +916,6 @@ pub unsafe extern "C" fn php_openssl_pkey_new_from_name(
         openssl_globals.ctx.propq,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_new_from_pkey(
     mut pkey: *mut EVP_PKEY,
 ) -> *mut EVP_PKEY_CTX {
@@ -941,7 +925,6 @@ pub unsafe extern "C" fn php_openssl_pkey_new_from_pkey(
         openssl_globals.ctx.propq,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
     mut data: *mut zval,
 ) -> *mut EVP_PKEY {
@@ -1162,7 +1145,6 @@ pub unsafe extern "C" fn php_openssl_pkey_init_rsa(
     BN_free(iqmp);
     return pkey;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
     mut data: *mut zval,
     mut is_private: *mut bool,
@@ -1313,7 +1295,6 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dsa(
     BN_free(pub_key);
     return pkey;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_init_dh(
     mut data: *mut zval,
     mut is_private: *mut bool,
@@ -1488,7 +1469,6 @@ pub unsafe extern "C" fn php_openssl_pkey_init_dh(
     BN_free(pub_key);
     return pkey;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_init_ec(
     mut data: *mut zval,
     mut is_private: *mut bool,
@@ -2097,7 +2077,6 @@ pub unsafe extern "C" fn php_openssl_pkey_init_ec(
     BN_free(y);
     return pkey;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_object_curve_25519_448(
     mut return_value: *mut zval,
     mut name: *const ::core::ffi::c_char,
@@ -2331,7 +2310,6 @@ unsafe fn php_openssl_copy_curve_25519_448_params(
         b"pub_key\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pkey_get_details(
     mut return_value: *mut zval,
     mut pkey: *mut EVP_PKEY,
@@ -2628,7 +2606,6 @@ pub unsafe extern "C" fn php_openssl_pkey_get_details(
     }
     return ktype;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_dh_compute_key(
     mut pkey: *mut EVP_PKEY,
     mut pub_str: *mut ::core::ffi::c_char,
@@ -2655,7 +2632,6 @@ pub unsafe extern "C" fn php_openssl_dh_compute_key(
     EVP_PKEY_free(peer_key);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_evp_md_by_name(
     mut name: *const ::core::ffi::c_char,
 ) -> *const EVP_MD {
@@ -2679,7 +2655,6 @@ static php_openssl_digest_names: php_zend_helpers::SyncStatic<[*const ::core::ff
     b"SHA512\0" as *const u8 as *const ::core::ffi::c_char,
     b"RIPEMD160\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_evp_md_from_algo(
     mut algo: zend_long,
 ) -> *const EVP_MD {
@@ -2698,7 +2673,6 @@ pub unsafe extern "C" fn php_openssl_get_evp_md_from_algo(
     }
     return php_openssl_get_evp_md_by_name(name);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_release_evp_md(mut md: *const EVP_MD) {
     if php_zend_type_core::ptr_is_present(md.is_null()) {
         EVP_MD_free(md as *mut EVP_MD);
@@ -2714,7 +2688,6 @@ static php_openssl_cipher_names: php_zend_helpers::SyncStatic<[*const ::core::ff
     b"AES-192-CBC\0" as *const u8 as *const ::core::ffi::c_char,
     b"AES-256-CBC\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_evp_cipher_by_name(
     mut name: *const ::core::ffi::c_char,
 ) -> *const EVP_CIPHER {
@@ -2725,7 +2698,6 @@ pub unsafe extern "C" fn php_openssl_get_evp_cipher_by_name(
     }
     return EVP_CIPHER_fetch(openssl_globals.ctx.libctx, name, openssl_globals.ctx.propq);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_evp_cipher_from_algo(
     mut algo: zend_long,
 ) -> *const EVP_CIPHER {
@@ -2744,7 +2716,6 @@ pub unsafe extern "C" fn php_openssl_get_evp_cipher_from_algo(
     }
     return php_openssl_get_evp_cipher_by_name(name);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_release_evp_cipher(mut cipher: *const EVP_CIPHER) {
     if php_zend_type_core::ptr_is_present(cipher.is_null()) {
         EVP_CIPHER_free(cipher as *mut EVP_CIPHER);
@@ -2785,7 +2756,6 @@ unsafe extern "C" fn php_openssl_compare_func(
 ) -> ::core::ffi::c_int {
     return string_compare_function(&raw mut (*a).val, &raw mut (*b).val);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_cipher_methods(
     mut return_value: *mut zval,
     mut aliases: bool,
@@ -2833,7 +2803,6 @@ pub unsafe extern "C" fn php_openssl_nconf_new() -> *mut CONF {
         ::core::ptr::null_mut::<CONF_METHOD>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pem_read_asn1_bio_x509(
     mut in_0: *mut BIO,
 ) -> *mut X509 {
@@ -2867,7 +2836,6 @@ pub unsafe extern "C" fn php_openssl_pem_read_asn1_bio_x509(
     }
     return x;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pem_read_bio_x509(mut in_0: *mut BIO) -> *mut X509 {
     let mut x: *mut X509 = X509_new_ex(
         openssl_globals.ctx.libctx,
@@ -2882,7 +2850,6 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_x509(mut in_0: *mut BIO) -> *m
     }
     return x;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pem_read_bio_x509_req(
     mut in_0: *mut BIO,
 ) -> *mut X509_REQ {
@@ -2912,7 +2879,6 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_x509_info(
         openssl_globals.ctx.propq,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pem_read_bio_public_key(
     mut in_0: *mut BIO,
 ) -> *mut EVP_PKEY {
@@ -2925,7 +2891,6 @@ pub unsafe extern "C" fn php_openssl_pem_read_bio_public_key(
         openssl_globals.ctx.propq,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_pem_read_bio_private_key(
     mut in_0: *mut BIO,
     mut cb: Option<pem_password_cb>,

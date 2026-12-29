@@ -1,4 +1,6 @@
 extern "C" {
+    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
+    static mut mysqlnd_globals: zend_mysqlnd_globals;
 
 
 
@@ -157,8 +159,6 @@ extern "C" {
         activate: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut mysqlnd_global_stats: *mut MYSQLND_STATS;
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
-    static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_csprng::php_random_int;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 
@@ -18,12 +19,6 @@ extern "C" {
     fn php_random_bytes(
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
-        should_throw: bool,
-    ) -> zend_result;
-    fn php_random_int(
-        min: zend_long,
-        max: zend_long,
-        result: *mut zend_long,
         should_throw: bool,
     ) -> zend_result;
 }
@@ -218,7 +213,6 @@ unsafe extern "C" fn range(
     php_random_int_throw(min, max, &raw mut result);
     return result;
 }
-#[no_mangle]
 pub static php_random_algo_secure: php_random_algo = {
     _php_random_algo {
         state_size: 0 as size_t,

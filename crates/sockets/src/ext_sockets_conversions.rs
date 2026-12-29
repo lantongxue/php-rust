@@ -1,9 +1,19 @@
+use crate::ext_sockets_sockaddr_conv::php_set_inet_addr;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn php_set_inet6_addr(
+        sin6: *mut sockaddr_in6,
+        string: *mut zend_string,
+        php_sock: *mut php_socket,
+    ) -> ::core::ffi::c_int;
+    fn get_ancillary_reg_entry(
+        cmsg_level: ::core::ffi::c_int,
+        msg_type: ::core::ffi::c_int,
+    ) -> *mut ancillary_reg_entry;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -194,20 +204,6 @@ extern "C" {
         socket: PHP_SOCKET,
         retsock: *mut php_socket,
     ) -> bool;
-    fn php_set_inet6_addr(
-        sin6: *mut sockaddr_in6,
-        string: *mut zend_string,
-        php_sock: *mut php_socket,
-    ) -> ::core::ffi::c_int;
-    fn php_set_inet_addr(
-        sin: *mut sockaddr_in,
-        string: *mut zend_string,
-        php_sock: *mut php_socket,
-    ) -> ::core::ffi::c_int;
-    fn get_ancillary_reg_entry(
-        cmsg_level: ::core::ffi::c_int,
-        msg_type: ::core::ffi::c_int,
-    ) -> *mut ancillary_reg_entry;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn inet_ntop(
@@ -910,7 +906,6 @@ pub unsafe extern "C" fn err_msg_dispose(mut err: *mut err_s) {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn allocations_dispose(mut allocations: *mut *mut zend_llist) {
     zend_llist_destroy(*allocations);
     _efree(*allocations as *mut ::core::ffi::c_void);

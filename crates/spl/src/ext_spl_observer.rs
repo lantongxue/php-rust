@@ -11,6 +11,10 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
+use crate::ext_spl_functions::spl_set_private_debug_info_property;
+use crate::ext_spl_iterators::spl_ce_SeekableIterator;
+use crate::ext_spl_php_spl::php_spl_object_hash;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -288,19 +292,9 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn php_spl_object_hash(obj: *mut zend_object) -> *mut zend_string;
-    static mut spl_ce_SeekableIterator: *mut zend_class_entry;
     static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    static mut spl_ce_OutOfBoundsException: *mut zend_class_entry;
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
-    fn spl_set_private_debug_info_property(
-        ce: *const zend_class_entry,
-        property: *const ::core::ffi::c_char,
-        property_len: size_t,
-        debug_info: *mut HashTable,
-        value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -918,16 +912,12 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_function_attribute;
 
-#[no_mangle]
 pub static mut spl_ce_SplObserver: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplSubject: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplObjectStorage: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_MultipleIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut spl_handler_SplObjectStorage: zend_object_handlers = _zend_object_handlers {
@@ -3836,7 +3826,6 @@ pub unsafe extern "C" fn zim_MultipleIterator_key(
     }
     spl_multiple_iterator_get_all(intern, SPL_MULTIPLE_ITERATOR_GET_ALL_KEY, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl_observer(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_sodium_sodium_pwhash::zm_startup_sodium_password_hash;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -635,10 +636,6 @@ extern "C" {
         passwd: *const ::core::ffi::c_char,
         passwdlen: ::core::ffi::c_ulonglong,
     ) -> ::core::ffi::c_int;
-    fn zm_startup_sodium_password_hash(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

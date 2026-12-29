@@ -1,3 +1,10 @@
+use crate::ext_phar_phar::phar_split_fname;
+use crate::ext_phar_phar::phar_flush;
+use crate::ext_phar_phar::phar_request_initialize;
+use crate::ext_phar_stream::phar_parse_url;
+use crate::ext_phar_util::phar_get_archive;
+use crate::ext_phar_util::phar_get_entry_info_dir;
+use crate::ext_phar_util::phar_add_virtual_dirs;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -192,48 +199,6 @@ extern "C" {
         renumber: bool,
     );
     static mut phar_globals: zend_phar_globals;
-    fn phar_request_initialize();
-    fn phar_get_archive(
-        archive: *mut *mut phar_archive_data,
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_add_virtual_dirs(
-        phar: *mut phar_archive_data,
-        filename: *mut ::core::ffi::c_char,
-        filename_len: size_t,
-    );
-    fn phar_get_entry_info_dir(
-        phar: *mut phar_archive_data,
-        path: *mut ::core::ffi::c_char,
-        path_len: size_t,
-        dir: ::core::ffi::c_char,
-        error: *mut *mut ::core::ffi::c_char,
-        security: ::core::ffi::c_int,
-    ) -> *mut phar_entry_info;
-    fn phar_flush(
-        archive: *mut phar_archive_data,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phar_split_fname(
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-        arch: *mut *mut ::core::ffi::c_char,
-        arch_len: *mut size_t,
-        entry: *mut *mut ::core::ffi::c_char,
-        entry_len: *mut size_t,
-        executable: ::core::ffi::c_int,
-        for_create: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn phar_parse_url(
-        wrapper: *mut php_stream_wrapper,
-        filename: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_url;
     fn php_url_free(theurl: *mut php_url);
 }
 pub type size_t = usize;
@@ -1061,7 +1026,6 @@ unsafe fn phar_make_dirstream(
         )
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_wrapper_open_dir(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
@@ -1239,7 +1203,6 @@ pub unsafe extern "C" fn phar_wrapper_open_dir(
     php_url_free(resource);
     return ::core::ptr::null_mut::<php_stream>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_wrapper_mkdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url_from: *const ::core::ffi::c_char,
@@ -1545,7 +1508,6 @@ pub unsafe extern "C" fn phar_wrapper_mkdir(
     );
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_wrapper_rmdir(
     mut wrapper: *mut php_stream_wrapper,
     mut url: *const ::core::ffi::c_char,

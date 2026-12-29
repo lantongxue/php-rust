@@ -562,7 +562,6 @@ pub unsafe extern "C" fn soap_xmlParseFile(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn soap_xmlParseMemory(
     mut buf: *const ::core::ffi::c_void,
     mut buf_size: size_t,
@@ -589,7 +588,6 @@ pub unsafe extern "C" fn node_find_ns(mut node: xmlNodePtr) -> xmlNsPtr {
         )
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn attr_is_equal_ex(
     mut node: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
@@ -643,7 +641,6 @@ pub unsafe extern "C" fn node_is_equal_ex(
     }
     return FALSE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn node_is_equal_ex_one_of(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
@@ -671,7 +668,6 @@ pub unsafe extern "C" fn node_is_equal_ex_one_of(
     }
     return FALSE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_attribute_any_ns(
     mut node: xmlAttrPtr,
     mut name: *const ::core::ffi::c_char,
@@ -715,7 +711,6 @@ pub unsafe extern "C" fn get_node_ex(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_node_with_attribute_ex(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,
@@ -748,7 +743,6 @@ pub unsafe extern "C" fn get_node_with_attribute_ex(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_node_with_attribute_recursive_ex(
     mut node: xmlNodePtr,
     mut name: *const ::core::ffi::c_char,

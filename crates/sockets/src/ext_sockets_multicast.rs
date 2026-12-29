@@ -1,6 +1,9 @@
+use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
+use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -56,14 +59,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __len: socklen_t,
     ) -> *const ::core::ffi::c_char;
-    static mut sockets_globals: zend_sockets_globals;
-    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn php_set_inet46_addr(
-        ss: *mut php_sockaddr_storage,
-        ss_len: *mut socklen_t,
-        string: *mut zend_string,
-        php_sock: *mut php_socket,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -331,7 +326,6 @@ pub const IP_MULTICAST_LOOP: ::core::ffi::c_int = 34;
 pub const IPV6_MULTICAST_IF: ::core::ffi::c_int = 17;
 pub const IPV6_MULTICAST_HOPS: ::core::ffi::c_int = 18;
 pub const IPV6_MULTICAST_LOOP: ::core::ffi::c_int = 19;
-#[no_mangle]
 pub unsafe extern "C" fn php_string_to_if_index(
     mut val: *const ::core::ffi::c_char,
     mut out: *mut ::core::ffi::c_uint,
@@ -684,7 +678,6 @@ unsafe fn php_do_mcast_opt(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_do_setsockopt_ip_mcast(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -784,7 +777,6 @@ pub unsafe extern "C" fn php_do_setsockopt_ip_mcast(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_do_setsockopt_ipv6_mcast(
     mut php_sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -1135,7 +1127,6 @@ pub unsafe extern "C" fn php_if_index_to_addr4(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_add4_to_if_index(
     mut addr: *mut in_addr,
     mut php_sock: *mut php_socket,

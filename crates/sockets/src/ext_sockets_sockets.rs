@@ -1,3 +1,14 @@
+use crate::ext_sockets_multicast::php_do_setsockopt_ip_mcast;
+use crate::ext_sockets_multicast::php_do_setsockopt_ipv6_mcast;
+use crate::ext_sockets_multicast::php_add4_to_if_index;
+use crate::ext_sockets_sendrecvmsg::zif_socket_sendmsg;
+use crate::ext_sockets_sendrecvmsg::zif_socket_recvmsg;
+use crate::ext_sockets_sendrecvmsg::zif_socket_cmsg_space;
+use crate::ext_sockets_sendrecvmsg::php_do_setsockopt_ipv6_rfc3542;
+use crate::ext_sockets_sendrecvmsg::php_do_getsockopt_ipv6_rfc3542;
+use crate::ext_sockets_sendrecvmsg::php_socket_sendrecvmsg_init;
+use crate::ext_sockets_sendrecvmsg::php_socket_sendrecvmsg_shutdown;
+use crate::ext_sockets_sockaddr_conv::php_set_inet_addr;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -13,6 +24,11 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
+    fn php_set_inet6_addr(
+        sin6: *mut sockaddr_in6,
+        string: *mut zend_string,
+        php_sock: *mut php_socket,
+    ) -> ::core::ffi::c_int;
     fn select(
         __nfds: ::core::ffi::c_int,
         __readfds: *mut fd_set,
@@ -412,59 +428,6 @@ extern "C" {
     ) -> *mut php_stream;
     fn php_network_gethostbyname(name: *const ::core::ffi::c_char) -> *mut hostent;
     fn php_set_sock_blocking(socketd: php_socket_t, block: bool) -> zend_result;
-    fn php_do_setsockopt_ip_mcast(
-        php_sock: *mut php_socket,
-        level: ::core::ffi::c_int,
-        optname: ::core::ffi::c_int,
-        arg4: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn php_do_setsockopt_ipv6_mcast(
-        php_sock: *mut php_socket,
-        level: ::core::ffi::c_int,
-        optname: ::core::ffi::c_int,
-        arg4: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn php_add4_to_if_index(
-        addr: *mut in_addr,
-        php_sock: *mut php_socket,
-        if_index: *mut ::core::ffi::c_uint,
-    ) -> zend_result;
-    fn php_set_inet6_addr(
-        sin6: *mut sockaddr_in6,
-        string: *mut zend_string,
-        php_sock: *mut php_socket,
-    ) -> ::core::ffi::c_int;
-    fn php_set_inet_addr(
-        sin: *mut sockaddr_in,
-        string: *mut zend_string,
-        php_sock: *mut php_socket,
-    ) -> ::core::ffi::c_int;
-    fn zif_socket_sendmsg(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_socket_recvmsg(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_socket_cmsg_space(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn php_socket_sendrecvmsg_init(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn php_socket_sendrecvmsg_shutdown(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    );
-    fn php_do_setsockopt_ipv6_rfc3542(
-        php_sock: *mut php_socket,
-        level: ::core::ffi::c_int,
-        optname: ::core::ffi::c_int,
-        arg4: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn php_do_getsockopt_ipv6_rfc3542(
-        php_sock: *mut php_socket,
-        level: ::core::ffi::c_int,
-        optname: ::core::ffi::c_int,
-        result: *mut zval,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1067,7 +1030,6 @@ pub const INET6_ADDRSTRLEN: ::core::ffi::c_int = 46 as ::core::ffi::c_int;
 pub const IP_MULTICAST_IF: zend_long = 32 as zend_long;
 pub const O_NONBLOCK: ::core::ffi::c_int = 0o4000 as ::core::ffi::c_int;
 pub const F_GETFL: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut sockets_globals: zend_sockets_globals = _zend_sockets_globals {
     last_error: 0,
     strerror_buf: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,

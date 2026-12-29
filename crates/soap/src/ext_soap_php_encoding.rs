@@ -1,6 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_php_xml::soap_xmlParseMemory;
+use crate::ext_soap_php_xml::get_attribute_any_ns;
+use crate::ext_soap_php_xml::get_node_with_attribute_recursive_ex;
+use crate::ext_soap_soap::soap_var_class_entry;
+use crate::ext_soap_soap::php_soap_defEncNs;
+use crate::ext_soap_soap::php_soap_defEncIndex;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -11,6 +17,37 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _tlinfo = php_zend_layout::TlinfoV2;
 pub type _ttinfo = php_zend_layout::TtinfoV2;
 extern "C" {
+    static mut soap_globals: zend_soap_globals;
+    fn parse_namespace(
+        inval: *const xmlChar,
+        value: *mut *const ::core::ffi::c_char,
+        namespace: *mut *mut ::core::ffi::c_char,
+    );
+    fn get_node_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlNodePtr;
+    fn get_encoder_from_prefix(
+        sdl: sdlPtr,
+        data: xmlNodePtr,
+        type_0: *const xmlChar,
+    ) -> encodePtr;
+    fn get_encoder_ex(
+        sdl: sdlPtr,
+        nscat: *const ::core::ffi::c_char,
+        len: size_t,
+    ) -> encodePtr;
+    fn get_encoder(
+        sdl: sdlPtr,
+        ns: *const ::core::ffi::c_char,
+        type_0: *const ::core::ffi::c_char,
+    ) -> encodePtr;
+    fn get_attribute_ex(
+        node: xmlAttrPtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlAttrPtr;
     fn strftime(
         __s: *mut ::core::ffi::c_char,
         __maxsize: size_t,
@@ -364,53 +401,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn xmlEncodeSpecialChars(doc: *const xmlDoc, input: *const xmlChar) -> *mut xmlChar;
     static mut xmlFree: xmlFreeFunc;
-    fn get_encoder_from_prefix(
-        sdl: sdlPtr,
-        data: xmlNodePtr,
-        type_0: *const xmlChar,
-    ) -> encodePtr;
-    fn get_encoder(
-        sdl: sdlPtr,
-        ns: *const ::core::ffi::c_char,
-        type_0: *const ::core::ffi::c_char,
-    ) -> encodePtr;
-    fn get_encoder_ex(
-        sdl: sdlPtr,
-        nscat: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> encodePtr;
-    static mut soap_globals: zend_soap_globals;
-    static mut soap_var_class_entry: *mut zend_class_entry;
-    static mut php_soap_defEncNs: HashTable;
-    static mut php_soap_defEncIndex: HashTable;
-    fn soap_xmlParseMemory(buf: *const ::core::ffi::c_void, size: size_t) -> xmlDocPtr;
-    fn get_attribute_any_ns(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn get_node_with_attribute_recursive_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        name_ns: *const ::core::ffi::c_char,
-        attribute: *const ::core::ffi::c_char,
-        value: *const ::core::ffi::c_char,
-        attr_ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn parse_namespace(
-        inval: *const xmlChar,
-        value: *mut *const ::core::ffi::c_char,
-        namespace: *mut *mut ::core::ffi::c_char,
-    );
     fn php_format_date_obj(
         format: *const ::core::ffi::c_char,
         format_len: size_t,
@@ -1082,7 +1072,6 @@ pub const SOAP_ENC_OBJECT: ::core::ffi::c_int = 301 as ::core::ffi::c_int;
 pub const SOAP_ENC_OBJECT_STRING: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"Struct\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const UNKNOWN_TYPE: ::core::ffi::c_int = 999998 as ::core::ffi::c_int;
 pub const END_KNOWN_TYPES: ::core::ffi::c_int = 999999 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut defaultEncoding: [encode; 74] = {
     [
         _encode {
@@ -2432,7 +2421,6 @@ pub static mut defaultEncoding: [encode; 74] = {
         },
     ]
 };
-#[no_mangle]
 pub static numDefaultEncodings: ::core::ffi::c_int = (::core::mem::size_of::<[encode; 74]>() as usize)
         .wrapping_div(::core::mem::size_of::<encode>() as usize) as ::core::ffi::c_int;
 pub unsafe extern "C" fn whiteSpace_replace(mut str: *mut xmlChar) {
@@ -2441,7 +2429,6 @@ pub unsafe extern "C" fn whiteSpace_replace(mut str: *mut xmlChar) {
         str, len,
     ));
 }
-#[no_mangle]
 pub unsafe extern "C" fn whiteSpace_collapse(mut str: *mut xmlChar) {
     let len = strlen(str as *const ::core::ffi::c_char);
     let new_len = crate::soap_core::whitespace_collapse(
@@ -10005,7 +9992,6 @@ unsafe fn xmlSearchNsPrefixByHref(
     }
     return ::core::ptr::null_mut::<xmlNs>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn encode_add_ns(
     mut node: xmlNodePtr,
     mut ns: *const ::core::ffi::c_char,
@@ -10118,7 +10104,6 @@ unsafe fn set_xsi_type(
         type_0,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn encode_reset_ns() {
     soap_globals.cur_uniq_ns = 0 as ::core::ffi::c_int;
     soap_globals.cur_uniq_ref = 0 as ::core::ffi::c_int;
@@ -10205,7 +10190,6 @@ pub unsafe extern "C" fn encode_reset_ns() {
         false,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn encode_finish() {
     soap_globals.cur_uniq_ns = 0 as ::core::ffi::c_int;
     soap_globals.cur_uniq_ref = 0 as ::core::ffi::c_int;
@@ -10456,7 +10440,6 @@ unsafe fn delete_mapping(mut data: *mut ::core::ffi::c_void) {
     zval_ptr_dtor(&raw mut (*map).to_zval);
     _efree(map as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_encoder(mut zv: *mut zval) {
     let mut t: encodePtr = (*zv).value.ptr as encodePtr;
     if php_zend_type_core::ptr_is_present((*t).details.ns.is_null()) {
@@ -10476,7 +10459,6 @@ pub unsafe extern "C" fn delete_encoder(mut zv: *mut zval) {
     }
     _efree(t as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_encoder_persistent(mut zv: *mut zval) {
     let mut t: encodePtr = (*zv).value.ptr as encodePtr;
     if php_zend_type_core::ptr_is_present((*t).details.ns.is_null()) {

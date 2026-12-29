@@ -1,3 +1,9 @@
+use crate::ext_openssl_openssl::php_openssl_certificate_ce;
+use crate::ext_openssl_openssl::php_openssl_check_path_ex;
+use crate::ext_openssl_openssl::php_openssl_get_stream_from_ssl_handle;
+use crate::ext_openssl_openssl::php_openssl_get_ssl_stream_data_index;
+use crate::ext_openssl_openssl_backend_common::php_openssl_x509_fingerprint;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_pem_read_bio_x509;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -309,16 +315,6 @@ extern "C" {
     fn php_uri_free(internal_uri: *mut php_uri_internal);
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn php_openssl_check_path_ex(
-        file_path: *const ::core::ffi::c_char,
-        file_path_len: size_t,
-        real_path: *mut ::core::ffi::c_char,
-        arg_num: uint32_t,
-        contains_file_protocol: bool,
-        is_from_array: bool,
-        option_name: *const ::core::ffi::c_char,
-    ) -> bool;
-    static mut php_openssl_certificate_ce: *mut zend_class_entry;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
     fn OPENSSL_sk_value(
         _: *const OPENSSL_STACK,
@@ -547,14 +543,6 @@ extern "C" {
         s: *const SSL,
         type_0: ::core::ffi::c_int,
     ) -> *const ::core::ffi::c_char;
-    fn php_openssl_get_stream_from_ssl_handle(ssl: *const SSL) -> *mut php_stream;
-    fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int;
-    fn php_openssl_pem_read_bio_x509(in_0: *mut BIO) -> *mut X509;
-    fn php_openssl_x509_fingerprint(
-        peer: *mut X509,
-        method: *const ::core::ffi::c_char,
-        raw: bool,
-    ) -> *mut zend_string;
     fn inet_pton(
         __af: ::core::ffi::c_int,
         __cp: *const ::core::ffi::c_char,
@@ -5590,7 +5578,6 @@ unsafe fn php_openssl_get_url_name(
     zval_ptr_dtor(&raw mut host_zv);
     return url_name;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_ssl_socket_factory(
     mut proto: *const ::core::ffi::c_char,
     mut protolen: size_t,

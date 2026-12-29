@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_random::php_random_range64;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 
@@ -18,7 +19,6 @@ extern "C" {
     fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn nextafter(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn php_random_range64(engine: php_random_algo_with_state, umax: uint64_t) -> uint64_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -211,7 +211,6 @@ unsafe fn ceilint(
 ) -> uint64_t {
     return crate::random_core::ceilint(a, b, g);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_gammasection_closed_open(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
@@ -244,7 +243,6 @@ pub unsafe extern "C" fn php_random_gammasection_closed_open(
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_gammasection_closed_closed(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
@@ -274,7 +272,6 @@ pub unsafe extern "C" fn php_random_gammasection_closed_closed(
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_gammasection_open_closed(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,
@@ -304,7 +301,6 @@ pub unsafe extern "C" fn php_random_gammasection_open_closed(
         return 4.0f64 * (min * 0.25f64 + k_hi_0 * g) + k_lo_0 * g;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_gammasection_open_open(
     mut engine: php_random_algo_with_state,
     mut min: ::core::ffi::c_double,

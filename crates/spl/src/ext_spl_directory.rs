@@ -11,6 +11,10 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_LogicException;
+use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
+use crate::ext_spl_functions::spl_set_private_debug_info_property;
+use crate::ext_spl_iterators::spl_ce_SeekableIterator;
 pub struct _IO_wide_data { _private: [u8; 0] }
 pub struct _IO_codecvt { _private: [u8; 0] }
 pub struct _IO_marker { _private: [u8; 0] }
@@ -377,18 +381,8 @@ extern "C" {
         arg2: *mut zval,
     ) -> *mut zval;
     static mut spl_ce_RecursiveIterator: *mut zend_class_entry;
-    static mut spl_ce_SeekableIterator: *mut zend_class_entry;
-    static mut spl_ce_LogicException: *mut zend_class_entry;
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    static mut spl_ce_OutOfBoundsException: *mut zend_class_entry;
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
-    fn spl_set_private_debug_info_property(
-        ce: *const zend_class_entry,
-        property: *const ::core::ffi::c_char,
-        property_len: size_t,
-        debug_info: *mut HashTable,
-        value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1034,22 +1028,17 @@ static mut spl_filesystem_object_check_handlers: zend_object_handlers = _zend_ob
 #[no_mangle]
 pub static mut spl_ce_SplFileInfo: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_DirectoryIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_FilesystemIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[no_mangle]
 pub static mut spl_ce_RecursiveDirectoryIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_GlobIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplFileObject: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplTempFileObject: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
@@ -6319,7 +6308,6 @@ pub unsafe extern "C" fn zim_SplFileObject___toString(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl_directory(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

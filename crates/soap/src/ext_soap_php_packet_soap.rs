@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_php_xml::soap_xmlParseMemory;
+use crate::ext_soap_php_xml::attr_is_equal_ex;
+use crate::ext_soap_soap::soap_lang_en;
+use crate::ext_soap_soap::add_soap_fault;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -8,6 +12,23 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn node_is_equal_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn master_to_zval(ret: *mut zval, encode: encodePtr, data: xmlNodePtr) -> *mut zval;
+    fn get_node_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlNodePtr;
+    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
+    fn get_attribute_ex(
+        node: xmlAttrPtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlAttrPtr;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -90,38 +111,6 @@ extern "C" {
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn xmlGetIntSubset(doc: *const xmlDoc) -> xmlDtdPtr;
     fn xmlFreeDoc(cur: xmlDocPtr);
-    static mut soap_lang_en: *mut zend_string;
-    fn add_soap_fault(
-        obj: *mut zval,
-        fault_code: *mut ::core::ffi::c_char,
-        fault_string: *mut ::core::ffi::c_char,
-        fault_actor: *mut ::core::ffi::c_char,
-        fault_detail: *mut zval,
-        lang: *mut zend_string,
-    );
-    fn soap_xmlParseMemory(buf: *const ::core::ffi::c_void, size: size_t) -> xmlDocPtr;
-    fn attr_is_equal_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn node_is_equal_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn master_to_zval(ret: *mut zval, encode: encodePtr, data: xmlNodePtr) -> *mut zval;
-    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -576,7 +565,6 @@ unsafe fn master_to_zval_with_doc_cleanup(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn parse_packet_soap(
     mut this_ptr: *mut zval,
     mut buffer: *mut ::core::ffi::c_char,

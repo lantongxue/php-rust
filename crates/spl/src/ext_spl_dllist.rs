@@ -11,6 +11,8 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_OutOfRangeException;
+use crate::ext_spl_functions::spl_set_private_debug_info_property;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct php_unserialize_data { _private: [u8; 0] }
@@ -194,16 +196,8 @@ extern "C" {
     fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    static mut spl_ce_OutOfRangeException: *mut zend_class_entry;
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
-    fn spl_set_private_debug_info_property(
-        ce: *const zend_class_entry,
-        property: *const ::core::ffi::c_char,
-        property_len: size_t,
-        debug_info: *mut HashTable,
-        value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -637,13 +631,10 @@ static mut spl_handler_SplDoublyLinkedList: zend_object_handlers = _zend_object_
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut spl_ce_SplDoublyLinkedList: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplQueue: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplStack: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
@@ -2657,7 +2648,6 @@ unsafe extern "C" fn spl_dllist_get_iterator(
     }
     return &raw mut (*iterator).intern;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl_dllist(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

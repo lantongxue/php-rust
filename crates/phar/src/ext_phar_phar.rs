@@ -1,3 +1,28 @@
+use crate::ext_phar_func_interceptors::phar_release_functions;
+use crate::ext_phar_func_interceptors::phar_intercept_functions_init;
+use crate::ext_phar_func_interceptors::phar_intercept_functions_shutdown;
+use crate::ext_phar_func_interceptors::phar_save_orig_functions;
+use crate::ext_phar_func_interceptors::phar_restore_orig_functions;
+use crate::ext_phar_phar_object::phar_object_init;
+use crate::ext_phar_stream::php_stream_phar_wrapper;
+use crate::ext_phar_tar::phar_is_tar;
+use crate::ext_phar_tar::phar_open_or_create_tar;
+use crate::ext_phar_tar::phar_parse_tarfile;
+use crate::ext_phar_tar::phar_tar_flush;
+use crate::ext_phar_util::phar_get_efp;
+use crate::ext_phar_util::phar_seek_efp;
+use crate::ext_phar_util::phar_find_in_include_path;
+use crate::ext_phar_util::phar_open_archive_fp;
+use crate::ext_phar_util::phar_open_jit;
+use crate::ext_phar_util::phar_free_alias;
+use crate::ext_phar_util::phar_get_archive;
+use crate::ext_phar_util::phar_compress_filter;
+use crate::ext_phar_util::phar_verify_signature;
+use crate::ext_phar_util::phar_create_signature;
+use crate::ext_phar_util::phar_add_virtual_dirs;
+use crate::ext_phar_zip::phar_parse_zipfile;
+use crate::ext_phar_zip::phar_open_or_create_zip;
+use crate::ext_phar_zip::phar_zip_flush;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -334,130 +359,7 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn phar_object_init();
-    fn phar_free_alias(
-        phar: *mut phar_archive_data,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-    ) -> zend_result;
-    fn phar_get_archive(
-        archive: *mut *mut phar_archive_data,
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_verify_signature(
-        fp: *mut php_stream,
-        end_of_phar: size_t,
-        sig_type: uint32_t,
-        sig: *mut ::core::ffi::c_char,
-        sig_len: size_t,
-        fname: *mut ::core::ffi::c_char,
-        signature: *mut *mut ::core::ffi::c_char,
-        signature_len: *mut size_t,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_create_signature(
-        phar: *mut phar_archive_data,
-        fp: *mut php_stream,
-        signature: *mut *mut ::core::ffi::c_char,
-        signature_length: *mut size_t,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_compress_filter(
-        entry: *mut phar_entry_info,
-        return_unknown: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn phar_add_virtual_dirs(
-        phar: *mut phar_archive_data,
-        filename: *mut ::core::ffi::c_char,
-        filename_len: size_t,
-    );
-    fn phar_find_in_include_path(
-        file: *mut zend_string,
-        pphar: *mut *mut phar_archive_data,
-    ) -> *mut zend_string;
-    fn phar_open_jit(
-        phar: *mut phar_archive_data,
-        entry: *mut phar_entry_info,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> *mut phar_entry_info;
-    fn phar_seek_efp(
-        entry: *mut phar_entry_info,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-        position: zend_off_t,
-        follow_links: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn phar_get_efp(
-        entry: *mut phar_entry_info,
-        follow_links: ::core::ffi::c_int,
-    ) -> *mut php_stream;
-    fn phar_open_archive_fp(phar: *mut phar_archive_data) -> zend_result;
-    fn phar_is_tar(
-        buf: *mut ::core::ffi::c_char,
-        fname: *mut ::core::ffi::c_char,
-    ) -> bool;
-    fn phar_parse_tarfile(
-        fp: *mut php_stream,
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        pphar: *mut *mut phar_archive_data,
-        compression: uint32_t,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_open_or_create_tar(
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        is_data: ::core::ffi::c_int,
-        options: uint32_t,
-        pphar: *mut *mut phar_archive_data,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_tar_flush(
-        phar: *mut phar_archive_data,
-        user_stub: *mut zend_string,
-        is_default_stub: bool,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phar_parse_zipfile(
-        fp: *mut php_stream,
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        pphar: *mut *mut phar_archive_data,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phar_open_or_create_zip(
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        is_data: ::core::ffi::c_int,
-        options: uint32_t,
-        pphar: *mut *mut phar_archive_data,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phar_zip_flush(
-        archive: *mut phar_archive_data,
-        user_stub: *mut zend_string,
-        is_default_stub: bool,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    static php_stream_phar_wrapper: php_stream_wrapper;
     static mut sapi_module: sapi_module_struct;
-    fn phar_release_functions();
-    fn phar_intercept_functions_init();
-    fn phar_intercept_functions_shutdown();
-    fn phar_save_orig_functions();
-    fn phar_restore_orig_functions();
     fn php_crc32_stream_bulk_update(
         crc: *mut uint32_t,
         fp: *mut php_stream,
@@ -1201,7 +1103,6 @@ pub unsafe extern "C" fn phar_ini_modify_handler(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static mut cached_phars: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -1226,7 +1127,6 @@ pub static mut cached_phars: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub static mut cached_alias: HashTable = _zend_array {
     gc: _zend_refcounted_h {
         refcount: 0,
@@ -1408,7 +1308,6 @@ pub static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 4];
-#[no_mangle]
 pub unsafe extern "C" fn phar_destroy_phar_data(mut phar: *mut phar_archive_data) {
     if php_zend_type_core::ptr_is_present((*phar).alias.is_null()) && (*phar).alias != (*phar).fname {
         if (*phar).is_persistent() as ::core::ffi::c_int != 0 {
@@ -1593,7 +1492,6 @@ pub unsafe extern "C" fn phar_destroy_phar_data(mut phar: *mut phar_archive_data
         _efree(phar as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_archive_delref(mut phar: *mut phar_archive_data) -> bool {
     if (*phar).is_persistent() != 0 {
         return false;
@@ -1736,7 +1634,6 @@ pub unsafe extern "C" fn destroy_phar_manifest_entry_int(
         (*entry).tmp = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn destroy_phar_manifest_entry(mut zv: *mut zval) {
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
     destroy_phar_manifest_entry_int(entry);
@@ -1746,7 +1643,6 @@ pub unsafe extern "C" fn destroy_phar_manifest_entry(mut zv: *mut zval) {
         _efree(entry as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_fp_addref(
     mut phar: *mut phar_archive_data,
     mut fp: *mut php_stream,
@@ -1851,7 +1747,6 @@ pub unsafe extern "C" fn phar_fp_addref(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_fp_in_use(
     mut phar: *const phar_archive_data,
     mut fp: *const php_stream,
@@ -1887,7 +1782,6 @@ unsafe fn phar_entry_data_release_fp(mut idata: *mut phar_entry_data) {
         _php_stream_free(fp, PHP_STREAM_FREE_CLOSE);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_entry_delref(mut idata: *mut phar_entry_data) {
     if php_zend_type_core::ptr_is_present((*idata).internal_file.is_null())
         && (*(*idata).internal_file).is_persistent() == 0
@@ -1905,7 +1799,6 @@ pub unsafe extern "C" fn phar_entry_delref(mut idata: *mut phar_entry_data) {
     phar_archive_delref((*idata).phar);
     _efree(idata as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_entry_remove(
     mut idata: *mut phar_entry_data,
     mut error: *mut *mut ::core::ffi::c_char,
@@ -1999,7 +1892,6 @@ unsafe fn phar_open_parsed_phar(
         return FAILURE;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_metadata_tracker_try_ensure_has_serialized_data(
     mut tracker: *mut phar_metadata_tracker,
     mut persistent: bool,
@@ -2028,7 +1920,6 @@ pub unsafe extern "C" fn phar_metadata_tracker_try_ensure_has_serialized_data(
     }
     (*tracker).str_0 = metadata_str.s;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_metadata_tracker_unserialize_or_copy(
     mut tracker: *mut phar_metadata_tracker,
     mut metadata: *mut zval,
@@ -2075,7 +1966,6 @@ pub unsafe extern "C" fn phar_metadata_tracker_unserialize_or_copy(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_metadata_tracker_has_data(
     mut tracker: *const phar_metadata_tracker,
     mut persistent: bool,
@@ -2083,7 +1973,6 @@ pub unsafe extern "C" fn phar_metadata_tracker_has_data(
     return !(zval_get_type(&raw const (*tracker).val) as ::core::ffi::c_int == IS_UNDEF)
         || php_zend_type_core::ptr_is_present((*tracker).str_0.is_null());
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_metadata_tracker_free(
     mut tracker: *mut phar_metadata_tracker,
     mut persistent: bool,
@@ -2108,7 +1997,6 @@ pub unsafe extern "C" fn phar_metadata_tracker_free(
         zval_ptr_dtor(&raw mut zval_copy);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_metadata_tracker_copy(
     mut dest: *mut phar_metadata_tracker,
     mut source: *const phar_metadata_tracker,
@@ -2131,7 +2019,6 @@ pub unsafe extern "C" fn phar_metadata_tracker_copy(
             as *mut zend_string;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_metadata_tracker_clone(
     mut tracker: *mut phar_metadata_tracker,
 ) {
@@ -2146,7 +2033,6 @@ pub unsafe extern "C" fn phar_metadata_tracker_clone(
         ) as *mut zend_string;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_parse_metadata_lazy(
     mut buffer: *const ::core::ffi::c_char,
     mut tracker: *mut phar_metadata_tracker,
@@ -3892,7 +3778,6 @@ unsafe fn phar_parse_pharfile(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_open_or_create_filename(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -4091,7 +3976,6 @@ pub unsafe extern "C" fn phar_open_or_create_filename(
         error,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_create_or_parse_filename(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -4339,7 +4223,6 @@ pub unsafe extern "C" fn phar_create_or_parse_filename(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_open_from_filename(
     mut fname: *mut ::core::ffi::c_char,
     mut fname_len: size_t,
@@ -5085,7 +4968,6 @@ unsafe fn phar_check_str(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_detect_phar_fname_ext(
     mut filename: *const ::core::ffi::c_char,
     mut filename_len: size_t,
@@ -5375,7 +5257,6 @@ unsafe fn php_check_dots(
     }
     return false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_fix_filepath(
     mut path: *mut ::core::ffi::c_char,
     mut new_len: *mut size_t,
@@ -5769,7 +5650,6 @@ pub unsafe extern "C" fn phar_fix_filepath(
         newpath_len.wrapping_add(1 as size_t),
     ) as *mut ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_split_fname(
     mut filename: *const ::core::ffi::c_char,
     mut filename_len: size_t,
@@ -5831,7 +5711,6 @@ pub unsafe extern "C" fn phar_split_fname(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_open_executed_filename(
     mut alias: *mut ::core::ffi::c_char,
     mut alias_len: size_t,
@@ -5931,7 +5810,6 @@ pub unsafe extern "C" fn phar_open_executed_filename(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_postprocess_file(
     mut idata: *mut phar_entry_data,
     mut crc32: uint32_t,
@@ -6183,7 +6061,6 @@ unsafe extern "C" fn phar_flush_clean_deleted_apply(
         return ZEND_HASH_APPLY_KEEP
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_create_default_stub(
     mut index_php: *const ::core::ffi::c_char,
     mut web_index: *const ::core::ffi::c_char,
@@ -6233,7 +6110,6 @@ pub unsafe extern "C" fn phar_create_default_stub(
         web_len.wrapping_add(1 as size_t) as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_flush(
     mut phar: *mut phar_archive_data,
     mut error: *mut *mut ::core::ffi::c_char,
@@ -6245,7 +6121,6 @@ pub unsafe extern "C" fn phar_flush(
         error,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_flush_ex(
     mut phar: *mut phar_archive_data,
     mut user_stub: *mut zend_string,
@@ -8361,7 +8236,6 @@ pub unsafe extern "C" fn zm_shutdown_phar(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_request_initialize() {
     if !phar_globals.request_init {
         phar_globals.last_phar = ::core::ptr::null_mut::<phar_archive_data>();

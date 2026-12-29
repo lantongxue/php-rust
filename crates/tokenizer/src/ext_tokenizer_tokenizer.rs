@@ -1,3 +1,4 @@
+use crate::ext_tokenizer_tokenizer_data::get_token_type_name;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -186,7 +187,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn get_token_type_name(token_type: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_clear_exception();
     fn zend_save_lexical_state(lex_state: *mut zend_lex_state);
     fn zend_restore_lexical_state(lex_state: *mut zend_lex_state);

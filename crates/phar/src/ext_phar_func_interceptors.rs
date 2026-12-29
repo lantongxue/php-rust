@@ -1,3 +1,8 @@
+use crate::ext_phar_phar::cached_phars;
+use crate::ext_phar_phar::phar_fix_filepath;
+use crate::ext_phar_phar::phar_split_fname;
+use crate::ext_phar_util::phar_find_in_include_path;
+use crate::ext_phar_util::phar_get_archive;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -167,34 +172,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut phar_globals: zend_phar_globals;
-    fn phar_get_archive(
-        archive: *mut *mut phar_archive_data,
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_find_in_include_path(
-        file: *mut zend_string,
-        pphar: *mut *mut phar_archive_data,
-    ) -> *mut zend_string;
-    fn phar_fix_filepath(
-        path: *mut ::core::ffi::c_char,
-        new_len: *mut size_t,
-        use_cwd: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    static mut cached_phars: HashTable;
-    fn phar_split_fname(
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-        arch: *mut *mut ::core::ffi::c_char,
-        arch_len: *mut size_t,
-        entry: *mut *mut ::core::ffi::c_char,
-        entry_len: *mut size_t,
-        executable: ::core::ffi::c_int,
-        for_create: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;
@@ -2776,7 +2753,6 @@ pub unsafe extern "C" fn zif_phar_stat(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_intercept_functions() {
     if !phar_globals.request_init {
         phar_globals.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -2784,11 +2760,9 @@ pub unsafe extern "C" fn phar_intercept_functions() {
     }
     phar_globals.intercepted = true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_release_functions() {
     phar_globals.intercepted = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_intercept_functions_init() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     phar_globals.orig_fopen = None;
@@ -3101,7 +3075,6 @@ pub unsafe extern "C" fn phar_intercept_functions_init() {
     }
     phar_globals.intercepted = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_intercept_functions_shutdown() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if phar_globals.orig_fopen.is_some()
@@ -3438,7 +3411,6 @@ static mut phar_orig_functions: _phar_orig_functions = _phar_orig_functions {
     orig_readfile: None,
     orig_stat: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn phar_save_orig_functions() {
     phar_orig_functions.orig_fopen = phar_globals.orig_fopen;
     phar_orig_functions.orig_file_get_contents = phar_globals.orig_file_get_contents;
@@ -3463,7 +3435,6 @@ pub unsafe extern "C" fn phar_save_orig_functions() {
     phar_orig_functions.orig_readfile = phar_globals.orig_readfile;
     phar_orig_functions.orig_stat = phar_globals.orig_stat;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_restore_orig_functions() {
     phar_globals.orig_fopen = phar_orig_functions.orig_fopen;
     phar_globals.orig_file_get_contents = phar_orig_functions.orig_file_get_contents;

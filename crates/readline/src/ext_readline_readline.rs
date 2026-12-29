@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_readline_readline_cli::zm_startup_cli_readline;
+use crate::ext_readline_readline_cli::zm_shutdown_cli_readline;
+use crate::ext_readline_readline_cli::zm_info_cli_readline;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
@@ -128,15 +131,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn zm_startup_cli_readline(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_cli_readline(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_info_cli_readline(zend_module: *mut zend_module_entry);
     fn rl_callback_handler_install(
         _: *const ::core::ffi::c_char,
         _: Option<rl_vcpfunc_t>,
@@ -1174,7 +1168,6 @@ unsafe fn _readline_string_zval(
         (*ret).u1.type_info = IS_NULL as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_readline_completion_cb(
     mut text: *const ::core::ffi::c_char,
     mut start: ::core::ffi::c_int,

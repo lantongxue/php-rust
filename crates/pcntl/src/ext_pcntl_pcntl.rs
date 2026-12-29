@@ -6,6 +6,17 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
+    fn php_signal4(
+        signo: ::core::ffi::c_int,
+        func: Option<Sigfunc>,
+        restart: ::core::ffi::c_int,
+        mask_all: ::core::ffi::c_int,
+    ) -> Option<Sigfunc>;
+    fn php_signal(
+        signo: ::core::ffi::c_int,
+        func: Option<Sigfunc>,
+        restart: ::core::ffi::c_int,
+    ) -> Option<Sigfunc>;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -237,17 +248,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn php_signal(
-        signo: ::core::ffi::c_int,
-        func: Option<Sigfunc>,
-        restart: ::core::ffi::c_int,
-    ) -> Option<Sigfunc>;
-    fn php_signal4(
-        signo: ::core::ffi::c_int,
-        func: Option<Sigfunc>,
-        restart: ::core::ffi::c_int,
-        mask_all: ::core::ffi::c_int,
-    ) -> Option<Sigfunc>;
     fn php_add_tick_function(
         func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,

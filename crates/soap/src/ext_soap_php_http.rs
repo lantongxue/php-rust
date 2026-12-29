@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_soap::soap_url_class_entry;
+use crate::ext_soap_soap::soap_lang_en;
+use crate::ext_soap_soap::add_soap_fault;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -353,16 +356,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_struct_free(uri: *mut php_uri);
-    static mut soap_lang_en: *mut zend_string;
-    static mut soap_url_class_entry: *mut zend_class_entry;
-    fn add_soap_fault(
-        obj: *mut zval,
-        fault_code: *mut ::core::ffi::c_char,
-        fault_string: *mut ::core::ffi::c_char,
-        fault_actor: *mut ::core::ffi::c_char,
-        fault_detail: *mut zval,
-        lang: *mut zend_string,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -841,7 +834,6 @@ pub(crate) extern "C" fn soap_url_object_fetch(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn proxy_authentication(
     mut this_ptr: *mut zval,
     mut soap_headers: *mut smart_str,
@@ -887,7 +879,6 @@ pub unsafe extern "C" fn proxy_authentication(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn basic_authentication(
     mut this_ptr: *mut zval,
     mut soap_headers: *mut smart_str,
@@ -1084,7 +1075,6 @@ unsafe fn http_context_add_header(
         };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn http_context_headers(
     mut context: *mut php_stream_context,
     mut has_authorization: bool,
@@ -1427,7 +1417,6 @@ unsafe fn in_domain(
         )
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn make_http_soap_request(
     mut this_ptr: *mut zval,
     mut buf: *mut zend_string,

@@ -1,6 +1,9 @@
+use crate::ext_sockets_multicast::php_string_to_if_index;
+use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -40,17 +43,11 @@ extern "C" {
         __pai: *mut *mut addrinfo,
     ) -> ::core::ffi::c_int;
     fn freeaddrinfo(__ai: *mut addrinfo);
-    static mut sockets_globals: zend_sockets_globals;
-    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn inet_pton(
         __af: ::core::ffi::c_int,
         __cp: *const ::core::ffi::c_char,
         __buf: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn php_string_to_if_index(
-        val: *const ::core::ffi::c_char,
-        out: *mut ::core::ffi::c_uint,
-    ) -> zend_result;
     fn php_network_gethostbyname(name: *const ::core::ffi::c_char) -> *mut hostent;
 }
 pub type size_t = usize;
@@ -356,7 +353,6 @@ pub unsafe extern "C" fn php_set_inet6_addr(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_set_inet_addr(
     mut sin: *mut sockaddr_in,
     mut string: *mut zend_string,
@@ -414,7 +410,6 @@ pub unsafe extern "C" fn php_set_inet_addr(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_set_inet46_addr(
     mut ss: *mut php_sockaddr_storage,
     mut ss_len: *mut socklen_t,

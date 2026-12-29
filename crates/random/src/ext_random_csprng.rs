@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_random_random::random_ce_Random_RandomException;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -35,7 +36,6 @@ extern "C" {
         message: *const ::core::ffi::c_char,
         code: zend_long,
     ) -> *mut zend_object;
-    static mut random_ce_Random_RandomException: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -532,7 +532,6 @@ pub unsafe extern "C" fn php_random_bytes(
     }
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_int(
     mut min: zend_long,
     mut max: zend_long,
@@ -618,7 +617,6 @@ pub unsafe extern "C" fn php_random_int(
     *result = trial.wrapping_rem(umax).wrapping_add(min as zend_ulong) as zend_long;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_csprng_shutdown() {
     let mut fd: ::core::ffi::c_int = zend_atomic_int_exchange(
         &raw mut random_fd,

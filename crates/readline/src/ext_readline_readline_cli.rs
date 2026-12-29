@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_readline_readline::php_readline_completion_cb;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -233,11 +234,6 @@ extern "C" {
         exception: *mut zend_object,
         severity: ::core::ffi::c_int,
     ) -> zend_result;
-    fn php_readline_completion_cb(
-        text: *const ::core::ffi::c_char,
-        start: ::core::ffi::c_int,
-        end: ::core::ffi::c_int,
-    ) -> *mut *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1454,7 +1450,6 @@ unsafe extern "C" fn readline_shell_run() -> ::core::ffi::c_int {
     zend_string_release_ex(prompt as *mut zend_string, false);
     return executor_globals.exit_status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_cli_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1509,7 +1504,6 @@ pub unsafe extern "C" fn zm_startup_cli_readline(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_cli_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1539,7 +1533,6 @@ pub unsafe extern "C" fn zm_shutdown_cli_readline(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_cli_readline(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

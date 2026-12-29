@@ -1,6 +1,27 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_php_encoding::defaultEncoding;
+use crate::ext_soap_php_encoding::numDefaultEncodings;
+use crate::ext_soap_php_encoding::delete_encoder;
+use crate::ext_soap_php_encoding::delete_encoder_persistent;
+use crate::ext_soap_php_http::proxy_authentication;
+use crate::ext_soap_php_http::basic_authentication;
+use crate::ext_soap_php_http::http_context_headers;
+use crate::ext_soap_php_schema::schema_location_construct_uri;
+use crate::ext_soap_php_schema::delete_model;
+use crate::ext_soap_php_schema::delete_model_persistent;
+use crate::ext_soap_php_schema::delete_type;
+use crate::ext_soap_php_schema::delete_type_persistent;
+use crate::ext_soap_php_schema::delete_extra_attribute;
+use crate::ext_soap_php_schema::delete_extra_attribute_persistent;
+use crate::ext_soap_php_schema::delete_attribute;
+use crate::ext_soap_php_schema::delete_attribute_persistent;
+use crate::ext_soap_php_schema::delete_restriction_var_char;
+use crate::ext_soap_php_schema::delete_restriction_var_char_persistent;
+use crate::ext_soap_php_xml::get_node_with_attribute_ex;
+use crate::ext_soap_soap::soap_class_entry;
+use crate::ext_soap_soap::php_soap_defEnc;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -9,6 +30,41 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
+    static mut soap_globals: zend_soap_globals;
+    fn sdl_guess_convert_zval(
+        ret: *mut zval,
+        enc: encodeTypePtr,
+        data: xmlNodePtr,
+    ) -> *mut zval;
+    fn sdl_guess_convert_xml(
+        enc: encodeTypePtr,
+        data: *mut zval,
+        style: ::core::ffi::c_int,
+        parent: xmlNodePtr,
+    ) -> xmlNodePtr;
+    fn schema_pass2(ctx: *mut sdlCtx);
+    fn parse_namespace(
+        inval: *const xmlChar,
+        value: *mut *const ::core::ffi::c_char,
+        namespace: *mut *mut ::core::ffi::c_char,
+    );
+    fn node_is_equal_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> ::core::ffi::c_int;
+    fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
+    fn get_node_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlNodePtr;
+    fn get_attribute_ex(
+        node: xmlAttrPtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlAttrPtr;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -253,81 +309,6 @@ extern "C" {
     ) -> xmlNsPtr;
     fn xmlGetLastError() -> xmlErrorPtr;
     static mut xmlFree: xmlFreeFunc;
-    static mut soap_globals: zend_soap_globals;
-    static mut soap_class_entry: *mut zend_class_entry;
-    static mut php_soap_defEnc: HashTable;
-    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
-    fn node_is_equal_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn get_node_with_attribute_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        name_ns: *const ::core::ffi::c_char,
-        attribute: *const ::core::ffi::c_char,
-        value: *const ::core::ffi::c_char,
-        attr_ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn parse_namespace(
-        inval: *const xmlChar,
-        value: *mut *const ::core::ffi::c_char,
-        namespace: *mut *mut ::core::ffi::c_char,
-    );
-    fn sdl_guess_convert_xml(
-        enc: encodeTypePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
-    fn sdl_guess_convert_zval(
-        ret: *mut zval,
-        enc: encodeTypePtr,
-        data: xmlNodePtr,
-    ) -> *mut zval;
-    fn delete_encoder(zv: *mut zval);
-    fn delete_encoder_persistent(zv: *mut zval);
-    static mut defaultEncoding: [encode; 0];
-    static mut numDefaultEncodings: ::core::ffi::c_int;
-    fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
-    fn schema_pass2(ctx: *mut sdlCtx);
-    fn schema_location_construct_uri(attribute: *const xmlAttr) -> *mut xmlChar;
-    fn delete_model(zv: *mut zval);
-    fn delete_model_persistent(zv: *mut zval);
-    fn delete_type(zv: *mut zval);
-    fn delete_type_persistent(zv: *mut zval);
-    fn delete_extra_attribute(zv: *mut zval);
-    fn delete_extra_attribute_persistent(zv: *mut zval);
-    fn delete_attribute(zv: *mut zval);
-    fn delete_attribute_persistent(zv: *mut zval);
-    fn delete_restriction_var_char(zv: *mut zval);
-    fn delete_restriction_var_char_persistent(zv: *mut zval);
-    fn proxy_authentication(
-        this_ptr: *mut zval,
-        soap_headers: *mut smart_str,
-    ) -> ::core::ffi::c_int;
-    fn basic_authentication(
-        this_ptr: *mut zval,
-        soap_headers: *mut smart_str,
-    ) -> ::core::ffi::c_int;
-    fn http_context_headers(
-        context: *mut php_stream_context,
-        has_authorization: bool,
-        has_proxy_authorization: bool,
-        has_cookies: bool,
-        soap_headers: *mut smart_str,
-    );
     fn php_libxml_switch_context(context: *const zval, oldcontext: *mut zval);
     fn php_open_temporary_fd_ex(
         dir: *const ::core::ffi::c_char,
@@ -14498,7 +14479,6 @@ unsafe extern "C" fn delete_psdl(mut zv: *mut zval) {
     delete_psdl_int((*zv).value.ptr as *mut sdl_cache_bucket);
     free((*zv).value.ptr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_sdl(
     mut this_ptr: *mut zval,
     mut uri: *mut ::core::ffi::c_char,
@@ -15428,7 +15408,6 @@ pub unsafe extern "C" fn delete_sdl_impl(mut handle: *mut ::core::ffi::c_void) {
     }
     _efree(tmp as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_sdl(mut handle: *mut sdl) {
     if !(*handle).is_persistent {
         delete_sdl_impl(handle as *mut ::core::ffi::c_void);

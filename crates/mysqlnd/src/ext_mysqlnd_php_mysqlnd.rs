@@ -1,4 +1,8 @@
+use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_library_end;
+use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_apply_with_argument;
+use crate::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_get_api_list;
 extern "C" {
+    fn mysqlnd_library_init();
 
 
 
@@ -74,14 +78,7 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn mysqlnd_library_init();
-    fn mysqlnd_library_end();
-    fn mysqlnd_plugin_apply_with_argument(
-        apply_func: apply_func_arg_t,
-        argument: *mut ::core::ffi::c_void,
-    );
     fn mysqlnd_get_client_info() -> *const ::core::ffi::c_char;
-    fn mysqlnd_reverse_api_get_api_list() -> *mut HashTable;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

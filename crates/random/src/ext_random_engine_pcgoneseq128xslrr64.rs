@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_random::random_ce_Random_RandomException;
+use crate::ext_random_random::php_random_bin2hex_le;
+use crate::ext_random_random::php_random_hex2bin_le;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 
@@ -44,14 +47,11 @@ extern "C" {
         size: size_t,
         should_throw: bool,
     ) -> zend_result;
-    static mut random_ce_Random_RandomException: *mut zend_class_entry;
     fn php_random_range(
         engine: php_random_algo_with_state,
         min: zend_long,
         max: zend_long,
     ) -> zend_long;
-    fn php_random_bin2hex_le(ptr: *const ::core::ffi::c_void, len: size_t) -> *mut zend_string;
-    fn php_random_hex2bin_le(hexstr: *mut zend_string, dest: *mut ::core::ffi::c_void) -> bool;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -537,7 +537,6 @@ pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_advance(
         acc_plus,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -669,7 +668,6 @@ pub unsafe extern "C" fn zim_Random_Engine_PcgOneseq128XslRr64___construct(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_PcgOneseq128XslRr64_jump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

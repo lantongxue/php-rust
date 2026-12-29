@@ -1,3 +1,24 @@
+use crate::ext_phar_dirstream::phar_wrapper_open_dir;
+use crate::ext_phar_dirstream::phar_wrapper_mkdir;
+use crate::ext_phar_dirstream::phar_wrapper_rmdir;
+use crate::ext_phar_phar::phar_fp_addref;
+use crate::ext_phar_phar::phar_entry_delref;
+use crate::ext_phar_phar::phar_entry_remove;
+use crate::ext_phar_phar::phar_metadata_tracker_free;
+use crate::ext_phar_phar::phar_open_or_create_filename;
+use crate::ext_phar_phar::phar_open_from_filename;
+use crate::ext_phar_phar::phar_split_fname;
+use crate::ext_phar_phar::phar_postprocess_file;
+use crate::ext_phar_phar::phar_flush;
+use crate::ext_phar_phar::phar_request_initialize;
+use crate::ext_phar_util::phar_get_link_source;
+use crate::ext_phar_util::phar_mount_entry;
+use crate::ext_phar_util::phar_get_entry_data;
+use crate::ext_phar_util::phar_get_or_create_entry_data;
+use crate::ext_phar_util::phar_open_archive_fp;
+use crate::ext_phar_util::phar_copy_entry_fp;
+use crate::ext_phar_util::phar_get_archive;
+use crate::ext_phar_util::phar_copy_on_write;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -157,119 +178,7 @@ extern "C" {
     ) -> *mut zval;
     fn zend_hash_rehash(ht: *mut HashTable);
     static mut phar_globals: zend_phar_globals;
-    fn phar_request_initialize();
-    fn phar_postprocess_file(
-        idata: *mut phar_entry_data,
-        crc32: uint32_t,
-        error: *mut *mut ::core::ffi::c_char,
-        process_zip: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn phar_open_from_filename(
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        options: uint32_t,
-        pphar: *mut *mut phar_archive_data,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_open_or_create_filename(
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        is_data: bool,
-        options: uint32_t,
-        pphar: *mut *mut phar_archive_data,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_get_archive(
-        archive: *mut *mut phar_archive_data,
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        alias: *mut ::core::ffi::c_char,
-        alias_len: size_t,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_mount_entry(
-        phar: *mut phar_archive_data,
-        filename: *mut ::core::ffi::c_char,
-        filename_len: size_t,
-        path: *mut ::core::ffi::c_char,
-        path_len: size_t,
-    ) -> zend_result;
-    fn phar_metadata_tracker_free(val: *mut phar_metadata_tracker, persistent: bool);
-    fn phar_copy_entry_fp(
-        source: *mut phar_entry_info,
-        dest: *mut phar_entry_info,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
-    fn phar_get_link_source(entry: *mut phar_entry_info) -> *mut phar_entry_info;
-    fn phar_open_archive_fp(phar: *mut phar_archive_data) -> zend_result;
-    fn phar_copy_on_write(pphar: *mut *mut phar_archive_data) -> zend_result;
-    fn phar_entry_delref(idata: *mut phar_entry_data);
-    fn phar_fp_addref(phar: *mut phar_archive_data, fp: *mut php_stream);
-    fn phar_get_or_create_entry_data(
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        path: *mut ::core::ffi::c_char,
-        path_len: size_t,
-        mode: *const ::core::ffi::c_char,
-        allow_dir: ::core::ffi::c_char,
-        error: *mut *mut ::core::ffi::c_char,
-        security: ::core::ffi::c_int,
-    ) -> *mut phar_entry_data;
-    fn phar_get_entry_data(
-        ret: *mut *mut phar_entry_data,
-        fname: *mut ::core::ffi::c_char,
-        fname_len: size_t,
-        path: *mut ::core::ffi::c_char,
-        path_len: size_t,
-        mode: *const ::core::ffi::c_char,
-        allow_dir: ::core::ffi::c_char,
-        error: *mut *mut ::core::ffi::c_char,
-        security: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn phar_flush(
-        archive: *mut phar_archive_data,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn phar_split_fname(
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-        arch: *mut *mut ::core::ffi::c_char,
-        arch_len: *mut size_t,
-        entry: *mut *mut ::core::ffi::c_char,
-        entry_len: *mut size_t,
-        executable: ::core::ffi::c_int,
-        for_create: ::core::ffi::c_int,
-    ) -> zend_result;
     fn php_url_free(theurl: *mut php_url);
-    fn phar_entry_remove(
-        idata: *mut phar_entry_data,
-        error: *mut *mut ::core::ffi::c_char,
-    );
-    fn phar_wrapper_mkdir(
-        wrapper: *mut php_stream_wrapper,
-        url_from: *const ::core::ffi::c_char,
-        mode: ::core::ffi::c_int,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
-    fn phar_wrapper_rmdir(
-        wrapper: *mut php_stream_wrapper,
-        url: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
-    fn phar_wrapper_open_dir(
-        wrapper: *mut php_stream_wrapper,
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -651,7 +560,6 @@ static phar_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = 
         stream_metadata: None,
     }
 });
-#[no_mangle]
 pub static php_stream_phar_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
         wops: &raw const phar_stream_wops as *const _,
@@ -659,7 +567,6 @@ pub static php_stream_phar_wrapper: php_zend_helpers::SyncStatic<php_stream_wrap
         is_url: 0 as ::core::ffi::c_int,
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn phar_parse_url(
     mut wrapper: *mut php_stream_wrapper,
     mut filename: *const ::core::ffi::c_char,

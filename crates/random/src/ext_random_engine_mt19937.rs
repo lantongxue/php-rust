@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_random_random::random_ce_Random_RandomException;
+use crate::ext_random_random::php_random_bin2hex_le;
+use crate::ext_random_random::php_random_hex2bin_le;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -93,14 +96,11 @@ extern "C" {
         should_throw: bool,
     ) -> zend_result;
     fn php_random_generate_fallback_seed() -> uint64_t;
-    static mut random_ce_Random_RandomException: *mut zend_class_entry;
     fn php_random_range(
         engine: php_random_algo_with_state,
         min: zend_long,
         max: zend_long,
     ) -> zend_long;
-    fn php_random_bin2hex_le(ptr: *const ::core::ffi::c_void, len: size_t) -> *mut zend_string;
-    fn php_random_hex2bin_le(hexstr: *mut zend_string, dest: *mut ::core::ffi::c_void) -> bool;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,
@@ -526,7 +526,6 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
     (*state).count = 0 as uint32_t;
 }
 #[inline]
-#[no_mangle]
 pub unsafe extern "C" fn php_random_mt19937_seed32(
     mut state: *mut php_random_status_state_mt19937,
     mut seed: uint32_t,
@@ -669,7 +668,6 @@ unsafe extern "C" fn unserialize(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub static php_random_algo_mt19937: php_random_algo = {
     _php_random_algo {
         state_size: ::core::mem::size_of::<php_random_status_state_mt19937>() as size_t,
@@ -688,7 +686,6 @@ pub static php_random_algo_mt19937: php_random_algo = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_random_mt19937_seed_default(
     mut state: *mut php_random_status_state_mt19937,
 ) {
@@ -703,7 +700,6 @@ pub unsafe extern "C" fn php_random_mt19937_seed_default(
     }
     php_random_mt19937_seed32(state, seed);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_Mt19937___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -853,7 +849,6 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___construct(
     }
     php_random_mt19937_seed32(state, seed as uint32_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_Mt19937_generate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -893,7 +888,6 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937_generate(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_Mt19937___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -960,7 +954,6 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___serialize(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1091,7 +1084,6 @@ pub unsafe extern "C" fn zim_Random_Engine_Mt19937___unserialize(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Random_Engine_Mt19937___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -606,7 +606,6 @@ static sodium_algo_argon2id: php_zend_helpers::SyncStatic<php_password_algo> = p
         valid: None,
     }
 });
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_sodium_password_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

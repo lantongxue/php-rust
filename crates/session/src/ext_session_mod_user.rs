@@ -1,3 +1,4 @@
+use crate::ext_session_session::php_session_validate_sid;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
@@ -76,10 +77,6 @@ extern "C" {
     fn php_session_create_id(
         mod_data: *mut *mut ::core::ffi::c_void,
     ) -> *mut zend_string;
-    fn php_session_validate_sid(
-        mod_data: *mut *mut ::core::ffi::c_void,
-        key: *mut zend_string,
-    ) -> zend_result;
     static mut ps_globals: zend_ps_globals;
 }
 pub type __uint128_t = u128;
@@ -341,7 +338,6 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_copy;
 
-#[no_mangle]
 pub static ps_mod_user: php_zend_helpers::SyncStatic<ps_module> = php_zend_helpers::SyncStatic({
     ps_module_struct {
         s_name: b"user\0" as *const u8 as *const ::core::ffi::c_char,

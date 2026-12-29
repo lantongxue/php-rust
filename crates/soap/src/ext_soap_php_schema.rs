@@ -1,10 +1,49 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_soap_php_encoding::whiteSpace_collapse;
+use crate::ext_soap_php_encoding::delete_encoder;
+use crate::ext_soap_php_xml::attr_is_equal_ex;
+use crate::ext_soap_php_xml::node_is_equal_ex_one_of;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
+    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
+    fn sdl_set_uri_credentials(ctx: *mut sdlCtx, uri: *mut ::core::ffi::c_char);
+    fn sdl_restore_uri_credentials(ctx: *mut sdlCtx);
+    fn sdl_guess_convert_zval(
+        ret: *mut zval,
+        enc: encodeTypePtr,
+        data: xmlNodePtr,
+    ) -> *mut zval;
+    fn sdl_guess_convert_xml(
+        enc: encodeTypePtr,
+        data: *mut zval,
+        style: ::core::ffi::c_int,
+        parent: xmlNodePtr,
+    ) -> xmlNodePtr;
+    fn parse_namespace(
+        inval: *const xmlChar,
+        value: *mut *const ::core::ffi::c_char,
+        namespace: *mut *mut ::core::ffi::c_char,
+    );
+    fn get_node_ex(
+        node: xmlNodePtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlNodePtr;
+    fn get_encoder(
+        sdl: sdlPtr,
+        ns: *const ::core::ffi::c_char,
+        type_0: *const ::core::ffi::c_char,
+    ) -> encodePtr;
+    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
+    fn get_attribute_ex(
+        node: xmlAttrPtr,
+        name: *const ::core::ffi::c_char,
+        ns: *const ::core::ffi::c_char,
+    ) -> xmlAttrPtr;
     fn strtol(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -177,53 +216,6 @@ extern "C" {
     ) -> xmlAttrPtr;
     fn xmlNodeGetBase(doc: *const xmlDoc, cur: *const xmlNode) -> *mut xmlChar;
     static mut xmlFree: xmlFreeFunc;
-    fn get_encoder(
-        sdl: sdlPtr,
-        ns: *const ::core::ffi::c_char,
-        type_0: *const ::core::ffi::c_char,
-    ) -> encodePtr;
-    fn sdl_set_uri_credentials(ctx: *mut sdlCtx, uri: *mut ::core::ffi::c_char);
-    fn sdl_restore_uri_credentials(ctx: *mut sdlCtx);
-    fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
-    fn attr_is_equal_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn node_is_equal_ex_one_of(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        namespaces: *const *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn parse_namespace(
-        inval: *const xmlChar,
-        value: *mut *const ::core::ffi::c_char,
-        namespace: *mut *mut ::core::ffi::c_char,
-    );
-    fn whiteSpace_collapse(str: *mut xmlChar);
-    fn sdl_guess_convert_xml(
-        enc: encodeTypePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
-    fn sdl_guess_convert_zval(
-        ret: *mut zval,
-        enc: encodeTypePtr,
-        data: xmlNodePtr,
-    ) -> *mut zval;
-    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
-    fn delete_encoder(zv: *mut zval);
     fn xmlBuildURI(URI: *const xmlChar, base: *const xmlChar) -> *mut xmlChar;
 }
 pub type size_t = usize;
@@ -1044,7 +1036,6 @@ unsafe fn schema_load_file(
         load_schema(ctx, schema);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn schema_location_construct_uri(
     mut attribute: *const xmlAttr,
 ) -> *mut xmlChar {
@@ -11246,7 +11237,6 @@ pub unsafe extern "C" fn schema_pass2(mut ctx: *mut sdlCtx) {
     }
     zend_hash_destroy(&raw mut (*ctx).fixupInProgress);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_model(mut zv: *mut zval) {
     let mut tmp: sdlContentModelPtr = (*zv).value.ptr as sdlContentModelPtr;
     match (*tmp).kind as ::core::ffi::c_uint {
@@ -11274,11 +11264,9 @@ unsafe fn delete_model_persistent_int(mut tmp: sdlContentModelPtr) {
     }
     free(tmp as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_model_persistent(mut zv: *mut zval) {
     delete_model_persistent_int((*zv).value.ptr as sdlContentModelPtr);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_type(mut zv: *mut zval) {
     let mut type_0: sdlTypePtr = (*zv).value.ptr as sdlTypePtr;
     if php_zend_type_core::ptr_is_present((*type_0).name.is_null()) {
@@ -11331,7 +11319,6 @@ pub unsafe extern "C" fn delete_type(mut zv: *mut zval) {
     }
     _efree(type_0 as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_type_persistent(mut zv: *mut zval) {
     let mut type_0: sdlTypePtr = (*zv).value.ptr as sdlTypePtr;
     if php_zend_type_core::ptr_is_present((*type_0).name.is_null()) {
@@ -11377,7 +11364,6 @@ pub unsafe extern "C" fn delete_type_persistent(mut zv: *mut zval) {
     }
     free(type_0 as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_extra_attribute(mut zv: *mut zval) {
     let mut attr: sdlExtraAttributePtr = (*zv).value.ptr as sdlExtraAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).ns.is_null()) {
@@ -11388,7 +11374,6 @@ pub unsafe extern "C" fn delete_extra_attribute(mut zv: *mut zval) {
     }
     _efree(attr as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_extra_attribute_persistent(mut zv: *mut zval) {
     let mut attr: sdlExtraAttributePtr = (*zv).value.ptr as sdlExtraAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).ns.is_null()) {
@@ -11399,7 +11384,6 @@ pub unsafe extern "C" fn delete_extra_attribute_persistent(mut zv: *mut zval) {
     }
     free(attr as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_attribute(mut zv: *mut zval) {
     let mut attr: sdlAttributePtr = (*zv).value.ptr as sdlAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).def.is_null()) {
@@ -11423,7 +11407,6 @@ pub unsafe extern "C" fn delete_attribute(mut zv: *mut zval) {
     }
     _efree(attr as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_attribute_persistent(mut zv: *mut zval) {
     let mut attr: sdlAttributePtr = (*zv).value.ptr as sdlAttributePtr;
     if php_zend_type_core::ptr_is_present((*attr).def.is_null()) {
@@ -11469,7 +11452,6 @@ pub unsafe extern "C" fn delete_restriction_var_char_int(
         _efree(ptr as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_restriction_var_char(mut zv: *mut zval) {
     delete_restriction_var_char_int((*zv).value.ptr as sdlRestrictionCharPtr);
 }
@@ -11483,7 +11465,6 @@ pub unsafe extern "C" fn delete_restriction_var_char_persistent_int(
         free(ptr as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn delete_restriction_var_char_persistent(mut zv: *mut zval) {
     delete_restriction_var_char_persistent_int((*zv).value.ptr as sdlRestrictionCharPtr);
 }

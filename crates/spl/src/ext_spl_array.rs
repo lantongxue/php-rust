@@ -11,6 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
+use crate::ext_spl_functions::spl_set_private_debug_info_property;
+use crate::ext_spl_iterators::spl_ce_SeekableIterator;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -327,17 +330,8 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     static mut spl_ce_RecursiveIterator: *mut zend_class_entry;
-    static mut spl_ce_SeekableIterator: *mut zend_class_entry;
     static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_OutOfBoundsException: *mut zend_class_entry;
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
-    fn spl_set_private_debug_info_property(
-        ce: *const zend_class_entry,
-        property: *const ::core::ffi::c_char,
-        property_len: size_t,
-        debug_info: *mut HashTable,
-        value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -898,10 +892,8 @@ pub(crate) unsafe extern "C" fn zend_call_method_with_2_params(
         arg2,
     );
 }
-#[no_mangle]
 pub static mut spl_ce_ArrayIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_RecursiveArrayIterator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut spl_handler_ArrayObject: zend_object_handlers = _zend_object_handlers {
@@ -932,7 +924,6 @@ static mut spl_handler_ArrayObject: zend_object_handlers = _zend_object_handlers
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut spl_ce_ArrayObject: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
@@ -1946,7 +1937,6 @@ pub unsafe extern "C" fn zim_ArrayObject_offsetSet(
         value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn spl_array_iterator_append(
     mut object: *mut zval,
     mut append_value: *mut zval,
@@ -4075,7 +4065,6 @@ pub unsafe extern "C" fn zim_ArrayIterator_current(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn spl_array_iterator_key(
     mut object: *mut zval,
     mut return_value: *mut zval,
@@ -4282,7 +4271,6 @@ pub unsafe extern "C" fn zim_RecursiveArrayIterator_getChildren(
         &raw mut flags,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

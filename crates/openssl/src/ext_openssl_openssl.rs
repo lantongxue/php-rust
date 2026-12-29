@@ -1,3 +1,43 @@
+use crate::ext_openssl_openssl_backend_common::php_openssl_add_assoc_name_entry;
+use crate::ext_openssl_openssl_backend_common::php_openssl_add_assoc_asn1_string;
+use crate::ext_openssl_openssl_backend_common::php_openssl_asn1_time_to_time_t;
+use crate::ext_openssl_openssl_backend_common::php_openssl_spki_cleanup;
+use crate::ext_openssl_openssl_backend_common::php_openssl_get_conf_filename;
+use crate::ext_openssl_openssl_backend_common::php_openssl_set_cert_locations;
+use crate::ext_openssl_openssl_backend_common::php_openssl_x509_from_param;
+use crate::ext_openssl_openssl_backend_common::php_openssl_x509_from_zval;
+use crate::ext_openssl_openssl_backend_common::php_openssl_x509_fingerprint;
+use crate::ext_openssl_openssl_backend_common::php_openssl_load_all_certs_from_file;
+use crate::ext_openssl_openssl_backend_common::php_openssl_check_cert;
+use crate::ext_openssl_openssl_backend_common::php_openssl_setup_verify;
+use crate::ext_openssl_openssl_backend_common::php_openssl_sk_X509_free;
+use crate::ext_openssl_openssl_backend_common::php_openssl_array_to_X509_sk;
+use crate::ext_openssl_openssl_backend_common::php_openssl_csr_from_param;
+use crate::ext_openssl_openssl_backend_common::php_openssl_extract_public_key;
+use crate::ext_openssl_openssl_backend_common::php_openssl_pkey_derive;
+use crate::ext_openssl_openssl_backend_common::php_openssl_get_md_methods;
+use crate::ext_openssl_openssl_backend_common::php_openssl_encrypt;
+use crate::ext_openssl_openssl_backend_common::php_openssl_decrypt;
+use crate::ext_openssl_openssl_backend_common::php_openssl_cipher_iv_length;
+use crate::ext_openssl_openssl_backend_common::php_openssl_cipher_key_length;
+use crate::ext_openssl_openssl_backend_common::php_openssl_random_pseudo_bytes;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_backend_init;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_backend_shutdown;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_pkey_init_rsa;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_pkey_init_dsa;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_pkey_init_dh;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_pkey_init_ec;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_pkey_object_curve_25519_448;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_pkey_get_details;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_dh_compute_key;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_get_evp_md_by_name;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_get_evp_md_from_algo;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_release_evp_md;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_get_evp_cipher_by_name;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_get_evp_cipher_from_algo;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_release_evp_cipher;
+use crate::ext_openssl_openssl_backend_v3::php_openssl_get_cipher_methods;
+use crate::ext_openssl_xp_ssl::php_openssl_ssl_socket_factory;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
@@ -82,6 +122,44 @@ pub struct ASN1_ITEM_st {
 pub type bignum_st = php_zend_layout::BignumSt;
 pub type ssl_st = php_zend_layout::SslSt;
 extern "C" {
+    fn php_openssl_smime_read_cms(
+        bio: *mut BIO,
+        bcont: *mut *mut BIO,
+    ) -> *mut CMS_ContentInfo;
+    fn php_openssl_pkey_from_zval(
+        val: *mut zval,
+        public_key: ::core::ffi::c_int,
+        passphrase: *mut ::core::ffi::c_char,
+        passphrase_len: size_t,
+        arg_num: uint32_t,
+    ) -> *mut EVP_PKEY;
+    fn php_openssl_pem_read_bio_pkcs7(in_0: *mut BIO) -> *mut PKCS7;
+    fn php_openssl_pem_read_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
+    fn php_openssl_parse_config(
+        req: *mut php_x509_request,
+        optional_args: *mut zval,
+    ) -> ::core::ffi::c_int;
+    fn php_openssl_generate_private_key(req: *mut php_x509_request) -> *mut EVP_PKEY;
+    fn php_openssl_dispose_config(req: *mut php_x509_request);
+    fn php_openssl_d2i_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
+    fn php_openssl_csr_make(
+        req: *mut php_x509_request,
+        csr: *mut X509_REQ,
+        dn: *mut zval,
+        attribs: *mut zval,
+    ) -> zend_result;
+    fn php_openssl_bio_new_file(
+        filename: *const ::core::ffi::c_char,
+        filename_len: size_t,
+        arg_num: uint32_t,
+        mode: *const ::core::ffi::c_char,
+    ) -> *mut BIO;
+    fn php_openssl_backend_init_libctx(ctx: *mut php_openssl_libctx);
+    fn php_openssl_backend_destroy_libctx(ctx: *mut php_openssl_libctx);
+    fn openssl_x509v3_subjectAltName(
+        bio: *mut BIO,
+        extension: *mut PHP_OPENSSL_X509_EXTENSION,
+    ) -> ::core::ffi::c_int;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -852,141 +930,6 @@ extern "C" {
     ) -> *mut PKCS12;
     fn i2d_PKCS12_bio(bp: *mut BIO, p12: *const PKCS12) -> ::core::ffi::c_int;
     fn d2i_PKCS12_bio(bp: *mut BIO, p12: *mut *mut PKCS12) -> *mut PKCS12;
-    fn php_openssl_add_assoc_name_entry(
-        val: *mut zval,
-        key: *mut ::core::ffi::c_char,
-        name: *const X509_NAME,
-        shortname: ::core::ffi::c_int,
-    );
-    fn php_openssl_add_assoc_asn1_string(
-        val: *mut zval,
-        key: *mut ::core::ffi::c_char,
-        str: *const ASN1_STRING,
-    );
-    fn php_openssl_asn1_time_to_time_t(timestr: *mut ASN1_UTCTIME) -> time_t;
-    fn php_openssl_spki_cleanup(
-        src: *const ::core::ffi::c_char,
-        dest: *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn php_openssl_x509_from_param(
-        cert_obj: *mut zend_object,
-        cert_str: *mut zend_string,
-        arg_num: uint32_t,
-    ) -> *mut X509;
-    fn php_openssl_x509_from_zval(
-        val: *mut zval,
-        free_cert: *mut bool,
-        arg_num: uint32_t,
-        is_from_array: bool,
-        option_name: *const ::core::ffi::c_char,
-    ) -> *mut X509;
-    fn php_openssl_csr_from_param(
-        csr_obj: *mut zend_object,
-        csr_str: *mut zend_string,
-        arg_num: uint32_t,
-    ) -> *mut X509_REQ;
-    fn php_openssl_pkey_from_zval(
-        val: *mut zval,
-        public_key: ::core::ffi::c_int,
-        passphrase: *mut ::core::ffi::c_char,
-        passphrase_len: size_t,
-        arg_num: uint32_t,
-    ) -> *mut EVP_PKEY;
-    fn php_openssl_setup_verify(calist: *mut zval, arg_num: uint32_t) -> *mut X509_STORE;
-    fn php_openssl_load_all_certs_from_file(
-        cert_file: *mut ::core::ffi::c_char,
-        cert_file_len: size_t,
-        arg_num: uint32_t,
-    ) -> *mut stack_st_X509;
-    fn php_openssl_generate_private_key(req: *mut php_x509_request) -> *mut EVP_PKEY;
-    fn php_openssl_pkey_derive(
-        key: *mut EVP_PKEY,
-        peer_key: *mut EVP_PKEY,
-        requested_key_size: size_t,
-    ) -> *mut zend_string;
-    fn php_openssl_pem_read_bio_pkcs7(in_0: *mut BIO) -> *mut PKCS7;
-    fn php_openssl_pem_read_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
-    fn php_openssl_d2i_bio_cms(in_0: *mut BIO) -> *mut CMS_ContentInfo;
-    fn php_openssl_smime_read_cms(
-        bio: *mut BIO,
-        bcont: *mut *mut BIO,
-    ) -> *mut CMS_ContentInfo;
-    fn php_openssl_get_evp_cipher_from_algo(algo: zend_long) -> *const EVP_CIPHER;
-    fn php_openssl_parse_config(
-        req: *mut php_x509_request,
-        optional_args: *mut zval,
-    ) -> ::core::ffi::c_int;
-    fn php_openssl_dispose_config(req: *mut php_x509_request);
-    fn php_openssl_get_evp_md_by_name(name: *const ::core::ffi::c_char) -> *const EVP_MD;
-    fn php_openssl_get_evp_md_from_algo(algo: zend_long) -> *const EVP_MD;
-    fn php_openssl_release_evp_md(md: *const EVP_MD);
-    fn php_openssl_get_evp_cipher_by_name(
-        name: *const ::core::ffi::c_char,
-    ) -> *const EVP_CIPHER;
-    fn php_openssl_release_evp_cipher(cipher: *const EVP_CIPHER);
-    fn php_openssl_backend_init();
-    fn php_openssl_backend_shutdown();
-    fn php_openssl_backend_init_libctx(ctx: *mut php_openssl_libctx);
-    fn php_openssl_backend_destroy_libctx(ctx: *mut php_openssl_libctx);
-    fn php_openssl_get_conf_filename() -> *const ::core::ffi::c_char;
-    fn php_openssl_set_cert_locations(return_value: *mut zval);
-    fn php_openssl_x509_fingerprint(
-        peer: *mut X509,
-        method: *const ::core::ffi::c_char,
-        raw: bool,
-    ) -> *mut zend_string;
-    fn openssl_x509v3_subjectAltName(
-        bio: *mut BIO,
-        extension: *mut PHP_OPENSSL_X509_EXTENSION,
-    ) -> ::core::ffi::c_int;
-    fn php_openssl_check_cert(
-        ctx: *mut X509_STORE,
-        x: *mut X509,
-        untrustedchain: *mut stack_st_X509,
-        purpose: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_openssl_sk_X509_free(sk: *mut stack_st_X509);
-    fn php_openssl_array_to_X509_sk(
-        zcerts: *mut zval,
-        arg_num: uint32_t,
-        option_name: *const ::core::ffi::c_char,
-    ) -> *mut stack_st_X509;
-    fn php_openssl_csr_make(
-        req: *mut php_x509_request,
-        csr: *mut X509_REQ,
-        dn: *mut zval,
-        attribs: *mut zval,
-    ) -> zend_result;
-    fn php_openssl_extract_public_key(priv_key: *mut EVP_PKEY) -> *mut EVP_PKEY;
-    fn php_openssl_pkey_init_rsa(data: *mut zval) -> *mut EVP_PKEY;
-    fn php_openssl_pkey_init_dsa(
-        data: *mut zval,
-        is_private: *mut bool,
-    ) -> *mut EVP_PKEY;
-    fn php_openssl_pkey_init_dh(data: *mut zval, is_private: *mut bool) -> *mut EVP_PKEY;
-    fn php_openssl_pkey_init_ec(data: *mut zval, is_private: *mut bool) -> *mut EVP_PKEY;
-    fn php_openssl_pkey_object_curve_25519_448(
-        return_value: *mut zval,
-        name: *const ::core::ffi::c_char,
-        data: *mut zval,
-    );
-    fn php_openssl_pkey_get_details(
-        return_value: *mut zval,
-        pkey: *mut EVP_PKEY,
-    ) -> zend_long;
-    fn php_openssl_dh_compute_key(
-        pkey: *mut EVP_PKEY,
-        pub_str: *mut ::core::ffi::c_char,
-        pub_len: size_t,
-    ) -> *mut zend_string;
-    fn php_openssl_bio_new_file(
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-        arg_num: uint32_t,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut BIO;
-    fn php_openssl_get_md_methods(return_value: *mut zval, aliases: bool);
-    fn php_openssl_get_cipher_methods(return_value: *mut zval, aliases: bool);
     fn CMS_ContentInfo_free(a: *mut CMS_ContentInfo);
     fn CMS_get0_type(cms: *const CMS_ContentInfo) -> *const ASN1_OBJECT;
     fn PEM_write_bio_CMS(out: *mut BIO, x: *const CMS_ContentInfo) -> ::core::ffi::c_int;
@@ -1059,50 +1002,6 @@ extern "C" {
         a: *const ASN1_OBJECT,
         no_name: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_openssl_ssl_socket_factory(
-        _: *const ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-        _: ::core::ffi::c_int,
-        _: *mut timeval,
-        _: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn php_openssl_cipher_iv_length(method: *const ::core::ffi::c_char) -> zend_long;
-    fn php_openssl_cipher_key_length(method: *const ::core::ffi::c_char) -> zend_long;
-    fn php_openssl_random_pseudo_bytes(length: zend_long) -> *mut zend_string;
-    fn php_openssl_encrypt(
-        data: *const ::core::ffi::c_char,
-        data_len: size_t,
-        method: *const ::core::ffi::c_char,
-        method_len: size_t,
-        password: *const ::core::ffi::c_char,
-        password_len: size_t,
-        options: zend_long,
-        iv: *const ::core::ffi::c_char,
-        iv_len: size_t,
-        tag: *mut zval,
-        tag_len: zend_long,
-        aad: *const ::core::ffi::c_char,
-        aad_len: size_t,
-    ) -> *mut zend_string;
-    fn php_openssl_decrypt(
-        data: *const ::core::ffi::c_char,
-        data_len: size_t,
-        method: *const ::core::ffi::c_char,
-        method_len: size_t,
-        password: *const ::core::ffi::c_char,
-        password_len: size_t,
-        options: zend_long,
-        iv: *const ::core::ffi::c_char,
-        iv_len: size_t,
-        tag: *const ::core::ffi::c_char,
-        tag_len: zend_long,
-        aad: *const ::core::ffi::c_char,
-        aad_len: size_t,
-    ) -> *mut zend_string;
     fn BN_free(a: *mut BIGNUM);
     fn BN_bn2hex(a: *const BIGNUM) -> *mut ::core::ffi::c_char;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
@@ -2046,7 +1945,6 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-#[no_mangle]
 pub static mut openssl_globals: zend_openssl_globals = _zend_openssl_globals {
     errors: ::core::ptr::null::<php_openssl_errors>() as *mut php_openssl_errors,
     errors_mark: ::core::ptr::null::<php_openssl_errors>() as *mut php_openssl_errors,
@@ -2057,7 +1955,6 @@ pub static mut openssl_globals: zend_openssl_globals = _zend_openssl_globals {
         propq: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
     },
 };
-#[no_mangle]
 pub static mut php_openssl_certificate_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2089,7 +1986,6 @@ static mut php_openssl_certificate_object_handlers: zend_object_handlers = _zend
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_certificate_ce;
@@ -2216,7 +2112,6 @@ static mut php_openssl_pkey_object_handlers: zend_object_handlers = _zend_object
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_pkey_ce;
@@ -2348,7 +2243,6 @@ pub unsafe extern "C" fn php_openssl_store_errors() {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_errors_set_mark() {
     if php_zend_type_core::ptr_is_absent(openssl_globals.errors.is_null()) {
         return;
@@ -2369,7 +2263,6 @@ pub unsafe extern "C" fn php_openssl_errors_set_mark() {
         ::core::mem::size_of::<php_openssl_errors>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_errors_restore_mark() {
     if php_zend_type_core::ptr_is_absent(openssl_globals.errors.is_null()) {
         return;
@@ -2415,7 +2308,6 @@ unsafe extern "C" fn php_openssl_check_path_error(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_check_path_ex(
     mut file_path: *const ::core::ffi::c_char,
     mut file_path_len: size_t,
@@ -2520,13 +2412,11 @@ pub unsafe extern "C" fn php_openssl_check_path_ex(
     return false_0 != 0;
 }
 static mut ssl_stream_data_index: ::core::ffi::c_int = 0;
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_stream_from_ssl_handle(
     mut ssl: *const SSL,
 ) -> *mut php_stream {
     return SSL_get_ex_data(ssl, ssl_stream_data_index) as *mut php_stream;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
     return ssl_stream_data_index;
 }

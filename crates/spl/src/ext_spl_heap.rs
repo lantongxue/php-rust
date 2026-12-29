@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_functions::spl_set_private_debug_info_property;
 pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 pub struct _zend_strtod_bigint { _private: [u8; 0] }
@@ -181,13 +182,6 @@ extern "C" {
         ...
     ) -> *mut zend_object;
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    fn spl_set_private_debug_info_property(
-        ce: *const zend_class_entry,
-        property: *const ::core::ffi::c_char,
-        property_len: size_t,
-        debug_info: *mut HashTable,
-        value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -710,16 +704,12 @@ static mut spl_handler_SplPriorityQueue: zend_object_handlers = _zend_object_han
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut spl_ce_SplHeap: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplMaxHeap: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplMinHeap: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut spl_ce_SplPriorityQueue: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
@@ -3344,7 +3334,6 @@ unsafe extern "C" fn spl_pqueue_get_iterator(
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return &raw mut (*iterator).it;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_spl_heap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

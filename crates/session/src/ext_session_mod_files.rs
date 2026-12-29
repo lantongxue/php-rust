@@ -1,3 +1,4 @@
+use crate::ext_session_session::php_session_valid_key_ex;
 pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
     fn strtoll(
@@ -118,7 +119,6 @@ extern "C" {
     fn php_session_create_id(
         mod_data: *mut *mut ::core::ffi::c_void,
     ) -> *mut zend_string;
-    fn php_session_valid_key_ex(key: *const zend_string) -> zend_result;
     fn php_get_temporary_directory() -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
@@ -210,7 +210,6 @@ pub const F_SETFD: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FD_CLOEXEC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FILE_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"sess_\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-#[no_mangle]
 pub static ps_mod_files: php_zend_helpers::SyncStatic<ps_module> = php_zend_helpers::SyncStatic({
     ps_module_struct {
         s_name: b"files\0" as *const u8 as *const ::core::ffi::c_char,

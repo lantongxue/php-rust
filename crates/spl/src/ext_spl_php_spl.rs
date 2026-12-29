@@ -11,6 +11,67 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use crate::ext_spl_array::spl_ce_ArrayIterator;
+use crate::ext_spl_array::spl_ce_RecursiveArrayIterator;
+use crate::ext_spl_array::spl_ce_ArrayObject;
+use crate::ext_spl_array::zm_startup_spl_array;
+use crate::ext_spl_directory::spl_ce_DirectoryIterator;
+use crate::ext_spl_directory::spl_ce_FilesystemIterator;
+use crate::ext_spl_directory::spl_ce_GlobIterator;
+use crate::ext_spl_directory::spl_ce_SplFileObject;
+use crate::ext_spl_directory::spl_ce_SplTempFileObject;
+use crate::ext_spl_directory::zm_startup_spl_directory;
+use crate::ext_spl_dllist::spl_ce_SplDoublyLinkedList;
+use crate::ext_spl_dllist::spl_ce_SplQueue;
+use crate::ext_spl_dllist::spl_ce_SplStack;
+use crate::ext_spl_dllist::zm_startup_spl_dllist;
+use crate::ext_spl_exceptions::spl_ce_LogicException;
+use crate::ext_spl_exceptions::spl_ce_BadFunctionCallException;
+use crate::ext_spl_exceptions::spl_ce_DomainException;
+use crate::ext_spl_exceptions::spl_ce_LengthException;
+use crate::ext_spl_exceptions::spl_ce_OutOfRangeException;
+use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
+use crate::ext_spl_exceptions::spl_ce_OverflowException;
+use crate::ext_spl_exceptions::spl_ce_RangeException;
+use crate::ext_spl_exceptions::spl_ce_UnderflowException;
+use crate::ext_spl_exceptions::zm_startup_spl_exceptions;
+use crate::ext_spl_fixedarray::spl_ce_SplFixedArray;
+use crate::ext_spl_fixedarray::zm_startup_spl_fixedarray;
+use crate::ext_spl_functions::spl_add_class_name;
+use crate::ext_spl_functions::spl_add_interfaces;
+use crate::ext_spl_functions::spl_add_traits;
+use crate::ext_spl_functions::spl_add_classes;
+use crate::ext_spl_heap::spl_ce_SplHeap;
+use crate::ext_spl_heap::spl_ce_SplMaxHeap;
+use crate::ext_spl_heap::spl_ce_SplMinHeap;
+use crate::ext_spl_heap::spl_ce_SplPriorityQueue;
+use crate::ext_spl_heap::zm_startup_spl_heap;
+use crate::ext_spl_iterators::spl_ce_FilterIterator;
+use crate::ext_spl_iterators::spl_ce_CallbackFilterIterator;
+use crate::ext_spl_iterators::spl_ce_RecursiveFilterIterator;
+use crate::ext_spl_iterators::spl_ce_RecursiveCallbackFilterIterator;
+use crate::ext_spl_iterators::spl_ce_ParentIterator;
+use crate::ext_spl_iterators::spl_ce_SeekableIterator;
+use crate::ext_spl_iterators::spl_ce_LimitIterator;
+use crate::ext_spl_iterators::spl_ce_CachingIterator;
+use crate::ext_spl_iterators::spl_ce_RecursiveCachingIterator;
+use crate::ext_spl_iterators::spl_ce_OuterIterator;
+use crate::ext_spl_iterators::spl_ce_IteratorIterator;
+use crate::ext_spl_iterators::spl_ce_NoRewindIterator;
+use crate::ext_spl_iterators::spl_ce_InfiniteIterator;
+use crate::ext_spl_iterators::spl_ce_EmptyIterator;
+use crate::ext_spl_iterators::spl_ce_AppendIterator;
+use crate::ext_spl_iterators::spl_ce_RecursiveRegexIterator;
+use crate::ext_spl_iterators::spl_ce_RecursiveTreeIterator;
+use crate::ext_spl_iterators::zif_iterator_to_array;
+use crate::ext_spl_iterators::zif_iterator_count;
+use crate::ext_spl_iterators::zif_iterator_apply;
+use crate::ext_spl_iterators::zm_startup_spl_iterators;
+use crate::ext_spl_observer::spl_ce_SplObserver;
+use crate::ext_spl_observer::spl_ce_SplSubject;
+use crate::ext_spl_observer::spl_ce_SplObjectStorage;
+use crate::ext_spl_observer::spl_ce_MultipleIterator;
+use crate::ext_spl_observer::zm_startup_spl_observer;
 pub struct _IO_wide_data { _private: [u8; 0] }
 pub struct _IO_codecvt { _private: [u8; 0] }
 pub struct _IO_marker { _private: [u8; 0] }
@@ -240,121 +301,15 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn zif_iterator_apply(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_iterator_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_iterator_to_array(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn spl_add_class_name(
-        list: *mut zval,
-        pce: *mut zend_class_entry,
-        allow: ::core::ffi::c_int,
-        ce_flags: ::core::ffi::c_int,
-    );
-    fn spl_add_interfaces(
-        list: *mut zval,
-        pce: *mut zend_class_entry,
-        allow: ::core::ffi::c_int,
-        ce_flags: ::core::ffi::c_int,
-    );
-    fn spl_add_traits(
-        list: *mut zval,
-        pce: *mut zend_class_entry,
-        allow: ::core::ffi::c_int,
-        ce_flags: ::core::ffi::c_int,
-    );
-    fn spl_add_classes(
-        pce: *mut zend_class_entry,
-        list: *mut zval,
-        sub: bool,
-        allow: ::core::ffi::c_int,
-        ce_flags: ::core::ffi::c_int,
-    );
-    static mut spl_ce_ArrayObject: *mut zend_class_entry;
-    static mut spl_ce_ArrayIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveArrayIterator: *mut zend_class_entry;
-    fn zm_startup_spl_array(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut spl_ce_SplFileInfo: *mut zend_class_entry;
-    static mut spl_ce_DirectoryIterator: *mut zend_class_entry;
-    static mut spl_ce_FilesystemIterator: *mut zend_class_entry;
     static mut spl_ce_RecursiveDirectoryIterator: *mut zend_class_entry;
-    static mut spl_ce_GlobIterator: *mut zend_class_entry;
-    static mut spl_ce_SplFileObject: *mut zend_class_entry;
-    static mut spl_ce_SplTempFileObject: *mut zend_class_entry;
-    fn zm_startup_spl_directory(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    static mut spl_ce_AppendIterator: *mut zend_class_entry;
-    static mut spl_ce_CachingIterator: *mut zend_class_entry;
-    static mut spl_ce_CallbackFilterIterator: *mut zend_class_entry;
-    static mut spl_ce_EmptyIterator: *mut zend_class_entry;
-    static mut spl_ce_FilterIterator: *mut zend_class_entry;
-    static mut spl_ce_InfiniteIterator: *mut zend_class_entry;
-    static mut spl_ce_IteratorIterator: *mut zend_class_entry;
-    static mut spl_ce_LimitIterator: *mut zend_class_entry;
-    static mut spl_ce_NoRewindIterator: *mut zend_class_entry;
-    static mut spl_ce_OuterIterator: *mut zend_class_entry;
-    static mut spl_ce_ParentIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveCachingIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveCallbackFilterIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveFilterIterator: *mut zend_class_entry;
     static mut spl_ce_RecursiveIterator: *mut zend_class_entry;
     static mut spl_ce_RecursiveIteratorIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveRegexIterator: *mut zend_class_entry;
-    static mut spl_ce_RecursiveTreeIterator: *mut zend_class_entry;
     static mut spl_ce_RegexIterator: *mut zend_class_entry;
-    static mut spl_ce_SeekableIterator: *mut zend_class_entry;
-    fn zm_startup_spl_iterators(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    static mut spl_ce_LogicException: *mut zend_class_entry;
-    static mut spl_ce_BadFunctionCallException: *mut zend_class_entry;
     static mut spl_ce_BadMethodCallException: *mut zend_class_entry;
-    static mut spl_ce_DomainException: *mut zend_class_entry;
     static mut spl_ce_InvalidArgumentException: *mut zend_class_entry;
-    static mut spl_ce_LengthException: *mut zend_class_entry;
-    static mut spl_ce_OutOfRangeException: *mut zend_class_entry;
     static mut spl_ce_RuntimeException: *mut zend_class_entry;
-    static mut spl_ce_OutOfBoundsException: *mut zend_class_entry;
-    static mut spl_ce_OverflowException: *mut zend_class_entry;
-    static mut spl_ce_RangeException: *mut zend_class_entry;
-    static mut spl_ce_UnderflowException: *mut zend_class_entry;
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;
-    fn zm_startup_spl_exceptions(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    static mut spl_ce_SplObserver: *mut zend_class_entry;
-    static mut spl_ce_SplSubject: *mut zend_class_entry;
-    static mut spl_ce_SplObjectStorage: *mut zend_class_entry;
-    static mut spl_ce_MultipleIterator: *mut zend_class_entry;
-    fn zm_startup_spl_observer(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    static mut spl_ce_SplDoublyLinkedList: *mut zend_class_entry;
-    static mut spl_ce_SplQueue: *mut zend_class_entry;
-    static mut spl_ce_SplStack: *mut zend_class_entry;
-    fn zm_startup_spl_dllist(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    static mut spl_ce_SplHeap: *mut zend_class_entry;
-    static mut spl_ce_SplMinHeap: *mut zend_class_entry;
-    static mut spl_ce_SplMaxHeap: *mut zend_class_entry;
-    static mut spl_ce_SplPriorityQueue: *mut zend_class_entry;
-    fn zm_startup_spl_heap(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    static mut spl_ce_SplFixedArray: *mut zend_class_entry;
-    fn zm_startup_spl_fixedarray(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2831,7 +2786,6 @@ pub unsafe extern "C" fn zif_spl_object_id(
     (*__z_0).value.lval = (*obj).handle as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_spl_object_hash(mut obj: *mut zend_object) -> *mut zend_string {
     return zend_strpprintf(
         32 as size_t,
