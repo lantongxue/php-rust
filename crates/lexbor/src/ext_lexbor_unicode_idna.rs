@@ -536,7 +536,7 @@ unsafe fn lxb_unicode_idna_processing_body(
     }
     return status;
 }
-unsafe extern "C" fn lxb_unicode_idna_norm_c_cb(
+unsafe fn lxb_unicode_idna_norm_c_cb(
     mut cps: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -617,7 +617,7 @@ unsafe fn lxb_unicode_idna_norm_c_send(
         status,
     );
 }
-unsafe extern "C" fn lxb_unicode_idna_punycode_cb(
+unsafe fn lxb_unicode_idna_punycode_cb(
     mut cps: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -758,7 +758,7 @@ unsafe fn lxb_unicode_idna_to_ascii_cb(
         ctx,
     );
 }
-unsafe extern "C" fn lxb_unicode_idna_ascii_puny_cb(
+unsafe fn lxb_unicode_idna_ascii_puny_cb(
     mut data: *const lxb_char_t,
     mut length: size_t,
     mut ctx: *mut ::core::ffi::c_void,

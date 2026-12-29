@@ -1266,7 +1266,7 @@ pub unsafe fn php_output_handler_create_internal(
 pub unsafe fn php_output_handler_set_context(
     mut handler: *mut php_output_handler,
     mut opaq: *mut ::core::ffi::c_void,
-    mut dtor: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+    mut dtor: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
 ) {
     if (*handler).dtor.is_some() && php_zend_type_core::ptr_is_present((*handler).opaq.is_null()) {
         (*handler).dtor.expect("non-null function pointer")((*handler).opaq);

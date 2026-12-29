@@ -517,7 +517,7 @@ unsafe extern "C" fn lxb_html_tree_open_elements_push(
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_before_html(
+pub unsafe fn lxb_html_tree_insertion_mode_before_html(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -578,7 +578,7 @@ unsafe fn lxb_html_tree_insertion_mode_before_html_open(
             }
             (*tree).has_explicit_html_tag = true_0 != 0;
             (*tree).mode = Some(
-                lxb_html_tree_insertion_mode_before_head
+                php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_before_head as *const ())
                    ,
             );
             current_block_24 = 5601891728916014340;
@@ -637,7 +637,7 @@ unsafe fn lxb_html_tree_insertion_mode_before_html_anything_else(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_before_head
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_before_head as *const ())
            ,
     );
     return false_0 != 0;

@@ -451,7 +451,7 @@ pub(crate) unsafe extern "C" fn lxb_html_tree_open_elements_first(
     return lexbor_array_get((*tree).open_elements, 0 as size_t) as *mut lxb_dom_node_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_body(
+pub unsafe fn lxb_html_tree_insertion_mode_after_body(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -483,7 +483,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_body(
                     return true_0 != 0;
                 }
                 (*tree).mode = Some(
-                    lxb_html_tree_insertion_mode_after_after_body
+                    php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_after_after_body as *const ())
                        ,
                 );
                 return true_0 != 0;
@@ -517,7 +517,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_body(
         _ => {
             lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
             (*tree).mode = Some(
-                lxb_html_tree_insertion_mode_in_body
+                php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
                    ,
             );
             return false_0 != 0;

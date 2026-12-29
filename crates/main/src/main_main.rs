@@ -498,7 +498,7 @@ extern "C" {
     fn virtual_cwd_deactivate();
     fn virtual_chdir_file(
         path: *const ::core::ffi::c_char,
-        p_chdir: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
+        p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
@@ -4548,7 +4548,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
             virtual_chdir_file(
                 &raw mut (*(*primary_file).filename).val as *mut ::core::ffi::c_char,
                 Some(
-                    chdir,
+                    php_zend_helpers::transmute_const(chdir as *const ()),
                 ),
             );
         }
@@ -4779,7 +4779,7 @@ pub unsafe extern "C" fn php_execute_simple_script(
             virtual_chdir_file(
                 &raw mut (*(*primary_file).filename).val as *mut ::core::ffi::c_char,
                 Some(
-                    chdir,
+                    php_zend_helpers::transmute_const(chdir as *const ()),
                 ),
             );
         }

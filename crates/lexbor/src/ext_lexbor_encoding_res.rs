@@ -996,11 +996,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_default_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_default_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_default_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_default_single as *const ())
                    ,
             ),
             name: b"DEFAULT\0" as *const u8 as *const ::core::ffi::c_char
@@ -1017,11 +1017,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_auto_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_auto_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_auto_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_auto_single as *const ())
                    ,
             ),
             name: b"AUTO\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
@@ -1037,11 +1037,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_undefined_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_undefined_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_undefined_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_undefined_single as *const ())
                    ,
             ),
             name: b"UNDEFINED\0" as *const u8 as *const ::core::ffi::c_char
@@ -1058,11 +1058,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_big5_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_big5_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_big5_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_big5_single as *const ())
                    ,
             ),
             name: b"Big5\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
@@ -1078,11 +1078,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_euc_jp_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_euc_jp_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_euc_jp_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_euc_jp_single as *const ())
                    ,
             ),
             name: b"EUC-JP\0" as *const u8 as *const ::core::ffi::c_char
@@ -1099,11 +1099,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_euc_kr_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_euc_kr_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_euc_kr_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_euc_kr_single as *const ())
                    ,
             ),
             name: b"EUC-KR\0" as *const u8 as *const ::core::ffi::c_char
@@ -1120,11 +1120,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_gbk_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_gbk_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_gbk_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_gbk_single as *const ())
                    ,
             ),
             name: b"GBK\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
@@ -1140,11 +1140,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_ibm866_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_ibm866_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_ibm866_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_ibm866_single as *const ())
                    ,
             ),
             name: b"IBM866\0" as *const u8 as *const ::core::ffi::c_char
@@ -1161,11 +1161,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_2022_jp_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_2022_jp_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_2022_jp_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_2022_jp_single as *const ())
                    ,
             ),
             name: b"ISO-2022-JP\0" as *const u8 as *const ::core::ffi::c_char
@@ -1182,11 +1182,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_10_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_10_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_10_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_10_single as *const ())
                    ,
             ),
             name: b"ISO-8859-10\0" as *const u8 as *const ::core::ffi::c_char
@@ -1203,11 +1203,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_13_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_13_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_13_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_13_single as *const ())
                    ,
             ),
             name: b"ISO-8859-13\0" as *const u8 as *const ::core::ffi::c_char
@@ -1224,11 +1224,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_14_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_14_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_14_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_14_single as *const ())
                    ,
             ),
             name: b"ISO-8859-14\0" as *const u8 as *const ::core::ffi::c_char
@@ -1245,11 +1245,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_15_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_15_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_15_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_15_single as *const ())
                    ,
             ),
             name: b"ISO-8859-15\0" as *const u8 as *const ::core::ffi::c_char
@@ -1266,11 +1266,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_16_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_16_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_16_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_16_single as *const ())
                    ,
             ),
             name: b"ISO-8859-16\0" as *const u8 as *const ::core::ffi::c_char
@@ -1287,11 +1287,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_2_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_2_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_2_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_2_single as *const ())
                    ,
             ),
             name: b"ISO-8859-2\0" as *const u8 as *const ::core::ffi::c_char
@@ -1308,11 +1308,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_3_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_3_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_3_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_3_single as *const ())
                    ,
             ),
             name: b"ISO-8859-3\0" as *const u8 as *const ::core::ffi::c_char
@@ -1329,11 +1329,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_4_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_4_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_4_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_4_single as *const ())
                    ,
             ),
             name: b"ISO-8859-4\0" as *const u8 as *const ::core::ffi::c_char
@@ -1350,11 +1350,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_5_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_5_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_5_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_5_single as *const ())
                    ,
             ),
             name: b"ISO-8859-5\0" as *const u8 as *const ::core::ffi::c_char
@@ -1371,11 +1371,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_6_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_6_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_6_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_6_single as *const ())
                    ,
             ),
             name: b"ISO-8859-6\0" as *const u8 as *const ::core::ffi::c_char
@@ -1392,11 +1392,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_7_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_7_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_7_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_7_single as *const ())
                    ,
             ),
             name: b"ISO-8859-7\0" as *const u8 as *const ::core::ffi::c_char
@@ -1413,11 +1413,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_8_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_8_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_8_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_8_single as *const ())
                    ,
             ),
             name: b"ISO-8859-8\0" as *const u8 as *const ::core::ffi::c_char
@@ -1434,11 +1434,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_iso_8859_8_i_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_8_i_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_iso_8859_8_i_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_8_i_single as *const ())
                    ,
             ),
             name: b"ISO-8859-8-I\0" as *const u8 as *const ::core::ffi::c_char
@@ -1455,11 +1455,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_koi8_r_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_koi8_r_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_koi8_r_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_koi8_r_single as *const ())
                    ,
             ),
             name: b"KOI8-R\0" as *const u8 as *const ::core::ffi::c_char
@@ -1476,11 +1476,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_koi8_u_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_koi8_u_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_koi8_u_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_koi8_u_single as *const ())
                    ,
             ),
             name: b"KOI8-U\0" as *const u8 as *const ::core::ffi::c_char
@@ -1497,11 +1497,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_shift_jis_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_shift_jis_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_shift_jis_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_shift_jis_single as *const ())
                    ,
             ),
             name: b"Shift_JIS\0" as *const u8 as *const ::core::ffi::c_char
@@ -1518,11 +1518,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_utf_16be_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_utf_16be_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_utf_16be_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_utf_16be_single as *const ())
                    ,
             ),
             name: b"UTF-16BE\0" as *const u8 as *const ::core::ffi::c_char
@@ -1539,11 +1539,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_utf_16le_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_utf_16le_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_utf_16le_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_utf_16le_single as *const ())
                    ,
             ),
             name: b"UTF-16LE\0" as *const u8 as *const ::core::ffi::c_char
@@ -1560,11 +1560,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_utf_8_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_utf_8_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_utf_8_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_utf_8_single as *const ())
                    ,
             ),
             name: b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char
@@ -1581,11 +1581,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_gb18030_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_gb18030_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_gb18030_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_gb18030_single as *const ())
                    ,
             ),
             name: b"gb18030\0" as *const u8 as *const ::core::ffi::c_char
@@ -1602,11 +1602,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_macintosh_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_macintosh_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_macintosh_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_macintosh_single as *const ())
                    ,
             ),
             name: b"macintosh\0" as *const u8 as *const ::core::ffi::c_char
@@ -1623,11 +1623,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_replacement_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_replacement_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_replacement_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_replacement_single as *const ())
                    ,
             ),
             name: b"replacement\0" as *const u8 as *const ::core::ffi::c_char
@@ -1644,11 +1644,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1250_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1250_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1250_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1250_single as *const ())
                    ,
             ),
             name: b"windows-1250\0" as *const u8 as *const ::core::ffi::c_char
@@ -1665,11 +1665,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1251_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1251_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1251_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1251_single as *const ())
                    ,
             ),
             name: b"windows-1251\0" as *const u8 as *const ::core::ffi::c_char
@@ -1686,11 +1686,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1252_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1252_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1252_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1252_single as *const ())
                    ,
             ),
             name: b"windows-1252\0" as *const u8 as *const ::core::ffi::c_char
@@ -1707,11 +1707,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1253_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1253_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1253_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1253_single as *const ())
                    ,
             ),
             name: b"windows-1253\0" as *const u8 as *const ::core::ffi::c_char
@@ -1728,11 +1728,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1254_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1254_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1254_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1254_single as *const ())
                    ,
             ),
             name: b"windows-1254\0" as *const u8 as *const ::core::ffi::c_char
@@ -1749,11 +1749,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1255_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1255_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1255_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1255_single as *const ())
                    ,
             ),
             name: b"windows-1255\0" as *const u8 as *const ::core::ffi::c_char
@@ -1770,11 +1770,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1256_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1256_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1256_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1256_single as *const ())
                    ,
             ),
             name: b"windows-1256\0" as *const u8 as *const ::core::ffi::c_char
@@ -1791,11 +1791,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1257_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1257_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1257_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1257_single as *const ())
                    ,
             ),
             name: b"windows-1257\0" as *const u8 as *const ::core::ffi::c_char
@@ -1812,11 +1812,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_1258_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1258_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_1258_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1258_single as *const ())
                    ,
             ),
             name: b"windows-1258\0" as *const u8 as *const ::core::ffi::c_char
@@ -1833,11 +1833,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_windows_874_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_874_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_windows_874_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_874_single as *const ())
                    ,
             ),
             name: b"windows-874\0" as *const u8 as *const ::core::ffi::c_char
@@ -1854,11 +1854,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_x_mac_cyrillic_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_x_mac_cyrillic_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_x_mac_cyrillic_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_x_mac_cyrillic_single as *const ())
                    ,
             ),
             name: b"x-mac-cyrillic\0" as *const u8 as *const ::core::ffi::c_char
@@ -1875,11 +1875,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
                    ,
             ),
             encode_single: Some(
-                lxb_encoding_encode_x_user_defined_single
+                php_zend_helpers::transmute_const(lxb_encoding_encode_x_user_defined_single as *const ())
                    ,
             ),
             decode_single: Some(
-                lxb_encoding_decode_x_user_defined_single
+                php_zend_helpers::transmute_const(lxb_encoding_decode_x_user_defined_single as *const ())
                    ,
             ),
             name: b"x-user-defined\0" as *const u8 as *const ::core::ffi::c_char

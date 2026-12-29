@@ -443,7 +443,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-pub(crate) extern "C" fn lxb_html_tree_node_is(
+pub(crate) fn lxb_html_tree_node_is(
     node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
@@ -463,13 +463,13 @@ pub(crate) unsafe extern "C" fn lxb_html_tree_current_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn lxb_html_tree_open_elements_pop(
+pub(crate) unsafe fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_text(
+pub unsafe fn lxb_html_tree_insertion_mode_text(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

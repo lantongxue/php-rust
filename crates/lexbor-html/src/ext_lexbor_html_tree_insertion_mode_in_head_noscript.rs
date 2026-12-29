@@ -444,13 +444,13 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_pop(
+unsafe fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_head_noscript(
+pub unsafe fn lxb_html_tree_insertion_mode_in_head_noscript(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -541,7 +541,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_closed(
     if (*token).tag_id == LXB_TAG_NOSCRIPT as ::core::ffi::c_int as lxb_tag_id_t {
         lxb_html_tree_open_elements_pop(tree);
         (*tree).mode = Some(
-            lxb_html_tree_insertion_mode_in_head
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_head as *const ())
                ,
         );
         return true_0 != 0;
@@ -557,7 +557,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_head_noscript_anything_else(
     lxb_html_tree_parse_error(tree, token, LXB_HTML_RULES_ERROR_UNTO);
     lxb_html_tree_open_elements_pop(tree);
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_head
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_head as *const ())
            ,
     );
     return false_0 != 0;

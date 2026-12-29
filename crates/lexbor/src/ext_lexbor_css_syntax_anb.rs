@@ -364,7 +364,7 @@ static lxb_css_syntax_anb_pipe: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_p
     lxb_css_syntax_cb_pipe {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_state_failed
+                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                    ,
             ),
             end: Some(
@@ -423,7 +423,7 @@ pub unsafe fn lxb_css_syntax_anb_parse(
     (*parser).stage = LXB_CSS_PARSER_END;
     return anb;
 }
-unsafe extern "C" fn lxb_css_syntax_anb_state(
+unsafe fn lxb_css_syntax_anb_state(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -445,7 +445,7 @@ unsafe extern "C" fn lxb_css_syntax_anb_state(
     }
     return lxb_css_parser_success(parser);
 }
-extern "C" fn lxb_css_syntax_anb_end(
+fn lxb_css_syntax_anb_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

@@ -423,7 +423,7 @@ unsafe extern "C" fn lxb_css_parser_state(
     return (*(*parser).rules).state;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_state_set(
+unsafe fn lxb_css_parser_state_set(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
 ) {
@@ -498,7 +498,7 @@ fn lxb_css_parser_log(parser: &lxb_css_parser_t) -> *mut lxb_css_log_t {
     return parser.log;
 }
 #[inline]
-extern "C" fn lxb_css_parser_token_end(
+fn lxb_css_parser_token_end(
     parser: &mut lxb_css_parser_t,
     mut offset: size_t,
 ) -> *const lxb_css_syntax_token_t {
@@ -730,7 +730,7 @@ pub unsafe fn lxb_css_parser_states_push(
     return states;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_parser_states_next(
+pub unsafe fn lxb_css_parser_states_next(
     mut parser: *mut lxb_css_parser_t,
     mut next: lxb_css_parser_state_f,
     mut back: lxb_css_parser_state_f,
@@ -810,7 +810,7 @@ pub unsafe extern "C" fn lxb_css_parser_success(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     (*(*parser).rules).state = Some(
-        lxb_css_state_success
+        php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
            ,
     );
     return true_0 != 0;
@@ -880,7 +880,7 @@ pub unsafe extern "C" fn lxb_css_parser_memory_fail_null(
     return NULL;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_parser_memory_fail(
+pub unsafe fn lxb_css_parser_memory_fail(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     (*parser).status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int

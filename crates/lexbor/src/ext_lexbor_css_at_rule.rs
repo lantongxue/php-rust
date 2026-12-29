@@ -524,24 +524,24 @@ static lxb_css_at_rule__undef_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_at_rule__undef_prelude_failed
+                php_zend_helpers::transmute_const(lxb_css_at_rule__undef_prelude_failed as *const ())
                    ,
             ),
             end: Some(
-                lxb_css_at_rule__undef_end
+                php_zend_helpers::transmute_const(lxb_css_at_rule__undef_end as *const ())
                    ,
             ),
         },
         prelude: Some(
-            lxb_css_at_rule__undef_prelude
+            php_zend_helpers::transmute_const(lxb_css_at_rule__undef_prelude as *const ())
                ,
         ),
         prelude_end: Some(
-            lxb_css_at_rule__undef_prelude_end
+            php_zend_helpers::transmute_const(lxb_css_at_rule__undef_prelude_end as *const ())
                ,
         ),
         block: Some(
-            lxb_css_at_rule__undef_block
+            php_zend_helpers::transmute_const(lxb_css_at_rule__undef_block as *const ())
                ,
         ),
     }
@@ -550,24 +550,24 @@ static lxb_css_at_rule__custom_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_c
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_at_rule__custom_prelude_failed
+                php_zend_helpers::transmute_const(lxb_css_at_rule__custom_prelude_failed as *const ())
                    ,
             ),
             end: Some(
-                lxb_css_at_rule__custom_end
+                php_zend_helpers::transmute_const(lxb_css_at_rule__custom_end as *const ())
                    ,
             ),
         },
         prelude: Some(
-            lxb_css_at_rule__custom_prelude
+            php_zend_helpers::transmute_const(lxb_css_at_rule__custom_prelude as *const ())
                ,
         ),
         prelude_end: Some(
-            lxb_css_at_rule__custom_prelude_end
+            php_zend_helpers::transmute_const(lxb_css_at_rule__custom_prelude_end as *const ())
                ,
         ),
         block: Some(
-            lxb_css_at_rule__custom_block
+            php_zend_helpers::transmute_const(lxb_css_at_rule__custom_block as *const ())
                ,
         ),
     }
@@ -576,24 +576,24 @@ static lxb_css_at_rule_font_face_cb: php_zend_helpers::SyncStatic<lxb_css_syntax
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_at_rule_font_face_prelude_failed
+                php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_prelude_failed as *const ())
                    ,
             ),
             end: Some(
-                lxb_css_at_rule_font_face_end
+                php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_end as *const ())
                    ,
             ),
         },
         prelude: Some(
-            lxb_css_at_rule_font_face_prelude
+            php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_prelude as *const ())
                ,
         ),
         prelude_end: Some(
-            lxb_css_at_rule_font_face_prelude_end
+            php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_prelude_end as *const ())
                ,
         ),
         block: Some(
-            lxb_css_at_rule_font_face_block
+            php_zend_helpers::transmute_const(lxb_css_at_rule_font_face_block as *const ())
                ,
         ),
     }
@@ -602,24 +602,24 @@ static lxb_css_at_rule_media_cb: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_at_rule_media_prelude_failed
+                php_zend_helpers::transmute_const(lxb_css_at_rule_media_prelude_failed as *const ())
                    ,
             ),
             end: Some(
-                lxb_css_at_rule_media_end
+                php_zend_helpers::transmute_const(lxb_css_at_rule_media_end as *const ())
                    ,
             ),
         },
         prelude: Some(
-            lxb_css_at_rule_media_prelude
+            php_zend_helpers::transmute_const(lxb_css_at_rule_media_prelude as *const ())
                ,
         ),
         prelude_end: Some(
-            lxb_css_at_rule_media_prelude_end
+            php_zend_helpers::transmute_const(lxb_css_at_rule_media_prelude_end as *const ())
                ,
         ),
         block: Some(
-            lxb_css_at_rule_media_block
+            php_zend_helpers::transmute_const(lxb_css_at_rule_media_block as *const ())
                ,
         ),
     }
@@ -628,24 +628,24 @@ static lxb_css_at_rule_namespace_cb: php_zend_helpers::SyncStatic<lxb_css_syntax
     lxb_css_syntax_cb_at_rule {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_at_rule_namespace_prelude_failed
+                php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_prelude_failed as *const ())
                    ,
             ),
             end: Some(
-                lxb_css_at_rule_namespace_end
+                php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_end as *const ())
                    ,
             ),
         },
         prelude: Some(
-            lxb_css_at_rule_namespace_prelude
+            php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_prelude as *const ())
                ,
         ),
         prelude_end: Some(
-            lxb_css_at_rule_namespace_prelude_end
+            php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_prelude_end as *const ())
                ,
         ),
         block: Some(
-            lxb_css_at_rule_namespace_block
+            php_zend_helpers::transmute_const(lxb_css_at_rule_namespace_block as *const ())
                ,
         ),
     }
@@ -1115,7 +1115,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_at_rule__undef_serialize_name(
+pub unsafe fn lxb_css_at_rule__undef_serialize_name(
     mut at: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1216,7 +1216,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe extern "C" fn lxb_css_at_rule__custom_serialize_name(
+pub unsafe fn lxb_css_at_rule__custom_serialize_name(
     mut at: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

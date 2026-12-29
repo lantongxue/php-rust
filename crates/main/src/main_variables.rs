@@ -10251,7 +10251,7 @@ pub unsafe extern "C" fn php_hash_environment() -> zend_result {
     zend_activate_auto_globals();
     return SUCCESS;
 }
-unsafe extern "C" fn php_auto_globals_create_get(mut name: *mut zend_string) -> bool {
+unsafe fn php_auto_globals_create_get(mut name: *mut zend_string) -> bool {
     if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'G' as i32).is_null()
             || !strchr(core_globals.variables_order, 'g' as i32).is_null())
@@ -10292,7 +10292,7 @@ unsafe extern "C" fn php_auto_globals_create_get(mut name: *mut zend_string) -> 
     );
     return false_0 != 0;
 }
-unsafe extern "C" fn php_auto_globals_create_post(mut name: *mut zend_string) -> bool {
+unsafe fn php_auto_globals_create_post(mut name: *mut zend_string) -> bool {
     if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'P' as i32).is_null()
             || !strchr(core_globals.variables_order, 'p' as i32).is_null())
@@ -10339,7 +10339,7 @@ unsafe extern "C" fn php_auto_globals_create_post(mut name: *mut zend_string) ->
     );
     return false_0 != 0;
 }
-unsafe extern "C" fn php_auto_globals_create_cookie(mut name: *mut zend_string) -> bool {
+unsafe fn php_auto_globals_create_cookie(mut name: *mut zend_string) -> bool {
     if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'C' as i32).is_null()
             || !strchr(core_globals.variables_order, 'c' as i32).is_null())
@@ -10380,7 +10380,7 @@ unsafe extern "C" fn php_auto_globals_create_cookie(mut name: *mut zend_string) 
     );
     return false_0 != 0;
 }
-unsafe extern "C" fn php_auto_globals_create_files(mut name: *mut zend_string) -> bool {
+unsafe fn php_auto_globals_create_files(mut name: *mut zend_string) -> bool {
     if zval_get_type((&raw mut core_globals.http_globals as *mut zval).offset(5 as ::core::ffi::c_int as isize)
             as *mut zval) as ::core::ffi::c_int
         == IS_UNDEF
@@ -10448,7 +10448,7 @@ unsafe fn check_http_proxy(mut var_table: *mut HashTable) {
         }
     }
 }
-unsafe extern "C" fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
+unsafe fn php_auto_globals_create_server(mut name: *mut zend_string) -> bool {
     if php_zend_type_core::ptr_is_present(core_globals.variables_order.is_null())
         && (!strchr(core_globals.variables_order, 'S' as i32).is_null()
             || !strchr(core_globals.variables_order, 's' as i32).is_null())
@@ -10539,7 +10539,7 @@ unsafe extern "C" fn php_auto_globals_create_server(mut name: *mut zend_string) 
     );
     return false_0 != 0;
 }
-unsafe extern "C" fn php_auto_globals_create_env(mut name: *mut zend_string) -> bool {
+unsafe fn php_auto_globals_create_env(mut name: *mut zend_string) -> bool {
     zval_ptr_dtor_nogc(
         (&raw mut core_globals.http_globals as *mut zval).offset(TRACK_VARS_ENV as isize)
             as *mut zval,
@@ -10583,7 +10583,7 @@ unsafe extern "C" fn php_auto_globals_create_env(mut name: *mut zend_string) -> 
     );
     return false_0 != 0;
 }
-unsafe extern "C" fn php_auto_globals_create_request(mut name: *mut zend_string) -> bool {
+unsafe fn php_auto_globals_create_request(mut name: *mut zend_string) -> bool {
     let mut form_variables: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

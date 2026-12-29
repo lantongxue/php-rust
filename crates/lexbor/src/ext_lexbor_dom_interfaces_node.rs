@@ -1392,7 +1392,7 @@ pub unsafe fn lxb_dom_node_replace_all(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_node_simple_walk(
+pub unsafe fn lxb_dom_node_simple_walk(
     mut root: *mut lxb_dom_node_t,
     mut walker_cb: lxb_dom_node_simple_walker_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -1528,7 +1528,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_id(
     );
     return ctx.node;
 }
-unsafe extern "C" fn lxb_dom_node_by_id_cb(
+unsafe fn lxb_dom_node_by_id_cb(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
@@ -1609,7 +1609,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_tag_name(
     );
     return cb_ctx.status;
 }
-unsafe extern "C" fn lxb_dom_node_by_tag_name_cb_all(
+unsafe fn lxb_dom_node_by_tag_name_cb_all(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
@@ -1628,7 +1628,7 @@ unsafe extern "C" fn lxb_dom_node_by_tag_name_cb_all(
     }
     return LEXBOR_ACTION_OK;
 }
-unsafe extern "C" fn lxb_dom_node_by_tag_name_cb(
+unsafe fn lxb_dom_node_by_tag_name_cb(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
@@ -1681,7 +1681,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_class_name(
     );
     return cb_ctx.status;
 }
-unsafe extern "C" fn lxb_dom_node_by_class_name_cb(
+unsafe fn lxb_dom_node_by_class_name_cb(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
@@ -2000,7 +2000,7 @@ pub unsafe extern "C" fn lxb_dom_node_by_attr_contain(
     );
     return cb_ctx.status;
 }
-unsafe extern "C" fn lxb_dom_node_by_attr_cb(
+unsafe fn lxb_dom_node_by_attr_cb(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
@@ -2250,7 +2250,7 @@ pub unsafe fn lxb_dom_node_text_content(
         }
     };
 }
-unsafe extern "C" fn lxb_dom_node_text_content_size(
+unsafe fn lxb_dom_node_text_content_size(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {
@@ -2263,7 +2263,7 @@ unsafe extern "C" fn lxb_dom_node_text_content_size(
     }
     return LEXBOR_ACTION_OK;
 }
-unsafe extern "C" fn lxb_dom_node_text_content_concatenate(
+unsafe fn lxb_dom_node_text_content_concatenate(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lexbor_action_t {

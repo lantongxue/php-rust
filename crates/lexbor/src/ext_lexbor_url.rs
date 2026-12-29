@@ -5826,7 +5826,7 @@ unsafe fn lxb_url_host_parse(
     (*host).type_0 = LXB_URL_HOST_TYPE_DOMAIN;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_url_host_idna_cb(
+unsafe fn lxb_url_host_idna_cb(
     mut data: *const lxb_char_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,

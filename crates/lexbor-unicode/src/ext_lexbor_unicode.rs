@@ -1080,7 +1080,7 @@ pub unsafe fn lxb_unicode_quick_check_cp_end(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_unicode_canonical(
+unsafe fn lxb_unicode_canonical(
     mut starter: *mut lxb_unicode_buffer_t,
     mut op: *mut lxb_unicode_buffer_t,
     mut p: *mut lxb_unicode_buffer_t,
@@ -1088,7 +1088,7 @@ unsafe extern "C" fn lxb_unicode_canonical(
     lxb_unicode_reorder(op, starter);
     lxb_unicode_canonical_composition(starter, p);
 }
-unsafe extern "C" fn lxb_unicode_compatibility(
+unsafe fn lxb_unicode_compatibility(
     mut starter: *mut lxb_unicode_buffer_t,
     mut op: *mut lxb_unicode_buffer_t,
     mut p: *mut lxb_unicode_buffer_t,
@@ -1151,7 +1151,7 @@ unsafe fn lxb_unicode_canonical_composition(
         }
     }
 }
-unsafe extern "C" fn lxb_unicode_canonical_decomposition(
+unsafe fn lxb_unicode_canonical_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,
@@ -1166,7 +1166,7 @@ unsafe extern "C" fn lxb_unicode_canonical_decomposition(
             as lxb_unicode_decomposition_type_t,
     );
 }
-unsafe extern "C" fn lxb_unicode_compatibility_decomposition(
+unsafe fn lxb_unicode_compatibility_decomposition(
     mut uc: *mut lxb_unicode_normalizer_t,
     mut cp: lxb_codepoint_t,
     mut buf: *mut *mut lxb_unicode_buffer_t,

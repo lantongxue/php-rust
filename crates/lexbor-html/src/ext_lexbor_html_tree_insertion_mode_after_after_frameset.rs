@@ -436,7 +436,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_after_frameset(
+pub unsafe fn lxb_html_tree_insertion_mode_after_after_frameset(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

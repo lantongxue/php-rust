@@ -478,7 +478,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_template_insertion_push(
+unsafe fn lxb_html_tree_template_insertion_push(
     mut tree: *mut lxb_html_tree_t,
     mut mode: lxb_html_tree_insertion_mode_f,
 ) -> lxb_status_t {
@@ -516,7 +516,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_ct(
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
         Some(
-            lxb_html_tree_insertion_mode_in_table
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table as *const ())
                ,
         ),
     );
@@ -524,7 +524,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_ct(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table as *const ())
            ,
     );
     return false_0 != 0;
@@ -538,7 +538,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_col(
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
         Some(
-            lxb_html_tree_insertion_mode_in_column_group
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_column_group as *const ())
                ,
         ),
     );
@@ -546,7 +546,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_col(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_column_group
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_column_group as *const ())
            ,
     );
     return false_0 != 0;
@@ -560,7 +560,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_tr(
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
         Some(
-            lxb_html_tree_insertion_mode_in_table_body
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table_body as *const ())
                ,
         ),
     );
@@ -568,7 +568,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_tr(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table_body
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table_body as *const ())
            ,
     );
     return false_0 != 0;
@@ -582,7 +582,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_tdth(
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
         Some(
-            lxb_html_tree_insertion_mode_in_row
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_row as *const ())
                ,
         ),
     );
@@ -590,7 +590,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_tdth(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_row
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_row as *const ())
            ,
     );
     return false_0 != 0;
@@ -635,7 +635,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_anything_else(
     (*tree).status = lxb_html_tree_template_insertion_push(
         tree,
         Some(
-            lxb_html_tree_insertion_mode_in_body
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
                ,
         ),
     );
@@ -643,13 +643,13 @@ unsafe fn lxb_html_tree_insertion_mode_in_template_anything_else(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_body
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
            ,
     );
     return false_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_template(
+pub unsafe fn lxb_html_tree_insertion_mode_in_template(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

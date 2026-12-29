@@ -771,16 +771,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function__undef
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function__undef as *const ())
                        ,
                 ),
             },
@@ -798,16 +798,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_current
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_current as *const ())
                        ,
                 ),
             },
@@ -824,16 +824,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_dir
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_dir as *const ())
                        ,
                 ),
             },
@@ -850,16 +850,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_forgiving_relative
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_forgiving_relative as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_has
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_has as *const ())
                        ,
                 ),
             },
@@ -876,16 +876,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_forgiving
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_forgiving as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_is
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_is as *const ())
                        ,
                 ),
             },
@@ -903,16 +903,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_lang
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_lang as *const ())
                        ,
                 ),
             },
@@ -930,16 +930,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_lexbor_contains
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_lexbor_contains as *const ())
                        ,
                 ),
             },
@@ -956,16 +956,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_not
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_not as *const ())
                        ,
                 ),
             },
@@ -983,16 +983,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_nth_child
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_nth_child as *const ())
                        ,
                 ),
             },
@@ -1010,16 +1010,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_nth_col
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_nth_col as *const ())
                        ,
                 ),
             },
@@ -1037,16 +1037,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_nth_last_child
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_nth_last_child as *const ())
                        ,
                 ),
             },
@@ -1064,16 +1064,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_nth_last_col
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_nth_last_col as *const ())
                        ,
                 ),
             },
@@ -1091,16 +1091,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_nth_last_of_type
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_nth_last_of_type as *const ())
                        ,
                 ),
             },
@@ -1118,16 +1118,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_end
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_end as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_nth_of_type
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_nth_of_type as *const ())
                        ,
                 ),
             },
@@ -1145,16 +1145,16 @@ static mut lxb_css_selectors_pseudo_data_pseudo_class_function: [lxb_css_selecto
             cb: lxb_css_syntax_cb_function {
                 cb: lxb_css_syntax_cb_base {
                     failed: Some(
-                        lxb_css_state_failed
+                        php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                            ,
                     ),
                     end: Some(
-                        lxb_css_selectors_state_function_forgiving
+                        php_zend_helpers::transmute_const(lxb_css_selectors_state_function_forgiving as *const ())
                            ,
                     ),
                 },
                 value: Some(
-                    lxb_css_selectors_state_pseudo_class_function_where
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_pseudo_class_function_where as *const ())
                        ,
                 ),
             },

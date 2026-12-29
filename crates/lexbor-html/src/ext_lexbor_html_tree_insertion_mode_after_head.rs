@@ -480,7 +480,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_html_element(
+unsafe fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
@@ -499,7 +499,7 @@ unsafe extern "C" fn lxb_html_tree_open_elements_push(
     return lexbor_array_push((*tree).open_elements, node as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_head(
+pub unsafe fn lxb_html_tree_insertion_mode_after_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -549,7 +549,7 @@ unsafe fn lxb_html_tree_insertion_mode_after_head_open(
             (*tree).has_explicit_body_tag = true_0 != 0;
             (*tree).frameset_ok = false_0 != 0;
             (*tree).mode = Some(
-                lxb_html_tree_insertion_mode_in_body
+                php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
                    ,
             );
             current_block_51 = 1622411330066726685;
@@ -565,7 +565,7 @@ unsafe fn lxb_html_tree_insertion_mode_after_head_open(
                 return lxb_html_tree_process_abort(tree);
             }
             (*tree).mode = Some(
-                lxb_html_tree_insertion_mode_in_frameset
+                php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_frameset as *const ())
                    ,
             );
             current_block_51 = 1622411330066726685;
@@ -690,7 +690,7 @@ unsafe fn lxb_html_tree_insertion_mode_after_head_anything_else(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_body
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_body as *const ())
            ,
     );
     return false_0 != 0;

@@ -392,7 +392,7 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 static mut svg_image_type_id: ::core::ffi::c_int = 0;
-pub(crate) unsafe extern "C" fn php_libxml_svg_stream_read(
+pub(crate) unsafe fn php_libxml_svg_stream_read(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
@@ -571,7 +571,7 @@ pub unsafe fn php_libxml_svg_image_handle(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-pub unsafe extern "C" fn php_libxml_svg_image_identify(
+pub unsafe fn php_libxml_svg_image_identify(
     mut stream: *mut php_stream,
 ) -> zend_result {
     return php_libxml_svg_image_handle(
@@ -579,7 +579,7 @@ pub unsafe extern "C" fn php_libxml_svg_image_identify(
         ::core::ptr::null_mut::<*mut php_gfxinfo>(),
     );
 }
-pub unsafe extern "C" fn php_libxml_svg_image_get_info(
+pub unsafe fn php_libxml_svg_image_get_info(
     mut stream: *mut php_stream,
 ) -> *mut php_gfxinfo {
     let mut result: *mut php_gfxinfo = ::core::ptr::null_mut::<php_gfxinfo>();

@@ -484,11 +484,11 @@ pub unsafe extern "C" fn lxb_dom_document_interface_create(
         doc,
         document,
         Some(
-            lxb_dom_interface_create
+            php_zend_helpers::transmute_const(lxb_dom_interface_create as *const ())
                ,
         ),
         Some(
-            lxb_dom_interface_clone
+            php_zend_helpers::transmute_const(lxb_dom_interface_clone as *const ())
                ,
         ),
         Some(
@@ -553,9 +553,9 @@ pub unsafe extern "C" fn lxb_dom_document_init(
         return LXB_STATUS_ERROR_OBJECT_IS_NULL as ::core::ffi::c_int as lxb_status_t;
     }
     (*document).type_0 = type_0;
-    (*document).create_interface = create_interface;
-    (*document).clone_interface = clone_interface;
-    (*document).destroy_interface = destroy_interface;
+    (*document).create_interface = php_zend_helpers::transmute_const(create_interface);
+    (*document).clone_interface = php_zend_helpers::transmute_const(clone_interface);
+    (*document).destroy_interface = php_zend_helpers::transmute_const(destroy_interface);
     (*document).node_cb = &raw const lxb_dom_document_node_cbs;
     node = document as *mut lxb_dom_node_t;
     (*node).type_0 = LXB_DOM_NODE_TYPE_DOCUMENT;

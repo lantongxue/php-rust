@@ -2295,7 +2295,7 @@ unsafe fn php_libxml_set_old_ns_list(
 pub unsafe fn php_libxml_set_old_ns(mut doc: xmlDocPtr, mut ns: xmlNsPtr) {
     php_libxml_set_old_ns_list(doc, ns, ns);
 }
-unsafe extern "C" fn php_libxml_unlink_entity(
+unsafe fn php_libxml_unlink_entity(
     mut data: *mut ::core::ffi::c_void,
     mut table: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
@@ -2850,7 +2850,7 @@ unsafe fn php_libxml_streams_IO_open_write_wrapper(
     );
 }
 use crate::ext_libxml_image_svg::php_libxml_svg_stream_read as php_libxml_streams_IO_read;
-unsafe extern "C" fn php_libxml_streams_IO_write(
+unsafe fn php_libxml_streams_IO_write(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
@@ -2858,7 +2858,7 @@ unsafe extern "C" fn php_libxml_streams_IO_write(
     return _php_stream_write(context as *mut php_stream, buffer, len as size_t)
         as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_libxml_streams_IO_close(
+unsafe fn php_libxml_streams_IO_close(
     mut context: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     return _php_stream_free(context as *mut php_stream, PHP_STREAM_FREE_CLOSE);
@@ -3507,7 +3507,7 @@ pub unsafe extern "C" fn php_libxml_ctx_warning(
     args_0 = args.clone();
     php_libxml_error_handler_va(PHP_LIBXML_CTX_WARNING, ctx, msg, args_0);
 }
-unsafe extern "C" fn php_libxml_structured_error_handler(
+unsafe fn php_libxml_structured_error_handler(
     mut userData: *mut ::core::ffi::c_void,
     mut error: xmlErrorPtr,
 ) {
@@ -5070,7 +5070,7 @@ pub unsafe fn php_libxml_attr_value(
     *free_0 = true_0 != 0;
     return value;
 }
-unsafe extern "C" fn php_libxml_write_smart_str(
+unsafe fn php_libxml_write_smart_str(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,

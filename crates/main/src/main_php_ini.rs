@@ -219,8 +219,8 @@ extern "C" {
     fn scandir(
         __dir: *const ::core::ffi::c_char,
         __namelist: *mut *mut *mut dirent,
-        __selector: php_zend_layout::OptExternFn1<*const dirent, ::core::ffi::c_int>,
-        __cmp: php_zend_layout::OptExternFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
+        __selector: php_zend_layout::OptRustFn1<*const dirent, ::core::ffi::c_int>,
+        __cmp: php_zend_layout::OptRustFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn alphasort(__e1: *mut *const dirent, __e2: *mut *const dirent) -> ::core::ffi::c_int;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
@@ -1500,7 +1500,7 @@ pub unsafe extern "C" fn php_init_config() {
                     &raw mut namelist,
                     None,
                     Some(
-                        alphasort
+                        php_zend_helpers::transmute_const(alphasort as *const ())
                            ,
                     ),
                 );

@@ -451,7 +451,7 @@ use php_lexbor_helpers::lexbor_array_obj_get;
 use php_lexbor_helpers::lexbor_array_obj_length;
 #[no_mangle]
 
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table_text(
+pub unsafe fn lxb_html_tree_insertion_mode_in_table_text(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

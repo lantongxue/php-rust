@@ -642,7 +642,7 @@ static user_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = 
         ),
     }
 });
-unsafe extern "C" fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
+unsafe fn stream_wrapper_dtor(mut rsrc: *mut zend_resource) {
     let mut uwrap: *mut php_user_stream_wrapper = (*rsrc).ptr as *mut php_user_stream_wrapper;
     _efree((*uwrap).protoname as *mut ::core::ffi::c_void);
     _efree(uwrap as *mut ::core::ffi::c_void);

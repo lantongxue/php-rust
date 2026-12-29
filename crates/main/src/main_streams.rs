@@ -1462,7 +1462,7 @@ pub unsafe fn _php_stream_free_enclosed(
 ) -> ::core::ffi::c_int {
     return _php_stream_free(stream_enclosed, close_options | 32 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn _php_stream_free_persistent(
+unsafe fn _php_stream_free_persistent(
     mut zv: *mut zval,
     mut pStream: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -3397,7 +3397,7 @@ pub unsafe fn _php_stream_copy_to_stream(
     }
     return len;
 }
-unsafe extern "C" fn stream_resource_regular_dtor(mut rsrc: *mut zend_resource) {
+unsafe fn stream_resource_regular_dtor(mut rsrc: *mut zend_resource) {
     let mut stream: *mut php_stream = (*rsrc).ptr as *mut php_stream;
     file_globals.pclose_ret = _php_stream_free(
         stream,

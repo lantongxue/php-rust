@@ -171,7 +171,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_interface_create(
+pub unsafe fn lxb_dom_interface_create(
     mut document: *mut lxb_dom_document_t,
     mut tag_id: lxb_tag_id_t,
     mut ns: lxb_ns_id_t,
@@ -186,7 +186,7 @@ pub unsafe extern "C" fn lxb_dom_interface_create(
     return domel as *mut ::core::ffi::c_void;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_dom_interface_clone(
+pub unsafe fn lxb_dom_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut intrfc: *const ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
@@ -237,7 +237,7 @@ pub unsafe extern "C" fn lxb_dom_interface_clone(
         }
     };
 }
-pub unsafe extern "C" fn lxb_dom_interface_destroy(
+pub unsafe fn lxb_dom_interface_destroy(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     if php_zend_type_core::ptr_is_absent(intrfc.is_null()) {

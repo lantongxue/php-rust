@@ -292,7 +292,7 @@ static lxb_css_blank_list_rules: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_
     lxb_css_syntax_cb_list_rules {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_state_failed
+                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                    ,
             ),
             end: Some(
@@ -370,7 +370,7 @@ static lxb_css_blank_block: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_block
     lxb_css_syntax_cb_block {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_state_failed
+                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                    ,
             ),
             end: Some(
@@ -433,14 +433,14 @@ pub fn lxb_css_blank_cb_block() -> *const lxb_css_syntax_cb_block_t {
 pub fn lxb_css_blank_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t {
     return &raw const lxb_css_blank_declaration as *const _;
 }
-unsafe extern "C" fn lxb_css_blank_list_rules_next(
+unsafe fn lxb_css_blank_list_rules_next(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     return lxb_css_parser_success(parser);
 }
-extern "C" fn lxb_css_blank_list_rules_end(
+fn lxb_css_blank_list_rules_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -448,7 +448,7 @@ extern "C" fn lxb_css_blank_list_rules_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-extern "C" fn lxb_css_blank_at_rule_begin(
+fn lxb_css_blank_at_rule_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -456,7 +456,7 @@ extern "C" fn lxb_css_blank_at_rule_begin(
 ) -> *const lxb_css_syntax_cb_at_rule_t {
     return &raw const lxb_css_blank_at_rule as *const _;
 }
-pub(crate) unsafe extern "C" fn lxb_css_blank_at_rule_prelude(
+pub(crate) unsafe fn lxb_css_blank_at_rule_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -470,7 +470,7 @@ pub(crate) unsafe extern "C" fn lxb_css_blank_at_rule_prelude(
     }
     return lxb_css_parser_success(parser);
 }
-extern "C" fn lxb_css_blank_at_rule_prelude_end(
+fn lxb_css_blank_at_rule_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -478,7 +478,7 @@ extern "C" fn lxb_css_blank_at_rule_prelude_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-extern "C" fn lxb_css_blank_at_rule_block_begin(
+fn lxb_css_blank_at_rule_block_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -487,7 +487,7 @@ extern "C" fn lxb_css_blank_at_rule_block_begin(
     return &raw const lxb_css_blank_block as *const _;
 }
 use self::lxb_css_blank_at_rule_prelude as lxb_css_blank_at_rule_prelude_failed;
-extern "C" fn lxb_css_blank_at_rule_end(
+fn lxb_css_blank_at_rule_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -495,7 +495,7 @@ extern "C" fn lxb_css_blank_at_rule_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-extern "C" fn lxb_css_blank_qualified_rule_begin(
+fn lxb_css_blank_qualified_rule_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -504,7 +504,7 @@ extern "C" fn lxb_css_blank_qualified_rule_begin(
     return &raw const lxb_css_blank_qualified_rule as *const _;
 }
 use self::lxb_css_blank_at_rule_prelude as lxb_css_blank_qualified_rule_prelude;
-extern "C" fn lxb_css_blank_qualified_rule_prelude_end(
+fn lxb_css_blank_qualified_rule_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -512,7 +512,7 @@ extern "C" fn lxb_css_blank_qualified_rule_prelude_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-extern "C" fn lxb_css_blank_qualified_rule_block_begin(
+fn lxb_css_blank_qualified_rule_block_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -521,7 +521,7 @@ extern "C" fn lxb_css_blank_qualified_rule_block_begin(
     return &raw const lxb_css_blank_block as *const _;
 }
 use self::lxb_css_blank_at_rule_prelude as lxb_css_blank_qualified_rule_prelude_failed;
-extern "C" fn lxb_css_blank_qualified_rule_end(
+fn lxb_css_blank_qualified_rule_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -530,7 +530,7 @@ extern "C" fn lxb_css_blank_qualified_rule_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 use self::lxb_css_blank_list_rules_next as lxb_css_blank_block_next;
-extern "C" fn lxb_css_blank_block_end(
+fn lxb_css_blank_block_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -538,7 +538,7 @@ extern "C" fn lxb_css_blank_block_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-extern "C" fn lxb_css_blank_declarations_begin(
+fn lxb_css_blank_declarations_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -546,7 +546,7 @@ extern "C" fn lxb_css_blank_declarations_begin(
 ) -> *const lxb_css_syntax_cb_declarations_t {
     return &raw const lxb_css_blank_declaration as *const _;
 }
-extern "C" fn lxb_css_blank_declaration_name(
+fn lxb_css_blank_declaration_name(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -558,7 +558,7 @@ extern "C" fn lxb_css_blank_declaration_name(
     );
 }
 use self::lxb_css_blank_at_rule_prelude as lxb_css_blank_declaration_value;
-extern "C" fn lxb_css_blank_declaration_end(
+fn lxb_css_blank_declaration_end(
     mut parser: *mut lxb_css_parser_t,
     mut declarations: *mut ::core::ffi::c_void,
     mut ctx: *mut ::core::ffi::c_void,
@@ -569,7 +569,7 @@ extern "C" fn lxb_css_blank_declaration_end(
 ) -> lxb_status_t {
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-extern "C" fn lxb_css_blank_declarations_end(
+fn lxb_css_blank_declarations_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

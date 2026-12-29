@@ -570,7 +570,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_adjusted_current_node(
+unsafe fn lxb_html_tree_adjusted_current_node(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     if php_zend_type_core::ptr_is_present((*tree).fragment.is_null()) && (*(*tree).open_elements).length == 1 as size_t {
@@ -591,7 +591,7 @@ extern "C" fn lxb_html_tree_mathml_text_integration_point(
     return false_0 != 0;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_pop(
+unsafe fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
@@ -659,12 +659,12 @@ unsafe fn lxb_html_tree_insertion_mode_foreign_content_anything_else(
     let mut node: *mut lxb_dom_node_t = lxb_html_tree_adjusted_current_node(tree);
     if (*node).ns == LXB_NS_MATH as ::core::ffi::c_int as uintptr_t {
         (*tree).before_append_attr = Some(
-            lxb_html_tree_adjust_attributes_mathml
+            php_zend_helpers::transmute_const(lxb_html_tree_adjust_attributes_mathml as *const ())
                ,
         );
     } else if (*node).ns == LXB_NS_SVG as ::core::ffi::c_int as uintptr_t {
         (*tree).before_append_attr = Some(
-            lxb_html_tree_adjust_attributes_svg
+            php_zend_helpers::transmute_const(lxb_html_tree_adjust_attributes_svg as *const ())
                ,
         );
     }

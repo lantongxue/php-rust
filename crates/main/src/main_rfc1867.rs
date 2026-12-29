@@ -1254,7 +1254,7 @@ unsafe fn php_mime_get_hdr_value(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-unsafe extern "C" fn php_ap_getword(
+unsafe fn php_ap_getword(
     mut encoding: *const zend_encoding,
     mut line: *mut *mut ::core::ffi::c_char,
     mut stop: ::core::ffi::c_char,
@@ -1403,7 +1403,7 @@ unsafe fn substring_conf(
     *resp = '\0' as i32 as ::core::ffi::c_char;
     return result;
 }
-unsafe extern "C" fn php_ap_getword_conf(
+unsafe fn php_ap_getword_conf(
     mut encoding: *const zend_encoding,
     mut str: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -1440,7 +1440,7 @@ unsafe extern "C" fn php_ap_getword_conf(
         );
     };
 }
-unsafe extern "C" fn php_ap_basename(
+unsafe fn php_ap_basename(
     mut encoding: *const zend_encoding,
     mut path: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {

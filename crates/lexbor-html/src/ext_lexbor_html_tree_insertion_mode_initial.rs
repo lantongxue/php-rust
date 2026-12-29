@@ -827,7 +827,7 @@ static mut lxb_html_tree_insertion_mode_initial_doctype_lim_pub_start: [lxb_html
     },
 ];
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_initial(
+pub unsafe fn lxb_html_tree_insertion_mode_initial(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -849,7 +849,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_initial(
             }
             5 => {
                 (*tree).mode = Some(
-                    lxb_html_tree_insertion_mode_before_html
+                    php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_before_html as *const ())
                        ,
                 );
                 return lxb_html_tree_insertion_mode_initial_doctype(tree, token);
@@ -873,7 +873,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_initial(
             (*document).compat_mode = LXB_DOM_DOCUMENT_CMODE_QUIRKS;
         }
         (*tree).mode = Some(
-            lxb_html_tree_insertion_mode_before_html
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_before_html as *const ())
                ,
         );
         return false_0 != 0;

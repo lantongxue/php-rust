@@ -567,7 +567,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_html_element(
+unsafe fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
@@ -593,13 +593,13 @@ unsafe extern "C" fn lxb_html_tree_acknowledge_token_self_closing(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_pop(
+unsafe fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_active_formatting_push_marker(
+unsafe fn lxb_html_tree_active_formatting_push_marker(
     mut tree: *mut lxb_html_tree_t,
 ) -> lxb_status_t {
     return lexbor_array_push(
@@ -638,7 +638,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_text_open(
         (*tree).pending_table.have_non_ws = false_0 != 0;
         (*tree).original_mode = (*tree).mode;
         (*tree).mode = Some(
-            lxb_html_tree_insertion_mode_in_table_text
+            php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table_text as *const ())
                ,
         );
         return false_0 != 0;
@@ -693,7 +693,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_caption(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_caption
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_caption as *const ())
            ,
     );
     return true_0 != 0;
@@ -714,7 +714,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_colgroup(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_column_group
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_column_group as *const ())
            ,
     );
     return true_0 != 0;
@@ -752,7 +752,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_col(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_column_group
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_column_group as *const ())
            ,
     );
     return false_0 != 0;
@@ -773,7 +773,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_tbtfth(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table_body
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table_body as *const ())
            ,
     );
     return true_0 != 0;
@@ -811,7 +811,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_tdthtr(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table_body
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table_body as *const ())
            ,
     );
     return false_0 != 0;
@@ -991,7 +991,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_table_anything_else_closed(
     return lxb_html_tree_insertion_mode_in_table_anything_else(tree, token);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_table(
+pub unsafe fn lxb_html_tree_insertion_mode_in_table(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

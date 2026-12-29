@@ -1271,7 +1271,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_next(
     return lxb_css_syntax_tokenizer_token(tkz);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_syntax_token_consume(
+pub unsafe fn lxb_css_syntax_token_consume(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
 ) {
     let mut token: *mut lxb_css_syntax_token_t = ::core::ptr::null_mut::<

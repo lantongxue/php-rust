@@ -456,7 +456,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_frameset(
+pub unsafe fn lxb_html_tree_insertion_mode_after_frameset(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -484,7 +484,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_after_frameset(
             if php_zend_type_core::flags_any_set((*token).type_0 as ::core::ffi::c_int, LXB_HTML_TOKEN_TYPE_CLOSE as ::core::ffi::c_int)
             {
                 (*tree).mode = Some(
-                    lxb_html_tree_insertion_mode_after_after_frameset
+                    php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_after_after_frameset as *const ())
                        ,
                 );
                 return true_0 != 0;

@@ -566,7 +566,7 @@ pub unsafe fn lxb_css_serialize_str_handler(
         &raw mut ctx as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn lxb_css_str_cb(
+unsafe fn lxb_css_str_cb(
     mut data: *const lxb_char_t,
     mut len: size_t,
     mut cb_ctx: *mut ::core::ffi::c_void,

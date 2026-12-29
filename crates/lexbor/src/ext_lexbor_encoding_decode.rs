@@ -4595,7 +4595,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_x_user_defined(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_default_single(
+pub unsafe fn lxb_encoding_decode_default_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4603,7 +4603,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_default_single(
     return lxb_encoding_decode_utf_8_single(ctx, data, end);
 }
 #[no_mangle]
-pub extern "C" fn lxb_encoding_decode_auto_single(
+pub fn lxb_encoding_decode_auto_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4611,7 +4611,7 @@ pub extern "C" fn lxb_encoding_decode_auto_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub extern "C" fn lxb_encoding_decode_undefined_single(
+pub fn lxb_encoding_decode_undefined_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4619,7 +4619,7 @@ pub extern "C" fn lxb_encoding_decode_undefined_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_big5_single(
+pub unsafe fn lxb_encoding_decode_big5_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4714,7 +4714,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_big5_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_euc_jp_single(
+pub unsafe fn lxb_encoding_decode_euc_jp_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4843,7 +4843,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_euc_jp_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_euc_kr_single(
+pub unsafe fn lxb_encoding_decode_euc_kr_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4901,7 +4901,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_euc_kr_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_gbk_single(
+pub unsafe fn lxb_encoding_decode_gbk_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4909,7 +4909,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_gbk_single(
     return lxb_encoding_decode_gb18030_single(ctx, data, end);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_ibm866_single(
+pub unsafe fn lxb_encoding_decode_ibm866_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -4926,7 +4926,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_ibm866_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_2022_jp_single(
+pub unsafe fn lxb_encoding_decode_iso_2022_jp_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5151,7 +5151,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_2022_jp_single(
     return LXB_ENCODING_DECODE_CONTINUE as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_10_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_10_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5168,7 +5168,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_10_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_13_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_13_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5185,7 +5185,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_13_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_14_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_14_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5202,7 +5202,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_14_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_15_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_15_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5219,7 +5219,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_15_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_16_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_16_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5236,7 +5236,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_16_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_2_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_2_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5253,7 +5253,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_2_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_3_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_3_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5270,7 +5270,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_3_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_4_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_4_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5287,7 +5287,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_4_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_5_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_5_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5304,7 +5304,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_5_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_6_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_6_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5321,7 +5321,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_6_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_7_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_7_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5338,7 +5338,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_7_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_8_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_8_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5355,7 +5355,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_8_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_8_i_single(
+pub unsafe fn lxb_encoding_decode_iso_8859_8_i_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5372,7 +5372,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_iso_8859_8_i_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_koi8_r_single(
+pub unsafe fn lxb_encoding_decode_koi8_r_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5389,7 +5389,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_koi8_r_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_koi8_u_single(
+pub unsafe fn lxb_encoding_decode_koi8_u_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5406,7 +5406,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_koi8_u_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_shift_jis_single(
+pub unsafe fn lxb_encoding_decode_shift_jis_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5589,7 +5589,7 @@ unsafe fn lxb_encoding_decode_utf_16_single(
     return unit;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_utf_16be_single(
+pub unsafe fn lxb_encoding_decode_utf_16be_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5597,7 +5597,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_utf_16be_single(
     return lxb_encoding_decode_utf_16_single(ctx, true_0 != 0, data, end);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_utf_16le_single(
+pub unsafe fn lxb_encoding_decode_utf_16le_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5605,7 +5605,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_utf_16le_single(
     return lxb_encoding_decode_utf_16_single(ctx, false_0 != 0, data, end);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_utf_8_single(
+pub unsafe fn lxb_encoding_decode_utf_8_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -5983,7 +5983,7 @@ pub extern "C" fn lxb_encoding_decode_utf_8_length(
     return crate::lexbor_core::decode_utf8_length(data);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_gb18030_single(
+pub unsafe fn lxb_encoding_decode_gb18030_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6163,7 +6163,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_gb18030_single(
     return lxb_encoding_decode_gb18030_range(pointer);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_macintosh_single(
+pub unsafe fn lxb_encoding_decode_macintosh_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6180,7 +6180,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_macintosh_single(
         .codepoint;
 }
 #[no_mangle]
-pub extern "C" fn lxb_encoding_decode_replacement_single(
+pub fn lxb_encoding_decode_replacement_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6188,7 +6188,7 @@ pub extern "C" fn lxb_encoding_decode_replacement_single(
     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1250_single(
+pub unsafe fn lxb_encoding_decode_windows_1250_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6205,7 +6205,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1250_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1251_single(
+pub unsafe fn lxb_encoding_decode_windows_1251_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6222,7 +6222,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1251_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1252_single(
+pub unsafe fn lxb_encoding_decode_windows_1252_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6239,7 +6239,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1252_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1253_single(
+pub unsafe fn lxb_encoding_decode_windows_1253_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6256,7 +6256,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1253_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1254_single(
+pub unsafe fn lxb_encoding_decode_windows_1254_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6273,7 +6273,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1254_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1255_single(
+pub unsafe fn lxb_encoding_decode_windows_1255_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6290,7 +6290,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1255_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1256_single(
+pub unsafe fn lxb_encoding_decode_windows_1256_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6307,7 +6307,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1256_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1257_single(
+pub unsafe fn lxb_encoding_decode_windows_1257_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6324,7 +6324,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1257_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_1258_single(
+pub unsafe fn lxb_encoding_decode_windows_1258_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6341,7 +6341,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_1258_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_windows_874_single(
+pub unsafe fn lxb_encoding_decode_windows_874_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6358,7 +6358,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_windows_874_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_x_mac_cyrillic_single(
+pub unsafe fn lxb_encoding_decode_x_mac_cyrillic_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,
@@ -6375,7 +6375,7 @@ pub unsafe extern "C" fn lxb_encoding_decode_x_mac_cyrillic_single(
         .codepoint;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_decode_x_user_defined_single(
+pub unsafe fn lxb_encoding_decode_x_user_defined_single(
     mut ctx: *mut lxb_encoding_decode_t,
     mut data: *mut *const lxb_char_t,
     mut end: *const lxb_char_t,

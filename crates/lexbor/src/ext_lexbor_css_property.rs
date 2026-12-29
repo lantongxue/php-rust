@@ -2236,7 +2236,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 6 as size_t,
             unique: LXB_CSS_PROPERTY__UNDEF as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state__undef
+                php_zend_helpers::transmute_const(lxb_css_property_state__undef as *const ())
                    ,
             ),
             create: Some(
@@ -2260,7 +2260,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 7 as size_t,
             unique: LXB_CSS_PROPERTY__CUSTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state__custom
+                php_zend_helpers::transmute_const(lxb_css_property_state__custom as *const ())
                    ,
             ),
             create: Some(
@@ -2284,7 +2284,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 13 as size_t,
             unique: LXB_CSS_PROPERTY_ALIGN_CONTENT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_align_content
+                php_zend_helpers::transmute_const(lxb_css_property_state_align_content as *const ())
                    ,
             ),
             create: Some(
@@ -2310,7 +2310,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_ALIGN_ITEMS as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_align_items
+                php_zend_helpers::transmute_const(lxb_css_property_state_align_items as *const ())
                    ,
             ),
             create: Some(
@@ -2336,7 +2336,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_ALIGN_SELF as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_align_self
+                php_zend_helpers::transmute_const(lxb_css_property_state_align_self as *const ())
                    ,
             ),
             create: Some(
@@ -2363,7 +2363,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_ALIGNMENT_BASELINE as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_alignment_baseline
+                php_zend_helpers::transmute_const(lxb_css_property_state_alignment_baseline as *const ())
                    ,
             ),
             create: Some(
@@ -2389,7 +2389,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 16 as size_t,
             unique: LXB_CSS_PROPERTY_BACKGROUND_COLOR as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_background_color
+                php_zend_helpers::transmute_const(lxb_css_property_state_background_color as *const ())
                    ,
             ),
             create: Some(
@@ -2426,7 +2426,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_BASELINE_SHIFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_baseline_shift
+                php_zend_helpers::transmute_const(lxb_css_property_state_baseline_shift as *const ())
                    ,
             ),
             create: Some(
@@ -2459,7 +2459,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 15 as size_t,
             unique: LXB_CSS_PROPERTY_BASELINE_SOURCE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_baseline_source
+                php_zend_helpers::transmute_const(lxb_css_property_state_baseline_source as *const ())
                    ,
             ),
             create: Some(
@@ -2485,7 +2485,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 6 as size_t,
             unique: LXB_CSS_PROPERTY_BORDER as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_border
+                php_zend_helpers::transmute_const(lxb_css_property_state_border as *const ())
                    ,
             ),
             create: Some(
@@ -2535,7 +2535,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 13 as size_t,
             unique: LXB_CSS_PROPERTY_BORDER_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_bottom
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_bottom as *const ())
                    ,
             ),
             create: Some(
@@ -2586,7 +2586,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_BORDER_BOTTOM_COLOR as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_bottom_color
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_bottom_color as *const ())
                    ,
             ),
             create: Some(
@@ -2624,7 +2624,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_BORDER_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_left
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_left as *const ())
                    ,
             ),
             create: Some(
@@ -2675,7 +2675,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_BORDER_LEFT_COLOR as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_left_color
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_left_color as *const ())
                    ,
             ),
             create: Some(
@@ -2712,7 +2712,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_BORDER_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_right
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_right as *const ())
                    ,
             ),
             create: Some(
@@ -2763,7 +2763,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_BORDER_RIGHT_COLOR as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_right_color
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_right_color as *const ())
                    ,
             ),
             create: Some(
@@ -2800,7 +2800,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_BORDER_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_top
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_top as *const ())
                    ,
             ),
             create: Some(
@@ -2850,7 +2850,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 16 as size_t,
             unique: LXB_CSS_PROPERTY_BORDER_TOP_COLOR as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_border_top_color
+                php_zend_helpers::transmute_const(lxb_css_property_state_border_top_color as *const ())
                    ,
             ),
             create: Some(
@@ -2887,7 +2887,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 6 as size_t,
             unique: LXB_CSS_PROPERTY_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_bottom
+                php_zend_helpers::transmute_const(lxb_css_property_state_bottom as *const ())
                    ,
             ),
             create: Some(
@@ -2920,7 +2920,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_BOX_SIZING as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_box_sizing
+                php_zend_helpers::transmute_const(lxb_css_property_state_box_sizing as *const ())
                    ,
             ),
             create: Some(
@@ -2946,7 +2946,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 5 as size_t,
             unique: LXB_CSS_PROPERTY_CLEAR as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_clear
+                php_zend_helpers::transmute_const(lxb_css_property_state_clear as *const ())
                    ,
             ),
             create: Some(
@@ -2972,7 +2972,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 5 as size_t,
             unique: LXB_CSS_PROPERTY_COLOR as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_color
+                php_zend_helpers::transmute_const(lxb_css_property_state_color as *const ())
                    ,
             ),
             create: Some(
@@ -3009,7 +3009,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_DIRECTION as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_direction
+                php_zend_helpers::transmute_const(lxb_css_property_state_direction as *const ())
                    ,
             ),
             create: Some(
@@ -3035,7 +3035,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 7 as size_t,
             unique: LXB_CSS_PROPERTY_DISPLAY as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_display
+                php_zend_helpers::transmute_const(lxb_css_property_state_display as *const ())
                    ,
             ),
             create: Some(
@@ -3064,7 +3064,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_DOMINANT_BASELINE as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_dominant_baseline
+                php_zend_helpers::transmute_const(lxb_css_property_state_dominant_baseline as *const ())
                    ,
             ),
             create: Some(
@@ -3090,7 +3090,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 4 as size_t,
             unique: LXB_CSS_PROPERTY_FLEX as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_flex
+                php_zend_helpers::transmute_const(lxb_css_property_state_flex as *const ())
                    ,
             ),
             create: Some(
@@ -3143,7 +3143,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_FLEX_BASIS as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_flex_basis
+                php_zend_helpers::transmute_const(lxb_css_property_state_flex_basis as *const ())
                    ,
             ),
             create: Some(
@@ -3176,7 +3176,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_FLEX_DIRECTION as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_flex_direction
+                php_zend_helpers::transmute_const(lxb_css_property_state_flex_direction as *const ())
                    ,
             ),
             create: Some(
@@ -3202,7 +3202,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_FLEX_FLOW as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_flex_flow
+                php_zend_helpers::transmute_const(lxb_css_property_state_flex_flow as *const ())
                    ,
             ),
             create: Some(
@@ -3229,7 +3229,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_FLEX_GROW as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_flex_grow
+                php_zend_helpers::transmute_const(lxb_css_property_state_flex_grow as *const ())
                    ,
             ),
             create: Some(
@@ -3259,7 +3259,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_FLEX_SHRINK as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_flex_shrink
+                php_zend_helpers::transmute_const(lxb_css_property_state_flex_shrink as *const ())
                    ,
             ),
             create: Some(
@@ -3289,7 +3289,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_FLEX_WRAP as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_flex_wrap
+                php_zend_helpers::transmute_const(lxb_css_property_state_flex_wrap as *const ())
                    ,
             ),
             create: Some(
@@ -3315,7 +3315,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 5 as size_t,
             unique: LXB_CSS_PROPERTY_FLOAT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_float
+                php_zend_helpers::transmute_const(lxb_css_property_state_float as *const ())
                    ,
             ),
             create: Some(
@@ -3350,7 +3350,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_FLOAT_DEFER as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_float_defer
+                php_zend_helpers::transmute_const(lxb_css_property_state_float_defer as *const ())
                    ,
             ),
             create: Some(
@@ -3377,7 +3377,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_FLOAT_OFFSET as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_float_offset
+                php_zend_helpers::transmute_const(lxb_css_property_state_float_offset as *const ())
                    ,
             ),
             create: Some(
@@ -3410,7 +3410,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 15 as size_t,
             unique: LXB_CSS_PROPERTY_FLOAT_REFERENCE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_float_reference
+                php_zend_helpers::transmute_const(lxb_css_property_state_float_reference as *const ())
                    ,
             ),
             create: Some(
@@ -3436,7 +3436,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_FONT_FAMILY as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_font_family
+                php_zend_helpers::transmute_const(lxb_css_property_state_font_family as *const ())
                    ,
             ),
             create: Some(
@@ -3459,7 +3459,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_FONT_SIZE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_font_size
+                php_zend_helpers::transmute_const(lxb_css_property_state_font_size as *const ())
                    ,
             ),
             create: Some(
@@ -3495,7 +3495,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_FONT_STRETCH as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_font_stretch
+                php_zend_helpers::transmute_const(lxb_css_property_state_font_stretch as *const ())
                    ,
             ),
             create: Some(
@@ -3525,7 +3525,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_FONT_STYLE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_font_style
+                php_zend_helpers::transmute_const(lxb_css_property_state_font_style as *const ())
                    ,
             ),
             create: Some(
@@ -3556,7 +3556,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_FONT_WEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_font_weight
+                php_zend_helpers::transmute_const(lxb_css_property_state_font_weight as *const ())
                    ,
             ),
             create: Some(
@@ -3587,7 +3587,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_HANGING_PUNCTUATION as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_hanging_punctuation
+                php_zend_helpers::transmute_const(lxb_css_property_state_hanging_punctuation as *const ())
                    ,
             ),
             create: Some(
@@ -3616,7 +3616,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 6 as size_t,
             unique: LXB_CSS_PROPERTY_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_height
+                php_zend_helpers::transmute_const(lxb_css_property_state_height as *const ())
                    ,
             ),
             create: Some(
@@ -3649,7 +3649,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 7 as size_t,
             unique: LXB_CSS_PROPERTY_HYPHENS as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_hyphens
+                php_zend_helpers::transmute_const(lxb_css_property_state_hyphens as *const ())
                    ,
             ),
             create: Some(
@@ -3675,7 +3675,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 15 as size_t,
             unique: LXB_CSS_PROPERTY_INSET_BLOCK_END as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_inset_block_end
+                php_zend_helpers::transmute_const(lxb_css_property_state_inset_block_end as *const ())
                    ,
             ),
             create: Some(
@@ -3709,7 +3709,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_INSET_BLOCK_START as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_inset_block_start
+                php_zend_helpers::transmute_const(lxb_css_property_state_inset_block_start as *const ())
                    ,
             ),
             create: Some(
@@ -3742,7 +3742,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 16 as size_t,
             unique: LXB_CSS_PROPERTY_INSET_INLINE_END as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_inset_inline_end
+                php_zend_helpers::transmute_const(lxb_css_property_state_inset_inline_end as *const ())
                    ,
             ),
             create: Some(
@@ -3776,7 +3776,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_INSET_INLINE_START as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_inset_inline_start
+                php_zend_helpers::transmute_const(lxb_css_property_state_inset_inline_start as *const ())
                    ,
             ),
             create: Some(
@@ -3809,7 +3809,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 15 as size_t,
             unique: LXB_CSS_PROPERTY_JUSTIFY_CONTENT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_justify_content
+                php_zend_helpers::transmute_const(lxb_css_property_state_justify_content as *const ())
                    ,
             ),
             create: Some(
@@ -3835,7 +3835,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 4 as size_t,
             unique: LXB_CSS_PROPERTY_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_left
+                php_zend_helpers::transmute_const(lxb_css_property_state_left as *const ())
                    ,
             ),
             create: Some(
@@ -3868,7 +3868,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_LETTER_SPACING as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_letter_spacing
+                php_zend_helpers::transmute_const(lxb_css_property_state_letter_spacing as *const ())
                    ,
             ),
             create: Some(
@@ -3899,7 +3899,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_LINE_BREAK as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_line_break
+                php_zend_helpers::transmute_const(lxb_css_property_state_line_break as *const ())
                    ,
             ),
             create: Some(
@@ -3925,7 +3925,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_LINE_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_line_height
+                php_zend_helpers::transmute_const(lxb_css_property_state_line_height as *const ())
                    ,
             ),
             create: Some(
@@ -3957,7 +3957,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 6 as size_t,
             unique: LXB_CSS_PROPERTY_MARGIN as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_margin
+                php_zend_helpers::transmute_const(lxb_css_property_state_margin as *const ())
                    ,
             ),
             create: Some(
@@ -4026,7 +4026,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 13 as size_t,
             unique: LXB_CSS_PROPERTY_MARGIN_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_margin_bottom
+                php_zend_helpers::transmute_const(lxb_css_property_state_margin_bottom as *const ())
                    ,
             ),
             create: Some(
@@ -4059,7 +4059,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_MARGIN_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_margin_left
+                php_zend_helpers::transmute_const(lxb_css_property_state_margin_left as *const ())
                    ,
             ),
             create: Some(
@@ -4092,7 +4092,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_MARGIN_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_margin_right
+                php_zend_helpers::transmute_const(lxb_css_property_state_margin_right as *const ())
                    ,
             ),
             create: Some(
@@ -4125,7 +4125,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_MARGIN_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_margin_top
+                php_zend_helpers::transmute_const(lxb_css_property_state_margin_top as *const ())
                    ,
             ),
             create: Some(
@@ -4158,7 +4158,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_MAX_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_max_height
+                php_zend_helpers::transmute_const(lxb_css_property_state_max_height as *const ())
                    ,
             ),
             create: Some(
@@ -4191,7 +4191,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_MAX_WIDTH as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_max_width
+                php_zend_helpers::transmute_const(lxb_css_property_state_max_width as *const ())
                    ,
             ),
             create: Some(
@@ -4224,7 +4224,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_MIN_HEIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_min_height
+                php_zend_helpers::transmute_const(lxb_css_property_state_min_height as *const ())
                    ,
             ),
             create: Some(
@@ -4257,7 +4257,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_MIN_WIDTH as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_min_width
+                php_zend_helpers::transmute_const(lxb_css_property_state_min_width as *const ())
                    ,
             ),
             create: Some(
@@ -4290,7 +4290,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 7 as size_t,
             unique: LXB_CSS_PROPERTY_OPACITY as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_opacity
+                php_zend_helpers::transmute_const(lxb_css_property_state_opacity as *const ())
                    ,
             ),
             create: Some(
@@ -4322,7 +4322,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 5 as size_t,
             unique: LXB_CSS_PROPERTY_ORDER as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_order
+                php_zend_helpers::transmute_const(lxb_css_property_state_order as *const ())
                    ,
             ),
             create: Some(
@@ -4351,7 +4351,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_OVERFLOW_BLOCK as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_overflow_block
+                php_zend_helpers::transmute_const(lxb_css_property_state_overflow_block as *const ())
                    ,
             ),
             create: Some(
@@ -4377,7 +4377,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 15 as size_t,
             unique: LXB_CSS_PROPERTY_OVERFLOW_INLINE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_overflow_inline
+                php_zend_helpers::transmute_const(lxb_css_property_state_overflow_inline as *const ())
                    ,
             ),
             create: Some(
@@ -4403,7 +4403,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 13 as size_t,
             unique: LXB_CSS_PROPERTY_OVERFLOW_WRAP as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_overflow_wrap
+                php_zend_helpers::transmute_const(lxb_css_property_state_overflow_wrap as *const ())
                    ,
             ),
             create: Some(
@@ -4429,7 +4429,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_OVERFLOW_X as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_overflow_x
+                php_zend_helpers::transmute_const(lxb_css_property_state_overflow_x as *const ())
                    ,
             ),
             create: Some(
@@ -4455,7 +4455,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_OVERFLOW_Y as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_overflow_y
+                php_zend_helpers::transmute_const(lxb_css_property_state_overflow_y as *const ())
                    ,
             ),
             create: Some(
@@ -4481,7 +4481,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 7 as size_t,
             unique: LXB_CSS_PROPERTY_PADDING as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_padding
+                php_zend_helpers::transmute_const(lxb_css_property_state_padding as *const ())
                    ,
             ),
             create: Some(
@@ -4550,7 +4550,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_PADDING_BOTTOM as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_padding_bottom
+                php_zend_helpers::transmute_const(lxb_css_property_state_padding_bottom as *const ())
                    ,
             ),
             create: Some(
@@ -4583,7 +4583,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_PADDING_LEFT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_padding_left
+                php_zend_helpers::transmute_const(lxb_css_property_state_padding_left as *const ())
                    ,
             ),
             create: Some(
@@ -4616,7 +4616,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 13 as size_t,
             unique: LXB_CSS_PROPERTY_PADDING_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_padding_right
+                php_zend_helpers::transmute_const(lxb_css_property_state_padding_right as *const ())
                    ,
             ),
             create: Some(
@@ -4649,7 +4649,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_PADDING_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_padding_top
+                php_zend_helpers::transmute_const(lxb_css_property_state_padding_top as *const ())
                    ,
             ),
             create: Some(
@@ -4682,7 +4682,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 8 as size_t,
             unique: LXB_CSS_PROPERTY_POSITION as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_position
+                php_zend_helpers::transmute_const(lxb_css_property_state_position as *const ())
                    ,
             ),
             create: Some(
@@ -4708,7 +4708,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 5 as size_t,
             unique: LXB_CSS_PROPERTY_RIGHT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_right
+                php_zend_helpers::transmute_const(lxb_css_property_state_right as *const ())
                    ,
             ),
             create: Some(
@@ -4741,7 +4741,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 8 as size_t,
             unique: LXB_CSS_PROPERTY_TAB_SIZE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_tab_size
+                php_zend_helpers::transmute_const(lxb_css_property_state_tab_size as *const ())
                    ,
             ),
             create: Some(
@@ -4773,7 +4773,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_ALIGN as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_align
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_align as *const ())
                    ,
             ),
             create: Some(
@@ -4799,7 +4799,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_ALIGN_ALL as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_align_all
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_align_all as *const ())
                    ,
             ),
             create: Some(
@@ -4825,7 +4825,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 15 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_ALIGN_LAST as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_align_last
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_align_last as *const ())
                    ,
             ),
             create: Some(
@@ -4852,7 +4852,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_TEXT_COMBINE_UPRIGHT as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_combine_upright
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_combine_upright as *const ())
                    ,
             ),
             create: Some(
@@ -4880,7 +4880,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 15 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_DECORATION as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_decoration
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_decoration as *const ())
                    ,
             ),
             create: Some(
@@ -4933,7 +4933,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_TEXT_DECORATION_COLOR as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_decoration_color
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_decoration_color as *const ())
                    ,
             ),
             create: Some(
@@ -4972,7 +4972,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_TEXT_DECORATION_LINE as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_decoration_line
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_decoration_line as *const ())
                    ,
             ),
             create: Some(
@@ -5004,7 +5004,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             unique: LXB_CSS_PROPERTY_TEXT_DECORATION_STYLE as ::core::ffi::c_int
                 as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_decoration_style
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_decoration_style as *const ())
                    ,
             ),
             create: Some(
@@ -5031,7 +5031,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_INDENT as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_indent
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_indent as *const ())
                    ,
             ),
             create: Some(
@@ -5070,7 +5070,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_JUSTIFY as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_justify
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_justify as *const ())
                    ,
             ),
             create: Some(
@@ -5096,7 +5096,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 16 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_ORIENTATION as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_orientation
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_orientation as *const ())
                    ,
             ),
             create: Some(
@@ -5122,7 +5122,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 13 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_OVERFLOW as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_overflow
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_overflow as *const ())
                    ,
             ),
             create: Some(
@@ -5148,7 +5148,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_TEXT_TRANSFORM as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_text_transform
+                php_zend_helpers::transmute_const(lxb_css_property_state_text_transform as *const ())
                    ,
             ),
             create: Some(
@@ -5175,7 +5175,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 3 as size_t,
             unique: LXB_CSS_PROPERTY_TOP as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_top
+                php_zend_helpers::transmute_const(lxb_css_property_state_top as *const ())
                    ,
             ),
             create: Some(
@@ -5208,7 +5208,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_UNICODE_BIDI as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_unicode_bidi
+                php_zend_helpers::transmute_const(lxb_css_property_state_unicode_bidi as *const ())
                    ,
             ),
             create: Some(
@@ -5234,7 +5234,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 14 as size_t,
             unique: LXB_CSS_PROPERTY_VERTICAL_ALIGN as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_vertical_align
+                php_zend_helpers::transmute_const(lxb_css_property_state_vertical_align as *const ())
                    ,
             ),
             create: Some(
@@ -5273,7 +5273,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_VISIBILITY as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_visibility
+                php_zend_helpers::transmute_const(lxb_css_property_state_visibility as *const ())
                    ,
             ),
             create: Some(
@@ -5299,7 +5299,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 11 as size_t,
             unique: LXB_CSS_PROPERTY_WHITE_SPACE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_white_space
+                php_zend_helpers::transmute_const(lxb_css_property_state_white_space as *const ())
                    ,
             ),
             create: Some(
@@ -5325,7 +5325,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 5 as size_t,
             unique: LXB_CSS_PROPERTY_WIDTH as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_width
+                php_zend_helpers::transmute_const(lxb_css_property_state_width as *const ())
                    ,
             ),
             create: Some(
@@ -5358,7 +5358,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 10 as size_t,
             unique: LXB_CSS_PROPERTY_WORD_BREAK as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_word_break
+                php_zend_helpers::transmute_const(lxb_css_property_state_word_break as *const ())
                    ,
             ),
             create: Some(
@@ -5384,7 +5384,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_WORD_SPACING as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_word_spacing
+                php_zend_helpers::transmute_const(lxb_css_property_state_word_spacing as *const ())
                    ,
             ),
             create: Some(
@@ -5415,7 +5415,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_WORD_WRAP as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_word_wrap
+                php_zend_helpers::transmute_const(lxb_css_property_state_word_wrap as *const ())
                    ,
             ),
             create: Some(
@@ -5441,7 +5441,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 9 as size_t,
             unique: LXB_CSS_PROPERTY_WRAP_FLOW as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_wrap_flow
+                php_zend_helpers::transmute_const(lxb_css_property_state_wrap_flow as *const ())
                    ,
             ),
             create: Some(
@@ -5467,7 +5467,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_WRAP_THROUGH as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_wrap_through
+                php_zend_helpers::transmute_const(lxb_css_property_state_wrap_through as *const ())
                    ,
             ),
             create: Some(
@@ -5493,7 +5493,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 12 as size_t,
             unique: LXB_CSS_PROPERTY_WRITING_MODE as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_writing_mode
+                php_zend_helpers::transmute_const(lxb_css_property_state_writing_mode as *const ())
                    ,
             ),
             create: Some(
@@ -5519,7 +5519,7 @@ static mut lxb_css_property_data: [lxb_css_entry_data_t; 103] = {
             length: 7 as size_t,
             unique: LXB_CSS_PROPERTY_Z_INDEX as ::core::ffi::c_int as uintptr_t,
             state: Some(
-                lxb_css_property_state_z_index
+                php_zend_helpers::transmute_const(lxb_css_property_state_z_index as *const ())
                    ,
             ),
             create: Some(
@@ -5728,7 +5728,7 @@ pub unsafe extern "C" fn lxb_css_property__undef_serialize(
             "non-null function pointer",
         )((*undef).value.data, (*undef).value.length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_property__undef_serialize_name(
+pub unsafe fn lxb_css_property__undef_serialize_name(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,
@@ -5802,7 +5802,7 @@ pub unsafe extern "C" fn lxb_css_property__custom_serialize(
             "non-null function pointer",
         )((*custom).value.data, (*custom).value.length, ctx);
 }
-pub unsafe extern "C" fn lxb_css_property__custom_serialize_name(
+pub unsafe fn lxb_css_property__custom_serialize_name(
     mut style: *const ::core::ffi::c_void,
     mut cb: lexbor_serialize_cb_f,
     mut ctx: *mut ::core::ffi::c_void,

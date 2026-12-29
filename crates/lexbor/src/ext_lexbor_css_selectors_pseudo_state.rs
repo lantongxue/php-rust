@@ -358,7 +358,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_css_parser_state_set(
+unsafe fn lxb_css_parser_state_set(
     mut parser: *mut lxb_css_parser_t,
     mut state: lxb_css_parser_state_f,
 ) {
@@ -368,7 +368,7 @@ static lxb_css_selectors_comp: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_co
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                lxb_css_state_failed
+                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
                    ,
             ),
             end: Some(
@@ -377,7 +377,7 @@ static lxb_css_selectors_comp: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_co
             ),
         },
         prelude: Some(
-            lxb_css_selectors_state_complex_list
+            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
                ,
         ),
     }
@@ -400,7 +400,7 @@ unsafe fn lxb_css_selectors_state_pseudo_anb_begin(
     return lxb_css_parser_success(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function__undef(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function__undef(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -411,13 +411,13 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function__undef(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_current(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_current(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            lxb_css_selectors_state_complex_list
+            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -427,7 +427,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_current(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_dir(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_dir(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -438,13 +438,13 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_dir(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_has(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_has(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            lxb_css_selectors_state_relative_list
+            php_zend_helpers::transmute_const(lxb_css_selectors_state_relative_list as *const ())
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -454,13 +454,13 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_has(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_is(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_is(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            lxb_css_selectors_state_complex_list
+            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -470,7 +470,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_is(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_lang(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_lang(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -481,13 +481,13 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_lang(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_not(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_not(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            lxb_css_selectors_state_complex_list
+            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -497,7 +497,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_not(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_child(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_child(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -505,7 +505,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_child
     return lxb_css_selectors_state_pseudo_of_begin(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_col(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_col(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -513,7 +513,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_col(
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_last_child(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_last_child(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -521,7 +521,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_last_
     return lxb_css_selectors_state_pseudo_of_begin(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_last_col(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_last_col(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -529,7 +529,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_last_
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_last_of_type(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_last_of_type(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -537,7 +537,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_last_
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_of_type(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_nth_of_type(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -545,13 +545,13 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_nth_of_ty
     return lxb_css_selectors_state_pseudo_anb_begin(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_where(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_where(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            lxb_css_selectors_state_complex_list
+            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -561,7 +561,7 @@ pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_where(
     return true_0 != 0;
 }
 #[no_mangle]
-pub extern "C" fn lxb_css_selectors_state_pseudo_element_function__undef(
+pub fn lxb_css_selectors_state_pseudo_element_function__undef(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -569,7 +569,7 @@ pub extern "C" fn lxb_css_selectors_state_pseudo_element_function__undef(
     return true_0 != 0;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_selectors_state_pseudo_class_function_lexbor_contains(
+pub unsafe fn lxb_css_selectors_state_pseudo_class_function_lexbor_contains(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -847,7 +847,7 @@ unsafe fn lxb_css_selectors_state_pseudo_of_begin(
                 return lxb_css_parser_memory_fail(parser);
             }
             lxb_css_parser_state_set(parser, Some(
-                    lxb_css_selectors_state_complex_list
+                    php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
                        ,
                 ));
             return true_0 != 0;
@@ -855,7 +855,7 @@ unsafe fn lxb_css_selectors_state_pseudo_of_begin(
     }
     return lxb_css_parser_success(parser);
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_of_end(
+unsafe fn lxb_css_selectors_state_pseudo_of_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -870,7 +870,7 @@ unsafe extern "C" fn lxb_css_selectors_state_pseudo_of_end(
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn lxb_css_selectors_state_pseudo_of_back(
+unsafe fn lxb_css_selectors_state_pseudo_of_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

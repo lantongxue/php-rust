@@ -449,7 +449,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn lxb_html_tree_node_is(
+fn lxb_html_tree_node_is(
     node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
@@ -504,7 +504,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_caption_caption_closed(
     );
     lxb_html_tree_active_formatting_up_to_last_marker(tree);
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table as *const ())
            ,
     );
     return true_0 != 0;
@@ -545,7 +545,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_caption_ct_open_closed(
     );
     lxb_html_tree_active_formatting_up_to_last_marker(tree);
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table as *const ())
            ,
     );
     return false_0 != 0;
@@ -573,7 +573,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_caption_anything_else_closed(
     return lxb_html_tree_insertion_mode_in_caption_anything_else(tree, token);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_caption(
+pub unsafe fn lxb_html_tree_insertion_mode_in_caption(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

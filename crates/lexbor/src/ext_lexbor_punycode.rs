@@ -614,7 +614,7 @@ pub unsafe fn lxb_punycode_decode(
         &raw mut nctx as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn lxb_punycode_callback_cp(
+unsafe fn lxb_punycode_callback_cp(
     mut cps: *const lxb_codepoint_t,
     mut len: size_t,
     mut ctx: *mut ::core::ffi::c_void,

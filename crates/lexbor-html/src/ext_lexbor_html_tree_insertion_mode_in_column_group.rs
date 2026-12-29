@@ -475,7 +475,7 @@ pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lxb_html_tag_is_void;
 
 #[inline]
-extern "C" fn lxb_html_tree_node_is(
+fn lxb_html_tree_node_is(
     node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
@@ -495,7 +495,7 @@ unsafe extern "C" fn lxb_html_tree_current_node(
         as *mut lxb_dom_node_t;
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_html_element(
+unsafe fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
@@ -521,7 +521,7 @@ unsafe extern "C" fn lxb_html_tree_acknowledge_token_self_closing(
     }
 }
 #[inline]
-unsafe extern "C" fn lxb_html_tree_open_elements_pop(
+unsafe fn lxb_html_tree_open_elements_pop(
     mut tree: *mut lxb_html_tree_t,
 ) -> *mut lxb_dom_node_t {
     return lexbor_array_pop((*tree).open_elements) as *mut lxb_dom_node_t;
@@ -539,7 +539,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_column_group_anything_else(
     }
     lxb_html_tree_open_elements_pop(tree);
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table as *const ())
            ,
     );
     return false_0 != 0;
@@ -640,7 +640,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_column_group_colgroup_closed(
     }
     lxb_html_tree_open_elements_pop(tree);
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_table
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_table as *const ())
            ,
     );
     return true_0 != 0;
@@ -669,7 +669,7 @@ unsafe fn lxb_html_tree_insertion_mode_in_column_group_anything_else_closed(
     return lxb_html_tree_insertion_mode_in_column_group_anything_else(tree, token);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_in_column_group(
+pub unsafe fn lxb_html_tree_insertion_mode_in_column_group(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {

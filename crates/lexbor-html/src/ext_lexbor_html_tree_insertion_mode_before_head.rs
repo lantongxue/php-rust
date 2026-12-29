@@ -460,7 +460,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_html_tree_insert_html_element(
+unsafe fn lxb_html_tree_insert_html_element(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> *mut lxb_html_element_t {
@@ -472,7 +472,7 @@ unsafe extern "C" fn lxb_html_tree_insert_html_element(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_insertion_mode_before_head(
+pub unsafe fn lxb_html_tree_insertion_mode_before_head(
     mut tree: *mut lxb_html_tree_t,
     mut token: *mut lxb_html_token_t,
 ) -> bool {
@@ -516,7 +516,7 @@ unsafe fn lxb_html_tree_insertion_mode_before_head_open(
             }
             (*tree).has_explicit_head_tag = true_0 != 0;
             (*tree).mode = Some(
-                lxb_html_tree_insertion_mode_in_head
+                php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_head as *const ())
                    ,
             );
             current_block_20 = 8457315219000651999;
@@ -582,7 +582,7 @@ unsafe fn lxb_html_tree_insertion_mode_before_head_anything_else(
         return lxb_html_tree_process_abort(tree);
     }
     (*tree).mode = Some(
-        lxb_html_tree_insertion_mode_in_head
+        php_zend_helpers::transmute_const(lxb_html_tree_insertion_mode_in_head as *const ())
            ,
     );
     return false_0 != 0;

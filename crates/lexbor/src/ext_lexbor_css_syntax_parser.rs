@@ -318,7 +318,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn lxb_css_parser_token_end(
+fn lxb_css_parser_token_end(
     parser: &mut lxb_css_parser_t,
     mut offset: size_t,
 ) -> *const lxb_css_syntax_token_t {
@@ -358,7 +358,7 @@ unsafe fn lxb_css_syntax_parser_call_back(
     rules = (*parser).rules;
     if (*parser).rules <= (*parser).rules_begin {
         (*rules).state = Some(
-            lxb_css_state_stop
+            php_zend_helpers::transmute_const(lxb_css_state_stop as *const ())
                ,
         );
         return token;
@@ -462,7 +462,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_list_rules_push(
                ,
         ),
         state: Some(
-            lxb_css_state_blank
+            php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
                ,
         ),
         back: Some(
@@ -610,7 +610,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_block_push(
                ,
         ),
         state: Some(
-            lxb_css_state_blank
+            php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
                ,
         ),
         back: Some(
@@ -670,7 +670,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_declarations_push(
     *rule = lxb_css_syntax_rule {
         phase: phase,
         state: Some(
-            lxb_css_state_blank
+            php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
                ,
         ),
         back: Some(
@@ -841,7 +841,7 @@ fn lxb_css_syntax_parser_stack_pop(
     (*parser).rules = (*parser).rules.wrapping_offset(-1);
     return fresh0;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_list_rules(
+unsafe fn lxb_css_syntax_parser_list_rules(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -909,7 +909,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules(
     }
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_list_rules_at(
+unsafe fn lxb_css_syntax_parser_list_rules_at(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -924,7 +924,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules_at(
         false_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_css_syntax_parser_list_rules_qualified(
+unsafe fn lxb_css_syntax_parser_list_rules_qualified(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -966,7 +966,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_list_rules_qualified(
     }
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_list_rules_back(
+unsafe fn lxb_css_syntax_parser_list_rules_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1028,7 +1028,7 @@ unsafe fn lxb_css_syntax_parser_at_begin(
     }
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
+unsafe fn lxb_css_syntax_parser_at_rule(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1166,7 +1166,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_rule(
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_at_block(
+unsafe fn lxb_css_syntax_parser_at_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1189,7 +1189,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_block(
         (*at_rule).block,
     );
 }
-unsafe extern "C" fn lxb_css_syntax_parser_at_prelude_end(
+unsafe fn lxb_css_syntax_parser_at_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1201,7 +1201,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_prelude_end(
            ,
     );
     (*rule).state = Some(
-        lxb_css_state_success
+        php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
            ,
     );
     status = (*at_rule)
@@ -1214,7 +1214,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_prelude_end(
     }
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_at_prelude_end_consule_token(
+unsafe fn lxb_css_syntax_parser_at_prelude_end_consule_token(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1235,7 +1235,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_prelude_end_consule_token(
     }
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_at_back_to_prelude(
+unsafe fn lxb_css_syntax_parser_at_back_to_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1248,7 +1248,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_at_back_to_prelude(
     (*rule).skip_consume = false_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
+unsafe fn lxb_css_syntax_parser_qualified_rule(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1861,7 +1861,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule(
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule_block(
+unsafe fn lxb_css_syntax_parser_qualified_rule_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1886,7 +1886,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_rule_block(
         (*qualified_rule).block,
     );
 }
-unsafe extern "C" fn lxb_css_syntax_parser_qualified_prelude_end(
+unsafe fn lxb_css_syntax_parser_qualified_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1908,12 +1908,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_qualified_prelude_end(
            ,
     );
     (*rule).state = Some(
-        lxb_css_state_success
+        php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
            ,
     );
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_qualified_back_to_prelude(
+unsafe fn lxb_css_syntax_parser_qualified_back_to_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -1958,7 +1958,7 @@ unsafe fn lxb_css_syntax_parser_block_begin(
     lxb_css_syntax_token_consume((*parser).tkz);
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_block(
+unsafe fn lxb_css_syntax_parser_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2054,7 +2054,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block(
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(&mut *(parser), 0 as size_t);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_block_at(
+unsafe fn lxb_css_syntax_parser_block_at(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2069,7 +2069,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_at(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn lxb_css_syntax_parser_block_declarations(
+unsafe fn lxb_css_syntax_parser_block_declarations(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2112,7 +2112,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_declarations(
     }
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_block_qualified(
+unsafe fn lxb_css_syntax_parser_block_qualified(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2154,7 +2154,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_qualified(
     }
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_block_back(
+unsafe fn lxb_css_syntax_parser_block_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2167,7 +2167,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_block_back(
     (*rule).skip_consume = true_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_validate(
+unsafe fn lxb_css_syntax_parser_declarations_validate(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2190,7 +2190,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_validate(
     }
     return lxb_css_syntax_parser_declarations_begin(parser, token, rule);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_begin(
+unsafe fn lxb_css_syntax_parser_declarations_begin(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2218,7 +2218,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_begin(
     lxb_css_syntax_token_consume((*parser).tkz);
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_name(
+unsafe fn lxb_css_syntax_parser_declarations_name(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2259,7 +2259,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_name(
     );
     return lxb_css_syntax_parser_declarations_value(parser, token, rule);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
+unsafe fn lxb_css_syntax_parser_declarations_value(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -2482,7 +2482,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_value(
         }
     };
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
+unsafe fn lxb_css_syntax_parser_declarations_drop(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3176,7 +3176,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_drop(
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
+unsafe fn lxb_css_syntax_parser_declarations_next(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3188,7 +3188,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
     let mut name: lxb_css_syntax_declaration_name_f = None;
     if (*rule).state
         != Some(
-            lxb_css_state_success
+            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
                ,
         )
     {
@@ -3291,7 +3291,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declarations_next(
     (*rule).failed = false_0 != 0;
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declaration_back_to_value(
+unsafe fn lxb_css_syntax_parser_declaration_back_to_value(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3304,7 +3304,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_declaration_back_to_value(
     (*rule).skip_consume = false_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declaration_end(
+unsafe fn lxb_css_syntax_parser_declaration_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3325,7 +3325,7 @@ unsafe fn lxb_css_syntax_parser_declaration_end_handler(
     let mut status: lxb_status_t = 0;
     if (*rule).state
         != Some(
-            lxb_css_state_success
+            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
                ,
         )
     {
@@ -3350,7 +3350,7 @@ unsafe fn lxb_css_syntax_parser_declaration_end_handler(
     }
     return lxb_css_syntax_parser_declarations_end_h(parser, token, rule, skip_token);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_declarations_end(
+unsafe fn lxb_css_syntax_parser_declarations_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3382,7 +3382,7 @@ unsafe fn lxb_css_syntax_parser_declarations_end_h(
     }
     return lxb_css_syntax_parser_call_back(parser, token);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_components(
+unsafe fn lxb_css_syntax_parser_components(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3620,7 +3620,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components(
     (*rule).skip_consume = true_0 != 0;
     return lxb_css_parser_token_end(&mut *(parser), (*token).offset as size_t);
 }
-unsafe extern "C" fn lxb_css_syntax_parser_components_back_to_value(
+unsafe fn lxb_css_syntax_parser_components_back_to_value(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3633,7 +3633,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_components_back_to_value(
     (*rule).skip_consume = false_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_function(
+unsafe fn lxb_css_syntax_parser_function(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_function(
         }
     };
 }
-unsafe extern "C" fn lxb_css_syntax_parser_function_back(
+unsafe fn lxb_css_syntax_parser_function_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3726,7 +3726,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_function_back(
     (*rule).skip_consume = false_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_pipe(
+unsafe fn lxb_css_syntax_parser_pipe(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3745,7 +3745,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_pipe(
     }
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_pipe_back(
+unsafe fn lxb_css_syntax_parser_pipe_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3758,7 +3758,7 @@ unsafe extern "C" fn lxb_css_syntax_parser_pipe_back(
     (*rule).skip_consume = false_0 != 0;
     return token;
 }
-unsafe extern "C" fn lxb_css_syntax_parser_end_back(
+unsafe fn lxb_css_syntax_parser_end_back(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3768,12 +3768,12 @@ unsafe extern "C" fn lxb_css_syntax_parser_end_back(
            ,
     );
     (*rule).state = Some(
-        lxb_css_state_blank
+        php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
            ,
     );
     return token;
 }
-pub unsafe extern "C" fn lxb_css_syntax_parser_end(
+pub unsafe fn lxb_css_syntax_parser_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3785,7 +3785,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end(
     (*rule).skip_consume = true_0 != 0;
     if (*rule).state
         != Some(
-            lxb_css_state_success
+            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
                ,
         )
     {
@@ -3803,7 +3803,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end(
     (*rule).skip_consume = false_0 != 0;
     return lxb_css_syntax_parser_call_back(parser, token);
 }
-pub unsafe extern "C" fn lxb_css_syntax_parser_end_consume_token(
+pub unsafe fn lxb_css_syntax_parser_end_consume_token(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut rule: *mut lxb_css_syntax_rule_t,
@@ -3815,7 +3815,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_end_consume_token(
     (*rule).skip_consume = true_0 != 0;
     if (*rule).state
         != Some(
-            lxb_css_state_success
+            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
                ,
         )
     {

@@ -110,7 +110,7 @@ pub struct glob_path_stat {
 #[repr(C)]
 pub struct cclass {
     pub name: *const ::core::ffi::c_char,
-    pub isctype: php_zend_layout::OptExternFn1<::core::ffi::c_int, ::core::ffi::c_int>,
+    pub isctype: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_strnlen;
@@ -943,7 +943,7 @@ unsafe fn glob3(
     let mut dirp: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut err: ::core::ffi::c_int = 0;
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut readdirfunc: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent> =
+    let mut readdirfunc: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut dirent> =
         None;
     if pathend > pathend_last {
         return 1 as ::core::ffi::c_int;
@@ -973,10 +973,10 @@ unsafe fn glob3(
         readdirfunc = php_zend_helpers::transmute_const((*pglob).gl_readdir);
     } else {
         readdirfunc = ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut DIR, *mut dirent>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent>,
+            php_zend_layout::OptRustFn1<*mut DIR, *mut dirent>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut dirent>,
         >(Some(
-            readdir,
+            php_zend_helpers::transmute_const(readdir as *const ()),
         ));
     }
     loop {
@@ -1467,73 +1467,73 @@ static mut cclasses: [cclass; 13] = {
         cclass {
             name: b"alnum\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isalnum,
+                php_zend_helpers::transmute_const(isalnum as *const ()),
             ),
         },
         cclass {
             name: b"alpha\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isalpha,
+                php_zend_helpers::transmute_const(isalpha as *const ()),
             ),
         },
         cclass {
             name: b"blank\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isblank,
+                php_zend_helpers::transmute_const(isblank as *const ()),
             ),
         },
         cclass {
             name: b"cntrl\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                iscntrl,
+                php_zend_helpers::transmute_const(iscntrl as *const ()),
             ),
         },
         cclass {
             name: b"digit\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isdigit,
+                php_zend_helpers::transmute_const(isdigit as *const ()),
             ),
         },
         cclass {
             name: b"graph\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isgraph,
+                php_zend_helpers::transmute_const(isgraph as *const ()),
             ),
         },
         cclass {
             name: b"lower\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                islower,
+                php_zend_helpers::transmute_const(islower as *const ()),
             ),
         },
         cclass {
             name: b"print\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isprint,
+                php_zend_helpers::transmute_const(isprint as *const ()),
             ),
         },
         cclass {
             name: b"punct\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                ispunct,
+                php_zend_helpers::transmute_const(ispunct as *const ()),
             ),
         },
         cclass {
             name: b"space\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isspace,
+                php_zend_helpers::transmute_const(isspace as *const ()),
             ),
         },
         cclass {
             name: b"upper\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isupper,
+                php_zend_helpers::transmute_const(isupper as *const ()),
             ),
         },
         cclass {
             name: b"xdigit\0" as *const u8 as *const ::core::ffi::c_char,
             isctype: Some(
-                isxdigit,
+                php_zend_helpers::transmute_const(isxdigit as *const ()),
             ),
         },
         cclass {

@@ -356,7 +356,7 @@ pub(crate) unsafe extern "C" fn lxb_css_syntax_returned(
     return (*(*parser).rules).returned;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude(
+pub unsafe fn lxb_css_at_rule__undef_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -373,7 +373,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude(
     return lxb_css_parser_success(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude_end(
+pub unsafe fn lxb_css_at_rule__undef_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -394,7 +394,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__undef_block(
+pub unsafe fn lxb_css_at_rule__undef_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -403,7 +403,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_block(
     return lxb_css_state_at_rule_block_begin(parser, token, ctx, out_rule);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude_failed(
+pub unsafe fn lxb_css_at_rule__undef_prelude_failed(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -418,7 +418,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_prelude_failed(
     return lxb_css_parser_success(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__undef_end(
+pub unsafe fn lxb_css_at_rule__undef_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -432,7 +432,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__custom_prelude(
+pub unsafe fn lxb_css_at_rule__custom_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -440,7 +440,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_prelude(
     return lxb_css_at_rule__undef_prelude(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__custom_prelude_end(
+pub unsafe fn lxb_css_at_rule__custom_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -461,7 +461,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_prelude_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__custom_block(
+pub unsafe fn lxb_css_at_rule__custom_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -470,7 +470,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_block(
     return lxb_css_state_at_rule_block_begin(parser, token, ctx, out_rule);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__custom_prelude_failed(
+pub unsafe fn lxb_css_at_rule__custom_prelude_failed(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -478,7 +478,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_prelude_failed(
     return lxb_css_at_rule__undef_prelude_failed(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule__custom_end(
+pub unsafe fn lxb_css_at_rule__custom_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -492,7 +492,7 @@ pub unsafe extern "C" fn lxb_css_at_rule__custom_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_namespace_prelude(
+pub unsafe fn lxb_css_at_rule_namespace_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -509,7 +509,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_prelude(
     return lxb_css_parser_success(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_namespace_prelude_end(
+pub unsafe fn lxb_css_at_rule_namespace_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -520,7 +520,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_prelude_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_namespace_block(
+pub unsafe fn lxb_css_at_rule_namespace_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -530,7 +530,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_block(
     return lxb_css_state_at_rule_block_begin(parser, token, ctx, out_rule);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_namespace_prelude_failed(
+pub unsafe fn lxb_css_at_rule_namespace_prelude_failed(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -538,7 +538,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_prelude_failed(
     return lxb_css_at_rule__undef_prelude_failed(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_namespace_end(
+pub unsafe fn lxb_css_at_rule_namespace_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -558,7 +558,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_media_prelude(
+pub unsafe fn lxb_css_at_rule_media_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -575,7 +575,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_prelude(
     return lxb_css_parser_success(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_media_prelude_end(
+pub unsafe fn lxb_css_at_rule_media_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -586,7 +586,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_prelude_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_media_block(
+pub unsafe fn lxb_css_at_rule_media_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -595,7 +595,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_block(
     return lxb_css_state_at_rule_block_begin(parser, token, ctx, out_rule);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_media_prelude_failed(
+pub unsafe fn lxb_css_at_rule_media_prelude_failed(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_prelude_failed(
     return lxb_css_at_rule__undef_prelude_failed(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_media_end(
+pub unsafe fn lxb_css_at_rule_media_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -626,7 +626,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_font_face_prelude(
+pub unsafe fn lxb_css_at_rule_font_face_prelude(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -641,7 +641,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_prelude(
     return lxb_css_parser_success(parser);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_font_face_prelude_end(
+pub unsafe fn lxb_css_at_rule_font_face_prelude_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -652,7 +652,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_prelude_end(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_font_face_block(
+pub unsafe fn lxb_css_at_rule_font_face_block(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -661,7 +661,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_block(
     return lxb_css_state_at_rule_block_begin(parser, token, ctx, out_rule);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_font_face_prelude_failed(
+pub unsafe fn lxb_css_at_rule_font_face_prelude_failed(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -669,7 +669,7 @@ pub unsafe extern "C" fn lxb_css_at_rule_font_face_prelude_failed(
     return lxb_css_at_rule__undef_prelude_failed(parser, token, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_css_at_rule_font_face_end(
+pub unsafe fn lxb_css_at_rule_font_face_end(
     mut parser: *mut lxb_css_parser_t,
     mut token: *const lxb_css_syntax_token_t,
     mut ctx: *mut ::core::ffi::c_void,

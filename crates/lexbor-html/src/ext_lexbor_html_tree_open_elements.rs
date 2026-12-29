@@ -441,7 +441,7 @@ pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_h123456(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_html_tree_open_elements_pop_until_td_th(
+pub unsafe fn lxb_html_tree_open_elements_pop_until_td_th(
     mut tree: *mut lxb_html_tree_t,
 ) {
     let mut list: *mut *mut ::core::ffi::c_void = (*(*tree).open_elements).list;
