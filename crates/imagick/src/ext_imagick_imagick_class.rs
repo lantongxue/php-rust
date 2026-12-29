@@ -6981,21 +6981,24 @@ pub unsafe extern "C" fn zim_Imagick_importImagePixels(
     {
         return;
     }
-    if php_zend_type_core::value_is_negative(x) || php_zend_type_core::value_is_negative(y) {
-        php_imagick_throw_exception(
-            IMAGICK_CLASS,
-            b"The coordinates must be non-negative\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-        return;
-    }
-    if php_zend_type_core::value_is_nonpositive(width) || php_zend_type_core::value_is_nonpositive(height) {
-        php_imagick_throw_exception(
-            IMAGICK_CLASS,
-            b"The width and height must be greater than zero\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-        return;
+    match crate::imagick_core::pixel_region_error(x, y, width, height) {
+        1 => {
+            php_imagick_throw_exception(
+                IMAGICK_CLASS,
+                b"The coordinates must be non-negative\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return;
+        }
+        2 => {
+            php_imagick_throw_exception(
+                IMAGICK_CLASS,
+                b"The width and height must be greater than zero\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return;
+        }
+        _ => {}
     }
     array = (*pixels).value.arr as *mut HashTable;
     if zend_hash_num_elements(array) as size_t
@@ -7397,21 +7400,24 @@ pub unsafe extern "C" fn zim_Imagick_exportImagePixels(
     {
         return;
     }
-    if php_zend_type_core::value_is_negative(x) || php_zend_type_core::value_is_negative(y) {
-        php_imagick_throw_exception(
-            IMAGICK_CLASS,
-            b"The coordinates must be non-negative\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-        return;
-    }
-    if php_zend_type_core::value_is_nonpositive(width) || php_zend_type_core::value_is_nonpositive(height) {
-        php_imagick_throw_exception(
-            IMAGICK_CLASS,
-            b"The width and height must be greater than zero\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-        return;
+    match crate::imagick_core::pixel_region_error(x, y, width, height) {
+        1 => {
+            php_imagick_throw_exception(
+                IMAGICK_CLASS,
+                b"The coordinates must be non-negative\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return;
+        }
+        2 => {
+            php_imagick_throw_exception(
+                IMAGICK_CLASS,
+                b"The width and height must be greater than zero\0" as *const u8
+                    as *const ::core::ffi::c_char,
+            );
+            return;
+        }
+        _ => {}
     }
     if !php_imagick_validate_map(map) {
         php_imagick_throw_exception(

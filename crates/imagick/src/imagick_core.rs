@@ -83,6 +83,20 @@ pub fn validate_map(map: &[u8]) -> bool {
     map.iter().all(|b| b"RGBAOCYMKIP".contains(b))
 }
 
+
+/// import/exportImagePixels region validation: 0 = ok,
+/// 1 = negative coordinates, 2 = non-positive width/height.
+/// Coordinates are checked first upstream.
+pub fn pixel_region_error(x: i64, y: i64, width: i64, height: i64) -> u8 {
+    if x < 0 || y < 0 {
+        1
+    } else if width <= 0 || height <= 0 {
+        2
+    } else {
+        0
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -107,5 +121,10 @@ mod tests {
         assert!(validate_map(b""));
         assert!(!validate_map(b"RGBX"));
         assert!(!validate_map(b"rgb"));
+        assert_eq!(pixel_region_error(0, 0, 1, 1), 0);
+        assert_eq!(pixel_region_error(-1, 0, 1, 1), 1);
+        assert_eq!(pixel_region_error(0, -1, 0, 0), 1);
+        assert_eq!(pixel_region_error(0, 0, 0, 1), 2);
+        assert_eq!(pixel_region_error(0, 0, 1, -5), 2);
     }
 }
