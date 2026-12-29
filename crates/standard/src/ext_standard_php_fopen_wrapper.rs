@@ -718,7 +718,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
                 ::core::ptr::null_mut::<*mut ::core::ffi::c_char>(),
                 10 as ::core::ffi::c_int,
             ) as zend_long;
-            if php_zend_type_core::value_is_negative(max_memory) {
+            if !crate::net_core::temp_maxmemory_valid(max_memory) {
                 zend_argument_value_error(
                     2 as uint32_t,
                     b"must be greater than or equal to 0\0" as *const u8

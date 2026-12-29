@@ -73,6 +73,63 @@ pub fn long_to_ipv4(ip: u64, out: &mut [u8]) -> usize {
     pos
 }
 
+
+/// stream_socket_recvfrom length must be positive.
+pub fn stream_read_len_valid(len: i64) -> bool {
+    len > 0
+}
+
+/// stream_get_contents maxlen: -1 (PHP_STREAM_COPY_ALL)
+/// or non-negative.
+pub fn stream_copy_maxlen_valid(maxlen: i64) -> bool {
+    maxlen >= -1
+}
+
+/// stream_select timeout classification, upstream order:
+/// 1 microseconds given while seconds null, 2 seconds
+/// negative, 3 microseconds negative, else 0. When both
+/// are null no range check runs.
+pub fn stream_select_timeout_error(sec_null: bool, usec_null: bool, sec: i64, usec: i64) -> i32 {
+    if sec_null && !usec_null && usec != 0 {
+        1
+    } else if !sec_null && sec < 0 {
+        2
+    } else if !sec_null && usec < 0 {
+        3
+    } else {
+        0
+    }
+}
+
+/// stream_get_line max_length: negative rejected, zero
+/// becomes the default chunk size.
+pub fn stream_record_max_length(max_length: i64, chunk_size: i64) -> Option<i64> {
+    if max_length < 0 {
+        None
+    } else if max_length == 0 {
+        Some(chunk_size)
+    } else {
+        Some(max_length)
+    }
+}
+
+/// stream_set_chunk_size classification: 1 non-positive,
+/// 2 above INT_MAX, else 0.
+pub fn stream_chunk_size_error(size: i64) -> i32 {
+    if size <= 0 {
+        1
+    } else if size > i32::MAX as i64 {
+        2
+    } else {
+        0
+    }
+}
+
+/// php://temp/maxmemory value must be non-negative.
+pub fn temp_maxmemory_valid(max_memory: i64) -> bool {
+    max_memory >= 0
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -113,5 +170,22 @@ mod tests {
         let n = long_to_ipv4(4294967296, &mut buf);
         assert_eq!(&buf[..n], b"0.0.0.0");
         assert_eq!(ipv4_to_long(b"192.168.0.1"), Some(3232235521));
+        assert!(stream_read_len_valid(1) && !stream_read_len_valid(0) && !stream_read_len_valid(-1));
+        assert!(stream_copy_maxlen_valid(-1) && stream_copy_maxlen_valid(0));
+        assert!(!stream_copy_maxlen_valid(-2));
+        assert_eq!(stream_select_timeout_error(true, false, 0, 5), 1);
+        assert_eq!(stream_select_timeout_error(true, false, 0, 0), 0);
+        assert_eq!(stream_select_timeout_error(true, true, -1, -1), 0);
+        assert_eq!(stream_select_timeout_error(false, false, -1, -1), 2);
+        assert_eq!(stream_select_timeout_error(false, false, 0, -1), 3);
+        assert_eq!(stream_select_timeout_error(false, true, 1, 0), 0);
+        assert_eq!(stream_record_max_length(-1, 8192), None);
+        assert_eq!(stream_record_max_length(0, 8192), Some(8192));
+        assert_eq!(stream_record_max_length(10, 8192), Some(10));
+        assert_eq!(stream_chunk_size_error(0), 1);
+        assert_eq!(stream_chunk_size_error(-1), 1);
+        assert_eq!(stream_chunk_size_error(2147483647), 0);
+        assert_eq!(stream_chunk_size_error(2147483648), 2);
+        assert!(temp_maxmemory_valid(0) && !temp_maxmemory_valid(-1));
     }
 }

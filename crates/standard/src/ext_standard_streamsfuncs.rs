@@ -2786,7 +2786,7 @@ pub unsafe extern "C" fn zif_stream_socket_recvfrom(
             _ => {}
         }
     }
-    if php_zend_type_core::value_is_nonpositive(to_read) {
+    if !crate::net_core::stream_read_len_valid(to_read) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3008,7 +3008,7 @@ pub unsafe extern "C" fn zif_stream_get_contents(
     }
     if maxlen_is_null {
         maxlen = PHP_STREAM_COPY_ALL as ssize_t as zend_long;
-    } else if php_zend_type_core::value_is_negative(maxlen) && maxlen != PHP_STREAM_COPY_ALL as zend_long {
+    } else if !crate::net_core::stream_copy_maxlen_valid(maxlen) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to -1\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4145,7 +4145,7 @@ pub unsafe extern "C" fn zif_stream_select(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if php_zend_type_core::value_is_nonzero(secnull as ::core::ffi::c_int) && !usecnull {
+    if crate::net_core::stream_select_timeout_error(secnull, usecnull, sec, usec) == 1 {
         if php_zend_type_core::value_is_nonzero(usec) {
             zend_argument_value_error(
                 5 as uint32_t,
@@ -4156,13 +4156,13 @@ pub unsafe extern "C" fn zif_stream_select(
         }
     }
     if !secnull {
-        if php_zend_type_core::value_is_negative(sec) {
+        if crate::net_core::stream_select_timeout_error(secnull, usecnull, sec, usec) == 2 {
             zend_argument_value_error(
                 4 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
             );
             return;
-        } else if php_zend_type_core::value_is_negative(usec) {
+        } else if crate::net_core::stream_select_timeout_error(secnull, usecnull, sec, usec) == 3 {
             zend_argument_value_error(
                 5 as uint32_t,
                 b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6067,15 +6067,15 @@ pub unsafe extern "C" fn zif_stream_get_line(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(max_length) {
-        zend_argument_value_error(
-            2 as uint32_t,
-            b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
-        );
-        return;
-    }
-    if php_zend_type_core::value_is_zero(max_length) {
-        max_length = PHP_SOCK_CHUNK_SIZE as zend_long;
+    match crate::net_core::stream_record_max_length(max_length, PHP_SOCK_CHUNK_SIZE as zend_long) {
+        Some(normalized) => max_length = normalized,
+        None => {
+            zend_argument_value_error(
+                2 as uint32_t,
+                b"must be greater than or equal to 0\0" as *const u8 as *const ::core::ffi::c_char,
+            );
+            return;
+        }
     }
     buf = php_stream_get_record(stream, max_length as size_t, str, str_len);
     if php_zend_type_core::ptr_is_present(buf.is_null()) {
@@ -6629,14 +6629,14 @@ pub unsafe extern "C" fn zif_stream_set_chunk_size(
         }
         return;
     }
-    if php_zend_type_core::value_is_nonpositive(csize) {
+    if crate::net_core::stream_chunk_size_error(csize) == 1 {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than 0\0" as *const u8 as *const ::core::ffi::c_char,
         );
         return;
     }
-    if csize > INT_MAX as zend_long {
+    if crate::net_core::stream_chunk_size_error(csize) == 2 {
         zend_argument_value_error(
             2 as uint32_t,
             b"is too large\0" as *const u8 as *const ::core::ffi::c_char,
