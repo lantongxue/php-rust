@@ -748,7 +748,7 @@ unsafe fn strip_leading_nops(
         (*b).start = (*b).start.wrapping_add(1);
         (*b).len = (*b).len.wrapping_sub(1);
         if !(crate::zend_type_core::value_is_positive((*b).len)
-            && (*opcodes.offset((*b).start as isize)).opcode as ::core::ffi::c_int == ZEND_NOP)
+            && (*opcodes.wrapping_offset((*b).start as isize)).opcode as ::core::ffi::c_int == ZEND_NOP)
         {
             break;
         }
@@ -3435,22 +3435,22 @@ unsafe fn get_target_block(
     let mut b: ::core::ffi::c_int = 0;
     let mut target_block: *mut zend_basic_block = (*cfg)
         .blocks
-        .offset(*(*block).successors.offset(n as isize) as isize);
+        .wrapping_offset(*(*block).successors.wrapping_offset(n as isize) as isize);
     if crate::zend_type_core::value_is_zero((*target_block).len)
         && crate::zend_type_core::flags_are_clear((*target_block).flags, ZEND_BB_PROTECTED as uint32_t)
     {
         loop {
             b = *(*target_block)
                 .successors
-                .offset(0 as ::core::ffi::c_int as isize);
-            target_block = (*cfg).blocks.offset(b as isize);
+                .wrapping_offset(0 as ::core::ffi::c_int as isize);
+            target_block = (*cfg).blocks.wrapping_offset(b as isize);
             if !(crate::zend_type_core::value_is_zero((*target_block).len)
                 && crate::zend_type_core::flags_are_clear((*target_block).flags, ZEND_BB_PROTECTED as uint32_t))
             {
                 break;
             }
         }
-        *(*block).successors.offset(n as isize) = b;
+        *(*block).successors.wrapping_offset(n as isize) = b;
         *opt_count = (*opt_count).wrapping_add(1);
     }
     return target_block;

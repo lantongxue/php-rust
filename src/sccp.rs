@@ -1039,10 +1039,10 @@ unsafe fn can_replace_op1(
         }
         ZEND_VERIFY_RETURN_TYPE => return false,
         ZEND_OP_DATA => {
-            return (*opline.offset(-(1 as ::core::ffi::c_int as isize))).opcode
+            return (*opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
                 as ::core::ffi::c_int
                 != ZEND_ASSIGN_OBJ_REF
-                && (*opline.offset(-(1 as ::core::ffi::c_int as isize))).opcode
+                && (*opline.wrapping_offset(-(1 as ::core::ffi::c_int as isize))).opcode
                     as ::core::ffi::c_int
                     != ZEND_ASSIGN_STATIC_PROP_REF;
         }

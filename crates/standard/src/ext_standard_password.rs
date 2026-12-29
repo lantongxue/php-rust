@@ -770,30 +770,30 @@ unsafe fn php_password_bcrypt_get_cost(
     let mut h: *const ::core::ffi::c_char = &raw const (*hash).val
         as *const ::core::ffi::c_char;
     if (*hash).len != 60 as size_t
-        || *h.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        || *h.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '$' as i32
-        || *h.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        || *h.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '2' as i32
-        || *h.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        || *h.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != 'y' as i32
-        || *h.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        || *h.wrapping_offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '$' as i32
-        || !(*h.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        || !(*h.wrapping_offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             >= '0' as i32
-            && *h.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            && *h.wrapping_offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 <= '9' as i32)
-        || !(*h.offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        || !(*h.wrapping_offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             >= '0' as i32
-            && *h.offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            && *h.wrapping_offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 <= '9' as i32)
-        || *h.offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        || *h.wrapping_offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             != '$' as i32
     {
         return php_zend_type_core::value_is_nonzero(false_0);
     }
-    *cost = ((*h.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    *cost = ((*h.wrapping_offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         - '0' as i32) * 10 as ::core::ffi::c_int
-        + (*h.offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        + (*h.wrapping_offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             - '0' as i32)) as zend_long;
     return *cost >= 4 as zend_long && *cost <= 31 as zend_long;
 }

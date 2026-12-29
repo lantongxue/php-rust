@@ -1281,19 +1281,19 @@ unsafe fn variable_defined_or_used_in_range(
     mut end: ::core::ffi::c_int,
 ) -> bool {
     while start < end {
-        let mut ssa_op: *const zend_ssa_op = (*ssa).ops.offset(start as isize) as *mut zend_ssa_op;
+        let mut ssa_op: *const zend_ssa_op = (*ssa).ops.wrapping_offset(start as isize) as *mut zend_ssa_op;
         if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
-            && (*(*ssa).vars.offset((*ssa_op).op1_def as isize)).var == var
+            && (*(*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize)).var == var
             || (*ssa_op).op2_def >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.offset((*ssa_op).op2_def as isize)).var == var
+                && (*(*ssa).vars.wrapping_offset((*ssa_op).op2_def as isize)).var == var
             || (*ssa_op).result_def >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.offset((*ssa_op).result_def as isize)).var == var
+                && (*(*ssa).vars.wrapping_offset((*ssa_op).result_def as isize)).var == var
             || (*ssa_op).op1_use >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.offset((*ssa_op).op1_use as isize)).var == var
+                && (*(*ssa).vars.wrapping_offset((*ssa_op).op1_use as isize)).var == var
             || (*ssa_op).op2_use >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.offset((*ssa_op).op2_use as isize)).var == var
+                && (*(*ssa).vars.wrapping_offset((*ssa_op).op2_use as isize)).var == var
             || (*ssa_op).result_use >= 0 as ::core::ffi::c_int
-                && (*(*ssa).vars.offset((*ssa_op).result_use as isize)).var == var
+                && (*(*ssa).vars.wrapping_offset((*ssa_op).result_use as isize)).var == var
         {
             return true;
         }
@@ -1558,7 +1558,7 @@ unsafe fn compress_block(
     mut block: *mut zend_basic_block,
 ) {
     while crate::zend_type_core::value_is_positive((*block).len) {
-        let mut opline: *mut zend_op = (*op_array).opcodes.offset(
+        let mut opline: *mut zend_op = (*op_array).opcodes.wrapping_offset(
             (*block)
                 .start
                 .wrapping_add((*block).len)
@@ -7066,16 +7066,11 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                             (*opline).result.var,
                         ) as ::core::ffi::c_int
                             != 0
-                        && !variable_defined_or_used_in_range(
-                            ssa,
-                            ((*opline).result.var as usize)
+                        && !variable_defined_or_used_in_range(ssa, ((*opline).result.var as usize)
                                 .wrapping_div(::core::mem::size_of::<zval>() as usize)
                                 .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
-                                as uint32_t as ::core::ffi::c_int,
-                            (*(*ssa).vars.offset(src_var as isize)).definition
-                                + 1 as ::core::ffi::c_int,
-                            op_1,
-                        )
+                                as uint32_t as ::core::ffi::c_int, (*(*ssa).vars.offset(src_var as isize)).definition
+                                + 1 as ::core::ffi::c_int, op_1)
                     {
                         let mut orig_var_0: ::core::ffi::c_int =
                             (*(*ssa).ops.offset(op_1 as isize)).result_use;
@@ -7395,17 +7390,12 @@ pub unsafe extern "C" fn zend_dfa_optimize_op_array(
                                     (*opline).op1.var,
                                 ) as ::core::ffi::c_int
                                     != 0
-                                && !variable_defined_or_used_in_range(
-                                    ssa,
-                                    ((*opline).op1.var as usize)
+                                && !variable_defined_or_used_in_range(ssa, ((*opline).op1.var as usize)
                                         .wrapping_div(::core::mem::size_of::<zval>() as usize)
                                         .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize)
                                         as uint32_t
-                                        as ::core::ffi::c_int,
-                                    (*(*ssa).vars.offset(src_var_0 as isize)).definition
-                                        + 1 as ::core::ffi::c_int,
-                                    op_1,
-                                )
+                                        as ::core::ffi::c_int, (*(*ssa).vars.offset(src_var_0 as isize)).definition
+                                        + 1 as ::core::ffi::c_int, op_1)
                             {
                                 let mut op_2_0: ::core::ffi::c_int =
                                     (*(*ssa).vars.offset(src_var_0 as isize)).definition;

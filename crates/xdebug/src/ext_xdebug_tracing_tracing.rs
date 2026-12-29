@@ -880,7 +880,7 @@ unsafe fn xdebug_is_static_call(
         && !((*opcode_ptr).opcode as ::core::ffi::c_int == ZEND_FETCH_STATIC_PROP_W
             || (*opcode_ptr).opcode as ::core::ffi::c_int == ZEND_FETCH_STATIC_PROP_RW)
     {
-        opcode_ptr = opcode_ptr.offset(-(1 as ::core::ffi::c_int as isize));
+        opcode_ptr = opcode_ptr.wrapping_offset(-(1 as ::core::ffi::c_int as isize));
         if opcode_ptr < first_opcode {
             return 0 as ::core::ffi::c_int;
         }
@@ -917,7 +917,7 @@ unsafe fn xdebug_find_referenced_opline(
     scan_opcode = cur_opcode;
     found = 0 as ::core::ffi::c_int;
     loop {
-        scan_opcode = scan_opcode.offset(-1);
+        scan_opcode = scan_opcode.wrapping_offset(-1);
         if (*scan_opcode).result_type as ::core::ffi::c_int == IS_VAR
             && (*scan_opcode).result.var as size_t == variable_number
         {
@@ -974,12 +974,7 @@ unsafe fn xdebug_find_var_name(
         );
         return name.d;
     }
-    is_static = xdebug_is_static_call(
-        (*op_array).opcodes,
-        cur_opcode,
-        prev_opcode,
-        &raw mut static_opcode_ptr,
-    );
+    is_static = xdebug_is_static_call((*op_array).opcodes, cur_opcode, prev_opcode, &raw mut static_opcode_ptr);
     options = xdebug_var_export_options_from_ini();
     (*options).no_decoration = 1 as ::core::ffi::c_int;
     if (*cur_opcode).op1_type as ::core::ffi::c_int == IS_CV {
@@ -1537,11 +1532,7 @@ unsafe fn xdebug_common_assign_dim_handler(
                         .val as *mut ::core::ffi::c_char,
                 );
             } else {
-                let mut referenced_opline: *const zend_op = xdebug_find_referenced_opline(
-                    execute_data,
-                    cur_opcode,
-                    2 as ::core::ffi::c_int,
-                );
+                let mut referenced_opline: *const zend_op = xdebug_find_referenced_opline(execute_data, cur_opcode, 2 as ::core::ffi::c_int);
                 right_full_varname = xdebug_find_var_name(
                     execute_data,
                     referenced_opline,
@@ -1556,11 +1547,7 @@ unsafe fn xdebug_common_assign_dim_handler(
                         .val as *mut ::core::ffi::c_char,
                 );
             } else {
-                let mut referenced_opline_0: *const zend_op = xdebug_find_referenced_opline(
-                    execute_data,
-                    next_opcode,
-                    1 as ::core::ffi::c_int,
-                );
+                let mut referenced_opline_0: *const zend_op = xdebug_find_referenced_opline(execute_data, next_opcode, 1 as ::core::ffi::c_int);
                 right_full_varname = xdebug_find_var_name(
                     execute_data,
                     referenced_opline_0,
@@ -1577,11 +1564,7 @@ unsafe fn xdebug_common_assign_dim_handler(
                         .val as *mut ::core::ffi::c_char,
                 );
             } else {
-                let mut referenced_opline_1: *const zend_op = xdebug_find_referenced_opline(
-                    execute_data,
-                    next_opcode,
-                    1 as ::core::ffi::c_int,
-                );
+                let mut referenced_opline_1: *const zend_op = xdebug_find_referenced_opline(execute_data, next_opcode, 1 as ::core::ffi::c_int);
                 right_full_varname = xdebug_find_var_name(
                     execute_data,
                     referenced_opline_1,

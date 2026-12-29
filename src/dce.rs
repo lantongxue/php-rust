@@ -653,7 +653,7 @@ unsafe fn is_bad_mod(
     if def < 0 as ::core::ffi::c_int {
         return true;
     }
-    if crate::zend_type_core::flags_any_set((*(*ssa).var_info.offset(use_0 as isize)).type_0, MAY_BE_REF as uint32_t) {
+    if crate::zend_type_core::flags_any_set((*(*ssa).var_info.wrapping_offset(use_0 as isize)).type_0, MAY_BE_REF as uint32_t) {
         return true;
     }
     return false;
@@ -1114,11 +1114,11 @@ unsafe fn get_common_phi_source(
     let mut _end: ::core::ffi::c_int = if (*phi).pi >= 0 as ::core::ffi::c_int {
         1 as ::core::ffi::c_int
     } else {
-        (*(*ssa).cfg.blocks.offset((*phi).block as isize)).predecessors_count
+        (*(*ssa).cfg.blocks.wrapping_offset((*phi).block as isize)).predecessors_count
     };
     _i = 0 as ::core::ffi::c_int;
     while _i < _end {
-        source = *(*_phi).sources.offset(_i as isize);
+        source = *(*_phi).sources.wrapping_offset(_i as isize);
         if !(source == (*phi).ssa_var) {
             if common_source == -(1 as ::core::ffi::c_int) {
                 common_source = source;
@@ -1152,19 +1152,19 @@ unsafe fn may_break_varargs(
     mut ssa_op: *const zend_ssa_op,
 ) -> bool {
     if (*ssa_op).op1_def >= 0 as ::core::ffi::c_int
-        && ((*(*ssa).vars.offset((*ssa_op).op1_def as isize)).var as uint32_t)
+        && ((*(*ssa).vars.wrapping_offset((*ssa_op).op1_def as isize)).var as uint32_t)
             < (*op_array).num_args
     {
         return true;
     }
     if (*ssa_op).op2_def >= 0 as ::core::ffi::c_int
-        && ((*(*ssa).vars.offset((*ssa_op).op2_def as isize)).var as uint32_t)
+        && ((*(*ssa).vars.wrapping_offset((*ssa_op).op2_def as isize)).var as uint32_t)
             < (*op_array).num_args
     {
         return true;
     }
     if (*ssa_op).result_def >= 0 as ::core::ffi::c_int
-        && ((*(*ssa).vars.offset((*ssa_op).result_def as isize)).var as uint32_t)
+        && ((*(*ssa).vars.wrapping_offset((*ssa_op).result_def as isize)).var as uint32_t)
             < (*op_array).num_args
     {
         return true;
@@ -1308,11 +1308,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
                         != 0
                         && !may_throw_dce_exception(&*((*op_array).opcodes.offset(i as isize) as *mut zend_op))
                     || crate::zend_type_core::value_is_nonzero(has_varargs as ::core::ffi::c_int)
-                        && may_break_varargs(
-                            op_array,
-                            ssa,
-                            (*ssa).ops.offset(i as isize) as *mut zend_ssa_op,
-                        ) as ::core::ffi::c_int
+                        && may_break_varargs(op_array, ssa, (*ssa).ops.offset(i as isize) as *mut zend_ssa_op) as ::core::ffi::c_int
                             != 0
                 {
                     if (*(*op_array).opcodes.offset(i as isize)).opcode as ::core::ffi::c_int

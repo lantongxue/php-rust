@@ -1437,12 +1437,12 @@ unsafe fn zend_strnieq(
     mut ptr2: *const ::core::ffi::c_char,
     mut num: size_t,
 ) -> bool {
-    let mut end: *const ::core::ffi::c_char = ptr1.offset(num as isize);
+    let mut end: *const ::core::ffi::c_char = ptr1.wrapping_offset(num as isize);
     while ptr1 < end {
         let fresh1 = ptr1;
-        ptr1 = ptr1.offset(1);
+        ptr1 = ptr1.wrapping_offset(1);
         let fresh2 = ptr2;
-        ptr2 = ptr2.offset(1);
+        ptr2 = ptr2.wrapping_offset(1);
         if zend_tolower_map[*fresh1 as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int
             != zend_tolower_map[*fresh2 as ::core::ffi::c_uchar as usize] as ::core::ffi::c_int
         {
@@ -1509,11 +1509,7 @@ unsafe fn zend_memnistr(
             || needle_end_upper as ::core::ffi::c_int
                 == *p.offset(needle_len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
         {
-            if zend_strnieq(
-                needle.offset(1 as ::core::ffi::c_int as isize),
-                p.offset(1 as ::core::ffi::c_int as isize),
-                needle_len.wrapping_sub(2 as size_t),
-            ) {
+            if zend_strnieq(needle.offset(1 as ::core::ffi::c_int as isize), p.offset(1 as ::core::ffi::c_int as isize), needle_len.wrapping_sub(2 as size_t)) {
                 return p;
             }
         }

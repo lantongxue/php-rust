@@ -536,7 +536,7 @@ unsafe fn encoding_requested(
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < value_len {
-        if (*value.offset(i as isize) as ::core::ffi::c_int) < 0x20 as ::core::ffi::c_int
+        if (*value.wrapping_offset(i as isize) as ::core::ffi::c_int) < 0x20 as ::core::ffi::c_int
         {
             return 1 as ::core::ffi::c_int;
         }
@@ -566,20 +566,14 @@ unsafe fn check_if_extended_properties_are_needed(
         return;
     }
     if zval_get_type(value) as ::core::ffi::c_int == IS_STRING {
-        if encoding_requested(
-            &raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char,
-            (*(*value).value.str_0).len,
-        ) != 0
+        if encoding_requested(&raw mut (*(*value).value.str_0).val as *mut ::core::ffi::c_char, (*(*value).value.str_0).len) != 0
         {
             (*options).encode_as_extended_property = 1 as ::core::ffi::c_int;
             return;
         }
     }
     if zval_get_type(value) as ::core::ffi::c_int == IS_OBJECT {
-        if encoding_requested(
-            &raw mut (*(*(*(*value).value.obj).ce).name).val as *mut ::core::ffi::c_char,
-            (*(*(*(*value).value.obj).ce).name).len,
-        ) != 0
+        if encoding_requested(&raw mut (*(*(*(*value).value.obj).ce).name).val as *mut ::core::ffi::c_char, (*(*(*(*value).value.obj).ce).name).len) != 0
         {
             (*options).encode_as_extended_property = 1 as ::core::ffi::c_int;
             return;

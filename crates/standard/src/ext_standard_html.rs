@@ -1178,33 +1178,33 @@ unsafe fn php_utf32_utf8(
 ) -> size_t {
     let mut retval: size_t = 0 as size_t;
     if k < 0x80 as ::core::ffi::c_uint {
-        *buf.offset(0 as ::core::ffi::c_int as isize) = k as ::core::ffi::c_uchar;
+        *buf.wrapping_offset(0 as ::core::ffi::c_int as isize) = k as ::core::ffi::c_uchar;
         retval = 1 as size_t;
     } else if k < 0x800 as ::core::ffi::c_uint {
-        *buf.offset(0 as ::core::ffi::c_int as isize) =
+        *buf.wrapping_offset(0 as ::core::ffi::c_int as isize) =
             (0xc0 as ::core::ffi::c_uint | k >> 6 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-        *buf.offset(1 as ::core::ffi::c_int as isize) =
+        *buf.wrapping_offset(1 as ::core::ffi::c_int as isize) =
             (0x80 as ::core::ffi::c_uint | k & 0x3f as ::core::ffi::c_uint) as ::core::ffi::c_uchar;
         retval = 2 as size_t;
     } else if k < 0x10000 as ::core::ffi::c_int as ::core::ffi::c_uint {
-        *buf.offset(0 as ::core::ffi::c_int as isize) =
+        *buf.wrapping_offset(0 as ::core::ffi::c_int as isize) =
             (0xe0 as ::core::ffi::c_uint | k >> 12 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-        *buf.offset(1 as ::core::ffi::c_int as isize) = (0x80 as ::core::ffi::c_uint
+        *buf.wrapping_offset(1 as ::core::ffi::c_int as isize) = (0x80 as ::core::ffi::c_uint
             | k >> 6 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint)
             as ::core::ffi::c_uchar;
-        *buf.offset(2 as ::core::ffi::c_int as isize) =
+        *buf.wrapping_offset(2 as ::core::ffi::c_int as isize) =
             (0x80 as ::core::ffi::c_uint | k & 0x3f as ::core::ffi::c_uint) as ::core::ffi::c_uchar;
         retval = 3 as size_t;
     } else {
-        *buf.offset(0 as ::core::ffi::c_int as isize) =
+        *buf.wrapping_offset(0 as ::core::ffi::c_int as isize) =
             (0xf0 as ::core::ffi::c_uint | k >> 18 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-        *buf.offset(1 as ::core::ffi::c_int as isize) = (0x80 as ::core::ffi::c_uint
+        *buf.wrapping_offset(1 as ::core::ffi::c_int as isize) = (0x80 as ::core::ffi::c_uint
             | k >> 12 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint)
             as ::core::ffi::c_uchar;
-        *buf.offset(2 as ::core::ffi::c_int as isize) = (0x80 as ::core::ffi::c_uint
+        *buf.wrapping_offset(2 as ::core::ffi::c_int as isize) = (0x80 as ::core::ffi::c_uint
             | k >> 6 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_uint)
             as ::core::ffi::c_uchar;
-        *buf.offset(3 as ::core::ffi::c_int as isize) =
+        *buf.wrapping_offset(3 as ::core::ffi::c_int as isize) =
             (0x80 as ::core::ffi::c_uint | k & 0x3f as ::core::ffi::c_uint) as ::core::ffi::c_uchar;
         retval = 4 as size_t;
     }
@@ -2007,8 +2007,8 @@ unsafe fn find_entity_for_char_basic(
         *entity_len = 0 as size_t;
         return;
     }
-    *entity = (*table.offset(k as isize)).data.ent.entity as *const ::core::ffi::c_uchar;
-    *entity_len = (*table.offset(k as isize)).data.ent.entity_len as size_t;
+    *entity = (*table.wrapping_offset(k as isize)).data.ent.entity as *const ::core::ffi::c_uchar;
+    *entity_len = (*table.wrapping_offset(k as isize)).data.ent.entity_len as size_t;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_escape_html_entities_ex(
@@ -2171,12 +2171,7 @@ pub unsafe extern "C" fn php_escape_html_entities_ex(
                             }
                         }
                     } else {
-                        find_entity_for_char_basic(
-                            this_char,
-                            entity_table.table,
-                            &raw mut rep,
-                            &raw mut rep_len,
-                        );
+                        find_entity_for_char_basic(this_char, entity_table.table, &raw mut rep, &raw mut rep_len);
                         current_block = 2520131295878969859;
                     }
                     match current_block {

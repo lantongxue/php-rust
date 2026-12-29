@@ -718,12 +718,12 @@ unsafe fn php_is_stream_path(mut filename: *const ::core::ffi::c_char) -> bool {
         || *p as ::core::ffi::c_int == '-' as i32
         || *p as ::core::ffi::c_int == '.' as i32
     {
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     return p != filename
-        && *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == ':' as i32
-        && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
-        && *p.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32;
+        && *p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == ':' as i32
+        && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
+        && *p.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32;
 }
 pub const PHP_STREAM_META_TOUCH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_STREAM_META_OWNER_NAME: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

@@ -3790,7 +3790,7 @@ unsafe fn zend_ast_valid_var_name(
     if crate::zend_type_core::value_is_zero(len) {
         return false;
     }
-    c = *s.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar;
+    c = *s.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar;
     if c as ::core::ffi::c_int != '_' as i32
         && (c as ::core::ffi::c_int) < 127 as ::core::ffi::c_int
         && ((c as ::core::ffi::c_int) < 'A' as i32 || c as ::core::ffi::c_int > 'Z' as i32)
@@ -3800,7 +3800,7 @@ unsafe fn zend_ast_valid_var_name(
     }
     i = 1 as size_t;
     while i < len {
-        c = *s.offset(i as isize) as ::core::ffi::c_uchar;
+        c = *s.wrapping_offset(i as isize) as ::core::ffi::c_uchar;
         if c as ::core::ffi::c_int != '_' as i32
             && (c as ::core::ffi::c_int) < 127 as ::core::ffi::c_int
             && ((c as ::core::ffi::c_int) < '0' as i32 || c as ::core::ffi::c_int > '9' as i32)
@@ -3825,10 +3825,7 @@ unsafe fn zend_ast_export_class_const_name(
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int {
         let mut zv: *const zval = zend_ast_get_zval(ast);
         if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING
-            && zend_ast_valid_var_name(
-                &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
-                (*(*zv).value.str_0).len,
-            ) as ::core::ffi::c_int
+            && zend_ast_valid_var_name(&raw const (*(*zv).value.str_0).val as *mut ::core::ffi::c_char, (*(*zv).value.str_0).len) as ::core::ffi::c_int
                 != 0
             && !((*(*zv).value.str_0).len
                 == (**zend_known_strings.offset(ZEND_STR_CLASS as ::core::ffi::c_int as isize)).len
@@ -3859,10 +3856,7 @@ unsafe fn zend_ast_export_var(
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int {
         let mut zv: *mut zval = zend_ast_get_zval(ast) as *mut zval;
         if zval_get_type(zv) as ::core::ffi::c_int == IS_STRING
-            && zend_ast_valid_var_name(
-                &raw mut (*(*zv).value.str_0).val as *mut ::core::ffi::c_char,
-                (*(*zv).value.str_0).len,
-            ) as ::core::ffi::c_int
+            && zend_ast_valid_var_name(&raw const (*(*zv).value.str_0).val as *mut ::core::ffi::c_char, (*(*zv).value.str_0).len) as ::core::ffi::c_int
                 != 0
         {
             smart_str_append(str, (*zv).value.str_0);

@@ -185,10 +185,7 @@ unsafe fn uriParseAuthorityTwoA(
     }
     match *first as ::core::ffi::c_int {
         58 => {
-            let afterPort: *const ::core::ffi::c_char = uriParsePortA(
-                first.offset(1 as ::core::ffi::c_int as isize),
-                afterLast,
-            ) as *const ::core::ffi::c_char;
+            let afterPort: *const ::core::ffi::c_char = uriParsePortA(first.offset(1 as ::core::ffi::c_int as isize), afterLast) as *const ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_absent(afterPort.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
@@ -215,7 +212,7 @@ unsafe fn uriParseHexZeroA(
                 break;
             }
         }
-        first = first.offset(1 as ::core::ffi::c_int as isize);
+        first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
 }
@@ -296,10 +293,7 @@ unsafe fn uriParseIpFutureA(
             let mut afterIpFutLoop: *const ::core::ffi::c_char = ::core::ptr::null::<
                 ::core::ffi::c_char,
             >();
-            let afterHexZero: *const ::core::ffi::c_char = uriParseHexZeroA(
-                first.offset(2 as ::core::ffi::c_int as isize),
-                afterLast,
-            ) as *const ::core::ffi::c_char;
+            let afterHexZero: *const ::core::ffi::c_char = uriParseHexZeroA(first.offset(2 as ::core::ffi::c_int as isize), afterLast) as *const ::core::ffi::c_char;
             if php_zend_type_core::ptr_is_absent(afterHexZero.is_null()) {
                 return ::core::ptr::null::<::core::ffi::c_char>();
             }
@@ -1554,7 +1548,7 @@ unsafe fn uriParsePortA(
                 break;
             }
         }
-        first = first.offset(1 as ::core::ffi::c_int as isize);
+        first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
 }
@@ -2392,10 +2386,7 @@ unsafe fn uriParseAuthorityTwoW(
     }
     match *first {
         58 => {
-            let afterPort: *const wchar_t = uriParsePortW(
-                first.offset(1 as ::core::ffi::c_int as isize),
-                afterLast,
-            ) as *const wchar_t;
+            let afterPort: *const wchar_t = uriParsePortW(first.offset(1 as ::core::ffi::c_int as isize), afterLast) as *const wchar_t;
             if php_zend_type_core::ptr_is_absent(afterPort.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
@@ -2422,7 +2413,7 @@ unsafe fn uriParseHexZeroW(
                 break;
             }
         }
-        first = first.offset(1 as ::core::ffi::c_int as isize);
+        first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
 }
@@ -2501,10 +2492,7 @@ unsafe fn uriParseIpFutureW(
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 97 | 98 | 99 | 100 | 101 | 102
         | 65 | 66 | 67 | 68 | 69 | 70 => {
             let mut afterIpFutLoop: *const wchar_t = ::core::ptr::null::<wchar_t>();
-            let afterHexZero: *const wchar_t = uriParseHexZeroW(
-                first.offset(2 as ::core::ffi::c_int as isize),
-                afterLast,
-            ) as *const wchar_t;
+            let afterHexZero: *const wchar_t = uriParseHexZeroW(first.offset(2 as ::core::ffi::c_int as isize), afterLast) as *const wchar_t;
             if php_zend_type_core::ptr_is_absent(afterHexZero.is_null()) {
                 return ::core::ptr::null::<wchar_t>();
             }
@@ -3738,7 +3726,7 @@ unsafe fn uriParsePortW(
                 break;
             }
         }
-        first = first.offset(1 as ::core::ffi::c_int as isize);
+        first = first.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     return first;
 }

@@ -8240,7 +8240,7 @@ unsafe fn zend_args_contain_unpack_or_named(mut args: *mut zend_ast_list) -> boo
     i = 0 as uint32_t;
     while i < (*args).children {
         let mut arg: *mut zend_ast =
-            *(&raw mut (*args).child as *mut *mut zend_ast).offset(i as isize);
+            *(&raw mut (*args).child as *mut *mut zend_ast).wrapping_offset(i as isize);
         if (*arg).kind as ::core::ffi::c_int == ZEND_AST_UNPACK as ::core::ffi::c_int
             || (*arg).kind as ::core::ffi::c_int == ZEND_AST_NAMED_ARG as ::core::ffi::c_int
         {

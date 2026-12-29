@@ -849,7 +849,7 @@ unsafe fn zend_ptr_stack_pop(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
     (*stack).top -= 1;
-    (*stack).top_element = (*stack).top_element.offset(-1);
+    (*stack).top_element = (*stack).top_element.wrapping_offset(-1);
     return *(*stack).top_element;
 }
 #[inline(always)]
@@ -911,11 +911,11 @@ unsafe fn strip_underscores(mut str: *mut ::core::ffi::c_char, mut len: *mut siz
     while *src as ::core::ffi::c_int != '\0' as i32 {
         if *src as ::core::ffi::c_int != '_' as i32 {
             *dest = *src;
-            dest = dest.offset(1);
+            dest = dest.wrapping_offset(1);
         } else {
             *len = (*len).wrapping_sub(1);
         }
-        src = src.offset(1);
+        src = src.wrapping_offset(1);
     }
     *dest = '\0' as i32 as ::core::ffi::c_char;
 }
@@ -2790,8 +2790,8 @@ unsafe fn next_newline(
 ) -> *const ::core::ffi::c_char {
     while str < end {
         if *str as ::core::ffi::c_int == '\r' as i32 {
-            *newline_len = (if str.offset(1 as ::core::ffi::c_int as isize) < end
-                && *str.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            *newline_len = (if str.wrapping_offset(1 as ::core::ffi::c_int as isize) < end
+                && *str.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '\n' as i32
             {
                 2 as ::core::ffi::c_int
@@ -2803,7 +2803,7 @@ unsafe fn next_newline(
             *newline_len = 1 as size_t;
             return str;
         }
-        str = str.offset(1);
+        str = str.wrapping_offset(1);
     }
     *newline_len = 0 as size_t;
     return ::core::ptr::null::<::core::ffi::c_char>();

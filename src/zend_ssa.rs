@@ -423,7 +423,7 @@ use crate::sccp::zend_ssa_remove_op1_def as zend_ssa_remove_op1_def;
 #[inline(always)]
 unsafe fn zend_ssa_remove_op2_def(mut ssa: *mut zend_ssa, mut ssa_op: *mut zend_ssa_op) {
     let mut var: *mut zend_ssa_var =
-        (*ssa).vars.offset((*ssa_op).op2_def as isize) as *mut zend_ssa_var;
+        (*ssa).vars.wrapping_offset((*ssa_op).op2_def as isize) as *mut zend_ssa_var;
     _zend_ssa_remove_def(&mut *(var));
     (*ssa_op).op2_def = -(1 as ::core::ffi::c_int);
 }
@@ -6251,13 +6251,13 @@ unsafe fn zend_ssa_next_use_phi_ptr(
     mut p: *mut zend_ssa_phi,
 ) -> *mut *mut zend_ssa_phi {
     if (*p).pi >= 0 as ::core::ffi::c_int {
-        return (*p).use_chains.offset(0 as ::core::ffi::c_int as isize) as *mut *mut zend_ssa_phi;
+        return (*p).use_chains.wrapping_offset(0 as ::core::ffi::c_int as isize) as *mut *mut zend_ssa_phi;
     } else {
         let mut j: ::core::ffi::c_int = 0;
         j = 0 as ::core::ffi::c_int;
-        while j < (*(*ssa).cfg.blocks.offset((*p).block as isize)).predecessors_count {
-            if *(*p).sources.offset(j as isize) == var {
-                return (*p).use_chains.offset(j as isize) as *mut *mut zend_ssa_phi;
+        while j < (*(*ssa).cfg.blocks.wrapping_offset((*p).block as isize)).predecessors_count {
+            if *(*p).sources.wrapping_offset(j as isize) == var {
+                return (*p).use_chains.wrapping_offset(j as isize) as *mut *mut zend_ssa_phi;
             }
             j += 1;
         }

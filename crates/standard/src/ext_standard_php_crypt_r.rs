@@ -239,7 +239,7 @@ unsafe fn to64(
             break;
         }
         let fresh0 = s;
-        s = s.offset(1);
+        s = s.wrapping_offset(1);
         *fresh0 = itoa64[(v & 0x3f as int32_t) as usize] as ::core::ffi::c_char;
         v >>= 6 as ::core::ffi::c_int;
     };

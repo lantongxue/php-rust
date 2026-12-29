@@ -2360,12 +2360,12 @@ pub extern "C" fn zend_gcc_global_regs() -> bool {
     return crate::zend_type_core::c_bool_is_true(1);
 }
 #[inline(always)]
-unsafe fn _get_zval_ptr_tmp(
+fn _get_zval_ptr_tmp(
     mut var: uint32_t,
-    mut execute_data: *mut zend_execute_data,
+    execute_data: &mut zend_execute_data,
 ) -> *mut zval {
-    let mut ret: *mut zval = (execute_data as *mut ::core::ffi::c_char)
-        .offset(var as ::core::ffi::c_int as isize) as *mut zval;
+    let mut ret: *mut zval = ((execute_data as *mut zend_execute_data) as *mut ::core::ffi::c_char)
+        .wrapping_offset(var as ::core::ffi::c_int as isize) as *mut zval;
     return ret;
 }
 use self::_get_zval_ptr_tmp as _get_zval_ptr_var;
@@ -2573,7 +2573,7 @@ unsafe fn _get_zval_ptr_tmpvarcv(
         op_type, true,
     ) {
         crate::zend_type_core::OperandFetch::Tmp => {
-            return _get_zval_ptr_tmp(node.var, execute_data);
+            return _get_zval_ptr_tmp(node.var, &mut *(execute_data));
         }
         crate::zend_type_core::OperandFetch::VarDeref => {
             return _get_zval_ptr_var_deref(node.var, execute_data);
@@ -2603,9 +2603,9 @@ unsafe fn _get_zval_ptr(
                 op_type, false,
             ) == crate::zend_type_core::OperandFetch::Var
         {
-            return _get_zval_ptr_var(node.var, execute_data);
+            return _get_zval_ptr_var(node.var, &mut *(execute_data));
         } else {
-            return _get_zval_ptr_tmp(node.var, execute_data);
+            return _get_zval_ptr_tmp(node.var, &mut *(execute_data));
         }
     } else if crate::zend_type_core::operand_fetch_dispatch(
         op_type, false,
@@ -2640,9 +2640,9 @@ unsafe fn _get_op_data_zval_ptr_r(
                 op_type, false,
             ) == crate::zend_type_core::OperandFetch::Var
         {
-            return _get_zval_ptr_var(node.var, execute_data);
+            return _get_zval_ptr_var(node.var, &mut *(execute_data));
         } else {
-            return _get_zval_ptr_tmp(node.var, execute_data);
+            return _get_zval_ptr_tmp(node.var, &mut *(execute_data));
         }
     } else if crate::zend_type_core::operand_fetch_dispatch(
         op_type, false,
@@ -2677,7 +2677,7 @@ unsafe fn _get_zval_ptr_deref(
             op_type, true,
         ) == crate::zend_type_core::OperandFetch::Tmp
         {
-            return _get_zval_ptr_tmp(node.var, execute_data);
+            return _get_zval_ptr_tmp(node.var, &mut *(execute_data));
         } else {
             return _get_zval_ptr_var_deref(node.var, execute_data);
         }
@@ -2713,7 +2713,7 @@ unsafe fn _get_op_data_zval_ptr_deref_r(
             op_type, true,
         ) == crate::zend_type_core::OperandFetch::Tmp
         {
-            return _get_zval_ptr_tmp(node.var, execute_data);
+            return _get_zval_ptr_tmp(node.var, &mut *(execute_data));
         } else {
             return _get_zval_ptr_var_deref(node.var, execute_data);
         }
@@ -2751,9 +2751,9 @@ unsafe fn _get_zval_ptr_undef(
                 op_type, false,
             ) == crate::zend_type_core::OperandFetch::Var
         {
-            return _get_zval_ptr_var(node.var, execute_data);
+            return _get_zval_ptr_var(node.var, &mut *(execute_data));
         } else {
-            return _get_zval_ptr_tmp(node.var, execute_data);
+            return _get_zval_ptr_tmp(node.var, &mut *(execute_data));
         }
     } else if crate::zend_type_core::operand_fetch_dispatch(
         op_type, false,
@@ -13797,10 +13797,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_TMP_HANDLER(
         opline = (*execute_data).opline as *const zend_op;
         return opline;
     }
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
         value = zend_assign_to_typed_prop(prop_info, prop, value, &raw mut garbage, execute_data);
         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
@@ -13875,10 +13872,7 @@ unsafe extern "C" fn ZEND_ASSIGN_STATIC_PROP_SPEC_OP_DATA_VAR_HANDLER(
         opline = (*execute_data).opline as *const zend_op;
         return opline;
     }
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if crate::zend_type_core::prop_type_mask_has_type((*prop_info).type_0.type_mask) {
         value = zend_assign_to_typed_prop(prop_info, prop, value, &raw mut garbage, execute_data);
         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
@@ -20503,7 +20497,7 @@ unsafe extern "C" fn ZEND_INIT_DYNAMIC_CALL_SPEC_TMPVAR_HANDLER(
     let mut function_name: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     (*execute_data).opline = opline as *const zend_op;
-    function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     loop {
         if IS_TMP_VAR | IS_VAR != IS_CONST
             && (crate::zend_type_core::dynamic_call_kind(zval_get_type(function_name) as ::core::ffi::c_int) == crate::zend_type_core::DynamicCallKind::String)
@@ -33995,7 +33989,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CONST_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     op1 = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     div_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -34020,7 +34014,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CONST_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     op1 = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     pow_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -34044,7 +34038,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     op1 = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (IS_CONST == IS_CONST
         || (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)))
         && (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -34232,7 +34226,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CONST_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     op1 = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     compare_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -34258,7 +34252,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CONST_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (opline as *mut ::core::ffi::c_char)
         .offset((*opline).op1.constant as int32_t as isize) as *mut zval;
-    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_CONST != IS_CONST {
         let mut current_block_26: u64;
         if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
@@ -34350,7 +34344,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CONST_TMPVAR_HANDLER(
         .offset((*opline).op1.constant as int32_t as isize) as *mut zval;
     zend_fetch_dimension_address_read_IS(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -34419,7 +34413,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                 }
                 zend_wrong_property_read(
                     container,
-                    _get_zval_ptr_var((*opline).op2.var, execute_data),
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 );
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -34532,7 +34526,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -34698,7 +34692,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                 match current_block {
                     10951136236535687650 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 8723848109087415604;
@@ -34706,7 +34700,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CONST_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -34896,7 +34890,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -35063,7 +35057,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                 match current_block {
                     1972300385568299522 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 15514718523126015390;
@@ -35071,7 +35065,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CONST_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -35191,7 +35185,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_CONST_TMPVAR_HANDLER(
         .offset((*opline).op1.constant as int32_t as isize) as *mut zval;
     zend_fetch_dimension_address_LIST_r(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -35216,7 +35210,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CONST_TMPVAR_HANDLER(
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     op1 = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (IS_CONST == IS_CONST
         || (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)))
         && (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -35507,7 +35501,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     object = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
-        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     }
     if IS_TMP_VAR | IS_VAR != IS_CONST
         && (crate::zend_type_core::zval_type_not_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -35735,7 +35729,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
                         }
                     }
                     if IS_TMP_VAR | IS_VAR == IS_CONST {
-                        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     }
                     zend_invalid_method_call(object, function_name);
                     zval_ptr_dtor_nogc(
@@ -35767,7 +35761,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
     } else {
         let mut orig_obj: *mut zend_object = obj;
         if IS_TMP_VAR | IS_VAR == IS_CONST {
-            function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         }
         fbc = (*(*obj).handlers)
             .get_method
@@ -35966,7 +35960,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_CONST_TMPVAR_HANDLER(
             ) as *mut *mut ::core::ffi::c_void)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zend_function;
         } else if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-            function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
             if IS_TMP_VAR | IS_VAR != IS_CONST {
                 if (crate::zend_type_core::zval_type_not_string(zval_get_type(function_name) as ::core::ffi::c_int))
                 {
@@ -36177,7 +36171,7 @@ unsafe extern "C" fn ZEND_INIT_USER_CALL_SPEC_CONST_TMPVAR_HANDLER(
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut call_info: uint32_t = (ZEND_CALL_NESTED_FUNCTION | ZEND_CALL_DYNAMIC) as uint32_t;
     (*execute_data).opline = opline as *const zend_op;
-    function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if zend_is_callable_ex(
         function_name,
         ::core::ptr::null_mut::<zend_object>(),
@@ -36525,7 +36519,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CONST_TMPVAR_HANDLER(
         }
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut hval: zend_ulong = 0;
         loop {
@@ -36744,7 +36738,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CONST_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (opline as *mut ::core::ffi::c_char)
         .offset((*opline).op1.constant as int32_t as isize) as *mut zval;
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
     {
         ht = ::core::ptr::null_mut::<HashTable>();
@@ -37022,7 +37016,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CONST_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (opline as *mut ::core::ffi::c_char)
         .offset((*opline).op1.constant as int32_t as isize) as *mut zval;
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_CONST == IS_CONST
         || IS_CONST != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -37154,7 +37148,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CONST_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     key = (opline as *mut ::core::ffi::c_char).offset((*opline).op1.constant as int32_t as isize)
         as *mut zval;
-    subject = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    subject = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_7: u64;
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(subject) as ::core::ffi::c_int))
     {
@@ -37520,7 +37514,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CONST_TMPVAR_HANDLER(
         (*generator).value.u1.type_info = IS_NULL as uint32_t;
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR) != 0
             && (crate::zend_type_core::zval_type_is_reference(zval_get_type(key) as ::core::ffi::c_int))
         {
@@ -47853,7 +47847,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_R_SPEC_TMPVARCV_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_dimension_address_LIST_r(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -47905,7 +47899,7 @@ unsafe extern "C" fn ZEND_BOOL_NOT_SPEC_TMPVAR_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (*val).u1.type_info == IS_TRUE as uint32_t {
         (*((execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -47959,7 +47953,7 @@ unsafe extern "C" fn ZEND_ECHO_SPEC_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut z: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    z = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    z = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if crate::zend_type_core::zval_type_is_string(zval_get_type(z) as ::core::ffi::c_int) {
         let mut str: *mut zend_string = (*z).value.str_0 as *mut zend_string;
         if crate::zend_type_core::value_is_nonzero((*str).len) {
@@ -47997,7 +47991,7 @@ unsafe extern "C" fn ZEND_JMPZ_SPEC_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op1_type: uint8_t = 0;
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (*val).u1.type_info == IS_TRUE as uint32_t {
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
@@ -48064,7 +48058,7 @@ unsafe extern "C" fn ZEND_JMPNZ_SPEC_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op1_type: uint8_t = 0;
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (*val).u1.type_info == IS_TRUE as uint32_t {
         if crate::zend_type_core::c_bool_is_true(0)
             && crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null())
@@ -48131,7 +48125,7 @@ unsafe extern "C" fn ZEND_JMPZ_EX_SPEC_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ret: bool = false;
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (*val).u1.type_info == IS_TRUE as uint32_t {
         (*((execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -48219,7 +48213,7 @@ unsafe extern "C" fn ZEND_JMPNZ_EX_SPEC_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ret: bool = false;
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (*val).u1.type_info == IS_TRUE as uint32_t {
         (*((execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -48352,7 +48346,7 @@ unsafe extern "C" fn ZEND_THROW_SPEC_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut current_block_15: u64;
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || (crate::zend_type_core::zval_type_not_object(zval_get_type(value) as ::core::ffi::c_int))
@@ -48418,7 +48412,7 @@ unsafe extern "C" fn ZEND_BOOL_SPEC_TMPVAR_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (*val).u1.type_info == IS_TRUE as uint32_t {
         (*((execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -48477,7 +48471,7 @@ unsafe extern "C" fn ZEND_CLONE_SPEC_TMPVAR_HANDLER(
     let mut clone: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     let mut clone_call: zend_object_clone_obj_t = None;
     (*execute_data).opline = opline as *const zend_op;
-    obj = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    obj = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut current_block_18: u64;
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
@@ -48607,7 +48601,7 @@ unsafe extern "C" fn ZEND_INCLUDE_OR_EVAL_SPEC_TMPVAR_HANDLER(
     let mut new_op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut inc_filename: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    inc_filename = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    inc_filename = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     new_op_array =
         zend_include_or_eval(inc_filename, (*opline).extended_value as ::core::ffi::c_int);
     if crate::zend_type_core::exception_is_pending(executor_globals.exception.is_null()) {
@@ -48983,7 +48977,7 @@ unsafe extern "C" fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
     let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if crate::zend_type_core::generator_forced_close((*generator).flags as ::core::ffi::c_int) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -49199,7 +49193,7 @@ unsafe extern "C" fn ZEND_STRLEN_SPEC_TMPVAR_HANDLER(
     mut opline: *const zend_op,
 ) -> *const zend_op {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_string(zval_get_type(value) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -49330,7 +49324,7 @@ unsafe extern "C" fn ZEND_TYPE_CHECK_SPEC_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut current_block_17: u64;
     if (*opline).extended_value >> zval_get_type(value) as uint32_t & 1 as uint32_t != 0 {
         current_block_17 = 3464694017683014685;
@@ -49496,7 +49490,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_NAME_SPEC_TMPVAR_HANDLER(
     let mut scope: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
         (*execute_data).opline = opline as *const zend_op;
-        let mut op: *mut zval = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        let mut op: *mut zval = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         if (crate::zend_type_core::zval_type_not_object(zval_get_type(op) as ::core::ffi::c_int))
         {
             if (crate::zend_type_core::zval_type_is_reference(zval_get_type(op) as ::core::ffi::c_int))
@@ -49640,7 +49634,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_CONST_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     div_function(
@@ -49665,7 +49659,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_CONST_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     pow_function(
@@ -49689,7 +49683,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
 ) -> *const zend_op {
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -49879,7 +49873,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
@@ -49990,7 +49984,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
@@ -50102,7 +50096,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
@@ -50214,7 +50208,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
@@ -50325,7 +50319,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
@@ -50437,7 +50431,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_CONST_JMPNZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_TMP_VAR | IS_VAR == IS_CONST && IS_CONST == IS_CONST) {
@@ -50547,7 +50541,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_CONST_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     compare_function(
@@ -50572,7 +50566,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_TMPVAR_CONST_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     boolean_xor_function(
@@ -50598,7 +50592,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CONST_HANDLER(
     let mut dim: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     dim = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
@@ -50680,7 +50674,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CONST_HANDLER(
 ) -> *const zend_op {
     let mut container: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     zend_fetch_dimension_address_read_IS(
         container,
         (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
@@ -50707,7 +50701,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CONST_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -51135,7 +51129,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CONST_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -51505,7 +51499,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CONST_HANDLER(
     let mut op1_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut op2_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -51795,7 +51789,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CONST_HANDLER(
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut call_info: uint32_t = 0;
     (*execute_data).opline = opline as *const zend_op;
-    object = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    object = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_CONST != IS_CONST {
         function_name = (opline as *mut ::core::ffi::c_char)
             .offset((*opline).op2.constant as int32_t as isize)
@@ -52202,7 +52196,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_CONST_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut _z1: *mut zval = arg;
     let mut _z2: *const zval = value;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -52229,7 +52223,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CONST_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
@@ -52377,7 +52371,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CONST_HANDLER(
     let mut hval: zend_ulong = 0;
     let mut offset: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     offset = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
@@ -52648,7 +52642,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CONST_HANDLER(
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     offset = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if IS_TMP_VAR | IS_VAR == IS_CONST
@@ -52780,7 +52774,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CONST_HANDLER(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    key = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    key = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     subject = (opline as *mut ::core::ffi::c_char)
         .offset((*opline).op2.constant as int32_t as isize) as *mut zval;
     let mut current_block_7: u64;
@@ -52882,7 +52876,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_CONST_HANDLER(
     let mut expr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    expr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    expr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     loop {
         if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -53024,7 +53018,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_CONST_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut offset: zend_long = 0;
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     dim = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if !((crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int)))
@@ -53177,7 +53171,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_INDEX_SPEC_TMPVAR_TMPVARCV_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut offset: zend_long = 0;
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     dim = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if !((crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int)))
@@ -53335,8 +53329,8 @@ unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     div_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -53363,8 +53357,8 @@ unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     pow_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -53390,8 +53384,8 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (IS_TMP_VAR | IS_VAR == IS_CONST
         || (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)))
         && (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -53583,8 +53577,8 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1)
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
@@ -53696,8 +53690,8 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1)
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
@@ -53810,8 +53804,8 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1)
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
@@ -53924,8 +53918,8 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1)
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
@@ -54037,8 +54031,8 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1)
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
@@ -54151,8 +54145,8 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_TMPVAR_TMPVAR_JMPNZ_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1)
         && IS_TMP_VAR | IS_VAR == IS_CONST
         && IS_TMP_VAR | IS_VAR == IS_CONST)
@@ -54263,8 +54257,8 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     compare_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -54291,8 +54285,8 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     boolean_xor_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -54320,8 +54314,8 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut dim: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR != IS_CONST {
         let mut current_block_26: u64;
         if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
@@ -54413,10 +54407,10 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
 ) -> *const zend_op {
     let mut container: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     zend_fetch_dimension_address_read_IS(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -54443,7 +54437,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -54471,7 +54465,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                 }
                 zend_wrong_property_read(
                     container,
-                    _get_zval_ptr_var((*opline).op2.var, execute_data),
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 );
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -54584,7 +54578,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -54750,7 +54744,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                 match current_block {
                     11865191013808336352 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 8723848109087415604;
@@ -54758,7 +54752,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -54867,7 +54861,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -54951,7 +54945,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -55118,7 +55112,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                 match current_block {
                     16242782169606193206 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 15514718523126015390;
@@ -55126,7 +55120,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -55235,8 +55229,8 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op1_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut op2_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (IS_TMP_VAR | IS_VAR == IS_CONST
         || (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)))
         && (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -55528,9 +55522,9 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut call_info: uint32_t = 0;
     (*execute_data).opline = opline as *const zend_op;
-    object = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    object = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR != IS_CONST {
-        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     }
     if IS_TMP_VAR | IS_VAR != IS_CONST
         && (crate::zend_type_core::zval_type_not_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -55768,7 +55762,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
                         }
                     }
                     if IS_TMP_VAR | IS_VAR == IS_CONST {
-                        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     }
                     zend_invalid_method_call(object, function_name);
                     zval_ptr_dtor_nogc(
@@ -55805,7 +55799,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_TMPVAR_HANDLER(
     } else {
         let mut orig_obj: *mut zend_object = obj;
         if IS_TMP_VAR | IS_VAR == IS_CONST {
-            function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         }
         fbc = (*(*obj).handlers)
             .get_method
@@ -55930,8 +55924,8 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -56082,8 +56076,8 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut hval: zend_ulong = 0;
     let mut offset: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
     {
         ht = ::core::ptr::null_mut::<HashTable>();
@@ -56363,8 +56357,8 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -56498,8 +56492,8 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_TMPVAR_HANDLER(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    key = _get_zval_ptr_var((*opline).op1.var, execute_data);
-    subject = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    key = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
+    subject = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_7: u64;
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(subject) as ::core::ffi::c_int))
     {
@@ -56603,7 +56597,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_VAR_HANDLER(
     let mut expr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    expr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    expr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     loop {
         if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -56747,7 +56741,7 @@ unsafe fn zend_fetch_var_address_helper_SPEC_TMPVAR_UNUSED(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut target_symbol_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     (*execute_data).opline = opline as *const zend_op;
-    varname = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varname = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST {
         name = (*varname).value.str_0 as *mut zend_string;
     } else if (crate::zend_type_core::zval_type_is_string(zval_get_type(varname) as ::core::ffi::c_int))
@@ -57030,7 +57024,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_SPEC_TMPVAR_UNUSED_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut _z1: *mut zval = arg;
     let mut _z2: *const zval = value;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -57057,7 +57051,7 @@ unsafe extern "C" fn ZEND_UNSET_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut target_symbol_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     (*execute_data).opline = opline as *const zend_op;
-    varname = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varname = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST {
         name = (*varname).value.str_0 as *mut zend_string;
     } else if (crate::zend_type_core::zval_type_is_string(zval_get_type(varname) as ::core::ffi::c_int))
@@ -57107,7 +57101,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_TMPVAR_UNUSED_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut target_symbol_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     (*execute_data).opline = opline as *const zend_op;
-    varname = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varname = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST {
         name = (*varname).value.str_0 as *mut zend_string;
     } else {
@@ -57203,7 +57197,7 @@ unsafe extern "C" fn ZEND_INSTANCEOF_SPEC_TMPVAR_UNUSED_HANDLER(
     let mut expr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    expr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    expr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     loop {
         if crate::zend_type_core::zval_type_is_object(zval_get_type(expr) as ::core::ffi::c_int) {
             let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -57342,7 +57336,7 @@ unsafe extern "C" fn ZEND_COUNT_SPEC_TMPVAR_UNUSED_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut count: zend_long = 0;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     loop {
         if crate::zend_type_core::zval_type_is_array(zval_get_type(op1) as ::core::ffi::c_int) {
             count = zend_hash_num_elements(&*((*op1).value.arr)) as zend_long;
@@ -57428,7 +57422,7 @@ unsafe extern "C" fn ZEND_COUNT_ARRAY_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut ht: *mut zend_array = (*_get_zval_ptr_var((*opline).op1.var, execute_data))
+    let mut ht: *mut zend_array = (*_get_zval_ptr_var((*opline).op1.var, &mut *(execute_data)))
         .value
         .arr as *mut zend_array;
     let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -57500,7 +57494,7 @@ unsafe extern "C" fn ZEND_GET_CLASS_SPEC_TMPVAR_UNUSED_HANDLER(
     } else {
         let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
         (*execute_data).opline = opline as *const zend_op;
-        op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         loop {
             if crate::zend_type_core::zval_type_is_object(zval_get_type(op1) as ::core::ffi::c_int) {
                 let mut __z_0: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -57552,7 +57546,7 @@ unsafe extern "C" fn ZEND_COPY_TMP_SPEC_TMPVAR_UNUSED_HANDLER(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> *const zend_op {
-    let mut value: *mut zval = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    let mut value: *mut zval = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut result: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize)
         as *mut zval;
@@ -57575,7 +57569,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_TMPVAR_CV_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = _get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data);
     div_function(
         (execute_data as *mut ::core::ffi::c_char)
@@ -57599,7 +57593,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_TMPVAR_CV_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = _get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data);
     pow_function(
         (execute_data as *mut ::core::ffi::c_char)
@@ -57622,7 +57616,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_TMPVAR_CV_HANDLER(
 ) -> *const zend_op {
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -57810,7 +57804,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_TMPVAR_CV_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = _get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data);
     compare_function(
         (execute_data as *mut ::core::ffi::c_char)
@@ -57835,7 +57829,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_TMPVAR_CV_HANDLER(
     let mut dim: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     dim = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
@@ -57917,7 +57911,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_TMPVAR_CV_HANDLER(
 ) -> *const zend_op {
     let mut container: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     zend_fetch_dimension_address_read_IS(
         container,
         (execute_data as *mut ::core::ffi::c_char)
@@ -57944,7 +57938,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_TMPVAR_CV_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -58364,7 +58358,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_TMPVAR_CV_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -58728,7 +58722,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_TMPVAR_CV_HANDLER(
     let mut op1_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut op2_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -59018,7 +59012,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_TMPVAR_CV_HANDLER(
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut call_info: uint32_t = 0;
     (*execute_data).opline = opline as *const zend_op;
-    object = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    object = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_CV != IS_CONST {
         function_name = (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).op2.var as ::core::ffi::c_int as isize)
@@ -59400,7 +59394,7 @@ unsafe extern "C" fn ZEND_CASE_SPEC_TMPVAR_CV_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut d1: ::core::ffi::c_double = 0.;
     let mut d2: ::core::ffi::c_double = 0.;
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     op2 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
@@ -59548,7 +59542,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_TMPVAR_CV_HANDLER(
     let mut hval: zend_ulong = 0;
     let mut offset: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     offset = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
@@ -59817,7 +59811,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_TMPVAR_CV_HANDLER(
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     offset = _get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data);
     if IS_TMP_VAR | IS_VAR == IS_CONST
         || IS_TMP_VAR | IS_VAR != IS_UNUSED
@@ -59948,7 +59942,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_TMPVAR_CV_HANDLER(
     let mut ht: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    key = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    key = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     subject = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op2.var as ::core::ffi::c_int as isize) as *mut zval;
     let mut current_block_7: u64;
@@ -60049,7 +60043,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_TMP_HANDLER(
 ) -> *const zend_op {
     let mut retval_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut return_value: *mut zval = ::core::ptr::null_mut::<zval>();
-    retval_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    retval_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     return_value = (*execute_data).return_value;
     if IS_TMP_VAR == IS_CV
         && (crate::zend_type_core::type_info_is_zero((*retval_ptr).u1.type_info)) as ::core::ffi::c_int
@@ -60257,7 +60251,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_TMP_HANDLER(
             b"Only variable references should be returned by reference\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        retval_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+        retval_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
         if crate::zend_type_core::ptr_is_absent(return_value.is_null()) {
             zval_ptr_dtor_nogc(
                 (execute_data as *mut ::core::ffi::c_char)
@@ -60663,7 +60657,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
-    retval = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    retval = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if crate::zend_type_core::operand_is_const_or_tmp(IS_TMP_VAR) {
         let mut _z1: *mut zval = &raw mut (*generator).retval;
         let mut _z2: *const zval = retval;
@@ -60812,7 +60806,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut param: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    arg = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    arg = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     param = ((*execute_data).call as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if zend_check_arg_send_type(
@@ -60935,7 +60929,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_TMP_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize)
         as *mut zval;
     (*execute_data).opline = opline as *const zend_op;
-    expr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    expr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     match (*opline).extended_value {
         4 => {
             let mut __z: *mut zval = result;
@@ -61011,7 +61005,7 @@ unsafe extern "C" fn ZEND_FE_RESET_R_SPEC_TMP_HANDLER(
     let mut array_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    array_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    array_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(array_ptr) as ::core::ffi::c_int))
     {
         result = (execute_data as *mut ::core::ffi::c_char)
@@ -61194,7 +61188,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_TMP_HANDLER(
             array_ptr = &raw mut (*(*array_ref).value.ref_0).val as *mut zval;
         }
     } else {
-        array_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+        array_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
         array_ref = array_ptr;
     }
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(array_ptr) as ::core::ffi::c_int))
@@ -61712,7 +61706,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_TMP_HANDLER(
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
     let mut ret: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if (IS_TMP_VAR == IS_VAR || IS_TMP_VAR == IS_CV)
         && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
@@ -61873,7 +61867,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_TMP_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR & (IS_VAR | IS_CV) != 0
         && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
@@ -62099,7 +62093,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_TMP_HANDLER(
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
-    val = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if zval_get_type(val) as ::core::ffi::c_int > IS_NULL {
         's_60: {
             if (IS_TMP_VAR == IS_CV || IS_TMP_VAR == IS_VAR)
@@ -62167,7 +62161,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_TMP_HANDLER(
     let mut result: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize)
         as *mut zval;
-    value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if IS_TMP_VAR == IS_CV
         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
     {
@@ -62328,7 +62322,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_TMP_CONST_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
@@ -62398,7 +62392,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_CONST_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
@@ -62464,7 +62458,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_CONST_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     op2 = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     result = fast_is_not_identical_function(op1 as *mut zval, op2 as *mut zval);
@@ -62775,7 +62769,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_CONST_HANDLER(
             return zend_cannot_pass_by_ref_helper_SPEC(execute_data, opline, arg_num, arg);
         }
     }
-    value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     let mut _z1: *mut zval = arg;
     let mut _z2: *const zval = value;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -62901,7 +62895,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CONST_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -63261,7 +63255,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -63466,7 +63460,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CONST_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
             if IS_TMP_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -63565,7 +63559,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_TMP_CONST_HANDLER(
         .value
         .arr as *mut HashTable;
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -64155,7 +64149,7 @@ unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval
         as *mut *mut zend_string;
     if IS_TMP_VAR | IS_VAR == IS_CONST {
-        var = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        var = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         let ref mut fresh213 = *rope.offset((*opline).extended_value as isize);
         *fresh213 = (*var).value.str_0 as *mut zend_string;
         if (crate::zend_type_core::zval_type_flags_present((*var).u1.v.type_flags as ::core::ffi::c_int))
@@ -64163,7 +64157,7 @@ unsafe extern "C" fn ZEND_ROPE_ADD_SPEC_TMP_TMPVAR_HANDLER(
             zval_addref_p(var as *mut zval);
         }
     } else {
-        var = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        var = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (crate::zend_type_core::zval_type_is_string(zval_get_type(var) as ::core::ffi::c_int))
         {
             if IS_TMP_VAR | IS_VAR == IS_CV {
@@ -64210,7 +64204,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval
         as *mut *mut zend_string;
     if IS_TMP_VAR | IS_VAR == IS_CONST {
-        var = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        var = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         let ref mut fresh201 = *rope.offset((*opline).extended_value as isize);
         *fresh201 = (*var).value.str_0 as *mut zend_string;
         if (crate::zend_type_core::zval_type_flags_present((*var).u1.v.type_flags as ::core::ffi::c_int))
@@ -64218,7 +64212,7 @@ unsafe extern "C" fn ZEND_ROPE_END_SPEC_TMP_TMPVAR_HANDLER(
             zval_addref_p(var as *mut zval);
         }
     } else {
-        var = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        var = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (crate::zend_type_core::zval_type_is_string(zval_get_type(var) as ::core::ffi::c_int))
         {
             if IS_TMP_VAR | IS_VAR == IS_CV {
@@ -64414,7 +64408,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -64550,7 +64544,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_TMPVAR_HANDLER(
         }
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut hval: zend_ulong = 0;
         loop {
@@ -64774,7 +64768,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -64979,7 +64973,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
             if IS_TMP_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -65028,7 +65022,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_TMPVAR_HANDLER(
         (*generator).value.u1.type_info = IS_NULL as uint32_t;
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR) != 0
             && (crate::zend_type_core::zval_type_is_reference(zval_get_type(key) as ::core::ffi::c_int))
         {
@@ -65077,8 +65071,8 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_TMP_TMP_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -65150,8 +65144,8 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_TMP_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -65219,8 +65213,8 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_TMP_TMP_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_not_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -65292,7 +65286,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_VAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     op2 = _get_zval_ptr_var_deref((*opline).op2.var, execute_data);
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
@@ -65386,7 +65380,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_TMP_UNUSED_HANDLER(
             .common
             .arg_info
             .offset(-(1 as ::core::ffi::c_int as isize));
-        retval_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+        retval_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
         retval_ref = retval_ptr;
         if IS_TMP_VAR == IS_CONST {
             let mut _z1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -65660,7 +65654,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_HANDLER(
             return zend_cannot_pass_by_ref_helper_SPEC(execute_data, opline, arg_num, arg);
         }
     }
-    value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     let mut _z1: *mut zval = arg;
     let mut _z2: *const zval = value;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -65741,7 +65735,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_QUICK_HANDLER(
             return zend_cannot_pass_by_ref_helper_SPEC(execute_data, opline, arg_num, arg);
         }
     }
-    value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     let mut _z1: *mut zval = arg;
     let mut _z2: *const zval = value;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -65867,7 +65861,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_UNUSED_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -66225,7 +66219,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -66430,7 +66424,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_UNUSED_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
             if IS_TMP_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -66523,7 +66517,7 @@ unsafe extern "C" fn ZEND_GET_TYPE_SPEC_TMP_UNUSED_HANDLER(
     let mut op1: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut type_0: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     type_0 = zend_zval_get_legacy_type(op1);
     if crate::zend_type_core::ptr_is_present(type_0.is_null()) {
         let mut __z: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -66560,7 +66554,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_TMP_CV_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    op1 = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     op2 = _get_zval_ptr_cv_deref_BP_VAR_R((*opline).op2.var, execute_data);
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
     if crate::zend_type_core::c_bool_is_true(1)
@@ -66909,7 +66903,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_TMP_CV_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
         if !(IS_TMP_VAR == IS_TMP_VAR) {
             if IS_TMP_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -67268,7 +67262,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -67473,7 +67467,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_TMP_CV_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
             if IS_TMP_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -67565,7 +67559,7 @@ unsafe extern "C" fn ZEND_BIND_LEXICAL_SPEC_TMP_CV_HANDLER(
 ) -> *const zend_op {
     let mut closure: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut var: *mut zval = ::core::ptr::null_mut::<zval>();
-    closure = _get_zval_ptr_tmp((*opline).op1.var, execute_data);
+    closure = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     if crate::zend_type_core::flags_any_set((*opline).extended_value, ZEND_BIND_REF as uint32_t) {
         var = _get_zval_ptr_cv_BP_VAR_W((*opline).op2.var, execute_data);
         if crate::zend_type_core::zval_type_is_reference(zval_get_type(var) as ::core::ffi::c_int) {
@@ -68062,7 +68056,7 @@ unsafe extern "C" fn ZEND_RETURN_SPEC_VAR_HANDLER(
 ) -> *const zend_op {
     let mut retval_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut return_value: *mut zval = ::core::ptr::null_mut::<zval>();
-    retval_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    retval_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     return_value = (*execute_data).return_value;
     if IS_VAR == IS_CV
         && (crate::zend_type_core::type_info_is_zero((*retval_ptr).u1.type_info)) as ::core::ffi::c_int
@@ -68270,7 +68264,7 @@ unsafe extern "C" fn ZEND_RETURN_BY_REF_SPEC_VAR_HANDLER(
             b"Only variable references should be returned by reference\0" as *const u8
                 as *const ::core::ffi::c_char,
         );
-        retval_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        retval_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         if crate::zend_type_core::ptr_is_absent(return_value.is_null()) {
             zval_ptr_dtor_nogc(
                 (execute_data as *mut ::core::ffi::c_char)
@@ -68676,7 +68670,7 @@ unsafe extern "C" fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
     let mut retval: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
     (*execute_data).opline = opline as *const zend_op;
-    retval = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    retval = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if crate::zend_type_core::operand_is_const_or_tmp(IS_VAR) {
         let mut _z1: *mut zval = &raw mut (*generator).retval;
         let mut _z2: *const zval = retval;
@@ -68948,7 +68942,7 @@ unsafe extern "C" fn ZEND_CAST_SPEC_VAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize)
         as *mut zval;
     (*execute_data).opline = opline as *const zend_op;
-    expr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    expr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     match (*opline).extended_value {
         4 => {
             let mut __z: *mut zval = result;
@@ -69231,7 +69225,7 @@ unsafe extern "C" fn ZEND_FE_RESET_RW_SPEC_VAR_HANDLER(
             array_ptr = &raw mut (*(*array_ref).value.ref_0).val as *mut zval;
         }
     } else {
-        array_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        array_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         array_ref = array_ptr;
     }
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(array_ptr) as ::core::ffi::c_int))
@@ -70642,7 +70636,7 @@ unsafe extern "C" fn ZEND_JMP_SET_SPEC_VAR_HANDLER(
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
     let mut ret: bool = false;
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (IS_VAR == IS_VAR || IS_VAR == IS_CV)
         && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
@@ -70803,7 +70797,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_VAR_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_VAR & (IS_VAR | IS_CV) != 0 && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int)
     {
         if crate::zend_type_core::operand_has_var_bit(IS_VAR) {
@@ -71028,7 +71022,7 @@ unsafe extern "C" fn ZEND_JMP_NULL_SPEC_VAR_HANDLER(
 ) -> *const zend_op {
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
-    val = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    val = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if zval_get_type(val) as ::core::ffi::c_int > IS_NULL {
         's_60: {
             if (IS_VAR == IS_CV || IS_VAR == IS_VAR)
@@ -71096,7 +71090,7 @@ unsafe extern "C" fn ZEND_QM_ASSIGN_SPEC_VAR_HANDLER(
     let mut result: *mut zval = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize)
         as *mut zval;
-    value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_VAR == IS_CV
         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
     {
@@ -71255,7 +71249,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SIMPLE_SPEC_VAR_HANDLER(
 ) -> *const zend_op {
     let mut varptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut arg: *mut zval = ::core::ptr::null_mut::<zval>();
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     arg = ((*execute_data).call as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_VAR == IS_CV {
@@ -73392,10 +73386,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -74105,10 +74096,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -75914,10 +75902,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -75965,10 +75950,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                         dim = (opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.constant as int32_t as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -76059,10 +76041,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CONST == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -76161,10 +76140,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 3587421696540402926;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -76282,10 +76258,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -76333,10 +76306,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                         dim = (opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.constant as int32_t as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -76427,10 +76397,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CONST == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -76529,10 +76496,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CONST_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 7435431898948507531;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -77484,7 +77448,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_CONST_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_VAR == IS_CV
         && (crate::zend_type_core::type_info_is_zero((*varptr).u1.type_info))
     {
@@ -77656,7 +77620,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_CONST_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut _z1: *mut zval = arg;
     let mut _z2: *const zval = varptr;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -77805,7 +77769,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
         {
             current_block = 5204828064651622140;
         } else {
-            varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             let mut _z1: *mut zval = arg;
             let mut _z2: *const zval = varptr;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -77832,7 +77796,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
     ) {
         current_block = 5204828064651622140;
     } else {
-        varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         let mut _z1_0: *mut zval = arg;
         let mut _z2_0: *const zval = varptr;
         let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -77851,7 +77815,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
     }
     match current_block {
         5204828064651622140 => {
-            varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             if (crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int))
             {
                 let mut ref_0: *mut zend_refcounted = (*varptr).value.counted;
@@ -78363,7 +78327,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
             return opline;
         }
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_VAR == IS_CV
         && (crate::zend_type_core::type_info_is_zero((*varptr).u1.type_info))
     {
@@ -78635,7 +78599,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_CONST_HANDLER(
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int))
     {
         let mut ref_0: *mut zend_refcounted = (*varptr).value.counted;
@@ -79154,7 +79118,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CONST_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -79792,7 +79756,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -79998,7 +79962,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CONST_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             if IS_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -80102,7 +80066,7 @@ unsafe extern "C" fn ZEND_IN_ARRAY_SPEC_VAR_CONST_HANDLER(
         .value
         .arr as *mut HashTable;
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
-    op1 = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    op1 = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -81059,7 +81023,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_VAR_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_56: u64;
     value = _get_op_data_zval_ptr_r(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1_type as ::core::ffi::c_int,
@@ -81287,7 +81251,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
                 if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
                 {
                     let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CONST
                         && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
@@ -81337,7 +81301,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
                         current_block = 7964271106468440273;
                     }
                 } else {
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     zend_binary_assign_op_dim_slow(container, dim, opline, execute_data);
                     current_block = 13990024224396891309;
                 }
@@ -81365,7 +81329,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_VAR_TMPVAR_HANDLER(
     }
     match current_block {
         7964271106468440273 => {
-            dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
             if IS_TMP_VAR | IS_VAR == IS_UNUSED {
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
@@ -81494,7 +81458,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_VAR_TMPVAR_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     var_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     let mut current_block_5: u64;
     if (crate::zend_type_core::zval_type_is_reference(zval_get_type(var_ptr) as ::core::ffi::c_int))
@@ -81563,7 +81527,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_36: u64;
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
@@ -81707,7 +81671,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_VAR_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_30: u64;
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
@@ -81831,7 +81795,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_VAR_TMPVAR_HANDLER(
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     zend_fetch_dimension_address_W(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -81884,7 +81848,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_VAR_TMPVAR_HANDLER(
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     zend_fetch_dimension_address_RW(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -81954,7 +81918,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_VAR_TMPVAR_HANDLER(
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     zend_fetch_dimension_address_UNSET(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -82007,7 +81971,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_VAR_TMPVAR_HANDLER(
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -82077,7 +82041,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_VAR_TMPVAR_HANDLER(
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -82161,7 +82125,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_VAR_TMPVAR_HANDLER(
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -82230,7 +82194,7 @@ unsafe extern "C" fn ZEND_FETCH_LIST_W_SPEC_VAR_TMPVAR_HANDLER(
     let mut dim: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_VAR == IS_VAR
         && zval_get_type((execute_data as *mut ::core::ffi::c_char)
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval) as ::core::ffi::c_int
@@ -82295,7 +82259,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -82342,7 +82306,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -82856,7 +82820,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                     11201919655101921876 => {}
                     17307743455555426469 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 3569141194949357899;
@@ -82864,7 +82828,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -82981,10 +82945,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -82996,7 +82957,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -83043,7 +83004,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -83557,7 +83518,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     566196651944486349 => {}
                     11471231567810176742 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 7868909573868156133;
@@ -83565,7 +83526,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -83690,10 +83651,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -83705,7 +83663,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -83752,7 +83710,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -84266,7 +84224,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     1743723756402639239 => {}
                     10793870953424464682 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 7868909573868156133;
@@ -84274,7 +84232,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -84414,7 +84372,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -84461,7 +84419,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -84975,7 +84933,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                     10816161249515977565 => {}
                     5782976405250603013 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 3569141194949357899;
@@ -84983,7 +84941,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -85119,7 +85077,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -85172,7 +85130,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         value = (opline.offset(1 as ::core::ffi::c_int as isize)
                             as *mut ::core::ffi::c_char)
                             .offset(
@@ -85192,7 +85150,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         if crate::zend_type_core::operand_is_tmp_or_var((*opline).result_type as ::core::ffi::c_int)
                         {
                             (*((execute_data as *mut ::core::ffi::c_char)
@@ -85237,7 +85195,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 14704730846060718931;
                 }
             }
@@ -85344,7 +85302,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CONST_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -85474,7 +85432,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -85484,10 +85442,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -85532,11 +85487,8 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -85553,7 +85505,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                                 as ::core::ffi::c_int as isize,
@@ -85602,7 +85554,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 297055160812866022;
                 }
             }
@@ -85623,10 +85575,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_TMP_VAR | IS_VAR == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -85706,7 +85655,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -85723,10 +85672,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 297055160812866022;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -85837,7 +85783,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -85847,10 +85793,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -85895,11 +85838,8 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -85916,7 +85856,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                                 as ::core::ffi::c_int as isize,
@@ -85965,7 +85905,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 12282130855414139566;
                 }
             }
@@ -85986,10 +85926,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_TMP_VAR | IS_VAR == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -86069,7 +86006,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -86086,10 +86023,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 12282130855414139566;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -86200,7 +86134,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -86250,7 +86184,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         value = (execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                                 as ::core::ffi::c_int as isize,
@@ -86267,7 +86201,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         if crate::zend_type_core::operand_is_tmp_or_var((*opline).result_type as ::core::ffi::c_int)
                         {
                             (*((execute_data as *mut ::core::ffi::c_char)
@@ -86312,7 +86246,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 13587297069866882902;
                 }
             }
@@ -86416,7 +86350,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -86515,7 +86449,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_VAR_HANDLER(
     let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     value_ptr = _get_zval_ptr_ptr_var(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
@@ -86580,7 +86514,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_VAR_TMPVAR_OP_DATA_CV_HANDLER(
     let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     value_ptr = _get_zval_ptr_cv_BP_VAR_W(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
@@ -86723,7 +86657,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_VAR_TMPVAR_HANDLER(
             ) as *mut *mut ::core::ffi::c_void)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zend_function;
         } else if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-            function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
             if IS_TMP_VAR | IS_VAR != IS_CONST {
                 if (crate::zend_type_core::zval_type_not_string(zval_get_type(function_name) as ::core::ffi::c_int))
                 {
@@ -87027,7 +86961,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -87163,7 +87097,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_TMPVAR_HANDLER(
         }
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut hval: zend_ulong = 0;
         loop {
@@ -87379,7 +87313,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_VAR_TMPVAR_HANDLER(
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
     {
         ht = ::core::ptr::null_mut::<HashTable>();
@@ -87580,7 +87514,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_VAR_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     container = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_13: u64;
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -87673,7 +87607,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -87879,7 +87813,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             if IS_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -87933,7 +87867,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_TMPVAR_HANDLER(
         (*generator).value.u1.type_info = IS_NULL as uint32_t;
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR) != 0
             && (crate::zend_type_core::zval_type_is_reference(zval_get_type(key) as ::core::ffi::c_int))
         {
@@ -87983,7 +87917,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_VAR_TMP_HANDLER(
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_var_deref((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -88056,7 +87990,7 @@ unsafe extern "C" fn ZEND_CASE_STRICT_SPEC_VAR_TMP_HANDLER(
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_var_deref((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -88125,7 +88059,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_VAR_TMP_HANDLER(
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_var_deref((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_not_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -88196,7 +88130,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_UNUSED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     variable_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     if crate::zend_type_core::c_bool_is_true(0)
         || (crate::zend_type_core::c_bool_is_true(0))
@@ -88254,7 +88188,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_TMP_RETVAL_USED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     variable_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     if crate::zend_type_core::c_bool_is_true(0)
         || (crate::zend_type_core::c_bool_is_true(1))
@@ -88527,7 +88461,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_UNUSED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     variable_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     if crate::zend_type_core::c_bool_is_true(0)
         || (crate::zend_type_core::c_bool_is_true(0))
@@ -88585,7 +88519,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_VAR_VAR_RETVAL_USED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     variable_ptr = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
     if crate::zend_type_core::c_bool_is_true(0)
         || (crate::zend_type_core::c_bool_is_true(1))
@@ -89446,10 +89380,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -89495,10 +89426,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                         }
                     } else {
                         dim = ::core::ptr::null_mut::<zval>();
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -89585,10 +89513,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_UNUSED == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -89685,10 +89610,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 6941884652539520915;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -89804,10 +89726,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -89853,10 +89772,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                         }
                     } else {
                         dim = ::core::ptr::null_mut::<zval>();
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -89943,10 +89859,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_UNUSED == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -90043,10 +89956,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_UNUSED_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 1150311530960368880;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -90729,7 +90639,7 @@ unsafe extern "C" fn ZEND_VERIFY_RETURN_TYPE_SPEC_VAR_UNUSED_HANDLER(
             .common
             .arg_info
             .offset(-(1 as ::core::ffi::c_int as isize));
-        retval_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        retval_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         retval_ref = retval_ptr;
         if IS_VAR == IS_CONST {
             let mut _z1: *mut zval = (execute_data as *mut ::core::ffi::c_char)
@@ -90974,7 +90884,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_SPEC_VAR_UNUSED_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_VAR == IS_CV
         && (crate::zend_type_core::type_info_is_zero((*varptr).u1.type_info))
     {
@@ -91146,7 +91056,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_SPEC_VAR_UNUSED_HANDLER(
         arg = ((*execute_data).call as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     let mut _z1: *mut zval = arg;
     let mut _z2: *const zval = varptr;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -91295,7 +91205,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
         {
             current_block = 1681704852465736593;
         } else {
-            varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             let mut _z1: *mut zval = arg;
             let mut _z2: *const zval = varptr;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -91322,7 +91232,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
     ) {
         current_block = 1681704852465736593;
     } else {
-        varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         let mut _z1_0: *mut zval = arg;
         let mut _z2_0: *const zval = varptr;
         let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -91341,7 +91251,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
     }
     match current_block {
         1681704852465736593 => {
-            varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             if (crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int))
             {
                 let mut ref_0: *mut zend_refcounted = (*varptr).value.counted;
@@ -91609,7 +91519,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
         {
             current_block = 16767770720704289782;
         } else {
-            varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             let mut _z1: *mut zval = arg;
             let mut _z2: *const zval = varptr;
             let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -91636,7 +91546,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
     ) {
         current_block = 16767770720704289782;
     } else {
-        varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         let mut _z1_0: *mut zval = arg;
         let mut _z2_0: *const zval = varptr;
         let mut _gc_0: *mut zend_refcounted = (*_z2_0).value.counted;
@@ -91655,7 +91565,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
     }
     match current_block {
         16767770720704289782 => {
-            varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             if (crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int))
             {
                 let mut ref_0: *mut zend_refcounted = (*varptr).value.counted;
@@ -92167,7 +92077,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
             return opline;
         }
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_VAR == IS_CV
         && (crate::zend_type_core::type_info_is_zero((*varptr).u1.type_info))
     {
@@ -92465,7 +92375,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
             return opline;
         }
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if IS_VAR == IS_CV
         && (crate::zend_type_core::type_info_is_zero((*varptr).u1.type_info))
     {
@@ -92737,7 +92647,7 @@ unsafe extern "C" fn ZEND_SEND_FUNC_ARG_SPEC_VAR_UNUSED_HANDLER(
         opline = opline.offset(1 as ::core::ffi::c_int as isize);
         return opline;
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_reference(zval_get_type(varptr) as ::core::ffi::c_int))
     {
         let mut ref_0: *mut zend_refcounted = (*varptr).value.counted;
@@ -93073,7 +92983,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_UNUSED_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -93533,7 +93443,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -93739,7 +93649,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_UNUSED_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             if IS_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -94178,7 +94088,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SIMPLE_SPEC_VAR_UNUSED_HANDLER(
     {
         return ZEND_SEND_REF_SPEC_VAR_UNUSED_HANDLER(execute_data, opline);
     }
-    varptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+    varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
     arg = ((*execute_data).call as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_VAR == IS_CV {
@@ -96158,10 +96068,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -96863,10 +96770,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = _get_zval_ptr_ptr_var((*opline).op1.var, execute_data);
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_VAR != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -98648,10 +98552,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                     } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -98699,10 +98600,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                         dim = (execute_data as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.var as ::core::ffi::c_int as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -98789,10 +98687,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CV == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -98891,10 +98786,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 18189523248650546778;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -99010,10 +98902,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                     } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -99061,10 +98950,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                         dim = (execute_data as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.var as ::core::ffi::c_int as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -99151,10 +99037,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CV == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -99253,10 +99136,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_VAR_CV_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 176514154645713159;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -100338,7 +100218,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_VAR_CV_HANDLER(
                 .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval,
         );
     } else {
-        expr_ptr = _get_zval_ptr_var((*opline).op1.var, execute_data);
+        expr_ptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
         if !(IS_VAR == IS_TMP_VAR) {
             if IS_VAR == IS_CONST {
                 let mut _pz: *mut zval = expr_ptr;
@@ -100974,7 +100854,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                     b"Only variable references should be yielded by reference\0" as *const u8
                         as *const ::core::ffi::c_char,
                 );
-                value = _get_zval_ptr_var((*opline).op1.var, execute_data);
+                value = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
                 let mut _z1: *mut zval = &raw mut (*generator).value;
                 let mut _z2: *const zval = value;
                 let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -101180,7 +101060,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_VAR_CV_HANDLER(
                 );
             }
         } else {
-            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, execute_data);
+            let mut value_0: *mut zval = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
             if IS_VAR == IS_CONST {
                 let mut _z1_2: *mut zval = &raw mut (*generator).value;
                 let mut _z2_2: *const zval = value_0;
@@ -103895,10 +103775,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_TMP_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -104604,10 +104481,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CONST_OP_DATA_VAR_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -108276,7 +108150,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_56: u64;
     value = _get_op_data_zval_ptr_r(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1_type as ::core::ffi::c_int,
@@ -108486,7 +108360,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_36: u64;
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
@@ -108626,7 +108500,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_30: u64;
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
@@ -108774,7 +108648,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                 }
                 zend_wrong_property_read(
                     container,
-                    _get_zval_ptr_var((*opline).op2.var, execute_data),
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 );
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -108887,7 +108761,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -109053,7 +108927,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                 match current_block {
                     14672008888546336767 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 8723848109087415604;
@@ -109061,7 +108935,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_UNUSED_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -109166,7 +109040,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -109236,7 +109110,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -109390,7 +109264,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -109557,7 +109431,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                 match current_block {
                     17845034463982713719 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 15514718523126015390;
@@ -109565,7 +109439,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_UNUSED_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -109684,7 +109558,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut result: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -109779,7 +109653,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -109826,7 +109700,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -110340,7 +110214,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                     3172880222816903195 => {}
                     5635675307492455570 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 3569141194949357899;
@@ -110348,7 +110222,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CONST_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -110461,10 +110335,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -110476,7 +110347,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -110523,7 +110394,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -111037,7 +110908,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                     1677219088614232296 => {}
                     6416559643456313592 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 7868909573868156133;
@@ -111045,7 +110916,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_TMP_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -111166,10 +111037,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -111181,7 +111049,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -111228,7 +111096,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -111742,7 +111610,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                     8531595833207411047 => {}
                     6728846951529704048 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 7868909573868156133;
@@ -111750,7 +111618,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -111886,7 +111754,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -111933,7 +111801,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -112447,7 +112315,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                     18180068205110710461 => {}
                     12138464847022695 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 3569141194949357899;
@@ -112455,7 +112323,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -112559,7 +112427,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_VAR_HANDLER(
     let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     value_ptr = _get_zval_ptr_ptr_var(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
@@ -112620,7 +112488,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_UNUSED_TMPVAR_OP_DATA_CV_HANDLER(
     let mut value_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     container = &raw mut (*execute_data).This;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     value_ptr = _get_zval_ptr_cv_BP_VAR_W(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
@@ -112679,7 +112547,7 @@ unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_TMPVAR_HANDLER(
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval
         as *mut *mut zend_string;
     if IS_TMP_VAR | IS_VAR == IS_CONST {
-        var = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        var = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         let ref mut fresh225 = *rope.offset(0 as ::core::ffi::c_int as isize);
         *fresh225 = (*var).value.str_0 as *mut zend_string;
         if (crate::zend_type_core::zval_type_flags_present((*var).u1.v.type_flags as ::core::ffi::c_int))
@@ -112687,7 +112555,7 @@ unsafe extern "C" fn ZEND_ROPE_INIT_SPEC_UNUSED_TMPVAR_HANDLER(
             zval_addref_p(var as *mut zval);
         }
     } else {
-        var = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        var = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (crate::zend_type_core::zval_type_is_string(zval_get_type(var) as ::core::ffi::c_int))
         {
             if IS_TMP_VAR | IS_VAR == IS_CV {
@@ -112746,7 +112614,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
                 as *mut *mut ::core::ffi::c_void)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zend_class_entry;
         if crate::zend_type_core::ptr_is_absent(ce.is_null()) {
-            class_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            class_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
             ce = zend_fetch_class_by_name(
                 (*class_name).value.str_0 as *mut zend_string,
                 (*class_name.offset(1 as ::core::ffi::c_int as isize))
@@ -112767,7 +112635,7 @@ unsafe extern "C" fn ZEND_FETCH_CLASS_SPEC_UNUSED_TMPVAR_HANDLER(
             .ce;
         *fresh128 = ce as *mut zend_class_entry;
     } else {
-        class_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        class_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         loop {
             if crate::zend_type_core::zval_type_is_object(zval_get_type(class_name) as ::core::ffi::c_int) {
                 let ref mut fresh129 = (*((execute_data as *mut ::core::ffi::c_char)
@@ -112837,7 +112705,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
-        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     }
     if IS_TMP_VAR | IS_VAR != IS_CONST
         && (crate::zend_type_core::zval_type_not_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -113065,7 +112933,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
                         }
                     }
                     if IS_TMP_VAR | IS_VAR == IS_CONST {
-                        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     }
                     zend_invalid_method_call(object, function_name);
                     zval_ptr_dtor_nogc(
@@ -113097,7 +112965,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
     } else {
         let mut orig_obj: *mut zend_object = obj;
         if IS_TMP_VAR | IS_VAR == IS_CONST {
-            function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         }
         fbc = (*(*obj).handlers)
             .get_method
@@ -113303,7 +113171,7 @@ unsafe extern "C" fn ZEND_INIT_STATIC_METHOD_CALL_SPEC_UNUSED_TMPVAR_HANDLER(
             ) as *mut *mut ::core::ffi::c_void)
                 .offset(0 as ::core::ffi::c_int as isize) as *mut zend_function;
         } else if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-            function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
             if IS_TMP_VAR | IS_VAR != IS_CONST {
                 if (crate::zend_type_core::zval_type_not_string(zval_get_type(function_name) as ::core::ffi::c_int))
                 {
@@ -113510,7 +113378,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     container = &raw mut (*execute_data).This;
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_13: u64;
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -113591,7 +113459,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_UNUSED_TMPVAR_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
     container = &raw mut (*execute_data).This;
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_UNUSED == IS_CONST
         || IS_UNUSED != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -113981,7 +113849,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_UNUSED_TMPVAR_HANDLER(
         (*generator).value.u1.type_info = IS_NULL as uint32_t;
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR) != 0
             && (crate::zend_type_core::zval_type_is_reference(zval_get_type(key) as ::core::ffi::c_int))
         {
@@ -117598,10 +117466,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_TMP_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -118299,10 +118164,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_UNUSED_CV_OP_DATA_VAR_HANDLER(
     let mut garbage: *mut zend_refcounted = ::core::ptr::null_mut::<zend_refcounted>();
     (*execute_data).opline = opline as *const zend_op;
     object = &raw mut (*execute_data).This;
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_UNUSED != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -124174,7 +124036,7 @@ unsafe extern "C" fn ZEND_COALESCE_SPEC_CV_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut ref_0: *mut zend_reference = ::core::ptr::null_mut::<zend_reference>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
+    value = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
     if IS_CV & (IS_VAR | IS_CV) != 0 && crate::zend_type_core::zval_type_is_reference(zval_get_type(value) as ::core::ffi::c_int) {
         if crate::zend_type_core::operand_has_var_bit(IS_CV) {
             ref_0 = (*value).value.ref_0;
@@ -128398,7 +128260,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CONST_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
     if IS_CV == IS_CONST
         || IS_CV != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -129557,10 +129419,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -130267,10 +130126,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -132067,10 +131923,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -132118,10 +131971,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                         dim = (opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.constant as int32_t as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -132212,10 +132062,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CONST == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -132314,10 +132161,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 12127755985189141024;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -132432,10 +132276,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -132483,10 +132324,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                         dim = (opline as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.constant as int32_t as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -132577,10 +132415,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CONST == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -132679,10 +132514,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CONST_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 7576942068078376708;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -135548,7 +135380,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CONST_HANDLER(
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
     offset = (opline as *mut ::core::ffi::c_char).offset((*opline).op2.constant as int32_t as isize)
         as *mut zval;
     if IS_CV == IS_CONST
@@ -137378,7 +137210,7 @@ unsafe extern "C" fn ZEND_DIV_SPEC_CV_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     div_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -137402,7 +137234,7 @@ unsafe extern "C" fn ZEND_POW_SPEC_CV_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     pow_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -137426,7 +137258,7 @@ unsafe extern "C" fn ZEND_CONCAT_SPEC_CV_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (IS_CV == IS_CONST
         || (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)))
         && (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -137616,7 +137448,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_HANDLER(
     let mut d2: ::core::ffi::c_double = 0.;
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
         {
@@ -137727,7 +137559,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
     let mut d2: ::core::ffi::c_double = 0.;
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
         {
@@ -137839,7 +137671,7 @@ unsafe extern "C" fn ZEND_IS_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
     let mut d2: ::core::ffi::c_double = 0.;
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
         {
@@ -137951,7 +137783,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_HANDLER(
     let mut d2: ::core::ffi::c_double = 0.;
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
         {
@@ -138062,7 +137894,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPZ_HANDLER(
     let mut d2: ::core::ffi::c_double = 0.;
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
         {
@@ -138174,7 +138006,7 @@ unsafe extern "C" fn ZEND_IS_NOT_EQUAL_SPEC_CV_TMPVAR_JMPNZ_HANDLER(
     let mut d2: ::core::ffi::c_double = 0.;
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if !(crate::zend_type_core::c_bool_is_true(1) && IS_CV == IS_CONST && IS_TMP_VAR | IS_VAR == IS_CONST) {
         if (crate::zend_type_core::zval_type_is_long(zval_get_type(op1) as ::core::ffi::c_int))
         {
@@ -138283,7 +138115,7 @@ unsafe extern "C" fn ZEND_SPACESHIP_SPEC_CV_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     compare_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -138307,7 +138139,7 @@ unsafe extern "C" fn ZEND_BOOL_XOR_SPEC_CV_TMPVAR_HANDLER(
     let mut op2: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_cv_BP_VAR_R((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     boolean_xor_function(
         (execute_data as *mut ::core::ffi::c_char)
             .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval,
@@ -138345,7 +138177,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_OP_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_56: u64;
     value = _get_op_data_zval_ptr_r(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1_type as ::core::ffi::c_int,
@@ -138570,7 +138402,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
                 if (crate::zend_type_core::zval_type_is_object(zval_get_type(container) as ::core::ffi::c_int))
                 {
                     let mut obj: *mut zend_object = (*container).value.obj as *mut zend_object;
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CONST
                         && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra)
                     {
@@ -138620,7 +138452,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
                         current_block = 8383549549482317507;
                     }
                 } else {
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     zend_binary_assign_op_dim_slow(container, dim, opline, execute_data);
                     current_block = 8333643693280675667;
                 }
@@ -138648,7 +138480,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_OP_SPEC_CV_TMPVAR_HANDLER(
     }
     match current_block {
         8383549549482317507 => {
-            dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
             if IS_TMP_VAR | IS_VAR == IS_UNUSED {
                 var_ptr =
                     zend_hash_next_index_insert(ht, &raw mut executor_globals.uninitialized_zval)
@@ -138773,7 +138605,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OP_SPEC_CV_TMPVAR_HANDLER(
     let mut var_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     var_ptr = _get_zval_ptr_cv_BP_VAR_RW((*opline).op1.var, execute_data);
     let mut current_block_5: u64;
     if (crate::zend_type_core::zval_type_is_reference(zval_get_type(var_ptr) as ::core::ffi::c_int))
@@ -138839,7 +138671,7 @@ unsafe extern "C" fn ZEND_PRE_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_36: u64;
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
@@ -138980,7 +138812,7 @@ unsafe extern "C" fn ZEND_POST_INC_OBJ_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_30: u64;
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
@@ -139101,7 +138933,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_R_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_CV != IS_CONST {
         let mut current_block_26: u64;
         if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
@@ -139193,7 +139025,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_W_SPEC_CV_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_dimension_address_W(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -139247,7 +139079,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_RW_SPEC_CV_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_dimension_address_RW(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -139301,7 +139133,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_IS_SPEC_CV_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_dimension_address_read_IS(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -139342,7 +139174,7 @@ unsafe extern "C" fn ZEND_FETCH_DIM_UNSET_SPEC_CV_TMPVAR_HANDLER(
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_dimension_address_UNSET(
         container,
-        _get_zval_ptr_var((*opline).op2.var, execute_data),
+        _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
         IS_TMP_VAR | IS_VAR,
         opline,
         execute_data,
@@ -139424,7 +139256,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                 }
                 zend_wrong_property_read(
                     container,
-                    _get_zval_ptr_var((*opline).op2.var, execute_data),
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 );
                 (*((execute_data as *mut ::core::ffi::c_char)
                     .offset((*opline).result.var as ::core::ffi::c_int as isize)
@@ -139537,7 +139369,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -139701,7 +139533,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                 match current_block {
                     11586509620798362566 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 8723848109087415604;
@@ -139709,7 +139541,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_R_SPEC_CV_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -139815,7 +139647,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_W_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -139886,7 +139718,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_RW_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -139956,7 +139788,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
     if IS_CV == IS_CONST
         || IS_CV != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -140040,7 +139872,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if crate::zend_type_core::prop_offset_is_declared(prop_offset, ZEND_DYNAMIC_PROPERTY_OFFSET) {
@@ -140205,7 +140037,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                 match current_block {
                     7701717140517570424 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 15514718523126015390;
@@ -140213,7 +140045,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_TMPVAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -140333,7 +140165,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_UNSET_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     result = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
     zend_fetch_property_address(
@@ -140429,7 +140261,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -140476,7 +140308,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -140990,7 +140822,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                     9694074438373391580 => {}
                     13191762452626748142 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 3569141194949357899;
@@ -140998,7 +140830,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -141112,10 +140944,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -141127,7 +140956,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -141174,7 +141003,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -141688,7 +141517,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     6255921110736361036 => {}
                     16805857289644763202 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 7868909573868156133;
@@ -141696,7 +141525,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -141818,10 +141647,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -141833,7 +141659,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -141880,7 +141706,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -142394,7 +142220,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     16578691271300603378 => {}
                     9758444026384408108 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 7868909573868156133;
@@ -142402,7 +142228,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -142539,7 +142365,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
         } else {
             zend_throw_non_object_error(
                 object,
-                _get_zval_ptr_var((*opline).op2.var, execute_data),
+                _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)),
                 opline,
                 execute_data,
             );
@@ -142586,7 +142412,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         as ::core::ffi::c_long
                         != 0
                     {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         if zend_lazy_object_must_init(zobj) as ::core::ffi::c_int
@@ -143100,7 +142926,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                     17411539670451030048 => {}
                     15799627282453917161 => {}
                     _ => {
-                        name = (*_get_zval_ptr_var((*opline).op2.var, execute_data))
+                        name = (*_get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)))
                             .value
                             .str_0 as *mut zend_string;
                         current_block = 3569141194949357899;
@@ -143108,7 +142934,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                 }
             } else {
                 name = zval_try_get_tmp_string(
-                    _get_zval_ptr_var((*opline).op2.var, execute_data) as *mut zval,
+                    _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data)) as *mut zval,
                     &raw mut tmp_name,
                 );
                 if crate::zend_type_core::ptr_is_absent(name.is_null()) {
@@ -143241,7 +143067,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -143294,7 +143120,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         value = (opline.offset(1 as ::core::ffi::c_int as isize)
                             as *mut ::core::ffi::c_char)
                             .offset(
@@ -143314,7 +143140,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         if crate::zend_type_core::operand_is_tmp_or_var((*opline).result_type as ::core::ffi::c_int)
                         {
                             (*((execute_data as *mut ::core::ffi::c_char)
@@ -143359,7 +143185,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 18301963728331846292;
                 }
             }
@@ -143466,7 +143292,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CONST_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -143593,7 +143419,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -143603,10 +143429,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -143651,11 +143474,8 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -143672,7 +143492,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                                 as ::core::ffi::c_int as isize,
@@ -143721,7 +143541,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 8057618421938679667;
                 }
             }
@@ -143742,10 +143562,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_TMP_VAR | IS_VAR == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -143825,7 +143642,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -143842,10 +143659,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 8057618421938679667;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -143953,7 +143767,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -143963,10 +143777,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -144011,11 +143822,8 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -144032,7 +143840,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                                 as ::core::ffi::c_int as isize,
@@ -144081,7 +143889,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 17666506196600844403;
                 }
             }
@@ -144102,10 +143910,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_TMP_VAR | IS_VAR == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -144185,7 +143990,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -144202,10 +144007,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 17666506196600844403;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -144313,7 +144115,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                 {
                     let mut obj: *mut zend_object = (*object_ptr).value.obj as *mut zend_object;
                     zend_gc_addref(&raw mut (*obj).gc);
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     if IS_TMP_VAR | IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(dim) as ::core::ffi::c_int))
                     {
@@ -144363,7 +144165,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                                 .type_info = IS_UNDEF as uint32_t;
                         }
                     } else {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         value = (execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
                                 as ::core::ffi::c_int as isize,
@@ -144380,7 +144182,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                         && crate::zend_type_core::ptr_is_present((*(*orig_object_ptr).value.ref_0).sources.ptr.is_null())
                         && !zend_verify_ref_array_assignable((*orig_object_ptr).value.ref_0)
                     {
-                        dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                         if crate::zend_type_core::operand_is_tmp_or_var((*opline).result_type as ::core::ffi::c_int)
                         {
                             (*((execute_data as *mut ::core::ffi::c_char)
@@ -144425,7 +144227,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                     }
                 } else {
                     zend_use_scalar_as_array();
-                    dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                    dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     current_block = 9448033799063570050;
                 }
             }
@@ -144529,7 +144331,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
                     }
                 }
             } else {
-                dim = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                dim = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                 if IS_TMP_VAR | IS_VAR == IS_CONST {
                     variable_ptr = zend_fetch_dimension_address_inner_W_CONST(
                         (*object_ptr).value.arr as *mut HashTable,
@@ -144625,7 +144427,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_VAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     value_ptr = _get_zval_ptr_ptr_var(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
@@ -144687,7 +144489,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_REF_SPEC_CV_TMPVAR_OP_DATA_CV_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    property = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    property = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     value_ptr = _get_zval_ptr_cv_BP_VAR_W(
         (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
         execute_data,
@@ -144747,7 +144549,7 @@ unsafe extern "C" fn ZEND_FAST_CONCAT_SPEC_CV_TMPVAR_HANDLER(
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     op1 = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    op2 = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (IS_CV == IS_CONST
         || (crate::zend_type_core::zval_type_is_string(zval_get_type(op1) as ::core::ffi::c_int)))
         && (IS_TMP_VAR | IS_VAR == IS_CONST
@@ -145038,7 +144840,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     if IS_TMP_VAR | IS_VAR != IS_CONST {
-        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     }
     if IS_TMP_VAR | IS_VAR != IS_CONST
         && (crate::zend_type_core::zval_type_not_string(zval_get_type(function_name) as ::core::ffi::c_int))
@@ -145266,7 +145068,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
                         }
                     }
                     if IS_TMP_VAR | IS_VAR == IS_CONST {
-                        function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+                        function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
                     }
                     zend_invalid_method_call(object, function_name);
                     zval_ptr_dtor_nogc(
@@ -145298,7 +145100,7 @@ unsafe extern "C" fn ZEND_INIT_METHOD_CALL_SPEC_CV_TMPVAR_HANDLER(
     } else {
         let mut orig_obj: *mut zend_object = obj;
         if IS_TMP_VAR | IS_VAR == IS_CONST {
-            function_name = _get_zval_ptr_var((*opline).op2.var, execute_data);
+            function_name = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         }
         fbc = (*(*obj).handlers)
             .get_method
@@ -145653,7 +145455,7 @@ unsafe extern "C" fn ZEND_ADD_ARRAY_ELEMENT_SPEC_CV_TMPVAR_HANDLER(
         }
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut offset: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
         let mut hval: zend_ulong = 0;
         loop {
@@ -145870,7 +145672,7 @@ unsafe extern "C" fn ZEND_UNSET_DIM_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
     {
         ht = ::core::ptr::null_mut::<HashTable>();
@@ -146068,7 +145870,7 @@ unsafe extern "C" fn ZEND_UNSET_OBJ_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_13: u64;
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -146152,7 +145954,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_DIM_OBJ_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     container = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(container) as ::core::ffi::c_int))
     {
         ht = ::core::ptr::null_mut::<HashTable>();
@@ -146428,8 +146230,8 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_TMPVAR_HANDLER(
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
-    offset = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
+    offset = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     if IS_CV == IS_CONST
         || IS_CV != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -146561,7 +146363,7 @@ unsafe extern "C" fn ZEND_ARRAY_KEY_EXISTS_SPEC_CV_TMPVAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     key = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    subject = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    subject = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     let mut current_block_7: u64;
     if (crate::zend_type_core::zval_type_is_array(zval_get_type(subject) as ::core::ffi::c_int))
     {
@@ -146924,7 +146726,7 @@ unsafe extern "C" fn ZEND_YIELD_SPEC_CV_TMPVAR_HANDLER(
         (*generator).value.u1.type_info = IS_NULL as uint32_t;
     }
     if IS_TMP_VAR | IS_VAR != IS_UNUSED {
-        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, execute_data);
+        let mut key: *mut zval = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
         if (IS_TMP_VAR | IS_VAR) & (IS_CV | IS_VAR) != 0
             && (crate::zend_type_core::zval_type_is_reference(zval_get_type(key) as ::core::ffi::c_int))
         {
@@ -146974,7 +146776,7 @@ unsafe extern "C" fn ZEND_IS_IDENTICAL_SPEC_CV_TMP_HANDLER(
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_cv_deref_BP_VAR_R((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -147043,7 +146845,7 @@ unsafe extern "C" fn ZEND_IS_NOT_IDENTICAL_SPEC_CV_TMP_HANDLER(
     let mut result: bool = false;
     (*execute_data).opline = opline as *const zend_op;
     op1 = _get_zval_ptr_cv_deref_BP_VAR_R((*opline).op1.var, execute_data);
-    op2 = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    op2 = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     result = fast_is_not_identical_function(op1 as *mut zval, op2 as *mut zval);
     zval_ptr_dtor_nogc(
         (execute_data as *mut ::core::ffi::c_char)
@@ -147110,7 +146912,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_UNUSED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     variable_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::c_bool_is_true(0)
@@ -147165,7 +146967,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_TMP_RETVAL_USED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_tmp((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_tmp((*opline).op2.var, &mut *(execute_data));
     variable_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::c_bool_is_true(0)
@@ -147358,7 +147160,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_UNUSED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     variable_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::c_bool_is_true(0)
@@ -147413,7 +147215,7 @@ unsafe extern "C" fn ZEND_ASSIGN_SPEC_CV_VAR_RETVAL_USED_HANDLER(
     let mut value: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut variable_ptr: *mut zval = ::core::ptr::null_mut::<zval>();
     (*execute_data).opline = opline as *const zend_op;
-    value = _get_zval_ptr_var((*opline).op2.var, execute_data);
+    value = _get_zval_ptr_var((*opline).op2.var, &mut *(execute_data));
     variable_ptr = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
     if crate::zend_type_core::c_bool_is_true(0)
@@ -148647,10 +148449,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -148696,10 +148495,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                         }
                     } else {
                         dim = ::core::ptr::null_mut::<zval>();
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -148786,10 +148582,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_UNUSED == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -148886,10 +148679,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 4881670342260624300;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -149002,10 +148792,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                     {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -149051,10 +148838,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                         }
                     } else {
                         dim = ::core::ptr::null_mut::<zval>();
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -149141,10 +148925,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_UNUSED == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -149241,10 +149022,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_UNUSED_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 8806670307751611374;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -151526,7 +151304,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_VAR_SPEC_CV_UNUSED_HANDLER(
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut target_symbol_table: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
     (*execute_data).opline = opline as *const zend_op;
-    varname = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
+    varname = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
     if IS_CV == IS_CONST {
         name = (*varname).value.str_0 as *mut zend_string;
     } else {
@@ -155295,7 +155073,7 @@ unsafe extern "C" fn ZEND_FETCH_OBJ_IS_SPEC_CV_CV_HANDLER(
     let mut cache_slot: *mut *mut ::core::ffi::c_void =
         ::core::ptr::null_mut::<*mut ::core::ffi::c_void>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
     if IS_CV == IS_CONST
         || IS_CV != IS_UNUSED
             && (crate::zend_type_core::zval_type_not_object(zval_get_type(container) as ::core::ffi::c_int))
@@ -156439,10 +156217,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    value = _get_zval_ptr_tmp(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -157141,10 +156916,7 @@ unsafe extern "C" fn ZEND_ASSIGN_OBJ_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
     (*execute_data).opline = opline as *const zend_op;
     object = (execute_data as *mut ::core::ffi::c_char)
         .offset((*opline).op1.var as ::core::ffi::c_int as isize) as *mut zval;
-    value = _get_zval_ptr_var(
-        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-        execute_data,
-    );
+    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
     if IS_CV != IS_UNUSED
         && (crate::zend_type_core::zval_type_not_object(zval_get_type(object) as ::core::ffi::c_int))
     {
@@ -158917,10 +158689,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                     } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_TMP_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -158968,10 +158737,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                         dim = (execute_data as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.var as ::core::ffi::c_int as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_tmp(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -159058,10 +158824,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CV == IS_UNUSED {
-                value = _get_zval_ptr_tmp(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_TMP_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -159160,10 +158923,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_TMP_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 8579898062266820312;
                 } else {
-                    value = _get_zval_ptr_tmp(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_tmp((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -159276,10 +159036,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                     } else if IS_CV == IS_CONST && crate::zend_type_core::extra_is_extra_value((*dim).u2.extra) {
                         dim = dim.offset(1);
                     }
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     if IS_VAR == IS_CV
                         && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                     {
@@ -159327,10 +159084,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                         dim = (execute_data as *mut ::core::ffi::c_char)
                             .offset((*opline).op2.var as ::core::ffi::c_int as isize)
                             as *mut zval;
-                        value = _get_zval_ptr_var(
-                            (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                            execute_data,
-                        );
+                        value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                         zend_assign_to_string_offset(object_ptr, dim, value, opline, execute_data);
                         zval_ptr_dtor_nogc((execute_data as *mut ::core::ffi::c_char).offset(
                             (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var
@@ -159417,10 +159171,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                 zend_gc_try_delref(&raw mut (*_arr).gc);
             }
             if IS_CV == IS_UNUSED {
-                value = _get_zval_ptr_var(
-                    (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                    execute_data,
-                );
+                value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                 if IS_VAR == IS_CV
                     && (crate::zend_type_core::ztype_is_undef(zval_get_type(value) as ::core::ffi::c_int))
                 {
@@ -159519,10 +159270,7 @@ unsafe extern "C" fn ZEND_ASSIGN_DIM_SPEC_CV_CV_OP_DATA_VAR_HANDLER(
                 if crate::zend_type_core::ptr_is_absent(variable_ptr.is_null()) {
                     current_block = 12312917073683994168;
                 } else {
-                    value = _get_zval_ptr_var(
-                        (*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var,
-                        execute_data,
-                    );
+                    value = _get_zval_ptr_var((*opline.offset(1 as ::core::ffi::c_int as isize)).op1.var, &mut *(execute_data));
                     value = zend_assign_to_variable_ex(
                         variable_ptr,
                         value,
@@ -161859,7 +161607,7 @@ unsafe extern "C" fn ZEND_ISSET_ISEMPTY_PROP_OBJ_SPEC_CV_CV_HANDLER(
     let mut name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut tmp_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     (*execute_data).opline = opline as *const zend_op;
-    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, execute_data);
+    container = _get_zval_ptr_cv_BP_VAR_IS((*opline).op1.var, &mut *(execute_data));
     offset = _get_zval_ptr_cv_BP_VAR_R((*opline).op2.var, execute_data);
     if IS_CV == IS_CONST
         || IS_CV != IS_UNUSED

@@ -1881,24 +1881,24 @@ pub unsafe extern "C" fn destroy_op_array(mut op_array: *mut zend_op_array) {
 }
 unsafe fn zend_update_extended_stmts(mut op_array: *mut zend_op_array) {
     let mut opline: *mut zend_op = (*op_array).opcodes as *mut zend_op;
-    let mut end: *mut zend_op = opline.offset((*op_array).last as isize);
+    let mut end: *mut zend_op = opline.wrapping_offset((*op_array).last as isize);
     while opline < end {
         if (*opline).opcode as ::core::ffi::c_int == ZEND_EXT_STMT {
-            if opline.offset(1 as ::core::ffi::c_int as isize) < end {
-                if (*opline.offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
+            if opline.wrapping_offset(1 as ::core::ffi::c_int as isize) < end {
+                if (*opline.wrapping_offset(1 as ::core::ffi::c_int as isize)).opcode as ::core::ffi::c_int
                     == ZEND_EXT_STMT
                 {
                     (*opline).opcode = ZEND_NOP as uint8_t;
-                    opline = opline.offset(1);
+                    opline = opline.wrapping_offset(1);
                     continue;
-                } else if opline.offset(1 as ::core::ffi::c_int as isize) < end {
-                    (*opline).lineno = (*opline.offset(1 as ::core::ffi::c_int as isize)).lineno;
+                } else if opline.wrapping_offset(1 as ::core::ffi::c_int as isize) < end {
+                    (*opline).lineno = (*opline.wrapping_offset(1 as ::core::ffi::c_int as isize)).lineno;
                 }
             } else {
                 (*opline).opcode = ZEND_NOP as uint8_t;
             }
         }
-        opline = opline.offset(1);
+        opline = opline.wrapping_offset(1);
     }
 }
 unsafe extern "C" fn zend_extension_op_array_handler(

@@ -1060,7 +1060,7 @@ unsafe fn dshift(
 ) -> ::core::ffi::c_int {
     let mut rv: ::core::ffi::c_int = hi0bits(
         *(&raw mut (*b).x as *mut uint32_t)
-            .offset(((*b).wds - 1 as ::core::ffi::c_int) as isize),
+            .wrapping_offset(((*b).wds - 1 as ::core::ffi::c_int) as isize),
     ) - 4 as ::core::ffi::c_int;
     if p2 > 0 as ::core::ffi::c_int {
         rv -= p2;

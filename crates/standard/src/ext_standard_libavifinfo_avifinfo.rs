@@ -152,7 +152,7 @@ unsafe fn AvifInfoInternalReadBigEndian(
     let mut value: uint32_t = 0 as uint32_t;
     let mut i: uint32_t = 0 as uint32_t;
     while i < num_bytes {
-        value = value << 8 as ::core::ffi::c_int | *input.offset(i as isize) as uint32_t;
+        value = value << 8 as ::core::ffi::c_int | *input.wrapping_offset(i as isize) as uint32_t;
         i = i.wrapping_add(1);
     }
     return value;
@@ -374,10 +374,7 @@ unsafe fn AvifInfoInternalParseBox(
         {
             return kAborted;
         }
-        (*box_0).size = AvifInfoInternalReadBigEndian(
-            data.offset(4 as ::core::ffi::c_int as isize),
-            ::core::mem::size_of::<uint32_t>() as uint32_t,
-        );
+        (*box_0).size = AvifInfoInternalReadBigEndian(data.offset(4 as ::core::ffi::c_int as isize), ::core::mem::size_of::<uint32_t>() as uint32_t);
     } else if php_zend_type_core::value_is_zero((*box_0).size) {
         if !(nesting_level == 0 as ::core::ffi::c_int) {
             return kInvalid;
@@ -465,10 +462,7 @@ unsafe fn AvifInfoInternalParseBox(
             return status_returned_1;
         }
         (*box_0).version = AvifInfoInternalReadBigEndian(data, 1 as uint32_t);
-        (*box_0).flags = AvifInfoInternalReadBigEndian(
-            data.offset(1 as ::core::ffi::c_int as isize),
-            3 as uint32_t,
-        );
+        (*box_0).flags = AvifInfoInternalReadBigEndian(data.offset(1 as ::core::ffi::c_int as isize), 3 as uint32_t);
         let is_parsable: uint32_t = (memcmp(
             &raw mut (*box_0).type_0 as *mut uint8_t as *const ::core::ffi::c_void,
             b"meta\0" as *const u8 as *const ::core::ffi::c_char as *const ::core::ffi::c_void,
@@ -581,14 +575,8 @@ unsafe fn ParseIpco(
             {
                 return status_returned_0;
             }
-            let width: uint32_t = AvifInfoInternalReadBigEndian(
-                data.offset(0 as ::core::ffi::c_int as isize),
-                4 as uint32_t,
-            ) as uint32_t;
-            let height: uint32_t = AvifInfoInternalReadBigEndian(
-                data.offset(4 as ::core::ffi::c_int as isize),
-                4 as uint32_t,
-            ) as uint32_t;
+            let width: uint32_t = AvifInfoInternalReadBigEndian(data.offset(0 as ::core::ffi::c_int as isize), 4 as uint32_t) as uint32_t;
+            let height: uint32_t = AvifInfoInternalReadBigEndian(data.offset(4 as ::core::ffi::c_int as isize), 4 as uint32_t) as uint32_t;
             if !(php_zend_type_core::value_is_nonzero(width) && php_zend_type_core::value_is_nonzero(height)) {
                 return kInvalid;
             }
@@ -629,10 +617,7 @@ unsafe fn ParseIpco(
             {
                 return status_returned_2;
             }
-            let num_channels: uint32_t = AvifInfoInternalReadBigEndian(
-                data_0.offset(0 as ::core::ffi::c_int as isize),
-                1 as uint32_t,
-            ) as uint32_t;
+            let num_channels: uint32_t = AvifInfoInternalReadBigEndian(data_0.offset(0 as ::core::ffi::c_int as isize), 1 as uint32_t) as uint32_t;
             if !(num_channels >= 1 as uint32_t) {
                 return kInvalid;
             }
@@ -955,10 +940,7 @@ unsafe fn ParseIprp(
                     }
                     let item_id: uint32_t =
                         AvifInfoInternalReadBigEndian(data, id_num_bytes) as uint32_t;
-                    let association_count: uint32_t = AvifInfoInternalReadBigEndian(
-                        data.offset(id_num_bytes as isize),
-                        1 as uint32_t,
-                    ) as uint32_t;
+                    let association_count: uint32_t = AvifInfoInternalReadBigEndian(data.offset(id_num_bytes as isize), 1 as uint32_t) as uint32_t;
                     let mut property: uint32_t = 0;
                     property = 0 as uint32_t;
                     while property < association_count {
@@ -1090,10 +1072,7 @@ unsafe fn ParseIref(
             }
             let from_item_id: uint32_t =
                 AvifInfoInternalReadBigEndian(data, num_bytes_per_id) as uint32_t;
-            let reference_count: uint32_t = AvifInfoInternalReadBigEndian(
-                data.offset(num_bytes_per_id as isize),
-                2 as uint32_t,
-            ) as uint32_t;
+            let reference_count: uint32_t = AvifInfoInternalReadBigEndian(data.offset(num_bytes_per_id as isize), 2 as uint32_t) as uint32_t;
             let mut i: uint32_t = 0 as uint32_t;
             while i < reference_count {
                 if i >= AVIFINFO_MAX_TILES as uint32_t {

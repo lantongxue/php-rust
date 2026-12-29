@@ -677,65 +677,65 @@ unsafe fn xdebug_base64_encode_impl(
 ) -> *mut ::core::ffi::c_uchar {
     while inl > 2 as size_t {
         let fresh0 = out;
-        out = out.offset(1);
-        *fresh0 = base64_table[(*in_0.offset(0 as ::core::ffi::c_int as isize)
+        out = out.wrapping_offset(1);
+        *fresh0 = base64_table[(*in_0.wrapping_offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int >> 2 as ::core::ffi::c_int) as usize]
             as ::core::ffi::c_uchar;
         let fresh1 = out;
-        out = out.offset(1);
-        *fresh1 = base64_table[(((*in_0.offset(0 as ::core::ffi::c_int as isize)
+        out = out.wrapping_offset(1);
+        *fresh1 = base64_table[(((*in_0.wrapping_offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
             << 4 as ::core::ffi::c_int)
-            + (*in_0.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            + (*in_0.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 >> 4 as ::core::ffi::c_int)) as usize] as ::core::ffi::c_uchar;
         let fresh2 = out;
-        out = out.offset(1);
-        *fresh2 = base64_table[(((*in_0.offset(1 as ::core::ffi::c_int as isize)
+        out = out.wrapping_offset(1);
+        *fresh2 = base64_table[(((*in_0.wrapping_offset(1 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
             << 2 as ::core::ffi::c_int)
-            + (*in_0.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            + (*in_0.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 >> 6 as ::core::ffi::c_int)) as usize] as ::core::ffi::c_uchar;
         let fresh3 = out;
-        out = out.offset(1);
-        *fresh3 = base64_table[(*in_0.offset(2 as ::core::ffi::c_int as isize)
+        out = out.wrapping_offset(1);
+        *fresh3 = base64_table[(*in_0.wrapping_offset(2 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int) as usize]
             as ::core::ffi::c_uchar;
-        in_0 = in_0.offset(3 as ::core::ffi::c_int as isize);
+        in_0 = in_0.wrapping_offset(3 as ::core::ffi::c_int as isize);
         inl = inl.wrapping_sub(3 as size_t);
     }
     if php_zend_type_core::value_is_nonzero(inl) {
         let fresh4 = out;
-        out = out.offset(1);
-        *fresh4 = base64_table[(*in_0.offset(0 as ::core::ffi::c_int as isize)
+        out = out.wrapping_offset(1);
+        *fresh4 = base64_table[(*in_0.wrapping_offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int >> 2 as ::core::ffi::c_int) as usize]
             as ::core::ffi::c_uchar;
         if inl > 1 as size_t {
             let fresh5 = out;
-            out = out.offset(1);
-            *fresh5 = base64_table[(((*in_0.offset(0 as ::core::ffi::c_int as isize)
+            out = out.wrapping_offset(1);
+            *fresh5 = base64_table[(((*in_0.wrapping_offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
                 << 4 as ::core::ffi::c_int)
-                + (*in_0.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                + (*in_0.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     >> 4 as ::core::ffi::c_int)) as usize] as ::core::ffi::c_uchar;
             let fresh6 = out;
-            out = out.offset(1);
-            *fresh6 = base64_table[((*in_0.offset(1 as ::core::ffi::c_int as isize)
+            out = out.wrapping_offset(1);
+            *fresh6 = base64_table[((*in_0.wrapping_offset(1 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int & 0xf as ::core::ffi::c_int)
                 << 2 as ::core::ffi::c_int) as usize] as ::core::ffi::c_uchar;
             let fresh7 = out;
-            out = out.offset(1);
+            out = out.wrapping_offset(1);
             *fresh7 = base64_pad as ::core::ffi::c_uchar;
         } else {
             let fresh8 = out;
-            out = out.offset(1);
-            *fresh8 = base64_table[((*in_0.offset(0 as ::core::ffi::c_int as isize)
+            out = out.wrapping_offset(1);
+            *fresh8 = base64_table[((*in_0.wrapping_offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int)
                 << 4 as ::core::ffi::c_int) as usize] as ::core::ffi::c_uchar;
             let fresh9 = out;
-            out = out.offset(1);
+            out = out.wrapping_offset(1);
             *fresh9 = base64_pad as ::core::ffi::c_uchar;
             let fresh10 = out;
-            out = out.offset(1);
+            out = out.wrapping_offset(1);
             *fresh10 = base64_pad as ::core::ffi::c_uchar;
         }
     }
@@ -762,7 +762,7 @@ unsafe fn xdebug_base64_decode_impl(
             break;
         }
         let fresh12 = in_0;
-        in_0 = in_0.offset(1);
+        in_0 = in_0.wrapping_offset(1);
         ch = *fresh12 as ::core::ffi::c_int;
         if ch == base64_pad as ::core::ffi::c_int {
             padding = padding.wrapping_add(1);
@@ -783,31 +783,31 @@ unsafe fn xdebug_base64_decode_impl(
             }
             match i.wrapping_rem(4 as size_t) {
                 0 => {
-                    *out.offset(j as isize) = (ch << 2 as ::core::ffi::c_int)
+                    *out.wrapping_offset(j as isize) = (ch << 2 as ::core::ffi::c_int)
                         as ::core::ffi::c_uchar;
                 }
                 1 => {
                     let fresh13 = j;
                     j = j.wrapping_add(1);
-                    let ref mut fresh14 = *out.offset(fresh13 as isize);
+                    let ref mut fresh14 = *out.wrapping_offset(fresh13 as isize);
                     *fresh14 = (*fresh14 as ::core::ffi::c_int
                         | ch >> 4 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-                    *out.offset(j as isize) = ((ch & 0xf as ::core::ffi::c_int)
+                    *out.wrapping_offset(j as isize) = ((ch & 0xf as ::core::ffi::c_int)
                         << 4 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
                 }
                 2 => {
                     let fresh15 = j;
                     j = j.wrapping_add(1);
-                    let ref mut fresh16 = *out.offset(fresh15 as isize);
+                    let ref mut fresh16 = *out.wrapping_offset(fresh15 as isize);
                     *fresh16 = (*fresh16 as ::core::ffi::c_int
                         | ch >> 2 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
-                    *out.offset(j as isize) = ((ch & 0x3 as ::core::ffi::c_int)
+                    *out.wrapping_offset(j as isize) = ((ch & 0x3 as ::core::ffi::c_int)
                         << 6 as ::core::ffi::c_int) as ::core::ffi::c_uchar;
                 }
                 3 => {
                     let fresh17 = j;
                     j = j.wrapping_add(1);
-                    let ref mut fresh18 = *out.offset(fresh17 as isize);
+                    let ref mut fresh18 = *out.wrapping_offset(fresh17 as isize);
                     *fresh18 = (*fresh18 as ::core::ffi::c_int | ch)
                         as ::core::ffi::c_uchar;
                 }
@@ -827,7 +827,7 @@ unsafe fn xdebug_base64_decode_impl(
                             != 0 as size_t))
                 {
                     *outl = j;
-                    *out.offset(j as isize) = '\0' as i32 as ::core::ffi::c_uchar;
+                    *out.wrapping_offset(j as isize) = '\0' as i32 as ::core::ffi::c_uchar;
                     return true_0 != 0;
                 }
             }

@@ -787,13 +787,13 @@ unsafe fn next_header_line(
         && *line as ::core::ffi::c_int != '\r' as i32
         && *line as ::core::ffi::c_int != '\n' as i32
     {
-        line = line.offset(1);
+        line = line.wrapping_offset(1);
     }
     if *line as ::core::ffi::c_int == '\r' as i32 {
-        line = line.offset(1);
+        line = line.wrapping_offset(1);
     }
     if *line as ::core::ffi::c_int == '\n' as i32 {
-        line = line.offset(1);
+        line = line.wrapping_offset(1);
     }
     return line;
 }

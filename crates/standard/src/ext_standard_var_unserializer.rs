@@ -1755,7 +1755,7 @@ unsafe fn parse_uiv(mut p: *const ::core::ffi::c_uchar) -> size_t {
             (cursor as ::core::ffi::c_int
                 - '0' as i32 as ::core::ffi::c_uchar as ::core::ffi::c_int) as size_t,
         );
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     return result;
 }

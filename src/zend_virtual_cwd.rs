@@ -652,13 +652,13 @@ unsafe fn realpath_cache_key(
     mut path_len: size_t,
 ) -> zend_ulong {
     let mut h: zend_ulong = 0;
-    let mut e: *const ::core::ffi::c_char = path.offset(path_len as isize);
+    let mut e: *const ::core::ffi::c_char = path.wrapping_offset(path_len as isize);
     h = 2166136261 as ::core::ffi::c_ulong as zend_ulong;
     while path < e {
         h = (h as ::core::ffi::c_ulong).wrapping_mul(16777619 as ::core::ffi::c_ulong) as zend_ulong
             as zend_ulong;
         let fresh6 = path;
-        path = path.offset(1);
+        path = path.wrapping_offset(1);
         h ^= *fresh6 as zend_ulong;
     }
     return h;

@@ -1770,7 +1770,7 @@ unsafe fn xml_xmlcharlen(mut s: *const XML_Char) -> ::core::ffi::c_int {
     let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while *s != 0 {
         len += 1;
-        s = s.offset(1);
+        s = s.wrapping_offset(1);
     }
     return len;
 }

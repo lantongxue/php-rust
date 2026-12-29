@@ -753,13 +753,13 @@ unsafe fn uriPastLeadingZerosA(
 ) -> *const ::core::ffi::c_char {
     let mut remainderFirst: *const ::core::ffi::c_char = first;
     while remainderFirst < afterLast
-        && *remainderFirst.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *remainderFirst.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '0' as i32
     {
-        remainderFirst = remainderFirst.offset(1);
+        remainderFirst = remainderFirst.wrapping_offset(1);
     }
     if remainderFirst == afterLast {
-        remainderFirst = remainderFirst.offset(-1);
+        remainderFirst = remainderFirst.wrapping_offset(-1);
     }
     return remainderFirst;
 }
@@ -770,10 +770,7 @@ unsafe fn uriDropLeadingZerosInplaceA(
     if first == *afterLast as *mut ::core::ffi::c_char {
         return;
     }
-    let remainderFirst: *const ::core::ffi::c_char = uriPastLeadingZerosA(
-        first,
-        *afterLast,
-    ) as *const ::core::ffi::c_char;
+    let remainderFirst: *const ::core::ffi::c_char = uriPastLeadingZerosA(first, *afterLast) as *const ::core::ffi::c_char;
     if remainderFirst > first as *const ::core::ffi::c_char {
         let remainderLen: size_t = (*afterLast).offset_from(remainderFirst)
             as ::core::ffi::c_long as size_t;
@@ -794,10 +791,7 @@ unsafe fn uriAdvancePastLeadingZerosA(
     if *first == afterLast {
         return;
     }
-    let remainderFirst: *const ::core::ffi::c_char = uriPastLeadingZerosA(
-        *first,
-        afterLast,
-    ) as *const ::core::ffi::c_char;
+    let remainderFirst: *const ::core::ffi::c_char = uriPastLeadingZerosA(*first, afterLast) as *const ::core::ffi::c_char;
     *first = remainderFirst;
 }
 #[inline]
@@ -1783,12 +1777,12 @@ unsafe fn uriPastLeadingZerosW(
 ) -> *const wchar_t {
     let mut remainderFirst: *const wchar_t = first;
     while remainderFirst < afterLast
-        && *remainderFirst.offset(0 as ::core::ffi::c_int as isize) == '0' as i32
+        && *remainderFirst.wrapping_offset(0 as ::core::ffi::c_int as isize) == '0' as i32
     {
-        remainderFirst = remainderFirst.offset(1);
+        remainderFirst = remainderFirst.wrapping_offset(1);
     }
     if remainderFirst == afterLast {
-        remainderFirst = remainderFirst.offset(-1);
+        remainderFirst = remainderFirst.wrapping_offset(-1);
     }
     return remainderFirst;
 }

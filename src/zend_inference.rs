@@ -6991,12 +6991,12 @@ unsafe fn zend_inference_init_range(
         }
         _ => {}
     }
-    let ref mut fresh179 = *(*ssa).var_info.offset(var as isize);
+    let ref mut fresh179 = *(*ssa).var_info.wrapping_offset(var as isize);
     (*fresh179).set_has_range((true) as bool);
-    (*(*ssa).var_info.offset(var as isize)).range.underflow = underflow;
-    (*(*ssa).var_info.offset(var as isize)).range.min = min;
-    (*(*ssa).var_info.offset(var as isize)).range.max = max;
-    (*(*ssa).var_info.offset(var as isize)).range.overflow = overflow;
+    (*(*ssa).var_info.wrapping_offset(var as isize)).range.underflow = underflow;
+    (*(*ssa).var_info.wrapping_offset(var as isize)).range.min = min;
+    (*(*ssa).var_info.wrapping_offset(var as isize)).range.max = max;
+    (*(*ssa).var_info.wrapping_offset(var as isize)).range.overflow = overflow;
 }
 fn zend_inference_widening_meet(
     var_info: &mut zend_ssa_var_info,
@@ -9432,15 +9432,7 @@ unsafe fn zend_infer_ranges(
                     }
                     match current_block_226 {
                         9437385368411212698 => {
-                            zend_inference_init_range(
-                                op_array,
-                                ssa,
-                                j,
-                                true,
-                                ZEND_LONG_MIN as zend_long,
-                                ZEND_LONG_MAX as zend_long,
-                                true,
-                            );
+                            zend_inference_init_range(op_array, ssa, j, true, ZEND_LONG_MIN as zend_long, ZEND_LONG_MAX as zend_long, true);
                             let mut p_1: *mut zend_ssa_phi = (*(*ssa)
                                 .vars
                                 .offset(j as isize))
@@ -11050,26 +11042,10 @@ unsafe fn zend_infer_ranges(
                         }
                         match current_block_19 {
                             8457315219000651999 => {
-                                zend_inference_init_range(
-                                    op_array,
-                                    ssa,
-                                    j,
-                                    true,
-                                    ZEND_LONG_MIN as zend_long,
-                                    ZEND_LONG_MAX as zend_long,
-                                    true,
-                                );
+                                zend_inference_init_range(op_array, ssa, j, true, ZEND_LONG_MIN as zend_long, ZEND_LONG_MAX as zend_long, true);
                             }
                             _ => {
-                                zend_inference_init_range(
-                                    op_array,
-                                    ssa,
-                                    j,
-                                    tmp.underflow,
-                                    tmp.min,
-                                    tmp.max,
-                                    tmp.overflow,
-                                );
+                                zend_inference_init_range(op_array, ssa, j, tmp.underflow, tmp.min, tmp.max, tmp.overflow);
                             }
                         }
                     }
@@ -12153,10 +12129,10 @@ unsafe fn binary_op_result_type(
                 _ => {
                     let mut current_block_8: u64;
                     if result_var < 0 as ::core::ffi::c_int
-                        || !(*(*ssa).var_info.offset(result_var as isize)).has_range()
-                        || (*(*ssa).var_info.offset(result_var as isize)).range.underflow
+                        || !(*(*ssa).var_info.wrapping_offset(result_var as isize)).has_range()
+                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.underflow
                             as ::core::ffi::c_int != 0
-                        || (*(*ssa).var_info.offset(result_var as isize)).range.overflow
+                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.overflow
                             as ::core::ffi::c_int != 0
                     {
                         current_block_8 = 10879442775620481940;
@@ -12203,10 +12179,10 @@ unsafe fn binary_op_result_type(
                 _ => {
                     let mut current_block_30: u64;
                     if result_var < 0 as ::core::ffi::c_int
-                        || !(*(*ssa).var_info.offset(result_var as isize)).has_range()
-                        || (*(*ssa).var_info.offset(result_var as isize)).range.underflow
+                        || !(*(*ssa).var_info.wrapping_offset(result_var as isize)).has_range()
+                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.underflow
                             as ::core::ffi::c_int != 0
-                        || (*(*ssa).var_info.offset(result_var as isize)).range.overflow
+                        || (*(*ssa).var_info.wrapping_offset(result_var as isize)).range.overflow
                             as ::core::ffi::c_int != 0
                     {
                         current_block_30 = 9828876828309294594;
@@ -30967,18 +30943,11 @@ unsafe fn _zend_update_type_info(
                 }
             }
             tmp
-                |= binary_op_result_type(
-                    ssa,
-                    (*opline).extended_value as uint8_t,
-                    t1,
-                    t2,
-                    if (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN_OP {
+                |= binary_op_result_type(ssa, (*opline).extended_value as uint8_t, t1, t2, if (*opline).opcode as ::core::ffi::c_int == ZEND_ASSIGN_OP {
                         (*ssa_op).op1_def
                     } else {
                         -(1 as ::core::ffi::c_int)
-                    },
-                    optimization_level,
-                );
+                    }, optimization_level);
             let mut current_block_714: u64;
             if tmp & (MAY_BE_STRING | MAY_BE_ARRAY) as uint32_t != 0 {
                 current_block_714 = 13482082553539414327;
@@ -34206,14 +34175,7 @@ unsafe fn _zend_update_type_info(
             current_block = 16267082119429399204;
         }
         15338346630309216202 => {
-            tmp = binary_op_result_type(
-                ssa,
-                (*opline).opcode,
-                t1,
-                t2,
-                (*ssa_op).result_def,
-                optimization_level,
-            );
+            tmp = binary_op_result_type(ssa, (*opline).opcode, t1, t2, (*ssa_op).result_def, optimization_level);
             let mut __type_3: uint32_t = tmp & !MAY_BE_GUARD as uint32_t;
             let mut __var_3: ::core::ffi::c_int = (*ssa_op).result_def;
             let mut current_block_170: u64;

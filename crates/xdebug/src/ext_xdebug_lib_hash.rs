@@ -79,12 +79,12 @@ unsafe fn xdebug_hash_str(
 ) -> ::core::ffi::c_ulong {
     let mut p: *mut ::core::ffi::c_char = key as *mut ::core::ffi::c_char;
     let mut end: *mut ::core::ffi::c_char = (key as *mut ::core::ffi::c_char)
-        .offset(key_length as isize);
+        .wrapping_offset(key_length as isize);
     let mut h: ::core::ffi::c_ulong = 5381 as ::core::ffi::c_ulong;
     while p < end {
         h = h.wrapping_add(h << 5 as ::core::ffi::c_int);
         let fresh1 = p;
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
         h ^= *fresh1 as ::core::ffi::c_ulong;
     }
     return h;

@@ -1586,16 +1586,16 @@ unsafe fn php_ifd_get16u(
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(motorola_intel) {
-        return (*(Short as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
+        return (*(Short as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int)
             << 8 as ::core::ffi::c_int
-            | *(Short as *mut ::core::ffi::c_uchar).offset(1 as ::core::ffi::c_int as isize)
+            | *(Short as *mut ::core::ffi::c_uchar).wrapping_offset(1 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int;
     } else {
-        return (*(Short as *mut ::core::ffi::c_uchar).offset(1 as ::core::ffi::c_int as isize)
+        return (*(Short as *mut ::core::ffi::c_uchar).wrapping_offset(1 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_int)
             << 8 as ::core::ffi::c_int
-            | *(Short as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
+            | *(Short as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int;
     };
 }
@@ -1610,30 +1610,30 @@ unsafe fn php_ifd_get32s(
     mut motorola_intel: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(motorola_intel) {
-        return ((*(Long as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
+        return ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int
-            | ((*(Long as *mut ::core::ffi::c_uchar).offset(1 as ::core::ffi::c_int as isize)
+            | ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(1 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int)
                 << 16 as ::core::ffi::c_int) as ::core::ffi::c_uint
-            | ((*(Long as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize)
+            | ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(2 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int)
                 << 8 as ::core::ffi::c_int) as ::core::ffi::c_uint
-            | ((*(Long as *mut ::core::ffi::c_uchar).offset(3 as ::core::ffi::c_int as isize)
+            | ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(3 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as ::core::ffi::c_uint)
             as ::core::ffi::c_int;
     } else {
-        return ((*(Long as *mut ::core::ffi::c_uchar).offset(3 as ::core::ffi::c_int as isize)
+        return ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(3 as ::core::ffi::c_int as isize)
             as ::core::ffi::c_uint)
             << 24 as ::core::ffi::c_int
-            | ((*(Long as *mut ::core::ffi::c_uchar).offset(2 as ::core::ffi::c_int as isize)
+            | ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(2 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int)
                 << 16 as ::core::ffi::c_int) as ::core::ffi::c_uint
-            | ((*(Long as *mut ::core::ffi::c_uchar).offset(1 as ::core::ffi::c_int as isize)
+            | ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(1 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int)
                 << 8 as ::core::ffi::c_int) as ::core::ffi::c_uint
-            | ((*(Long as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
+            | ((*(Long as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_int)
                 << 0 as ::core::ffi::c_int) as ::core::ffi::c_uint)
             as ::core::ffi::c_int;
@@ -1783,24 +1783,15 @@ unsafe fn php_handle_tiff(
         dir_entry = (ifd_data as *mut ::core::ffi::c_uchar)
             .offset(2 as ::core::ffi::c_int as isize)
             .offset((i * 12 as ::core::ffi::c_int) as isize);
-        entry_tag = php_ifd_get16u(
-            dir_entry.offset(0 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-            motorola_intel,
-        );
-        entry_type = php_ifd_get16u(
-            dir_entry.offset(2 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-            motorola_intel,
-        );
+        entry_tag = php_ifd_get16u(dir_entry.offset(0 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void, motorola_intel);
+        entry_type = php_ifd_get16u(dir_entry.offset(2 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void, motorola_intel);
         match entry_type {
             TAG_FMT_BYTE | TAG_FMT_SBYTE => {
                 entry_value = *dir_entry.offset(8 as ::core::ffi::c_int as isize) as size_t;
                 current_block_31 = 15925075030174552612;
             }
             TAG_FMT_USHORT => {
-                entry_value = php_ifd_get16u(
-                    dir_entry.offset(8 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                    motorola_intel,
-                ) as size_t;
+                entry_value = php_ifd_get16u(dir_entry.offset(8 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void, motorola_intel) as size_t;
                 current_block_31 = 15925075030174552612;
             }
             TAG_FMT_SSHORT => {
@@ -1818,10 +1809,7 @@ unsafe fn php_handle_tiff(
                 current_block_31 = 15925075030174552612;
             }
             TAG_FMT_SLONG => {
-                entry_value = php_ifd_get32s(
-                    dir_entry.offset(8 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void,
-                    motorola_intel,
-                ) as size_t;
+                entry_value = php_ifd_get32s(dir_entry.offset(8 as ::core::ffi::c_int as isize) as *mut ::core::ffi::c_void, motorola_intel) as size_t;
                 current_block_31 = 15925075030174552612;
             }
             _ => {
@@ -1894,16 +1882,10 @@ unsafe fn php_handle_iff(mut stream: *mut php_stream) -> *mut php_gfxinfo {
         {
             return ::core::ptr::null_mut::<php_gfxinfo>();
         }
-        chunkId = php_ifd_get32s(
-            (&raw mut a as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
-                as *mut ::core::ffi::c_void,
-            1 as ::core::ffi::c_int,
-        );
-        size = php_ifd_get32s(
-            (&raw mut a as *mut ::core::ffi::c_uchar).offset(4 as ::core::ffi::c_int as isize)
-                as *mut ::core::ffi::c_void,
-            1 as ::core::ffi::c_int,
-        );
+        chunkId = php_ifd_get32s((&raw mut a as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
+                as *mut ::core::ffi::c_void, 1 as ::core::ffi::c_int);
+        size = php_ifd_get32s((&raw mut a as *mut ::core::ffi::c_uchar).offset(4 as ::core::ffi::c_int as isize)
+                as *mut ::core::ffi::c_void, 1 as ::core::ffi::c_int);
         if size < 0 as ::core::ffi::c_int {
             return ::core::ptr::null_mut::<php_gfxinfo>();
         }
