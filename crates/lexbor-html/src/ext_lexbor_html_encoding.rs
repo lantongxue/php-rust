@@ -284,7 +284,7 @@ unsafe fn lxb_html_encoding_skip_spaces(
             9 | 10 | 12 | 13 | 32 => {}
             _ => return data,
         }
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
     }
     return end;
 }
@@ -298,7 +298,7 @@ unsafe fn lxb_html_encoding_skip_name(
             9 | 10 | 12 | 13 | 32 | 62 => return data,
             _ => {}
         }
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
     }
     return end;
 }
@@ -690,20 +690,14 @@ pub unsafe extern "C" fn lxb_html_encoding_content(
                 data,
                 7 as size_t,
             ) {
-                data = lxb_html_encoding_skip_spaces(
-                    data.offset(7 as ::core::ffi::c_int as isize),
-                    end,
-                );
+                data = lxb_html_encoding_skip_spaces(data.offset(7 as ::core::ffi::c_int as isize), end);
                 if data >= end {
                     return ::core::ptr::null::<lxb_char_t>();
                 }
                 if *data as ::core::ffi::c_int != '=' as i32 {
                     continue;
                 }
-                data = lxb_html_encoding_skip_spaces(
-                    data.offset(1 as ::core::ffi::c_int as isize),
-                    end,
-                );
+                data = lxb_html_encoding_skip_spaces(data.offset(1 as ::core::ffi::c_int as isize), end);
                 if data >= end {
                     return ::core::ptr::null::<lxb_char_t>();
                 }

@@ -1347,7 +1347,7 @@ unsafe fn _php_mb_regex_get_option_string(
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh0 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh0 = 'i' as i32 as ::core::ffi::c_char;
         }
         len_req = len_req.wrapping_add(1);
@@ -1356,7 +1356,7 @@ unsafe fn _php_mb_regex_get_option_string(
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh1 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh1 = 'x' as i32 as ::core::ffi::c_char;
         }
         len_req = len_req.wrapping_add(1);
@@ -1367,7 +1367,7 @@ unsafe fn _php_mb_regex_get_option_string(
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh2 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh2 = 'p' as i32 as ::core::ffi::c_char;
         }
         len_req = len_req.wrapping_add(1);
@@ -1376,7 +1376,7 @@ unsafe fn _php_mb_regex_get_option_string(
             if php_zend_type_core::value_is_positive(len_left) {
                 len_left = len_left.wrapping_sub(1);
                 let fresh3 = p;
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
                 *fresh3 = 'm' as i32 as ::core::ffi::c_char;
             }
             len_req = len_req.wrapping_add(1);
@@ -1385,7 +1385,7 @@ unsafe fn _php_mb_regex_get_option_string(
             if php_zend_type_core::value_is_positive(len_left) {
                 len_left = len_left.wrapping_sub(1);
                 let fresh4 = p;
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
                 *fresh4 = 's' as i32 as ::core::ffi::c_char;
             }
             len_req = len_req.wrapping_add(1);
@@ -1395,7 +1395,7 @@ unsafe fn _php_mb_regex_get_option_string(
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh5 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh5 = 'l' as i32 as ::core::ffi::c_char;
         }
         len_req = len_req.wrapping_add(1);
@@ -1404,7 +1404,7 @@ unsafe fn _php_mb_regex_get_option_string(
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh6 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh6 = 'n' as i32 as ::core::ffi::c_char;
         }
         len_req = len_req.wrapping_add(1);
@@ -1431,7 +1431,7 @@ unsafe fn _php_mb_regex_get_option_string(
         if php_zend_type_core::value_is_positive(len_left) {
             len_left = len_left.wrapping_sub(1);
             let fresh7 = p;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
             *fresh7 = c;
         }
         len_req = len_req.wrapping_add(1);
@@ -1439,7 +1439,7 @@ unsafe fn _php_mb_regex_get_option_string(
     if php_zend_type_core::value_is_positive(len_left) {
         len_left = len_left.wrapping_sub(1);
         let fresh8 = p;
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
         *fresh8 = '\0' as i32 as ::core::ffi::c_char;
     }
     len_req = len_req.wrapping_add(1);
@@ -3047,12 +3047,7 @@ pub unsafe extern "C" fn zif_mb_regex_set_options(
         opt = (*mbstring_globals.mb_regex_globals).regex_default_options;
         syntax = (*mbstring_globals.mb_regex_globals).regex_default_syntax;
     }
-    _php_mb_regex_get_option_string(
-        &raw mut buf as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t,
-        opt,
-        syntax,
-    );
+    _php_mb_regex_get_option_string(&raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t, opt, syntax);
     let mut _s: *const ::core::ffi::c_char = &raw mut buf as *mut ::core::ffi::c_char;
     let mut __z: *mut zval = return_value;
     let mut __s: *mut zend_string =

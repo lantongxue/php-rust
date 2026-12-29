@@ -497,14 +497,14 @@ unsafe fn g_strncmp(
             break;
         }
         let fresh53 = s2;
-        s2 = s2.offset(1);
+        s2 = s2.wrapping_offset(1);
         rv = *(s1 as *mut Char) as ::core::ffi::c_int
             - *(fresh53 as *const ::core::ffi::c_uchar) as ::core::ffi::c_int;
         if php_zend_type_core::value_is_nonzero(rv) {
             break;
         }
         let fresh54 = s1;
-        s1 = s1.offset(1);
+        s1 = s1.wrapping_offset(1);
         if *fresh54 as ::core::ffi::c_int == '\0' as i32 {
             break;
         }
@@ -953,11 +953,7 @@ unsafe fn glob3(
     dirp = g_opendir(pathbuf, pglob);
     if php_zend_type_core::ptr_is_absent(dirp.is_null()) {
         if (*pglob).gl_errfunc.is_some() {
-            if g_Ctoc(
-                pathbuf,
-                &raw mut buf as *mut ::core::ffi::c_char,
-                ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
-            ) != 0
+            if g_Ctoc(pathbuf, &raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t) != 0
             {
                 return -(2 as ::core::ffi::c_int);
             }
@@ -1383,11 +1379,7 @@ unsafe fn g_opendir(mut str: *mut Char, mut pglob: *mut php_glob_t) -> *mut DIR 
             b".\0" as *const u8 as *const ::core::ffi::c_char,
             ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
         );
-    } else if g_Ctoc(
-        str,
-        &raw mut buf as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
-    ) != 0
+    } else if g_Ctoc(str, &raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t) != 0
     {
         return ::core::ptr::null_mut::<DIR>();
     }
@@ -1405,11 +1397,7 @@ unsafe fn g_lstat(
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    if g_Ctoc(
-        fn_0,
-        &raw mut buf as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
-    ) != 0
+    if g_Ctoc(fn_0, &raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t) != 0
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -1427,11 +1415,7 @@ unsafe fn g_stat(
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    if g_Ctoc(
-        fn_0,
-        &raw mut buf as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t,
-    ) != 0
+    if g_Ctoc(fn_0, &raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 4096]>() as size_t) != 0
     {
         return -(1 as ::core::ffi::c_int);
     }
@@ -1468,9 +1452,9 @@ unsafe fn g_Ctoc(
             break;
         }
         let fresh32 = str;
-        str = str.offset(1);
+        str = str.wrapping_offset(1);
         let fresh33 = buf;
-        buf = buf.offset(1);
+        buf = buf.wrapping_offset(1);
         *fresh33 = *fresh32 as ::core::ffi::c_char;
         if *fresh33 as ::core::ffi::c_int == EOS {
             return 0 as ::core::ffi::c_int;

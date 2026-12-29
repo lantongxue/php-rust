@@ -2152,10 +2152,7 @@ pub unsafe extern "C" fn cluster_hash_key(
         return (crc16(key, len) as ::core::ffi::c_int & REDIS_CLUSTER_MOD)
             as ::core::ffi::c_ushort;
     }
-    return (crc16(
-        key.offset(s as isize).offset(1 as ::core::ffi::c_int as isize),
-        e - s - 1 as ::core::ffi::c_int,
-    ) as ::core::ffi::c_int & REDIS_CLUSTER_MOD) as ::core::ffi::c_ushort;
+    return (crc16(key.offset(s as isize).offset(1 as ::core::ffi::c_int as isize), e - s - 1 as ::core::ffi::c_int) as ::core::ffi::c_int & REDIS_CLUSTER_MOD) as ::core::ffi::c_ushort;
 }
 #[no_mangle]
 pub unsafe extern "C" fn cluster_hash_key_zstr(
@@ -8717,7 +8714,7 @@ unsafe fn crc16(
     counter = 0 as ::core::ffi::c_int;
     while counter < len {
         let fresh3 = buf;
-        buf = buf.offset(1);
+        buf = buf.wrapping_offset(1);
         crc = ((crc as ::core::ffi::c_int) << 8 as ::core::ffi::c_int
             ^ crc16tab[((crc as ::core::ffi::c_int >> 8 as ::core::ffi::c_int
                 ^ *fresh3 as ::core::ffi::c_int) & 0xff as ::core::ffi::c_int) as usize]

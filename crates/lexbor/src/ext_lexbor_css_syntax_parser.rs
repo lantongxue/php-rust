@@ -369,7 +369,7 @@ unsafe fn lxb_css_syntax_parser_call_back(
     let mut rules: *mut lxb_css_syntax_rule_t = ::core::ptr::null_mut::<
         lxb_css_syntax_rule_t,
     >();
-    lxb_css_syntax_parser_stack_pop(parser);
+    lxb_css_syntax_parser_stack_pop(&mut *(parser));
     rules = (*parser).rules;
     if (*parser).rules <= (*parser).rules_begin {
         (*rules).state = Some(
@@ -849,11 +849,11 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_pipe_push(
     };
     return rule;
 }
-unsafe fn lxb_css_syntax_parser_stack_pop(
-    mut parser: *mut lxb_css_parser_t,
+fn lxb_css_syntax_parser_stack_pop(
+    parser: &mut lxb_css_parser_t,
 ) -> *mut lxb_css_syntax_rule_t {
     let fresh0 = (*parser).rules;
-    (*parser).rules = (*parser).rules.offset(-1);
+    (*parser).rules = (*parser).rules.wrapping_offset(-1);
     return fresh0;
 }
 unsafe extern "C" fn lxb_css_syntax_parser_list_rules(

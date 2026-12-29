@@ -1568,10 +1568,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize(
     >();
     match (*token).type_0 as ::core::ffi::c_uint {
         12 => {
-            len = lxb_css_syntax_token_encode_utf_8(
-                &raw mut buf as *mut lxb_char_t,
-                (*token).types.delim.character,
-            ) as size_t;
+            len = lxb_css_syntax_token_encode_utf_8(&raw mut buf as *mut lxb_char_t, (*token).types.delim.character) as size_t;
             buf[len as usize] = 0 as lxb_char_t;
             return cb
                 .expect(
@@ -2136,7 +2133,7 @@ unsafe fn lxb_css_syntax_token_encode_utf_8(
     }
     if cp < 0x800 as lxb_codepoint_t {
         let fresh0 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         *fresh0 = (0xc0 as lxb_codepoint_t | cp >> 6 as ::core::ffi::c_int)
             as lxb_char_t;
         *data = (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t;
@@ -2144,11 +2141,11 @@ unsafe fn lxb_css_syntax_token_encode_utf_8(
     }
     if cp < 0x10000 as lxb_codepoint_t {
         let fresh1 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         *fresh1 = (0xe0 as lxb_codepoint_t | cp >> 12 as ::core::ffi::c_int)
             as lxb_char_t;
         let fresh2 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         *fresh2 = (0x80 as lxb_codepoint_t
             | cp >> 6 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t;
         *data = (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t;
@@ -2156,15 +2153,15 @@ unsafe fn lxb_css_syntax_token_encode_utf_8(
     }
     if cp < 0x110000 as lxb_codepoint_t {
         let fresh3 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         *fresh3 = (0xf0 as lxb_codepoint_t | cp >> 18 as ::core::ffi::c_int)
             as lxb_char_t;
         let fresh4 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         *fresh4 = (0x80 as lxb_codepoint_t
             | cp >> 12 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t;
         let fresh5 = data;
-        data = data.offset(1);
+        data = data.wrapping_offset(1);
         *fresh5 = (0x80 as lxb_codepoint_t
             | cp >> 6 as ::core::ffi::c_int & 0x3f as lxb_codepoint_t) as lxb_char_t;
         *data = (0x80 as lxb_codepoint_t | cp & 0x3f as lxb_codepoint_t) as lxb_char_t;

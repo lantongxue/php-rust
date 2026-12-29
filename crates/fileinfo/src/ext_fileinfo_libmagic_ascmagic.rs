@@ -126,7 +126,7 @@ unsafe fn trim_nuls(
     mut nbytes: size_t,
 ) -> size_t {
     while nbytes > 1 as size_t
-        && *buf.offset(nbytes.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
+        && *buf.wrapping_offset(nbytes.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_int
             == '\0' as i32
     {
         nbytes = nbytes.wrapping_sub(1);

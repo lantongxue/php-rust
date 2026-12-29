@@ -6808,7 +6808,7 @@ unsafe fn php_valid_var_name(
     if (php_zend_type_core::value_is_zero(var_name_len)) {
         return 0 as ::core::ffi::c_int;
     }
-    ch = *(var_name as *mut ::core::ffi::c_uchar).offset(0 as ::core::ffi::c_int as isize)
+    ch = *(var_name as *mut ::core::ffi::c_uchar).wrapping_offset(0 as ::core::ffi::c_int as isize)
         as uint32_t;
     if (charset[(ch as usize)
         .wrapping_div((::core::mem::size_of::<uint32_t>() as usize).wrapping_mul(8 as usize))
@@ -6825,7 +6825,7 @@ unsafe fn php_valid_var_name(
     if var_name_len > 1 as size_t {
         i = 1 as size_t;
         loop {
-            ch = *(var_name as *mut ::core::ffi::c_uchar).offset(i as isize) as uint32_t;
+            ch = *(var_name as *mut ::core::ffi::c_uchar).wrapping_offset(i as isize) as uint32_t;
             if (charset2[(ch as usize).wrapping_div(
                 (::core::mem::size_of::<uint32_t>() as usize).wrapping_mul(8 as usize),
             ) as usize]
@@ -6941,10 +6941,7 @@ unsafe fn php_extract_ref_if_exists(
                     match current_block_38 {
                         6483416627284290920 => {}
                         _ => {
-                            if !(php_valid_var_name(
-                                &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                                (*var_name).len,
-                            ) == 0)
+                            if !(php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0)
                             {
                                 if !zend_string_equals_cstr(
                                     var_name,
@@ -7213,10 +7210,7 @@ unsafe fn php_extract_if_exists(
                     match current_block_41 {
                         6483416627284290920 => {}
                         _ => {
-                            if !(php_valid_var_name(
-                                &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                                (*var_name).len,
-                            ) == 0)
+                            if !(php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0)
                             {
                                 if !zend_string_equals_cstr(
                                     var_name,
@@ -7339,10 +7333,7 @@ unsafe fn php_extract_ref_overwrite(
             var_name = (*_p).key as *mut zend_string;
             entry = _z;
             if php_zend_type_core::ptr_is_present(var_name.is_null()) {
-                if !(php_valid_var_name(
-                    &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                    (*var_name).len,
-                ) == 0)
+                if !(php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0)
                 {
                     if zend_string_equals(
                         var_name,
@@ -7737,10 +7728,7 @@ unsafe fn php_extract_overwrite(
             var_name = (*_p).key as *mut zend_string;
             entry = _z;
             if php_zend_type_core::ptr_is_present(var_name.is_null()) {
-                if !(php_valid_var_name(
-                    &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                    (*var_name).len,
-                ) == 0)
+                if !(php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0)
                 {
                     if zend_string_equals(
                         var_name,
@@ -8072,10 +8060,7 @@ unsafe fn php_extract_ref_prefix_if_exists(
                                 (*var_name).len,
                                 true,
                             );
-                            if php_valid_var_name(
-                                &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                                (*final_name.value.str_0).len,
-                            ) != 0
+                            if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) != 0
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
@@ -8394,10 +8379,7 @@ unsafe fn php_extract_prefix_if_exists(
                                 (*var_name).len,
                                 true,
                             );
-                            if php_valid_var_name(
-                                &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                                (*final_name.value.str_0).len,
-                            ) != 0
+                            if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) != 0
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
@@ -8719,10 +8701,7 @@ unsafe fn php_extract_ref_prefix_same(
                         } else {
                             current_block_91 = 14249887426237320457;
                         }
-                    } else if php_valid_var_name(
-                        &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                        (*var_name).len,
-                    ) == 0
+                    } else if php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0
                     {
                         current_block_91 = 6483416627284290920;
                     } else if zend_string_equals(
@@ -8897,10 +8876,7 @@ unsafe fn php_extract_ref_prefix_same(
                                 (*var_name).len,
                                 true,
                             );
-                            if php_valid_var_name(
-                                &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                                (*final_name.value.str_0).len,
-                            ) != 0
+                            if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) != 0
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
@@ -9210,10 +9186,7 @@ unsafe fn php_extract_prefix_same(
                         } else {
                             current_block_90 = 7832008639696626189;
                         }
-                    } else if php_valid_var_name(
-                        &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                        (*var_name).len,
-                    ) == 0
+                    } else if php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0
                     {
                         current_block_90 = 6483416627284290920;
                     } else if zend_string_equals(
@@ -9249,10 +9222,7 @@ unsafe fn php_extract_prefix_same(
                                 (*var_name).len,
                                 true,
                             );
-                            if php_valid_var_name(
-                                &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                                (*final_name.value.str_0).len,
-                            ) != 0
+                            if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) != 0
                             {
                                 if zend_string_equals(
                                     final_name.value.str_0,
@@ -9448,10 +9418,7 @@ unsafe fn php_extract_ref_prefix_all(
             match current_block_60 {
                 6873731126896040597 => {}
                 _ => {
-                    if php_valid_var_name(
-                        &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                        (*final_name.value.str_0).len,
-                    ) != 0
+                    if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) != 0
                     {
                         if zend_string_equals(
                             final_name.value.str_0,
@@ -9729,10 +9696,7 @@ unsafe fn php_extract_prefix_all(
             match current_block_69 {
                 6873731126896040597 => {}
                 _ => {
-                    if php_valid_var_name(
-                        &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                        (*final_name.value.str_0).len,
-                    ) != 0
+                    if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) != 0
                     {
                         if zend_string_equals(
                             final_name.value.str_0,
@@ -9895,10 +9859,7 @@ unsafe fn php_extract_ref_prefix_invalid(
             var_name = __key;
             entry = _z;
             if php_zend_type_core::ptr_is_present(var_name.is_null()) {
-                if php_valid_var_name(
-                    &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                    (*var_name).len,
-                ) == 0
+                if php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0
                     || zend_string_equals(
                         var_name,
                         *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -9912,10 +9873,7 @@ unsafe fn php_extract_ref_prefix_invalid(
                         (*var_name).len,
                         true,
                     );
-                    if php_valid_var_name(
-                        &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                        (*final_name.value.str_0).len,
-                    ) == 0
+                    if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) == 0
                     {
                         zval_ptr_dtor_str(&raw mut final_name);
                         current_block_69 = 6873731126896040597;
@@ -9944,10 +9902,7 @@ unsafe fn php_extract_ref_prefix_invalid(
                     true,
                 );
                 zend_string_release_ex(str as *mut zend_string, false);
-                if php_valid_var_name(
-                    &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                    (*final_name.value.str_0).len,
-                ) == 0
+                if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) == 0
                 {
                     zval_ptr_dtor_str(&raw mut final_name);
                     current_block_69 = 6873731126896040597;
@@ -10199,10 +10154,7 @@ unsafe fn php_extract_prefix_invalid(
             var_name = __key;
             entry = _z;
             if php_zend_type_core::ptr_is_present(var_name.is_null()) {
-                if php_valid_var_name(
-                    &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                    (*var_name).len,
-                ) == 0
+                if php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0
                     || zend_string_equals(
                         var_name,
                         *zend_known_strings.offset(ZEND_STR_THIS as ::core::ffi::c_int as isize),
@@ -10216,10 +10168,7 @@ unsafe fn php_extract_prefix_invalid(
                         (*var_name).len,
                         true,
                     );
-                    if php_valid_var_name(
-                        &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                        (*final_name.value.str_0).len,
-                    ) == 0
+                    if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) == 0
                     {
                         zval_ptr_dtor_str(&raw mut final_name);
                         current_block_78 = 6873731126896040597;
@@ -10248,10 +10197,7 @@ unsafe fn php_extract_prefix_invalid(
                     true,
                 );
                 zend_string_release_ex(str as *mut zend_string, false);
-                if php_valid_var_name(
-                    &raw mut (*final_name.value.str_0).val as *mut ::core::ffi::c_char,
-                    (*final_name.value.str_0).len,
-                ) == 0
+                if php_valid_var_name(&raw const (*final_name.value.str_0).val as *mut ::core::ffi::c_char, (*final_name.value.str_0).len) == 0
                 {
                     zval_ptr_dtor_str(&raw mut final_name);
                     current_block_78 = 6873731126896040597;
@@ -10392,10 +10338,7 @@ unsafe fn php_extract_ref_skip(
             var_name = (*_p).key as *mut zend_string;
             entry = _z;
             if php_zend_type_core::ptr_is_present(var_name.is_null()) {
-                if !(php_valid_var_name(
-                    &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                    (*var_name).len,
-                ) == 0)
+                if !(php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0)
                 {
                     if !zend_string_equals(
                         var_name,
@@ -10798,10 +10741,7 @@ unsafe fn php_extract_skip(
             var_name = (*_p).key as *mut zend_string;
             entry = _z;
             if php_zend_type_core::ptr_is_present(var_name.is_null()) {
-                if !(php_valid_var_name(
-                    &raw mut (*var_name).val as *mut ::core::ffi::c_char,
-                    (*var_name).len,
-                ) == 0)
+                if !(php_valid_var_name(&raw const (*var_name).val as *mut ::core::ffi::c_char, (*var_name).len) == 0)
                 {
                     if !zend_string_equals(
                         var_name,
@@ -11054,10 +10994,7 @@ pub unsafe extern "C" fn zif_extract(
     }
     if php_zend_type_core::ptr_is_present(prefix.is_null()) {
         if php_zend_type_core::value_is_nonzero((*prefix).len)
-            && php_valid_var_name(
-                &raw mut (*prefix).val as *mut ::core::ffi::c_char,
-                (*prefix).len,
-            ) == 0
+            && php_valid_var_name(&raw const (*prefix).val as *mut ::core::ffi::c_char, (*prefix).len) == 0
         {
             zend_argument_value_error(
                 3 as uint32_t,

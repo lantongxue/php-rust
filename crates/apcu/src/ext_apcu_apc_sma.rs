@@ -166,10 +166,10 @@ unsafe fn unlink_free_block(
     mut smaheader: *mut sma_header_t,
     mut cur: *mut block_t,
 ) {
-    (*((smaheader as *mut ::core::ffi::c_char).offset((*cur).fprev as isize)
+    (*((smaheader as *mut ::core::ffi::c_char).wrapping_offset((*cur).fprev as isize)
         as *mut block_t))
         .fnext = (*cur).fnext;
-    (*((smaheader as *mut ::core::ffi::c_char).offset((*cur).fnext as isize)
+    (*((smaheader as *mut ::core::ffi::c_char).wrapping_offset((*cur).fnext as isize)
         as *mut block_t))
         .fprev = (*cur).fprev;
 }

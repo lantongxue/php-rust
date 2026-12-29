@@ -4756,13 +4756,13 @@ unsafe fn is_line_empty(mut intern: *const spl_filesystem_object) -> bool {
                 0 as ::core::ffi::c_int
             }) != 0
             && (php_zend_type_core::value_is_one(current_line_len)
-                && *current_line.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                && *current_line.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '\n' as i32
                 || current_line_len == 2 as size_t
-                    && *current_line.offset(0 as ::core::ffi::c_int as isize)
+                    && *current_line.wrapping_offset(0 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int
                         == '\r' as i32
-                    && *current_line.offset(1 as ::core::ffi::c_int as isize)
+                    && *current_line.wrapping_offset(1 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int
                         == '\n' as i32);
 }

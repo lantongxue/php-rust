@@ -5117,7 +5117,7 @@ unsafe fn igbinary_unserialize8(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint8_t {
     let fresh0 = (*igsd).buffer_ptr;
-    (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(1);
+    (*igsd).buffer_ptr = (*igsd).buffer_ptr.wrapping_offset(1);
     return *fresh0;
 }
 #[inline(always)]
@@ -5126,48 +5126,48 @@ unsafe fn igbinary_unserialize16(
 ) -> uint16_t {
     let mut ret: uint16_t = ((*(*igsd)
         .buffer_ptr
-        .offset(0 as ::core::ffi::c_int as isize) as uint16_t as ::core::ffi::c_int)
+        .wrapping_offset(0 as ::core::ffi::c_int as isize) as uint16_t as ::core::ffi::c_int)
         << 8 as ::core::ffi::c_int
-        | *(*igsd).buffer_ptr.offset(1 as ::core::ffi::c_int as isize) as uint16_t
+        | *(*igsd).buffer_ptr.wrapping_offset(1 as ::core::ffi::c_int as isize) as uint16_t
             as ::core::ffi::c_int) as uint16_t;
-    (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(2 as ::core::ffi::c_int as isize);
+    (*igsd).buffer_ptr = (*igsd).buffer_ptr.wrapping_offset(2 as ::core::ffi::c_int as isize);
     return ret;
 }
 #[inline(always)]
 unsafe fn igbinary_unserialize32(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint32_t {
-    let mut ret: uint32_t = (*(*igsd).buffer_ptr.offset(0 as ::core::ffi::c_int as isize)
+    let mut ret: uint32_t = (*(*igsd).buffer_ptr.wrapping_offset(0 as ::core::ffi::c_int as isize)
         as uint32_t) << 24 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(1 as ::core::ffi::c_int as isize) as uint32_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(1 as ::core::ffi::c_int as isize) as uint32_t)
             << 16 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(2 as ::core::ffi::c_int as isize) as uint32_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(2 as ::core::ffi::c_int as isize) as uint32_t)
             << 8 as ::core::ffi::c_int
-        | *(*igsd).buffer_ptr.offset(3 as ::core::ffi::c_int as isize) as uint32_t;
-    (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(4 as ::core::ffi::c_int as isize);
+        | *(*igsd).buffer_ptr.wrapping_offset(3 as ::core::ffi::c_int as isize) as uint32_t;
+    (*igsd).buffer_ptr = (*igsd).buffer_ptr.wrapping_offset(4 as ::core::ffi::c_int as isize);
     return ret;
 }
 #[inline(always)]
 unsafe fn igbinary_unserialize64(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> uint64_t {
-    let mut ret: uint64_t = (*(*igsd).buffer_ptr.offset(0 as ::core::ffi::c_int as isize)
+    let mut ret: uint64_t = (*(*igsd).buffer_ptr.wrapping_offset(0 as ::core::ffi::c_int as isize)
         as uint64_t) << 56 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(1 as ::core::ffi::c_int as isize) as uint64_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(1 as ::core::ffi::c_int as isize) as uint64_t)
             << 48 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(2 as ::core::ffi::c_int as isize) as uint64_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(2 as ::core::ffi::c_int as isize) as uint64_t)
             << 40 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(3 as ::core::ffi::c_int as isize) as uint64_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(3 as ::core::ffi::c_int as isize) as uint64_t)
             << 32 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(4 as ::core::ffi::c_int as isize) as uint64_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(4 as ::core::ffi::c_int as isize) as uint64_t)
             << 24 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(5 as ::core::ffi::c_int as isize) as uint64_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(5 as ::core::ffi::c_int as isize) as uint64_t)
             << 16 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(6 as ::core::ffi::c_int as isize) as uint64_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(6 as ::core::ffi::c_int as isize) as uint64_t)
             << 8 as ::core::ffi::c_int
-        | (*(*igsd).buffer_ptr.offset(7 as ::core::ffi::c_int as isize) as uint64_t)
+        | (*(*igsd).buffer_ptr.wrapping_offset(7 as ::core::ffi::c_int as isize) as uint64_t)
             << 0 as ::core::ffi::c_int;
-    (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(8 as ::core::ffi::c_int as isize);
+    (*igsd).buffer_ptr = (*igsd).buffer_ptr.wrapping_offset(8 as ::core::ffi::c_int as isize);
     return ret;
 }
 #[inline(always)]

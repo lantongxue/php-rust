@@ -1051,7 +1051,7 @@ unsafe fn is_port_number(
         {
             return 0 as ::core::ffi::c_int;
         }
-        bindpath = bindpath.offset(1);
+        bindpath = bindpath.wrapping_offset(1);
     }
     return 1 as ::core::ffi::c_int;
 }
@@ -2313,7 +2313,7 @@ unsafe fn open_packet(
     (*(*req).out_hdr).type_0 = type_0 as ::core::ffi::c_uchar;
     (*req).out_pos = (*req)
         .out_pos
-        .offset(::core::mem::size_of::<fcgi_header>() as usize as isize);
+        .wrapping_offset(::core::mem::size_of::<fcgi_header>() as usize as isize);
     return (*req).out_hdr;
 }
 #[inline]

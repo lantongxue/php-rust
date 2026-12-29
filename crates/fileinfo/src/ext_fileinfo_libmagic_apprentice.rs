@@ -1767,9 +1767,9 @@ unsafe fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
     while *p != 0 {
         match *p as ::core::ffi::c_int {
             92 => {
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
                 if *p == 0 {
-                    p = p.offset(-1);
+                    p = p.wrapping_offset(-1);
                 }
                 rv = rv.wrapping_add(1);
             }
@@ -1778,25 +1778,25 @@ unsafe fn nonmagic(mut str: *const ::core::ffi::c_char) -> size_t {
                 while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                     && *p as ::core::ffi::c_int != ']' as i32
                 {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                 }
-                p = p.offset(-1);
+                p = p.wrapping_offset(-1);
             }
             123 => {
                 while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                     && *p as ::core::ffi::c_int != '}' as i32
                 {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                 }
                 if *p == 0 {
-                    p = p.offset(-1);
+                    p = p.wrapping_offset(-1);
                 }
             }
             _ => {
                 rv = rv.wrapping_add(1);
             }
         }
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     return if php_zend_type_core::value_is_zero(rv) { 1 as size_t } else { rv };
 }

@@ -501,15 +501,15 @@ unsafe fn mph_lookup(
     mut table_size: ::core::ffi::c_uint,
 ) -> ::core::ffi::c_uint {
     let mut g: ::core::ffi::c_short = *g_table
-        .offset(mph_hash(0 as ::core::ffi::c_uint, code).wrapping_rem(g_table_size) as isize);
+        .wrapping_offset(mph_hash(0 as ::core::ffi::c_uint, code).wrapping_rem(g_table_size) as isize);
     let mut idx: ::core::ffi::c_uint = 0;
     if php_zend_type_core::value_is_nonpositive(g as ::core::ffi::c_int) {
         idx = -(g as ::core::ffi::c_int) as ::core::ffi::c_uint;
     } else {
         idx = mph_hash(g as ::core::ffi::c_uint, code).wrapping_rem(table_size);
     }
-    if *table.offset((2 as ::core::ffi::c_uint).wrapping_mul(idx) as isize) == code {
-        return *table.offset(
+    if *table.wrapping_offset((2 as ::core::ffi::c_uint).wrapping_mul(idx) as isize) == code {
+        return *table.wrapping_offset(
             (2 as ::core::ffi::c_uint)
                 .wrapping_mul(idx)
                 .wrapping_add(1 as ::core::ffi::c_uint) as isize,
@@ -531,13 +531,7 @@ unsafe fn php_unicode_toupper_raw(
         }
         return code;
     } else {
-        let mut new_code: ::core::ffi::c_uint = mph_lookup(
-            code,
-            &raw const _uccase_upper_g as *const ::core::ffi::c_short,
-            _uccase_upper_g_size,
-            &raw const _uccase_upper_table as *const ::core::ffi::c_uint,
-            _uccase_upper_table_size,
-        );
+        let mut new_code: ::core::ffi::c_uint = mph_lookup(code, &raw const _uccase_upper_g as *const ::core::ffi::c_short, _uccase_upper_g_size, &raw const _uccase_upper_table as *const ::core::ffi::c_uint, _uccase_upper_table_size);
         if new_code != CODE_NOT_FOUND {
             return new_code;
         }
@@ -559,13 +553,7 @@ unsafe fn php_unicode_tolower_raw(
         }
         return code;
     } else {
-        let mut new_code: ::core::ffi::c_uint = mph_lookup(
-            code,
-            &raw const _uccase_lower_g as *const ::core::ffi::c_short,
-            _uccase_lower_g_size,
-            &raw const _uccase_lower_table as *const ::core::ffi::c_uint,
-            _uccase_lower_table_size,
-        );
+        let mut new_code: ::core::ffi::c_uint = mph_lookup(code, &raw const _uccase_lower_g as *const ::core::ffi::c_short, _uccase_lower_g_size, &raw const _uccase_lower_table as *const ::core::ffi::c_uint, _uccase_lower_table_size);
         if new_code != CODE_NOT_FOUND {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x130 as ::core::ffi::c_uint)
             {
@@ -580,13 +568,7 @@ unsafe fn php_unicode_totitle_raw(
     mut code: ::core::ffi::c_uint,
     mut enc: *const mbfl_encoding,
 ) -> ::core::ffi::c_uint {
-    let mut new_code: ::core::ffi::c_uint = mph_lookup(
-        code,
-        &raw const _uccase_title_g as *const ::core::ffi::c_short,
-        _uccase_title_g_size,
-        &raw const _uccase_title_table as *const ::core::ffi::c_uint,
-        _uccase_title_table_size,
-    );
+    let mut new_code: ::core::ffi::c_uint = mph_lookup(code, &raw const _uccase_title_g as *const ::core::ffi::c_short, _uccase_title_g_size, &raw const _uccase_title_table as *const ::core::ffi::c_uint, _uccase_title_table_size);
     if new_code != CODE_NOT_FOUND {
         return new_code;
     }
@@ -606,13 +588,7 @@ unsafe fn php_unicode_tofold_raw(
         }
         return code;
     } else {
-        let mut new_code: ::core::ffi::c_uint = mph_lookup(
-            code,
-            &raw const _uccase_fold_g as *const ::core::ffi::c_short,
-            _uccase_fold_g_size,
-            &raw const _uccase_fold_table as *const ::core::ffi::c_uint,
-            _uccase_fold_table_size,
-        );
+        let mut new_code: ::core::ffi::c_uint = mph_lookup(code, &raw const _uccase_fold_g as *const ::core::ffi::c_short, _uccase_fold_g_size, &raw const _uccase_fold_table as *const ::core::ffi::c_uint, _uccase_fold_table_size);
         if new_code != CODE_NOT_FOUND {
             if (enc == &raw const mbfl_encoding_8859_9 && code == 0x130 as ::core::ffi::c_uint)
             {
@@ -690,16 +666,16 @@ unsafe fn emit_special_casing_sequence(
     let mut len: ::core::ffi::c_uint = w as ::core::ffi::c_uint >> 24 as ::core::ffi::c_int;
     let mut p: *const ::core::ffi::c_uint =
         (&raw const _uccase_extra_table as *const ::core::ffi::c_uint)
-            .offset((w & 0xffffff as uint32_t) as isize) as *const ::core::ffi::c_uint;
+            .wrapping_offset((w & 0xffffff as uint32_t) as isize) as *const ::core::ffi::c_uint;
     loop {
         let fresh15 = len;
         len = len.wrapping_sub(1);
         if !(php_zend_type_core::value_is_nonzero(fresh15)) {
             break;
         }
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
         let fresh16 = out;
-        out = out.offset(1);
+        out = out.wrapping_offset(1);
         *fresh16 = *p as uint32_t;
     }
     return out;

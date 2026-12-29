@@ -656,15 +656,15 @@ unsafe fn apc_persist_add_already_allocated(
     }
 }
 #[inline]
-unsafe fn apc_persist_alloc(
-    mut ctxt: *mut apc_persist_context_t,
+fn apc_persist_alloc(
+    ctxt: &mut apc_persist_context_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut ptr: *mut ::core::ffi::c_void = (*ctxt).alloc_cur
         as *mut ::core::ffi::c_void;
     (*ctxt).alloc_cur = (*ctxt)
         .alloc_cur
-        .offset(
+        .wrapping_offset(
             (size.wrapping_add(ZEND_MM_ALIGNMENT).wrapping_sub(1 as size_t)
                 & ZEND_MM_ALIGNMENT_MASK) as isize,
         );
@@ -676,7 +676,7 @@ unsafe fn apc_persist_alloc_copy(
     mut val: *const ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
-    let mut ptr: *mut ::core::ffi::c_void = apc_persist_alloc(ctxt, size);
+    let mut ptr: *mut ::core::ffi::c_void = apc_persist_alloc(&mut *(ctxt), size);
     memcpy(ptr, val, size);
     return ptr;
 }
@@ -686,10 +686,7 @@ unsafe fn apc_persist_copy_cstr(
     mut buf_len: size_t,
     mut hash: zend_ulong,
 ) -> *mut zend_string {
-    let mut str: *mut zend_string = apc_persist_alloc(
-        ctxt,
-        (24 as size_t).wrapping_add(buf_len).wrapping_add(1 as size_t),
-    ) as *mut zend_string;
+    let mut str: *mut zend_string = apc_persist_alloc(&mut *(ctxt), (24 as size_t).wrapping_add(buf_len).wrapping_add(1 as size_t)) as *mut zend_string;
     zend_gc_set_refcount(&mut (*str).gc, 1 as uint32_t);
     (*str).gc.u.type_info = (6 as ::core::ffi::c_int | GC_PERSISTENT << GC_FLAGS_SHIFT)
         as uint32_t;
@@ -732,10 +729,7 @@ unsafe fn apc_persist_copy_ref(
     mut ctxt: *mut apc_persist_context_t,
     mut orig_ref: *const zend_reference,
 ) -> *mut zend_reference {
-    let mut ref_0: *mut zend_reference = apc_persist_alloc(
-        ctxt,
-        ::core::mem::size_of::<zend_reference>() as size_t,
-    ) as *mut zend_reference;
+    let mut ref_0: *mut zend_reference = apc_persist_alloc(&mut *(ctxt), ::core::mem::size_of::<zend_reference>() as size_t) as *mut zend_reference;
     apc_persist_add_already_allocated(
         ctxt,
         orig_ref as *const ::core::ffi::c_void,
@@ -962,15 +956,12 @@ unsafe fn apc_persist_create_entry(
     mut key: *mut zend_string,
     mut zv: *const zval,
 ) -> *mut apc_cache_entry_t {
-    let mut entry: *mut apc_cache_entry_t = apc_persist_alloc(
-        ctxt,
-        (120 as size_t)
+    let mut entry: *mut apc_cache_entry_t = apc_persist_alloc(&mut *(ctxt), (120 as size_t)
             .wrapping_add((*key).len)
             .wrapping_add(1 as size_t)
             .wrapping_add(8 as ::core::ffi::c_int as size_t)
             .wrapping_sub(1 as size_t)
-            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t),
-    ) as *mut apc_cache_entry_t;
+            & !(8 as ::core::ffi::c_int as size_t).wrapping_sub(1 as size_t)) as *mut apc_cache_entry_t;
     zend_gc_set_refcount(&mut (*entry).key.gc, 1 as uint32_t);
     (*entry).key.gc.u.type_info = (6 as ::core::ffi::c_int
         | GC_PERSISTENT << GC_FLAGS_SHIFT) as uint32_t;

@@ -452,14 +452,14 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
             if !(php_zend_type_core::value_is_nonzero(fresh1)) {
                 break;
             }
-            *p = *p.offset(397 as ::core::ffi::c_int as isize)
-                ^ (*p.offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
-                    | *p.offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
+            *p = *p.wrapping_offset(397 as ::core::ffi::c_int as isize)
+                ^ (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
+                    | *p.wrapping_offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
                     >> 1 as ::core::ffi::c_int
-                ^ -((*p.offset(1 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
+                ^ -((*p.wrapping_offset(1 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
                     as uint32_t
                     & 0x9908b0df as uint32_t;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
         }
         let mut i_0: uint32_t = M as uint32_t;
         loop {
@@ -467,17 +467,17 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
             if !(php_zend_type_core::value_is_nonzero(i_0)) {
                 break;
             }
-            *p = *p.offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
-                ^ (*p.offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
-                    | *p.offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
+            *p = *p.wrapping_offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
+                ^ (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
+                    | *p.wrapping_offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
                     >> 1 as ::core::ffi::c_int
-                ^ -((*p.offset(1 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
+                ^ -((*p.wrapping_offset(1 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
                     as uint32_t
                     & 0x9908b0df as uint32_t;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
         }
-        *p = *p.offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
-            ^ (*p.offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
+        *p = *p.wrapping_offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
+            ^ (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
                 | (*state).state[0 as ::core::ffi::c_int as usize] & 0x7fffffff as uint32_t)
                 >> 1 as ::core::ffi::c_int
             ^ -(((*state).state[0 as ::core::ffi::c_int as usize] & 0x1 as uint32_t) as int32_t)
@@ -491,14 +491,14 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
             if !(php_zend_type_core::value_is_nonzero(fresh2)) {
                 break;
             }
-            *p = *p.offset(397 as ::core::ffi::c_int as isize)
-                ^ (*p.offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
-                    | *p.offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
+            *p = *p.wrapping_offset(397 as ::core::ffi::c_int as isize)
+                ^ (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
+                    | *p.wrapping_offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
                     >> 1 as ::core::ffi::c_int
-                ^ -((*p.offset(0 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
+                ^ -((*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
                     as uint32_t
                     & 0x9908b0df as uint32_t;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
         }
         let mut i_2: uint32_t = M as uint32_t;
         loop {
@@ -506,20 +506,20 @@ unsafe fn mt19937_reload(mut state: *mut php_random_status_state_mt19937) {
             if !(php_zend_type_core::value_is_nonzero(i_2)) {
                 break;
             }
-            *p = *p.offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
-                ^ (*p.offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
-                    | *p.offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
+            *p = *p.wrapping_offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
+                ^ (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
+                    | *p.wrapping_offset(1 as ::core::ffi::c_int as isize) & 0x7fffffff as uint32_t)
                     >> 1 as ::core::ffi::c_int
-                ^ -((*p.offset(0 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
+                ^ -((*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
                     as uint32_t
                     & 0x9908b0df as uint32_t;
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
         }
-        *p = *p.offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
-            ^ (*p.offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
+        *p = *p.wrapping_offset((397 as ::core::ffi::c_int - 624 as ::core::ffi::c_int) as isize)
+            ^ (*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x80000000 as uint32_t
                 | (*state).state[0 as ::core::ffi::c_int as usize] & 0x7fffffff as uint32_t)
                 >> 1 as ::core::ffi::c_int
-            ^ -((*p.offset(0 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
+            ^ -((*p.wrapping_offset(0 as ::core::ffi::c_int as isize) & 0x1 as uint32_t) as int32_t)
                 as uint32_t
                 & 0x9908b0df as uint32_t;
     }

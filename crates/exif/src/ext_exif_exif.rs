@@ -5789,15 +5789,15 @@ extern "C" fn ptr_offset_overflows(
         < offset as uintptr_t;
 }
 #[inline]
-unsafe fn exif_offset_info_init(
-    mut info: *mut exif_offset_info,
-    mut offset_base: *mut ::core::ffi::c_char,
-    mut valid_start: *mut ::core::ffi::c_char,
+fn exif_offset_info_init(
+    info: &mut exif_offset_info,
+    offset_base: &mut ::core::ffi::c_char,
+    valid_start: &mut ::core::ffi::c_char,
     mut valid_length: size_t,
 ) {
-    (*info).offset_base = offset_base;
-    (*info).valid_start = valid_start;
-    (*info).valid_end = valid_start.offset(valid_length as isize);
+    (*info).offset_base = (offset_base as *mut ::core::ffi::c_char);
+    (*info).valid_start = (valid_start as *mut ::core::ffi::c_char);
+    (*info).valid_end = (valid_start as *mut ::core::ffi::c_char).wrapping_offset(valid_length as isize);
 }
 #[inline]
 unsafe fn exif_offset_info_try_get(
@@ -7500,12 +7500,7 @@ unsafe fn exif_process_IFD_in_MAKERNOTE(
     }
     match (*maker_note).offset_mode as ::core::ffi::c_uint {
         1 => {
-            exif_offset_info_init(
-                &raw mut new_info,
-                value_ptr,
-                value_ptr,
-                value_len as size_t,
-            );
+            exif_offset_info_init(&mut new_info, &mut *(value_ptr), &mut *(value_ptr), value_len as size_t);
             info = &raw mut new_info;
         }
         0 | _ => {}
@@ -8465,7 +8460,7 @@ unsafe fn exif_process_TIFF_in_JPEG(
         return;
     }
     (*ImageInfo).sections_found |= FOUND_IFD0;
-    exif_offset_info_init(&raw mut info, CharBuf, CharBuf, length);
+    exif_offset_info_init(&mut info, &mut *(CharBuf), &mut *(CharBuf), length);
     exif_process_IFD_in_JPEG(
         ImageInfo,
         CharBuf.offset(offset_of_ifd as isize),
@@ -9237,15 +9232,10 @@ unsafe fn exif_process_IFD_in_TIFF_impl(
                             valid_start: ::core::ptr::null_mut::<::core::ffi::c_char>(),
                             valid_end: ::core::ptr::null_mut::<::core::ffi::c_char>(),
                         };
-                        exif_offset_info_init(
-                            &raw mut info,
-                            (*(*ImageInfo).file.list.offset(sn as isize))
+                        exif_offset_info_init(&mut info, &mut *((*(*ImageInfo).file.list.offset(sn as isize))
                                 .data
-                                .offset(-(dir_offset as isize)) as *mut ::core::ffi::c_char,
-                            (*(*ImageInfo).file.list.offset(sn as isize)).data
-                                as *mut ::core::ffi::c_char,
-                            ifd_size,
-                        );
+                                .offset(-(dir_offset as isize)) as *mut ::core::ffi::c_char), &mut *((*(*ImageInfo).file.list.offset(sn as isize)).data
+                                as *mut ::core::ffi::c_char), ifd_size);
                         if !exif_process_IFD_TAG(
                             ImageInfo,
                             dir_entry as *mut ::core::ffi::c_char,

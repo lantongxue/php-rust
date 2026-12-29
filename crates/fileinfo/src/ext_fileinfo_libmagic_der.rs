@@ -135,7 +135,7 @@ unsafe fn gettag(
     }
     let fresh2 = *p;
     *p = (*p).wrapping_add(1);
-    tag = (*c.offset(fresh2 as isize) as ::core::ffi::c_int & 0x1f as ::core::ffi::c_int)
+    tag = (*c.wrapping_offset(fresh2 as isize) as ::core::ffi::c_int & 0x1f as ::core::ffi::c_int)
         as uint32_t;
     if tag != 0x1f as uint32_t {
         return tag;
@@ -143,12 +143,12 @@ unsafe fn gettag(
     if *p >= l {
         return DER_BAD;
     }
-    while *c.offset(*p as isize) as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
+    while *c.wrapping_offset(*p as isize) as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
         let fresh3 = *p;
         *p = (*p).wrapping_add(1);
         tag = tag
             .wrapping_mul(128 as uint32_t)
-            .wrapping_add(*c.offset(fresh3 as isize) as uint32_t)
+            .wrapping_add(*c.wrapping_offset(fresh3 as isize) as uint32_t)
             .wrapping_sub(0x80 as uint32_t);
         if *p >= l {
             return DER_BAD;
@@ -168,11 +168,11 @@ unsafe fn getlength(
     if *p >= l {
         return DER_BAD;
     }
-    is_onebyte_result = (*c.offset(*p as isize) as ::core::ffi::c_int
+    is_onebyte_result = (*c.wrapping_offset(*p as isize) as ::core::ffi::c_int
         & 0x80 as ::core::ffi::c_int == 0 as ::core::ffi::c_int) as ::core::ffi::c_int;
     let fresh0 = *p;
     *p = (*p).wrapping_add(1);
-    digits = (*c.offset(fresh0 as isize) as ::core::ffi::c_int
+    digits = (*c.wrapping_offset(fresh0 as isize) as ::core::ffi::c_int
         & 0x7f as ::core::ffi::c_int) as uint8_t;
     if (*p).wrapping_add(digits as size_t) >= l {
         return DER_BAD;
@@ -185,7 +185,7 @@ unsafe fn getlength(
     while (i as ::core::ffi::c_int) < digits as ::core::ffi::c_int {
         let fresh1 = *p;
         *p = (*p).wrapping_add(1);
-        len = len << 8 as ::core::ffi::c_int | *c.offset(fresh1 as isize) as size_t;
+        len = len << 8 as ::core::ffi::c_int | *c.wrapping_offset(fresh1 as isize) as size_t;
         i = i.wrapping_add(1);
     }
     if len > (UINT32_MAX as size_t).wrapping_sub(*p) || (*p).wrapping_add(len) > l {

@@ -428,7 +428,7 @@ unsafe fn is_blank(mut str: *const xmlChar) -> bool {
         {
             return false_0 != 0;
         }
-        str = str.offset(1);
+        str = str.wrapping_offset(1);
     }
     return true_0 != 0;
 }

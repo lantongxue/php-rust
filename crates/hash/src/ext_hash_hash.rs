@@ -972,10 +972,10 @@ unsafe fn php_hash_bin2hex(
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < in_len {
-        *out.offset(i.wrapping_mul(2 as size_t) as isize) =
-            crate::hash_core::hex_hi(*in_0.offset(i as isize)) as ::core::ffi::c_char;
-        *out.offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) =
-            crate::hash_core::hex_lo(*in_0.offset(i as isize)) as ::core::ffi::c_char;
+        *out.wrapping_offset(i.wrapping_mul(2 as size_t) as isize) =
+            crate::hash_core::hex_hi(*in_0.wrapping_offset(i as isize)) as ::core::ffi::c_char;
+        *out.wrapping_offset(i.wrapping_mul(2 as size_t).wrapping_add(1 as size_t) as isize) =
+            crate::hash_core::hex_lo(*in_0.wrapping_offset(i as isize)) as ::core::ffi::c_char;
         i = i.wrapping_add(1);
     }
 }
@@ -1475,11 +1475,7 @@ unsafe fn php_hash_do_hash(
             0 as size_t,
             false,
         ) as *mut zend_string;
-        php_hash_bin2hex(
-            &raw mut (*hex_digest).val as *mut ::core::ffi::c_char,
-            &raw mut (*digest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
-            (*ops).digest_size,
-        );
+        php_hash_bin2hex(&raw mut (*hex_digest).val as *mut ::core::ffi::c_char, &raw const (*digest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar, (*ops).digest_size);
         *(&raw mut (*hex_digest).val as *mut ::core::ffi::c_char)
             .offset((2 as size_t).wrapping_mul((*ops).digest_size) as isize) =
             0 as ::core::ffi::c_char;
@@ -2148,11 +2144,7 @@ unsafe fn php_hash_do_hash_hmac(
             0 as size_t,
             false,
         ) as *mut zend_string;
-        php_hash_bin2hex(
-            &raw mut (*hex_digest).val as *mut ::core::ffi::c_char,
-            &raw mut (*digest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
-            (*ops).digest_size,
-        );
+        php_hash_bin2hex(&raw mut (*hex_digest).val as *mut ::core::ffi::c_char, &raw const (*digest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar, (*ops).digest_size);
         *(&raw mut (*hex_digest).val as *mut ::core::ffi::c_char)
             .offset((2 as size_t).wrapping_mul((*ops).digest_size) as isize) =
             0 as ::core::ffi::c_char;
@@ -2820,11 +2812,7 @@ pub unsafe extern "C" fn zif_hash_final(
             0 as size_t,
             false,
         ) as *mut zend_string;
-        php_hash_bin2hex(
-            &raw mut (*hex_digest).val as *mut ::core::ffi::c_char,
-            &raw mut (*digest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar,
-            digest_len,
-        );
+        php_hash_bin2hex(&raw mut (*hex_digest).val as *mut ::core::ffi::c_char, &raw const (*digest).val as *mut ::core::ffi::c_char as *mut ::core::ffi::c_uchar, digest_len);
         *(&raw mut (*hex_digest).val as *mut ::core::ffi::c_char)
             .offset((2 as size_t).wrapping_mul(digest_len) as isize) = 0 as ::core::ffi::c_char;
         zend_string_efree(digest as *mut zend_string);
@@ -3834,11 +3822,7 @@ pub unsafe extern "C" fn zif_hash_pbkdf2(
             length as size_t,
         );
     } else {
-        php_hash_bin2hex(
-            &raw mut (*returnval).val as *mut ::core::ffi::c_char,
-            result,
-            digest_length as size_t,
-        );
+        php_hash_bin2hex(&raw mut (*returnval).val as *mut ::core::ffi::c_char, result, digest_length as size_t);
     }
     *(&raw mut (*returnval).val as *mut ::core::ffi::c_char).offset(length as isize) =
         0 as ::core::ffi::c_char;

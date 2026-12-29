@@ -1065,14 +1065,14 @@ unsafe fn convert_cp_to_hex(mut cp: uint32_t, mut out: *mut uint32_t) -> *mut ui
         if php_zend_type_core::value_is_nonzero(n) || php_zend_type_core::value_is_nonzero(nonzero as ::core::ffi::c_int) {
             nonzero = php_zend_type_core::value_is_nonzero(true_0);
             let fresh8 = out;
-            out = out.offset(1);
+            out = out.wrapping_offset(1);
             *fresh8 = mbfl_hexchar_table[n as usize] as uint32_t;
         }
         shift -= 4 as ::core::ffi::c_int;
     }
     if !nonzero {
         let fresh9 = out;
-        out = out.offset(1);
+        out = out.wrapping_offset(1);
         *fresh9 = '0' as i32 as uint32_t;
     }
     return out;
@@ -1100,19 +1100,13 @@ unsafe fn mb_illegal_marker(
             2 => {
                 *out.offset(0 as ::core::ffi::c_int as isize) = 'U' as i32 as uint32_t;
                 *out.offset(1 as ::core::ffi::c_int as isize) = '+' as i32 as uint32_t;
-                out = convert_cp_to_hex(
-                    bad_cp,
-                    out.offset(2 as ::core::ffi::c_int as isize) as *mut uint32_t,
-                );
+                out = convert_cp_to_hex(bad_cp, out.offset(2 as ::core::ffi::c_int as isize) as *mut uint32_t);
             }
             3 => {
                 *out.offset(0 as ::core::ffi::c_int as isize) = '&' as i32 as uint32_t;
                 *out.offset(1 as ::core::ffi::c_int as isize) = '#' as i32 as uint32_t;
                 *out.offset(2 as ::core::ffi::c_int as isize) = 'x' as i32 as uint32_t;
-                out = convert_cp_to_hex(
-                    bad_cp,
-                    out.offset(3 as ::core::ffi::c_int as isize) as *mut uint32_t,
-                );
+                out = convert_cp_to_hex(bad_cp, out.offset(3 as ::core::ffi::c_int as isize) as *mut uint32_t);
                 let fresh7 = out;
                 out = out.offset(1);
                 *fresh7 = ';' as i32 as uint32_t;

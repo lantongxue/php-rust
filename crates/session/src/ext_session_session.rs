@@ -2004,7 +2004,7 @@ unsafe fn php_session_valid_key_len(
     }
     let mut i: size_t = 0 as size_t;
     while i < key_len {
-        let mut c: ::core::ffi::c_uchar = *key.offset(i as isize)
+        let mut c: ::core::ffi::c_uchar = *key.wrapping_offset(i as isize)
             as ::core::ffi::c_uchar;
         if !(c as ::core::ffi::c_int >= 'a' as i32
             && c as ::core::ffi::c_int <= 'z' as i32
@@ -2025,10 +2025,7 @@ unsafe fn php_session_valid_key_len(
 pub unsafe extern "C" fn php_session_valid_key_ex(
     mut key: *const zend_string,
 ) -> zend_result {
-    return php_session_valid_key_len(
-        &raw const (*key).val as *const ::core::ffi::c_char,
-        (*key).len,
-    );
+    return php_session_valid_key_len(&raw const (*key).val as *const ::core::ffi::c_char, (*key).len);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_session_valid_key(

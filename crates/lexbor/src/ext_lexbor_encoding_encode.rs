@@ -1997,21 +1997,21 @@ unsafe fn lxb_encoding_encode_utf_16_write(
     if is_be {
         let fresh75 = (*ctx).buffer_used;
         (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
-        *(*ctx).buffer_out.offset(fresh75 as isize) = (cp >> 8 as ::core::ffi::c_int)
+        *(*ctx).buffer_out.wrapping_offset(fresh75 as isize) = (cp >> 8 as ::core::ffi::c_int)
             as lxb_char_t;
         let fresh76 = (*ctx).buffer_used;
         (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
-        *(*ctx).buffer_out.offset(fresh76 as isize) = (cp & 0xff as lxb_codepoint_t)
+        *(*ctx).buffer_out.wrapping_offset(fresh76 as isize) = (cp & 0xff as lxb_codepoint_t)
             as lxb_char_t;
         return;
     }
     let fresh77 = (*ctx).buffer_used;
     (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
-    *(*ctx).buffer_out.offset(fresh77 as isize) = (cp & 0xff as lxb_codepoint_t)
+    *(*ctx).buffer_out.wrapping_offset(fresh77 as isize) = (cp & 0xff as lxb_codepoint_t)
         as lxb_char_t;
     let fresh78 = (*ctx).buffer_used;
     (*ctx).buffer_used = (*ctx).buffer_used.wrapping_add(1);
-    *(*ctx).buffer_out.offset(fresh78 as isize) = (cp >> 8 as ::core::ffi::c_int)
+    *(*ctx).buffer_out.wrapping_offset(fresh78 as isize) = (cp >> 8 as ::core::ffi::c_int)
         as lxb_char_t;
 }
 #[inline]
@@ -2034,16 +2034,8 @@ unsafe fn lxb_encoding_encode_utf_16(
                 return LXB_STATUS_SMALL_BUFFER as ::core::ffi::c_int as int8_t;
             }
             cp = cp.wrapping_sub(0x10000 as lxb_codepoint_t);
-            lxb_encoding_encode_utf_16_write(
-                ctx,
-                is_be,
-                0xd800 as lxb_codepoint_t | cp >> 0xa as ::core::ffi::c_int,
-            );
-            lxb_encoding_encode_utf_16_write(
-                ctx,
-                is_be,
-                0xdc00 as lxb_codepoint_t | cp & 0x3ff as lxb_codepoint_t,
-            );
+            lxb_encoding_encode_utf_16_write(ctx, is_be, 0xd800 as lxb_codepoint_t | cp >> 0xa as ::core::ffi::c_int,);
+            lxb_encoding_encode_utf_16_write(ctx, is_be, 0xdc00 as lxb_codepoint_t | cp & 0x3ff as lxb_codepoint_t);
         }
         *cps = (*cps).offset(1);
     }
@@ -4060,18 +4052,18 @@ unsafe fn lxb_encoding_encode_utf_16_write_single(
 ) {
     if is_be {
         let fresh188 = *data;
-        *data = (*data).offset(1);
+        *data = (*data).wrapping_offset(1);
         *fresh188 = (cp >> 8 as ::core::ffi::c_int) as lxb_char_t;
         let fresh189 = *data;
-        *data = (*data).offset(1);
+        *data = (*data).wrapping_offset(1);
         *fresh189 = (cp & 0xff as lxb_codepoint_t) as lxb_char_t;
         return;
     }
     let fresh190 = *data;
-    *data = (*data).offset(1);
+    *data = (*data).wrapping_offset(1);
     *fresh190 = (cp & 0xff as lxb_codepoint_t) as lxb_char_t;
     let fresh191 = *data;
-    *data = (*data).offset(1);
+    *data = (*data).wrapping_offset(1);
     *fresh191 = (cp >> 8 as ::core::ffi::c_int) as lxb_char_t;
 }
 #[inline]
@@ -4093,16 +4085,8 @@ unsafe fn lxb_encoding_encode_utf_16_single(
         return LXB_ENCODING_ENCODE_SMALL_BUFFER as ::core::ffi::c_int as int8_t;
     }
     cp = cp.wrapping_sub(0x10000 as lxb_codepoint_t);
-    lxb_encoding_encode_utf_16_write_single(
-        is_be,
-        data,
-        0xd800 as lxb_codepoint_t | cp >> 0xa as ::core::ffi::c_int,
-    );
-    lxb_encoding_encode_utf_16_write_single(
-        is_be,
-        data,
-        0xdc00 as lxb_codepoint_t | cp & 0x3ff as lxb_codepoint_t,
-    );
+    lxb_encoding_encode_utf_16_write_single(is_be, data, 0xd800 as lxb_codepoint_t | cp >> 0xa as ::core::ffi::c_int,);
+    lxb_encoding_encode_utf_16_write_single(is_be, data, 0xdc00 as lxb_codepoint_t | cp & 0x3ff as lxb_codepoint_t);
     return 4 as int8_t;
 }
 #[no_mangle]

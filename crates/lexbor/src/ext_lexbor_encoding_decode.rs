@@ -5518,7 +5518,7 @@ unsafe fn lxb_encoding_decode_utf_16_single(
         match current_block {
             10694437421195837337 => {
                 let fresh220 = *data;
-                *data = (*data).offset(1);
+                *data = (*data).wrapping_offset(1);
                 lead = *fresh220 as ::core::ffi::c_uint;
                 if *data >= end {
                     (*ctx).u.lead = lead.wrapping_add(0x1 as ::core::ffi::c_uint);
@@ -5530,13 +5530,13 @@ unsafe fn lxb_encoding_decode_utf_16_single(
             _ => {
                 if is_be {
                     let fresh221 = *data;
-                    *data = (*data).offset(1);
+                    *data = (*data).wrapping_offset(1);
                     unit = (lead << 8 as ::core::ffi::c_int)
                         .wrapping_add(*fresh221 as ::core::ffi::c_uint)
                         as lxb_codepoint_t;
                 } else {
                     let fresh222 = *data;
-                    *data = (*data).offset(1);
+                    *data = (*data).wrapping_offset(1);
                     unit = (((*fresh222 as ::core::ffi::c_int)
                         << 8 as ::core::ffi::c_int) as ::core::ffi::c_uint)
                         .wrapping_add(lead) as lxb_codepoint_t;
@@ -5558,7 +5558,7 @@ unsafe fn lxb_encoding_decode_utf_16_single(
                         (*ctx).second_codepoint = 0 as lxb_codepoint_t;
                         return (*ctx).codepoint;
                     }
-                    *data = (*data).offset(-1);
+                    *data = (*data).wrapping_offset(-1);
                     (*ctx).u.lead = lead.wrapping_add(0x1 as ::core::ffi::c_uint);
                     (*ctx).second_codepoint = 0 as lxb_codepoint_t;
                     return LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int

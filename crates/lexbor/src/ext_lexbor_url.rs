@@ -5909,11 +5909,7 @@ unsafe fn lxb_url_ipv4_append(
 ) -> lxb_status_t {
     let mut status: lxb_status_t = 0;
     let mut type_0: lxb_url_error_type_t = LXB_URL_ERROR_TYPE_DOMAIN_TO_ASCII;
-    status = lxb_url_ipv4_number_parse(
-        data,
-        end,
-        ipv.offset(i as isize) as *mut uint64_t,
-    );
+    status = lxb_url_ipv4_number_parse(data, end, ipv.offset(i as isize) as *mut uint64_t);
     if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
         if status == LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t {
             type_0 = LXB_URL_ERROR_TYPE_IPV4_NON_NUMERIC_PART;
@@ -6107,20 +6103,20 @@ unsafe fn lxb_url_ipv4_number_parse(
         r = 10 as ::core::ffi::c_uint;
         str_map = &raw const lexbor_str_res_map_num as *const lxb_char_t;
         status = LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-        if data.offset(1 as ::core::ffi::c_int as isize) < end {
-            if *data.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        if data.wrapping_offset(1 as ::core::ffi::c_int as isize) < end {
+            if *data.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '0' as i32
             {
-                if *data.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                if *data.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == 'x' as i32
-                    || *data.offset(1 as ::core::ffi::c_int as isize)
+                    || *data.wrapping_offset(1 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_int == 'X' as i32
                 {
-                    data = data.offset(2 as ::core::ffi::c_int as isize);
+                    data = data.wrapping_offset(2 as ::core::ffi::c_int as isize);
                     r = 16 as ::core::ffi::c_uint;
                     str_map = &raw const lexbor_str_res_map_hex as *const lxb_char_t;
                 } else {
-                    data = data.offset(1 as ::core::ffi::c_int as isize);
+                    data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
                     r = 8 as ::core::ffi::c_uint;
                     str_map = &raw const lxb_url_map_num_8 as *const lxb_char_t;
                 }
@@ -6138,15 +6134,15 @@ unsafe fn lxb_url_ipv4_number_parse(
                 break;
             }
             let fresh23 = data;
-            data = data.offset(1);
+            data = data.wrapping_offset(1);
             c = *fresh23;
-            if *str_map.offset(c as isize) as ::core::ffi::c_int
+            if *str_map.wrapping_offset(c as isize) as ::core::ffi::c_int
                 == 0xff as ::core::ffi::c_int
             {
                 current_block = 6961504131788732965;
                 break;
             }
-            n = (*str_map.offset(c as isize) as uint64_t)
+            n = (*str_map.wrapping_offset(c as isize) as uint64_t)
                 .wrapping_add(n.wrapping_mul(r as uint64_t));
             if n > UINT32_MAX as uint64_t {
                 current_block = 13472856163611868459;

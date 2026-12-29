@@ -33,12 +33,12 @@ unsafe fn bc_mul_carry_calc(
 ) {
     let mut i: size_t = 0 as size_t;
     while i < prod_arr_size.wrapping_sub(1 as size_t) {
-        let ref mut fresh2 = *prod_vector.offset(i.wrapping_add(1 as size_t) as isize);
+        let ref mut fresh2 = *prod_vector.wrapping_offset(i.wrapping_add(1 as size_t) as isize);
         *fresh2 = (*fresh2)
             .wrapping_add(
-                (*prod_vector.offset(i as isize)).wrapping_div(BC_VECTOR_BOUNDARY_NUM),
+                (*prod_vector.wrapping_offset(i as isize)).wrapping_div(BC_VECTOR_BOUNDARY_NUM),
             );
-        let ref mut fresh3 = *prod_vector.offset(i as isize);
+        let ref mut fresh3 = *prod_vector.wrapping_offset(i as isize);
         *fresh3 = (*fresh3).wrapping_rem(BC_VECTOR_BOUNDARY_NUM);
         i = i.wrapping_add(1);
     }

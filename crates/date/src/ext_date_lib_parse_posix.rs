@@ -103,10 +103,10 @@ unsafe fn read_description(
 unsafe fn read_sign(mut ptr: *mut *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
     let mut bias: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     if **ptr as ::core::ffi::c_int == '+' as i32 {
-        *ptr = (*ptr).offset(1);
+        *ptr = (*ptr).wrapping_offset(1);
     } else if **ptr as ::core::ffi::c_int == '-' as i32 {
         bias = -(1 as ::core::ffi::c_int);
-        *ptr = (*ptr).offset(1);
+        *ptr = (*ptr).wrapping_offset(1);
     }
     return bias;
 }
@@ -114,12 +114,12 @@ unsafe fn read_number(mut ptr: *mut *mut ::core::ffi::c_char) -> timelib_sll {
     let mut begin: *const ::core::ffi::c_char = *ptr;
     let mut acc: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while **ptr as ::core::ffi::c_int == '0' as i32 {
-        *ptr = (*ptr).offset(1);
+        *ptr = (*ptr).wrapping_offset(1);
     }
     while **ptr as ::core::ffi::c_int >= '0' as i32 && **ptr as ::core::ffi::c_int <= '9' as i32 {
         acc = acc * 10 as ::core::ffi::c_int;
         acc += **ptr as ::core::ffi::c_int - '0' as i32;
-        *ptr = (*ptr).offset(1);
+        *ptr = (*ptr).wrapping_offset(1);
     }
     if begin == *ptr as *const ::core::ffi::c_char {
         return TIMELIB_UNSET as timelib_sll;

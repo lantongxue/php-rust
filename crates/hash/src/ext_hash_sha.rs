@@ -460,16 +460,16 @@ unsafe fn SHAEncode32(
     i = 0 as ::core::ffi::c_uint;
     j = 0 as ::core::ffi::c_uint;
     while j < len {
-        *output.offset(j as isize) = (*input.offset(i as isize) >> 24 as ::core::ffi::c_int
+        *output.wrapping_offset(j as isize) = (*input.wrapping_offset(i as isize) >> 24 as ::core::ffi::c_int
             & 0xff as uint32_t) as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 16 as ::core::ffi::c_int & 0xff as uint32_t)
+        *output.wrapping_offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 16 as ::core::ffi::c_int & 0xff as uint32_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 8 as ::core::ffi::c_int & 0xff as uint32_t)
+        *output.wrapping_offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 8 as ::core::ffi::c_int & 0xff as uint32_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) & 0xff as uint32_t) as ::core::ffi::c_uchar;
+        *output.wrapping_offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) & 0xff as uint32_t) as ::core::ffi::c_uchar;
         i = i.wrapping_add(1);
         j = j.wrapping_add(4 as ::core::ffi::c_uint);
     }
@@ -791,11 +791,7 @@ pub unsafe extern "C" fn PHP_SHA224Final(
         &raw mut bits as *mut ::core::ffi::c_uchar,
         8 as size_t,
     );
-    SHAEncode32(
-        digest as *mut ::core::ffi::c_uchar,
-        &raw mut (*context).state as *mut uint32_t,
-        28 as ::core::ffi::c_uint,
-    );
+    SHAEncode32(digest as *mut ::core::ffi::c_uchar, &raw mut (*context).state as *mut uint32_t, 28 as ::core::ffi::c_uint);
     explicit_bzero(
         context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<PHP_SHA224_CTX>() as size_t,
@@ -903,11 +899,7 @@ pub unsafe extern "C" fn PHP_SHA256Final(
         &raw mut bits as *mut ::core::ffi::c_uchar,
         8 as size_t,
     );
-    SHAEncode32(
-        digest as *mut ::core::ffi::c_uchar,
-        &raw mut (*context).state as *mut uint32_t,
-        32 as ::core::ffi::c_uint,
-    );
+    SHAEncode32(digest as *mut ::core::ffi::c_uchar, &raw mut (*context).state as *mut uint32_t, 32 as ::core::ffi::c_uint);
     explicit_bzero(
         context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<PHP_SHA256_CTX>() as size_t,
@@ -923,28 +915,28 @@ unsafe fn SHAEncode64(
     i = 0 as ::core::ffi::c_uint;
     j = 0 as ::core::ffi::c_uint;
     while j < len {
-        *output.offset(j as isize) = (*input.offset(i as isize) >> 56 as ::core::ffi::c_int
+        *output.wrapping_offset(j as isize) = (*input.wrapping_offset(i as isize) >> 56 as ::core::ffi::c_int
             & 0xff as uint64_t) as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 48 as ::core::ffi::c_int & 0xff as uint64_t)
+        *output.wrapping_offset(j.wrapping_add(1 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 48 as ::core::ffi::c_int & 0xff as uint64_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 40 as ::core::ffi::c_int & 0xff as uint64_t)
+        *output.wrapping_offset(j.wrapping_add(2 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 40 as ::core::ffi::c_int & 0xff as uint64_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 32 as ::core::ffi::c_int & 0xff as uint64_t)
+        *output.wrapping_offset(j.wrapping_add(3 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 32 as ::core::ffi::c_int & 0xff as uint64_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(4 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 24 as ::core::ffi::c_int & 0xff as uint64_t)
+        *output.wrapping_offset(j.wrapping_add(4 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 24 as ::core::ffi::c_int & 0xff as uint64_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(5 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 16 as ::core::ffi::c_int & 0xff as uint64_t)
+        *output.wrapping_offset(j.wrapping_add(5 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 16 as ::core::ffi::c_int & 0xff as uint64_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(6 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) >> 8 as ::core::ffi::c_int & 0xff as uint64_t)
+        *output.wrapping_offset(j.wrapping_add(6 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) >> 8 as ::core::ffi::c_int & 0xff as uint64_t)
                 as ::core::ffi::c_uchar;
-        *output.offset(j.wrapping_add(7 as ::core::ffi::c_uint) as isize) =
-            (*input.offset(i as isize) & 0xff as uint64_t) as ::core::ffi::c_uchar;
+        *output.wrapping_offset(j.wrapping_add(7 as ::core::ffi::c_uint) as isize) =
+            (*input.wrapping_offset(i as isize) & 0xff as uint64_t) as ::core::ffi::c_uchar;
         i = i.wrapping_add(1);
         j = j.wrapping_add(8 as ::core::ffi::c_uint);
     }
@@ -1088,11 +1080,7 @@ pub unsafe extern "C" fn PHP_SHA384Final(
         &raw mut bits as *mut ::core::ffi::c_uchar,
         16 as size_t,
     );
-    SHAEncode64(
-        digest as *mut ::core::ffi::c_uchar,
-        &raw mut (*context).state as *mut uint64_t,
-        48 as ::core::ffi::c_uint,
-    );
+    SHAEncode64(digest as *mut ::core::ffi::c_uchar, &raw mut (*context).state as *mut uint64_t, 48 as ::core::ffi::c_uint);
     explicit_bzero(
         context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<PHP_SHA384_CTX>() as size_t,
@@ -1296,11 +1284,7 @@ pub unsafe extern "C" fn PHP_SHA512Final(
         &raw mut bits as *mut ::core::ffi::c_uchar,
         16 as size_t,
     );
-    SHAEncode64(
-        digest as *mut ::core::ffi::c_uchar,
-        &raw mut (*context).state as *mut uint64_t,
-        64 as ::core::ffi::c_uint,
-    );
+    SHAEncode64(digest as *mut ::core::ffi::c_uchar, &raw mut (*context).state as *mut uint64_t, 64 as ::core::ffi::c_uint);
     explicit_bzero(
         context as *mut ::core::ffi::c_uchar as *mut ::core::ffi::c_void,
         ::core::mem::size_of::<PHP_SHA512_CTX>() as size_t,

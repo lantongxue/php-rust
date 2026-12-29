@@ -260,9 +260,9 @@ unsafe fn mbfl_bisec_srch(
     let mut r: ::core::ffi::c_int = n - 1 as ::core::ffi::c_int;
     while l <= r {
         let mut probe: ::core::ffi::c_int = l + r >> 1 as ::core::ffi::c_int;
-        let mut lo: ::core::ffi::c_ushort = *tbl.offset((2 as ::core::ffi::c_int * probe) as isize);
+        let mut lo: ::core::ffi::c_ushort = *tbl.wrapping_offset((2 as ::core::ffi::c_int * probe) as isize);
         let mut hi: ::core::ffi::c_ushort =
-            *tbl.offset((2 as ::core::ffi::c_int * probe + 1 as ::core::ffi::c_int) as isize);
+            *tbl.wrapping_offset((2 as ::core::ffi::c_int * probe + 1 as ::core::ffi::c_int) as isize);
         if w < lo as ::core::ffi::c_int {
             r = probe - 1 as ::core::ffi::c_int;
         } else if w > hi as ::core::ffi::c_int {
@@ -4030,11 +4030,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_jis2004(
         }
     }
     if s1 <= 0 as ::core::ffi::c_int && c >= ucs_c1_jisx0213_min && c <= ucs_c1_jisx0213_max {
-        k = mbfl_bisec_srch(
-            c,
-            &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort,
-            ucs_c1_jisx0213_tbl_len,
-        );
+        k = mbfl_bisec_srch(c, &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort, ucs_c1_jisx0213_tbl_len);
         if k >= 0 as ::core::ffi::c_int {
             s1 = ucs_c1_jisx0213_ofst[k as usize] as ::core::ffi::c_int + c
                 - ucs_c1_jisx0213_tbl[(2 as ::core::ffi::c_int * k) as usize] as ::core::ffi::c_int;
@@ -4903,11 +4899,7 @@ unsafe extern "C" fn mb_wchar_to_iso2022jp2004(
                     && w >= ucs_c1_jisx0213_min as uint32_t
                     && w <= ucs_c1_jisx0213_max as uint32_t
                 {
-                    let mut k_2: ::core::ffi::c_int = mbfl_bisec_srch(
-                        w as ::core::ffi::c_int,
-                        &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort,
-                        ucs_c1_jisx0213_tbl_len,
-                    );
+                    let mut k_2: ::core::ffi::c_int = mbfl_bisec_srch(w as ::core::ffi::c_int, &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort, ucs_c1_jisx0213_tbl_len);
                     if k_2 >= 0 as ::core::ffi::c_int {
                         s = (ucs_c1_jisx0213_ofst[k_2 as usize] as uint32_t)
                             .wrapping_add(w)
@@ -16384,11 +16376,7 @@ unsafe extern "C" fn mb_wchar_to_sjis2004(
                     && w >= ucs_c1_jisx0213_min as uint32_t
                     && w <= ucs_c1_jisx0213_max as uint32_t
                 {
-                    let mut k_1: ::core::ffi::c_int = mbfl_bisec_srch(
-                        w as ::core::ffi::c_int,
-                        &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort,
-                        ucs_c1_jisx0213_tbl_len,
-                    );
+                    let mut k_1: ::core::ffi::c_int = mbfl_bisec_srch(w as ::core::ffi::c_int, &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort, ucs_c1_jisx0213_tbl_len);
                     if k_1 >= 0 as ::core::ffi::c_int {
                         s = (ucs_c1_jisx0213_ofst[k_1 as usize] as uint32_t)
                             .wrapping_add(w)
@@ -21024,11 +21012,7 @@ unsafe extern "C" fn mb_wchar_to_eucjp2004(
                     && w >= ucs_c1_jisx0213_min as uint32_t
                     && w <= ucs_c1_jisx0213_max as uint32_t
                 {
-                    let mut k_1: ::core::ffi::c_int = mbfl_bisec_srch(
-                        w as ::core::ffi::c_int,
-                        &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort,
-                        ucs_c1_jisx0213_tbl_len,
-                    );
+                    let mut k_1: ::core::ffi::c_int = mbfl_bisec_srch(w as ::core::ffi::c_int, &raw const ucs_c1_jisx0213_tbl as *const ::core::ffi::c_ushort, ucs_c1_jisx0213_tbl_len);
                     if k_1 >= 0 as ::core::ffi::c_int {
                         s = (ucs_c1_jisx0213_ofst[k_1 as usize] as uint32_t)
                             .wrapping_add(w)
@@ -24401,11 +24385,7 @@ unsafe extern "C" fn mbfl_filt_conv_gb18030_wchar(
                         * 10 as ::core::ffi::c_int
                         + (c - 0x30 as ::core::ffi::c_int);
                     if w >= 0 as ::core::ffi::c_int && w <= 39419 as ::core::ffi::c_int {
-                        let mut k: ::core::ffi::c_int = mbfl_bisec_srch(
-                            w,
-                            &raw const mbfl_gb2uni_tbl as *const ::core::ffi::c_ushort,
-                            mbfl_gb_uni_max,
-                        );
+                        let mut k: ::core::ffi::c_int = mbfl_bisec_srch(w, &raw const mbfl_gb2uni_tbl as *const ::core::ffi::c_ushort, mbfl_gb_uni_max);
                         w += mbfl_gb_uni_ofst[k as usize] as ::core::ffi::c_int;
                     } else {
                         if Some(
@@ -24573,11 +24553,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_gb18030(
         && c >= 0x80 as ::core::ffi::c_int
         && c <= 0xffff as ::core::ffi::c_int
     {
-        s = mbfl_bisec_srch(
-            c,
-            &raw const mbfl_uni2gb_tbl as *const ::core::ffi::c_ushort,
-            mbfl_gb_uni_max,
-        );
+        s = mbfl_bisec_srch(c, &raw const mbfl_uni2gb_tbl as *const ::core::ffi::c_ushort, mbfl_gb_uni_max);
         if s >= 0 as ::core::ffi::c_int {
             c1 = c - mbfl_gb_uni_ofst[s as usize] as ::core::ffi::c_int;
             s = c1 % 10 as ::core::ffi::c_int + 0x30 as ::core::ffi::c_int;
@@ -24874,12 +24850,8 @@ unsafe extern "C" fn mb_gb18030_to_wchar(
                                     let fresh415 = out;
                                     out = out.offset(1);
                                     *fresh415 = w_0.wrapping_add(
-                                        mbfl_gb_uni_ofst[mbfl_bisec_srch(
-                                            w_0 as ::core::ffi::c_int,
-                                            &raw const mbfl_gb2uni_tbl
-                                                as *const ::core::ffi::c_ushort,
-                                            mbfl_gb_uni_max,
-                                        )
+                                        mbfl_gb_uni_ofst[mbfl_bisec_srch(w_0 as ::core::ffi::c_int, &raw const mbfl_gb2uni_tbl
+                                                as *const ::core::ffi::c_ushort, mbfl_gb_uni_max)
                                             as usize]
                                             as ::core::ffi::c_uint,
                                     ) as uint32_t;
@@ -25190,11 +25162,7 @@ unsafe extern "C" fn mb_wchar_to_gb18030(
                 }
             }
             if php_zend_type_core::value_is_zero(s) && w >= 0x80 as uint32_t && w <= 0xffff as uint32_t {
-                let mut i_0: ::core::ffi::c_int = mbfl_bisec_srch(
-                    w as ::core::ffi::c_int,
-                    &raw const mbfl_uni2gb_tbl as *const ::core::ffi::c_ushort,
-                    mbfl_gb_uni_max,
-                );
+                let mut i_0: ::core::ffi::c_int = mbfl_bisec_srch(w as ::core::ffi::c_int, &raw const mbfl_uni2gb_tbl as *const ::core::ffi::c_ushort, mbfl_gb_uni_max);
                 if i_0 >= 0 as ::core::ffi::c_int {
                     let mut c1_1: ::core::ffi::c_uint = (w as ::core::ffi::c_uint)
                         .wrapping_sub(mbfl_gb_uni_ofst[i_0 as usize] as ::core::ffi::c_uint);
@@ -26172,12 +26140,8 @@ unsafe extern "C" fn mb_gb18030_2022_to_wchar(
                                     let fresh450 = out;
                                     out = out.offset(1);
                                     *fresh450 = w_0.wrapping_add(
-                                        mbfl_gb_uni_ofst[mbfl_bisec_srch(
-                                            w_0 as ::core::ffi::c_int,
-                                            &raw const mbfl_gb2uni_tbl
-                                                as *const ::core::ffi::c_ushort,
-                                            mbfl_gb_uni_max,
-                                        )
+                                        mbfl_gb_uni_ofst[mbfl_bisec_srch(w_0 as ::core::ffi::c_int, &raw const mbfl_gb2uni_tbl
+                                                as *const ::core::ffi::c_ushort, mbfl_gb_uni_max)
                                             as usize]
                                             as ::core::ffi::c_uint,
                                     ) as uint32_t;
@@ -26525,11 +26489,7 @@ unsafe extern "C" fn mb_wchar_to_gb18030_2022(
                 }
             }
             if php_zend_type_core::value_is_zero(s) && w >= 0x80 as uint32_t && w <= 0xffff as uint32_t {
-                let mut i_0: ::core::ffi::c_int = mbfl_bisec_srch(
-                    w as ::core::ffi::c_int,
-                    &raw const mbfl_uni2gb2022_tbl as *const ::core::ffi::c_ushort,
-                    mbfl_gb2022_uni_max,
-                );
+                let mut i_0: ::core::ffi::c_int = mbfl_bisec_srch(w as ::core::ffi::c_int, &raw const mbfl_uni2gb2022_tbl as *const ::core::ffi::c_ushort, mbfl_gb2022_uni_max);
                 if i_0 >= 0 as ::core::ffi::c_int {
                     let mut c1_1: ::core::ffi::c_uint = (w as ::core::ffi::c_uint)
                         .wrapping_sub(mbfl_gb2022_uni_ofst[i_0 as usize] as ::core::ffi::c_uint);

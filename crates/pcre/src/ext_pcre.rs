@@ -2911,7 +2911,7 @@ unsafe fn is_known_valid_utf8(
     if start_offset == (*subject_str).len {
         return true;
     }
-    return *(&raw mut (*subject_str).val as *mut ::core::ffi::c_char).offset(start_offset as isize)
+    return *(&raw mut (*subject_str).val as *mut ::core::ffi::c_char).wrapping_offset(start_offset as isize)
         as ::core::ffi::c_int
         & 0xc0 as ::core::ffi::c_int
         != 0x80 as ::core::ffi::c_int;
@@ -3680,21 +3680,21 @@ unsafe fn preg_get_backref(
 ) -> ::core::ffi::c_int {
     let mut in_brace: ::core::ffi::c_char = 0 as ::core::ffi::c_char;
     let mut walk: *mut ::core::ffi::c_char = *str;
-    if *walk.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    if *walk.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
     {
         return 0 as ::core::ffi::c_int;
     }
     if *walk as ::core::ffi::c_int == '$' as i32
-        && *walk.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '{' as i32
+        && *walk.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '{' as i32
     {
         in_brace = 1 as ::core::ffi::c_char;
-        walk = walk.offset(1);
+        walk = walk.wrapping_offset(1);
     }
-    walk = walk.offset(1);
+    walk = walk.wrapping_offset(1);
     if *walk as ::core::ffi::c_int >= '0' as i32 && *walk as ::core::ffi::c_int <= '9' as i32 {
         *backref = *walk as ::core::ffi::c_int - '0' as i32;
-        walk = walk.offset(1);
+        walk = walk.wrapping_offset(1);
     } else {
         return 0 as ::core::ffi::c_int;
     }
@@ -3703,13 +3703,13 @@ unsafe fn preg_get_backref(
         && *walk as ::core::ffi::c_int <= '9' as i32
     {
         *backref = *backref * 10 as ::core::ffi::c_int + *walk as ::core::ffi::c_int - '0' as i32;
-        walk = walk.offset(1);
+        walk = walk.wrapping_offset(1);
     }
     if php_zend_type_core::value_is_nonzero(in_brace) {
         if *walk as ::core::ffi::c_int != '}' as i32 {
             return 0 as ::core::ffi::c_int;
         } else {
-            walk = walk.offset(1);
+            walk = walk.wrapping_offset(1);
         }
     }
     *str = walk;

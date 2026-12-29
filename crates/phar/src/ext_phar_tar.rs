@@ -675,16 +675,16 @@ unsafe fn phar_tar_number(
 ) -> uint32_t {
     let mut num: uint32_t = 0 as uint32_t;
     let mut i: size_t = 0 as size_t;
-    while i < len && *buf.offset(i as isize) as ::core::ffi::c_int == ' ' as i32 {
+    while i < len && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int == ' ' as i32 {
         i = i.wrapping_add(1);
     }
-    while i < len && *buf.offset(i as isize) as ::core::ffi::c_int >= '0' as i32
-        && *buf.offset(i as isize) as ::core::ffi::c_int <= '7' as i32
+    while i < len && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int >= '0' as i32
+        && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int <= '7' as i32
     {
         num = num
             .wrapping_mul(8 as uint32_t)
             .wrapping_add(
-                (*buf.offset(i as isize) as ::core::ffi::c_int - '0' as i32) as uint32_t,
+                (*buf.wrapping_offset(i as isize) as ::core::ffi::c_int - '0' as i32) as uint32_t,
             );
         i = i.wrapping_add(1);
     }
@@ -705,28 +705,28 @@ unsafe fn phar_tar_size(
 ) -> bool {
     let mut num: uint64_t = 0 as uint64_t;
     let mut i: size_t = 0 as size_t;
-    while i < len && *buf.offset(i as isize) as ::core::ffi::c_int == ' ' as i32 {
+    while i < len && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int == ' ' as i32 {
         i = i.wrapping_add(1);
     }
     if i < len
-        && *buf.offset(i as isize) as ::core::ffi::c_uchar as ::core::ffi::c_int
+        && *buf.wrapping_offset(i as isize) as ::core::ffi::c_uchar as ::core::ffi::c_int
             & 0x80 as ::core::ffi::c_int != 0
     {
         return false_0 != 0;
     }
-    while i < len && *buf.offset(i as isize) as ::core::ffi::c_int >= '0' as i32
-        && *buf.offset(i as isize) as ::core::ffi::c_int <= '7' as i32
+    while i < len && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int >= '0' as i32
+        && *buf.wrapping_offset(i as isize) as ::core::ffi::c_int <= '7' as i32
     {
         num = num
             .wrapping_mul(8 as uint64_t)
             .wrapping_add(
-                (*buf.offset(i as isize) as ::core::ffi::c_int - '0' as i32) as uint64_t,
+                (*buf.wrapping_offset(i as isize) as ::core::ffi::c_int - '0' as i32) as uint64_t,
             );
         i = i.wrapping_add(1);
     }
     while i < len
-        && (*buf.offset(i as isize) as ::core::ffi::c_int == ' ' as i32
-            || *buf.offset(i as isize) as ::core::ffi::c_int == '\0' as i32)
+        && (*buf.wrapping_offset(i as isize) as ::core::ffi::c_int == ' ' as i32
+            || *buf.wrapping_offset(i as isize) as ::core::ffi::c_int == '\0' as i32)
     {
         i = i.wrapping_add(1);
     }
@@ -744,14 +744,14 @@ unsafe fn phar_tar_octal(
 ) -> zend_result {
     let mut p: *mut ::core::ffi::c_char = buf;
     let mut s: size_t = len;
-    p = p.offset(len as isize);
+    p = p.wrapping_offset(len as isize);
     loop {
         let fresh1 = s;
         s = s.wrapping_sub(1);
         if !(php_zend_type_core::value_is_positive(fresh1)) {
             break;
         }
-        p = p.offset(-1);
+        p = p.wrapping_offset(-1);
         *p = ('0' as i32 as uint32_t).wrapping_add(val & 7 as uint32_t)
             as ::core::ffi::c_char;
         val >>= 3 as ::core::ffi::c_int;
@@ -766,7 +766,7 @@ unsafe fn phar_tar_octal(
             break;
         }
         let fresh3 = p;
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
         *fresh3 = '7' as i32 as ::core::ffi::c_char;
     }
     return FAILURE;
@@ -776,10 +776,10 @@ unsafe fn phar_tar_checksum(
     mut len: size_t,
 ) -> uint32_t {
     let mut sum: uint32_t = 0 as uint32_t;
-    let mut end: *mut ::core::ffi::c_char = buf.offset(len as isize);
+    let mut end: *mut ::core::ffi::c_char = buf.wrapping_offset(len as isize);
     while buf != end {
         sum = sum.wrapping_add(*buf as ::core::ffi::c_uchar as uint32_t);
-        buf = buf.offset(1);
+        buf = buf.wrapping_offset(1);
     }
     return sum;
 }
@@ -789,10 +789,7 @@ pub unsafe extern "C" fn phar_is_tar(
     mut fname: *mut ::core::ffi::c_char,
 ) -> bool {
     let mut header: *mut tar_header = buf as *mut tar_header;
-    let mut checksum: uint32_t = phar_tar_number(
-        &raw mut (*header).checksum as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-    );
+    let mut checksum: uint32_t = phar_tar_number(&raw const (*header).checksum as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t);
     let mut is_tar: bool = false;
     let mut save: [::core::ffi::c_char; 8] = [0; 8];
     let mut bname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1125,15 +1122,9 @@ pub unsafe extern "C" fn phar_parse_tarfile(
         >();
         pos = _php_stream_tell(fp) as size_t;
         hdr = &raw mut buf as *mut ::core::ffi::c_char as *mut tar_header;
-        sum1 = phar_tar_number(
-            &raw mut (*hdr).checksum as *mut ::core::ffi::c_char,
-            ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-        );
+        sum1 = phar_tar_number(&raw const (*hdr).checksum as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t);
         if php_zend_type_core::value_is_zero(sum1)
-            && phar_tar_checksum(
-                &raw mut buf as *mut ::core::ffi::c_char,
-                ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t,
-            ) == 0 as uint32_t
+            && phar_tar_checksum(&raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 512]>() as size_t) == 0 as uint32_t
         {
             break;
         }
@@ -1143,29 +1134,19 @@ pub unsafe extern "C" fn phar_parse_tarfile(
             ' ' as i32,
             ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
         );
-        sum2 = phar_tar_checksum(
-            &raw mut buf as *mut ::core::ffi::c_char,
-            if php_zend_type_core::value_is_nonzero(old) {
+        sum2 = phar_tar_checksum(&raw mut buf as *mut ::core::ffi::c_char, if php_zend_type_core::value_is_nonzero(old) {
                 ::core::mem::size_of::<old_tar_header>() as size_t
             } else {
                 ::core::mem::size_of::<tar_header>() as size_t
-            },
-        );
+            });
         if php_zend_type_core::value_is_nonzero(old) && sum2 != sum1 {
-            let mut sum3: uint32_t = phar_tar_checksum(
-                &raw mut buf as *mut ::core::ffi::c_char,
-                ::core::mem::size_of::<tar_header>() as size_t,
-            );
+            let mut sum3: uint32_t = phar_tar_checksum(&raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<tar_header>() as size_t);
             if sum3 == sum1 {
                 sum2 = sum3;
                 old = 0 as uint32_t;
             }
         }
-        if !phar_tar_size(
-            &raw mut (*hdr).size as *mut ::core::ffi::c_char,
-            ::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t,
-            &raw mut size,
-        ) {
+        if !phar_tar_size(&raw const (*hdr).size as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t, &raw mut size) {
             if php_zend_type_core::ptr_is_present(error.is_null()) {
                 zend_spprintf(
                     error,
@@ -1352,16 +1333,10 @@ pub unsafe extern "C" fn phar_parse_tarfile(
                         }
                         hdr = &raw mut buf as *mut ::core::ffi::c_char
                             as *mut tar_header;
-                        sum1 = phar_tar_number(
-                            &raw mut (*hdr).checksum as *mut ::core::ffi::c_char,
-                            ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-                        );
+                        sum1 = phar_tar_number(&raw const (*hdr).checksum as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t);
                         if php_zend_type_core::value_is_zero(sum1)
-                            && phar_tar_checksum(
-                                &raw mut buf as *mut ::core::ffi::c_char,
-                                ::core::mem::size_of::<[::core::ffi::c_char; 512]>()
-                                    as size_t,
-                            ) == 0 as uint32_t
+                            && phar_tar_checksum(&raw mut buf as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 512]>()
+                                    as size_t) == 0 as uint32_t
                         {
                             break;
                         }
@@ -1556,10 +1531,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
                 phar_destroy_phar_data(myphar);
                 return FAILURE;
             }
-            entry_mode = phar_tar_number(
-                &raw mut (*hdr).mode as *mut ::core::ffi::c_char,
-                ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t,
-            );
+            entry_mode = phar_tar_number(&raw const (*hdr).mode as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t);
             entry.tar_type = (if old
                 & ((*hdr).typeflag as ::core::ffi::c_int == '\0' as i32)
                     as ::core::ffi::c_int as uint32_t != 0
@@ -1572,10 +1544,7 @@ pub unsafe extern "C" fn phar_parse_tarfile(
             entry.offset = entry.offset_abs;
             entry.fp_type = PHAR_FP;
             entry.flags = entry_mode & PHAR_ENT_PERM_MASK as uint32_t;
-            entry.timestamp = phar_tar_number(
-                &raw mut (*hdr).mtime as *mut ::core::ffi::c_char,
-                ::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t,
-            );
+            entry.timestamp = phar_tar_number(&raw const (*hdr).mtime as *mut ::core::ffi::c_char, ::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t);
             entry.set_is_persistent((*myphar).is_persistent() as uint32_t);
             if php_zend_type_core::value_is_nonzero(old) && entry.tar_type as ::core::ffi::c_int == TAR_FILE
                 && entry_mode & __S_IFMT as uint32_t == 0o40000 as uint32_t
@@ -2097,19 +2066,11 @@ unsafe fn phar_tar_writeheaders_int(
             (*(*entry).filename).len,
         );
     }
-    phar_tar_octal(
-        &raw mut header.mode as *mut ::core::ffi::c_char,
-        (*entry).flags & PHAR_ENT_PERM_MASK as uint32_t,
-        (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    );
+    phar_tar_octal(&raw mut header.mode as *mut ::core::ffi::c_char, (*entry).flags & PHAR_ENT_PERM_MASK as uint32_t, (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+            .wrapping_sub(1 as size_t));
     if FAILURE as ::core::ffi::c_int
-        == phar_tar_octal(
-            &raw mut header.size as *mut ::core::ffi::c_char,
-            (*entry).uncompressed_filesize,
-            (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int
+        == phar_tar_octal(&raw mut header.size as *mut ::core::ffi::c_char, (*entry).uncompressed_filesize, (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
+                .wrapping_sub(1 as size_t)) as ::core::ffi::c_int
     {
         if php_zend_type_core::ptr_is_present((*fp).error.is_null()) {
             zend_spprintf(
@@ -2124,12 +2085,8 @@ unsafe fn phar_tar_writeheaders_int(
         return ZEND_HASH_APPLY_STOP;
     }
     if FAILURE as ::core::ffi::c_int
-        == phar_tar_octal(
-            &raw mut header.mtime as *mut ::core::ffi::c_char,
-            (*entry).timestamp,
-            (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int
+        == phar_tar_octal(&raw mut header.mtime as *mut ::core::ffi::c_char, (*entry).timestamp, (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
+                .wrapping_sub(1 as size_t)) as ::core::ffi::c_int
     {
         if php_zend_type_core::ptr_is_present((*fp).error.is_null()) {
             zend_spprintf(
@@ -2184,17 +2141,10 @@ unsafe fn phar_tar_writeheaders_int(
         (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
             .wrapping_sub(1 as size_t),
     );
-    (*entry).crc32 = phar_tar_checksum(
-        &raw mut header as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<tar_header>() as size_t,
-    );
+    (*entry).crc32 = phar_tar_checksum(&raw mut header as *mut ::core::ffi::c_char, ::core::mem::size_of::<tar_header>() as size_t);
     if FAILURE as ::core::ffi::c_int
-        == phar_tar_octal(
-            &raw mut header.checksum as *mut ::core::ffi::c_char,
-            (*entry).crc32,
-            (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as ::core::ffi::c_int
+        == phar_tar_octal(&raw mut header.checksum as *mut ::core::ffi::c_char, (*entry).crc32, (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t)) as ::core::ffi::c_int
     {
         if php_zend_type_core::ptr_is_present((*fp).error.is_null()) {
             zend_spprintf(

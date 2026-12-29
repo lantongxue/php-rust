@@ -55,11 +55,11 @@ unsafe fn eatquote(
     let mut quote: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     while uc < ue {
         let fresh1 = uc;
-        uc = uc.offset(1);
+        uc = uc.wrapping_offset(1);
         let mut c: ::core::ffi::c_uchar = *fresh1;
         if c as ::core::ffi::c_int != '"' as i32 {
             if php_zend_type_core::value_is_nonzero(quote) {
-                uc = uc.offset(-1);
+                uc = uc.wrapping_offset(-1);
                 return uc;
             }
         } else if php_zend_type_core::value_is_nonzero(quote) {

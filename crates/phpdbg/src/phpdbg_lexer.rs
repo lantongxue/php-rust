@@ -388,12 +388,12 @@ unsafe fn unescape_string(
             let mut start: ::core::ffi::c_char = *s;
             let mut off: size_t = 1 as size_t;
             loop {
-                if *s.offset(off as isize) as ::core::ffi::c_int == '\\' as i32 {
+                if *s.wrapping_offset(off as isize) as ::core::ffi::c_int == '\\' as i32 {
                     off = off.wrapping_add(1);
                 }
-                *s = *s.offset(off as isize);
-                s = s.offset(1);
-                if !(*s.offset(off as isize) as ::core::ffi::c_int
+                *s = *s.wrapping_offset(off as isize);
+                s = s.wrapping_offset(1);
+                if !(*s.wrapping_offset(off as isize) as ::core::ffi::c_int
                     != start as ::core::ffi::c_int)
                 {
                     break;
@@ -4519,9 +4519,7 @@ pub unsafe extern "C" fn phpdbg_lex(
                     .lexer
                     .len
                     .wrapping_sub(
-                        unescape_string(
-                            phpdbg_globals.lexer.text as *mut ::core::ffi::c_char,
-                        ) as ::core::ffi::c_uint,
+                        unescape_string(phpdbg_globals.lexer.text as *mut ::core::ffi::c_char) as ::core::ffi::c_uint,
                     ) as size_t;
                 (*yylval).str_0 = _estrndup(
                     phpdbg_globals.lexer.text as *mut ::core::ffi::c_char,

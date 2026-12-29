@@ -212,13 +212,13 @@ unsafe fn get_preferred_tag(gf_tag: *const ::core::ffi::c_char) -> *mut ::core::
 }
 
 // getStrrtokenPos
-unsafe fn get_strrtoken_pos(str_: *const ::core::ffi::c_char, saved_pos: i64) -> i64 {
+unsafe fn get_strrtoken_pos(mut str_: *const ::core::ffi::c_char, saved_pos: i64) -> i64 {
     let mut result: i64 = -1;
     let mut i = saved_pos - 1;
     while php_zend_type_core::value_is_nonnegative(i) {
-        let c = *str_.add(i as usize) as u8;
+        let c = *str_.wrapping_add(i as usize) as u8;
         if is_id_separator(c) || c == b'@' {
-            if i >= 2 && is_id_separator(*str_.add((i - 2) as usize) as u8) {
+            if i >= 2 && is_id_separator(*str_.wrapping_add((i - 2) as usize) as u8) {
                 result = i - 2;
             } else {
                 result = i;

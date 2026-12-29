@@ -1731,9 +1731,9 @@ unsafe fn mb_convert_buf_appends(
 ) -> *mut ::core::ffi::c_uchar {
     while *s != 0 {
         let fresh11 = s;
-        s = s.offset(1);
+        s = s.wrapping_offset(1);
         let fresh12 = out;
-        out = out.offset(1);
+        out = out.wrapping_offset(1);
         *fresh12 = *fresh11 as ::core::ffi::c_uchar;
     }
     return out;
@@ -1751,9 +1751,9 @@ unsafe fn mb_convert_buf_appendn(
             break;
         }
         let fresh14 = s;
-        s = s.offset(1);
+        s = s.wrapping_offset(1);
         let fresh15 = out;
-        out = out.offset(1);
+        out = out.wrapping_offset(1);
         *fresh15 = *fresh14 as ::core::ffi::c_uchar;
     }
     return out;
@@ -1800,7 +1800,7 @@ unsafe fn mb_convert_buf_len(mut buf: *mut mb_convert_buf) -> size_t {
 unsafe fn mb_convert_buf_reset(mut buf: *mut mb_convert_buf, mut len: size_t) {
     (*buf).out = (&raw mut (*(*buf).str_0).val as *mut ::core::ffi::c_char
         as *mut ::core::ffi::c_uchar)
-        .offset(len as isize);
+        .wrapping_offset(len as isize);
 }
 pub const PHP_INI_USER: ::core::ffi::c_int = ZEND_INI_USER;
 pub const PHP_INI_STAGE_RUNTIME: ::core::ffi::c_int = ZEND_INI_STAGE_RUNTIME;
@@ -8435,13 +8435,13 @@ unsafe fn remove_non_encodings_from_elist(
     let mut shift: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     let mut i: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
     while (i as size_t) < *size {
-        let mut encoding: *const mbfl_encoding = *elist.offset(i as isize);
+        let mut encoding: *const mbfl_encoding = *elist.wrapping_offset(i as isize);
         if (*encoding).no_encoding as ::core::ffi::c_int
             <= mbfl_no_encoding_charset_min as ::core::ffi::c_int
         {
             shift = shift.wrapping_add(1);
         } else if php_zend_type_core::value_is_nonzero(shift) {
-            let ref mut fresh88 = *elist.offset(i.wrapping_sub(shift) as isize);
+            let ref mut fresh88 = *elist.wrapping_offset(i.wrapping_sub(shift) as isize);
             *fresh88 = encoding;
         }
         i = i.wrapping_add(1);
@@ -11724,18 +11724,18 @@ unsafe fn html_numeric_entity_convert(
     mut conversion_map_size: size_t,
     mut retval: *mut uint32_t,
 ) -> bool {
-    let mut convmap_end: *mut uint32_t = convmap.offset(conversion_map_size as isize);
+    let mut convmap_end: *mut uint32_t = convmap.wrapping_offset(conversion_map_size as isize);
     let mut mapelm: *mut uint32_t = convmap;
     while mapelm < convmap_end {
-        let mut lo_code: uint32_t = *mapelm.offset(0 as ::core::ffi::c_int as isize);
-        let mut hi_code: uint32_t = *mapelm.offset(1 as ::core::ffi::c_int as isize);
-        let mut offset: uint32_t = *mapelm.offset(2 as ::core::ffi::c_int as isize);
-        let mut mask: uint32_t = *mapelm.offset(3 as ::core::ffi::c_int as isize);
+        let mut lo_code: uint32_t = *mapelm.wrapping_offset(0 as ::core::ffi::c_int as isize);
+        let mut hi_code: uint32_t = *mapelm.wrapping_offset(1 as ::core::ffi::c_int as isize);
+        let mut offset: uint32_t = *mapelm.wrapping_offset(2 as ::core::ffi::c_int as isize);
+        let mut mask: uint32_t = *mapelm.wrapping_offset(3 as ::core::ffi::c_int as isize);
         if w >= lo_code && w <= hi_code {
             *retval = w.wrapping_add(offset) & mask;
             return php_zend_type_core::value_is_nonzero(true_0);
         }
-        mapelm = mapelm.offset(4 as ::core::ffi::c_int as isize);
+        mapelm = mapelm.wrapping_offset(4 as ::core::ffi::c_int as isize);
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
@@ -12058,18 +12058,18 @@ unsafe fn html_numeric_entity_deconvert(
     mut conversion_map_size: size_t,
     mut retval: *mut uint32_t,
 ) -> bool {
-    let mut convmap_end: *mut uint32_t = convmap.offset(conversion_map_size as isize);
+    let mut convmap_end: *mut uint32_t = convmap.wrapping_offset(conversion_map_size as isize);
     let mut mapelm: *mut uint32_t = convmap;
     while mapelm < convmap_end {
-        let mut lo_code: uint32_t = *mapelm.offset(0 as ::core::ffi::c_int as isize);
-        let mut hi_code: uint32_t = *mapelm.offset(1 as ::core::ffi::c_int as isize);
-        let mut offset: uint32_t = *mapelm.offset(2 as ::core::ffi::c_int as isize);
+        let mut lo_code: uint32_t = *mapelm.wrapping_offset(0 as ::core::ffi::c_int as isize);
+        let mut hi_code: uint32_t = *mapelm.wrapping_offset(1 as ::core::ffi::c_int as isize);
+        let mut offset: uint32_t = *mapelm.wrapping_offset(2 as ::core::ffi::c_int as isize);
         let mut codepoint: uint32_t = number.wrapping_sub(offset);
         if codepoint >= lo_code && codepoint <= hi_code {
             *retval = codepoint;
             return php_zend_type_core::value_is_nonzero(true_0);
         }
-        mapelm = mapelm.offset(4 as ::core::ffi::c_int as isize);
+        mapelm = mapelm.wrapping_offset(4 as ::core::ffi::c_int as isize);
     }
     return php_zend_type_core::value_is_nonzero(false_0);
 }
@@ -12212,12 +12212,7 @@ unsafe fn html_numeric_entity_decode(
                                     .wrapping_add(w.wrapping_sub('A' as i32 as uint32_t));
                             }
                         }
-                        if html_numeric_entity_deconvert(
-                            value,
-                            convmap,
-                            conversion_map_size,
-                            converted,
-                        ) {
+                        if html_numeric_entity_deconvert(value, convmap, conversion_map_size, converted) {
                             converted = converted.offset(1);
                             if *p2 == ';' as i32 as uint32_t {
                                 p2 = p2.offset(1);
@@ -12298,12 +12293,7 @@ unsafe fn html_numeric_entity_decode(
                         match current_block {
                             2380532537302760639 => {}
                             _ => {
-                                if html_numeric_entity_deconvert(
-                                    value_0,
-                                    convmap,
-                                    conversion_map_size,
-                                    converted,
-                                ) {
+                                if html_numeric_entity_deconvert(value_0, convmap, conversion_map_size, converted) {
                                     converted = converted.offset(1);
                                     if *p2 == ';' as i32 as uint32_t {
                                         p2 = p2.offset(1);
@@ -16117,11 +16107,7 @@ unsafe fn mb_mime_header_encode(
                                             );
                                             indent = 0 as zend_long;
                                             if php_zend_type_core::value_is_nonzero(in_len) || p < e {
-                                                buf.out = mb_convert_buf_appendn(
-                                                    buf.out,
-                                                    linefeed,
-                                                    linefeed_len,
-                                                );
+                                                buf.out = mb_convert_buf_appendn(buf.out, linefeed, linefeed_len);
                                                 buf.out = mb_convert_buf_add(
                                                     buf.out,
                                                     ' ' as i32 as ::core::ffi::c_char,

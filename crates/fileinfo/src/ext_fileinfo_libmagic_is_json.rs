@@ -86,7 +86,7 @@ unsafe fn json_skip_space(
     mut ue: *const ::core::ffi::c_uchar,
 ) -> *const ::core::ffi::c_uchar {
     while uc < ue && json_isspace(*uc) != 0 {
-        uc = uc.offset(1);
+        uc = uc.wrapping_offset(1);
     }
     return uc;
 }
@@ -251,45 +251,45 @@ unsafe fn json_parse_number(
         return 0 as ::core::ffi::c_int;
     }
     if *uc as ::core::ffi::c_int == '-' as i32 {
-        uc = uc.offset(1);
+        uc = uc.wrapping_offset(1);
     }
     while uc < ue {
         if json_isdigit(*uc) == 0 {
             break;
         }
         got = 1 as ::core::ffi::c_int;
-        uc = uc.offset(1);
+        uc = uc.wrapping_offset(1);
     }
     if !(uc == ue) {
         if *uc as ::core::ffi::c_int == '.' as i32 {
-            uc = uc.offset(1);
+            uc = uc.wrapping_offset(1);
         }
         while uc < ue {
             if json_isdigit(*uc) == 0 {
                 break;
             }
             got = 1 as ::core::ffi::c_int;
-            uc = uc.offset(1);
+            uc = uc.wrapping_offset(1);
         }
         if !(uc == ue) {
             if php_zend_type_core::value_is_nonzero(got)
                 && (*uc as ::core::ffi::c_int == 'e' as i32
                     || *uc as ::core::ffi::c_int == 'E' as i32)
             {
-                uc = uc.offset(1);
+                uc = uc.wrapping_offset(1);
                 got = 0 as ::core::ffi::c_int;
                 if !(uc == ue) {
                     if *uc as ::core::ffi::c_int == '+' as i32
                         || *uc as ::core::ffi::c_int == '-' as i32
                     {
-                        uc = uc.offset(1);
+                        uc = uc.wrapping_offset(1);
                     }
                     while uc < ue {
                         if json_isdigit(*uc) == 0 {
                             break;
                         }
                         got = 1 as ::core::ffi::c_int;
-                        uc = uc.offset(1);
+                        uc = uc.wrapping_offset(1);
                     }
                 }
             }

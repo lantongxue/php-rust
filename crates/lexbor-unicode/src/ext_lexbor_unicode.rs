@@ -614,18 +614,18 @@ unsafe fn lxb_unicode_reorder(
     };
     let mut end: *mut lxb_unicode_buffer_t = p;
     while p > starter {
-        if (*p.offset(-(1 as ::core::ffi::c_int) as isize)).ccc as ::core::ffi::c_int
+        if (*p.wrapping_offset(-(1 as ::core::ffi::c_int) as isize)).ccc as ::core::ffi::c_int
             > (*p).ccc as ::core::ffi::c_int
         {
             swap = *p;
-            *p = *p.offset(-(1 as ::core::ffi::c_int) as isize);
-            *p.offset(-(1 as ::core::ffi::c_int) as isize) = swap;
+            *p = *p.wrapping_offset(-(1 as ::core::ffi::c_int) as isize);
+            *p.wrapping_offset(-(1 as ::core::ffi::c_int) as isize) = swap;
             if p < end {
-                p = p.offset(1 as ::core::ffi::c_int as isize);
+                p = p.wrapping_offset(1 as ::core::ffi::c_int as isize);
                 continue;
             }
         }
-        p = p.offset(-(1 as ::core::ffi::c_int as isize));
+        p = p.wrapping_offset(-(1 as ::core::ffi::c_int as isize));
     }
 }
 #[inline]

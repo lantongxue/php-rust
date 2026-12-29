@@ -85,14 +85,14 @@ pub const LOWEST_MB_UTF32: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LOWEST_MB_CP932: ::core::ffi::c_int = 0x80 as ::core::ffi::c_int;
 pub const LOWEST_MB_GB18030: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 unsafe fn check_mb_utf8mb3_sequence(
-    start: *const ::core::ffi::c_char,
-    end: *const ::core::ffi::c_char,
+    mut start: *const ::core::ffi::c_char,
+    mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
     let mut c: zend_uchar = 0;
     if (start >= end) {
         return 0 as ::core::ffi::c_uint;
     }
-    c = *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar;
+    c = *start.wrapping_offset(0 as ::core::ffi::c_int as isize) as zend_uchar;
     if (c as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         return 1 as ::core::ffi::c_uint;
     }
@@ -100,10 +100,10 @@ unsafe fn check_mb_utf8mb3_sequence(
         return 0 as ::core::ffi::c_uint;
     }
     if (c as ::core::ffi::c_int) < 0xe0 as ::core::ffi::c_int {
-        if start.offset(2 as ::core::ffi::c_int as isize) > end {
+        if start.wrapping_offset(2 as ::core::ffi::c_int as isize) > end {
             return 0 as ::core::ffi::c_uint;
         }
-        if !((*start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
+        if !((*start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             ^ 0x80 as ::core::ffi::c_int)
             < 0x40 as ::core::ffi::c_int)
         {
@@ -112,18 +112,18 @@ unsafe fn check_mb_utf8mb3_sequence(
         return 2 as ::core::ffi::c_uint;
     }
     if (c as ::core::ffi::c_int) < 0xf0 as ::core::ffi::c_int {
-        if start.offset(3 as ::core::ffi::c_int as isize) > end {
+        if start.wrapping_offset(3 as ::core::ffi::c_int as isize) > end {
             return 0 as ::core::ffi::c_uint;
         }
-        if !((*start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
+        if !((*start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             ^ 0x80 as ::core::ffi::c_int)
             < 0x40 as ::core::ffi::c_int
-            && (*start.offset(2 as ::core::ffi::c_int as isize) as zend_uchar
+            && (*start.wrapping_offset(2 as ::core::ffi::c_int as isize) as zend_uchar
                 as ::core::ffi::c_int
                 ^ 0x80 as ::core::ffi::c_int)
                 < 0x40 as ::core::ffi::c_int
             && (c as ::core::ffi::c_int >= 0xe1 as ::core::ffi::c_int
-                || *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar
+                || *start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar
                     as ::core::ffi::c_int
                     >= 0xa0 as ::core::ffi::c_int))
         {
@@ -134,14 +134,14 @@ unsafe fn check_mb_utf8mb3_sequence(
     return 0 as ::core::ffi::c_uint;
 }
 unsafe fn check_mb_utf8_sequence(
-    start: *const ::core::ffi::c_char,
-    end: *const ::core::ffi::c_char,
+    mut start: *const ::core::ffi::c_char,
+    mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
     let mut c: zend_uchar = 0;
     if (start >= end) {
         return 0 as ::core::ffi::c_uint;
     }
-    c = *start.offset(0 as ::core::ffi::c_int as isize) as zend_uchar;
+    c = *start.wrapping_offset(0 as ::core::ffi::c_int as isize) as zend_uchar;
     if (c as ::core::ffi::c_int) < 0x80 as ::core::ffi::c_int {
         return 1 as ::core::ffi::c_uint;
     }
@@ -149,10 +149,10 @@ unsafe fn check_mb_utf8_sequence(
         return 0 as ::core::ffi::c_uint;
     }
     if (c as ::core::ffi::c_int) < 0xe0 as ::core::ffi::c_int {
-        if start.offset(2 as ::core::ffi::c_int as isize) > end {
+        if start.wrapping_offset(2 as ::core::ffi::c_int as isize) > end {
             return 0 as ::core::ffi::c_uint;
         }
-        if !((*start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
+        if !((*start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             ^ 0x80 as ::core::ffi::c_int)
             < 0x40 as ::core::ffi::c_int)
         {
@@ -161,18 +161,18 @@ unsafe fn check_mb_utf8_sequence(
         return 2 as ::core::ffi::c_uint;
     }
     if (c as ::core::ffi::c_int) < 0xf0 as ::core::ffi::c_int {
-        if start.offset(3 as ::core::ffi::c_int as isize) > end {
+        if start.wrapping_offset(3 as ::core::ffi::c_int as isize) > end {
             return 0 as ::core::ffi::c_uint;
         }
-        if !((*start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
+        if !((*start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             ^ 0x80 as ::core::ffi::c_int)
             < 0x40 as ::core::ffi::c_int
-            && (*start.offset(2 as ::core::ffi::c_int as isize) as zend_uchar
+            && (*start.wrapping_offset(2 as ::core::ffi::c_int as isize) as zend_uchar
                 as ::core::ffi::c_int
                 ^ 0x80 as ::core::ffi::c_int)
                 < 0x40 as ::core::ffi::c_int
             && (c as ::core::ffi::c_int >= 0xe1 as ::core::ffi::c_int
-                || *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar
+                || *start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar
                     as ::core::ffi::c_int
                     >= 0xa0 as ::core::ffi::c_int))
         {
@@ -181,26 +181,26 @@ unsafe fn check_mb_utf8_sequence(
         return 3 as ::core::ffi::c_uint;
     }
     if (c as ::core::ffi::c_int) < 0xf5 as ::core::ffi::c_int {
-        if start.offset(4 as ::core::ffi::c_int as isize) > end {
+        if start.wrapping_offset(4 as ::core::ffi::c_int as isize) > end {
             return 0 as ::core::ffi::c_uint;
         }
-        if !((*start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
+        if !((*start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
             ^ 0x80 as ::core::ffi::c_int)
             < 0x40 as ::core::ffi::c_int
-            && (*start.offset(2 as ::core::ffi::c_int as isize) as zend_uchar
+            && (*start.wrapping_offset(2 as ::core::ffi::c_int as isize) as zend_uchar
                 as ::core::ffi::c_int
                 ^ 0x80 as ::core::ffi::c_int)
                 < 0x40 as ::core::ffi::c_int
-            && (*start.offset(3 as ::core::ffi::c_int as isize) as zend_uchar
+            && (*start.wrapping_offset(3 as ::core::ffi::c_int as isize) as zend_uchar
                 as ::core::ffi::c_int
                 ^ 0x80 as ::core::ffi::c_int)
                 < 0x40 as ::core::ffi::c_int
             && (c as ::core::ffi::c_int >= 0xf1 as ::core::ffi::c_int
-                || *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar
+                || *start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar
                     as ::core::ffi::c_int
                     >= 0x90 as ::core::ffi::c_int)
             && (c as ::core::ffi::c_int <= 0xf3 as ::core::ffi::c_int
-                || *start.offset(1 as ::core::ffi::c_int as isize) as zend_uchar
+                || *start.wrapping_offset(1 as ::core::ffi::c_int as isize) as zend_uchar
                     as ::core::ffi::c_int
                     <= 0x8f as ::core::ffi::c_int))
         {
@@ -582,17 +582,17 @@ extern "C" fn mysqlnd_mbcharlen_ujis(ujis: ::core::ffi::c_uint) -> ::core::ffi::
     }) as ::core::ffi::c_uint;
 }
 unsafe fn check_mb_utf16(
-    start: *const ::core::ffi::c_char,
-    end: *const ::core::ffi::c_char,
+    mut start: *const ::core::ffi::c_char,
+    mut end: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_uint {
-    if start.offset(2 as ::core::ffi::c_int as isize) > end {
+    if start.wrapping_offset(2 as ::core::ffi::c_int as isize) > end {
         return 0 as ::core::ffi::c_uint;
     }
     if *start as zend_uchar as ::core::ffi::c_int & 0xfc as ::core::ffi::c_int
         == 0xd8 as ::core::ffi::c_int
     {
-        return (if start.offset(4 as ::core::ffi::c_int as isize) <= end
-            && *start.offset(2 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
+        return (if start.wrapping_offset(4 as ::core::ffi::c_int as isize) <= end
+            && *start.wrapping_offset(2 as ::core::ffi::c_int as isize) as zend_uchar as ::core::ffi::c_int
                 & 0xfc as ::core::ffi::c_int
                 == 0xdc as ::core::ffi::c_int
         {

@@ -57,53 +57,53 @@ unsafe fn bc_fast_div(
     let mut quot_top_index: size_t = quot_arr_size.wrapping_sub(1 as size_t);
     let mut i: size_t = 0 as size_t;
     while i < quot_top_index {
-        if *numerator_vectors.offset(numerator_top_index.wrapping_sub(i) as isize)
+        if *numerator_vectors.wrapping_offset(numerator_top_index.wrapping_sub(i) as isize)
             < divisor_vector
         {
-            *quot_vectors.offset(quot_top_index.wrapping_sub(i) as isize) = 0
+            *quot_vectors.wrapping_offset(quot_top_index.wrapping_sub(i) as isize) = 0
                 as BC_VECTOR;
             let ref mut fresh8 = *numerator_vectors
-                .offset(
+                .wrapping_offset(
                     numerator_top_index.wrapping_sub(i).wrapping_sub(1 as size_t)
                         as isize,
                 );
             *fresh8 = (*fresh8)
                 .wrapping_add(
                     (*numerator_vectors
-                        .offset(numerator_top_index.wrapping_sub(i) as isize))
+                        .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize))
                         .wrapping_mul(BC_VECTOR_BOUNDARY_NUM),
                 );
         } else {
-            *quot_vectors.offset(quot_top_index.wrapping_sub(i) as isize) = (*numerator_vectors
-                .offset(numerator_top_index.wrapping_sub(i) as isize))
+            *quot_vectors.wrapping_offset(quot_top_index.wrapping_sub(i) as isize) = (*numerator_vectors
+                .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize))
                 .wrapping_div(divisor_vector);
             let ref mut fresh9 = *numerator_vectors
-                .offset(numerator_top_index.wrapping_sub(i) as isize);
+                .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize);
             *fresh9 = (*fresh9)
                 .wrapping_sub(
                     divisor_vector
                         .wrapping_mul(
-                            *quot_vectors.offset(quot_top_index.wrapping_sub(i) as isize),
+                            *quot_vectors.wrapping_offset(quot_top_index.wrapping_sub(i) as isize),
                         ),
                 );
             let ref mut fresh10 = *numerator_vectors
-                .offset(
+                .wrapping_offset(
                     numerator_top_index.wrapping_sub(i).wrapping_sub(1 as size_t)
                         as isize,
                 );
             *fresh10 = (*fresh10)
                 .wrapping_add(
                     (*numerator_vectors
-                        .offset(numerator_top_index.wrapping_sub(i) as isize))
+                        .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize))
                         .wrapping_mul(BC_VECTOR_BOUNDARY_NUM),
                 );
-            *numerator_vectors.offset(numerator_top_index.wrapping_sub(i) as isize) = 0
+            *numerator_vectors.wrapping_offset(numerator_top_index.wrapping_sub(i) as isize) = 0
                 as BC_VECTOR;
         }
         i = i.wrapping_add(1);
     }
-    *quot_vectors.offset(0 as ::core::ffi::c_int as isize) = (*numerator_vectors
-        .offset(0 as ::core::ffi::c_int as isize))
+    *quot_vectors.wrapping_offset(0 as ::core::ffi::c_int as isize) = (*numerator_vectors
+        .wrapping_offset(0 as ::core::ffi::c_int as isize))
         .wrapping_div(divisor_vector);
 }
 #[inline]
@@ -131,21 +131,21 @@ unsafe fn bc_standard_div(
     let mut low_part_shift: size_t = BC_POW_10_LUT[divisor_top_digits
         .wrapping_sub(1 as size_t) as usize] as size_t;
     let mut divisor_high_part: BC_VECTOR = (*divisor_vectors
-        .offset(divisor_top_index as isize))
+        .wrapping_offset(divisor_top_index as isize))
         .wrapping_mul(high_part_shift as BC_VECTOR)
         .wrapping_add(
             (*divisor_vectors
-                .offset(divisor_top_index.wrapping_sub(1 as size_t) as isize))
+                .wrapping_offset(divisor_top_index.wrapping_sub(1 as size_t) as isize))
                 .wrapping_div(low_part_shift as BC_VECTOR),
         );
     let mut i: size_t = 0 as size_t;
     while i < quot_arr_size {
         let mut numerator_high_part: BC_VECTOR = (*numerator_vectors
-            .offset(numerator_top_index.wrapping_sub(i) as isize))
+            .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize))
             .wrapping_mul(high_part_shift as BC_VECTOR)
             .wrapping_add(
                 (*numerator_vectors
-                    .offset(
+                    .wrapping_offset(
                         numerator_top_index.wrapping_sub(i).wrapping_sub(1 as size_t)
                             as isize,
                     ))
@@ -158,88 +158,88 @@ unsafe fn bc_standard_div(
                     .wrapping_mul(high_part_shift as BC_VECTOR) as ::core::ffi::c_ulong,
             ) as BC_VECTOR as BC_VECTOR;
         if numerator_high_part < divisor_high_part {
-            *quot_vectors.offset(quot_top_index.wrapping_sub(i) as isize) = 0
+            *quot_vectors.wrapping_offset(quot_top_index.wrapping_sub(i) as isize) = 0
                 as BC_VECTOR;
             div_carry = *numerator_vectors
-                .offset(numerator_top_index.wrapping_sub(i) as isize);
-            *numerator_vectors.offset(numerator_top_index.wrapping_sub(i) as isize) = 0
+                .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize);
+            *numerator_vectors.wrapping_offset(numerator_top_index.wrapping_sub(i) as isize) = 0
                 as BC_VECTOR;
         } else {
             let mut quot_guess: BC_VECTOR = numerator_high_part
                 .wrapping_div(divisor_high_part);
             let ref mut fresh1 = *numerator_vectors
-                .offset(numerator_top_index.wrapping_sub(i) as isize);
+                .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize);
             *fresh1 = (*fresh1)
                 .wrapping_add(div_carry.wrapping_mul(BC_VECTOR_BOUNDARY_NUM));
             if php_zend_type_core::value_is_zero(quot_guess) {
-                *quot_vectors.offset(quot_top_index.wrapping_sub(i) as isize) = 0
+                *quot_vectors.wrapping_offset(quot_top_index.wrapping_sub(i) as isize) = 0
                     as BC_VECTOR;
                 div_carry = *numerator_vectors
-                    .offset(numerator_top_index.wrapping_sub(i) as isize);
+                    .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize);
                 *numerator_vectors
-                    .offset(numerator_top_index.wrapping_sub(i) as isize) = 0
+                    .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize) = 0
                     as BC_VECTOR;
             } else {
                 let mut sub: BC_VECTOR = 0;
                 let mut borrow: BC_VECTOR = 0 as BC_VECTOR;
                 let mut numerator_calc_bottom: *mut BC_VECTOR = numerator_vectors
-                    .offset(numerator_arr_size as isize)
-                    .offset(-(divisor_arr_size as isize))
-                    .offset(-(i as isize));
+                    .wrapping_offset(numerator_arr_size as isize)
+                    .wrapping_offset(-(divisor_arr_size as isize))
+                    .wrapping_offset(-(i as isize));
                 let mut j: size_t = 0;
                 j = 0 as size_t;
                 while j < divisor_arr_size.wrapping_sub(1 as size_t) {
-                    sub = (*divisor_vectors.offset(j as isize))
+                    sub = (*divisor_vectors.wrapping_offset(j as isize))
                         .wrapping_mul(quot_guess)
                         .wrapping_add(borrow);
                     let mut sub_low: BC_VECTOR = sub
                         .wrapping_rem(BC_VECTOR_BOUNDARY_NUM);
                     borrow = sub.wrapping_div(BC_VECTOR_BOUNDARY_NUM);
-                    if *numerator_calc_bottom.offset(j as isize) >= sub_low {
-                        let ref mut fresh2 = *numerator_calc_bottom.offset(j as isize);
+                    if *numerator_calc_bottom.wrapping_offset(j as isize) >= sub_low {
+                        let ref mut fresh2 = *numerator_calc_bottom.wrapping_offset(j as isize);
                         *fresh2 = (*fresh2).wrapping_sub(sub_low);
                     } else {
-                        let ref mut fresh3 = *numerator_calc_bottom.offset(j as isize);
+                        let ref mut fresh3 = *numerator_calc_bottom.wrapping_offset(j as isize);
                         *fresh3 = (*fresh3)
                             .wrapping_add(BC_VECTOR_BOUNDARY_NUM.wrapping_sub(sub_low));
                         borrow = borrow.wrapping_add(1);
                     }
                     j = j.wrapping_add(1);
                 }
-                sub = (*divisor_vectors.offset(j as isize))
+                sub = (*divisor_vectors.wrapping_offset(j as isize))
                     .wrapping_mul(quot_guess)
                     .wrapping_add(borrow);
-                let mut neg_remainder: bool = *numerator_calc_bottom.offset(j as isize)
+                let mut neg_remainder: bool = *numerator_calc_bottom.wrapping_offset(j as isize)
                     < sub;
-                let ref mut fresh4 = *numerator_calc_bottom.offset(j as isize);
+                let ref mut fresh4 = *numerator_calc_bottom.wrapping_offset(j as isize);
                 *fresh4 = (*fresh4).wrapping_sub(sub);
                 let mut carry: BC_VECTOR = 0 as BC_VECTOR;
                 if neg_remainder {
                     quot_guess = quot_guess.wrapping_sub(1);
                     j = 0 as size_t;
                     while j < divisor_arr_size.wrapping_sub(1 as size_t) {
-                        let ref mut fresh5 = *numerator_calc_bottom.offset(j as isize);
+                        let ref mut fresh5 = *numerator_calc_bottom.wrapping_offset(j as isize);
                         *fresh5 = (*fresh5)
                             .wrapping_add(
-                                (*divisor_vectors.offset(j as isize)).wrapping_add(carry),
+                                (*divisor_vectors.wrapping_offset(j as isize)).wrapping_add(carry),
                             );
-                        carry = (*numerator_calc_bottom.offset(j as isize))
+                        carry = (*numerator_calc_bottom.wrapping_offset(j as isize))
                             .wrapping_div(BC_VECTOR_BOUNDARY_NUM);
-                        let ref mut fresh6 = *numerator_calc_bottom.offset(j as isize);
+                        let ref mut fresh6 = *numerator_calc_bottom.wrapping_offset(j as isize);
                         *fresh6 = (*fresh6).wrapping_rem(BC_VECTOR_BOUNDARY_NUM);
                         j = j.wrapping_add(1);
                     }
-                    let ref mut fresh7 = *numerator_calc_bottom.offset(j as isize);
+                    let ref mut fresh7 = *numerator_calc_bottom.wrapping_offset(j as isize);
                     *fresh7 = (*fresh7)
                         .wrapping_add(
-                            (*divisor_vectors.offset(j as isize)).wrapping_add(carry),
+                            (*divisor_vectors.wrapping_offset(j as isize)).wrapping_add(carry),
                         );
                 }
-                *quot_vectors.offset(quot_top_index.wrapping_sub(i) as isize) = quot_guess;
+                *quot_vectors.wrapping_offset(quot_top_index.wrapping_sub(i) as isize) = quot_guess;
                 div_carry = *numerator_vectors
-                    .offset(numerator_top_index.wrapping_sub(i) as isize);
+                    .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize);
                 *numerator_vectors
-                    .offset(numerator_top_index.wrapping_sub(i) as isize) = 0
+                    .wrapping_offset(numerator_top_index.wrapping_sub(i) as isize) = 0
                     as BC_VECTOR;
             }
         }
@@ -318,23 +318,9 @@ unsafe fn bc_do_div(
         .offset(-(1 as ::core::ffi::c_int as isize));
     bc_convert_to_vector(divisor_vectors, divisor_end, divisor_size);
     if php_zend_type_core::value_is_one(divisor_arr_size) {
-        bc_fast_div(
-            numerator_vectors,
-            numerator_arr_size,
-            *divisor_vectors.offset(0 as ::core::ffi::c_int as isize),
-            quot_vectors,
-            quot_arr_size,
-        );
+        bc_fast_div(numerator_vectors, numerator_arr_size, *divisor_vectors.offset(0 as ::core::ffi::c_int as isize), quot_vectors, quot_arr_size);
     } else {
-        bc_standard_div(
-            numerator_vectors,
-            numerator_arr_size,
-            divisor_vectors,
-            divisor_arr_size,
-            divisor_size,
-            quot_vectors,
-            quot_arr_size,
-        );
+        bc_standard_div(numerator_vectors, numerator_arr_size, divisor_vectors, divisor_arr_size, divisor_size, quot_vectors, quot_arr_size);
     }
     let mut qptr: *mut ::core::ffi::c_char = (**quot).n_value;
     let mut qend: *mut ::core::ffi::c_char = qptr

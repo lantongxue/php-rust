@@ -10686,7 +10686,7 @@ unsafe fn crc8(
             break;
         }
         let fresh3 = input;
-        input = input.offset(1);
+        input = input.wrapping_offset(1);
         crc = (crc as ::core::ffi::c_int ^ *fresh3 as ::core::ffi::c_int) as uint8_t;
         i = 0 as size_t;
         while i < 8 as size_t {
@@ -10936,10 +10936,7 @@ pub unsafe extern "C" fn redis_compress(
                     let old_len: ::core::ffi::c_int = len as ::core::ffi::c_int;
                     let mut lz4len: ::core::ffi::c_int = 0;
                     let mut lz4bound: ::core::ffi::c_int = 0;
-                    let crc: uint8_t = crc8(
-                        &raw const old_len as *const ::core::ffi::c_uchar,
-                        ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
-                    ) as uint8_t;
+                    let crc: uint8_t = crc8(&raw const old_len as *const ::core::ffi::c_uchar, ::core::mem::size_of::<::core::ffi::c_int>() as size_t) as uint8_t;
                     let mut lz4buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
                         ::core::ffi::c_char,
                     >();
@@ -11479,10 +11476,7 @@ pub unsafe extern "C" fn redis_uncompress(
                             as ::core::ffi::c_ulong,
                     ) as size_t as size_t;
                 if !(datalen <= 0 as ::core::ffi::c_int) {
-                    if !(crc8(
-                        &raw mut datalen as *const ::core::ffi::c_uchar,
-                        ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
-                    ) as ::core::ffi::c_int != lz4crc as ::core::ffi::c_int)
+                    if !(crc8(&raw const datalen as *const ::core::ffi::c_uchar, ::core::mem::size_of::<::core::ffi::c_int>() as size_t) as ::core::ffi::c_int != lz4crc as ::core::ffi::c_int)
                     {
                         data_1 = (if false {
                             if (datalen as size_t).wrapping_add(1 as size_t)

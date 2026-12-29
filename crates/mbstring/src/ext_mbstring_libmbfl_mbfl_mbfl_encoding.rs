@@ -689,7 +689,7 @@ unsafe fn mbfl_name2encoding_perfect_hash(
         _ => {
             hval = hval.wrapping_add(
                 asso_values
-                    [*str.offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
+                    [*str.wrapping_offset(6 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
                     as ::core::ffi::c_uint,
             );
             current_block_8 = 14864365438945223307;
@@ -699,7 +699,7 @@ unsafe fn mbfl_name2encoding_perfect_hash(
         14864365438945223307 => {
             hval = hval.wrapping_add(
                 asso_values
-                    [*str.offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
+                    [*str.wrapping_offset(5 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
                     as ::core::ffi::c_uint,
             );
             current_block_8 = 12950396180099082897;
@@ -710,7 +710,7 @@ unsafe fn mbfl_name2encoding_perfect_hash(
         12950396180099082897 => {
             hval = hval.wrapping_add(
                 asso_values
-                    [*str.offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
+                    [*str.wrapping_offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
                     as ::core::ffi::c_uint,
             );
             current_block_8 = 15458994107111533207;
@@ -721,19 +721,19 @@ unsafe fn mbfl_name2encoding_perfect_hash(
         15458994107111533207 => {
             hval = hval.wrapping_add(
                 asso_values
-                    [*str.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
+                    [*str.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
                     as ::core::ffi::c_uint,
             );
         }
         _ => {}
     }
     hval = hval.wrapping_add(
-        asso_values[*str.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
+        asso_values[*str.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_uchar as usize]
             as ::core::ffi::c_uint,
     );
     return hval.wrapping_add(
         asso_values
-            [*str.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_uchar as usize]
+            [*str.wrapping_offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_uchar as usize]
             as ::core::ffi::c_uint,
     );
 }

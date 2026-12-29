@@ -1279,7 +1279,7 @@ unsafe fn zend_ptr_stack_pop(
     mut stack: *mut zend_ptr_stack,
 ) -> *mut ::core::ffi::c_void {
     (*stack).top -= 1;
-    (*stack).top_element = (*stack).top_element.offset(-1);
+    (*stack).top_element = (*stack).top_element.wrapping_offset(-1);
     return *(*stack).top_element;
 }
 use php_zend_helpers::zend_string_falloc;

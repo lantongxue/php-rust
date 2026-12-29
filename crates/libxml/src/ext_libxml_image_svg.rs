@@ -411,7 +411,7 @@ unsafe fn php_libxml_parse_dimension(
     {
         return false_0 != 0;
     }
-    input = input.offset(1);
+    input = input.wrapping_offset(1);
     while *input != 0 {
         if !(*input as ::core::ffi::c_int >= '0' as i32
             && *input as ::core::ffi::c_int <= '9' as i32)
@@ -425,7 +425,7 @@ unsafe fn php_libxml_parse_dimension(
             }
             return false_0 != 0;
         } else {
-            input = input.offset(1);
+            input = input.wrapping_offset(1);
         }
     }
     *unit_position = input;
@@ -437,7 +437,7 @@ unsafe fn php_libxml_parse_dimension(
         {
             return false_0 != 0;
         }
-        input = input.offset(1);
+        input = input.wrapping_offset(1);
     }
     return true_0 != 0;
 }

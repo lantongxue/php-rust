@@ -5371,7 +5371,7 @@ unsafe fn php_check_dots(
 ) -> bool {
     n = n.wrapping_sub(1);
     while n != SIZE_MAX as size_t {
-        if *element.offset(n as isize) as ::core::ffi::c_int != '.' as i32 {
+        if *element.wrapping_offset(n as isize) as ::core::ffi::c_int != '.' as i32 {
             return true;
         }
         n = n.wrapping_sub(1);

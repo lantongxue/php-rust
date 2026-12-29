@@ -442,10 +442,10 @@ unsafe fn lexbor_sbst_entry_static_find(
         if (*root).key as ::core::ffi::c_int == key as ::core::ffi::c_int {
             return root
         } else if key as ::core::ffi::c_int > (*root).key as ::core::ffi::c_int {
-            root = strt.offset((*root).right as isize)
+            root = strt.wrapping_offset((*root).right as isize)
                 as *const lexbor_sbst_entry_static_t;
         } else {
-            root = strt.offset((*root).left as isize)
+            root = strt.wrapping_offset((*root).left as isize)
                 as *const lexbor_sbst_entry_static_t;
         }
     }
@@ -81744,12 +81744,8 @@ unsafe extern "C" fn lxb_html_tokenizer_state_char_ref_named(
             current_block = 13586036798005543211;
             break;
         }
-        entry = lexbor_sbst_entry_static_find(
-            &raw const lxb_html_tokenizer_res_entities_sbst
-                as *const lexbor_sbst_entry_static_t,
-            entry,
-            *data,
-        );
+        entry = lexbor_sbst_entry_static_find(&raw const lxb_html_tokenizer_res_entities_sbst
+                as *const lexbor_sbst_entry_static_t, entry, *data);
         if php_zend_type_core::ptr_is_absent(entry.is_null()) {
             if lxb_html_tokenizer_temp_append(
                 tkz,
@@ -82128,10 +82124,7 @@ unsafe fn lxb_html_tokenizer_state_char_ref_numeric_end(
         }
         start = start
             .offset(
-                lxb_html_tokenizer_state_to_ascii_utf_8(
-                    (*tkz).entity_number as size_t,
-                    start,
-                ) as isize,
+                lxb_html_tokenizer_state_to_ascii_utf_8((*tkz).entity_number as size_t, start) as isize,
             );
         (*tkz).pos = start;
         return data;
@@ -82152,36 +82145,36 @@ unsafe fn lxb_html_tokenizer_state_to_ascii_utf_8(
     mut data: *mut lxb_char_t,
 ) -> size_t {
     if codepoint <= 0x7f as size_t {
-        *data.offset(0 as ::core::ffi::c_int as isize) = codepoint as ::core::ffi::c_char
+        *data.wrapping_offset(0 as ::core::ffi::c_int as isize) = codepoint as ::core::ffi::c_char
             as lxb_char_t;
         return 1 as size_t;
     } else if codepoint <= 0x7ff as size_t {
-        *data.offset(0 as ::core::ffi::c_int as isize) = (0xc0 as size_t
+        *data.wrapping_offset(0 as ::core::ffi::c_int as isize) = (0xc0 as size_t
             | codepoint >> 6 as ::core::ffi::c_int) as ::core::ffi::c_char as lxb_char_t;
-        *data.offset(1 as ::core::ffi::c_int as isize) = (0x80 as size_t
+        *data.wrapping_offset(1 as ::core::ffi::c_int as isize) = (0x80 as size_t
             | codepoint & 0x3f as size_t) as ::core::ffi::c_char as lxb_char_t;
         return 2 as size_t;
     } else if codepoint <= 0xffff as size_t {
-        *data.offset(0 as ::core::ffi::c_int as isize) = (0xe0 as size_t
+        *data.wrapping_offset(0 as ::core::ffi::c_int as isize) = (0xe0 as size_t
             | codepoint >> 12 as ::core::ffi::c_int) as ::core::ffi::c_char
             as lxb_char_t;
-        *data.offset(1 as ::core::ffi::c_int as isize) = (0x80 as size_t
+        *data.wrapping_offset(1 as ::core::ffi::c_int as isize) = (0x80 as size_t
             | codepoint >> 6 as ::core::ffi::c_int & 0x3f as size_t)
             as ::core::ffi::c_char as lxb_char_t;
-        *data.offset(2 as ::core::ffi::c_int as isize) = (0x80 as size_t
+        *data.wrapping_offset(2 as ::core::ffi::c_int as isize) = (0x80 as size_t
             | codepoint & 0x3f as size_t) as ::core::ffi::c_char as lxb_char_t;
         return 3 as size_t;
     } else if codepoint <= 0x1fffff as ::core::ffi::c_int as size_t {
-        *data.offset(0 as ::core::ffi::c_int as isize) = (0xf0 as size_t
+        *data.wrapping_offset(0 as ::core::ffi::c_int as isize) = (0xf0 as size_t
             | codepoint >> 18 as ::core::ffi::c_int) as ::core::ffi::c_char
             as lxb_char_t;
-        *data.offset(1 as ::core::ffi::c_int as isize) = (0x80 as size_t
+        *data.wrapping_offset(1 as ::core::ffi::c_int as isize) = (0x80 as size_t
             | codepoint >> 12 as ::core::ffi::c_int & 0x3f as size_t)
             as ::core::ffi::c_char as lxb_char_t;
-        *data.offset(2 as ::core::ffi::c_int as isize) = (0x80 as size_t
+        *data.wrapping_offset(2 as ::core::ffi::c_int as isize) = (0x80 as size_t
             | codepoint >> 6 as ::core::ffi::c_int & 0x3f as size_t)
             as ::core::ffi::c_char as lxb_char_t;
-        *data.offset(3 as ::core::ffi::c_int as isize) = (0x80 as size_t
+        *data.wrapping_offset(3 as ::core::ffi::c_int as isize) = (0x80 as size_t
             | codepoint & 0x3f as size_t) as ::core::ffi::c_char as lxb_char_t;
         return 4 as size_t;
     }

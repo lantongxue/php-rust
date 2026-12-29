@@ -9881,7 +9881,7 @@ unsafe fn valid_environment_name(
         {
             return 0 as ::core::ffi::c_int;
         }
-        s = s.offset(1);
+        s = s.wrapping_offset(1);
     }
     return 1 as ::core::ffi::c_int;
 }

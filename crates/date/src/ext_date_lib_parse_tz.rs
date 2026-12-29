@@ -176,7 +176,7 @@ unsafe fn read_tzif_preamble(
     mut tz: *mut timelib_tzinfo,
 ) -> ::core::ffi::c_int {
     let mut version: uint32_t = 0;
-    match *(*tzf).offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
+    match *(*tzf).wrapping_offset(4 as ::core::ffi::c_int as isize) as ::core::ffi::c_int {
         0 => {
             version = 0 as uint32_t;
         }
@@ -191,7 +191,7 @@ unsafe fn read_tzif_preamble(
         }
         _ => return -(1 as ::core::ffi::c_int),
     }
-    *tzf = (*tzf).offset(5 as ::core::ffi::c_int as isize);
+    *tzf = (*tzf).wrapping_offset(5 as ::core::ffi::c_int as isize);
     (*tz).bc = 0 as ::core::ffi::c_uchar;
     (*tz).location.country_code[0 as ::core::ffi::c_int as usize] =
         '?' as i32 as ::core::ffi::c_char;
@@ -199,7 +199,7 @@ unsafe fn read_tzif_preamble(
         '?' as i32 as ::core::ffi::c_char;
     (*tz).location.country_code[2 as ::core::ffi::c_int as usize] =
         '\0' as i32 as ::core::ffi::c_char;
-    *tzf = (*tzf).offset(15 as ::core::ffi::c_int as isize);
+    *tzf = (*tzf).wrapping_offset(15 as ::core::ffi::c_int as isize);
     return version as ::core::ffi::c_int;
 }
 unsafe fn read_preamble(
@@ -775,16 +775,16 @@ unsafe fn read_64bit_transitions(
     (*tz).trans_idx = cbuffer;
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn skip_32bit_transitions(
-    mut tzf: *mut *const ::core::ffi::c_uchar,
-    mut tz: *mut timelib_tzinfo,
+fn skip_32bit_transitions(
+    tzf: &mut *const ::core::ffi::c_uchar,
+    tz: &mut timelib_tzinfo,
 ) {
     if php_zend_type_core::value_is_nonzero((*tz)._bit32.timecnt) {
-        *tzf = (*tzf).offset(
+        *tzf = (*tzf).wrapping_offset(
             (::core::mem::size_of::<int32_t>() as usize).wrapping_mul((*tz)._bit32.timecnt as usize)
                 as isize,
         );
-        *tzf = (*tzf).offset(
+        *tzf = (*tzf).wrapping_offset(
             (::core::mem::size_of::<::core::ffi::c_uchar>() as usize)
                 .wrapping_mul((*tz)._bit32.timecnt as usize) as isize,
         );
@@ -2190,34 +2190,34 @@ unsafe fn read_64bit_types(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe fn skip_32bit_types(
-    mut tzf: *mut *const ::core::ffi::c_uchar,
-    mut tz: *mut timelib_tzinfo,
+fn skip_32bit_types(
+    tzf: &mut *const ::core::ffi::c_uchar,
+    tz: &mut timelib_tzinfo,
 ) {
-    *tzf = (*tzf).offset(
+    *tzf = (*tzf).wrapping_offset(
         (::core::mem::size_of::<::core::ffi::c_uchar>() as usize)
             .wrapping_mul(6 as usize)
             .wrapping_mul((*tz)._bit32.typecnt as usize) as isize,
     );
-    *tzf = (*tzf).offset(
+    *tzf = (*tzf).wrapping_offset(
         (::core::mem::size_of::<::core::ffi::c_char>() as usize)
             .wrapping_mul((*tz)._bit32.charcnt as usize) as isize,
     );
     if php_zend_type_core::value_is_nonzero((*tz)._bit32.leapcnt) {
-        *tzf = (*tzf).offset(
+        *tzf = (*tzf).wrapping_offset(
             (::core::mem::size_of::<int32_t>() as usize)
                 .wrapping_mul((*tz)._bit32.leapcnt as usize)
                 .wrapping_mul(2 as usize) as isize,
         );
     }
     if php_zend_type_core::value_is_nonzero((*tz)._bit32.ttisstdcnt) {
-        *tzf = (*tzf).offset(
+        *tzf = (*tzf).wrapping_offset(
             (::core::mem::size_of::<::core::ffi::c_uchar>() as usize)
                 .wrapping_mul((*tz)._bit32.ttisstdcnt as usize) as isize,
         );
     }
     if php_zend_type_core::value_is_nonzero((*tz)._bit32.ttisgmtcnt) {
-        *tzf = (*tzf).offset(
+        *tzf = (*tzf).wrapping_offset(
             (::core::mem::size_of::<::core::ffi::c_uchar>() as usize)
                 .wrapping_mul((*tz)._bit32.ttisgmtcnt as usize) as isize,
         );
@@ -2854,8 +2854,8 @@ pub unsafe extern "C" fn timelib_parse_tzfile(
             return ::core::ptr::null_mut::<timelib_tzinfo>();
         }
         read_32bit_header(&raw mut tzf, tmp);
-        skip_32bit_transitions(&raw mut tzf, tmp);
-        skip_32bit_types(&raw mut tzf, tmp);
+        skip_32bit_transitions(&mut tzf, &mut *(tmp));
+        skip_32bit_types(&mut tzf, &mut *(tmp));
         if skip_64bit_preamble(&raw mut tzf, tmp) == 0 {
             *error_code = TIMELIB_ERROR_CORRUPT_NO_64BIT_PREAMBLE;
             timelib_tzinfo_dtor(tmp);

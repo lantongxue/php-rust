@@ -1123,7 +1123,7 @@ unsafe fn php_firebird_get_token(
     let mut ret: FbTokenType = ttNone;
     let mut p: *const ::core::ffi::c_char = *begin;
     let fresh6 = p;
-    p = p.offset(1);
+    p = p.wrapping_offset(1);
     let mut c: ::core::ffi::c_char = *fresh6;
     match c as ::core::ffi::c_int {
         58 | 63 => {
@@ -1132,7 +1132,7 @@ unsafe fn php_firebird_get_token(
         39 | 34 => {
             while p < end {
                 let fresh7 = p;
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
                 if !(*fresh7 as ::core::ffi::c_int == c as ::core::ffi::c_int) {
                     continue;
                 }
@@ -1143,16 +1143,16 @@ unsafe fn php_firebird_get_token(
         47 => {
             if p < end && *p as ::core::ffi::c_int == '*' as i32 {
                 ret = ttBrokenComment;
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
                 while p < end {
                     let fresh8 = p;
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                     if !(*fresh8 as ::core::ffi::c_int == '*' as i32 && p < end
                         && *p as ::core::ffi::c_int == '/' as i32)
                     {
                         continue;
                     }
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                     ret = ttComment;
                     break;
                 }
@@ -1163,14 +1163,14 @@ unsafe fn php_firebird_get_token(
         45 => {
             if p < end && *p as ::core::ffi::c_int == '-' as i32 {
                 loop {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                     if !(p < end) {
                         break;
                     }
                     if *p as ::core::ffi::c_int == '\r' as i32 {
-                        p = p.offset(1);
+                        p = p.wrapping_offset(1);
                         if p < end && *p as ::core::ffi::c_int == '\n' as i32 {
-                            p = p.offset(1);
+                            p = p.wrapping_offset(1);
                         }
                         break;
                     } else if *p as ::core::ffi::c_int == '\n' as i32 {
@@ -1188,7 +1188,7 @@ unsafe fn php_firebird_get_token(
                 while p < end
                     && php_zend_type_core::flags_any_set(php_firebird_classes(*p) as ::core::ffi::c_int, CHR_DIGIT as ::core::ffi::c_int)
                 {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                 }
                 ret = ttOther;
             } else if php_zend_type_core::flags_any_set(php_firebird_classes(c) as ::core::ffi::c_int, CHR_IDENT as ::core::ffi::c_int)
@@ -1196,7 +1196,7 @@ unsafe fn php_firebird_get_token(
                 while p < end
                     && php_zend_type_core::flags_any_set(php_firebird_classes(*p) as ::core::ffi::c_int, CHR_IDENT as ::core::ffi::c_int)
                 {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                 }
                 ret = ttIdent;
             } else if php_zend_type_core::flags_any_set(php_firebird_classes(c) as ::core::ffi::c_int, CHR_WHITE as ::core::ffi::c_int)
@@ -1204,7 +1204,7 @@ unsafe fn php_firebird_get_token(
                 while p < end
                     && php_zend_type_core::flags_any_set(php_firebird_classes(*p) as ::core::ffi::c_int, CHR_WHITE as ::core::ffi::c_int)
                 {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                 }
                 ret = ttWhite;
             } else {
@@ -1220,7 +1220,7 @@ unsafe fn php_firebird_get_token(
                     && *p as ::core::ffi::c_int != '\'' as i32
                     && *p as ::core::ffi::c_int != '"' as i32
                 {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                 }
                 ret = ttOther;
             }

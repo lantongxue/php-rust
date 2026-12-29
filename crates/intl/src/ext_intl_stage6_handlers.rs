@@ -46,18 +46,18 @@ const RB_OBJECT_SIZE: usize = 88;
 pub static mut ResourceBundle_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut RB_HANDLERS: zend_object_handlers = handlers_box();
 
-unsafe fn rb_from_zo(zo: *mut ::core::ffi::c_void) -> *mut resourcebundle_layout {
-    (zo as *mut u8).sub(RB_ZO_OFFSET) as *mut resourcebundle_layout
+fn rb_from_zo(zo: &mut ::core::ffi::c_void) -> *mut resourcebundle_layout {
+    ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(RB_ZO_OFFSET) as *mut resourcebundle_layout
 }
 unsafe fn rb_fetch(object: *mut zval) -> *mut resourcebundle_layout {
-    rb_from_zo(obj_of_zval(object))
+    rb_from_zo(&mut *(obj_of_zval(object)))
 }
 fn rb_err(rb: &mut resourcebundle_layout) -> *mut intl_error_layout {
     &raw mut (*rb).err
 }
 
 unsafe extern "C" fn rb_free_obj(object: *mut ::core::ffi::c_void) {
-    let rb = rb_from_zo(object);
+    let rb = rb_from_zo(&mut *(object));
     intl_error_reset(rb_err(&mut *(rb)) as *mut intl_error);
     if php_zend_type_core::ptr_is_present((*rb).me.is_null()) {
         ures_close((*rb).me);
@@ -292,7 +292,7 @@ unsafe fn rb_array_fetch(
     fallback: bool,
     offset_arg_num: u32,
 ) -> *mut zval {
-    let rb = rb_from_zo(object);
+    let rb = rb_from_zo(&mut *(object));
     intl_error_reset(::core::ptr::null_mut());
     intl_error_reset(rb_err(&mut *(rb)) as *mut intl_error);
     let mut index: i32 = 0;
@@ -427,7 +427,7 @@ unsafe extern "C" fn rb_count_elements(
     object: *mut ::core::ffi::c_void,
     count: *mut i64,
 ) -> i32 {
-    let rb = rb_from_zo(object);
+    let rb = rb_from_zo(&mut *(object));
     if php_zend_type_core::ptr_is_absent((*rb).me.is_null()) {
         intl_errors_set(
             rb_err(&mut *(rb)),
@@ -1075,8 +1075,8 @@ const SPOOF_OBJECT_SIZE: usize = 88;
 pub static mut Spoofchecker_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut SPOOF_HANDLERS: zend_object_handlers = handlers_box();
 
-unsafe fn spoof_from_zo(zo: *mut ::core::ffi::c_void) -> *mut spoof_layout {
-    (zo as *mut u8).sub(SPOOF_ZO_OFFSET) as *mut spoof_layout
+fn spoof_from_zo(zo: &mut ::core::ffi::c_void) -> *mut spoof_layout {
+    ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(SPOOF_ZO_OFFSET) as *mut spoof_layout
 }
 fn spoof_err(co: &mut spoof_layout) -> *mut intl_error_layout {
     &raw mut (*co).err
@@ -1085,7 +1085,7 @@ fn spoof_err(co: &mut spoof_layout) -> *mut intl_error_layout {
 unsafe fn spoof_fetch_constructed(
     execute_data: *mut zend_execute_data,
 ) -> *mut spoof_layout {
-    let co = spoof_from_zo(obj_of_zval(this_ptr(execute_data)));
+    let co = spoof_from_zo(&mut *(obj_of_zval(this_ptr(execute_data))));
     intl_error_reset(spoof_err(&mut *(co)) as *mut intl_error);
     if php_zend_type_core::ptr_is_absent((*co).uspoof.is_null()) {
         zend_throw_error(
@@ -1108,7 +1108,7 @@ unsafe fn spoof_destroy(co: *mut spoof_layout) {
     intl_error_reset(spoof_err(&mut *(co)) as *mut intl_error);
 }
 unsafe extern "C" fn spoof_free_obj(object: *mut ::core::ffi::c_void) {
-    let co = spoof_from_zo(object);
+    let co = spoof_from_zo(&mut *(object));
     zend_object_std_dtor(object);
     spoof_destroy(co);
 }
@@ -1127,9 +1127,9 @@ unsafe extern "C" fn spoof_create_object(
 unsafe extern "C" fn spoof_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    let orig = spoof_from_zo(object);
+    let orig = spoof_from_zo(&mut *(object));
     let new_obj = spoof_create_object(ce_of_object(object));
-    let new = spoof_from_zo(new_obj);
+    let new = spoof_from_zo(&mut *(new_obj));
     zend_objects_clone_members(new_obj, object);
     if php_zend_type_core::ptr_is_present((*orig).uspoof.is_null()) {
         let mut error: UErrorCode = U_ZERO_ERROR;
@@ -1187,7 +1187,7 @@ pub unsafe extern "C" fn zim_Spoofchecker___construct(
     {
         return;
     }
-    let co = spoof_from_zo(obj_of_zval(this_ptr(execute_data)));
+    let co = spoof_from_zo(&mut *(obj_of_zval(this_ptr(execute_data))));
     intl_error_reset(spoof_err(&mut *(co)) as *mut intl_error);
     if php_zend_type_core::ptr_is_present((*co).uspoof.is_null()) {
         zend_throw_error(

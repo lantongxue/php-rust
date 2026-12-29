@@ -427,7 +427,7 @@ unsafe fn lxb_css_syntax_state_valid_escape(
     mut end: *const lxb_char_t,
 ) -> bool {
     if *data as ::core::ffi::c_int == 0x5c as ::core::ffi::c_int {
-        data = data.offset(1 as ::core::ffi::c_int as isize);
+        data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
         if data >= end
             || *data as ::core::ffi::c_int != 0xa as ::core::ffi::c_int
                 && *data as ::core::ffi::c_int != 0xc as ::core::ffi::c_int
@@ -782,10 +782,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_comment(
             _ => {
                 if *data as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
                     let mut _bad: *const lxb_char_t = data;
-                    let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(
-                        &raw mut data,
-                        end,
-                    );
+                    let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                     if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
                         if _bad.offset_from(begin) as ::core::ffi::c_long
                             > 0 as ::core::ffi::c_long
@@ -1051,10 +1048,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
                                 data = lxb_css_syntax_state_escaped(tkz, data, end);
                                 begin = data;
                             } else {
-                                cp = lxb_css_syntax_state_decode_utf_8_up_80(
-                                    &raw mut data,
-                                    end,
-                                );
+                                cp = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                                 if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
                                     if php_zend_type_core::value_is_positive(lxb_css_syntax_replacement_length) {
                                         let mut status_4: lxb_status_t = lxb_css_syntax_string_append(
@@ -1101,10 +1095,7 @@ pub unsafe extern "C" fn lxb_css_syntax_state_string(
                 }
                 if *data as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
                     let mut _bad: *const lxb_char_t = data;
-                    let mut cp_0: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(
-                        &raw mut data,
-                        end,
-                    );
+                    let mut cp_0: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                     if cp_0 == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
                         if _bad.offset_from(begin) as ::core::ffi::c_long
                             > 0 as ::core::ffi::c_long
@@ -1858,10 +1849,7 @@ unsafe fn lxb_css_syntax_state_consume_ident(
             data = data.offset(1 as ::core::ffi::c_int as isize);
         } else {
             let mut _bad: *const lxb_char_t = data;
-            let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(
-                &raw mut data,
-                end,
-            );
+            let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
             if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
                 if _bad.offset_from(begin) as ::core::ffi::c_long
                     > 0 as ::core::ffi::c_long
@@ -1921,7 +1909,7 @@ unsafe fn lxb_css_syntax_state_consume_unicode_range(
     let mut range_start: lxb_codepoint_t = 0;
     let mut range_end: lxb_codepoint_t = 0;
     (*token).type_0 = LXB_CSS_SYNTAX_TOKEN_UNICODE_RANGE;
-    data = data.offset(2 as ::core::ffi::c_int as isize);
+    data = data.wrapping_offset(2 as ::core::ffi::c_int as isize);
     mq = true_0 != 0;
     loop {
         cp = 0 as lxb_codepoint_t;
@@ -1937,7 +1925,7 @@ unsafe fn lxb_css_syntax_state_consume_unicode_range(
                     loop {
                         question = question.wrapping_add(1 as ::core::ffi::c_uint);
                         count = count.wrapping_sub(1 as ::core::ffi::c_uint);
-                        data = data.offset(1 as ::core::ffi::c_int as isize);
+                        data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
                         if !(data < end
                             && *data as ::core::ffi::c_int == 0x3f as ::core::ffi::c_int
                             && count > 0 as ::core::ffi::c_uint)
@@ -1960,7 +1948,7 @@ unsafe fn lxb_css_syntax_state_consume_unicode_range(
                 cp <<= 4 as ::core::ffi::c_int;
                 cp |= lexbor_str_res_map_hex[*data as usize] as lxb_codepoint_t;
                 count = count.wrapping_sub(1 as ::core::ffi::c_uint);
-                data = data.offset(1 as ::core::ffi::c_int as isize);
+                data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
             }
         }
         if !mq {
@@ -1968,16 +1956,16 @@ unsafe fn lxb_css_syntax_state_consume_unicode_range(
         }
         mq = false_0 != 0;
         (*(token as *mut lxb_css_syntax_token_unicode_range_t)).start = cp;
-        if data.offset(2 as ::core::ffi::c_int as isize) > end
-            || *data.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        if data.wrapping_offset(2 as ::core::ffi::c_int as isize) > end
+            || *data.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 != 0x2d as ::core::ffi::c_int
-            || lexbor_str_res_map_hex[*data.offset(1 as ::core::ffi::c_int as isize)
+            || lexbor_str_res_map_hex[*data.wrapping_offset(1 as ::core::ffi::c_int as isize)
                 as usize] as ::core::ffi::c_int == LEXBOR_STR_RES_SLIP
         {
             (*(token as *mut lxb_css_syntax_token_unicode_range_t)).end = cp;
             return data;
         }
-        data = data.offset(1 as ::core::ffi::c_int as isize);
+        data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
     }
     (*(token as *mut lxb_css_syntax_token_unicode_range_t)).end = cp;
     return data;
@@ -2255,10 +2243,7 @@ unsafe fn lxb_css_syntax_state_url(
             _ => {
                 if *data as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
                     let mut _bad: *const lxb_char_t = data;
-                    let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(
-                        &raw mut data,
-                        end,
-                    );
+                    let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                     if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
                         if _bad.offset_from(begin) as ::core::ffi::c_long
                             > 0 as ::core::ffi::c_long
@@ -2380,10 +2365,7 @@ unsafe fn lxb_css_syntax_state_bad_url(
             }
             if *data as ::core::ffi::c_int >= 0x80 as ::core::ffi::c_int {
                 let mut _bad: *const lxb_char_t = data;
-                let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(
-                    &raw mut data,
-                    end,
-                );
+                let mut cp: lxb_codepoint_t = lxb_css_syntax_state_decode_utf_8_up_80(&raw mut data, end);
                 if cp == LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t {
                     if _bad.offset_from(begin) as ::core::ffi::c_long
                         > 0 as ::core::ffi::c_long
@@ -2518,7 +2500,7 @@ unsafe fn lxb_css_syntax_state_start_number(
 ) -> bool {
     match *data as ::core::ffi::c_int {
         43 | 45 => {
-            data = data.offset(1 as ::core::ffi::c_int as isize);
+            data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
             if data >= end {
                 return false_0 != 0;
             }
@@ -2536,7 +2518,7 @@ unsafe fn lxb_css_syntax_state_start_number(
         return true_0 != 0;
     }
     if *data as ::core::ffi::c_int == 0x2e as ::core::ffi::c_int {
-        data = data.offset(1 as ::core::ffi::c_int as isize);
+        data = data.wrapping_offset(1 as ::core::ffi::c_int as isize);
         if data >= end || (*data as ::core::ffi::c_int) < 0x30 as ::core::ffi::c_int
             || *data as ::core::ffi::c_int > 0x39 as ::core::ffi::c_int
         {
@@ -2590,7 +2572,7 @@ unsafe fn lxb_css_syntax_state_decode_utf_8_up_80(
     let mut cp: lxb_codepoint_t = 0;
     p = *data;
     let fresh1 = p;
-    p = p.offset(1);
+    p = p.wrapping_offset(1);
     ch = *fresh1;
     if ch as ::core::ffi::c_int <= 0xdf as ::core::ffi::c_int {
         if (ch as ::core::ffi::c_int) < 0xc2 as ::core::ffi::c_int {
@@ -2639,7 +2621,7 @@ unsafe fn lxb_css_syntax_state_decode_utf_8_up_80(
             return LXB_CSS_SYNTAX_ERROR_CODEPOINT as lxb_codepoint_t;
         }
         let fresh2 = p;
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
         cp = cp << 6 as ::core::ffi::c_int
             | (*fresh2 as ::core::ffi::c_int & 0x3f as ::core::ffi::c_int)
                 as lxb_codepoint_t;

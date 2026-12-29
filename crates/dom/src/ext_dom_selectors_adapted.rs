@@ -592,8 +592,8 @@ unsafe fn lxb_selectors_str_cmp_loright(
         if *lhs == 0 {
             return true_0 != 0;
         }
-        rhs = rhs.offset(1);
-        lhs = lhs.offset(1);
+        rhs = rhs.wrapping_offset(1);
+        lhs = lhs.wrapping_offset(1);
     };
 }
 #[inline(always)]
@@ -619,10 +619,7 @@ unsafe fn lxb_selectors_adapted_cmp_local_name_id(
     mut id: *const lxb_selectors_adapted_id,
 ) -> bool {
     if php_dom_ns_is_html_and_document_is_html(node) {
-        return lxb_selectors_str_cmp_loright(
-            (*id).name as *const ::core::ffi::c_char,
-            (*node).name as *const ::core::ffi::c_char,
-        )
+        return lxb_selectors_str_cmp_loright((*id).name as *const ::core::ffi::c_char, (*node).name as *const ::core::ffi::c_char)
     } else {
         return strcmp(
             (*node).name as *const ::core::ffi::c_char,
@@ -639,10 +636,7 @@ unsafe fn lxb_selectors_adapted_attr(
     if php_dom_ns_is_html_and_document_is_html(node) {
         let mut cur: *const xmlAttr = (*node).properties;
         while php_zend_type_core::ptr_is_present(cur.is_null()) {
-            if lxb_selectors_str_cmp_loright(
-                name as *const ::core::ffi::c_char,
-                (*cur).name as *const ::core::ffi::c_char,
-            ) {
+            if lxb_selectors_str_cmp_loright(name as *const ::core::ffi::c_char, (*cur).name as *const ::core::ffi::c_char) {
                 attr = cur;
                 break;
             } else {

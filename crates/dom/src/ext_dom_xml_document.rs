@@ -611,14 +611,14 @@ unsafe fn php_is_stream_path(
         || *p as ::core::ffi::c_int == '-' as i32
         || *p as ::core::ffi::c_int == '.' as i32
     {
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     return p != filename
-        && *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == ':' as i32
-        && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32
-        && *p.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *p.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == '/' as i32;
 }
 pub const DOM_DOCUMENT_MALFORMED: xmlDocPtr = -(1 as ::core::ffi::c_int) as xmlDocPtr;

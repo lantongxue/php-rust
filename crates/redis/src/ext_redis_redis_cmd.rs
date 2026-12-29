@@ -682,7 +682,7 @@ unsafe fn print_u64_to_buf(
     mut n: uint64_t,
 ) -> *mut ::core::ffi::c_char {
     loop {
-        buf = buf.offset(-1);
+        buf = buf.wrapping_offset(-1);
         *buf = (n.wrapping_rem(10 as uint64_t) as ::core::ffi::c_char
             as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char;
         n = n.wrapping_div(10 as uint64_t);
@@ -1095,14 +1095,11 @@ pub unsafe extern "C" fn redis_cmd_cat_u64(mut cmd: *mut RedisCmd, mut u64: uint
         ::core::ffi::c_char,
     >();
     let mut len: ::core::ffi::c_int = 0;
-    res = print_u64_to_buf(
-        (&raw mut buf as *mut ::core::ffi::c_char)
+    res = print_u64_to_buf((&raw mut buf as *mut ::core::ffi::c_char)
             .offset(
                 ::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize,
             )
-            .offset(-(1 as ::core::ffi::c_int as isize)),
-        u64,
-    );
+            .offset(-(1 as ::core::ffi::c_int as isize)), u64);
     len = (&raw mut buf as *mut ::core::ffi::c_char)
         .offset(::core::mem::size_of::<[::core::ffi::c_char; 21]>() as usize as isize)
         .offset(-(1 as ::core::ffi::c_int as isize))

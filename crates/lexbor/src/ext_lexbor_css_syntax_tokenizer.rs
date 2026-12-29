@@ -1585,12 +1585,7 @@ pub unsafe extern "C" fn lxb_css_syntax_tokenizer_lookup_important(
                     as ::core::ffi::c_uint
             {
                 if php_zend_type_core::ptr_is_absent((*token).next.is_null()) {
-                    return lxb_css_syntax_tokenizer_lookup_important_end(
-                        tkz,
-                        p,
-                        end,
-                        stop_ch,
-                    );
+                    return lxb_css_syntax_tokenizer_lookup_important_end(tkz, p, end, stop_ch);
                 }
                 token = (*token).next;
             }
@@ -1621,12 +1616,7 @@ unsafe fn lxb_css_syntax_tokenizer_lookup_important_ch(
     {
         return false_0 != 0;
     }
-    return lxb_css_syntax_tokenizer_lookup_important_end(
-        tkz,
-        p.offset(length_0 as isize),
-        end,
-        stop_ch,
-    );
+    return lxb_css_syntax_tokenizer_lookup_important_end(tkz, p.offset(length_0 as isize), end, stop_ch);
 }
 unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
@@ -1638,7 +1628,7 @@ unsafe fn lxb_css_syntax_tokenizer_lookup_important_end(
         match *p as ::core::ffi::c_int {
             59 => return true_0 != 0,
             13 | 12 | 9 | 32 | 10 => {
-                p = p.offset(1 as ::core::ffi::c_int as isize);
+                p = p.wrapping_offset(1 as ::core::ffi::c_int as isize);
             }
             _ => {
                 return php_zend_type_core::value_is_nonzero(stop_ch as ::core::ffi::c_int)

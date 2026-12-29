@@ -1195,7 +1195,7 @@ unsafe fn print_u64_to_buf(
 ) -> *mut ::core::ffi::c_char {
     *buf = '\0' as i32 as ::core::ffi::c_char;
     loop {
-        buf = buf.offset(-1);
+        buf = buf.wrapping_offset(-1);
         *buf = (num.wrapping_rem(10 as uint64_t) as ::core::ffi::c_char
             as ::core::ffi::c_int + '0' as i32) as ::core::ffi::c_char;
         num = num.wrapping_div(10 as uint64_t);
@@ -1263,14 +1263,11 @@ pub unsafe extern "C" fn msgpack_unserialize_uint64(
             0,
             0,
         ];
-        let mut ptr: *mut ::core::ffi::c_char = print_u64_to_buf(
-            (&raw mut buf as *mut ::core::ffi::c_char)
+        let mut ptr: *mut ::core::ffi::c_char = print_u64_to_buf((&raw mut buf as *mut ::core::ffi::c_char)
                 .offset(
                     (::core::mem::size_of::<[::core::ffi::c_char; 32]>() as usize)
                         .wrapping_sub(1 as usize) as isize,
-                ) as *mut ::core::ffi::c_char,
-            data,
-        );
+                ) as *mut ::core::ffi::c_char, data);
         let mut _s: *const ::core::ffi::c_char = ptr;
         let mut __z_1: *mut zval = *obj;
         let mut __s: *mut zend_string = zend_string_init(

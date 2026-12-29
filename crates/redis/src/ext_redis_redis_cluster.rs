@@ -15519,11 +15519,11 @@ unsafe fn gperf_case_memcmp(
 ) -> ::core::ffi::c_int {
     while php_zend_type_core::value_is_positive(n) {
         let fresh0 = s1;
-        s1 = s1.offset(1);
+        s1 = s1.wrapping_offset(1);
         let mut c1: ::core::ffi::c_uchar = gperf_downcase[*fresh0 as ::core::ffi::c_uchar
             as usize];
         let fresh1 = s2;
-        s2 = s2.offset(1);
+        s2 = s2.wrapping_offset(1);
         let mut c2: ::core::ffi::c_uchar = gperf_downcase[*fresh1 as ::core::ffi::c_uchar
             as usize];
         if c1 as ::core::ffi::c_int == c2 as ::core::ffi::c_int {
@@ -15809,7 +15809,7 @@ unsafe fn redis_readonly_hash(
         _ => {
             hval = hval
                 .wrapping_add(
-                    asso_values[*str.offset(4 as ::core::ffi::c_int as isize)
+                    asso_values[*str.wrapping_offset(4 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_uchar as usize] as ::core::ffi::c_uint,
                 );
             current_block_4 = 6720361197091686482;
@@ -15819,7 +15819,7 @@ unsafe fn redis_readonly_hash(
         6720361197091686482 => {
             hval = hval
                 .wrapping_add(
-                    asso_values[*str.offset(1 as ::core::ffi::c_int as isize)
+                    asso_values[*str.wrapping_offset(1 as ::core::ffi::c_int as isize)
                         as ::core::ffi::c_uchar as usize] as ::core::ffi::c_uint,
                 );
         }
@@ -15827,7 +15827,7 @@ unsafe fn redis_readonly_hash(
     }
     hval = hval
         .wrapping_add(
-            asso_values[*str.offset(0 as ::core::ffi::c_int as isize)
+            asso_values[*str.wrapping_offset(0 as ::core::ffi::c_int as isize)
                 as ::core::ffi::c_uchar as usize] as ::core::ffi::c_uint,
         );
     return hval;

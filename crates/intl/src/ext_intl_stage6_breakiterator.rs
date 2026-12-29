@@ -81,11 +81,11 @@ pub static mut CodePointBreakIterator_ce_ptr: *mut zend_class_entry =
 static mut IntlPartsIterator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut BI_HANDLERS: zend_object_handlers = handlers_box();
 
-unsafe fn bio_from_zo(zo: *mut ::core::ffi::c_void) -> *mut breakiter_layout {
-    (zo as *mut u8).sub(BI_ZO_OFFSET) as *mut breakiter_layout
+fn bio_from_zo(zo: &mut ::core::ffi::c_void) -> *mut breakiter_layout {
+    ((zo as *mut ::core::ffi::c_void) as *mut u8).wrapping_sub(BI_ZO_OFFSET) as *mut breakiter_layout
 }
 unsafe fn bio_fetch(object: *mut zval) -> *mut breakiter_layout {
-    bio_from_zo(obj_of_zval(object))
+    bio_from_zo(&mut *(obj_of_zval(object)))
 }
 fn bio_err(bio: &mut breakiter_layout) -> *mut intl_error_layout {
     &raw mut (*bio).err
@@ -120,7 +120,7 @@ unsafe fn state_free(state: *mut BreakState) {
 }
 
 unsafe extern "C" fn bi_free_obj(object: *mut ::core::ffi::c_void) {
-    let bio = bio_from_zo(object);
+    let bio = bio_from_zo(&mut *(object));
     zval_ptr_dtor(&raw mut (*bio).text);
     if php_zend_type_core::ptr_is_present((*bio).biter.is_null()) {
         state_free((*bio).biter);
@@ -185,9 +185,9 @@ unsafe fn state_clone(state: *mut BreakState) -> *mut BreakState {
 unsafe extern "C" fn bi_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
-    let orig = bio_from_zo(object);
+    let orig = bio_from_zo(&mut *(object));
     let ret_val = bi_create_object(ce_of_object(object));
-    let new = bio_from_zo(ret_val);
+    let new = bio_from_zo(&mut *(ret_val));
     zend_objects_clone_members(ret_val, object);
     if php_zend_type_core::ptr_is_present((*orig).biter.is_null()) {
         let cloned = state_clone((*orig).biter);
@@ -302,7 +302,7 @@ unsafe extern "C" fn bi_get_debug_info(
 ) -> *mut zend_array {
     *is_temp = 1;
     let debug_info = zend_new_array(8);
-    let bio = bio_from_zo(object);
+    let bio = bio_from_zo(&mut *(object));
     let mut val = zval {
         value: zend_value { lval: 0 },
         u1: IS_FALSE,

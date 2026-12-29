@@ -3741,9 +3741,7 @@ unsafe fn get_serialization_string_from_zval(
                     );
                     return zend_empty_string as *mut zend_string;
                 } else {
-                    let mut value: *mut zval = zend_enum_fetch_case_value(
-                        (*data).value.obj as *mut zend_object,
-                    );
+                    let mut value: *mut zval = zend_enum_fetch_case_value(&mut *((*data).value.obj as *mut zend_object));
                     return zval_get_string_func(value as *mut zval);
                 }
             }
@@ -3773,9 +3771,7 @@ unsafe fn get_serialization_long_from_zval(mut data: *mut zval) -> zend_long {
                     }
                     return 0 as zend_long;
                 } else {
-                    let mut value: *mut zval = zend_enum_fetch_case_value(
-                        (*data).value.obj as *mut zend_object,
-                    );
+                    let mut value: *mut zval = zend_enum_fetch_case_value(&mut *((*data).value.obj as *mut zend_object));
                     return (*value).value.lval;
                 }
             }
@@ -6557,7 +6553,7 @@ unsafe fn calc_dimension(
         if *str as ::core::ffi::c_int == ',' as i32 {
             i += 1;
         }
-        str = str.offset(1);
+        str = str.wrapping_offset(1);
     }
     return i;
 }
@@ -9195,9 +9191,7 @@ unsafe fn to_xml_datetime_ex(
             (*(*data).value.obj).ce,
             php_date_get_interface_ce(),
         ) {
-            let mut date_obj: *mut php_date_obj = php_date_obj_from_obj(
-                (*data).value.obj as *mut zend_object,
-            );
+            let mut date_obj: *mut php_date_obj = php_date_obj_from_obj(&mut *((*data).value.obj as *mut zend_object));
             let mut formatted_date_string: *mut zend_string = php_format_date_obj(
                 ext_date_format,
                 ext_date_format_len,
@@ -10501,18 +10495,18 @@ pub unsafe extern "C" fn delete_encoder_persistent(mut zv: *mut zval) {
     free(t as *mut ::core::ffi::c_void);
 }
 #[inline]
-unsafe fn php_date_obj_from_obj(
-    mut obj: *mut zend_object,
+fn php_date_obj_from_obj(
+    obj: &mut zend_object,
 ) -> *mut php_date_obj {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut php_date_obj;
+    return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut php_date_obj;
 }
 #[inline(always)]
-unsafe fn zend_enum_fetch_case_value(
-    mut zobj: *mut zend_object,
+fn zend_enum_fetch_case_value(
+    zobj: &mut zend_object,
 ) -> *mut zval {
     return (&raw mut (*zobj).properties_table as *mut zval)
-        .offset(1 as ::core::ffi::c_int as isize) as *mut zval;
+        .wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut zval;
 }
 pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

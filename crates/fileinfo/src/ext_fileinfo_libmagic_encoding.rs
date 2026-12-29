@@ -554,14 +554,14 @@ unsafe fn looks_ascii(
     *ulen = 0 as size_t;
     i = 0 as size_t;
     while i < nbytes {
-        let mut t: ::core::ffi::c_int = text_chars[*buf.offset(i as isize) as usize]
+        let mut t: ::core::ffi::c_int = text_chars[*buf.wrapping_offset(i as isize) as usize]
             as ::core::ffi::c_int;
         if t != 1 as ::core::ffi::c_int {
             return 0 as ::core::ffi::c_int;
         }
         let fresh1 = *ulen;
         *ulen = (*ulen).wrapping_add(1);
-        *ubuf.offset(fresh1 as isize) = *buf.offset(i as isize) as file_unichar_t;
+        *ubuf.wrapping_offset(fresh1 as isize) = *buf.wrapping_offset(i as isize) as file_unichar_t;
         i = i.wrapping_add(1);
     }
     return 1 as ::core::ffi::c_int;
@@ -576,14 +576,14 @@ unsafe fn looks_latin1(
     *ulen = 0 as size_t;
     i = 0 as size_t;
     while i < nbytes {
-        let mut t: ::core::ffi::c_int = text_chars[*buf.offset(i as isize) as usize]
+        let mut t: ::core::ffi::c_int = text_chars[*buf.wrapping_offset(i as isize) as usize]
             as ::core::ffi::c_int;
         if t != 1 as ::core::ffi::c_int && t != 2 as ::core::ffi::c_int {
             return 0 as ::core::ffi::c_int;
         }
         let fresh0 = *ulen;
         *ulen = (*ulen).wrapping_add(1);
-        *ubuf.offset(fresh0 as isize) = *buf.offset(i as isize) as file_unichar_t;
+        *ubuf.wrapping_offset(fresh0 as isize) = *buf.wrapping_offset(i as isize) as file_unichar_t;
         i = i.wrapping_add(1);
     }
     return 1 as ::core::ffi::c_int;
@@ -598,7 +598,7 @@ unsafe fn looks_extended(
     *ulen = 0 as size_t;
     i = 0 as size_t;
     while i < nbytes {
-        let mut t: ::core::ffi::c_int = text_chars[*buf.offset(i as isize) as usize]
+        let mut t: ::core::ffi::c_int = text_chars[*buf.wrapping_offset(i as isize) as usize]
             as ::core::ffi::c_int;
         if t != 1 as ::core::ffi::c_int && t != 2 as ::core::ffi::c_int
             && t != 3 as ::core::ffi::c_int
@@ -607,7 +607,7 @@ unsafe fn looks_extended(
         }
         let fresh2 = *ulen;
         *ulen = (*ulen).wrapping_add(1);
-        *ubuf.offset(fresh2 as isize) = *buf.offset(i as isize) as file_unichar_t;
+        *ubuf.wrapping_offset(fresh2 as isize) = *buf.wrapping_offset(i as isize) as file_unichar_t;
         i = i.wrapping_add(1);
     }
     return 1 as ::core::ffi::c_int;
@@ -1098,15 +1098,15 @@ unsafe fn looks_ucs16(
     if nbytes < 2 as size_t {
         return 0 as ::core::ffi::c_int;
     }
-    if *bf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    if *bf.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == 0xff as ::core::ffi::c_int
-        && *bf.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0xfe as ::core::ffi::c_int
     {
         bigend = 0 as ::core::ffi::c_int;
-    } else if *bf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    } else if *bf.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == 0xfe as ::core::ffi::c_int
-        && *bf.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0xff as ::core::ffi::c_int
     {
         bigend = 1 as ::core::ffi::c_int;
@@ -1119,12 +1119,12 @@ unsafe fn looks_ucs16(
     while i.wrapping_add(1 as size_t) < nbytes {
         let mut uc: uint32_t = 0;
         if php_zend_type_core::value_is_nonzero(bigend) {
-            uc = (*bf.offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t
-                | (*bf.offset(i as isize) as file_unichar_t) << 8 as ::core::ffi::c_int)
+            uc = (*bf.wrapping_offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t
+                | (*bf.wrapping_offset(i as isize) as file_unichar_t) << 8 as ::core::ffi::c_int)
                 as uint32_t;
         } else {
-            uc = (*bf.offset(i as isize) as file_unichar_t
-                | (*bf.offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t)
+            uc = (*bf.wrapping_offset(i as isize) as file_unichar_t
+                | (*bf.wrapping_offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t)
                     << 8 as ::core::ffi::c_int) as uint32_t;
         }
         uc &= 0xffff as uint32_t;
@@ -1154,7 +1154,7 @@ unsafe fn looks_ucs16(
         }
         let fresh3 = *ulen;
         *ulen = (*ulen).wrapping_add(1);
-        *ubf.offset(fresh3 as isize) = uc as file_unichar_t;
+        *ubf.wrapping_offset(fresh3 as isize) = uc as file_unichar_t;
         if uc >= 0xd800 as uint32_t && uc <= 0xdbff as uint32_t {
             hi = uc.wrapping_sub(0xd800 as uint32_t).wrapping_add(1 as uint32_t);
         }
@@ -1176,23 +1176,23 @@ unsafe fn looks_ucs32(
     if nbytes < 4 as size_t {
         return 0 as ::core::ffi::c_int;
     }
-    if *bf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    if *bf.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == 0xff as ::core::ffi::c_int
-        && *bf.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0xfe as ::core::ffi::c_int
-        && *bf.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0 as ::core::ffi::c_int
-        && *bf.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0 as ::core::ffi::c_int
     {
         bigend = 0 as ::core::ffi::c_int;
-    } else if *bf.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+    } else if *bf.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
         == 0 as ::core::ffi::c_int
-        && *bf.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0 as ::core::ffi::c_int
-        && *bf.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0xfe as ::core::ffi::c_int
-        && *bf.offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+        && *bf.wrapping_offset(3 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
             == 0xff as ::core::ffi::c_int
     {
         bigend = 1 as ::core::ffi::c_int;
@@ -1205,33 +1205,33 @@ unsafe fn looks_ucs32(
         if php_zend_type_core::value_is_nonzero(bigend) {
             let fresh4 = *ulen;
             *ulen = (*ulen).wrapping_add(1);
-            *ubf.offset(fresh4 as isize) = *bf
-                .offset(i.wrapping_add(3 as size_t) as isize) as file_unichar_t
-                | (*bf.offset(i.wrapping_add(2 as size_t) as isize) as file_unichar_t)
+            *ubf.wrapping_offset(fresh4 as isize) = *bf
+                .wrapping_offset(i.wrapping_add(3 as size_t) as isize) as file_unichar_t
+                | (*bf.wrapping_offset(i.wrapping_add(2 as size_t) as isize) as file_unichar_t)
                     << 8 as ::core::ffi::c_int
-                | (*bf.offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t)
+                | (*bf.wrapping_offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t)
                     << 16 as ::core::ffi::c_int
-                | (*bf.offset(i as isize) as file_unichar_t) << 24 as ::core::ffi::c_int;
+                | (*bf.wrapping_offset(i as isize) as file_unichar_t) << 24 as ::core::ffi::c_int;
         } else {
             let fresh5 = *ulen;
             *ulen = (*ulen).wrapping_add(1);
-            *ubf.offset(fresh5 as isize) = *bf
-                .offset(i.wrapping_add(0 as size_t) as isize) as file_unichar_t
-                | (*bf.offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t)
+            *ubf.wrapping_offset(fresh5 as isize) = *bf
+                .wrapping_offset(i.wrapping_add(0 as size_t) as isize) as file_unichar_t
+                | (*bf.wrapping_offset(i.wrapping_add(1 as size_t) as isize) as file_unichar_t)
                     << 8 as ::core::ffi::c_int
-                | (*bf.offset(i.wrapping_add(2 as size_t) as isize) as file_unichar_t)
+                | (*bf.wrapping_offset(i.wrapping_add(2 as size_t) as isize) as file_unichar_t)
                     << 16 as ::core::ffi::c_int
-                | (*bf.offset(i.wrapping_add(3 as size_t) as isize) as file_unichar_t)
+                | (*bf.wrapping_offset(i.wrapping_add(3 as size_t) as isize) as file_unichar_t)
                     << 24 as ::core::ffi::c_int;
         }
-        if *ubf.offset((*ulen).wrapping_sub(1 as size_t) as isize)
+        if *ubf.wrapping_offset((*ulen).wrapping_sub(1 as size_t) as isize)
             == 0xfffe as file_unichar_t
         {
             return 0 as ::core::ffi::c_int;
         }
-        if *ubf.offset((*ulen).wrapping_sub(1 as size_t) as isize)
+        if *ubf.wrapping_offset((*ulen).wrapping_sub(1 as size_t) as isize)
             < 128 as file_unichar_t
-            && text_chars[*ubf.offset((*ulen).wrapping_sub(1 as size_t) as isize)
+            && text_chars[*ubf.wrapping_offset((*ulen).wrapping_sub(1 as size_t) as isize)
                 as size_t as usize] as ::core::ffi::c_int != T
         {
             return 0 as ::core::ffi::c_int;
@@ -1506,7 +1506,7 @@ unsafe fn from_ebcdic(
     let mut i: size_t = 0;
     i = 0 as size_t;
     while i < nbytes {
-        *out.offset(i as isize) = ebcdic_to_ascii[*buf.offset(i as isize) as usize];
+        *out.wrapping_offset(i as isize) = ebcdic_to_ascii[*buf.wrapping_offset(i as isize) as usize];
         i = i.wrapping_add(1);
     }
 }
