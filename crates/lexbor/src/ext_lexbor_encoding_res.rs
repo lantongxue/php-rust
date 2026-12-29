@@ -988,11 +988,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_DEFAULT,
             encode: Some(
-                lxb_encoding_encode_default
+                php_zend_helpers::transmute_const(lxb_encoding_encode_default as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_default
+                php_zend_helpers::transmute_const(lxb_encoding_decode_default as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1009,11 +1009,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_AUTO,
             encode: Some(
-                lxb_encoding_encode_auto
+                php_zend_helpers::transmute_const(lxb_encoding_encode_auto as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_auto
+                php_zend_helpers::transmute_const(lxb_encoding_decode_auto as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1029,11 +1029,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_UNDEFINED,
             encode: Some(
-                lxb_encoding_encode_undefined
+                php_zend_helpers::transmute_const(lxb_encoding_encode_undefined as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_undefined
+                php_zend_helpers::transmute_const(lxb_encoding_decode_undefined as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1050,11 +1050,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_BIG5,
             encode: Some(
-                lxb_encoding_encode_big5
+                php_zend_helpers::transmute_const(lxb_encoding_encode_big5 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_big5
+                php_zend_helpers::transmute_const(lxb_encoding_decode_big5 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1070,11 +1070,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_EUC_JP,
             encode: Some(
-                lxb_encoding_encode_euc_jp
+                php_zend_helpers::transmute_const(lxb_encoding_encode_euc_jp as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_euc_jp
+                php_zend_helpers::transmute_const(lxb_encoding_decode_euc_jp as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1091,11 +1091,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_EUC_KR,
             encode: Some(
-                lxb_encoding_encode_euc_kr
+                php_zend_helpers::transmute_const(lxb_encoding_encode_euc_kr as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_euc_kr
+                php_zend_helpers::transmute_const(lxb_encoding_decode_euc_kr as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1112,11 +1112,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_GBK,
             encode: Some(
-                lxb_encoding_encode_gbk
+                php_zend_helpers::transmute_const(lxb_encoding_encode_gbk as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_gbk
+                php_zend_helpers::transmute_const(lxb_encoding_decode_gbk as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1132,11 +1132,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_IBM866,
             encode: Some(
-                lxb_encoding_encode_ibm866
+                php_zend_helpers::transmute_const(lxb_encoding_encode_ibm866 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_ibm866
+                php_zend_helpers::transmute_const(lxb_encoding_decode_ibm866 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1153,11 +1153,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_2022_JP,
             encode: Some(
-                lxb_encoding_encode_iso_2022_jp
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_2022_jp as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_2022_jp
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_2022_jp as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1174,11 +1174,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_10,
             encode: Some(
-                lxb_encoding_encode_iso_8859_10
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_10 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_10
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_10 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1195,11 +1195,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_13,
             encode: Some(
-                lxb_encoding_encode_iso_8859_13
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_13 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_13
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_13 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1216,11 +1216,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_14,
             encode: Some(
-                lxb_encoding_encode_iso_8859_14
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_14 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_14
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_14 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1237,11 +1237,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_15,
             encode: Some(
-                lxb_encoding_encode_iso_8859_15
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_15 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_15
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_15 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1258,11 +1258,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_16,
             encode: Some(
-                lxb_encoding_encode_iso_8859_16
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_16 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_16
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_16 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1279,11 +1279,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_2,
             encode: Some(
-                lxb_encoding_encode_iso_8859_2
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_2 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_2
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_2 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1300,11 +1300,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_3,
             encode: Some(
-                lxb_encoding_encode_iso_8859_3
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_3 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_3
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_3 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1321,11 +1321,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_4,
             encode: Some(
-                lxb_encoding_encode_iso_8859_4
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_4 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_4
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_4 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1342,11 +1342,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_5,
             encode: Some(
-                lxb_encoding_encode_iso_8859_5
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_5 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_5
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_5 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1363,11 +1363,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_6,
             encode: Some(
-                lxb_encoding_encode_iso_8859_6
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_6 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_6
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_6 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1384,11 +1384,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_7,
             encode: Some(
-                lxb_encoding_encode_iso_8859_7
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_7 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_7
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_7 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1405,11 +1405,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_8,
             encode: Some(
-                lxb_encoding_encode_iso_8859_8
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_8 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_8
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_8 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1426,11 +1426,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_ISO_8859_8_I,
             encode: Some(
-                lxb_encoding_encode_iso_8859_8_i
+                php_zend_helpers::transmute_const(lxb_encoding_encode_iso_8859_8_i as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_iso_8859_8_i
+                php_zend_helpers::transmute_const(lxb_encoding_decode_iso_8859_8_i as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1447,11 +1447,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_KOI8_R,
             encode: Some(
-                lxb_encoding_encode_koi8_r
+                php_zend_helpers::transmute_const(lxb_encoding_encode_koi8_r as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_koi8_r
+                php_zend_helpers::transmute_const(lxb_encoding_decode_koi8_r as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1468,11 +1468,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_KOI8_U,
             encode: Some(
-                lxb_encoding_encode_koi8_u
+                php_zend_helpers::transmute_const(lxb_encoding_encode_koi8_u as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_koi8_u
+                php_zend_helpers::transmute_const(lxb_encoding_decode_koi8_u as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1489,11 +1489,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_SHIFT_JIS,
             encode: Some(
-                lxb_encoding_encode_shift_jis
+                php_zend_helpers::transmute_const(lxb_encoding_encode_shift_jis as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_shift_jis
+                php_zend_helpers::transmute_const(lxb_encoding_decode_shift_jis as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1510,11 +1510,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_UTF_16BE,
             encode: Some(
-                lxb_encoding_encode_utf_16be
+                php_zend_helpers::transmute_const(lxb_encoding_encode_utf_16be as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_utf_16be
+                php_zend_helpers::transmute_const(lxb_encoding_decode_utf_16be as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1531,11 +1531,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_UTF_16LE,
             encode: Some(
-                lxb_encoding_encode_utf_16le
+                php_zend_helpers::transmute_const(lxb_encoding_encode_utf_16le as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_utf_16le
+                php_zend_helpers::transmute_const(lxb_encoding_decode_utf_16le as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1552,11 +1552,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_UTF_8,
             encode: Some(
-                lxb_encoding_encode_utf_8
+                php_zend_helpers::transmute_const(lxb_encoding_encode_utf_8 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_utf_8
+                php_zend_helpers::transmute_const(lxb_encoding_decode_utf_8 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1573,11 +1573,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_GB18030,
             encode: Some(
-                lxb_encoding_encode_gb18030
+                php_zend_helpers::transmute_const(lxb_encoding_encode_gb18030 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_gb18030
+                php_zend_helpers::transmute_const(lxb_encoding_decode_gb18030 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1594,11 +1594,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_MACINTOSH,
             encode: Some(
-                lxb_encoding_encode_macintosh
+                php_zend_helpers::transmute_const(lxb_encoding_encode_macintosh as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_macintosh
+                php_zend_helpers::transmute_const(lxb_encoding_decode_macintosh as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1615,11 +1615,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_REPLACEMENT,
             encode: Some(
-                lxb_encoding_encode_replacement
+                php_zend_helpers::transmute_const(lxb_encoding_encode_replacement as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_replacement
+                php_zend_helpers::transmute_const(lxb_encoding_decode_replacement as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1636,11 +1636,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1250,
             encode: Some(
-                lxb_encoding_encode_windows_1250
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1250 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1250
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1250 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1657,11 +1657,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1251,
             encode: Some(
-                lxb_encoding_encode_windows_1251
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1251 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1251
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1251 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1678,11 +1678,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1252,
             encode: Some(
-                lxb_encoding_encode_windows_1252
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1252 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1252
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1252 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1699,11 +1699,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1253,
             encode: Some(
-                lxb_encoding_encode_windows_1253
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1253 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1253
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1253 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1720,11 +1720,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1254,
             encode: Some(
-                lxb_encoding_encode_windows_1254
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1254 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1254
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1254 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1741,11 +1741,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1255,
             encode: Some(
-                lxb_encoding_encode_windows_1255
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1255 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1255
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1255 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1762,11 +1762,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1256,
             encode: Some(
-                lxb_encoding_encode_windows_1256
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1256 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1256
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1256 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1783,11 +1783,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1257,
             encode: Some(
-                lxb_encoding_encode_windows_1257
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1257 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1257
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1257 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1804,11 +1804,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_1258,
             encode: Some(
-                lxb_encoding_encode_windows_1258
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_1258 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_1258
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_1258 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1825,11 +1825,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_WINDOWS_874,
             encode: Some(
-                lxb_encoding_encode_windows_874
+                php_zend_helpers::transmute_const(lxb_encoding_encode_windows_874 as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_windows_874
+                php_zend_helpers::transmute_const(lxb_encoding_decode_windows_874 as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1846,11 +1846,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_X_MAC_CYRILLIC,
             encode: Some(
-                lxb_encoding_encode_x_mac_cyrillic
+                php_zend_helpers::transmute_const(lxb_encoding_encode_x_mac_cyrillic as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_x_mac_cyrillic
+                php_zend_helpers::transmute_const(lxb_encoding_decode_x_mac_cyrillic as *const ())
                    ,
             ),
             encode_single: Some(
@@ -1867,11 +1867,11 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         lxb_encoding_data {
             encoding: LXB_ENCODING_X_USER_DEFINED,
             encode: Some(
-                lxb_encoding_encode_x_user_defined
+                php_zend_helpers::transmute_const(lxb_encoding_encode_x_user_defined as *const ())
                    ,
             ),
             decode: Some(
-                lxb_encoding_decode_x_user_defined
+                php_zend_helpers::transmute_const(lxb_encoding_decode_x_user_defined as *const ())
                    ,
             ),
             encode_single: Some(

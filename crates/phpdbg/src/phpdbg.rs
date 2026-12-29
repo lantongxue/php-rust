@@ -2646,7 +2646,7 @@ static mut sapi_phpdbg_module_entry: zend_module_entry = {
     }
 };
 #[inline]
-unsafe extern "C" fn php_sapi_phpdbg_module_startup(
+unsafe fn php_sapi_phpdbg_module_startup(
     mut module: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
     if php_module_startup(module, &raw mut sapi_phpdbg_module_entry)
@@ -2657,26 +2657,26 @@ unsafe extern "C" fn php_sapi_phpdbg_module_startup(
     phpdbg_booted = true;
     return SUCCESS as ::core::ffi::c_int;
 }
-extern "C" fn php_sapi_phpdbg_read_cookies() -> *mut ::core::ffi::c_char {
+fn php_sapi_phpdbg_read_cookies() -> *mut ::core::ffi::c_char {
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-extern "C" fn php_sapi_phpdbg_header_handler(
+fn php_sapi_phpdbg_header_handler(
     mut h: *mut sapi_header_struct,
     mut op: sapi_header_op_enum,
     mut s: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn php_sapi_phpdbg_send_headers(
+fn php_sapi_phpdbg_send_headers(
     mut sapi_headers: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return SAPI_HEADER_SENT_SUCCESSFULLY;
 }
-extern "C" fn php_sapi_phpdbg_send_header(
+fn php_sapi_phpdbg_send_header(
     mut sapi_header: *mut sapi_header_struct,
     mut server_context: *mut ::core::ffi::c_void,
 ) {}
-unsafe extern "C" fn php_sapi_phpdbg_log_message(
+unsafe fn php_sapi_phpdbg_log_message(
     mut message: *const ::core::ffi::c_char,
     mut syslog_type_int: ::core::ffi::c_int,
 ) {
@@ -2736,10 +2736,10 @@ unsafe extern "C" fn php_sapi_phpdbg_log_message(
         fprintf(stdout, b"%s\n\0" as *const u8 as *const ::core::ffi::c_char, message);
     };
 }
-extern "C" fn php_sapi_phpdbg_activate() -> ::core::ffi::c_int {
+fn php_sapi_phpdbg_activate() -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sapi_phpdbg_deactivate() -> ::core::ffi::c_int {
+unsafe fn php_sapi_phpdbg_deactivate() -> ::core::ffi::c_int {
     zend_hash_destroy(&raw mut phpdbg_globals.file_sources);
     zend_hash_destroy(
         (&raw mut phpdbg_globals.bp as *mut HashTable).offset(PHPDBG_BREAK_FILE as isize)
@@ -2793,7 +2793,7 @@ unsafe extern "C" fn php_sapi_phpdbg_deactivate() -> ::core::ffi::c_int {
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
+unsafe fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zval) {
     let mut len: size_t = 0;
     let mut docroot: *mut ::core::ffi::c_char = b"\0" as *const u8
         as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
@@ -2895,7 +2895,7 @@ unsafe extern "C" fn php_sapi_phpdbg_register_vars(mut track_vars_array: *mut zv
     }
 }
 #[inline]
-unsafe extern "C" fn php_sapi_phpdbg_ub_write(
+unsafe fn php_sapi_phpdbg_ub_write(
     mut message: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> size_t {

@@ -244,7 +244,7 @@ pub fn fcgi_ub_write(bytes: &[u8]) -> bool {
 }
 
 /// sapi_fcgi_flush (cgi_main.c:356-366).
-pub unsafe extern "C" fn sapi_fcgi_flush(
+pub unsafe fn sapi_fcgi_flush(
     server_context: *mut c_void,
 ) {
     let request =
@@ -258,7 +258,7 @@ pub unsafe extern "C" fn sapi_fcgi_flush(
 }
 
 /// sapi_fcgi_read_post (cgi_main.c:505-526).
-pub unsafe extern "C" fn sapi_fcgi_read_post(
+pub unsafe fn sapi_fcgi_read_post(
     buffer: *mut c_char,
     count_bytes: usize,
 ) -> usize {
@@ -288,7 +288,7 @@ pub unsafe extern "C" fn sapi_fcgi_read_post(
 
 /// sapi_fcgi_getenv (cgi_main.c:571-596, non-Windows): the
 /// FastCGI params first, then the regular environment.
-pub unsafe extern "C" fn sapi_fcgi_getenv(
+pub unsafe fn sapi_fcgi_getenv(
     name: *const c_char,
     name_len: usize,
 ) -> *mut c_char {
@@ -307,7 +307,7 @@ pub unsafe extern "C" fn sapi_fcgi_getenv(
 }
 
 /// sapi_fcgi_read_cookies (cgi_main.c:648-653).
-pub unsafe extern "C" fn sapi_fcgi_read_cookies() -> *mut c_char {
+pub unsafe fn sapi_fcgi_read_cookies() -> *mut c_char {
     let sg = &raw mut sapi_globals;
     let request =
         (*sg).server_context as *mut crate::main_fastcgi::fcgi_request;
@@ -401,7 +401,7 @@ const SAPI_CGI_MAX_HEADER_LENGTH: usize = 1024;
 /// bug80849 201 + 1014 A's case); the header list then prints
 /// with the first Status: line winning (ignore_status), and a
 /// 304 response drops Content-Type.
-pub unsafe extern "C" fn sapi_cgi_send_headers(
+pub unsafe fn sapi_cgi_send_headers(
     sapi_headers: *mut sapi_headers_struct,
 ) -> c_int {
     let sg = &raw mut sapi_globals;
@@ -546,7 +546,7 @@ pub unsafe extern "C" fn sapi_cgi_send_headers(
 /// sapi_cgi_flush (cgi_main.c:351-356): fflush(stdout); on EOF
 /// the connection counts as aborted. The harness streams script
 /// output to the real stdout already, so this is the C fflush.
-pub unsafe extern "C" fn sapi_cgi_flush(_server_context: *mut c_void) {
+pub unsafe fn sapi_cgi_flush(_server_context: *mut c_void) {
     use std::io::Write;
     let _ = std::io::stdout().flush();
     if libc::fflush(std::ptr::null_mut()) == libc::EOF {
@@ -556,7 +556,7 @@ pub unsafe extern "C" fn sapi_cgi_flush(_server_context: *mut c_void) {
 
 /// sapi_cgi_read_post (cgi_main.c:486-510): read(STDIN) bounded
 /// by the remaining content_length.
-pub unsafe extern "C" fn sapi_cgi_read_post(
+pub unsafe fn sapi_cgi_read_post(
     buffer: *mut c_char,
     count_bytes: usize,
 ) -> usize {
@@ -581,7 +581,7 @@ pub unsafe extern "C" fn sapi_cgi_read_post(
 }
 
 /// sapi_cgi_getenv (cgi_main.c:545-552, non-Windows).
-pub unsafe extern "C" fn sapi_cgi_getenv(
+pub unsafe fn sapi_cgi_getenv(
     name: *const c_char,
     _name_len: usize,
 ) -> *mut c_char {
@@ -606,14 +606,14 @@ unsafe fn sapi_cgi_putenv(
 }
 
 /// sapi_cgi_read_cookies (cgi_main.c:605-608).
-pub unsafe extern "C" fn sapi_cgi_read_cookies() -> *mut c_char {
+pub unsafe fn sapi_cgi_read_cookies() -> *mut c_char {
     libc::getenv(b"HTTP_COOKIE\0".as_ptr() as *const c_char)
 }
 
 /// sapi_cgi_log_message (cgi_main.c:756-780): under FastCGI
 /// with fastcgi.logging, the message goes to the client as an
 /// FCGI_STDERR record; otherwise fprintf(stderr, "%s\n", ...).
-pub unsafe extern "C" fn sapi_cgi_log_message(
+pub unsafe fn sapi_cgi_log_message(
     message: *const c_char,
     _syslog_type: c_int,
 ) {
@@ -778,7 +778,7 @@ pub unsafe fn install_import_env_override() {
 /// sapi_cgi_register_variables (cgi_main.c:649-753): import the
 /// environment, then register PHP_SELF (request_uri + PATH_INFO
 /// under fix_pathinfo, request_uri alone otherwise).
-pub unsafe extern "C" fn sapi_cgi_register_variables(
+pub unsafe fn sapi_cgi_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
     if let Some(import_env) =
@@ -971,7 +971,7 @@ unsafe fn php_cgi_ini_activate_user_config(
 /// sapi_cgi_activate (cgi_main.c:865-940): per-host config,
 /// per-dir config and .user.ini activation. FAILURE (-1) when
 /// path_translated is NULL (sapi_activate ignores the result).
-pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
+pub unsafe fn sapi_cgi_activate() -> c_int {
     let sg = &raw mut sapi_globals;
     if crate::zend_type_core::ptr_is_absent((*sg).request_info.path_translated.is_null()) {
         return -1;
@@ -1065,7 +1065,7 @@ pub unsafe extern "C" fn sapi_cgi_activate() -> c_int {
 /// keep-alive); plain CGI fflushes stdout. The driver calls
 /// this at request end through sapi_deactivate_module, like
 /// C's php_request_shutdown.
-pub unsafe extern "C" fn sapi_cgi_deactivate() -> c_int {
+pub unsafe fn sapi_cgi_deactivate() -> c_int {
     let sg = &raw mut sapi_globals;
     if (*sg).sapi_started {
         if is_fastcgi() {

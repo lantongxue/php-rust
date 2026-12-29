@@ -315,7 +315,7 @@ use php_zend_helpers::zend_string_release;
 pub const XFUNC_EVAL: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 static ZEND_GENERATOR_CURRENTLY_RUNNING: uint8_t = 0x1 as uint8_t;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-pub unsafe extern "C" fn xdebug_trace_textual_init(
+pub unsafe fn xdebug_trace_textual_init(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
@@ -337,7 +337,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_init(
     }
     return tmp_textual_context as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn xdebug_trace_textual_deinit(
+pub unsafe fn xdebug_trace_textual_deinit(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
     let mut context: *mut xdebug_trace_textual_context = ctxt
@@ -347,7 +347,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_deinit(
     (*context).trace_file = ::core::ptr::null_mut::<xdebug_file>();
     free(context as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_trace_textual_write_header(
+pub unsafe fn xdebug_trace_textual_write_header(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
     let mut context: *mut xdebug_trace_textual_context = ctxt
@@ -367,7 +367,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_write_header(
     free(str_time as *mut ::core::ffi::c_void);
     xdebug_file_flush((*context).trace_file);
 }
-pub unsafe extern "C" fn xdebug_trace_textual_write_footer(
+pub unsafe fn xdebug_trace_textual_write_footer(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
     let mut context: *mut xdebug_trace_textual_context = ctxt
@@ -409,7 +409,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_write_footer(
     free(str_time as *mut ::core::ffi::c_void);
     xdebug_file_flush((*context).trace_file);
 }
-pub unsafe extern "C" fn xdebug_trace_textual_get_filename(
+pub unsafe fn xdebug_trace_textual_get_filename(
     mut ctxt: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
     let mut context: *mut xdebug_trace_textual_context = ctxt
@@ -541,7 +541,7 @@ unsafe extern "C" fn add_arguments(
         xdebug_str_addc(line_entry, ')' as i32 as ::core::ffi::c_char);
     }
 }
-pub unsafe extern "C" fn xdebug_trace_textual_function_entry(
+pub unsafe fn xdebug_trace_textual_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {
@@ -656,7 +656,7 @@ unsafe fn xdebug_return_trace_stack_common(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_trace_textual_function_return_value(
+pub unsafe fn xdebug_trace_textual_function_return_value(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
     mut return_value: *mut zval,
@@ -690,7 +690,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_function_return_value(
     xdebug_file_flush((*context).trace_file);
     xdebug_str_destroy(&raw mut str);
 }
-pub unsafe extern "C" fn xdebug_trace_textual_generator_return_value(
+pub unsafe fn xdebug_trace_textual_generator_return_value(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
     mut generator: *mut zend_generator,
@@ -755,7 +755,7 @@ pub unsafe extern "C" fn xdebug_trace_textual_generator_return_value(
     xdebug_file_flush((*context).trace_file);
     xdebug_str_destroy(&raw mut str);
 }
-pub unsafe extern "C" fn xdebug_trace_textual_assignment(
+pub unsafe fn xdebug_trace_textual_assignment(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
     mut full_varname: *mut ::core::ffi::c_char,

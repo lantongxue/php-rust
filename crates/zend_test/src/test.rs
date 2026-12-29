@@ -6396,7 +6396,7 @@ unsafe fn zend_test_publish_track_vars(
     );
     zval_addref_p(zv as *mut zval);
 }
-unsafe extern "C" fn zend_test_read_post(
+unsafe fn zend_test_read_post(
     mut buffer: *mut ::core::ffi::c_char,
     mut count_bytes: size_t,
 ) -> size_t {

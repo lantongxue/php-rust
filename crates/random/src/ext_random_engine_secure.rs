@@ -193,7 +193,7 @@ pub(crate) unsafe extern "C" fn php_random_int_throw(
 ) -> zend_result {
     return php_random_int(min, max, result, true_0 != 0);
 }
-unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     let mut r: zend_ulong = 0 as zend_ulong;
     php_random_bytes_throw(
         &raw mut r as *mut ::core::ffi::c_void,
@@ -204,7 +204,7 @@ unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random
         size: ::core::mem::size_of::<zend_ulong>() as size_t,
     };
 }
-unsafe extern "C" fn range(
+unsafe fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,

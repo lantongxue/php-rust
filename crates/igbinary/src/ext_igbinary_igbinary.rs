@@ -2616,7 +2616,7 @@ pub unsafe fn zif_igbinary_serialize(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     _efree(string as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn ps_srlzr_encode_igbinary() -> *mut zend_string {
+pub unsafe fn ps_srlzr_encode_igbinary() -> *mut zend_string {
     let mut session_vars: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut igsd: igbinary_serialize_data = igbinary_serialize_data {
@@ -2681,7 +2681,7 @@ pub unsafe extern "C" fn ps_srlzr_encode_igbinary() -> *mut zend_string {
     igbinary_serialize_data_deinit(&raw mut igsd);
     return result;
 }
-pub unsafe extern "C" fn ps_srlzr_decode_igbinary(
+pub unsafe fn ps_srlzr_decode_igbinary(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,
 ) -> zend_result {

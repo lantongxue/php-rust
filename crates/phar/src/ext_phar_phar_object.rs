@@ -3509,7 +3509,7 @@ static phar_spl_foreign_handler: php_zend_helpers::SyncStatic<spl_other_handler>
                ,
         ),
         clone: Some(
-            phar_spl_foreign_clone
+            php_zend_helpers::transmute_const(phar_spl_foreign_clone as *const ())
                ,
         ),
     }

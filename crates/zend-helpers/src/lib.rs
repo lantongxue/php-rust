@@ -550,7 +550,7 @@ pub unsafe extern "C" fn zend_string_equal_content(
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_equals(
+pub unsafe fn zend_string_equals(
     s1: *const zend_string,
     s2: *const zend_string,
 ) -> bool {

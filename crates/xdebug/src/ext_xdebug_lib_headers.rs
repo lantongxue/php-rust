@@ -327,7 +327,7 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int = IS_ARRAY
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const SAPI_HEADER_ADD_0: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
-static mut xdebug_orig_header_handler: php_zend_layout::OptExternFn3<*mut sapi_header_struct, sapi_header_op_enum, *mut sapi_headers_struct, ::core::ffi::c_int> = None;
+static mut xdebug_orig_header_handler: php_zend_layout::OptRustFn3<*mut sapi_header_struct, sapi_header_op_enum, *mut sapi_headers_struct, ::core::ffi::c_int> = None;
 unsafe fn xdebug_header_remove_with_prefix(
     mut headers: *mut xdebug_llist,
     mut prefix: *mut ::core::ffi::c_char,
@@ -406,7 +406,7 @@ pub unsafe fn xdebug_lib_zend_startup_overload_sapi_headers() {
     }
     xdebug_orig_header_handler = sapi_module.header_handler;
     sapi_module.header_handler = Some(
-        xdebug_header_handler
+        php_zend_helpers::transmute_const(xdebug_header_handler as *const ())
            ,
     )
        ;

@@ -1281,12 +1281,12 @@ pub unsafe fn apc_iterator_obj_init(
     }
     if list == APC_LIST_ACTIVE as zend_long {
         (*iterator).fetch = Some(
-            apc_iterator_fetch_active
+            php_zend_helpers::transmute_const(apc_iterator_fetch_active as *const ())
                ,
         );
     } else if list == APC_LIST_DELETED as zend_long {
         (*iterator).fetch = Some(
-            apc_iterator_fetch_deleted
+            php_zend_helpers::transmute_const(apc_iterator_fetch_deleted as *const ())
                ,
         );
     } else {

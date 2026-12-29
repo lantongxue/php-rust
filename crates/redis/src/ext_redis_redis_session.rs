@@ -1674,7 +1674,7 @@ unsafe fn lock_release(
         );
     };
 }
-pub unsafe extern "C" fn ps_open_redis(
+pub unsafe fn ps_open_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
@@ -2081,7 +2081,7 @@ pub unsafe extern "C" fn ps_open_redis(
     *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     return FAILURE;
 }
-pub unsafe extern "C" fn ps_close_redis(
+pub unsafe fn ps_close_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
     let mut pool: *mut redis_pool = *mod_data as *mut redis_pool;
@@ -2117,7 +2117,7 @@ unsafe fn redis_session_key(
         (*key).len,
     );
 }
-pub unsafe extern "C" fn ps_create_sid_redis(
+pub unsafe fn ps_create_sid_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
     let mut retries: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
@@ -2171,7 +2171,7 @@ pub unsafe extern "C" fn ps_create_sid_redis(
     );
     return ::core::ptr::null_mut::<zend_string>();
 }
-pub unsafe extern "C" fn ps_validate_sid_redis(
+pub unsafe fn ps_validate_sid_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -2237,7 +2237,7 @@ pub unsafe extern "C" fn ps_validate_sid_redis(
         return FAILURE;
     };
 }
-pub unsafe extern "C" fn ps_update_timestamp_redis(
+pub unsafe fn ps_update_timestamp_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -2339,7 +2339,7 @@ pub unsafe extern "C" fn ps_update_timestamp_redis(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-pub unsafe extern "C" fn ps_read_redis(
+pub unsafe fn ps_read_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
@@ -2478,7 +2478,7 @@ pub unsafe extern "C" fn ps_read_redis(
     _efree(resp as *mut ::core::ffi::c_void);
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_write_redis(
+pub unsafe fn ps_write_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -2575,7 +2575,7 @@ pub unsafe extern "C" fn ps_write_redis(
         return FAILURE;
     };
 }
-pub unsafe extern "C" fn ps_delete_redis(
+pub unsafe fn ps_delete_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -2647,7 +2647,7 @@ pub unsafe extern "C" fn ps_delete_redis(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-pub extern "C" fn ps_gc_redis(
+pub fn ps_gc_redis(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,
@@ -2672,7 +2672,7 @@ unsafe fn cluster_session_key(
     *slot = cluster_hash_key_zstr(key) as ::core::ffi::c_short;
     return key;
 }
-pub unsafe extern "C" fn ps_open_rediscluster(
+pub unsafe fn ps_open_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
@@ -2938,7 +2938,7 @@ pub unsafe extern "C" fn ps_open_rediscluster(
     *mod_data = c as *mut ::core::ffi::c_void;
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_create_sid_rediscluster(
+pub unsafe fn ps_create_sid_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
@@ -3043,7 +3043,7 @@ pub unsafe extern "C" fn ps_create_sid_rediscluster(
     }
     return sid;
 }
-pub unsafe extern "C" fn ps_validate_sid_rediscluster(
+pub unsafe fn ps_validate_sid_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -3102,7 +3102,7 @@ pub unsafe extern "C" fn ps_validate_sid_rediscluster(
     }
     return res as zend_result;
 }
-pub unsafe extern "C" fn ps_update_timestamp_rediscluster(
+pub unsafe fn ps_update_timestamp_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -3163,7 +3163,7 @@ pub unsafe extern "C" fn ps_update_timestamp_rediscluster(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_read_rediscluster(
+pub unsafe fn ps_read_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
@@ -3250,7 +3250,7 @@ pub unsafe extern "C" fn ps_read_rediscluster(
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_write_rediscluster(
+pub unsafe fn ps_write_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -3304,7 +3304,7 @@ pub unsafe extern "C" fn ps_write_rediscluster(
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_delete_rediscluster(
+pub unsafe fn ps_delete_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -3338,7 +3338,7 @@ pub unsafe extern "C" fn ps_delete_rediscluster(
     cluster_free_reply(reply, 1 as ::core::ffi::c_int);
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_close_rediscluster(
+pub unsafe fn ps_close_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
     let mut c: *mut redisCluster = *mod_data as *mut redisCluster;
@@ -3348,7 +3348,7 @@ pub unsafe extern "C" fn ps_close_rediscluster(
     }
     return SUCCESS;
 }
-pub extern "C" fn ps_gc_rediscluster(
+pub fn ps_gc_rediscluster(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,

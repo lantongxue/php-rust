@@ -440,7 +440,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_fragment_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_parse(
+unsafe fn uri_parser_php_parse_url_parse(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
     mut base_url: *const ::core::ffi::c_void,
@@ -458,7 +458,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_parse(
     }
     return url as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi::c_void) {
+unsafe fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi::c_void) {
     let mut parse_url_uri: *mut php_url = uri as *mut php_url;
     if php_zend_type_core::ptr_is_absent(parse_url_uri.is_null()) {
         return;

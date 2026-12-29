@@ -1411,7 +1411,7 @@ pub unsafe fn zend_multibyte_set_filter(
     {
         if zend_multibyte_check_lexer_compatibility(language_scanner_globals.script_encoding) == 0 {
             language_scanner_globals.input_filter = Some(
-                encoding_filter_script_to_intermediate
+                php_zend_helpers::transmute_const(encoding_filter_script_to_intermediate as *const ())
                    ,
             );
             language_scanner_globals.output_filter = Some(
@@ -1426,7 +1426,7 @@ pub unsafe fn zend_multibyte_set_filter(
     }
     if zend_multibyte_check_lexer_compatibility(internal_encoding) != 0 {
         language_scanner_globals.input_filter = Some(
-            encoding_filter_script_to_internal
+            php_zend_helpers::transmute_const(encoding_filter_script_to_internal as *const ())
                ,
         );
         language_scanner_globals.output_filter = None;
@@ -1435,12 +1435,12 @@ pub unsafe fn zend_multibyte_set_filter(
     {
         language_scanner_globals.input_filter = None;
         language_scanner_globals.output_filter = Some(
-            encoding_filter_script_to_internal
+            php_zend_helpers::transmute_const(encoding_filter_script_to_internal as *const ())
                ,
         );
     } else {
         language_scanner_globals.input_filter = Some(
-            encoding_filter_script_to_intermediate
+            php_zend_helpers::transmute_const(encoding_filter_script_to_intermediate as *const ())
                ,
         );
         language_scanner_globals.output_filter = Some(

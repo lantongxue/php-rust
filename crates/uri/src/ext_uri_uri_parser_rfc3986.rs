@@ -1611,7 +1611,7 @@ pub unsafe fn php_uri_parser_rfc3986_parse_ex(
     uriFreeUriMembersMmA(&raw mut uri, (*mm));
     return ::core::ptr::null_mut::<php_uri_parser_rfc3986_uris>();
 }
-pub unsafe extern "C" fn php_uri_parser_rfc3986_parse(
+pub unsafe fn php_uri_parser_rfc3986_parse(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
     mut base_url: *const ::core::ffi::c_void,
@@ -1625,7 +1625,7 @@ pub unsafe extern "C" fn php_uri_parser_rfc3986_parse(
         silent,
     ) as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn php_uri_parser_rfc3986_clone(
+unsafe fn php_uri_parser_rfc3986_clone(
     mut uri: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let mut uriparser_uris: *const php_uri_parser_rfc3986_uris =
@@ -1641,7 +1641,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_clone(
     }
     return new_uriparser_uris as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn php_uri_parser_rfc3986_to_string(
+unsafe fn php_uri_parser_rfc3986_to_string(
     mut uri: *mut ::core::ffi::c_void,
     mut recomposition_mode: php_uri_recomposition_mode,
     mut exclude_fragment: bool,
@@ -1727,7 +1727,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_to_string(
     }
     return uri_string;
 }
-unsafe extern "C" fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c_void) {
+unsafe fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c_void) {
     let mut uriparser_uris: *mut php_uri_parser_rfc3986_uris =
         uri as *mut php_uri_parser_rfc3986_uris;
     if php_zend_type_core::ptr_is_absent(uriparser_uris.is_null()) {

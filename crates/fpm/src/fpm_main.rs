@@ -1530,7 +1530,7 @@ unsafe fn sapi_cgibin_single_write(
     }
     return ret as size_t;
 }
-unsafe extern "C" fn sapi_cgibin_ub_write(
+unsafe fn sapi_cgibin_ub_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
@@ -1564,7 +1564,7 @@ unsafe extern "C" fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_v
     }
 }
 pub const SAPI_CGI_MAX_HEADER_LENGTH: ::core::ffi::c_int = 1024 as ::core::ffi::c_int;
-unsafe extern "C" fn sapi_cgi_send_headers(
+unsafe fn sapi_cgi_send_headers(
     mut sapi_headers: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     let mut buf: [::core::ffi::c_char; 1024] = [0; 1024];
@@ -1768,7 +1768,7 @@ pub unsafe extern "C" fn fcgi_log(
         args_0.as_va_list(),
     );
 }
-unsafe extern "C" fn sapi_cgi_read_post(
+unsafe fn sapi_cgi_read_post(
     mut buffer: *mut ::core::ffi::c_char,
     mut count_bytes: size_t,
 ) -> size_t {
@@ -1855,7 +1855,7 @@ unsafe extern "C" fn sapi_cgi_read_post(
     }
     return read_bytes as size_t;
 }
-unsafe extern "C" fn sapi_cgibin_getenv(
+unsafe fn sapi_cgibin_getenv(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -1866,7 +1866,7 @@ unsafe extern "C" fn sapi_cgibin_getenv(
     }
     return getenv(name);
 }
-unsafe extern "C" fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
+unsafe fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
     return fcgi_quick_getenv(
@@ -1986,7 +1986,7 @@ unsafe extern "C" fn cgi_php_import_environment_variables(mut array_ptr: *mut zv
         array_ptr,
     );
 }
-unsafe extern "C" fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
+unsafe fn sapi_cgi_register_variables(mut track_vars_array: *mut zval) {
     let mut php_self_len: size_t = 0;
     let mut php_self: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -2171,7 +2171,7 @@ unsafe extern "C" fn sapi_cgi_log_fastcgi(
         }
     }
 }
-unsafe extern "C" fn sapi_cgi_log_message(
+unsafe fn sapi_cgi_log_message(
     mut message: *const ::core::ffi::c_char,
     mut syslog_type_int: ::core::ffi::c_int,
 ) {
@@ -2489,7 +2489,7 @@ unsafe fn php_cgi_ini_activate_user_config(
         PHP_INI_STAGE_HTACCESS,
     );
 }
-unsafe extern "C" fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
+unsafe fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
     let mut request: *mut fcgi_request = sapi_globals.server_context
         as *mut fcgi_request;
     let mut path: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2705,10 +2705,10 @@ unsafe extern "C" fn sapi_cgi_pre_request_init() -> ::core::ffi::c_int {
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-extern "C" fn sapi_cgi_activate() -> ::core::ffi::c_int {
+fn sapi_cgi_activate() -> ::core::ffi::c_int {
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
+unsafe fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
     if sapi_globals.sapi_started {
         if php_zend_type_core::value_is_zero(parent)
             && fcgi_finish_request(
@@ -2721,7 +2721,7 @@ unsafe extern "C" fn sapi_cgi_deactivate() -> ::core::ffi::c_int {
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_cgi_startup(
+unsafe fn php_cgi_startup(
     mut sapi_module_0: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
     return php_module_startup(sapi_module_0, &raw mut cgi_module_entry)

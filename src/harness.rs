@@ -2468,8 +2468,8 @@ pub unsafe fn request_startup() {
     static OUTPUT_INIT: Once = Once::new();
     OUTPUT_INIT.call_once(|| {
         mo::php_output_startup();
-        shim::sapi_module.ub_write = Some(capture_write);
-        mo::php_output_direct = Some(capture_write);
+        shim::sapi_module.ub_write = Some(php_zend_helpers::transmute_const(capture_write as *const ()));
+        mo::php_output_direct = Some(php_zend_helpers::transmute_const(capture_write as *const ()));
     });
     static INI_INIT: std::sync::Once = std::sync::Once::new();
     INI_INIT.call_once(|| {
@@ -13257,7 +13257,7 @@ pub(crate) fn request_headers_orig_snapshot() -> Vec<(String, String)> {
 /// sapi_handle_post at request startup.
 static SERVER_BODY: Mutex<(Vec<u8>, usize)> = Mutex::new((Vec::new(), 0));
 
-unsafe extern "C" fn server_read_post(buf: *mut c_char, count: usize) -> usize {
+unsafe fn server_read_post(buf: *mut c_char, count: usize) -> usize {
     let mut g = SERVER_BODY.lock().unwrap();
     let avail = g.0.len().saturating_sub(g.1);
     let n = avail.min(count);

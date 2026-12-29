@@ -2448,7 +2448,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLN
 pub static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods = {
     st_mysqlnd_vio_methods {
         init: Some(
-            mysqlnd_mysqlnd_vio_init_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_vio_init_pub as *const ())
                ,
         ),
         dtor: Some(

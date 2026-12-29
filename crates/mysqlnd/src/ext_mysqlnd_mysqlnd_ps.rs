@@ -4532,7 +4532,7 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
                ,
         ),
         fetch: Some(
-            mysqlnd_mysqlnd_stmt_fetch_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_stmt_fetch_pub as *const ())
                ,
         ),
         bind_parameters: Some(

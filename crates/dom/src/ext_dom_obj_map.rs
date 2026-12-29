@@ -1161,19 +1161,19 @@ extern "C" fn dom_map_has_ns_named_item_null(
 pub static php_dom_obj_map_attributes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_prop_length
+            php_zend_helpers::transmute_const(dom_map_get_prop_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_attributes_item
+            php_zend_helpers::transmute_const(dom_map_get_attributes_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_prop
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_prop as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_prop
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_prop as *const ())
                ,
         ),
         collection_named_item_iter: None,
@@ -1185,23 +1185,23 @@ pub static php_dom_obj_map_attributes: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_by_tag_name_length
+            php_zend_helpers::transmute_const(dom_map_get_by_tag_name_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_by_tag_name_item
+            php_zend_helpers::transmute_const(dom_map_get_by_tag_name_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
                ,
         ),
         collection_named_item_iter: Some(
-            dom_map_collection_named_item_by_tag_name_iter
+            php_zend_helpers::transmute_const(dom_map_collection_named_item_by_tag_name_iter as *const ())
                ,
         ),
         use_cache: true_0 != 0,
@@ -1212,23 +1212,23 @@ pub static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_by_class_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_by_class_name_length
+            php_zend_helpers::transmute_const(dom_map_get_by_class_name_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_by_class_name_item
+            php_zend_helpers::transmute_const(dom_map_get_by_class_name_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
                ,
         ),
         collection_named_item_iter: Some(
-            dom_map_collection_named_item_by_class_name_iter
+            php_zend_helpers::transmute_const(dom_map_collection_named_item_by_class_name_iter as *const ())
                ,
         ),
         use_cache: true_0 != 0,
@@ -1239,19 +1239,19 @@ pub static php_dom_obj_map_by_class_name: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_child_nodes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_nodes_length
+            php_zend_helpers::transmute_const(dom_map_get_nodes_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_nodes_item
+            php_zend_helpers::transmute_const(dom_map_get_nodes_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
                ,
         ),
         collection_named_item_iter: None,
@@ -1263,19 +1263,19 @@ pub static php_dom_obj_map_child_nodes: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_nodeset: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_nodeset_length
+            php_zend_helpers::transmute_const(dom_map_get_nodeset_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_nodeset_item
+            php_zend_helpers::transmute_const(dom_map_get_nodeset_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
                ,
         ),
         collection_named_item_iter: None,
@@ -1287,19 +1287,19 @@ pub static php_dom_obj_map_nodeset: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_entities: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_xmlht_length
+            php_zend_helpers::transmute_const(dom_map_get_xmlht_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_entity_item
+            php_zend_helpers::transmute_const(dom_map_get_entity_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_entity
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_entity as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_xmlht
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_xmlht as *const ())
                ,
         ),
         collection_named_item_iter: None,
@@ -1311,19 +1311,19 @@ pub static php_dom_obj_map_entities: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_notations: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_xmlht_length
+            php_zend_helpers::transmute_const(dom_map_get_xmlht_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_notation_item
+            php_zend_helpers::transmute_const(dom_map_get_notation_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_notation
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_notation as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_xmlht
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_xmlht as *const ())
                ,
         ),
         collection_named_item_iter: None,
@@ -1335,23 +1335,23 @@ pub static php_dom_obj_map_notations: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_child_elements: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_elements_length
+            php_zend_helpers::transmute_const(dom_map_get_elements_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_elements_item
+            php_zend_helpers::transmute_const(dom_map_get_elements_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
                ,
         ),
         collection_named_item_iter: Some(
-            dom_map_collection_named_item_elements_iter
+            php_zend_helpers::transmute_const(dom_map_collection_named_item_elements_iter as *const ())
                ,
         ),
         use_cache: true_0 != 0,
@@ -1362,23 +1362,23 @@ pub static php_dom_obj_map_child_elements: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_noop: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            dom_map_get_zero_length
+            php_zend_helpers::transmute_const(dom_map_get_zero_length as *const ())
                ,
         ),
         get_item: Some(
-            dom_map_get_null_item
+            php_zend_helpers::transmute_const(dom_map_get_null_item as *const ())
                ,
         ),
         get_ns_named_item: Some(
-            dom_map_get_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
                ,
         ),
         has_ns_named_item: Some(
-            dom_map_has_ns_named_item_null
+            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
                ,
         ),
         collection_named_item_iter: Some(
-            dom_map_collection_named_item_null
+            php_zend_helpers::transmute_const(dom_map_collection_named_item_null as *const ())
                ,
         ),
         use_cache: false_0 != 0,

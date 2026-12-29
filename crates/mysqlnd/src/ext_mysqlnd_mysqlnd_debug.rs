@@ -537,7 +537,7 @@ pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_i
 static mysqlnd_debug_default_trace_file: php_zend_helpers::SyncStatic<*const ::core::ffi::c_char> = php_zend_helpers::SyncStatic(b"/tmp/mysqlnd.trace\0" as *const u8 as *const ::core::ffi::c_char);
 static mut mysqlnd_debug_empty_string: *const ::core::ffi::c_char =
     b"\0" as *const u8 as *const ::core::ffi::c_char;
-unsafe extern "C" fn mysqlnd_mysqlnd_debug_open_pub(
+unsafe fn mysqlnd_mysqlnd_debug_open_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut reopen: bool,
 ) -> enum_func_status {
@@ -563,7 +563,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_open_pub(
         FAIL as ::core::ffi::c_int
     }) as enum_func_status;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_pub(
+unsafe fn mysqlnd_mysqlnd_debug_log_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut line: ::core::ffi::c_uint,
     file: *const ::core::ffi::c_char,
@@ -905,7 +905,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_log_va_pub(
     }
     return ret;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
+unsafe fn mysqlnd_mysqlnd_debug_func_enter_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut line: ::core::ffi::c_uint,
     file: *const ::core::ffi::c_char,
@@ -978,7 +978,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_enter_pub(
     return php_zend_type_core::value_is_nonzero(TRUE);
 }
 pub const PROFILE_UNDERPERFORM_THRESHOLD: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
-unsafe extern "C" fn mysqlnd_mysqlnd_debug_func_leave_pub(
+unsafe fn mysqlnd_mysqlnd_debug_func_leave_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mut line: ::core::ffi::c_uint,
     file: *const ::core::ffi::c_char,
@@ -1236,7 +1236,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
     }
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_debug_free_pub(
+unsafe fn mysqlnd_mysqlnd_debug_free_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
     if php_zend_type_core::ptr_is_present((*self_0).file_name.is_null())
@@ -1252,7 +1252,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_debug_free_pub(
     free(self_0 as *mut ::core::ffi::c_void);
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_debug_set_mode_pub(
+unsafe fn mysqlnd_mysqlnd_debug_set_mode_pub(
     mut self_0: *mut MYSQLND_DEBUG,
     mode: *const ::core::ffi::c_char,
 ) {

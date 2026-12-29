@@ -1999,7 +1999,7 @@ pub static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
     st_mysqlnd_protocol_packet_frame_codec_methods = {
     st_mysqlnd_protocol_packet_frame_codec_methods {
         init: Some(
-            mysqlnd_mysqlnd_pfc_init_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_pfc_init_pub as *const ())
                ,
         ),
         dtor: Some(
@@ -2015,11 +2015,11 @@ pub static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
                ,
         ),
         decode: Some(
-            mysqlnd_mysqlnd_pfc_decode_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_pfc_decode_pub as *const ())
                ,
         ),
         encode: Some(
-            mysqlnd_mysqlnd_pfc_encode_pub
+            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_pfc_encode_pub as *const ())
                ,
         ),
         send: Some(

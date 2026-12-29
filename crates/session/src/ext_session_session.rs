@@ -3310,7 +3310,7 @@ unsafe fn php_session_serialize_init(
         php_var_serialize_set_incomplete_classes_only(*var_hash, true_0 != 0);
     }
 }
-pub unsafe extern "C" fn ps_srlzr_encode_php_serialize() -> *mut zend_string {
+pub unsafe fn ps_srlzr_encode_php_serialize() -> *mut zend_string {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -3333,7 +3333,7 @@ pub unsafe extern "C" fn ps_srlzr_encode_php_serialize() -> *mut zend_string {
     }
     return buf.s;
 }
-pub unsafe extern "C" fn ps_srlzr_decode_php_serialize(
+pub unsafe fn ps_srlzr_decode_php_serialize(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,
 ) -> zend_result {
@@ -3483,7 +3483,7 @@ pub const PS_BIN_NR_OF_BITS: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const PS_BIN_UNDEF: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << PS_BIN_NR_OF_BITS - 1 as ::core::ffi::c_int;
 pub const PS_BIN_MAX: ::core::ffi::c_int = PS_BIN_UNDEF - 1 as ::core::ffi::c_int;
-pub unsafe extern "C" fn ps_srlzr_encode_php_binary() -> *mut zend_string {
+pub unsafe fn ps_srlzr_encode_php_binary() -> *mut zend_string {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -3582,7 +3582,7 @@ pub unsafe extern "C" fn ps_srlzr_encode_php_binary() -> *mut zend_string {
     php_var_serialize_destroy(var_hash);
     return buf.s;
 }
-pub unsafe extern "C" fn ps_srlzr_decode_php_binary(
+pub unsafe fn ps_srlzr_decode_php_binary(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,
 ) -> zend_result {
@@ -3640,7 +3640,7 @@ pub unsafe extern "C" fn ps_srlzr_decode_php_binary(
     return SUCCESS;
 }
 pub const PS_DELIMITER: ::core::ffi::c_int = '|' as i32;
-pub unsafe extern "C" fn ps_srlzr_encode_php() -> *mut zend_string {
+pub unsafe fn ps_srlzr_encode_php() -> *mut zend_string {
     let mut buf: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -3758,7 +3758,7 @@ pub unsafe extern "C" fn ps_srlzr_encode_php() -> *mut zend_string {
     php_var_serialize_destroy(var_hash);
     return buf.s;
 }
-pub unsafe extern "C" fn ps_srlzr_decode_php(
+pub unsafe fn ps_srlzr_decode_php(
     mut val: *const ::core::ffi::c_char,
     mut vallen: size_t,
 ) -> zend_result {
@@ -4011,8 +4011,8 @@ static mut ps_serializers: [ps_serializer; 33] = {
 };
 pub unsafe fn php_session_register_serializer(
     mut name: *const ::core::ffi::c_char,
-    mut encode: php_zend_layout::OptExternFn0<*mut zend_string>,
-    mut decode: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, zend_result>,
+    mut encode: php_zend_layout::OptRustFn0<*mut zend_string>,
+    mut decode: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, zend_result>,
 ) -> zend_result {
     let mut ret: zend_result = FAILURE;
     let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -4093,7 +4093,7 @@ pub fn php_session_validate_sid(
 ) -> zend_result {
     return SUCCESS;
 }
-pub extern "C" fn php_session_update_timestamp(
+pub fn php_session_update_timestamp(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,

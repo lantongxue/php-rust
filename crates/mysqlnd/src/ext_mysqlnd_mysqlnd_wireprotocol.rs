@@ -2052,7 +2052,7 @@ unsafe extern "C" fn mysqlnd_read_packet_header_and_body(
     }
     return PASS;
 }
-unsafe extern "C" fn php_mysqlnd_greet_read(
+unsafe fn php_mysqlnd_greet_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -2698,7 +2698,7 @@ unsafe extern "C" fn php_mysqlnd_greet_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn php_mysqlnd_greet_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+unsafe fn php_mysqlnd_greet_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_GREET = _packet as *mut MYSQLND_PACKET_GREET;
     if php_zend_type_core::ptr_is_present((*p).server_version.is_null()) {
         _efree((*p).server_version as *mut ::core::ffi::c_void);
@@ -2716,7 +2716,7 @@ unsafe extern "C" fn php_mysqlnd_greet_free_mem(mut _packet: *mut ::core::ffi::c
         (*p).auth_protocol = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe extern "C" fn php_mysqlnd_auth_write(
+unsafe fn php_mysqlnd_auth_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -3000,7 +3000,7 @@ unsafe extern "C" fn php_mysqlnd_auth_write(
         return sent;
     };
 }
-unsafe extern "C" fn php_mysqlnd_auth_response_read(
+unsafe fn php_mysqlnd_auth_response_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -3276,7 +3276,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+unsafe fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_AUTH_RESPONSE = _packet as *mut MYSQLND_PACKET_AUTH_RESPONSE;
     if php_zend_type_core::ptr_is_present((*p).message.is_null()) {
         mysqlnd_allocator
@@ -3303,7 +3303,7 @@ unsafe extern "C" fn php_mysqlnd_auth_response_free_mem(mut _packet: *mut ::core
     }
     (*p).new_auth_protocol_data_len = 0 as size_t;
 }
-unsafe extern "C" fn php_mysqlnd_change_auth_response_write(
+unsafe fn php_mysqlnd_change_auth_response_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -3356,7 +3356,7 @@ unsafe extern "C" fn php_mysqlnd_change_auth_response_write(
     }
     return sent;
 }
-unsafe extern "C" fn php_mysqlnd_ok_read(
+unsafe fn php_mysqlnd_ok_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -3576,7 +3576,7 @@ unsafe extern "C" fn php_mysqlnd_ok_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn php_mysqlnd_ok_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+unsafe fn php_mysqlnd_ok_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_OK = _packet as *mut MYSQLND_PACKET_OK;
     if php_zend_type_core::ptr_is_present((*p).message.is_null()) {
         mysqlnd_allocator
@@ -3585,7 +3585,7 @@ unsafe extern "C" fn php_mysqlnd_ok_free_mem(mut _packet: *mut ::core::ffi::c_vo
         (*p).message = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe extern "C" fn php_mysqlnd_eof_read(
+unsafe fn php_mysqlnd_eof_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -3712,7 +3712,7 @@ unsafe extern "C" fn php_mysqlnd_eof_read(
     );
     return FAIL;
 }
-pub unsafe extern "C" fn php_mysqlnd_cmd_write(
+pub unsafe fn php_mysqlnd_cmd_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -3823,7 +3823,7 @@ pub unsafe extern "C" fn php_mysqlnd_cmd_write(
     }
     return sent;
 }
-unsafe extern "C" fn php_mysqlnd_rset_header_read(
+unsafe fn php_mysqlnd_rset_header_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -4086,7 +4086,7 @@ unsafe extern "C" fn php_mysqlnd_rset_header_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn php_mysqlnd_rset_header_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+unsafe fn php_mysqlnd_rset_header_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_RSET_HEADER = _packet as *mut MYSQLND_PACKET_RSET_HEADER;
     DBG_ENTER(b"php_mysqlnd_rset_header_free_mem\0" as *const u8 as *const ::core::ffi::c_char);
     mysqlnd_set_string(
@@ -4095,7 +4095,7 @@ unsafe extern "C" fn php_mysqlnd_rset_header_free_mem(mut _packet: *mut ::core::
         0 as size_t,
     );
 }
-unsafe extern "C" fn php_mysqlnd_rset_field_read(
+unsafe fn php_mysqlnd_rset_field_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -5238,7 +5238,7 @@ pub unsafe extern "C" fn php_mysqlnd_rowp_read_text_protocol(
     }
     return PASS;
 }
-unsafe extern "C" fn php_mysqlnd_rowp_read(
+unsafe fn php_mysqlnd_rowp_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -5371,7 +5371,7 @@ unsafe extern "C" fn php_mysqlnd_rowp_read(
     }
     return ret;
 }
-unsafe extern "C" fn php_mysqlnd_stats_read(
+unsafe fn php_mysqlnd_stats_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -5415,7 +5415,7 @@ unsafe extern "C" fn php_mysqlnd_stats_read(
     (*packet).message.l = (*packet).header.size;
     return PASS;
 }
-unsafe extern "C" fn php_mysqlnd_stats_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+unsafe fn php_mysqlnd_stats_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_STATS = _packet as *mut MYSQLND_PACKET_STATS;
     mysqlnd_set_string(
         &raw mut (*p).message,
@@ -5425,7 +5425,7 @@ unsafe extern "C" fn php_mysqlnd_stats_free_mem(mut _packet: *mut ::core::ffi::c
 }
 pub const PREPARE_RESPONSE_SIZE_41: ::core::ffi::c_int = 9 as ::core::ffi::c_int;
 pub const PREPARE_RESPONSE_SIZE_50: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
-unsafe extern "C" fn php_mysqlnd_prepare_read(
+unsafe fn php_mysqlnd_prepare_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -5606,7 +5606,7 @@ unsafe extern "C" fn php_mysqlnd_prepare_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn php_mysqlnd_chg_user_read(
+unsafe fn php_mysqlnd_chg_user_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -5762,7 +5762,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi::c_void) {
+unsafe fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi::c_void) {
     let mut p: *mut MYSQLND_PACKET_CHG_USER_RESPONSE =
         _packet as *mut MYSQLND_PACKET_CHG_USER_RESPONSE;
     if php_zend_type_core::ptr_is_present((*p).new_auth_protocol.is_null()) {
@@ -5784,7 +5784,7 @@ unsafe extern "C" fn php_mysqlnd_chg_user_free_mem(mut _packet: *mut ::core::ffi
     }
     (*p).new_auth_protocol_data_len = 0 as size_t;
 }
-unsafe extern "C" fn php_mysqlnd_sha256_pk_request_write(
+unsafe fn php_mysqlnd_sha256_pk_request_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -5807,7 +5807,7 @@ unsafe extern "C" fn php_mysqlnd_sha256_pk_request_write(
     );
     return sent;
 }
-unsafe extern "C" fn php_mysqlnd_sha256_pk_request_response_read(
+unsafe fn php_mysqlnd_sha256_pk_request_response_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {
@@ -5893,7 +5893,7 @@ unsafe extern "C" fn php_mysqlnd_sha256_pk_request_response_read(
     );
     return FAIL;
 }
-unsafe extern "C" fn php_mysqlnd_sha256_pk_request_response_free_mem(
+unsafe fn php_mysqlnd_sha256_pk_request_response_free_mem(
     mut _packet: *mut ::core::ffi::c_void,
 ) {
     let mut p: *mut MYSQLND_PACKET_SHA256_PK_REQUEST_RESPONSE =
@@ -5908,7 +5908,7 @@ unsafe extern "C" fn php_mysqlnd_sha256_pk_request_response_free_mem(
     }
     (*p).public_key_len = 0 as size_t;
 }
-unsafe extern "C" fn php_mysqlnd_cached_sha2_result_write(
+unsafe fn php_mysqlnd_cached_sha2_result_write(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> size_t {
@@ -6174,7 +6174,7 @@ unsafe extern "C" fn php_mysqlnd_cached_sha2_result_write(
     }
     return sent;
 }
-unsafe extern "C" fn php_mysqlnd_cached_sha2_result_read(
+unsafe fn php_mysqlnd_cached_sha2_result_read(
     mut conn: *mut MYSQLND_CONN_DATA,
     mut _packet: *mut ::core::ffi::c_void,
 ) -> enum_func_status {

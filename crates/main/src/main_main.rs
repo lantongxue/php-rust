@@ -4374,7 +4374,7 @@ pub unsafe extern "C" fn php_module_startup(
     zend_interned_strings_switch_storage(true);
     return retval;
 }
-pub unsafe extern "C" fn php_module_shutdown_wrapper(
+pub unsafe fn php_module_shutdown_wrapper(
     mut sapi_globals_0: *mut sapi_module_struct,
 ) -> ::core::ffi::c_int {
     php_module_shutdown();

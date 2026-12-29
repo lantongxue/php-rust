@@ -318,13 +318,13 @@ unsafe fn php_random_xoshiro256starstar_seed64(
 ) {
     (*state).state = xoshiro256starstar::seed64(seed);
 }
-unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     return _php_random_result {
         result: xoshiro256starstar::next(&mut (*state.cast::<php_random_status_state_xoshiro256starstar>()).state),
         size: ::core::mem::size_of::<uint64_t>() as size_t,
     };
 }
-unsafe extern "C" fn range(
+unsafe fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,

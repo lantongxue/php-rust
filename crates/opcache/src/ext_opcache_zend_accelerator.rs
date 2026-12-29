@@ -9096,7 +9096,7 @@ unsafe extern "C" fn accel_preload(
     preload_scripts = ::core::ptr::null_mut::<HashTable>();
     return ret;
 }
-unsafe extern "C" fn preload_ub_write(
+unsafe fn preload_ub_write(
     mut str: *const ::core::ffi::c_char,
     mut str_length: size_t,
 ) -> size_t {
@@ -9110,14 +9110,14 @@ unsafe extern "C" fn preload_ub_write(
 unsafe extern "C" fn preload_flush(mut server_context: *mut ::core::ffi::c_void) {
     fflush(stdout);
 }
-extern "C" fn preload_header_handler(
+fn preload_header_handler(
     mut h: *mut sapi_header_struct,
     mut op: sapi_header_op_enum,
     mut s: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn preload_send_headers(
+fn preload_send_headers(
     mut sapi_headers: *mut sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     return SAPI_HEADER_SENT_SUCCESSFULLY;
@@ -9130,18 +9130,18 @@ extern "C" fn preload_send_header(
 unsafe extern "C" fn accel_finish_startup_preload(mut in_child: bool) -> zend_result {
     let mut ret: zend_result = SUCCESS;
     let mut orig_error_reporting: ::core::ffi::c_int = 0;
-    let mut orig_activate: php_zend_layout::OptExternFn0<::core::ffi::c_int> =
+    let mut orig_activate: php_zend_layout::OptRustFn0<::core::ffi::c_int> =
         sapi_module.activate;
-    let mut orig_deactivate: php_zend_layout::OptExternFn0<::core::ffi::c_int> =
+    let mut orig_deactivate: php_zend_layout::OptRustFn0<::core::ffi::c_int> =
         sapi_module.deactivate;
-    let mut orig_register_server_variables: php_zend_layout::OptExternFn1<*mut zval, ()> =
+    let mut orig_register_server_variables: php_zend_layout::OptRustFn1<*mut zval, ()> =
         sapi_module.register_server_variables;
-    let mut orig_header_handler: php_zend_layout::OptExternFn3<*mut sapi_header_struct, sapi_header_op_enum, *mut sapi_headers_struct, ::core::ffi::c_int> = sapi_module.header_handler;
-    let mut orig_send_headers: php_zend_layout::OptExternFn1<*mut sapi_headers_struct, ::core::ffi::c_int> = sapi_module.send_headers;
-    let mut orig_send_header: php_zend_layout::OptExternFn2<*mut sapi_header_struct, *mut ::core::ffi::c_void, ()> = sapi_module.send_header;
-    let mut orig_getenv: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = sapi_module.getenv;
-    let mut orig_ub_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = sapi_module.ub_write;
-    let mut orig_flush: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()> =
+    let mut orig_header_handler: php_zend_layout::OptRustFn3<*mut sapi_header_struct, sapi_header_op_enum, *mut sapi_headers_struct, ::core::ffi::c_int> = sapi_module.header_handler;
+    let mut orig_send_headers: php_zend_layout::OptRustFn1<*mut sapi_headers_struct, ::core::ffi::c_int> = sapi_module.send_headers;
+    let mut orig_send_header: php_zend_layout::OptRustFn2<*mut sapi_header_struct, *mut ::core::ffi::c_void, ()> = sapi_module.send_header;
+    let mut orig_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char> = sapi_module.getenv;
+    let mut orig_ub_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t> = sapi_module.ub_write;
+    let mut orig_flush: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()> =
         sapi_module.flush;
     let mut old_reset_signals: bool = zend_signal_globals.reset;
     accel_globals.preloading = true_0 != 0;
@@ -9159,7 +9159,7 @@ unsafe extern "C" fn accel_finish_startup_preload(mut in_child: bool) -> zend_re
     )
        ;
     sapi_module.send_header = Some(
-        preload_send_header
+        php_zend_helpers::transmute_const(preload_send_header as *const ())
            ,
     )
        ;
@@ -9494,11 +9494,11 @@ static mut opcache_extension_entry: zend_extension = {
         URL: b"http://www.zend.com/\0" as *const u8 as *const ::core::ffi::c_char,
         copyright: b"Copyright (c)\0" as *const u8 as *const ::core::ffi::c_char,
         startup: Some(
-            accel_startup,
+            php_zend_helpers::transmute_const(accel_startup as *const ()),
         ),
         shutdown: None,
-        activate: Some(accel_activate),
-        deactivate: Some(accel_deactivate),
+        activate: Some(php_zend_helpers::transmute_const(accel_activate as *const ())),
+        deactivate: Some(php_zend_helpers::transmute_const(accel_deactivate as *const ())),
         message_handler: None,
         op_array_handler: None,
         statement_handler: None,

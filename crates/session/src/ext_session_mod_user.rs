@@ -466,7 +466,7 @@ unsafe fn verify_bool_return_type_userland_calls(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn ps_open_user(
+pub unsafe fn ps_open_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
@@ -536,7 +536,7 @@ pub unsafe extern "C" fn ps_open_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-pub unsafe extern "C" fn ps_close_user(
+pub unsafe fn ps_close_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
     let mut bailout: bool = false;
@@ -585,7 +585,7 @@ pub unsafe extern "C" fn ps_close_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-pub unsafe extern "C" fn ps_read_user(
+pub unsafe fn ps_read_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
@@ -628,7 +628,7 @@ pub unsafe extern "C" fn ps_read_user(
     }
     return ret;
 }
-pub unsafe extern "C" fn ps_write_user(
+pub unsafe fn ps_write_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -675,7 +675,7 @@ pub unsafe extern "C" fn ps_write_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-pub unsafe extern "C" fn ps_delete_user(
+pub unsafe fn ps_delete_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -710,7 +710,7 @@ pub unsafe extern "C" fn ps_delete_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-pub unsafe extern "C" fn ps_gc_user(
+pub unsafe fn ps_gc_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,
@@ -745,7 +745,7 @@ pub unsafe extern "C" fn ps_gc_user(
     zval_ptr_dtor(&raw mut retval);
     return *nrdels;
 }
-pub unsafe extern "C" fn ps_create_sid_user(
+pub unsafe fn ps_create_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
     if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_create_sid)
@@ -793,7 +793,7 @@ pub unsafe extern "C" fn ps_create_sid_user(
     }
     return php_session_create_id(mod_data);
 }
-pub unsafe extern "C" fn ps_validate_sid_user(
+pub unsafe fn ps_validate_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -833,7 +833,7 @@ pub unsafe extern "C" fn ps_validate_sid_user(
     }
     return php_session_validate_sid(mod_data, key);
 }
-pub unsafe extern "C" fn ps_update_timestamp_user(
+pub unsafe fn ps_update_timestamp_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,

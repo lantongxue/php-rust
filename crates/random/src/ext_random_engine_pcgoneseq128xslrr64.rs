@@ -375,7 +375,7 @@ pub unsafe fn php_random_pcgoneseq128xslrr64_seed128(
     (*s).state = php_random_uint128_add((*s).state, seed);
     step(&mut *(s));
 }
-unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     let mut s: *mut php_random_status_state_pcgoneseq128xslrr64 =
         state as *mut php_random_status_state_pcgoneseq128xslrr64;
     step(&mut *(s));
@@ -384,7 +384,7 @@ unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random
         size: ::core::mem::size_of::<uint64_t>() as size_t,
     };
 }
-unsafe extern "C" fn range(
+unsafe fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,

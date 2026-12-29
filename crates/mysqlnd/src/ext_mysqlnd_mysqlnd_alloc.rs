@@ -507,7 +507,7 @@ pub const EXTRA_SIZE: usize = (::core::mem::size_of::<size_t>() as usize)
     .wrapping_add(ZEND_MM_ALIGNMENT)
     .wrapping_sub(1 as usize)
     & ZEND_MM_ALIGNMENT_MASK;
-unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+unsafe fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_emalloc_name as *const ::core::ffi::c_char);
@@ -954,7 +954,7 @@ unsafe extern "C" fn _mysqlnd_emalloc(mut size: size_t) -> *mut ::core::ffi::c_v
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_pemalloc(
+unsafe fn _mysqlnd_pemalloc(
     mut size: size_t,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_void {
@@ -1426,7 +1426,7 @@ unsafe extern "C" fn _mysqlnd_pemalloc(
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_ecalloc(
+unsafe fn _mysqlnd_ecalloc(
     mut nmemb: ::core::ffi::c_uint,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1491,7 +1491,7 @@ unsafe extern "C" fn _mysqlnd_ecalloc(
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_pecalloc(
+unsafe fn _mysqlnd_pecalloc(
     mut nmemb: ::core::ffi::c_uint,
     mut size: size_t,
     mut persistent: bool,
@@ -1575,7 +1575,7 @@ unsafe extern "C" fn _mysqlnd_pecalloc(
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_erealloc(
+unsafe fn _mysqlnd_erealloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut new_size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1655,7 +1655,7 @@ unsafe extern "C" fn _mysqlnd_erealloc(
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_perealloc(
+unsafe fn _mysqlnd_perealloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut new_size: size_t,
     mut persistent: bool,
@@ -1774,7 +1774,7 @@ unsafe extern "C" fn _mysqlnd_perealloc(
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
+unsafe fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
     let mut free_amount: size_t = 0 as size_t;
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_efree_name as *const ::core::ffi::c_char);
@@ -1825,7 +1825,7 @@ unsafe extern "C" fn _mysqlnd_efree(mut ptr: *mut ::core::ffi::c_void) {
         }
     }
 }
-unsafe extern "C" fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut persistent: bool) {
+unsafe fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut persistent: bool) {
     let mut free_amount: size_t = 0 as size_t;
     let mut collect_memory_statistics: bool = mysqlnd_globals.collect_memory_statistics;
     TRACE_ALLOC_ENTER(&raw const mysqlnd_pefree_name as *const ::core::ffi::c_char);
@@ -1906,7 +1906,7 @@ unsafe extern "C" fn _mysqlnd_pefree(mut ptr: *mut ::core::ffi::c_void, mut pers
         }
     }
 }
-unsafe extern "C" fn _mysqlnd_pememdup(
+unsafe fn _mysqlnd_pememdup(
     ptr: *const ::core::ffi::c_char,
     mut length: size_t,
     mut persistent: bool,
@@ -2371,7 +2371,7 @@ unsafe extern "C" fn _mysqlnd_pememdup(
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_pestrndup(
+unsafe fn _mysqlnd_pestrndup(
     ptr: *const ::core::ffi::c_char,
     mut length: size_t,
     mut persistent: bool,
@@ -2845,7 +2845,7 @@ unsafe extern "C" fn _mysqlnd_pestrndup(
         ret
     };
 }
-unsafe extern "C" fn _mysqlnd_pestrdup(
+unsafe fn _mysqlnd_pestrdup(
     ptr: *const ::core::ffi::c_char,
     mut persistent: bool,
 ) -> *mut ::core::ffi::c_char {

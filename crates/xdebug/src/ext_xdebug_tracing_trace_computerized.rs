@@ -314,7 +314,7 @@ pub const XFUNC_EVAL: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const XDEBUG_USER_DEFINED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
 pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"3.5.4-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn xdebug_trace_computerized_init(
+pub unsafe fn xdebug_trace_computerized_init(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
@@ -336,7 +336,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_init(
     }
     return tmp_computerized_context as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_deinit(
+pub unsafe fn xdebug_trace_computerized_deinit(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
     let mut context: *mut xdebug_trace_computerized_context = ctxt
@@ -346,7 +346,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_deinit(
     (*context).trace_file = ::core::ptr::null_mut::<xdebug_file>();
     free(context as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_write_header(
+pub unsafe fn xdebug_trace_computerized_write_header(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
     let mut context: *mut xdebug_trace_computerized_context = ctxt
@@ -375,7 +375,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_write_header(
     free(str_time as *mut ::core::ffi::c_void);
     xdebug_file_flush((*context).trace_file);
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_write_footer(
+pub unsafe fn xdebug_trace_computerized_write_footer(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
     let mut context: *mut xdebug_trace_computerized_context = ctxt
@@ -412,7 +412,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_write_footer(
     free(str_time as *mut ::core::ffi::c_void);
     xdebug_file_flush((*context).trace_file);
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_get_filename(
+pub unsafe fn xdebug_trace_computerized_get_filename(
     mut ctxt: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
     let mut context: *mut xdebug_trace_computerized_context = ctxt
@@ -479,7 +479,7 @@ unsafe extern "C" fn add_arguments(
         j = j.wrapping_add(1);
     }
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_function_entry(
+pub unsafe fn xdebug_trace_computerized_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {
@@ -582,7 +582,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_function_entry(
     xdebug_file_flush((*context).trace_file);
     free(str.d as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_function_exit(
+pub unsafe fn xdebug_trace_computerized_function_exit(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {
@@ -631,7 +631,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_function_exit(
     xdebug_file_flush((*context).trace_file);
     free(str.d as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_function_return_value(
+pub unsafe fn xdebug_trace_computerized_function_return_value(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
     mut return_value: *mut zval,
@@ -678,7 +678,7 @@ pub unsafe extern "C" fn xdebug_trace_computerized_function_return_value(
     xdebug_file_flush((*context).trace_file);
     free(str.d as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_trace_computerized_assignment(
+pub unsafe fn xdebug_trace_computerized_assignment(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
     mut full_varname: *mut ::core::ffi::c_char,

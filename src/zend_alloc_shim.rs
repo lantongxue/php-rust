@@ -899,7 +899,7 @@ pub unsafe extern "C" fn sapi_get_request_time() -> ::core::ffi::c_double {
 // the harness never sets it.
 // ---------------------------------------------------------------------------
 #[no_mangle]
-pub unsafe extern "C" fn sapi_activate() {
+pub unsafe fn sapi_activate() {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     crate::zend_llist::zend_llist_init(
         sg_headers_llist(),
@@ -1002,7 +1002,7 @@ pub unsafe extern "C" fn sapi_activate() {
 /// header — returns 0, so sapi_header_add_op frees it instead of
 /// storing it. This is why the oracle CLI's headers_list() is always
 /// empty.
-pub extern "C" fn sapi_cli_header_handler(
+pub fn sapi_cli_header_handler(
     _h: *mut crate::ext_opcache_zend_accelerator::sapi_header_struct,
     _op: crate::ext_standard_head::sapi_header_op_enum,
     _s: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
@@ -1013,7 +1013,7 @@ pub extern "C" fn sapi_cli_header_handler(
 /// `sapi_cli_send_headers` (php_cli.c:391): a no-op returning
 /// SAPI_HEADER_SENT_SUCCESSFULLY (1), preventing the fallback header
 /// handling from running.
-pub extern "C" fn sapi_cli_send_headers(
+pub fn sapi_cli_send_headers(
     _sapi_headers: *mut crate::ext_opcache_zend_accelerator::sapi_headers_struct,
 ) -> ::core::ffi::c_int {
     1
@@ -1033,7 +1033,7 @@ pub extern "C" fn sapi_cli_send_headers(
 /// the static dispatch when it declines to a static file
 /// (probed on the oracle; the harness previously left flush()
 /// a no-op, so the block was missing).
-pub unsafe extern "C" fn sapi_server_flush(
+pub unsafe fn sapi_server_flush(
     _server_context: *mut ::core::ffi::c_void,
 ) {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
@@ -1046,7 +1046,7 @@ pub unsafe extern "C" fn sapi_server_flush(
 /// `sapi_cli_log_message` (sapi/cli/php_cli.c): fprintf(stderr,
 /// "%s\n", message). Set as sapi_module.log_message so the log_errors
 /// path (php_log_err_with_severity) has somewhere to go.
-pub unsafe extern "C" fn sapi_cli_log_message(
+pub unsafe fn sapi_cli_log_message(
     message: *const ::core::ffi::c_char,
     _syslog_type: ::core::ffi::c_int,
 ) {
@@ -1073,7 +1073,7 @@ pub static mut CLI_SCRIPT_FILENAME: *mut ::core::ffi::c_char =
 // Round 35: extracted from sapi_cli_register_variables (it was a
 // nested fn) so the server register function below can share it.
 unsafe fn register_one(
-    input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
+    input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
     name: *const ::core::ffi::c_char,
     mut value: *mut ::core::ffi::c_char,
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
@@ -1114,7 +1114,7 @@ unsafe fn register_one(
 /// before run_script_named. The CStrings are per-pair temporaries:
 /// php_register_variable copies the value, so they only need to
 /// live for the call.
-pub unsafe extern "C" fn sapi_cli_server_register_variables(
+pub unsafe fn sapi_cli_server_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
     let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
@@ -1182,7 +1182,7 @@ pub unsafe extern "C" fn sapi_cli_server_register_variables(
 /// (= the script path) and DOCUMENT_ROOT (""). PARSE_SERVER is 5
 /// (main/php_variables.h:29); the translated module only defines the
 /// POST/GET/COOKIE/STRING consts, so it is spelled out here.
-pub unsafe extern "C" fn sapi_cli_register_variables(
+pub unsafe fn sapi_cli_register_variables(
     track_vars_array: *mut crate::ext_opcache_zend_accelerator::zval,
 ) {
     // php_import_environment_variables(track_vars_array) — via the
@@ -1248,7 +1248,7 @@ pub unsafe extern "C" fn sapi_cli_register_variables(
 // ---------------------------------------------------------------------------
 #[no_mangle]
 pub unsafe extern "C" fn sapi_register_default_post_reader(
-    default_post_reader: php_zend_layout::OptExternFn0<()>,
+    default_post_reader: php_zend_layout::OptRustFn0<()>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
@@ -1265,7 +1265,7 @@ pub unsafe extern "C" fn sapi_register_default_post_reader(
 
 #[no_mangle]
 pub unsafe extern "C" fn sapi_register_treat_data(
-    treat_data: php_zend_layout::OptExternFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut crate::ext_opcache_zend_accelerator::zval, ()>,
+    treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut crate::ext_opcache_zend_accelerator::zval, ()>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started
@@ -1282,8 +1282,8 @@ pub unsafe extern "C" fn sapi_register_treat_data(
 
 #[no_mangle]
 pub unsafe extern "C" fn sapi_register_input_filter(
-    input_filter: php_zend_layout::OptExternFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
-    input_filter_init: php_zend_layout::OptExternFn0<::core::ffi::c_uint>,
+    input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, usize, *mut usize, ::core::ffi::c_uint>,
+    input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
 ) -> ::core::ffi::c_int {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     if (*sg).sapi_started

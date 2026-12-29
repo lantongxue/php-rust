@@ -541,7 +541,7 @@ pub unsafe fn php_random_mt19937_seed32(
     (*state).count = i;
     mt19937_reload(state);
 }
-unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
+unsafe fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     let mut s: *mut php_random_status_state_mt19937 = state as *mut php_random_status_state_mt19937;
     let mut s1: uint32_t = 0;
     if (*s).count >= N as uint32_t {
@@ -562,7 +562,7 @@ unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random
         size: ::core::mem::size_of::<uint32_t>() as size_t,
     };
 }
-unsafe extern "C" fn range(
+unsafe fn range(
     mut state: *mut ::core::ffi::c_void,
     mut min: zend_long,
     mut max: zend_long,

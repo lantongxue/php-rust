@@ -735,7 +735,7 @@ pub const XDEBUG_HIT_DISABLED: ::core::ffi::c_int = 0;
 pub const XDEBUG_HIT_GREATER_EQUAL: ::core::ffi::c_int = 1;
 pub const XDEBUG_HIT_EQUAL: ::core::ffi::c_int = 2;
 pub const XDEBUG_HIT_MOD: ::core::ffi::c_int = 3;
-static mut xdebug_orig_ub_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = None;
+static mut xdebug_orig_ub_write: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, size_t> = None;
 pub unsafe fn xdebug_init_debugger_globals(
     mut xg: *mut xdebug_debugger_globals_t,
 ) {
@@ -758,13 +758,13 @@ pub unsafe fn xdebug_init_debugger_globals(
     (*xg).suppress_return_value_step = 0 as ::core::ffi::c_int != 0;
     if sapi_module.ub_write
         != Some(
-            xdebug_ub_write
+            php_zend_helpers::transmute_const(xdebug_ub_write as *const ())
                ,
         )
     {
         xdebug_orig_ub_write = sapi_module.ub_write;
         sapi_module.ub_write = Some(
-            xdebug_ub_write
+            php_zend_helpers::transmute_const(xdebug_ub_write as *const ())
                ,
         );
     }
@@ -1965,7 +1965,7 @@ unsafe fn xdebug_hook_output_handlers() {
     if xdebug_orig_ub_write.is_none() {
         xdebug_orig_ub_write = sapi_module.ub_write;
         sapi_module.ub_write = Some(
-            xdebug_ub_write
+            php_zend_helpers::transmute_const(xdebug_ub_write as *const ())
                ,
         );
     }
@@ -1974,7 +1974,7 @@ unsafe fn xdebug_unhook_output_handlers() {
     sapi_module.ub_write = xdebug_orig_ub_write;
     xdebug_orig_ub_write = None;
 }
-pub unsafe extern "C" fn xdebug_debugger_zend_startup() {
+pub unsafe fn xdebug_debugger_zend_startup() {
     xdebug_hook_output_handlers();
 }
 pub unsafe fn xdebug_debugger_zend_shutdown() {

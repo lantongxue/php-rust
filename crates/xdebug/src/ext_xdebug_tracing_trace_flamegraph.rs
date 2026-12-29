@@ -462,7 +462,7 @@ pub unsafe fn xdebug_trace_flamegraph_init(
     );
     return tmp_flamegraph_context;
 }
-pub unsafe extern "C" fn xdebug_trace_flamegraph_init_cost(
+pub unsafe fn xdebug_trace_flamegraph_init_cost(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
@@ -474,7 +474,7 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_init_cost(
         options,
     ) as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn xdebug_trace_flamegraph_init_mem(
+pub unsafe fn xdebug_trace_flamegraph_init_mem(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
@@ -486,7 +486,7 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_init_mem(
         options,
     ) as *mut ::core::ffi::c_void;
 }
-pub unsafe extern "C" fn xdebug_trace_flamegraph_deinit(
+pub unsafe fn xdebug_trace_flamegraph_deinit(
     mut ctxt: *mut ::core::ffi::c_void,
 ) {
     let mut context: *mut xdebug_trace_flamegraph_context = ctxt
@@ -500,14 +500,14 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_deinit(
     }
     free(context as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_trace_flamegraph_get_filename(
+pub unsafe fn xdebug_trace_flamegraph_get_filename(
     mut ctxt: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_char {
     let mut context: *mut xdebug_trace_flamegraph_context = ctxt
         as *mut xdebug_trace_flamegraph_context;
     return (*(*context).trace_file).name;
 }
-pub unsafe extern "C" fn xdebug_trace_flamegraph_function_entry(
+pub unsafe fn xdebug_trace_flamegraph_function_entry(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {
@@ -551,7 +551,7 @@ pub unsafe extern "C" fn xdebug_trace_flamegraph_function_entry(
     fg_function_add(context, (*fse).function_nr as ::core::ffi::c_int, function);
     free(tmp_name as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_trace_flamegraph_function_exit(
+pub unsafe fn xdebug_trace_flamegraph_function_exit(
     mut ctxt: *mut ::core::ffi::c_void,
     mut fse: *mut function_stack_entry,
 ) {

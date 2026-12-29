@@ -15,7 +15,7 @@ pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::DBG_ENTER;
 
-unsafe extern "C" fn mysqlnd_read_buffer_is_empty(buffer: *const MYSQLND_READ_BUFFER) -> bool {
+unsafe fn mysqlnd_read_buffer_is_empty(buffer: *const MYSQLND_READ_BUFFER) -> bool {
     return if php_zend_type_core::value_is_nonzero((*buffer).len) { FALSE } else { TRUE } != 0;
 }
 unsafe extern "C" fn mysqlnd_read_buffer_read(
@@ -33,10 +33,10 @@ unsafe extern "C" fn mysqlnd_read_buffer_read(
         (*buffer).len = (*buffer).len.wrapping_sub(count);
     }
 }
-unsafe extern "C" fn mysqlnd_read_buffer_bytes_left(buffer: *const MYSQLND_READ_BUFFER) -> size_t {
+unsafe fn mysqlnd_read_buffer_bytes_left(buffer: *const MYSQLND_READ_BUFFER) -> size_t {
     return (*buffer).len;
 }
-unsafe extern "C" fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
+unsafe fn mysqlnd_read_buffer_free(mut buffer: *mut *mut MYSQLND_READ_BUFFER) {
     DBG_ENTER(b"mysqlnd_read_buffer_free\0" as *const u8 as *const ::core::ffi::c_char);
     if php_zend_type_core::ptr_is_present((*buffer).is_null()) {
         mysqlnd_allocator

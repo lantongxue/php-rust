@@ -614,7 +614,7 @@ unsafe fn ps_files_key_exists(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_open_files(
+pub unsafe fn ps_open_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
     mut session_name: *const ::core::ffi::c_char,
@@ -700,7 +700,7 @@ pub unsafe extern "C" fn ps_open_files(
     *mod_data = data as *mut ::core::ffi::c_void;
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_close_files(
+pub unsafe fn ps_close_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
@@ -714,7 +714,7 @@ pub unsafe extern "C" fn ps_close_files(
     *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_read_files(
+pub unsafe fn ps_read_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut *mut zend_string,
@@ -784,7 +784,7 @@ pub unsafe extern "C" fn ps_read_files(
         as i32 as ::core::ffi::c_char;
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_write_files(
+pub unsafe fn ps_write_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -793,7 +793,7 @@ pub unsafe extern "C" fn ps_write_files(
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     return ps_files_write(data, key, val);
 }
-pub unsafe extern "C" fn ps_update_timestamp_files(
+pub unsafe fn ps_update_timestamp_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -821,7 +821,7 @@ pub unsafe extern "C" fn ps_update_timestamp_files(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_delete_files(
+pub unsafe fn ps_delete_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -850,7 +850,7 @@ pub unsafe extern "C" fn ps_delete_files(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn ps_gc_files(
+pub unsafe fn ps_gc_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
     mut nrdels: *mut zend_long,
@@ -863,7 +863,7 @@ pub unsafe extern "C" fn ps_gc_files(
     }
     return *nrdels;
 }
-pub unsafe extern "C" fn ps_create_sid_files(
+pub unsafe fn ps_create_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
     let mut sid: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -896,7 +896,7 @@ pub unsafe extern "C" fn ps_create_sid_files(
     }
     return sid;
 }
-pub unsafe extern "C" fn ps_validate_sid_files(
+pub unsafe fn ps_validate_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
 ) -> zend_result {

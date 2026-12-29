@@ -1713,7 +1713,7 @@ pub unsafe fn php_uri_parser_whatwg_parse_ex(
     }
     return url;
 }
-unsafe extern "C" fn php_uri_parser_whatwg_parse(
+unsafe fn php_uri_parser_whatwg_parse(
     mut uri_str: *const ::core::ffi::c_char,
     mut uri_str_len: size_t,
     mut base_url: *const ::core::ffi::c_void,
@@ -1728,13 +1728,13 @@ unsafe extern "C" fn php_uri_parser_whatwg_parse(
         silent,
     ) as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn php_uri_parser_whatwg_clone(
+unsafe fn php_uri_parser_whatwg_clone(
     mut uri: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let mut lexbor_uri: *const lxb_url_t = uri as *const lxb_url_t;
     return lxb_url_clone(lexbor_parser.mraw, lexbor_uri) as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn php_uri_parser_whatwg_to_string(
+unsafe fn php_uri_parser_whatwg_to_string(
     mut uri: *mut ::core::ffi::c_void,
     mut recomposition_mode: php_uri_recomposition_mode,
     mut exclude_fragment: bool,
@@ -1781,7 +1781,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_to_string(
     }
     return smart_str_extract(&raw mut uri_str);
 }
-unsafe extern "C" fn php_uri_parser_whatwg_destroy(mut uri: *mut ::core::ffi::c_void) {
+unsafe fn php_uri_parser_whatwg_destroy(mut uri: *mut ::core::ffi::c_void) {
     let mut lexbor_uri: *mut lxb_url_t = uri as *mut lxb_url_t;
     lxb_url_destroy(lexbor_uri);
 }
