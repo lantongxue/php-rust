@@ -107,7 +107,7 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
     if php_zend_type_core::value_is_zero(locale_len) {
         locale = intl_locale_get_default() as *mut ::core::ffi::c_char;
     }
-    if locale_len > 156 {
+    if !crate::intl_core::listfmt_locale_len_valid(locale_len) {
         zend_argument_value_error(
             1,
             b"must be less than or equal to %d characters\0".as_ptr()
@@ -128,11 +128,11 @@ pub unsafe extern "C" fn zim_IntlListFormatter___construct(
         _efree(msg as *mut ::core::ffi::c_void);
         return;
     }
-    if php_zend_type_core::value_is_nonzero(type_) && php_zend_type_core::value_is_not_one(type_) && type_ != 2 {
+    if !crate::intl_core::listfmt_option_valid(type_) {
         zend_argument_value_error(2, b"must be one of IntlListFormatter::TYPE_AND, IntlListFormatter::TYPE_OR, or IntlListFormatter::TYPE_UNITS\0".as_ptr() as *const ::core::ffi::c_char);
         return;
     }
-    if php_zend_type_core::value_is_nonzero(width) && php_zend_type_core::value_is_not_one(width) && width != 2 {
+    if !crate::intl_core::listfmt_option_valid(width) {
         zend_argument_value_error(3, b"must be one of IntlListFormatter::WIDTH_WIDE, IntlListFormatter::WIDTH_SHORT, or IntlListFormatter::WIDTH_NARROW\0".as_ptr() as *const ::core::ffi::c_char);
         return;
     }

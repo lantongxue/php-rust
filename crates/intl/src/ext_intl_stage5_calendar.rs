@@ -1634,7 +1634,7 @@ pub unsafe extern "C" fn zif_intlcal_set_minimal_days_in_first_week(
     {
         return;
     }
-    if num_days < 1 || num_days > 7 {
+    if !crate::intl_core::minimal_days_valid(num_days) {
         zend_argument_value_error(
             arg_pos(execute_data, 2),
             b"must be between 1 and 7\0".as_ptr() as *const ::core::ffi::c_char,

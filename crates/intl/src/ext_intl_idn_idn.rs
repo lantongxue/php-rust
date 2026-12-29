@@ -177,7 +177,7 @@ unsafe fn php_intl_idn_handoff(
         zend_argument_must_not_be_empty_error(1);
         return;
     }
-    if zstr_len(domain) > (i32::MAX - 1) as usize {
+    if !crate::intl_core::idn_domain_len_valid(zstr_len(domain)) {
         zend_argument_value_error(
             1,
             b"must be less than %d bytes\0".as_ptr() as *const ::core::ffi::c_char,
@@ -185,7 +185,7 @@ unsafe fn php_intl_idn_handoff(
         );
         return;
     }
-    if variant != INTL_IDN_VARIANT_UTS46 {
+    if !crate::intl_core::idn_variant_valid(variant) {
         // Upstream message says INTL_IDNA_VARIANT_UTS46, arg 2.
         zend_argument_value_error(
             2,

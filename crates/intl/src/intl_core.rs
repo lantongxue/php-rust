@@ -69,6 +69,33 @@ pub fn grapheme_size_valid(size: i64) -> bool { size >= 0 }
 /// 1..=UINT32_MAX/4 (allocation headroom upstream).
 pub fn grapheme_split_cost_valid(v: i64) -> bool { (1..=(u32::MAX/4) as i64).contains(&v) }
 
+
+/// idn_to_ascii/utf8 domain length: upstream rejects above
+/// INT32_MAX-1 bytes (error text says less than INT32_MAX).
+pub fn idn_domain_len_valid(len: usize) -> bool {
+    len <= (i32::MAX - 1) as usize
+}
+
+/// idn variant must be INTL_IDNA_VARIANT_UTS46 (1).
+pub fn idn_variant_valid(variant: i64) -> bool {
+    variant == 1
+}
+
+/// IntlListFormatter locale length cap (156 characters).
+pub fn listfmt_locale_len_valid(len: usize) -> bool {
+    len <= 156
+}
+
+/// IntlListFormatter type/width are each 0, 1 or 2.
+pub fn listfmt_option_valid(v: i64) -> bool {
+    (0..=2).contains(&v)
+}
+
+/// IntlCalendar minimal days in first week is 1..=7.
+pub fn minimal_days_valid(days: i64) -> bool {
+    (1..=7).contains(&days)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -108,5 +135,13 @@ mod tests {
         assert!(grapheme_size_valid(0) && !grapheme_size_valid(-1));
         assert!(grapheme_split_cost_valid(1) && grapheme_split_cost_valid(1073741823));
         assert!(!grapheme_split_cost_valid(0) && !grapheme_split_cost_valid(1073741824));
+        assert!(idn_domain_len_valid(0) && idn_domain_len_valid(2147483646));
+        assert!(!idn_domain_len_valid(2147483647));
+        assert!(idn_variant_valid(1) && !idn_variant_valid(0) && !idn_variant_valid(2));
+        assert!(listfmt_locale_len_valid(156) && !listfmt_locale_len_valid(157));
+        assert!(listfmt_option_valid(0) && listfmt_option_valid(2));
+        assert!(!listfmt_option_valid(-1) && !listfmt_option_valid(3));
+        assert!(minimal_days_valid(1) && minimal_days_valid(7));
+        assert!(!minimal_days_valid(0) && !minimal_days_valid(8));
     }
 }
