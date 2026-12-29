@@ -1325,7 +1325,7 @@ unsafe extern "C" fn zend_weakref_get_debug_info(
     );
     return ht;
 }
-pub unsafe extern "C" fn zim_WeakReference___construct(
+pub unsafe fn zim_WeakReference___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1335,7 +1335,7 @@ pub unsafe extern "C" fn zim_WeakReference___construct(
             as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_WeakReference_create(
+pub unsafe fn zim_WeakReference_create(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1407,7 +1407,7 @@ pub unsafe extern "C" fn zim_WeakReference_create(
     }
     zend_weakref_create(referent, return_value);
 }
-pub unsafe extern "C" fn zim_WeakReference_get(
+pub unsafe fn zim_WeakReference_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2317,7 +2317,7 @@ unsafe extern "C" fn zend_weakmap_get_iterator(
     (*iter).ht_iter = zend_hash_iterator_add(&raw mut (*wm).ht, 0 as HashPosition);
     return &raw mut (*iter).it;
 }
-pub unsafe extern "C" fn zim_WeakMap_offsetGet(
+pub unsafe fn zim_WeakMap_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2361,7 +2361,7 @@ pub unsafe extern "C" fn zim_WeakMap_offsetGet(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-pub unsafe extern "C" fn zim_WeakMap_offsetSet(
+pub unsafe fn zim_WeakMap_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2383,7 +2383,7 @@ pub unsafe extern "C" fn zim_WeakMap_offsetSet(
         value,
     );
 }
-pub unsafe extern "C" fn zim_WeakMap_offsetExists(
+pub unsafe fn zim_WeakMap_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2408,7 +2408,7 @@ pub unsafe extern "C" fn zim_WeakMap_offsetExists(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_WeakMap_offsetUnset(
+pub unsafe fn zim_WeakMap_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2424,7 +2424,7 @@ pub unsafe extern "C" fn zim_WeakMap_offsetUnset(
     }
     zend_weakmap_unset_dimension((*execute_data).This.value.obj as *mut zend_object, key);
 }
-pub unsafe extern "C" fn zim_WeakMap_count(
+pub unsafe fn zim_WeakMap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2449,7 +2449,7 @@ pub unsafe extern "C" fn zim_WeakMap_count(
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_WeakMap_getIterator(
+pub unsafe fn zim_WeakMap_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

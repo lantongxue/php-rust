@@ -3134,7 +3134,7 @@ unsafe extern "C" fn zend_gc_remove_root_tmpvars() {
         ex = (*ex).prev_execute_data;
     }
 }
-unsafe extern "C" fn zif_gc_destructor_fiber(
+unsafe fn zif_gc_destructor_fiber(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -2227,7 +2227,7 @@ pub const _TMP_CODE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const _VAR_CODE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const _UNUSED_CODE: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const _CV_CODE: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-extern "C" fn zif_pass(
+fn zif_pass(
     mut execute_data: *mut php_zend_layout::NominalExecuteData,
     mut return_value: *mut zval,
 ) {

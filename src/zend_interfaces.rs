@@ -1823,7 +1823,7 @@ unsafe fn zend_internal_iterator_ensure_rewound(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_InternalIterator___construct(
+pub unsafe fn zim_InternalIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1832,7 +1832,7 @@ pub unsafe extern "C" fn zim_InternalIterator___construct(
         b"Cannot manually construct InternalIterator\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_InternalIterator_current(
+pub unsafe fn zim_InternalIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1882,7 +1882,7 @@ pub unsafe extern "C" fn zim_InternalIterator_current(
         return;
     }
 }
-pub unsafe extern "C" fn zim_InternalIterator_key(
+pub unsafe fn zim_InternalIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1917,7 +1917,7 @@ pub unsafe extern "C" fn zim_InternalIterator_key(
         return;
     };
 }
-pub unsafe extern "C" fn zim_InternalIterator_next(
+pub unsafe fn zim_InternalIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1943,7 +1943,7 @@ pub unsafe extern "C" fn zim_InternalIterator_next(
         .move_forward
         .expect("non-null function pointer")((*intern).iter as *mut zend_object_iterator);
 }
-pub unsafe extern "C" fn zim_InternalIterator_valid(
+pub unsafe fn zim_InternalIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1976,7 +1976,7 @@ pub unsafe extern "C" fn zim_InternalIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_InternalIterator_rewind(
+pub unsafe fn zim_InternalIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

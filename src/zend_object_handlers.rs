@@ -3947,7 +3947,7 @@ pub unsafe fn zend_get_call_trampoline_func(
     (*func).arg_info = &raw const arg_info as *const zend_arg_info as *mut zend_arg_info;
     return func as *mut zend_function;
 }
-unsafe extern "C" fn zif_zend_parent_hook_get_trampoline(
+unsafe fn zif_zend_parent_hook_get_trampoline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4009,7 +4009,7 @@ unsafe extern "C" fn zif_zend_parent_hook_get_trampoline(
     }
     (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn zif_zend_parent_hook_set_trampoline(
+unsafe fn zif_zend_parent_hook_set_trampoline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
