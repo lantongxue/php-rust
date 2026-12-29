@@ -665,7 +665,7 @@ pub unsafe fn zim_RedisSentinel_ckquorum(
                ,
         ),
         Some(
-            redis_boolean_response
+            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
                ,
         ),
     );
@@ -685,7 +685,7 @@ pub unsafe fn zim_RedisSentinel_failover(
                ,
         ),
         Some(
-            redis_boolean_response
+            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
                ,
         ),
     );
@@ -705,7 +705,7 @@ pub unsafe fn zim_RedisSentinel_flushconfig(
                ,
         ),
         Some(
-            redis_boolean_response
+            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
                ,
         ),
     );
@@ -725,7 +725,7 @@ pub unsafe fn zim_RedisSentinel_getMasterAddrByName(
                ,
         ),
         Some(
-            redis_mbulk_reply_raw
+            php_zend_helpers::transmute_const(redis_mbulk_reply_raw as *const ())
                ,
         ),
     );
@@ -745,7 +745,7 @@ pub unsafe fn zim_RedisSentinel_master(
                ,
         ),
         Some(
-            redis_mbulk_reply_zipped_raw
+            php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_raw as *const ())
                ,
         ),
     );
@@ -765,7 +765,7 @@ pub unsafe fn zim_RedisSentinel_masters(
                ,
         ),
         Some(
-            sentinel_mbulk_reply_zipped_assoc
+            php_zend_helpers::transmute_const(sentinel_mbulk_reply_zipped_assoc as *const ())
                ,
         ),
     );
@@ -785,7 +785,7 @@ pub unsafe fn zim_RedisSentinel_myid(
                ,
         ),
         Some(
-            redis_string_response
+            php_zend_helpers::transmute_const(redis_string_response as *const ())
                ,
         ),
     );
@@ -805,7 +805,7 @@ pub unsafe fn zim_RedisSentinel_ping(
                ,
         ),
         Some(
-            redis_boolean_response
+            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
                ,
         ),
     );
@@ -825,7 +825,7 @@ pub unsafe fn zim_RedisSentinel_reset(
                ,
         ),
         Some(
-            redis_long_response
+            php_zend_helpers::transmute_const(redis_long_response as *const ())
                ,
         ),
     );
@@ -845,7 +845,7 @@ pub unsafe fn zim_RedisSentinel_sentinels(
                ,
         ),
         Some(
-            sentinel_mbulk_reply_zipped_assoc
+            php_zend_helpers::transmute_const(sentinel_mbulk_reply_zipped_assoc as *const ())
                ,
         ),
     );
@@ -865,7 +865,7 @@ pub unsafe fn zim_RedisSentinel_slaves(
                ,
         ),
         Some(
-            sentinel_mbulk_reply_zipped_assoc
+            php_zend_helpers::transmute_const(sentinel_mbulk_reply_zipped_assoc as *const ())
                ,
         ),
     );

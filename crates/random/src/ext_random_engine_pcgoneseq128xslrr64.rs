@@ -398,7 +398,7 @@ unsafe fn range(
         max,
     );
 }
-unsafe extern "C" fn serialize(
+unsafe fn serialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {

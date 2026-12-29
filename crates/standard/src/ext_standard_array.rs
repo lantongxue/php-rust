@@ -1056,7 +1056,7 @@ unsafe fn zend_array_sort(
     zend_array_sort_ex(
         ht,
         Some(
-            zend_sort
+            php_zend_helpers::transmute_const(zend_sort as *const ())
                ,
         ),
         compare_func,
@@ -1570,7 +1570,7 @@ unsafe fn php_array_key_compare_string_natural_general(
     }
     return strnatcmp_ex(s1, l1, s2, l2, php_zend_type_core::value_is_nonzero(fold_case));
 }
-unsafe extern "C" fn php_array_key_compare_string_natural_case(
+unsafe fn php_array_key_compare_string_natural_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1581,7 +1581,7 @@ unsafe extern "C" fn php_array_key_compare_string_natural_case(
     }
     return stable_sort_fallback(a, b);
 }
-unsafe extern "C" fn php_array_reverse_key_compare_string_natural_case(
+unsafe fn php_array_reverse_key_compare_string_natural_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1592,7 +1592,7 @@ unsafe extern "C" fn php_array_reverse_key_compare_string_natural_case(
     }
     return stable_sort_fallback(a, b);
 }
-unsafe extern "C" fn php_array_key_compare_string_natural(
+unsafe fn php_array_key_compare_string_natural(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1603,7 +1603,7 @@ unsafe extern "C" fn php_array_key_compare_string_natural(
     }
     return stable_sort_fallback(a, b);
 }
-unsafe extern "C" fn php_array_reverse_key_compare_string_natural(
+unsafe fn php_array_reverse_key_compare_string_natural(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1756,7 +1756,7 @@ unsafe fn php_array_reverse_key_compare_unstable(
     return php_array_key_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare(
+unsafe fn php_array_reverse_key_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1767,7 +1767,7 @@ unsafe extern "C" fn php_array_reverse_key_compare(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare(
+unsafe fn php_array_key_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1785,7 +1785,7 @@ unsafe fn php_array_key_compare_unstable(
     return php_array_key_compare_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_numeric(
+unsafe fn php_array_key_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1796,7 +1796,7 @@ unsafe extern "C" fn php_array_key_compare_numeric(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_numeric(
+unsafe fn php_array_reverse_key_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1828,7 +1828,7 @@ unsafe fn php_array_key_compare_string_case_unstable(
     return php_array_key_compare_string_case_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_string_case(
+unsafe fn php_array_key_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1846,7 +1846,7 @@ unsafe fn php_array_reverse_key_compare_string_case_unstable(
     return php_array_key_compare_string_case_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_string_case(
+unsafe fn php_array_reverse_key_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1864,7 +1864,7 @@ unsafe fn php_array_reverse_key_compare_string_unstable(
     return php_array_key_compare_string_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_string(
+unsafe fn php_array_key_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1875,7 +1875,7 @@ unsafe extern "C" fn php_array_key_compare_string(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_string(
+unsafe fn php_array_reverse_key_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1886,14 +1886,14 @@ unsafe extern "C" fn php_array_reverse_key_compare_string(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_string_unstable(
+unsafe fn php_array_key_compare_string_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_key_compare_string_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_key_compare_string_locale(
+unsafe fn php_array_reverse_key_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1919,7 +1919,7 @@ unsafe fn php_array_key_compare_string_locale_unstable(
     return php_array_key_compare_string_locale_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_key_compare_string_locale(
+unsafe fn php_array_key_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1930,7 +1930,7 @@ unsafe extern "C" fn php_array_key_compare_string_locale(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare(
+unsafe fn php_array_reverse_data_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1941,14 +1941,14 @@ unsafe extern "C" fn php_array_reverse_data_compare(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_unstable(
+unsafe fn php_array_data_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare(
+unsafe fn php_array_data_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1959,21 +1959,21 @@ unsafe extern "C" fn php_array_data_compare(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_unstable(
+unsafe fn php_array_reverse_data_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_numeric_unstable(
+unsafe fn php_array_reverse_data_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_numeric_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_numeric(
+unsafe fn php_array_data_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1984,14 +1984,14 @@ unsafe extern "C" fn php_array_data_compare_numeric(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_numeric_unstable(
+unsafe fn php_array_data_compare_numeric_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_numeric_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_numeric(
+unsafe fn php_array_reverse_data_compare_numeric(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2002,14 +2002,14 @@ unsafe extern "C" fn php_array_reverse_data_compare_numeric(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_string_case_unstable(
+unsafe fn php_array_data_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_string_case_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_string_case(
+unsafe fn php_array_data_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2020,14 +2020,14 @@ unsafe extern "C" fn php_array_data_compare_string_case(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_string_case_unstable(
+unsafe fn php_array_reverse_data_compare_string_case_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_string_case_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_string_case(
+unsafe fn php_array_reverse_data_compare_string_case(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2052,7 +2052,7 @@ unsafe extern "C" fn php_array_reverse_data_compare_string_unstable(
     return php_array_data_compare_string_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_string(
+unsafe fn php_array_data_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2063,7 +2063,7 @@ unsafe extern "C" fn php_array_data_compare_string(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_string(
+unsafe fn php_array_reverse_data_compare_string(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2074,14 +2074,14 @@ unsafe extern "C" fn php_array_reverse_data_compare_string(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_string_locale_unstable(
+unsafe fn php_array_reverse_data_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_string_locale_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_data_compare_string_locale(
+unsafe fn php_array_reverse_data_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2093,14 +2093,14 @@ unsafe extern "C" fn php_array_reverse_data_compare_string_locale(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_string_locale_unstable(
+unsafe fn php_array_data_compare_string_locale_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_data_compare_string_locale_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_data_compare_string_locale(
+unsafe fn php_array_data_compare_string_locale(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2111,7 +2111,7 @@ unsafe extern "C" fn php_array_data_compare_string_locale(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_natural_compare(
+unsafe fn php_array_reverse_natural_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2122,21 +2122,21 @@ unsafe extern "C" fn php_array_reverse_natural_compare(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_natural_compare_unstable(
+unsafe fn php_array_natural_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_natural_compare_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_natural_compare_unstable(
+unsafe fn php_array_reverse_natural_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_natural_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_natural_compare(
+unsafe fn php_array_natural_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2147,14 +2147,14 @@ unsafe extern "C" fn php_array_natural_compare(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_natural_case_compare_unstable(
+unsafe fn php_array_natural_case_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_natural_case_compare_unstable_i(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_natural_case_compare(
+unsafe fn php_array_natural_case_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2165,14 +2165,14 @@ unsafe extern "C" fn php_array_natural_case_compare(
     return stable_sort_fallback(a, b);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_natural_case_compare_unstable(
+unsafe fn php_array_reverse_natural_case_compare_unstable(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
     return php_array_natural_case_compare_unstable(a, b) * -(1 as ::core::ffi::c_int);
 }
 #[inline(never)]
-unsafe extern "C" fn php_array_reverse_natural_case_compare(
+unsafe fn php_array_reverse_natural_case_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -3624,7 +3624,7 @@ pub unsafe fn zif_rsort(
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
 #[inline]
-unsafe extern "C" fn php_array_user_compare_unstable(
+unsafe fn php_array_user_compare_unstable(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -3713,7 +3713,7 @@ unsafe extern "C" fn php_array_user_compare_unstable(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn php_array_user_compare(
+unsafe fn php_array_user_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -3926,7 +3926,7 @@ pub unsafe fn zif_uasort(
     );
 }
 #[inline]
-unsafe extern "C" fn php_array_user_key_compare_unstable(
+unsafe fn php_array_user_key_compare_unstable(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -4059,7 +4059,7 @@ unsafe extern "C" fn php_array_user_key_compare_unstable(
         0 as ::core::ffi::c_int
     };
 }
-unsafe extern "C" fn php_array_user_key_compare(
+unsafe fn php_array_user_key_compare(
     mut a: *mut Bucket,
     mut b: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -22226,7 +22226,7 @@ pub unsafe fn zif_array_sum(
         execute_data,
         return_value,
         b"Addition\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(add_function),
+        Some(php_zend_helpers::transmute_const(add_function as *const ())),
         0 as zend_long,
     );
 }
@@ -22238,7 +22238,7 @@ pub unsafe fn zif_array_product(
         execute_data,
         return_value,
         b"Multiplication\0" as *const u8 as *const ::core::ffi::c_char,
-        Some(mul_function),
+        Some(php_zend_helpers::transmute_const(mul_function as *const ())),
         1 as zend_long,
     );
 }

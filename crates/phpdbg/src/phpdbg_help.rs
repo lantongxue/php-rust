@@ -753,7 +753,7 @@ pub unsafe fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
     pretty_print(help);
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_do_help(
+pub unsafe fn phpdbg_do_help(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut cmd: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
@@ -832,7 +832,7 @@ pub unsafe extern "C" fn phpdbg_do_help(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_help_aliases(
+pub unsafe fn phpdbg_do_help_aliases(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut c: *const phpdbg_command_t = ::core::ptr::null::<phpdbg_command_t>();
@@ -1131,7 +1131,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'a' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_help_aliases
+                php_zend_helpers::transmute_const(phpdbg_do_help_aliases as *const ())
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)

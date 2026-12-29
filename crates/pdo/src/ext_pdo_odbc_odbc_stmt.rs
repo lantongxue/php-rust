@@ -1070,7 +1070,7 @@ unsafe fn free_cols(mut stmt: *mut pdo_stmt_t, mut S: *mut pdo_odbc_stmt) {
 unsafe fn odbc_free_out_buffer(mut el: *mut zval) {
     _efree((*el).value.ptr);
 }
-unsafe extern "C" fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+unsafe fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
     if php_zend_type_core::ptr_is_present((*S).stmt.is_null())
         && php_zend_type_core::value_is_nonzero(php_pdo_stmt_valid_db_obj_handle(stmt) as ::core::ffi::c_int)
@@ -1212,7 +1212,7 @@ unsafe fn odbc_bind_param(
     );
     return false_0 != 0;
 }
-unsafe extern "C" fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+unsafe fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut rc: RETCODE = 0;
     let mut rc1: RETCODE = 0;
     let mut S: *mut pdo_odbc_stmt = (*stmt).driver_data as *mut pdo_odbc_stmt;
@@ -1509,7 +1509,7 @@ unsafe extern "C" fn odbc_stmt_execute(mut stmt: *mut pdo_stmt_t) -> ::core::ffi
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_stmt_param_hook(
+unsafe fn odbc_stmt_param_hook(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
     mut event_type: pdo_param_event,
@@ -2409,7 +2409,7 @@ unsafe extern "C" fn odbc_stmt_param_hook(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_stmt_fetch(
+unsafe fn odbc_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
@@ -2476,7 +2476,7 @@ unsafe extern "C" fn odbc_stmt_fetch(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_stmt_describe(
+unsafe fn odbc_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -3026,7 +3026,7 @@ unsafe extern "C" fn odbc_stmt_describe(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_stmt_get_column_meta(
+unsafe fn odbc_stmt_get_column_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
@@ -3050,7 +3050,7 @@ unsafe extern "C" fn odbc_stmt_get_column_meta(
     );
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_stmt_get_col(
+unsafe fn odbc_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
@@ -3313,7 +3313,7 @@ unsafe extern "C" fn odbc_stmt_get_col(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_stmt_set_param(
+unsafe fn odbc_stmt_set_param(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
@@ -3370,7 +3370,7 @@ unsafe extern "C" fn odbc_stmt_set_param(
         }
     };
 }
-unsafe extern "C" fn odbc_stmt_get_attr(
+unsafe fn odbc_stmt_get_attr(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
@@ -3440,7 +3440,7 @@ unsafe extern "C" fn odbc_stmt_get_attr(
         }
     };
 }
-unsafe extern "C" fn odbc_stmt_next_rowset(
+unsafe fn odbc_stmt_next_rowset(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut rc: SQLRETURN = 0;
@@ -3463,7 +3463,7 @@ unsafe extern "C" fn odbc_stmt_next_rowset(
     (*S).set_going_long(0 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_stmt_close_cursor(
+unsafe fn odbc_stmt_close_cursor(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut rc: SQLRETURN = 0;
@@ -3480,46 +3480,46 @@ unsafe extern "C" fn odbc_stmt_close_cursor(
 pub static odbc_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            odbc_stmt_dtor,
+            php_zend_helpers::transmute_const(odbc_stmt_dtor as *const ()),
         ),
         executer: Some(
-            odbc_stmt_execute
+            php_zend_helpers::transmute_const(odbc_stmt_execute as *const ())
                ,
         ),
         fetcher: Some(
-            odbc_stmt_fetch
+            php_zend_helpers::transmute_const(odbc_stmt_fetch as *const ())
                ,
         ),
         describer: Some(
-            odbc_stmt_describe
+            php_zend_helpers::transmute_const(odbc_stmt_describe as *const ())
                ,
         ),
         get_col: Some(
-            odbc_stmt_get_col
+            php_zend_helpers::transmute_const(odbc_stmt_get_col as *const ())
                ,
         ),
         param_hook: Some(
-            odbc_stmt_param_hook
+            php_zend_helpers::transmute_const(odbc_stmt_param_hook as *const ())
                ,
         ),
         set_attribute: Some(
-            odbc_stmt_set_param
+            php_zend_helpers::transmute_const(odbc_stmt_set_param as *const ())
                ,
         ),
         get_attribute: Some(
-            odbc_stmt_get_attr
+            php_zend_helpers::transmute_const(odbc_stmt_get_attr as *const ())
                ,
         ),
         get_column_meta: Some(
-            odbc_stmt_get_column_meta
+            php_zend_helpers::transmute_const(odbc_stmt_get_column_meta as *const ())
                ,
         ),
         next_rowset: Some(
-            odbc_stmt_next_rowset
+            php_zend_helpers::transmute_const(odbc_stmt_next_rowset as *const ())
                ,
         ),
         cursor_closer: Some(
-            odbc_stmt_close_cursor
+            php_zend_helpers::transmute_const(odbc_stmt_close_cursor as *const ())
                ,
         ),
     }

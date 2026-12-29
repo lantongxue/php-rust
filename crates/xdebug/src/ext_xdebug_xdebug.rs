@@ -2110,7 +2110,7 @@ pub unsafe fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
     }
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
+pub unsafe fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
     let mut op_array: *mut zend_op_array = &raw mut (*(*frame).func).op_array;
     let mut lineno: ::core::ffi::c_int = 0;
     if xdebug_global_mode == XDEBUG_MODE_OFF {
@@ -2171,7 +2171,7 @@ pub unsafe extern "C" fn xdebug_zend_shutdown(mut extension: *mut zend_extension
     xdebug_debugger_zend_shutdown();
     xdebug_library_zend_shutdown();
 }
-pub unsafe extern "C" fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
+pub unsafe fn xdebug_init_oparray(mut op_array: *mut zend_op_array) {
     if xdebug_global_mode == XDEBUG_MODE_OFF {
         return;
     }

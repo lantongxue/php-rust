@@ -1180,7 +1180,7 @@ unsafe fn proc_open_pipe_must_not_close(mut pipe_0: *const zend_resource) -> boo
     return php_zend_type_core::ptr_is_present(stream.is_null())
         && php_zend_type_core::flags_any_set((*stream).flags, PHP_STREAM_FLAG_NO_FCLOSE as uint32_t);
 }
-unsafe extern "C" fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
+unsafe fn proc_open_rsrc_dtor(mut rsrc: *mut zend_resource) {
     let mut proc_0: *mut php_process_handle = (*rsrc).ptr as *mut php_process_handle;
     let mut wstatus: ::core::ffi::c_int = 0;
     let mut waitpid_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

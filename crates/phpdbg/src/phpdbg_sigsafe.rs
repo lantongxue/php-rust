@@ -396,7 +396,7 @@ pub type _zend_phpdbg_globals = php_zend_layout::ZendPhpdbgGlobals<C2RustUnnamed
 pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V2;
 pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V3;
 pub type zend_phpdbg_globals = _zend_phpdbg_globals;
-unsafe extern "C" fn zend_mm_mem_alloc(
+unsafe fn zend_mm_mem_alloc(
     mut storage: *mut zend_mm_storage,
     mut size: size_t,
     mut alignment: size_t,
@@ -437,7 +437,7 @@ unsafe extern "C" fn zend_mm_mem_alloc(
     });
     return NULL;
 }
-extern "C" fn zend_mm_mem_free(
+fn zend_mm_mem_free(
     mut storage: *mut zend_mm_storage,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -446,11 +446,11 @@ pub unsafe fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
     let mut mem: *mut phpdbg_signal_safe_mem = &raw mut phpdbg_globals.sigsafe_mem;
     let phpdbg_handlers: zend_mm_handlers = _zend_mm_handlers {
         chunk_alloc: Some(
-            zend_mm_mem_alloc
+            php_zend_helpers::transmute_const(zend_mm_mem_alloc as *const ())
                ,
         ),
         chunk_free: Some(
-            zend_mm_mem_free
+            php_zend_helpers::transmute_const(zend_mm_mem_free as *const ())
                ,
         ),
         chunk_truncate: None,

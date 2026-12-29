@@ -2136,7 +2136,7 @@ unsafe fn php_pgsql_set_default_link(mut obj: *mut zend_object) {
     }
     pgsql_globals.default_link = obj;
 }
-unsafe extern "C" fn _close_pgsql_plink(mut rsrc: *mut zend_resource) {
+unsafe fn _close_pgsql_plink(mut rsrc: *mut zend_resource) {
     let mut link: *mut PGconn = (*rsrc).ptr as *mut PGconn;
     let mut res: *mut PGresult = ::core::ptr::null_mut::<PGresult>();
     loop {
@@ -2151,7 +2151,7 @@ unsafe extern "C" fn _close_pgsql_plink(mut rsrc: *mut zend_resource) {
     pgsql_globals.num_links -= 1;
     (*rsrc).ptr = NULL_2;
 }
-unsafe extern "C" fn _php_pgsql_notice_handler(
+unsafe fn _php_pgsql_notice_handler(
     mut l: *mut ::core::ffi::c_void,
     mut message: *const ::core::ffi::c_char,
 ) {

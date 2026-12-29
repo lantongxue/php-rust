@@ -2011,7 +2011,7 @@ unsafe fn extract_token_id_to_replace(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn on_event(
+unsafe fn on_event(
     mut event: zend_php_scanner_event,
     mut token: ::core::ffi::c_int,
     mut line: ::core::ffi::c_int,

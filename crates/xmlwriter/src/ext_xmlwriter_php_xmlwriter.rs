@@ -2798,7 +2798,7 @@ pub unsafe fn zim_XMLWriter_toUri(
         ::core::ptr::null_mut::<smart_str>(),
     );
 }
-unsafe extern "C" fn xml_writer_stream_write_memory(
+unsafe fn xml_writer_stream_write_memory(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
@@ -2807,7 +2807,7 @@ unsafe extern "C" fn xml_writer_stream_write_memory(
     smart_str_appendl(output, buffer, len as size_t);
     return len;
 }
-unsafe extern "C" fn xml_writer_stream_close_memory(
+unsafe fn xml_writer_stream_close_memory(
     mut context: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     let mut output: *mut smart_str = context as *mut smart_str;
@@ -2991,7 +2991,7 @@ pub unsafe fn zim_XMLWriter_toMemory(
     }
     xml_writer_create_static(execute_data, return_value, writer, output);
 }
-unsafe extern "C" fn xml_writer_stream_write(
+unsafe fn xml_writer_stream_write(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
@@ -3003,7 +3003,7 @@ unsafe extern "C" fn xml_writer_stream_write(
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn xml_writer_stream_close(
+unsafe fn xml_writer_stream_close(
     mut context: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     let mut resource: *mut zend_resource = context as *mut zend_resource;

@@ -2175,7 +2175,7 @@ unsafe fn phar_tar_writeheaders_int(
     (*entry).offset = (*entry).offset_abs;
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn phar_tar_writeheaders(
+unsafe fn phar_tar_writeheaders(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -2246,7 +2246,7 @@ unsafe fn phar_tar_setmetadata(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn phar_tar_setupmetadata(
+unsafe fn phar_tar_setupmetadata(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -2855,7 +2855,7 @@ pub unsafe fn phar_tar_flush(
     zend_hash_apply_with_argument(
         &raw mut (*phar).manifest,
         Some(
-            phar_tar_setupmetadata
+            php_zend_helpers::transmute_const(phar_tar_setupmetadata as *const ())
                ,
         ),
         &raw mut pass as *mut ::core::ffi::c_void,
@@ -2870,7 +2870,7 @@ pub unsafe fn phar_tar_flush(
     zend_hash_apply_with_argument(
         &raw mut (*phar).manifest,
         Some(
-            phar_tar_writeheaders
+            php_zend_helpers::transmute_const(phar_tar_writeheaders as *const ())
                ,
         ),
         &raw mut pass as *mut ::core::ffi::c_void,

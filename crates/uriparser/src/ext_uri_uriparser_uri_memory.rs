@@ -48,27 +48,27 @@ pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_FAULTY: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
-unsafe extern "C" fn uriDefaultMalloc(
+unsafe fn uriDefaultMalloc(
     mut unused_memory: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return malloc(size);
 }
-unsafe extern "C" fn uriDefaultCalloc(
+unsafe fn uriDefaultCalloc(
     mut unused_memory: *mut UriMemoryManager,
     mut nmemb: size_t,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return calloc(nmemb, size);
 }
-unsafe extern "C" fn uriDefaultRealloc(
+unsafe fn uriDefaultRealloc(
     mut unused_memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
     return realloc(ptr, size);
 }
-unsafe extern "C" fn uriDefaultReallocarray(
+unsafe fn uriDefaultReallocarray(
     mut unused_memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut nmemb: size_t,
@@ -81,7 +81,7 @@ unsafe extern "C" fn uriDefaultReallocarray(
     }
     return realloc(ptr, total_size);
 }
-unsafe extern "C" fn uriDefaultFree(
+unsafe fn uriDefaultFree(
     mut unused_memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
 ) {
@@ -100,7 +100,7 @@ pub unsafe extern "C" fn uriMemoryManagerIsComplete(
         URI_FALSE
     };
 }
-pub unsafe extern "C" fn uriEmulateCalloc(
+pub unsafe fn uriEmulateCalloc(
     mut memory: *mut UriMemoryManager,
     mut nmemb: size_t,
     mut size: size_t,
@@ -128,7 +128,7 @@ pub unsafe extern "C" fn uriEmulateCalloc(
     memset(buffer, 0 as ::core::ffi::c_int, total_size);
     return buffer;
 }
-pub unsafe extern "C" fn uriEmulateReallocarray(
+pub unsafe fn uriEmulateReallocarray(
     mut memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut nmemb: size_t,
@@ -149,7 +149,7 @@ pub unsafe extern "C" fn uriEmulateReallocarray(
             "non-null function pointer",
         )(memory as *mut UriMemoryManagerStruct, ptr, total_size);
 }
-unsafe extern "C" fn uriDecorateMalloc(
+unsafe fn uriDecorateMalloc(
     mut memory: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -193,7 +193,7 @@ unsafe extern "C" fn uriDecorateMalloc(
     return (buffer as *mut ::core::ffi::c_char).offset(extraBytes as isize)
         as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn uriDecorateRealloc(
+unsafe fn uriDecorateRealloc(
     mut memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -250,7 +250,7 @@ unsafe extern "C" fn uriDecorateRealloc(
         .expect("non-null function pointer")(memory as *mut UriMemoryManagerStruct, ptr);
     return newBuffer;
 }
-unsafe extern "C" fn uriDecorateFree(
+unsafe fn uriDecorateFree(
     mut memory: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
 ) {

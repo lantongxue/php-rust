@@ -516,7 +516,7 @@ pub static mut phpdbg_info_commands: [phpdbg_command_t; 11] = [_phpdbg_command_t
     parent: ::core::ptr::null::<phpdbg_command_t>(),
     flags: false,
 }; 11];
-pub unsafe extern "C" fn phpdbg_do_info_break(
+pub unsafe fn phpdbg_do_info_break(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     phpdbg_print_breakpoints(PHPDBG_BREAK_FILE as zend_ulong);
@@ -530,7 +530,7 @@ pub unsafe extern "C" fn phpdbg_do_info_break(
     phpdbg_print_breakpoints(PHPDBG_BREAK_OPCODE as zend_ulong);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_info_files(
+pub unsafe fn phpdbg_do_info_files(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut fname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -611,7 +611,7 @@ pub unsafe extern "C" fn phpdbg_do_info_files(
     phpdbg_globals.sigsegv_bailout = __orig_bailout_0;
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_info_error(
+pub unsafe fn phpdbg_do_info_error(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(core_globals.last_error_message.is_null()) {
@@ -653,7 +653,7 @@ pub unsafe extern "C" fn phpdbg_do_info_error(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_info_constants(
+pub unsafe fn phpdbg_do_info_constants(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut consts: HashTable = _zend_array {
@@ -1531,17 +1531,17 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
     zend_hash_destroy(&raw mut vars);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_info_vars(
+pub unsafe fn phpdbg_do_info_vars(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     return phpdbg_print_symbols(false);
 }
-pub unsafe extern "C" fn phpdbg_do_info_globals(
+pub unsafe fn phpdbg_do_info_globals(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     return phpdbg_print_symbols(true);
 }
-pub unsafe extern "C" fn phpdbg_do_info_literal(
+pub unsafe fn phpdbg_do_info_literal(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut in_executor: bool = php_zend_type_core::value_is_nonzero(phpdbg_globals.in_execution as ::core::ffi::c_int)
@@ -1627,7 +1627,7 @@ pub unsafe extern "C" fn phpdbg_do_info_literal(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_info_memory(
+pub unsafe fn phpdbg_do_info_memory(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut used: size_t = 0;
@@ -1734,7 +1734,7 @@ unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
         zend_hash_num_elements(&(*ce).function_table),
     );
 }
-pub unsafe extern "C" fn phpdbg_do_info_classes(
+pub unsafe fn phpdbg_do_info_classes(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -1885,7 +1885,7 @@ pub unsafe extern "C" fn phpdbg_do_info_classes(
     zend_hash_destroy(&raw mut classes);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_info_funcs(
+pub unsafe fn phpdbg_do_info_funcs(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut zf: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
@@ -2041,7 +2041,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'b' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_break
+                php_zend_helpers::transmute_const(phpdbg_do_info_break as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2059,7 +2059,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'F' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_files
+                php_zend_helpers::transmute_const(phpdbg_do_info_files as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2077,7 +2077,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_classes
+                php_zend_helpers::transmute_const(phpdbg_do_info_classes as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2095,7 +2095,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_funcs
+                php_zend_helpers::transmute_const(phpdbg_do_info_funcs as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2113,7 +2113,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'e' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_error
+                php_zend_helpers::transmute_const(phpdbg_do_info_error as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2132,7 +2132,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'd' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_constants
+                php_zend_helpers::transmute_const(phpdbg_do_info_constants as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2150,7 +2150,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'v' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_vars
+                php_zend_helpers::transmute_const(phpdbg_do_info_vars as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2168,7 +2168,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'g' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_globals
+                php_zend_helpers::transmute_const(phpdbg_do_info_globals as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2187,7 +2187,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_literal
+                php_zend_helpers::transmute_const(phpdbg_do_info_literal as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2206,7 +2206,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_info_memory
+                php_zend_helpers::transmute_const(phpdbg_do_info_memory as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

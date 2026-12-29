@@ -1897,7 +1897,7 @@ unsafe fn xml_handler_aborted() -> bool {
         || (executor_globals.delayed_oom.state as ::core::ffi::c_uint
             != ZEND_OOM_STATE_NONE as ::core::ffi::c_int as ::core::ffi::c_uint);
 }
-pub unsafe extern "C" fn xml_startElementHandler(
+pub unsafe fn xml_startElementHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut name: *const XML_Char,
     mut attributes: *mut *const XML_Char,
@@ -2178,7 +2178,7 @@ pub unsafe extern "C" fn xml_startElementHandler(
     }
     zend_string_release_ex(tag_name as *mut zend_string, false);
 }
-pub unsafe extern "C" fn xml_endElementHandler(
+pub unsafe fn xml_endElementHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut name: *const XML_Char,
 ) {
@@ -2311,7 +2311,7 @@ pub unsafe extern "C" fn xml_endElementHandler(
     }
     (*parser).level -= 1;
 }
-pub unsafe extern "C" fn xml_characterDataHandler(
+pub unsafe fn xml_characterDataHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut s: *const XML_Char,
     mut len: ::core::ffi::c_int,
@@ -2585,7 +2585,7 @@ pub unsafe extern "C" fn xml_characterDataHandler(
         }
     };
 }
-pub unsafe extern "C" fn xml_processingInstructionHandler(
+pub unsafe fn xml_processingInstructionHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut target: *const XML_Char,
     mut data: *const XML_Char,
@@ -2645,7 +2645,7 @@ pub unsafe extern "C" fn xml_processingInstructionHandler(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn xml_defaultHandler(
+pub unsafe fn xml_defaultHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut s: *const XML_Char,
     mut len: ::core::ffi::c_int,
@@ -2692,7 +2692,7 @@ pub unsafe extern "C" fn xml_defaultHandler(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn xml_unparsedEntityDeclHandler(
+pub unsafe fn xml_unparsedEntityDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut entityName: *const XML_Char,
     mut base: *const XML_Char,
@@ -2787,7 +2787,7 @@ pub unsafe extern "C" fn xml_unparsedEntityDeclHandler(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn xml_notationDeclHandler(
+pub unsafe fn xml_notationDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut notationName: *const XML_Char,
     mut base: *const XML_Char,
@@ -2869,7 +2869,7 @@ pub unsafe extern "C" fn xml_notationDeclHandler(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn xml_externalEntityRefHandler(
+pub unsafe fn xml_externalEntityRefHandler(
     mut userData: XML_Parser,
     mut openEntityNames: *const XML_Char,
     mut base: *const XML_Char,
@@ -2965,7 +2965,7 @@ pub unsafe extern "C" fn xml_externalEntityRefHandler(
     }
     return ret;
 }
-pub unsafe extern "C" fn xml_startNamespaceDeclHandler(
+pub unsafe fn xml_startNamespaceDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut prefix: *const XML_Char,
     mut uri: *const XML_Char,
@@ -3024,7 +3024,7 @@ pub unsafe extern "C" fn xml_startNamespaceDeclHandler(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn xml_endNamespaceDeclHandler(
+pub unsafe fn xml_endNamespaceDeclHandler(
     mut userData: *mut ::core::ffi::c_void,
     mut prefix: *const XML_Char,
 ) {
@@ -3783,11 +3783,11 @@ pub unsafe fn zif_xml_set_element_handler(
     php_XML_SetElementHandler(
         (*parser).parser,
         Some(
-            xml_startElementHandler
+            php_zend_helpers::transmute_const(xml_startElementHandler as *const ())
                ,
         ),
         Some(
-            xml_endElementHandler
+            php_zend_helpers::transmute_const(xml_endElementHandler as *const ())
                ,
         ),
     );
@@ -3924,7 +3924,7 @@ pub unsafe fn zif_xml_set_character_data_handler(
     php_XML_SetCharacterDataHandler(
         (*parser).parser,
         Some(
-            xml_characterDataHandler
+            php_zend_helpers::transmute_const(xml_characterDataHandler as *const ())
                ,
         ),
     );
@@ -3967,7 +3967,7 @@ pub unsafe fn zif_xml_set_processing_instruction_handler(
     php_XML_SetProcessingInstructionHandler(
         (*parser).parser,
         Some(
-            xml_processingInstructionHandler
+            php_zend_helpers::transmute_const(xml_processingInstructionHandler as *const ())
                ,
         ),
     );
@@ -4007,7 +4007,7 @@ pub unsafe fn zif_xml_set_default_handler(
     php_XML_SetDefaultHandler(
         (*parser).parser,
         Some(
-            xml_defaultHandler
+            php_zend_helpers::transmute_const(xml_defaultHandler as *const ())
                ,
         ),
     );
@@ -4047,7 +4047,7 @@ pub unsafe fn zif_xml_set_unparsed_entity_decl_handler(
     php_XML_SetUnparsedEntityDeclHandler(
         (*parser).parser,
         Some(
-            xml_unparsedEntityDeclHandler
+            php_zend_helpers::transmute_const(xml_unparsedEntityDeclHandler as *const ())
                ,
         ),
     );
@@ -4087,7 +4087,7 @@ pub unsafe fn zif_xml_set_notation_decl_handler(
     php_XML_SetNotationDeclHandler(
         (*parser).parser,
         Some(
-            xml_notationDeclHandler
+            php_zend_helpers::transmute_const(xml_notationDeclHandler as *const ())
                ,
         ),
     );
@@ -4127,7 +4127,7 @@ pub unsafe fn zif_xml_set_external_entity_ref_handler(
     php_XML_SetExternalEntityRefHandler(
         (*parser).parser,
         Some(
-            xml_externalEntityRefHandler
+            php_zend_helpers::transmute_const(xml_externalEntityRefHandler as *const ())
                ,
         ),
     );
@@ -4167,7 +4167,7 @@ pub unsafe fn zif_xml_set_start_namespace_decl_handler(
     php_XML_SetStartNamespaceDeclHandler(
         (*parser).parser,
         Some(
-            xml_startNamespaceDeclHandler
+            php_zend_helpers::transmute_const(xml_startNamespaceDeclHandler as *const ())
                ,
         ),
     );
@@ -4207,7 +4207,7 @@ pub unsafe fn zif_xml_set_end_namespace_decl_handler(
     php_XML_SetEndNamespaceDeclHandler(
         (*parser).parser,
         Some(
-            xml_endNamespaceDeclHandler
+            php_zend_helpers::transmute_const(xml_endNamespaceDeclHandler as *const ())
                ,
         ),
     );
@@ -4324,18 +4324,18 @@ pub unsafe fn zif_xml_parse_into_struct(
     php_XML_SetElementHandler(
         (*parser).parser,
         Some(
-            xml_startElementHandler
+            php_zend_helpers::transmute_const(xml_startElementHandler as *const ())
                ,
         ),
         Some(
-            xml_endElementHandler
+            php_zend_helpers::transmute_const(xml_endElementHandler as *const ())
                ,
         ),
     );
     php_XML_SetCharacterDataHandler(
         (*parser).parser,
         Some(
-            xml_characterDataHandler
+            php_zend_helpers::transmute_const(xml_characterDataHandler as *const ())
                ,
         ),
     );

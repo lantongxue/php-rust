@@ -4381,7 +4381,7 @@ pub unsafe fn phar_add_virtual_dirs(
         }
     };
 }
-unsafe extern "C" fn phar_update_cached_entry(
+unsafe fn phar_update_cached_entry(
     mut data: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -4597,18 +4597,18 @@ unsafe fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_data) {
     _zend_hash_init(
         &raw mut newmanifest,
         ::core::mem::size_of::<phar_entry_info>() as uint32_t,
-        Some(destroy_phar_manifest_entry),
+        Some(php_zend_helpers::transmute_const(destroy_phar_manifest_entry as *const ())),
         false,
     );
     zend_hash_copy(
         &raw mut newmanifest,
         &raw mut (**pphar).manifest,
-        Some(phar_manifest_copy_ctor),
+        Some(php_zend_helpers::transmute_const(phar_manifest_copy_ctor as *const ())),
     );
     zend_hash_apply_with_argument(
         &raw mut newmanifest,
         Some(
-            phar_update_cached_entry
+            php_zend_helpers::transmute_const(phar_update_cached_entry as *const ())
                ,
         ),
         phar as *mut ::core::ffi::c_void,

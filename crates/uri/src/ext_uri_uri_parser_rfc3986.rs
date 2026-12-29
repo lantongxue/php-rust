@@ -504,7 +504,7 @@ use php_zend_helpers::zend_memrchr;
 use php_zend_helpers::zend_mempcpy;
 
 pub const PHP_URI_PARSER_RFC3986: [::core::ffi::c_char; 16] = { const __S: &[u8; 16] = b"Uri\\Rfc3986\\Uri\0"; let mut __a = [0 as ::core::ffi::c_char; 16]; let mut __i = 0usize; while __i < 16 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_malloc(
+unsafe fn php_uri_parser_rfc3986_memory_manager_malloc(
     mut memory_manager: *mut UriMemoryManager,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -591,7 +591,7 @@ unsafe fn php_uri_parser_rfc3986_memory_manager_calloc(
         _ecalloc(nmemb, size)
     };
 }
-unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_realloc(
+unsafe fn php_uri_parser_rfc3986_memory_manager_realloc(
     mut memory_manager: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -602,7 +602,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_realloc(
         _safe_erealloc(ptr, 1 as size_t, size, 0 as size_t)
     };
 }
-unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_reallocarray(
+unsafe fn php_uri_parser_rfc3986_memory_manager_reallocarray(
     mut memory_manager: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
     mut nmemb: size_t,
@@ -614,7 +614,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_reallocarray(
         _safe_erealloc(ptr, nmemb, size, 0 as size_t)
     };
 }
-unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_destroy(
+unsafe fn php_uri_parser_rfc3986_memory_manager_destroy(
     mut memory_manager: *mut UriMemoryManager,
     mut ptr: *mut ::core::ffi::c_void,
 ) {

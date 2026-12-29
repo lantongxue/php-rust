@@ -5487,7 +5487,7 @@ unsafe fn php_sxe_iterator_rewind(mut iter: *mut zend_object_iterator) {
     sxe = (*iterator).sxe;
     php_sxe_reset_iterator(sxe);
 }
-pub unsafe extern "C" fn simplexml_export_node(
+pub unsafe fn simplexml_export_node(
     mut object: *mut zval,
 ) -> *mut ::core::ffi::c_void {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
@@ -5735,7 +5735,7 @@ pub unsafe fn zm_startup_simplexml(
     php_libxml_register_export(
         ce_SimpleXMLElement,
         Some(
-            simplexml_export_node
+            php_zend_helpers::transmute_const(simplexml_export_node as *const ())
                ,
         ),
     );

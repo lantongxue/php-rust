@@ -10177,7 +10177,7 @@ unsafe fn schema_attributeGroup(
     }
     return TRUE;
 }
-unsafe extern "C" fn copy_extra_attribute(mut zv: *mut zval) {
+unsafe fn copy_extra_attribute(mut zv: *mut zval) {
     let mut new_attr: sdlExtraAttributePtr = ::core::ptr::null_mut::<
         _sdlExtraAttribute,
     >();

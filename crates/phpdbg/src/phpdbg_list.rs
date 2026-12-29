@@ -536,7 +536,7 @@ pub static mut phpdbg_list_commands: [phpdbg_command_t; 5] = [_phpdbg_command_t 
     flags: false,
 }; 5];
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_do_list_lines(
+pub unsafe fn phpdbg_do_list_lines(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_absent(phpdbg_globals.exec.is_null()) && !zend_is_executing() {
@@ -609,14 +609,14 @@ pub unsafe extern "C" fn phpdbg_do_list_lines(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_list_func(
+pub unsafe fn phpdbg_do_list_func(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     phpdbg_list_function_byname((*param).str_0, (*param).len);
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn phpdbg_do_list_method(
+pub unsafe fn phpdbg_do_list_method(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -658,7 +658,7 @@ pub unsafe extern "C" fn phpdbg_do_list_method(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_list_class(
+pub unsafe fn phpdbg_do_list_class(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -1676,7 +1676,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_list_lines
+                php_zend_helpers::transmute_const(phpdbg_do_list_lines as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1696,7 +1696,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_list_class
+                php_zend_helpers::transmute_const(phpdbg_do_list_class as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1716,7 +1716,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_list_method
+                php_zend_helpers::transmute_const(phpdbg_do_list_method as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1736,7 +1736,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_list_func
+                php_zend_helpers::transmute_const(phpdbg_do_list_func as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

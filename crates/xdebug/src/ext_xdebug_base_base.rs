@@ -2145,7 +2145,7 @@ unsafe fn xdebug_execute_internal_end(
         xdebug_vector_pop(xdebug_globals.globals.base.stack);
     }
 }
-unsafe extern "C" fn xdebug_execute_begin(mut execute_data: *mut zend_execute_data) {
+unsafe fn xdebug_execute_begin(mut execute_data: *mut zend_execute_data) {
     if php_zend_type_core::ptr_is_absent(xdebug_globals.globals.base.stack.is_null()) {
         return;
     }
@@ -2156,7 +2156,7 @@ unsafe extern "C" fn xdebug_execute_begin(mut execute_data: *mut zend_execute_da
         xdebug_execute_internal_begin(execute_data);
     }
 }
-unsafe extern "C" fn xdebug_execute_end(
+unsafe fn xdebug_execute_end(
     mut execute_data: *mut zend_execute_data,
     mut retval: *mut zval,
 ) {
@@ -2170,7 +2170,7 @@ unsafe extern "C" fn xdebug_execute_end(
         xdebug_execute_internal_end(execute_data, retval);
     }
 }
-extern "C" fn xdebug_observer_init(
+fn xdebug_observer_init(
     mut execute_data: *mut zend_execute_data,
 ) -> zend_observer_fcall_handlers {
     return _zend_observer_fcall_handlers {
@@ -2371,7 +2371,7 @@ unsafe fn find_stack_for_fiber(
     );
     return (*entry).stack;
 }
-unsafe extern "C" fn xdebug_fiber_switch_observer(
+unsafe fn xdebug_fiber_switch_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {

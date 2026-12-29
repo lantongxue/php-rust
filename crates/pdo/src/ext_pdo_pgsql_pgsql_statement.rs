@@ -1073,7 +1073,7 @@ unsafe fn pgsql_stmt_finish(
         (*S).is_prepared = false_0 != 0;
     }
 }
-unsafe extern "C" fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
+unsafe fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
     let mut server_obj_usable: bool = php_pdo_stmt_valid_db_obj_handle(stmt);
     if server_obj_usable {
@@ -1152,7 +1152,7 @@ unsafe extern "C" fn pgsql_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::
     (*stmt).driver_data = NULL_1;
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pgsql_stmt_execute(
+unsafe fn pgsql_stmt_execute(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     let mut S: *mut pdo_pgsql_stmt = (*stmt).driver_data as *mut pdo_pgsql_stmt;
@@ -1435,7 +1435,7 @@ unsafe extern "C" fn pgsql_stmt_execute(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pgsql_stmt_param_hook(
+unsafe fn pgsql_stmt_param_hook(
     mut stmt: *mut pdo_stmt_t,
     mut param: *mut pdo_bound_param_data,
     mut event_type: pdo_param_event,
@@ -1728,7 +1728,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pgsql_stmt_fetch(
+unsafe fn pgsql_stmt_fetch(
     mut stmt: *mut pdo_stmt_t,
     mut ori: pdo_fetch_orientation,
     mut offset: zend_long,
@@ -1873,7 +1873,7 @@ unsafe extern "C" fn pgsql_stmt_fetch(
         }
     };
 }
-unsafe extern "C" fn pgsql_stmt_describe(
+unsafe fn pgsql_stmt_describe(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1894,7 +1894,7 @@ unsafe extern "C" fn pgsql_stmt_describe(
     (*(*S).cols.offset(colno as isize)).pgsql_type = PQftype((*S).result, colno);
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pgsql_stmt_get_col(
+unsafe fn pgsql_stmt_get_col(
     mut stmt: *mut pdo_stmt_t,
     mut colno: ::core::ffi::c_int,
     mut result: *mut zval,
@@ -2097,7 +2097,7 @@ unsafe fn pdo_pgsql_translate_oid_to_table(
     PQclear(tmp_res);
     return table_name;
 }
-unsafe extern "C" fn pgsql_stmt_get_column_meta(
+unsafe fn pgsql_stmt_get_column_meta(
     mut stmt: *mut pdo_stmt_t,
     mut colno: zend_long,
     mut return_value: *mut zval,
@@ -2272,12 +2272,12 @@ unsafe extern "C" fn pgsql_stmt_get_column_meta(
     );
     return 1 as ::core::ffi::c_int;
 }
-extern "C" fn pdo_pgsql_stmt_cursor_closer(
+fn pdo_pgsql_stmt_cursor_closer(
     mut stmt: *mut pdo_stmt_t,
 ) -> ::core::ffi::c_int {
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn pgsql_stmt_get_attr(
+unsafe fn pgsql_stmt_get_attr(
     mut stmt: *mut pdo_stmt_t,
     mut attr: zend_long,
     mut val: *mut zval,
@@ -2322,41 +2322,41 @@ unsafe extern "C" fn pgsql_stmt_get_attr(
 pub static pgsql_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            pgsql_stmt_dtor
+            php_zend_helpers::transmute_const(pgsql_stmt_dtor as *const ())
                ,
         ),
         executer: Some(
-            pgsql_stmt_execute
+            php_zend_helpers::transmute_const(pgsql_stmt_execute as *const ())
                ,
         ),
         fetcher: Some(
-            pgsql_stmt_fetch
+            php_zend_helpers::transmute_const(pgsql_stmt_fetch as *const ())
                ,
         ),
         describer: Some(
-            pgsql_stmt_describe
+            php_zend_helpers::transmute_const(pgsql_stmt_describe as *const ())
                ,
         ),
         get_col: Some(
-            pgsql_stmt_get_col
+            php_zend_helpers::transmute_const(pgsql_stmt_get_col as *const ())
                ,
         ),
         param_hook: Some(
-            pgsql_stmt_param_hook
+            php_zend_helpers::transmute_const(pgsql_stmt_param_hook as *const ())
                ,
         ),
         set_attribute: None,
         get_attribute: Some(
-            pgsql_stmt_get_attr
+            php_zend_helpers::transmute_const(pgsql_stmt_get_attr as *const ())
                ,
         ),
         get_column_meta: Some(
-            pgsql_stmt_get_column_meta
+            php_zend_helpers::transmute_const(pgsql_stmt_get_column_meta as *const ())
                ,
         ),
         next_rowset: None,
         cursor_closer: Some(
-            pdo_pgsql_stmt_cursor_closer
+            php_zend_helpers::transmute_const(pdo_pgsql_stmt_cursor_closer as *const ())
                ,
         ),
     }

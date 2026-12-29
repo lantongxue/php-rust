@@ -1910,7 +1910,7 @@ pub unsafe fn zif_xdebug_stop_code_coverage(
     xdebug_globals.globals.coverage.code_coverage_active = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn xdebug_lineno_cmp(
+unsafe fn xdebug_lineno_cmp(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -2663,7 +2663,7 @@ unsafe fn find_path_info_for_fiber(
     );
     return (*entry).path_info;
 }
-unsafe extern "C" fn xdebug_fiber_switch_coverage_observer(
+unsafe fn xdebug_fiber_switch_coverage_observer(
     mut from: *mut zend_fiber_context,
     mut to: *mut zend_fiber_context,
 ) {

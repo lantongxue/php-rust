@@ -814,7 +814,7 @@ static mut user_filter_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut stream_bucket_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
-unsafe extern "C" fn php_bucket_dtor(mut res: *mut zend_resource) {
+unsafe fn php_bucket_dtor(mut res: *mut zend_resource) {
     let mut bucket: *mut php_stream_bucket = (*res).ptr as *mut php_stream_bucket;
     if php_zend_type_core::ptr_is_present(bucket.is_null()) {
         php_stream_bucket_delref(bucket);

@@ -1273,7 +1273,7 @@ unsafe fn php_xsl_xslt_apply_params(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn xsl_proxy_factory(
+unsafe fn xsl_proxy_factory(
     mut node: xmlNodePtr,
     mut child: *mut zval,
     mut intern: *mut dom_object,
@@ -1353,20 +1353,20 @@ unsafe fn xsl_ext_function_php(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn xsl_ext_function_string_php(
+pub unsafe fn xsl_ext_function_string_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
     xsl_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_STRING);
 }
 #[no_mangle]
-pub unsafe extern "C" fn xsl_ext_function_object_php(
+pub unsafe fn xsl_ext_function_object_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
     xsl_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_NODESET);
 }
-unsafe extern "C" fn xsl_ext_function_trampoline(
+unsafe fn xsl_ext_function_trampoline(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
@@ -1653,7 +1653,7 @@ pub unsafe fn zim_XSLTProcessor_importStylesheet(
     php_xsl_set_object(id, sheetp as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-unsafe extern "C" fn php_xsl_delayed_lib_registration(
+unsafe fn php_xsl_delayed_lib_registration(
     mut ctxt: *mut ::core::ffi::c_void,
     mut ns: *const zend_string,
     mut name: *const zend_string,

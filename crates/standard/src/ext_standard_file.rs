@@ -1070,7 +1070,7 @@ static mut le_stream_context: ::core::ffi::c_int = FAILURE as ::core::ffi::c_int
 pub unsafe extern "C" fn php_le_stream_context() -> ::core::ffi::c_int {
     return le_stream_context;
 }
-unsafe extern "C" fn file_context_dtor(mut res: *mut zend_resource) {
+unsafe fn file_context_dtor(mut res: *mut zend_resource) {
     let mut context: *mut php_stream_context = (*res).ptr as *mut php_stream_context;
     if zval_get_type(&raw mut (*context).options) as ::core::ffi::c_int != IS_UNDEF {
         zval_ptr_dtor(&raw mut (*context).options);

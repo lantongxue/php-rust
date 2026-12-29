@@ -441,7 +441,7 @@ unsafe fn start_element_emit_default(mut parser: XML_Parser) {
         }
     }
 }
-unsafe extern "C" fn start_element_handler(
+unsafe fn start_element_handler(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut attributes: *mut *const xmlChar,
@@ -457,7 +457,7 @@ unsafe extern "C" fn start_element_handler(
             "non-null function pointer",
         )((*parser).user, name as *const XML_Char, attributes as *mut *const XML_Char);
 }
-unsafe extern "C" fn start_element_handler_ns(
+unsafe fn start_element_handler_ns(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut prefix: *const xmlChar,
@@ -559,7 +559,7 @@ unsafe extern "C" fn start_element_handler_ns(
     xmlFree
         .expect("non-null function pointer")(qualified_name as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn end_element_handler(
+unsafe fn end_element_handler(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
 ) {
@@ -592,7 +592,7 @@ unsafe extern "C" fn end_element_handler(
         .h_end_element
         .expect("non-null function pointer")((*parser).user, name as *const XML_Char);
 }
-unsafe extern "C" fn end_element_handler_ns(
+unsafe fn end_element_handler_ns(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut prefix: *const xmlChar,
@@ -640,7 +640,7 @@ unsafe extern "C" fn end_element_handler_ns(
     xmlFree
         .expect("non-null function pointer")(qualified_name as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn cdata_handler(
+unsafe fn cdata_handler(
     mut user: *mut ::core::ffi::c_void,
     mut cdata: *const xmlChar,
     mut cdata_len: ::core::ffi::c_int,
@@ -662,7 +662,7 @@ unsafe extern "C" fn cdata_handler(
             "non-null function pointer",
         )((*parser).user, cdata as *const XML_Char, cdata_len);
 }
-unsafe extern "C" fn pi_handler(
+unsafe fn pi_handler(
     mut user: *mut ::core::ffi::c_void,
     mut target: *const xmlChar,
     mut data: *const xmlChar,
@@ -699,7 +699,7 @@ unsafe extern "C" fn pi_handler(
             "non-null function pointer",
         )((*parser).user, target as *const XML_Char, data as *const XML_Char);
 }
-unsafe extern "C" fn unparsed_entity_decl_handler(
+unsafe fn unparsed_entity_decl_handler(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
     mut pub_id: *const xmlChar,
@@ -723,7 +723,7 @@ unsafe extern "C" fn unparsed_entity_decl_handler(
         notation as *const XML_Char,
     );
 }
-unsafe extern "C" fn notation_decl_handler(
+unsafe fn notation_decl_handler(
     mut user: *mut ::core::ffi::c_void,
     mut notation: *const xmlChar,
     mut pub_id: *const xmlChar,
@@ -775,7 +775,7 @@ unsafe fn build_comment(
     );
     *(*comment).offset(*comment_len as isize) = '\0' as i32 as xmlChar;
 }
-unsafe extern "C" fn comment_handler(
+unsafe fn comment_handler(
     mut user: *mut ::core::ffi::c_void,
     mut comment: *const xmlChar,
 ) {
@@ -844,7 +844,7 @@ unsafe fn external_entity_ref_handler(
             as ::core::ffi::c_int;
     }
 }
-unsafe extern "C" fn get_entity(
+unsafe fn get_entity(
     mut user: *mut ::core::ffi::c_void,
     mut name: *const xmlChar,
 ) -> xmlEntityPtr {
@@ -927,43 +927,43 @@ static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = ph
         hasExternalSubset: None,
         resolveEntity: None,
         getEntity: Some(
-            get_entity
+            php_zend_helpers::transmute_const(get_entity as *const ())
                ,
         ),
         entityDecl: None,
         notationDecl: Some(
-            notation_decl_handler
+            php_zend_helpers::transmute_const(notation_decl_handler as *const ())
                ,
         ),
         attributeDecl: None,
         elementDecl: None,
         unparsedEntityDecl: Some(
-            unparsed_entity_decl_handler
+            php_zend_helpers::transmute_const(unparsed_entity_decl_handler as *const ())
                ,
         ),
         setDocumentLocator: None,
         startDocument: None,
         endDocument: None,
         startElement: Some(
-            start_element_handler
+            php_zend_helpers::transmute_const(start_element_handler as *const ())
                ,
         ),
         endElement: Some(
-            end_element_handler
+            php_zend_helpers::transmute_const(end_element_handler as *const ())
                ,
         ),
         reference: None,
         characters: Some(
-            cdata_handler
+            php_zend_helpers::transmute_const(cdata_handler as *const ())
                ,
         ),
         ignorableWhitespace: None,
         processingInstruction: Some(
-            pi_handler
+            php_zend_helpers::transmute_const(pi_handler as *const ())
                ,
         ),
         comment: Some(
-            comment_handler
+            php_zend_helpers::transmute_const(comment_handler as *const ())
                ,
         ),
         warning: None,
@@ -971,18 +971,18 @@ static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = ph
         fatalError: None,
         getParameterEntity: None,
         cdataBlock: Some(
-            cdata_handler
+            php_zend_helpers::transmute_const(cdata_handler as *const ())
                ,
         ),
         externalSubset: None,
         initialized: XML_SAX2_MAGIC,
         _private: NULL,
         startElementNs: Some(
-            start_element_handler_ns
+            php_zend_helpers::transmute_const(start_element_handler_ns as *const ())
                ,
         ),
         endElementNs: Some(
-            end_element_handler_ns
+            php_zend_helpers::transmute_const(end_element_handler_ns as *const ())
                ,
         ),
         serror: None,
@@ -1134,7 +1134,7 @@ pub unsafe extern "C" fn XML_GetUserData(
     return (*parser).user;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetElementHandler(
+pub unsafe fn php_XML_SetElementHandler(
     mut parser: XML_Parser,
     mut start: XML_StartElementHandler,
     mut end: XML_EndElementHandler,
@@ -1143,14 +1143,14 @@ pub unsafe extern "C" fn php_XML_SetElementHandler(
     (*parser).h_end_element = end;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetCharacterDataHandler(
+pub unsafe fn php_XML_SetCharacterDataHandler(
     mut parser: XML_Parser,
     mut cdata: XML_CharacterDataHandler,
 ) {
     (*parser).h_cdata = cdata;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetProcessingInstructionHandler(
+pub unsafe fn php_XML_SetProcessingInstructionHandler(
     mut parser: XML_Parser,
     mut pi: XML_ProcessingInstructionHandler,
 ) {
@@ -1163,42 +1163,42 @@ pub unsafe fn php_XML_SetCommentHandler(
     (*parser).h_comment = comment;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetDefaultHandler(
+pub unsafe fn php_XML_SetDefaultHandler(
     mut parser: XML_Parser,
     mut d: XML_DefaultHandler,
 ) {
     (*parser).h_default = d;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetUnparsedEntityDeclHandler(
+pub unsafe fn php_XML_SetUnparsedEntityDeclHandler(
     mut parser: XML_Parser,
     mut unparsed_decl: XML_UnparsedEntityDeclHandler,
 ) {
     (*parser).h_unparsed_entity_decl = unparsed_decl;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetNotationDeclHandler(
+pub unsafe fn php_XML_SetNotationDeclHandler(
     mut parser: XML_Parser,
     mut notation_decl: XML_NotationDeclHandler,
 ) {
     (*parser).h_notation_decl = notation_decl;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetExternalEntityRefHandler(
+pub unsafe fn php_XML_SetExternalEntityRefHandler(
     mut parser: XML_Parser,
     mut ext_entity: XML_ExternalEntityRefHandler,
 ) {
     (*parser).h_external_entity_ref = ext_entity;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetStartNamespaceDeclHandler(
+pub unsafe fn php_XML_SetStartNamespaceDeclHandler(
     mut parser: XML_Parser,
     mut start_ns: XML_StartNamespaceDeclHandler,
 ) {
     (*parser).h_start_ns = start_ns;
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_XML_SetEndNamespaceDeclHandler(
+pub unsafe fn php_XML_SetEndNamespaceDeclHandler(
     mut parser: XML_Parser,
     mut end_ns: XML_EndNamespaceDeclHandler,
 ) {

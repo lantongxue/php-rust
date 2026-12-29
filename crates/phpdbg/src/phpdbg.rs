@@ -3396,7 +3396,7 @@ unsafe fn phpdbg_sigint_handler(mut signo: ::core::ffi::c_int) {
         }
     }
 }
-unsafe extern "C" fn phpdbg_signal_handler(
+unsafe fn phpdbg_signal_handler(
     mut sig: ::core::ffi::c_int,
     mut info: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
@@ -3573,7 +3573,7 @@ unsafe fn main_0(
         sa_restorer: None,
     };
     signal_struct.__sigaction_handler.sa_sigaction = Some(
-        phpdbg_signal_handler
+        php_zend_helpers::transmute_const(phpdbg_signal_handler as *const ())
            ,
     )
        ;

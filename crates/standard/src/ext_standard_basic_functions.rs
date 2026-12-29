@@ -6168,7 +6168,7 @@ unsafe fn user_tick_function_dtor(
     _efree((*tick_function_entry).params as *mut ::core::ffi::c_void);
     zend_fcc_dtor(&raw mut (*tick_function_entry).fci_cache);
 }
-unsafe extern "C" fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn user_shutdown_function_call(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut entry: *mut php_shutdown_function_entry =
         (*zv).value.ptr as *mut php_shutdown_function_entry;
     zend_call_known_fcc(

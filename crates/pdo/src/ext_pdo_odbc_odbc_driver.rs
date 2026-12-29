@@ -867,7 +867,7 @@ pub const SQL_CD_TRUE: ::core::ffi::c_long = 1 as ::core::ffi::c_long;
 pub const SQL_CD_FALSE: ::core::ffi::c_long = 0 as ::core::ffi::c_long;
 pub const SQL_IS_INTEGER: ::core::ffi::c_int = -(6 as ::core::ffi::c_int);
 pub const SQL_DRIVER_NOPROMPT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn pdo_odbc_fetch_error_func(
+unsafe fn pdo_odbc_fetch_error_func(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut info: *mut zval,
@@ -999,7 +999,7 @@ pub unsafe extern "C" fn pdo_odbc_error(
         );
     }
 }
-unsafe extern "C" fn odbc_handle_closer(mut dbh: *mut pdo_dbh_t) {
+unsafe fn odbc_handle_closer(mut dbh: *mut pdo_dbh_t) {
     let mut H: *mut pdo_odbc_db_handle = (*dbh).driver_data as *mut pdo_odbc_db_handle;
     if php_zend_type_core::ptr_is_present((*H).dbc.is_null()) {
         SQLEndTran(
@@ -1020,7 +1020,7 @@ unsafe extern "C" fn odbc_handle_closer(mut dbh: *mut pdo_dbh_t) {
     };
     (*dbh).driver_data = NULL_0;
 }
-unsafe extern "C" fn odbc_handle_preparer(
+unsafe fn odbc_handle_preparer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *mut zend_string,
     mut stmt: *mut pdo_stmt_t,
@@ -1152,7 +1152,7 @@ unsafe extern "C" fn odbc_handle_preparer(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn odbc_handle_doer(
+unsafe fn odbc_handle_doer(
     mut dbh: *mut pdo_dbh_t,
     mut sql: *const zend_string,
 ) -> zend_long {
@@ -1222,7 +1222,7 @@ unsafe extern "C" fn odbc_handle_doer(
     SQLFreeHandle(SQL_HANDLE_STMT as SQLSMALLINT, stmt as SQLHANDLE);
     return row_count as zend_long;
 }
-unsafe extern "C" fn odbc_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
+unsafe fn odbc_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     if (*dbh).auto_commit() {
         let mut rc: RETCODE = 0;
         let mut H: *mut pdo_odbc_db_handle = (*dbh).driver_data
@@ -1249,7 +1249,7 @@ unsafe extern "C" fn odbc_handle_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn odbc_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
+unsafe fn odbc_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     let mut H: *mut pdo_odbc_db_handle = (*dbh).driver_data as *mut pdo_odbc_db_handle;
     let mut rc: RETCODE = 0;
     rc = SQLEndTran(
@@ -1295,7 +1295,7 @@ unsafe extern "C" fn odbc_handle_commit(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn odbc_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
+unsafe fn odbc_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     let mut H: *mut pdo_odbc_db_handle = (*dbh).driver_data as *mut pdo_odbc_db_handle;
     let mut rc: RETCODE = 0;
     rc = SQLEndTran(
@@ -1341,7 +1341,7 @@ unsafe extern "C" fn odbc_handle_rollback(mut dbh: *mut pdo_dbh_t) -> bool {
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn odbc_handle_set_attr(
+unsafe fn odbc_handle_set_attr(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
@@ -1452,7 +1452,7 @@ unsafe fn pdo_odbc_get_info_string(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_handle_get_attr(
+unsafe fn odbc_handle_get_attr(
     mut dbh: *mut pdo_dbh_t,
     mut attr: zend_long,
     mut val: *mut zval,
@@ -1494,7 +1494,7 @@ unsafe extern "C" fn odbc_handle_get_attr(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
+unsafe fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
     let mut ret: RETCODE = 0;
     let mut d_name: [UCHAR; 32] = [0; 32];
     let mut len: SQLSMALLINT = 0;
@@ -1528,34 +1528,34 @@ static odbc_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_he
     pdo_dbh_methods {
         closer: Some(php_zend_helpers::transmute_const(odbc_handle_closer as *const ())),
         preparer: Some(
-            odbc_handle_preparer
+            php_zend_helpers::transmute_const(odbc_handle_preparer as *const ())
                ,
         ),
         doer: Some(
-            odbc_handle_doer
+            php_zend_helpers::transmute_const(odbc_handle_doer as *const ())
                ,
         ),
         quoter: None,
-        begin: Some(odbc_handle_begin),
-        commit: Some(odbc_handle_commit),
+        begin: Some(php_zend_helpers::transmute_const(odbc_handle_begin as *const ())),
+        commit: Some(php_zend_helpers::transmute_const(odbc_handle_commit as *const ())),
         rollback: Some(
-            odbc_handle_rollback,
+            php_zend_helpers::transmute_const(odbc_handle_rollback as *const ()),
         ),
         set_attribute: Some(
-            odbc_handle_set_attr
+            php_zend_helpers::transmute_const(odbc_handle_set_attr as *const ())
                ,
         ),
         last_id: None,
         fetch_err: Some(
-            pdo_odbc_fetch_error_func
+            php_zend_helpers::transmute_const(pdo_odbc_fetch_error_func as *const ())
                ,
         ),
         get_attribute: Some(
-            odbc_handle_get_attr
+            php_zend_helpers::transmute_const(odbc_handle_get_attr as *const ())
                ,
         ),
         check_liveness: Some(
-            odbc_handle_check_liveness
+            php_zend_helpers::transmute_const(odbc_handle_check_liveness as *const ())
                ,
         ),
         get_driver_methods: None,

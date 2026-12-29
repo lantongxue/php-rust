@@ -53,13 +53,13 @@ pub static mut phpdbg_break_commands: [phpdbg_command_t; 3] = [_phpdbg_command_t
     parent: ::core::ptr::null::<phpdbg_command_t>(),
     flags: false,
 }; 3];
-pub unsafe extern "C" fn phpdbg_do_break_at(
+pub unsafe fn phpdbg_do_break_at(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     phpdbg_set_breakpoint_at(param);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_break_del(
+pub unsafe fn phpdbg_do_break_del(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     phpdbg_delete_breakpoint((*param).num as zend_ulong);
@@ -80,7 +80,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: '@' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_break_at
+                php_zend_helpers::transmute_const(phpdbg_do_break_at as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -100,7 +100,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: '~' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_break_del
+                php_zend_helpers::transmute_const(phpdbg_do_break_del as *const ())
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

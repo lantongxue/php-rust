@@ -4513,7 +4513,7 @@ unsafe fn phpdbg_watchpoint_parse_symtables(
     zend_string_release(info.str_0 as *mut zend_string);
     return ret;
 }
-pub unsafe extern "C" fn phpdbg_do_watch_delete(
+pub unsafe fn phpdbg_do_watch_delete(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut element: *mut phpdbg_watch_element = ::core::ptr::null_mut::<
@@ -4572,7 +4572,7 @@ pub unsafe extern "C" fn phpdbg_create_var_watchpoint(
         ),
     );
 }
-pub unsafe extern "C" fn phpdbg_do_watch_recursive(
+pub unsafe fn phpdbg_do_watch_recursive(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if phpdbg_rebuild_symtable() == FAILURE as ::core::ffi::c_int {
@@ -4601,7 +4601,7 @@ pub unsafe extern "C" fn phpdbg_do_watch_recursive(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_watch_array(
+pub unsafe fn phpdbg_do_watch_array(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     if phpdbg_rebuild_symtable() == FAILURE as ::core::ffi::c_int {
@@ -4998,7 +4998,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'a' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_watch_array
+                php_zend_helpers::transmute_const(phpdbg_do_watch_array as *const ())
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
@@ -5017,7 +5017,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'd' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_watch_delete
+                php_zend_helpers::transmute_const(phpdbg_do_watch_delete as *const ())
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
@@ -5037,7 +5037,7 @@ unsafe extern "C" fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'r' as i32 as ::core::ffi::c_char,
             handler: Some(
-                phpdbg_do_watch_recursive
+                php_zend_helpers::transmute_const(phpdbg_do_watch_recursive as *const ())
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)

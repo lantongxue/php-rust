@@ -956,7 +956,7 @@ pub unsafe fn php_print_info_htmlhead() {
     php_info_print(b"</head>\n\0" as *const u8 as *const ::core::ffi::c_char);
     php_info_print(b"<body><div class=\"center\">\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-unsafe extern "C" fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
+unsafe fn module_name_cmp(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi::c_int {
     return strcasecmp(
         (*((*f).val.value.ptr as *mut zend_module_entry)).name,
         (*((*s).val.value.ptr as *mut zend_module_entry)).name,

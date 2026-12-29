@@ -4748,7 +4748,7 @@ pub unsafe extern "C" fn cluster_send_command(
     return 0 as ::core::ffi::c_short;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_bulk_raw_resp(
+pub unsafe fn cluster_bulk_raw_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -4815,7 +4815,7 @@ unsafe fn cluster_bulk_resp_to_zval(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_bulk_resp(
+pub unsafe fn cluster_bulk_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -4871,7 +4871,7 @@ pub unsafe extern "C" fn cluster_bulk_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_bulk_withmeta_resp(
+pub unsafe fn cluster_bulk_withmeta_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -4931,7 +4931,7 @@ pub unsafe extern "C" fn cluster_bulk_withmeta_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_dbl_resp(
+pub unsafe fn cluster_dbl_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -4969,7 +4969,7 @@ pub unsafe extern "C" fn cluster_dbl_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_bool_resp(
+pub unsafe fn cluster_bool_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5002,7 +5002,7 @@ pub unsafe extern "C" fn cluster_bool_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_hrandfield_resp(
+pub unsafe fn cluster_hrandfield_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5024,7 +5024,7 @@ pub unsafe extern "C" fn cluster_hrandfield_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_pop_resp(
+pub unsafe fn cluster_pop_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5043,7 +5043,7 @@ pub unsafe extern "C" fn cluster_pop_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_lpos_resp(
+pub unsafe fn cluster_lpos_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5109,7 +5109,7 @@ pub unsafe extern "C" fn cluster_lpos_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_geosearch_resp(
+pub unsafe fn cluster_geosearch_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5175,7 +5175,7 @@ pub unsafe extern "C" fn cluster_geosearch_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_zdiff_resp(
+pub unsafe fn cluster_zdiff_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5194,7 +5194,7 @@ pub unsafe extern "C" fn cluster_zdiff_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_zadd_resp(
+pub unsafe fn cluster_zadd_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5209,7 +5209,7 @@ pub unsafe extern "C" fn cluster_zadd_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_increx_resp(
+pub unsafe fn cluster_increx_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5224,7 +5224,7 @@ pub unsafe extern "C" fn cluster_increx_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_zrandmember_resp(
+pub unsafe fn cluster_zrandmember_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5246,7 +5246,7 @@ pub unsafe extern "C" fn cluster_zrandmember_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_randmember_resp(
+pub unsafe fn cluster_randmember_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5265,7 +5265,7 @@ pub unsafe extern "C" fn cluster_randmember_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_object_resp(
+pub unsafe fn cluster_object_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5280,7 +5280,7 @@ pub unsafe extern "C" fn cluster_object_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_himport_resp(
+pub unsafe fn cluster_himport_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5295,7 +5295,7 @@ pub unsafe extern "C" fn cluster_himport_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_set_resp(
+pub unsafe fn cluster_set_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5310,7 +5310,7 @@ pub unsafe extern "C" fn cluster_set_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_1_resp(
+pub unsafe fn cluster_1_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5339,7 +5339,7 @@ pub unsafe extern "C" fn cluster_1_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_long_resp(
+pub unsafe fn cluster_long_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5364,7 +5364,7 @@ pub unsafe extern "C" fn cluster_long_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_type_resp(
+pub unsafe fn cluster_type_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5494,7 +5494,7 @@ pub unsafe extern "C" fn cluster_type_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_sub_resp(
+pub unsafe fn cluster_sub_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -5997,7 +5997,7 @@ unsafe fn cluster_variant_resp_generic(
     cluster_free_reply(r, 1 as ::core::ffi::c_int);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_zrange_resp(
+pub unsafe fn cluster_zrange_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6007,19 +6007,19 @@ pub unsafe extern "C" fn cluster_zrange_resp(
         == REDIS_CTX_WITHSCORES as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         Some(
-            cluster_mbulk_zipdbl_resp
+            php_zend_helpers::transmute_const(cluster_mbulk_zipdbl_resp as *const ())
                ,
         )
     } else {
         Some(
-            cluster_mbulk_resp
+            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
                ,
         )
     };
     cb.expect("non-null function pointer")(execute_data, return_value, c, ctx);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_variant_resp(
+pub unsafe fn cluster_variant_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6036,7 +6036,7 @@ pub unsafe extern "C" fn cluster_variant_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_variant_raw_resp(
+pub unsafe fn cluster_variant_raw_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6051,7 +6051,7 @@ pub unsafe extern "C" fn cluster_variant_raw_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_variant_resp_strings(
+pub unsafe fn cluster_variant_resp_strings(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6244,7 +6244,7 @@ pub unsafe extern "C" fn cluster_scan_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_info_resp(
+pub unsafe fn cluster_info_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6315,7 +6315,7 @@ pub unsafe extern "C" fn cluster_info_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_client_list_resp(
+pub unsafe fn cluster_client_list_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6386,7 +6386,7 @@ pub unsafe extern "C" fn cluster_client_list_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_xrange_resp(
+pub unsafe fn cluster_xrange_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6468,7 +6468,7 @@ pub unsafe extern "C" fn cluster_xrange_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_xread_resp(
+pub unsafe fn cluster_xread_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6561,7 +6561,7 @@ pub unsafe extern "C" fn cluster_xread_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_xclaim_resp(
+pub unsafe fn cluster_xclaim_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6653,7 +6653,7 @@ pub unsafe extern "C" fn cluster_xclaim_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_vemb_resp(
+pub unsafe fn cluster_vemb_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6741,7 +6741,7 @@ pub unsafe extern "C" fn cluster_vemb_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_vinfo_resp(
+pub unsafe fn cluster_vinfo_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6821,7 +6821,7 @@ pub unsafe extern "C" fn cluster_vinfo_resp(
     add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_vgetattr_resp(
+pub unsafe fn cluster_vgetattr_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6914,7 +6914,7 @@ pub unsafe extern "C" fn cluster_vgetattr_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_vlinks_resp(
+pub unsafe fn cluster_vlinks_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -6988,7 +6988,7 @@ pub unsafe extern "C" fn cluster_vlinks_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_xinfo_resp(
+pub unsafe fn cluster_xinfo_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7074,7 +7074,7 @@ pub unsafe extern "C" fn cluster_xinfo_resp(
     add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mpop_resp(
+pub unsafe fn cluster_mpop_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7223,7 +7223,7 @@ unsafe fn cluster_acl_custom_resp(
     add_next_index_zval(&raw mut (*c).multi_resp, &raw mut z_ret);
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_acl_getuser_resp(
+pub unsafe fn cluster_acl_getuser_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7241,7 +7241,7 @@ pub unsafe extern "C" fn cluster_acl_getuser_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_acl_log_resp(
+pub unsafe fn cluster_acl_log_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7388,7 +7388,7 @@ pub unsafe extern "C" fn cluster_multi_mbulk_resp(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mbulk_mget_resp(
+pub unsafe fn cluster_mbulk_mget_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7459,7 +7459,7 @@ pub unsafe extern "C" fn cluster_mbulk_mget_resp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_msetnx_resp(
+pub unsafe fn cluster_msetnx_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7539,7 +7539,7 @@ pub unsafe extern "C" fn cluster_msetnx_resp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_del_resp(
+pub unsafe fn cluster_del_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7581,7 +7581,7 @@ pub unsafe extern "C" fn cluster_del_resp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mset_resp(
+pub unsafe fn cluster_mset_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7615,7 +7615,7 @@ pub unsafe extern "C" fn cluster_mset_resp(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mbulk_raw_resp(
+pub unsafe fn cluster_mbulk_raw_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7634,7 +7634,7 @@ pub unsafe extern "C" fn cluster_mbulk_raw_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mbulk_resp(
+pub unsafe fn cluster_mbulk_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7653,7 +7653,7 @@ pub unsafe extern "C" fn cluster_mbulk_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mbulk_zipstr_resp(
+pub unsafe fn cluster_mbulk_zipstr_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7672,7 +7672,7 @@ pub unsafe extern "C" fn cluster_mbulk_zipstr_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mbulk_zipdbl_resp(
+pub unsafe fn cluster_mbulk_zipdbl_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7691,7 +7691,7 @@ pub unsafe extern "C" fn cluster_mbulk_zipdbl_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mbulk_dbl_resp(
+pub unsafe fn cluster_mbulk_dbl_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,
@@ -7710,7 +7710,7 @@ pub unsafe extern "C" fn cluster_mbulk_dbl_resp(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn cluster_mbulk_assoc_resp(
+pub unsafe fn cluster_mbulk_assoc_resp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut c: *mut redisCluster,

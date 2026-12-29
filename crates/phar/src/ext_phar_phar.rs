@@ -1006,7 +1006,7 @@ pub static mut phar_globals: zend_phar_globals = _zend_phar_globals {
     },
 };
 static mut phar_save_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string> = None;
-unsafe extern "C" fn phar_set_writeable_bit(
+unsafe fn phar_set_writeable_bit(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -1059,7 +1059,7 @@ pub unsafe fn phar_ini_modify_handler(
             zend_hash_apply_with_argument(
                 &raw mut phar_globals.phar_fname_map,
                 Some(
-                    phar_set_writeable_bit
+                    php_zend_helpers::transmute_const(phar_set_writeable_bit as *const ())
                        ,
                 ),
                 &raw mut ini as *mut ::core::ffi::c_void,
@@ -1515,7 +1515,7 @@ unsafe fn destroy_phar_data_only(mut zv: *mut zval) {
         phar_destroy_phar_data(phar_data);
     }
 }
-unsafe extern "C" fn phar_unalias_apply(
+unsafe fn phar_unalias_apply(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -1525,7 +1525,7 @@ unsafe extern "C" fn phar_unalias_apply(
         ZEND_HASH_APPLY_KEEP
     };
 }
-unsafe extern "C" fn phar_tmpclose_apply(mut zv: *mut zval) -> ::core::ffi::c_int {
+unsafe fn phar_tmpclose_apply(mut zv: *mut zval) -> ::core::ffi::c_int {
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
     if (*entry).fp_type as ::core::ffi::c_uint
         != PHAR_TMP as ::core::ffi::c_int as ::core::ffi::c_uint
@@ -1545,7 +1545,7 @@ unsafe fn destroy_phar_data(mut zv: *mut zval) {
         zend_hash_apply(
             &raw mut (*phar_data).manifest,
             Some(
-                phar_tmpclose_apply
+                php_zend_helpers::transmute_const(phar_tmpclose_apply as *const ())
                    ,
             ),
         );
@@ -1555,7 +1555,7 @@ unsafe fn destroy_phar_data(mut zv: *mut zval) {
     zend_hash_apply_with_argument(
         &raw mut phar_globals.phar_alias_map,
         Some(
-            phar_unalias_apply
+            php_zend_helpers::transmute_const(phar_unalias_apply as *const ())
                ,
         ),
         phar_data as *mut ::core::ffi::c_void,
@@ -6016,7 +6016,7 @@ unsafe fn phar_set_32(
         ::core::mem::size_of::<uint32_t>() as size_t,
     );
 }
-unsafe extern "C" fn phar_flush_clean_deleted_apply(
+unsafe fn phar_flush_clean_deleted_apply(
     mut zv: *mut zval,
 ) -> ::core::ffi::c_int {
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
@@ -6307,7 +6307,7 @@ pub unsafe fn phar_flush_ex(
     zend_hash_apply(
         &raw mut (*phar).manifest,
         Some(
-            phar_flush_clean_deleted_apply
+            php_zend_helpers::transmute_const(phar_flush_clean_deleted_apply as *const ())
                ,
         ),
     );

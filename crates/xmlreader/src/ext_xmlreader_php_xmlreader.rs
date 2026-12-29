@@ -2496,7 +2496,7 @@ pub unsafe fn zim_XMLReader_fromUri(
         true_0 != 0,
     );
 }
-unsafe extern "C" fn xml_reader_stream_read(
+unsafe fn xml_reader_stream_read(
     mut context: *mut ::core::ffi::c_void,
     mut buffer: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
@@ -2508,7 +2508,7 @@ unsafe extern "C" fn xml_reader_stream_read(
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn xml_reader_stream_close(
+unsafe fn xml_reader_stream_close(
     mut context: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     let mut resource: *mut zend_resource = context as *mut zend_resource;

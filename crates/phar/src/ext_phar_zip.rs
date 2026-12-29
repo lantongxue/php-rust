@@ -4700,7 +4700,7 @@ unsafe fn phar_zip_changed_apply_int(
     (*p).count = (*p).count.wrapping_add(1);
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn phar_zip_changed_apply(
+unsafe fn phar_zip_changed_apply(
     mut zv: *mut zval,
     mut arg: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -5716,7 +5716,7 @@ pub unsafe fn phar_zip_flush(
             zend_hash_apply_with_argument(
                 &raw mut (*phar).manifest,
                 Some(
-                    phar_zip_changed_apply
+                    php_zend_helpers::transmute_const(phar_zip_changed_apply as *const ())
                        ,
                 ),
                 &raw mut pass as *mut ::core::ffi::c_void,

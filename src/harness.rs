@@ -1206,7 +1206,7 @@ static mut S_IN_PROCESS: *mut ms::php_stream = std::ptr::null_mut();
 /// Round 505: php_auto_globals_create_globals (Zend/zend.c:918) —
 /// $GLOBALS is registered as an auto-global but no variable is
 /// created for it; access is handled specially by the compiler.
-extern "C" fn php_auto_globals_create_globals(
+fn php_auto_globals_create_globals(
     _name: *mut c::zend_string,
 ) -> bool {
     false
@@ -3216,7 +3216,7 @@ pub unsafe fn request_startup() {
                 false,
             )),
             true,
-            Some(php_auto_globals_create_globals),
+            Some(php_zend_helpers::transmute_const(php_auto_globals_create_globals as *const ())),
         );
     }
     // Round 12: the 19 math constants (M_E/M_PI/.../INF/NAN) are

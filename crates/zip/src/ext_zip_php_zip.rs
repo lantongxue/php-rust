@@ -2856,7 +2856,7 @@ unsafe fn php_zip_object_new(
     (*intern).last_id = -(1 as ::core::ffi::c_int) as zip_int64_t;
     return &raw mut (*intern).zo;
 }
-unsafe extern "C" fn php_zip_free_dir(mut rsrc: *mut zend_resource) {
+unsafe fn php_zip_free_dir(mut rsrc: *mut zend_resource) {
     let mut zip_int: *mut zip_rsrc = (*rsrc).ptr as *mut zip_rsrc;
     if php_zend_type_core::ptr_is_present(zip_int.is_null()) {
         if php_zend_type_core::ptr_is_present((*zip_int).za.is_null()) {
@@ -2874,7 +2874,7 @@ unsafe extern "C" fn php_zip_free_dir(mut rsrc: *mut zend_resource) {
         (*rsrc).ptr = NULL_0;
     }
 }
-unsafe extern "C" fn php_zip_free_entry(mut rsrc: *mut zend_resource) {
+unsafe fn php_zip_free_entry(mut rsrc: *mut zend_resource) {
     let mut zr_rsrc: *mut zip_read_rsrc = (*rsrc).ptr as *mut zip_read_rsrc;
     if php_zend_type_core::ptr_is_present(zr_rsrc.is_null()) {
         if php_zend_type_core::ptr_is_present((*zr_rsrc).zf.is_null()) {

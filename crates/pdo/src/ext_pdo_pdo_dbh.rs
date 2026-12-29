@@ -4870,7 +4870,7 @@ pub unsafe extern "C" fn pdo_dbh_new(mut ce: *mut zend_class_entry) -> *mut zend
     (*(*dbh).inner).def_stmt_ce = pdo_dbstmt_ce;
     return &raw mut (*dbh).std;
 }
-pub unsafe extern "C" fn php_pdo_pdbh_dtor(mut res: *mut zend_resource) {
+pub unsafe fn php_pdo_pdbh_dtor(mut res: *mut zend_resource) {
     if php_zend_type_core::ptr_is_present((*res).ptr.is_null()) {
         let mut dbh: *mut pdo_dbh_t = (*res).ptr as *mut pdo_dbh_t;
         dbh_free(dbh, true);

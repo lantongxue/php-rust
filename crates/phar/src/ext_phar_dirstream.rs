@@ -716,7 +716,7 @@ fn phar_dir_write(
 fn phar_dir_flush(mut stream: *mut php_stream) -> ::core::ffi::c_int {
     return EOF;
 }
-unsafe extern "C" fn phar_compare_dir_name(
+unsafe fn phar_compare_dir_name(
     mut f: *mut Bucket,
     mut s: *mut Bucket,
 ) -> ::core::ffi::c_int {
@@ -1002,7 +1002,7 @@ unsafe fn phar_make_dirstream(
         zend_hash_sort(
             data,
             Some(
-                phar_compare_dir_name
+                php_zend_helpers::transmute_const(phar_compare_dir_name as *const ())
                    ,
             ),
             false,

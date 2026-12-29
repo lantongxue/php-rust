@@ -1496,7 +1496,7 @@ pub unsafe fn zm_startup_xsl(
         b"http://php.net/xsl\0" as *const u8 as *const ::core::ffi::c_char
             as *const xmlChar,
         Some(
-            xsl_ext_function_string_php
+            php_zend_helpers::transmute_const(xsl_ext_function_string_php as *const ())
                ,
         ),
     );
@@ -1505,7 +1505,7 @@ pub unsafe fn zm_startup_xsl(
         b"http://php.net/xsl\0" as *const u8 as *const ::core::ffi::c_char
             as *const xmlChar,
         Some(
-            xsl_ext_function_object_php
+            php_zend_helpers::transmute_const(xsl_ext_function_object_php as *const ())
                ,
         ),
     );

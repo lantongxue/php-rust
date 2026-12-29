@@ -1214,7 +1214,7 @@ pub unsafe fn zm_startup_pdo(
     );
     le_ppdo = zend_register_list_destructors_ex(
         None,
-        Some(php_pdo_pdbh_dtor),
+        Some(php_zend_helpers::transmute_const(php_pdo_pdbh_dtor as *const ())),
         b"PDO persistent database\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );

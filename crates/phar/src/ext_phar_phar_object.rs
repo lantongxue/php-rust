@@ -3486,7 +3486,7 @@ pub unsafe fn zim_Phar_isValidPharFilename(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn phar_spl_foreign_dtor(mut object: *mut spl_filesystem_object) {
+unsafe fn phar_spl_foreign_dtor(mut object: *mut spl_filesystem_object) {
     let mut phar: *mut phar_archive_data = (*object).oth as *mut phar_archive_data;
     if (*phar).is_persistent() == 0 {
         phar_archive_delref(phar);
@@ -3505,7 +3505,7 @@ unsafe extern "C" fn phar_spl_foreign_clone(
 static phar_spl_foreign_handler: php_zend_helpers::SyncStatic<spl_other_handler> = php_zend_helpers::SyncStatic({
     _spl_other_handler {
         dtor: Some(
-            phar_spl_foreign_dtor
+            php_zend_helpers::transmute_const(phar_spl_foreign_dtor as *const ())
                ,
         ),
         clone: Some(
@@ -7407,7 +7407,7 @@ pub unsafe fn zim_Phar_getModified(
         IS_FALSE
     }) as uint32_t;
 }
-unsafe extern "C" fn phar_set_compression(
+unsafe fn phar_set_compression(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -7424,7 +7424,7 @@ unsafe extern "C" fn phar_set_compression(
     (*entry).set_is_modified(1 as uint32_t as uint32_t);
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn phar_decompress_for_compression_change(
+unsafe fn phar_decompress_for_compression_change(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -7445,7 +7445,7 @@ unsafe extern "C" fn phar_decompress_for_compression_change(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn phar_test_compression(
+unsafe fn phar_test_compression(
     mut zv: *mut zval,
     mut argument: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -7477,7 +7477,7 @@ unsafe fn pharobj_set_compression(
     zend_hash_apply_with_argument(
         manifest,
         Some(
-            phar_decompress_for_compression_change
+            php_zend_helpers::transmute_const(phar_decompress_for_compression_change as *const ())
                ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
@@ -7489,7 +7489,7 @@ unsafe fn pharobj_set_compression(
     zend_hash_apply_with_argument(
         manifest,
         Some(
-            phar_set_compression
+            php_zend_helpers::transmute_const(phar_set_compression as *const ())
                ,
         ),
         &raw mut compress as *mut ::core::ffi::c_void,
@@ -7504,7 +7504,7 @@ unsafe fn pharobj_cancompress(
     zend_hash_apply_with_argument(
         manifest,
         Some(
-            phar_test_compression
+            php_zend_helpers::transmute_const(phar_test_compression as *const ())
                ,
         ),
         &raw mut test as *mut ::core::ffi::c_void,
