@@ -243,7 +243,7 @@ unsafe fn _cal_easter(
             year = (1900 as ::core::ffi::c_int + b.tm_year) as zend_long;
         }
     }
-    if php_zend_type_core::value_is_nonpositive(year) || year > max_year {
+    if crate::calendar_core::easter_year_error(year, max_year, gm) == 1 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be between 1 and %ld\0" as *const u8 as *const ::core::ffi::c_char,
@@ -251,7 +251,7 @@ unsafe fn _cal_easter(
         );
         return;
     }
-    if php_zend_type_core::value_is_nonzero(gm as ::core::ffi::c_int) && year < 1970 as zend_long {
+    if crate::calendar_core::easter_year_error(year, max_year, gm) == 2 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a year after 1970 (inclusive)\0" as *const u8
@@ -259,7 +259,7 @@ unsafe fn _cal_easter(
         );
         return;
     }
-    if php_zend_type_core::value_is_nonzero(gm as ::core::ffi::c_int) && year > 2000000000 as zend_long {
+    if crate::calendar_core::easter_year_error(year, max_year, gm) == 3 {
         zend_argument_value_error(
             1 as uint32_t,
             b"must be a year before 2.000.000.000 (inclusive)\0" as *const u8

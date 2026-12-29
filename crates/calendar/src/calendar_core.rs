@@ -52,6 +52,23 @@ pub fn int32_arg_valid(v: i64) -> bool {
     (i32::MIN as i64..=i32::MAX as i64).contains(&v)
 }
 
+
+/// easter_date/easter_days year classification, upstream
+/// order: 1 outside 1..=max_year, 2 gm year before 1970,
+/// 3 gm year after 2_000_000_000, else 0. Non-gm years
+/// above 2_000_000_000 are accepted up to max_year.
+pub fn easter_year_error(year: i64, max_year: i64, gm: bool) -> i32 {
+    if year <= 0 || year > max_year {
+        1
+    } else if gm && year < 1970 {
+        2
+    } else if gm && year > 2_000_000_000 {
+        3
+    } else {
+        0
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -81,5 +98,15 @@ mod tests {
         assert!(!year_arg_valid(2147483647));
         assert!(int32_arg_valid(-2147483648) && int32_arg_valid(2147483647));
         assert!(!int32_arg_valid(-2147483649) && !int32_arg_valid(2147483648));
+        assert_eq!(easter_year_error(2024, 7378697629483820644, true), 0);
+        assert_eq!(easter_year_error(0, 100, false), 1);
+        assert_eq!(easter_year_error(-5, 100, true), 1);
+        assert_eq!(easter_year_error(101, 100, false), 1);
+        assert_eq!(easter_year_error(1969, 100000, true), 2);
+        assert_eq!(easter_year_error(1970, 100000, true), 0);
+        assert_eq!(easter_year_error(1969, 100000, false), 0);
+        assert_eq!(easter_year_error(2000000000, 3000000000, true), 0);
+        assert_eq!(easter_year_error(2000000001, 3000000000, true), 3);
+        assert_eq!(easter_year_error(2000000001, 3000000000, false), 0);
     }
 }
