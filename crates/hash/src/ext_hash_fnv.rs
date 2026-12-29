@@ -224,27 +224,27 @@ pub static php_hash_fnv132_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"fnv132\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_FNV132Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_FNV132Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_FNV132Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -271,27 +271,27 @@ pub static php_hash_fnv1a32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
             c2rust_padding: [0; 7],
             algo: b"fnv1a32\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_FNV132_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_FNV132Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_FNV132_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_FNV1a32Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV132_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_FNV132Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -318,27 +318,27 @@ pub static php_hash_fnv164_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"fnv164\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_FNV164Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_FNV164Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_FNV164Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -365,27 +365,27 @@ pub static php_hash_fnv1a64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
             c2rust_padding: [0; 7],
             algo: b"fnv1a64\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_FNV164_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_FNV164Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_FNV164_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_FNV1a64Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_FNV164_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_FNV164Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -405,13 +405,13 @@ pub static php_hash_fnv1a64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe extern "C" fn PHP_FNV132Init(
+pub unsafe fn PHP_FNV132Init(
     mut context: *mut PHP_FNV132_CTX,
     mut args: *mut HashTable,
 ) {
     (*context).state = PHP_FNV1_32_INIT;
 }
-pub unsafe extern "C" fn PHP_FNV132Update(
+pub unsafe fn PHP_FNV132Update(
     mut context: *mut PHP_FNV132_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -424,7 +424,7 @@ pub unsafe extern "C" fn PHP_FNV132Update(
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
 }
-pub unsafe extern "C" fn PHP_FNV1a32Update(
+pub unsafe fn PHP_FNV1a32Update(
     mut context: *mut PHP_FNV132_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -437,7 +437,7 @@ pub unsafe extern "C" fn PHP_FNV1a32Update(
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
 }
-pub unsafe extern "C" fn PHP_FNV132Final(
+pub unsafe fn PHP_FNV132Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV132_CTX,
 ) {
@@ -446,13 +446,13 @@ pub unsafe extern "C" fn PHP_FNV132Final(
     bytes.reverse();
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
 }
-pub unsafe extern "C" fn PHP_FNV164Init(
+pub unsafe fn PHP_FNV164Init(
     mut context: *mut PHP_FNV164_CTX,
     mut args: *mut HashTable,
 ) {
     (*context).state = PHP_FNV1_64_INIT;
 }
-pub unsafe extern "C" fn PHP_FNV164Update(
+pub unsafe fn PHP_FNV164Update(
     mut context: *mut PHP_FNV164_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -465,7 +465,7 @@ pub unsafe extern "C" fn PHP_FNV164Update(
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::One);
 }
-pub unsafe extern "C" fn PHP_FNV1a64Update(
+pub unsafe fn PHP_FNV1a64Update(
     mut context: *mut PHP_FNV164_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -478,7 +478,7 @@ pub unsafe extern "C" fn PHP_FNV1a64Update(
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
 }
-pub unsafe extern "C" fn PHP_FNV164Final(
+pub unsafe fn PHP_FNV164Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV164_CTX,
 ) {

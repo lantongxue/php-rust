@@ -346,7 +346,7 @@ unsafe fn php_event_get_event_base(mut e: *mut event) -> *mut event_base {
     return event_get_base(e);
 }
 #[inline(always)]
-unsafe extern "C" fn event_break_cleanup(mut data: *mut ::core::ffi::c_void) {
+unsafe fn event_break_cleanup(mut data: *mut ::core::ffi::c_void) {
     let mut e: *mut php_event_t = data as *mut php_event_t;
     if (*e).event.is_null() {
         return;

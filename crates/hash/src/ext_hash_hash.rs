@@ -1059,7 +1059,7 @@ pub unsafe fn php_hash_register_algo(
     _efree(lower as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_hash_copy(
+pub unsafe fn php_hash_copy(
     mut ops: *const ::core::ffi::c_void,
     mut orig_context: *const ::core::ffi::c_void,
     mut dest_context: *mut ::core::ffi::c_void,

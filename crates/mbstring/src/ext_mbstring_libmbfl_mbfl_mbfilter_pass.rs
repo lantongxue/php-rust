@@ -101,10 +101,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -156,7 +156,7 @@ pub static vtbl_pass: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_pass,
         to: mbfl_no_encoding_pass,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -164,13 +164,13 @@ pub static vtbl_pass: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
     }
 };
-pub unsafe extern "C" fn mbfl_filt_conv_pass(
+pub unsafe fn mbfl_filt_conv_pass(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {

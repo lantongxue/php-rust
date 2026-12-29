@@ -123,10 +123,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -191,7 +191,7 @@ pub static vtbl_utf7imap_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf7imap,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -210,7 +210,7 @@ pub static vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf7imap,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -224,7 +224,7 @@ pub static vtbl_wchar_utf7imap: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar(
+pub unsafe fn mbfl_filt_conv_utf7imap_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -542,7 +542,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub(crate) unsafe extern "C" fn mbfl_filt_conv_utf7imap_wchar_flush(
+pub(crate) unsafe fn mbfl_filt_conv_utf7imap_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
@@ -627,7 +627,7 @@ static mbfl_utf7imap_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2c as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf7imap(
+pub unsafe fn mbfl_filt_conv_wchar_utf7imap(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -984,7 +984,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf7imap(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_wchar_utf7imap_flush(
+unsafe fn mbfl_filt_conv_wchar_utf7imap_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     let mut status: ::core::ffi::c_int = (*filter).status;
@@ -1262,7 +1262,7 @@ unsafe extern "C" fn handle_base64_end(
     *base64 = php_zend_type_core::value_is_nonzero(false_0);
     return out;
 }
-unsafe extern "C" fn mb_utf7imap_to_wchar(
+unsafe fn mb_utf7imap_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -1732,7 +1732,7 @@ extern "C" fn is_utf16_cp_valid(mut cp: uint16_t, mut is_surrogate: bool) -> boo
     }
     return php_zend_type_core::value_is_nonzero(true_0);
 }
-unsafe extern "C" fn mb_check_utf7imap(
+unsafe fn mb_check_utf7imap(
     mut in_0: *mut ::core::ffi::c_uchar,
     mut in_len: size_t,
 ) -> bool {

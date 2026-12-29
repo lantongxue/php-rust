@@ -116,10 +116,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -185,7 +185,7 @@ pub static vtbl_8bit_qprint: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_qprint,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -205,7 +205,7 @@ pub static vtbl_qprint_8bit: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_qprint,
         to: mbfl_no_encoding_8bit,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -219,7 +219,7 @@ pub static vtbl_qprint_8bit: mbfl_convert_vtbl = {
         filter_copy: None,
     }
 };
-pub unsafe extern "C" fn mbfl_filt_conv_qprintenc(
+pub unsafe fn mbfl_filt_conv_qprintenc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -371,7 +371,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_qprintenc(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_qprintenc_flush(
+pub unsafe fn mbfl_filt_conv_qprintenc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     if Some(
@@ -650,7 +650,7 @@ static hex2code_map: [::core::ffi::c_int; 256] = [
     -(1 as ::core::ffi::c_int),
     -(1 as ::core::ffi::c_int),
 ];
-pub unsafe extern "C" fn mbfl_filt_conv_qprintdec(
+pub unsafe fn mbfl_filt_conv_qprintdec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -763,7 +763,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_qprintdec(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_qprintdec_flush(
+pub unsafe fn mbfl_filt_conv_qprintdec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     let mut status: ::core::ffi::c_int = 0;
@@ -811,7 +811,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_qprintdec_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mb_qprint_to_wchar(
+unsafe fn mb_qprint_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,

@@ -1466,7 +1466,7 @@ unsafe fn print_modules() {
     }
     zend_hash_destroy(&raw mut sorted_registry);
 }
-unsafe extern "C" fn print_extension_info(mut ext: *mut zend_extension) {
+unsafe fn print_extension_info(mut ext: *mut zend_extension) {
     php_printf(b"%s\n\0" as *const u8 as *const ::core::ffi::c_char, (*ext).name);
 }
 unsafe extern "C" fn extension_name_cmp(
@@ -1502,7 +1502,7 @@ unsafe fn print_extensions() {
     zend_llist_apply(
         &raw mut sorted_exts,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_extension, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_extension, ()>,
             llist_apply_func_t,
         >(Some(print_extension_info)),
     );
@@ -1902,7 +1902,7 @@ unsafe fn sapi_cgi_read_cookies() -> *mut ::core::ffi::c_char {
         }) as ::core::ffi::c_uint,
     );
 }
-unsafe extern "C" fn cgi_php_load_env_var(
+unsafe fn cgi_php_load_env_var(
     mut var: *const ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_uint,
     mut val: *mut ::core::ffi::c_char,
@@ -1927,7 +1927,7 @@ unsafe extern "C" fn cgi_php_load_env_var(
         php_register_variable_safe(var, val, new_val_len, array_ptr);
     }
 }
-unsafe extern "C" fn cgi_php_load_env_var_unfilterd(
+unsafe fn cgi_php_load_env_var_unfilterd(
     mut var: *const ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_uint,
     mut val: *mut ::core::ffi::c_char,
@@ -5363,7 +5363,7 @@ pub unsafe fn zif_apache_request_headers(
         fcgi_loadenv(
             request,
             Some(
-                sapi_add_request_header
+                php_zend_helpers::transmute_const(sapi_add_request_header as *const ())
                    ,
             ),
             return_value,

@@ -305,7 +305,7 @@ pub unsafe extern "C" fn mbfl_memory_device_result(
     return result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn mbfl_memory_device_output(
+pub unsafe fn mbfl_memory_device_output(
     mut c: ::core::ffi::c_int,
     mut data: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

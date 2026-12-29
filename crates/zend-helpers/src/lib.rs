@@ -5547,7 +5547,7 @@ pub unsafe extern "C" fn zend_hash_index_add_ptr(
     return if php_zend_type_core::ptr_is_present(zv.is_null()) { (*zv).value.ptr } else { NULL };
 }
 
-pub unsafe extern "C" fn zend_strnlen(mut s: *const ::core::ffi::c_char, mut maxlen: size_t) -> size_t {
+pub unsafe fn zend_strnlen(mut s: *const ::core::ffi::c_char, mut maxlen: size_t) -> size_t {
     return strnlen(s, maxlen);
 }
 

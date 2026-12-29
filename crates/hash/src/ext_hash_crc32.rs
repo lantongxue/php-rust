@@ -212,10 +212,10 @@ pub const X86_CRC32_MAX: X86_CRC32_TYPE = 3;
 pub const X86_CRC32C: X86_CRC32_TYPE = 2;
 pub const X86_CRC32B: X86_CRC32_TYPE = 1;
 pub const X86_CRC32: X86_CRC32_TYPE = 0;
-pub unsafe extern "C" fn PHP_CRC32Init(mut context: *mut PHP_CRC32_CTX, mut args: *mut HashTable) {
+pub unsafe fn PHP_CRC32Init(mut context: *mut PHP_CRC32_CTX, mut args: *mut HashTable) {
     (*context).state = php_hash_algorithms::crc::INIT;
 }
-pub unsafe extern "C" fn PHP_CRC32Update(
+pub unsafe fn PHP_CRC32Update(
     mut context: *mut PHP_CRC32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
@@ -234,7 +234,7 @@ pub unsafe extern "C" fn PHP_CRC32Update(
         );
     }
 }
-pub unsafe extern "C" fn PHP_CRC32BUpdate(
+pub unsafe fn PHP_CRC32BUpdate(
     mut context: *mut PHP_CRC32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
@@ -253,7 +253,7 @@ pub unsafe extern "C" fn PHP_CRC32BUpdate(
         );
     }
 }
-pub unsafe extern "C" fn PHP_CRC32CUpdate(
+pub unsafe fn PHP_CRC32CUpdate(
     mut context: *mut PHP_CRC32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
@@ -272,7 +272,7 @@ pub unsafe extern "C" fn PHP_CRC32CUpdate(
         );
     }
 }
-pub unsafe extern "C" fn PHP_CRC32LEFinal(
+pub unsafe fn PHP_CRC32LEFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_CRC32_CTX,
 ) {
@@ -285,7 +285,7 @@ pub unsafe extern "C" fn PHP_CRC32LEFinal(
         (*context).state = 0;
     }
 }
-pub unsafe extern "C" fn PHP_CRC32BEFinal(
+pub unsafe fn PHP_CRC32BEFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_CRC32_CTX,
 ) {
@@ -298,7 +298,7 @@ pub unsafe extern "C" fn PHP_CRC32BEFinal(
         (*context).state = 0;
     }
 }
-pub unsafe extern "C" fn PHP_CRC32Copy(
+pub unsafe fn PHP_CRC32Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_CRC32_CTX,
     mut copy_context: *mut PHP_CRC32_CTX,
@@ -313,27 +313,27 @@ pub static php_hash_crc32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
             c2rust_padding: [0; 7],
             algo: b"crc32\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_CRC32_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_CRC32_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_CRC32Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_CRC32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_CRC32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_CRC32Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_CRC32LEFinal
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_CRC32_CTX, *mut PHP_CRC32_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_CRC32_CTX, *mut PHP_CRC32_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_CRC32Copy
@@ -363,27 +363,27 @@ pub static php_hash_crc32b_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"crc32b\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_CRC32_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_CRC32_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_CRC32Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_CRC32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_CRC32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_CRC32BUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_CRC32BEFinal
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_CRC32_CTX, *mut PHP_CRC32_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_CRC32_CTX, *mut PHP_CRC32_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_CRC32Copy
@@ -413,27 +413,27 @@ pub static php_hash_crc32c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"crc32c\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_CRC32_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_CRC32_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_CRC32Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_CRC32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_CRC32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_CRC32CUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_CRC32_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_CRC32BEFinal
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_CRC32_CTX, *mut PHP_CRC32_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_CRC32_CTX, *mut PHP_CRC32_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_CRC32Copy

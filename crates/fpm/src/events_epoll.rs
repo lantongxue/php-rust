@@ -127,7 +127,7 @@ static mut epollfd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub fn fpm_event_epoll_module() -> *mut fpm_event_module_s {
     return &raw mut epoll_module;
 }
-unsafe extern "C" fn fpm_event_epoll_init(
+unsafe fn fpm_event_epoll_init(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     if max < 1 as ::core::ffi::c_int {
@@ -165,7 +165,7 @@ unsafe extern "C" fn fpm_event_epoll_init(
     nepollfds = max;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
+unsafe fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(epollfds.is_null()) {
         free(epollfds as *mut ::core::ffi::c_void);
         epollfds = ::core::ptr::null_mut::<epoll_event>();
@@ -177,7 +177,7 @@ unsafe extern "C" fn fpm_event_epoll_clean() -> ::core::ffi::c_int {
     nepollfds = 0 as ::core::ffi::c_int;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_event_epoll_wait(
+unsafe fn fpm_event_epoll_wait(
     mut queue: *mut fpm_event_queue_s,
     mut timeout: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
@@ -214,7 +214,7 @@ unsafe extern "C" fn fpm_event_epoll_wait(
     }
     return ret;
 }
-unsafe extern "C" fn fpm_event_epoll_add(
+unsafe fn fpm_event_epoll_add(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
     let mut e: epoll_event = epoll_event {
@@ -244,7 +244,7 @@ unsafe extern "C" fn fpm_event_epoll_add(
     (*ev).index = (*ev).fd;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_event_epoll_remove(
+unsafe fn fpm_event_epoll_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
     let mut e: epoll_event = epoll_event {

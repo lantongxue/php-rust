@@ -225,14 +225,14 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // unserialize validation below are unchanged.
 pub type PHP_WHIRLPOOL_CTX = php_hash_algorithms::whirlpool::WhirlpoolContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn PHP_WHIRLPOOLInit(
+pub unsafe fn PHP_WHIRLPOOLInit(
     context: *mut PHP_WHIRLPOOL_CTX,
     _args: *mut HashTable,
 ) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_WHIRLPOOL_CTX::new()) };
 }
-pub unsafe extern "C" fn PHP_WHIRLPOOLUpdate(
+pub unsafe fn PHP_WHIRLPOOLUpdate(
     context: *mut PHP_WHIRLPOOL_CTX,
     input: *const ::core::ffi::c_uchar,
     len: size_t,
@@ -244,7 +244,7 @@ pub unsafe extern "C" fn PHP_WHIRLPOOLUpdate(
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
 }
-pub unsafe extern "C" fn PHP_WHIRLPOOLFinal(
+pub unsafe fn PHP_WHIRLPOOLFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_WHIRLPOOL_CTX,
 ) {
@@ -286,28 +286,28 @@ pub static php_hash_whirlpool_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
             c2rust_padding: [0; 7],
             algo: b"whirlpool\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_WHIRLPOOL_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_WHIRLPOOL_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_WHIRLPOOLInit
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_WHIRLPOOL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_WHIRLPOOL_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_WHIRLPOOLUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_WHIRLPOOL_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_WHIRLPOOL_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_WHIRLPOOLFinal
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(

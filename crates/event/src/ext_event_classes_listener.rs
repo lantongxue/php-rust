@@ -526,7 +526,7 @@ unsafe fn sockaddr_parse(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn event_listener_func_call_cleanup(
+unsafe fn event_listener_func_call_cleanup(
     mut data: *mut ::core::ffi::c_void,
 ) {
     let mut cleanup_data: *mut php_event_listener_cb_cleanup = data

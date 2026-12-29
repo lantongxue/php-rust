@@ -122,10 +122,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -261,7 +261,7 @@ pub static vtbl_ucs4_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_ucs4,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -280,7 +280,7 @@ pub static vtbl_wchar_ucs4: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs4,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -288,7 +288,7 @@ pub static vtbl_wchar_ucs4: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -299,7 +299,7 @@ pub static vtbl_ucs4be_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_ucs4be,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -318,7 +318,7 @@ pub static vtbl_wchar_ucs4be: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs4be,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -326,7 +326,7 @@ pub static vtbl_wchar_ucs4be: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -337,7 +337,7 @@ pub static vtbl_ucs4le_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_ucs4le,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -356,7 +356,7 @@ pub static vtbl_wchar_ucs4le: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs4le,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -364,13 +364,13 @@ pub static vtbl_wchar_ucs4le: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
     }
 };
-pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
+pub unsafe fn mbfl_filt_conv_ucs4_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -440,7 +440,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_ucs4be_wchar(
+pub unsafe fn mbfl_filt_conv_ucs4be_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -474,7 +474,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4be_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs4be(
+pub unsafe fn mbfl_filt_conv_wchar_ucs4be(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -531,7 +531,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs4be(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_ucs4le_wchar(
+pub unsafe fn mbfl_filt_conv_ucs4le_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -565,7 +565,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_ucs4le_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs4le(
+pub unsafe fn mbfl_filt_conv_wchar_ucs4le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -622,7 +622,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_ucs4le(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub(crate) unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar_flush(
+pub(crate) unsafe fn mbfl_filt_conv_ucs4_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     if (*filter).status & 0xf as ::core::ffi::c_int != 0 {
@@ -646,7 +646,7 @@ pub(crate) unsafe extern "C" fn mbfl_filt_conv_ucs4_wchar_flush(
 }
 pub const DETECTED_BE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DETECTED_LE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe extern "C" fn mb_ucs4_to_wchar(
+unsafe fn mb_ucs4_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -712,7 +712,7 @@ unsafe extern "C" fn mb_ucs4_to_wchar(
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
 }
-unsafe extern "C" fn mb_ucs4be_to_wchar(
+unsafe fn mb_ucs4be_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -822,7 +822,7 @@ unsafe extern "C" fn mb_wchar_to_ucs4be(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_ucs4le_to_wchar(
+unsafe fn mb_ucs4le_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,

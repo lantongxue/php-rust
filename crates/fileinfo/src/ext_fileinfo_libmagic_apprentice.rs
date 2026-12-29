@@ -2025,7 +2025,7 @@ pub unsafe fn file_magic_strength(
     }
     return val as size_t;
 }
-unsafe extern "C" fn apprentice_sort(
+unsafe fn apprentice_sort(
     mut a: *const ::core::ffi::c_void,
     mut b: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -2515,7 +2515,7 @@ unsafe fn load_1(
     _efree(line as *mut ::core::ffi::c_void);
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
 }
-unsafe extern "C" fn cmpstrp(
+unsafe fn cmpstrp(
     mut p1: *const ::core::ffi::c_void,
     mut p2: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {

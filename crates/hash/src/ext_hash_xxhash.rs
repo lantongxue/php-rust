@@ -369,27 +369,27 @@ pub static php_hash_xxh32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
             c2rust_padding: [0; 7],
             algo: b"xxh32\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_XXH32_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_XXH32_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_XXH32Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_XXH32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_XXH32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH32Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH32_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH32_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH32Final
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_XXH32_CTX, *mut PHP_XXH32_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_XXH32_CTX, *mut PHP_XXH32_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH32Copy
@@ -412,7 +412,7 @@ pub static php_hash_xxh32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe extern "C" fn PHP_XXH32Init(mut ctx: *mut PHP_XXH32_CTX, mut args: *mut HashTable) {
+pub unsafe fn PHP_XXH32Init(mut ctx: *mut PHP_XXH32_CTX, mut args: *mut HashTable) {
     memset(
         &raw mut (*ctx).s as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -441,7 +441,7 @@ pub unsafe extern "C" fn PHP_XXH32Init(mut ctx: *mut PHP_XXH32_CTX, mut args: *m
     }
     (*ctx).s.reset(0 as XXH32_hash_t);
 }
-pub unsafe extern "C" fn PHP_XXH32Update(
+pub unsafe fn PHP_XXH32Update(
     mut ctx: *mut PHP_XXH32_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
@@ -455,13 +455,13 @@ pub unsafe extern "C" fn PHP_XXH32Update(
         (*ctx).s.update(input);
     }
 }
-pub unsafe extern "C" fn PHP_XXH32Final(
+pub unsafe fn PHP_XXH32Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH32_CTX,
 ) {
     ::core::ptr::copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 4);
 }
-pub unsafe extern "C" fn PHP_XXH32Copy(
+pub unsafe fn PHP_XXH32Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_XXH32_CTX,
     mut copy_context: *mut PHP_XXH32_CTX,
@@ -498,27 +498,27 @@ pub static php_hash_xxh64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
             c2rust_padding: [0; 7],
             algo: b"xxh64\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_XXH64_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_XXH64_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_XXH64Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_XXH64_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_XXH64_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH64Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH64_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH64_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH64Final
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_XXH64_CTX, *mut PHP_XXH64_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_XXH64_CTX, *mut PHP_XXH64_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH64Copy
@@ -541,7 +541,7 @@ pub static php_hash_xxh64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe extern "C" fn PHP_XXH64Init(mut ctx: *mut PHP_XXH64_CTX, mut args: *mut HashTable) {
+pub unsafe fn PHP_XXH64Init(mut ctx: *mut PHP_XXH64_CTX, mut args: *mut HashTable) {
     memset(
         &raw mut (*ctx).s as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -570,7 +570,7 @@ pub unsafe extern "C" fn PHP_XXH64Init(mut ctx: *mut PHP_XXH64_CTX, mut args: *m
     }
     (*ctx).s.reset(0 as XXH64_hash_t);
 }
-pub unsafe extern "C" fn PHP_XXH64Update(
+pub unsafe fn PHP_XXH64Update(
     mut ctx: *mut PHP_XXH64_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
@@ -584,13 +584,13 @@ pub unsafe extern "C" fn PHP_XXH64Update(
         (*ctx).s.update(input);
     }
 }
-pub unsafe extern "C" fn PHP_XXH64Final(
+pub unsafe fn PHP_XXH64Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH64_CTX,
 ) {
     ::core::ptr::copy_nonoverlapping((*ctx).s.digest().to_be_bytes().as_ptr(), digest, 8);
 }
-pub unsafe extern "C" fn PHP_XXH64Copy(
+pub unsafe fn PHP_XXH64Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_XXH64_CTX,
     mut copy_context: *mut PHP_XXH64_CTX,
@@ -605,28 +605,28 @@ pub static php_hash_xxh3_64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
             c2rust_padding: [0; 7],
             algo: b"xxh3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_XXH3_64_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_XXH3_64_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_XXH3_64_Init
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_XXH3_64_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_XXH3_64_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH3_64_Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH3_64_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH3_64_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH3_64_Final
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_XXH3_64_CTX, *mut PHP_XXH3_64_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_XXH3_64_CTX, *mut PHP_XXH3_64_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH3_64_Copy
@@ -753,7 +753,7 @@ unsafe fn _PHP_XXH3_Init(
     }
     func_init_seed.expect("non-null function pointer")(&raw mut (*ctx).s, 0 as XXH64_hash_t);
 }
-pub unsafe extern "C" fn PHP_XXH3_64_Init(mut ctx: *mut PHP_XXH3_64_CTX, mut args: *mut HashTable) {
+pub unsafe fn PHP_XXH3_64_Init(mut ctx: *mut PHP_XXH3_64_CTX, mut args: *mut HashTable) {
     _PHP_XXH3_Init(
         ctx,
         args,
@@ -768,14 +768,14 @@ pub unsafe extern "C" fn PHP_XXH3_64_Init(mut ctx: *mut PHP_XXH3_64_CTX, mut arg
         b"xxh3\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn PHP_XXH3_64_Update(
+pub unsafe fn PHP_XXH3_64_Update(
     mut ctx: *mut PHP_XXH3_64_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
     XXH_INLINE_XXH3_64bits_update(&raw mut (*ctx).s, in_0 as *const ::core::ffi::c_void, len);
 }
-pub unsafe extern "C" fn PHP_XXH3_64_Final(
+pub unsafe fn PHP_XXH3_64_Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH3_64_CTX,
 ) {
@@ -785,7 +785,7 @@ pub unsafe extern "C" fn PHP_XXH3_64_Final(
         8,
     );
 }
-pub unsafe extern "C" fn PHP_XXH3_64_Copy(
+pub unsafe fn PHP_XXH3_64_Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_XXH3_64_CTX,
     mut copy_context: *mut PHP_XXH3_64_CTX,
@@ -822,28 +822,28 @@ pub static php_hash_xxh3_128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
             c2rust_padding: [0; 7],
             algo: b"xxh128\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_XXH3_128_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_XXH3_128_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_XXH3_128_Init
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_XXH3_128_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_XXH3_128_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_XXH3_128_Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH3_128_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_XXH3_128_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_XXH3_128_Final
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_XXH3_128_CTX, *mut PHP_XXH3_128_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_XXH3_128_CTX, *mut PHP_XXH3_128_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_XXH3_128_Copy
@@ -866,7 +866,7 @@ pub static php_hash_xxh3_128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe extern "C" fn PHP_XXH3_128_Init(
+pub unsafe fn PHP_XXH3_128_Init(
     mut ctx: *mut PHP_XXH3_128_CTX,
     mut args: *mut HashTable,
 ) {
@@ -884,14 +884,14 @@ pub unsafe extern "C" fn PHP_XXH3_128_Init(
         b"xxh128\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn PHP_XXH3_128_Update(
+pub unsafe fn PHP_XXH3_128_Update(
     mut ctx: *mut PHP_XXH3_128_CTX,
     mut in_0: *const ::core::ffi::c_uchar,
     mut len: size_t,
 ) {
     XXH_INLINE_XXH3_128bits_update(&raw mut (*ctx).s, in_0 as *const ::core::ffi::c_void, len);
 }
-pub unsafe extern "C" fn PHP_XXH3_128_Final(
+pub unsafe fn PHP_XXH3_128_Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut ctx: *mut PHP_XXH3_128_CTX,
 ) {
@@ -900,7 +900,7 @@ pub unsafe extern "C" fn PHP_XXH3_128_Final(
         XXH_INLINE_XXH3_128bits_digest(&raw mut (*ctx).s),
     );
 }
-pub unsafe extern "C" fn PHP_XXH3_128_Copy(
+pub unsafe fn PHP_XXH3_128_Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_XXH3_128_CTX,
     mut copy_context: *mut PHP_XXH3_128_CTX,

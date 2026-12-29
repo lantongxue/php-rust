@@ -981,7 +981,7 @@ unsafe extern "C" fn php_ini_parser_cb(
         _ => {}
     };
 }
-unsafe extern "C" fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
+unsafe fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void) {
     // Round 519 (H6): start_now=1. Upstream passes 0 and runs the
     // DL module's MINIT/RINIT later via zend_startup_modules /
     // php_request_startup iterating module_registry; the harness
@@ -1007,7 +1007,7 @@ unsafe extern "C" fn php_load_php_extension_cb(mut arg: *mut ::core::ffi::c_void
         },
     );
 }
-unsafe extern "C" fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {
+unsafe fn php_load_zend_extension_cb(mut arg: *mut ::core::ffi::c_void) {
     let mut filename: *mut ::core::ffi::c_char = *(arg as *mut *mut ::core::ffi::c_char);
     let length: size_t = strlen(filename) as size_t;
     if *filename.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32 {
@@ -1686,7 +1686,7 @@ pub unsafe fn php_shutdown_config() {
         php_ini_scanned_files = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn php_ini_register_extensions() {
+pub unsafe fn php_ini_register_extensions() {
     zend_llist_apply(
         &raw mut extension_lists.engine,
         Some(php_load_zend_extension_cb),

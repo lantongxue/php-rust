@@ -225,14 +225,14 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // unchanged.
 pub type PHP_GOST_CTX = php_hash_algorithms::gost::GostContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn PHP_GOSTInit(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_GOSTInit(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_GOST_CTX::new(false)) };
 }
-pub unsafe extern "C" fn PHP_GOSTInitCrypto(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_GOSTInitCrypto(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
     { context.write(PHP_GOST_CTX::new(true)) };
 }
-pub unsafe extern "C" fn PHP_GOSTUpdate(
+pub unsafe fn PHP_GOSTUpdate(
     context: *mut PHP_GOST_CTX,
     input: *const ::core::ffi::c_uchar,
     len: size_t,
@@ -244,7 +244,7 @@ pub unsafe extern "C" fn PHP_GOSTUpdate(
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
 }
-pub unsafe extern "C" fn PHP_GOSTFinal(
+pub unsafe fn PHP_GOSTFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_GOST_CTX,
 ) {
@@ -282,27 +282,27 @@ pub static php_hash_gost_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_z
             c2rust_padding: [0; 7],
             algo: b"gost\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_GOST_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_GOST_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_GOSTInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_GOST_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_GOST_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_GOSTUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_GOST_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_GOST_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_GOSTFinal
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -329,27 +329,27 @@ pub static php_hash_gost_crypto_ops: php_zend_helpers::SyncStatic<php_hash_ops> 
             c2rust_padding: [0; 7],
             algo: b"gost-crypto\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_GOST_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_GOST_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_GOSTInitCrypto,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_GOST_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_GOST_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_GOSTUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_GOST_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_GOST_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_GOSTFinal
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(

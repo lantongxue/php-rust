@@ -703,7 +703,7 @@ pub const PHP_UPLOAD_ERROR_D: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const PHP_UPLOAD_ERROR_E: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const PHP_UPLOAD_ERROR_F: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const PHP_UPLOAD_ERROR_X: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-extern "C" fn dummy_encoding_translation() -> ::core::ffi::c_int {
+fn dummy_encoding_translation() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 static mut php_rfc1867_encoding_translation: php_rfc1867_encoding_translation_t =

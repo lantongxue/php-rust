@@ -3757,7 +3757,7 @@ pub unsafe extern "C" fn php_child_init() {
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_request_startup() -> zend_result {
+pub unsafe fn php_request_startup() -> zend_result {
     let mut retval: zend_result = SUCCESS;
     zend_interned_strings_activate();
     let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;

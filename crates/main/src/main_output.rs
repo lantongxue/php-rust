@@ -795,7 +795,7 @@ pub unsafe fn php_output_shutdown() {
     zend_hash_destroy(&raw mut php_output_handler_conflicts);
     zend_hash_destroy(&raw mut php_output_handler_reverse_conflicts);
 }
-pub unsafe extern "C" fn php_output_activate() -> ::core::ffi::c_int {
+pub unsafe fn php_output_activate() -> ::core::ffi::c_int {
     memset(
         &raw mut output_globals as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -864,7 +864,7 @@ pub unsafe extern "C" fn php_output_write_unbuffered(
     return php_output_direct.expect("non-null function pointer")(str, len);
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_output_write(
+pub unsafe fn php_output_write(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> size_t {

@@ -1198,7 +1198,7 @@ use php_zend_helpers::smart_str_appends;
 
 use php_dom_helpers::php_dom_get_private_data;
 
-unsafe extern "C" fn dom_inner_html_write_string(
+unsafe fn dom_inner_html_write_string(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
@@ -1206,7 +1206,7 @@ unsafe extern "C" fn dom_inner_html_write_string(
     smart_str_appends(output, buf);
     return SUCCESS;
 }
-unsafe extern "C" fn dom_inner_html_write_string_len(
+unsafe fn dom_inner_html_write_string_len(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,

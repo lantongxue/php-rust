@@ -1056,7 +1056,7 @@ unsafe fn get_output_encoding() -> *const ::core::ffi::c_char {
     }
     return php_get_output_encoding();
 }
-unsafe extern "C" fn php_iconv_output_conflict(
+unsafe fn php_iconv_output_conflict(
     mut handler_name: *const ::core::ffi::c_char,
     mut handler_name_len: size_t,
 ) -> zend_result {

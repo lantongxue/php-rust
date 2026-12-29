@@ -3077,7 +3077,7 @@ unsafe extern "C" fn dom_write_output_stream(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn dom_saveHTML_write_string_len_utf8_output(
+unsafe fn dom_saveHTML_write_string_len_utf8_output(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -3149,13 +3149,13 @@ unsafe extern "C" fn dom_saveHTML_write_string_len_utf8_output(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn dom_saveHTML_write_string_utf8_output(
+unsafe fn dom_saveHTML_write_string_utf8_output(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {
     return dom_saveHTML_write_string_len_utf8_output(application_data, buf, strlen(buf));
 }
-unsafe extern "C" fn dom_saveHTML_write_string_len(
+unsafe fn dom_saveHTML_write_string_len(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -3208,7 +3208,7 @@ unsafe extern "C" fn dom_saveHTML_write_string_len(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn dom_saveHTML_write_string(
+unsafe fn dom_saveHTML_write_string(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
 ) -> zend_result {

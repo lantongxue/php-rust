@@ -121,10 +121,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -209,7 +209,7 @@ pub static vtbl_8bit_b64: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_base64,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -229,7 +229,7 @@ pub static vtbl_b64_8bit: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_base64,
         to: mbfl_no_encoding_8bit,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -310,7 +310,7 @@ static mbfl_base64_table: [::core::ffi::c_uchar; 65] = [
     0x2f as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0 as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-pub unsafe extern "C" fn mbfl_filt_conv_base64enc(
+pub unsafe fn mbfl_filt_conv_base64enc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -406,7 +406,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_base64enc(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_base64enc_flush(
+pub unsafe fn mbfl_filt_conv_base64enc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     let mut status: ::core::ffi::c_int = 0;
@@ -527,7 +527,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_base64enc_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_base64dec(
+pub unsafe fn mbfl_filt_conv_base64dec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -620,7 +620,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_base64dec(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_base64dec_flush(
+pub unsafe fn mbfl_filt_conv_base64dec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     let mut status: ::core::ffi::c_int = 0;
@@ -677,7 +677,7 @@ extern "C" fn decode_base64(mut c: ::core::ffi::c_char) -> ::core::ffi::c_int {
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn mb_base64_to_wchar(
+unsafe fn mb_base64_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,

@@ -207,13 +207,13 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 pub struct PHP_ADLER32_CTX {
     pub state: uint32_t,
 }
-pub unsafe extern "C" fn PHP_ADLER32Init(
+pub unsafe fn PHP_ADLER32Init(
     mut context: *mut PHP_ADLER32_CTX,
     mut args: *mut HashTable,
 ) {
     (*context).state = php_hash_algorithms::ADLER32_INIT;
 }
-pub unsafe extern "C" fn PHP_ADLER32Update(
+pub unsafe fn PHP_ADLER32Update(
     mut context: *mut PHP_ADLER32_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut len: size_t,
@@ -226,7 +226,7 @@ pub unsafe extern "C" fn PHP_ADLER32Update(
     };
     (*context).state = php_hash_algorithms::adler32_update((*context).state, input);
 }
-pub unsafe extern "C" fn PHP_ADLER32Final(
+pub unsafe fn PHP_ADLER32Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_ADLER32_CTX,
 ) {
@@ -234,7 +234,7 @@ pub unsafe extern "C" fn PHP_ADLER32Final(
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
     (*context).state = 0;
 }
-pub unsafe extern "C" fn PHP_ADLER32Copy(
+pub unsafe fn PHP_ADLER32Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_ADLER32_CTX,
     mut copy_context: *mut PHP_ADLER32_CTX,
@@ -249,27 +249,27 @@ pub static php_hash_adler32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
             c2rust_padding: [0; 7],
             algo: b"adler32\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_ADLER32_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_ADLER32_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_ADLER32Init,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_ADLER32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_ADLER32_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_ADLER32Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_ADLER32_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_ADLER32_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_ADLER32Final
                    ,
             )),
             hash_copy: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*const php_hash_ops, *const PHP_ADLER32_CTX, *mut PHP_ADLER32_CTX, zend_result>,
+                php_zend_layout::OptRustFn3<*const php_hash_ops, *const PHP_ADLER32_CTX, *mut PHP_ADLER32_CTX, zend_result>,
                 php_hash_copy_func_t,
             >(Some(
                 PHP_ADLER32Copy

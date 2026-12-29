@@ -2669,7 +2669,7 @@ pub unsafe extern "C" fn fcgi_quick_putenv(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn fcgi_loadenv(
+pub unsafe fn fcgi_loadenv(
     mut req: *mut fcgi_request,
     mut func: fcgi_apply_func,
     mut array: *mut zval,

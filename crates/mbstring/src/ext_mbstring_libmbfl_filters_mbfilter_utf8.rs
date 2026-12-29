@@ -153,10 +153,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -678,7 +678,7 @@ pub static vtbl_utf8_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf8,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -697,7 +697,7 @@ pub static vtbl_wchar_utf8: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -705,7 +705,7 @@ pub static vtbl_wchar_utf8: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -837,7 +837,7 @@ pub static vtbl_utf8_docomo_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf8_docomo,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -856,7 +856,7 @@ pub static vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_docomo,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -864,7 +864,7 @@ pub static vtbl_wchar_utf8_docomo: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_sjis_mobile_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_sjis_mobile_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -875,7 +875,7 @@ pub static vtbl_utf8_kddi_a_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf8_kddi_a,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -894,7 +894,7 @@ pub static vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_kddi_a,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -902,7 +902,7 @@ pub static vtbl_wchar_utf8_kddi_a: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_sjis_mobile_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_sjis_mobile_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -913,7 +913,7 @@ pub static vtbl_utf8_kddi_b_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf8_kddi_b,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -932,7 +932,7 @@ pub static vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_kddi_b,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -940,7 +940,7 @@ pub static vtbl_wchar_utf8_kddi_b: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_sjis_mobile_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_sjis_mobile_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -951,7 +951,7 @@ pub static vtbl_utf8_sb_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf8_sb,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -970,7 +970,7 @@ pub static vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf8_sb,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -978,7 +978,7 @@ pub static vtbl_wchar_utf8_sb: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_sjis_mobile_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_sjis_mobile_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -1001,7 +1001,7 @@ unsafe fn mbfl_filt_put_invalid_char(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_utf8_wchar(
+unsafe fn mbfl_filt_conv_utf8_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -1104,7 +1104,7 @@ unsafe extern "C" fn mbfl_filt_conv_utf8_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_utf8_wchar_flush(
+unsafe fn mbfl_filt_conv_utf8_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
@@ -1122,7 +1122,7 @@ unsafe extern "C" fn mbfl_filt_conv_utf8_wchar_flush(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_wchar_utf8(
+unsafe fn mbfl_filt_conv_wchar_utf8(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -1261,7 +1261,7 @@ unsafe extern "C" fn mbfl_filt_conv_wchar_utf8(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mb_utf8_to_wchar(
+unsafe fn mb_utf8_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -1616,7 +1616,7 @@ unsafe extern "C" fn mb_cut_utf8(
         _end.offset_from(start) as ::core::ffi::c_long as size_t,
     ) as *mut zend_string;
 }
-unsafe extern "C" fn mbfl_filt_conv_utf8_mobile_wchar(
+unsafe fn mbfl_filt_conv_utf8_mobile_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -1779,7 +1779,7 @@ unsafe extern "C" fn mbfl_filt_conv_utf8_mobile_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_wchar_utf8_mobile(
+unsafe fn mbfl_filt_conv_wchar_utf8_mobile(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -2218,7 +2218,7 @@ unsafe fn mb_mobile_utf8_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe extern "C" fn mb_utf8_docomo_to_wchar(
+unsafe fn mb_utf8_docomo_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -2428,7 +2428,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_docomo(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_utf8_kddi_a_to_wchar(
+unsafe fn mb_utf8_kddi_a_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -2719,7 +2719,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi_a(
         ),
     );
 }
-unsafe extern "C" fn mb_utf8_kddi_b_to_wchar(
+unsafe fn mb_utf8_kddi_b_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -2759,7 +2759,7 @@ unsafe extern "C" fn mb_wchar_to_utf8_kddi_b(
         ),
     );
 }
-unsafe extern "C" fn mb_utf8_sb_to_wchar(
+unsafe fn mb_utf8_sb_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,

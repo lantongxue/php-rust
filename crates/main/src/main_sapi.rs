@@ -411,7 +411,7 @@ pub static mut PHP_C2RUST_REAL_STARTUP: bool = false;
 // called it). Hand-translated faithfully: HTTP_* vars become
 // Title-Case-Dashed header names, CONTENT_TYPE/LENGTH map to
 // Content-Type/Content-Length, everything else is dropped.
-pub unsafe extern "C" fn sapi_add_request_header(
+pub unsafe fn sapi_add_request_header(
     var: *const c_char,
     var_len: u32,
     val: *mut c_char,

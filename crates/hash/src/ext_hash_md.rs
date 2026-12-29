@@ -226,27 +226,27 @@ pub static php_hash_md5_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
             c2rust_padding: [0; 7],
             algo: b"md5\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_MD5_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_MD5_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_MD5InitArgs,
+                php_zend_helpers::transmute_const(PHP_MD5InitArgs as *const ()),
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_MD5_CTX, *const ::core::ffi::c_void, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_MD5_CTX, *const ::core::ffi::c_void, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
-                PHP_MD5Update
+                php_zend_helpers::transmute_const(PHP_MD5Update as *const ())
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD5_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD5_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
-                PHP_MD5Final
+                php_zend_helpers::transmute_const(PHP_MD5Final as *const ())
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -273,27 +273,27 @@ pub static php_hash_md4_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
             c2rust_padding: [0; 7],
             algo: b"md4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_MD4_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_MD4_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_MD4InitArgs,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_MD4_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_MD4_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_MD4Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD4_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD4_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MD4Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -320,27 +320,27 @@ pub static php_hash_md2_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
             c2rust_padding: [0; 7],
             algo: b"md2\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_MD2_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_MD2_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_MD2InitArgs,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_MD2_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_MD2_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_MD2Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD2_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_MD2_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_MD2Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -360,12 +360,12 @@ pub static php_hash_md2_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_ze
         init.set_is_crypto(1 as ::core::ffi::c_uint);
         init
     });
-pub unsafe extern "C" fn PHP_MD4InitArgs(context: *mut PHP_MD4_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_MD4InitArgs(context: *mut PHP_MD4_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_MD4_CTX::new()) };
 }
 
-pub unsafe extern "C" fn PHP_MD4Update(
+pub unsafe fn PHP_MD4Update(
     context: *mut PHP_MD4_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
@@ -378,7 +378,7 @@ pub unsafe extern "C" fn PHP_MD4Update(
     { (&mut *context).update(bytes) };
 }
 
-pub unsafe extern "C" fn PHP_MD4Final(
+pub unsafe fn PHP_MD4Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD4_CTX,
 ) {
@@ -386,12 +386,12 @@ pub unsafe extern "C" fn PHP_MD4Final(
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-pub unsafe extern "C" fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_MD2InitArgs(context: *mut PHP_MD2_CTX, _args: *mut HashTable) {
     // Zend provides writable storage for the C-layout context.
     { context.write(PHP_MD2_CTX::new()) };
 }
 
-pub unsafe extern "C" fn PHP_MD2Update(
+pub unsafe fn PHP_MD2Update(
     context: *mut PHP_MD2_CTX,
     input: *const ::core::ffi::c_uchar,
     input_len: size_t,
@@ -404,7 +404,7 @@ pub unsafe extern "C" fn PHP_MD2Update(
     { (&mut *context).update(bytes) };
 }
 
-pub unsafe extern "C" fn PHP_MD2Final(
+pub unsafe fn PHP_MD2Final(
     output: *mut ::core::ffi::c_uchar,
     context: *mut PHP_MD2_CTX,
 ) {

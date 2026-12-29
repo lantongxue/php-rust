@@ -219,27 +219,27 @@ pub static php_hash_joaat_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
             c2rust_padding: [0; 7],
             algo: b"joaat\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_JOAAT_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_JOAAT_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_JOAATInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_JOAAT_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_JOAAT_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_JOAATUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_JOAAT_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_JOAAT_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_JOAATFinal
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -259,10 +259,10 @@ pub static php_hash_joaat_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-pub unsafe extern "C" fn PHP_JOAATInit(mut context: *mut PHP_JOAAT_CTX, mut args: *mut HashTable) {
+pub unsafe fn PHP_JOAATInit(mut context: *mut PHP_JOAAT_CTX, mut args: *mut HashTable) {
     (*context).state = 0 as uint32_t;
 }
-pub unsafe extern "C" fn PHP_JOAATUpdate(
+pub unsafe fn PHP_JOAATUpdate(
     mut context: *mut PHP_JOAAT_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -275,7 +275,7 @@ pub unsafe extern "C" fn PHP_JOAATUpdate(
     };
     (*context).state = php_hash_algorithms::joaat_update((*context).state, input);
 }
-pub unsafe extern "C" fn PHP_JOAATFinal(
+pub unsafe fn PHP_JOAATFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_JOAAT_CTX,
 ) {

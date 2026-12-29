@@ -168,10 +168,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -498,7 +498,7 @@ pub static vtbl_wchar_html: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_html_ent,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -536,7 +536,7 @@ pub static vtbl_html_wchar: mbfl_convert_vtbl = {
         ),
     }
 };
-pub unsafe extern "C" fn mbfl_filt_conv_html_enc(
+pub unsafe fn mbfl_filt_conv_html_enc(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -662,7 +662,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_html_enc_flush(
+pub unsafe fn mbfl_filt_conv_html_enc_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     (*filter).status = 0 as ::core::ffi::c_int;
@@ -675,7 +675,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_enc_flush(
 }
 pub const html_enc_buffer_size: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 static html_entity_chars: [::core::ffi::c_char; 64] = { const __S: &[u8; 64] = b"#0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ\0"; let mut __a = [0 as ::core::ffi::c_char; 64]; let mut __i = 0usize; while __i < 64 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
+pub unsafe fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_convert_filter) {
     (*filter).status = 0 as ::core::ffi::c_int;
     (*filter).opaque = if false {
         if 16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int <= 8 as ::core::ffi::c_int {
@@ -749,14 +749,14 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_ctor(mut filter: *mut mbfl_conv
         _emalloc((16 as ::core::ffi::c_int + 1 as ::core::ffi::c_int) as size_t)
     };
 }
-pub unsafe extern "C" fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_convert_filter) {
+pub unsafe fn mbfl_filt_conv_html_dec_dtor(mut filter: *mut mbfl_convert_filter) {
     (*filter).status = 0 as ::core::ffi::c_int;
     if php_zend_type_core::ptr_is_present((*filter).opaque.is_null()) {
         _efree((*filter).opaque);
     }
     (*filter).opaque = NULL;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
+pub unsafe fn mbfl_filt_conv_html_dec(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -981,7 +981,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_html_dec_flush(
+pub unsafe fn mbfl_filt_conv_html_dec_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     let mut status: ::core::ffi::c_int = 0;
@@ -1018,7 +1018,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_html_dec_flush(
     }
     return err;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_html_dec_copy(
+pub unsafe fn mbfl_filt_conv_html_dec_copy(
     mut src: *mut mbfl_convert_filter,
     mut dest: *mut mbfl_convert_filter,
 ) {
@@ -1106,7 +1106,7 @@ fn is_html_entity_char(mut c: ::core::ffi::c_uchar) -> bool {
         || c as ::core::ffi::c_int >= 'a' as i32 && c as ::core::ffi::c_int <= 'z' as i32
         || c as ::core::ffi::c_int == '#' as i32;
 }
-unsafe extern "C" fn mb_htmlent_to_wchar(
+unsafe fn mb_htmlent_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,

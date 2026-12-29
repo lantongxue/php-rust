@@ -170,10 +170,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -266,7 +266,7 @@ static mut wchar_to_utf16le_ptr: mb_from_wchar_fn = None;
 // no AVX2. Same deliberate-scalar-fallback precedent as round 11's
 // base64 AVX512 entry points.
 #[cfg(target_arch = "x86_64")]
-unsafe extern "C" fn mb_utf16be_to_wchar_avx2(
+unsafe fn mb_utf16be_to_wchar_avx2(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -277,7 +277,7 @@ unsafe extern "C" fn mb_utf16be_to_wchar_avx2(
 }
 
 #[cfg(target_arch = "x86_64")]
-unsafe extern "C" fn mb_utf16le_to_wchar_avx2(
+unsafe fn mb_utf16le_to_wchar_avx2(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -287,7 +287,7 @@ unsafe extern "C" fn mb_utf16le_to_wchar_avx2(
     return mb_utf16le_to_wchar_default(in_0, in_len, buf, bufsize, state);
 }
 
-unsafe extern "C" fn mb_utf16be_to_wchar(
+unsafe fn mb_utf16be_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -310,7 +310,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be(
 ) {
     wchar_to_utf16be_ptr.expect("non-null function pointer")(in_0, len, buf, end);
 }
-unsafe extern "C" fn mb_utf16le_to_wchar(
+unsafe fn mb_utf16le_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -462,7 +462,7 @@ pub static vtbl_utf16_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf16,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -481,7 +481,7 @@ pub static vtbl_wchar_utf16: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -489,7 +489,7 @@ pub static vtbl_wchar_utf16: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -500,11 +500,11 @@ pub static vtbl_utf16be_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf16be,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
-            mbfl_filt_conv_utf16be_wchar
+            php_zend_helpers::transmute_const(mbfl_filt_conv_utf16be_wchar as *const ())
                ,
         ),
         filter_flush: Some(
@@ -519,7 +519,7 @@ pub static vtbl_wchar_utf16be: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16be,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -527,7 +527,7 @@ pub static vtbl_wchar_utf16be: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
@@ -538,11 +538,11 @@ pub static vtbl_utf16le_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_utf16le,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
-            mbfl_filt_conv_utf16le_wchar
+            php_zend_helpers::transmute_const(mbfl_filt_conv_utf16le_wchar as *const ())
                ,
         ),
         filter_flush: Some(
@@ -557,7 +557,7 @@ pub static vtbl_wchar_utf16le: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_utf16le,
         filter_ctor: Some(
-            mbfl_filt_conv_common_ctor,
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -565,13 +565,13 @@ pub static vtbl_wchar_utf16le: mbfl_convert_vtbl = {
                ,
         ),
         filter_flush: Some(
-            mbfl_filt_conv_common_flush
+            php_zend_helpers::transmute_const(mbfl_filt_conv_common_flush as *const ())
                ,
         ),
         filter_copy: None,
     }
 };
-pub unsafe extern "C" fn mbfl_filt_conv_utf16_wchar(
+pub unsafe fn mbfl_filt_conv_utf16_wchar(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -585,13 +585,13 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf16_wchar(
         (*filter).cache = (*filter).status;
         if n == 0xfffe as ::core::ffi::c_int {
             (*filter).filter_function = Some(
-                mbfl_filt_conv_utf16le_wchar
+                php_zend_helpers::transmute_const(mbfl_filt_conv_utf16le_wchar as *const ())
                    ,
             )
                ;
         } else {
             (*filter).filter_function = Some(
-                mbfl_filt_conv_utf16be_wchar
+                php_zend_helpers::transmute_const(mbfl_filt_conv_utf16be_wchar as *const ())
                    ,
             )
                ;
@@ -735,7 +735,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf16be_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf16be(
+pub unsafe fn mbfl_filt_conv_wchar_utf16be(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -928,7 +928,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_utf16le_wchar(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf16le(
+pub unsafe fn mbfl_filt_conv_wchar_utf16le(
     mut c: ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
@@ -1012,7 +1012,7 @@ pub unsafe extern "C" fn mbfl_filt_conv_wchar_utf16le(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn mbfl_filt_conv_utf16_wchar_flush(
+unsafe fn mbfl_filt_conv_utf16_wchar_flush(
     mut filter: *mut mbfl_convert_filter,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero((*filter).status) {
@@ -1036,7 +1036,7 @@ unsafe extern "C" fn mbfl_filt_conv_utf16_wchar_flush(
 }
 pub const DETECTED_BE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const DETECTED_LE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe extern "C" fn mb_utf16_to_wchar(
+unsafe fn mb_utf16_to_wchar(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -1095,7 +1095,7 @@ unsafe extern "C" fn mb_utf16_to_wchar(
         ::core::ptr::null_mut::<::core::ffi::c_uint>(),
     );
 }
-unsafe extern "C" fn mb_utf16be_to_wchar_default(
+unsafe fn mb_utf16be_to_wchar_default(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,
@@ -1271,7 +1271,7 @@ unsafe extern "C" fn mb_wchar_to_utf16be_default(
     (*buf).out = out;
     (*buf).limit = limit;
 }
-unsafe extern "C" fn mb_utf16le_to_wchar_default(
+unsafe fn mb_utf16le_to_wchar_default(
     mut in_0: *mut *mut ::core::ffi::c_uchar,
     mut in_len: *mut size_t,
     mut buf: *mut uint32_t,

@@ -2753,7 +2753,7 @@ pub struct FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, Va
     pub profile: XdebugProfile<Llist>,
     pub profiler: Un,
     pub op_array: *mut OpArray,
-    pub soap_error_cb: OptExternFn4<core::ffi::c_int, *mut Str, u32, *mut Str, ()>,
+    pub soap_error_cb: OptRustFn4<core::ffi::c_int, *mut Str, u32, *mut Str, ()>,
 }
 impl<Un: Copy, Str, Zv: Copy, Hash, ExecuteData, OpArray, Llist: Copy, VarName> Copy for FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {}
 impl<Un: Copy, Str, Zv: Copy, Hash, ExecuteData, OpArray, Llist: Copy, VarName> Clone for FunctionStackEntry<Un, Str, Zv, Hash, ExecuteData, OpArray, Llist, VarName> {
@@ -3333,7 +3333,7 @@ pub struct StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {
     pub arena: *mut ZendArena,
     pub checkpoint: *mut core::ffi::c_void,
     pub get_chunk:
-        OptExternFn2<*mut MysqlndMemoryPool, usize, *mut core::ffi::c_void>,
+        OptRustFn2<*mut MysqlndMemoryPool, usize, *mut core::ffi::c_void>,
 }
 impl<ZendArena, MysqlndMemoryPool> Copy for StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {}
 impl<ZendArena, MysqlndMemoryPool> Clone for StMysqlndMemoryPool<ZendArena, MysqlndMemoryPool> {
@@ -4268,10 +4268,10 @@ impl<FuncMysqlndLocalInfileInit: Copy, FuncMysqlndLocalInfileRead: Copy, FuncMys
 /// _mbfl_convert_filter (shared layout, round 80).
 #[repr(C)]
 pub struct MbflConvertFilter<FilterFlush, OutputFunction, FlushFunction, MbflEncoding> {
-    pub filter_dtor: OptExternFn1<*mut Self, ()>,
+    pub filter_dtor: OptRustFn1<*mut Self, ()>,
     pub filter_copy:
-        OptExternFn2<*mut Self, *mut Self, ()>,
-    pub filter_function: OptExternFn2<core::ffi::c_int, *mut Self, core::ffi::c_int>,
+        OptRustFn2<*mut Self, *mut Self, ()>,
+    pub filter_function: OptRustFn2<core::ffi::c_int, *mut Self, core::ffi::c_int>,
     pub filter_flush: FilterFlush,
     pub output_function: OutputFunction,
     pub flush_function: FlushFunction,
@@ -4338,12 +4338,12 @@ impl<Str> Clone for MbConvertBuf<Str> {
 pub struct MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {
     pub from: MbflNoEncoding,
     pub to: MbflNoEncoding,
-    pub filter_ctor: OptExternFn1<*mut MbflConvertFilter, ()>,
-    pub filter_dtor: OptExternFn1<*mut MbflConvertFilter, ()>,
-    pub filter_function: OptExternFn2<core::ffi::c_int, *mut MbflConvertFilter, core::ffi::c_int>,
-    pub filter_flush: OptExternFn1<*mut MbflConvertFilter, core::ffi::c_int>,
+    pub filter_ctor: OptRustFn1<*mut MbflConvertFilter, ()>,
+    pub filter_dtor: OptRustFn1<*mut MbflConvertFilter, ()>,
+    pub filter_function: OptRustFn2<core::ffi::c_int, *mut MbflConvertFilter, core::ffi::c_int>,
+    pub filter_flush: OptRustFn1<*mut MbflConvertFilter, core::ffi::c_int>,
     pub filter_copy:
-        OptExternFn2<*mut MbflConvertFilter, *mut MbflConvertFilter, ()>,
+        OptRustFn2<*mut MbflConvertFilter, *mut MbflConvertFilter, ()>,
 }
 impl<MbflNoEncoding: Copy, MbflConvertFilter> Copy for MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {}
 impl<MbflNoEncoding: Copy, MbflConvertFilter> Clone for MbflConvertVtbl<MbflNoEncoding, MbflConvertFilter> {
@@ -4706,7 +4706,7 @@ pub struct PdoDriver<Zv, PdoDbh> {
     pub driver_name: *const core::ffi::c_char,
     pub driver_name_len: usize,
     pub api_version: u64,
-    pub db_handle_factory: OptExternFn2<*mut PdoDbh, *mut Zv, core::ffi::c_int>,
+    pub db_handle_factory: OptRustFn2<*mut PdoDbh, *mut Zv, core::ffi::c_int>,
 }
 impl<Zv: Copy, PdoDbh> Copy for PdoDriver<Zv, PdoDbh> {}
 impl<Zv: Copy, PdoDbh> Clone for PdoDriver<Zv, PdoDbh> {
@@ -6322,8 +6322,8 @@ pub struct ZendExtension<StartupFunc, ShutdownFunc, ActivateFunc, DeactivateFunc
     pub fcall_end_handler: FcallEndHandlerFunc,
     pub op_array_ctor: OpArrayCtorFunc,
     pub op_array_dtor: OpArrayDtorFunc,
-    pub api_no_check: OptExternFn1<core::ffi::c_int, core::ffi::c_int>,
-    pub build_id_check: OptExternFn1<*const core::ffi::c_char, core::ffi::c_int>,
+    pub api_no_check: OptRustFn1<core::ffi::c_int, core::ffi::c_int>,
+    pub build_id_check: OptRustFn1<*const core::ffi::c_char, core::ffi::c_int>,
     pub op_array_persist_calc: OpArrayPersistCalcFunc,
     pub op_array_persist: OpArrayPersistFunc,
     pub reserved5: *mut core::ffi::c_void,
@@ -8646,12 +8646,12 @@ pub struct PhpGlob<ZendStat, Dirent> {
     pub gl_flags: core::ffi::c_int,
     pub gl_pathv: *mut *mut core::ffi::c_char,
     pub gl_statv: *mut *mut ZendStat,
-    pub gl_errfunc: OptExternFn2<*const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>,
-    pub gl_closedir: OptExternFn1<*mut core::ffi::c_void, ()>,
-    pub gl_readdir: OptExternFn1<*mut core::ffi::c_void, *mut Dirent>,
-    pub gl_opendir: OptExternFn1<*const core::ffi::c_char, *mut core::ffi::c_void>,
-    pub gl_lstat: OptExternFn2<*const core::ffi::c_char, *mut ZendStat, core::ffi::c_int>,
-    pub gl_stat: OptExternFn2<*const core::ffi::c_char, *mut ZendStat, core::ffi::c_int>,
+    pub gl_errfunc: OptRustFn2<*const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>,
+    pub gl_closedir: OptRustFn1<*mut core::ffi::c_void, ()>,
+    pub gl_readdir: OptRustFn1<*mut core::ffi::c_void, *mut Dirent>,
+    pub gl_opendir: OptRustFn1<*const core::ffi::c_char, *mut core::ffi::c_void>,
+    pub gl_lstat: OptRustFn2<*const core::ffi::c_char, *mut ZendStat, core::ffi::c_int>,
+    pub gl_stat: OptRustFn2<*const core::ffi::c_char, *mut ZendStat, core::ffi::c_int>,
 }
 impl<ZendStat, Dirent> Copy for PhpGlob<ZendStat, Dirent> {}
 impl<ZendStat, Dirent> Clone for PhpGlob<ZendStat, Dirent> {
@@ -8882,11 +8882,11 @@ impl<FpmEventS> Clone for FpmEventQueueS<FpmEventS> {
 pub struct FpmEventModuleS<FpmEventQueueS, FpmEventS> {
     pub name: *const core::ffi::c_char,
     pub support_edge_trigger: core::ffi::c_int,
-    pub init: OptExternFn1<core::ffi::c_int, core::ffi::c_int>,
-    pub clean: OptExternFn0<core::ffi::c_int>,
-    pub wait: OptExternFn2<*mut FpmEventQueueS, core::ffi::c_ulong, core::ffi::c_int>,
-    pub add: OptExternFn1<*mut FpmEventS, core::ffi::c_int>,
-    pub remove: OptExternFn1<*mut FpmEventS, core::ffi::c_int>,
+    pub init: OptRustFn1<core::ffi::c_int, core::ffi::c_int>,
+    pub clean: OptRustFn0<core::ffi::c_int>,
+    pub wait: OptRustFn2<*mut FpmEventQueueS, core::ffi::c_ulong, core::ffi::c_int>,
+    pub add: OptRustFn1<*mut FpmEventS, core::ffi::c_int>,
+    pub remove: OptRustFn1<*mut FpmEventS, core::ffi::c_int>,
 }
 impl<FpmEventQueueS, FpmEventS> Copy for FpmEventModuleS<FpmEventQueueS, FpmEventS> {}
 impl<FpmEventQueueS, FpmEventS> Clone for FpmEventModuleS<FpmEventQueueS, FpmEventS> {
@@ -9581,8 +9581,8 @@ impl<Un: Copy, Sdlcontentkind: Copy> Clone for Sdlcontentmodel<Un, Sdlcontentkin
 #[repr(C)]
 pub struct Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {
     pub details: Encodetype,
-    pub to_zval: OptExternFn3<*mut Zv, Encodetypeptr, Xmlnodeptr, *mut Zv>,
-    pub to_xml: OptExternFn4<Encodetypeptr, *mut Zv, core::ffi::c_int, Xmlnodeptr, Xmlnodeptr>,
+    pub to_zval: OptRustFn3<*mut Zv, Encodetypeptr, Xmlnodeptr, *mut Zv>,
+    pub to_xml: OptRustFn4<Encodetypeptr, *mut Zv, core::ffi::c_int, Xmlnodeptr, Xmlnodeptr>,
 }
 impl<Zv: Copy, Encodetype: Copy, Encodetypeptr, Xmlnodeptr> Copy for Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {}
 impl<Zv: Copy, Encodetype: Copy, Encodetypeptr, Xmlnodeptr> Clone for Encode<Zv, Encodetype, Encodetypeptr, Xmlnodeptr> {
@@ -13556,8 +13556,8 @@ impl<Generator> Clone for C2rustunnamed22V16<Generator> {
 /// st_mnd_error_info_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {
-    pub get: OptExternFn0<*mut StMysqlndErrorInfoMethods>,
-    pub set: OptExternFn1<*mut StMysqlndErrorInfoMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndErrorInfoMethods>,
+    pub set: OptRustFn1<*mut StMysqlndErrorInfoMethods, ()>,
 }
 impl<StMysqlndErrorInfoMethods> Copy for StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {}
 impl<StMysqlndErrorInfoMethods> Clone for StMndErrorInfoXetters<StMysqlndErrorInfoMethods> {
@@ -13592,8 +13592,8 @@ impl<StMndObjectFactoryXetters: Copy, StMndConnectionXetters: Copy, StMndConnect
 /// st_mnd_command_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndCommandXetters<StMysqlndCommandMethods> {
-    pub get: OptExternFn0<*mut StMysqlndCommandMethods>,
-    pub set: OptExternFn1<*mut StMysqlndCommandMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndCommandMethods>,
+    pub set: OptRustFn1<*mut StMysqlndCommandMethods, ()>,
 }
 impl<StMysqlndCommandMethods> Copy for StMndCommandXetters<StMysqlndCommandMethods> {}
 impl<StMysqlndCommandMethods> Clone for StMndCommandXetters<StMysqlndCommandMethods> {
@@ -13605,8 +13605,8 @@ impl<StMysqlndCommandMethods> Clone for StMndCommandXetters<StMysqlndCommandMeth
 /// st_mnd_vio_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndVioXetters<StMysqlndVioMethods> {
-    pub get: OptExternFn0<*mut StMysqlndVioMethods>,
-    pub set: OptExternFn1<*mut StMysqlndVioMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndVioMethods>,
+    pub set: OptRustFn1<*mut StMysqlndVioMethods, ()>,
 }
 impl<StMysqlndVioMethods> Copy for StMndVioXetters<StMysqlndVioMethods> {}
 impl<StMysqlndVioMethods> Clone for StMndVioXetters<StMysqlndVioMethods> {
@@ -13618,9 +13618,9 @@ impl<StMysqlndVioMethods> Clone for StMndVioXetters<StMysqlndVioMethods> {
 /// st_mnd_pfc_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {
-    pub get: OptExternFn0<*mut StMysqlndProtocolPacketFrameCodecMethods>,
+    pub get: OptRustFn0<*mut StMysqlndProtocolPacketFrameCodecMethods>,
     pub set:
-        OptExternFn1<*mut StMysqlndProtocolPacketFrameCodecMethods, ()>,
+        OptRustFn1<*mut StMysqlndProtocolPacketFrameCodecMethods, ()>,
 }
 impl<StMysqlndProtocolPacketFrameCodecMethods> Copy for StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {}
 impl<StMysqlndProtocolPacketFrameCodecMethods> Clone for StMndPfcXetters<StMysqlndProtocolPacketFrameCodecMethods> {
@@ -13633,8 +13633,8 @@ impl<StMysqlndProtocolPacketFrameCodecMethods> Clone for StMndPfcXetters<StMysql
 #[repr(C)]
 pub struct StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {
     pub get:
-        OptExternFn0<*mut StMysqlndProtocolPayloadDecoderFactoryMethods>,
-    pub set: OptExternFn1<*mut StMysqlndProtocolPayloadDecoderFactoryMethods, ()>,
+        OptRustFn0<*mut StMysqlndProtocolPayloadDecoderFactoryMethods>,
+    pub set: OptRustFn1<*mut StMysqlndProtocolPayloadDecoderFactoryMethods, ()>,
 }
 impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Copy for StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {}
 impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Clone for StMndProtocolXetters<StMysqlndProtocolPayloadDecoderFactoryMethods> {
@@ -13646,8 +13646,8 @@ impl<StMysqlndProtocolPayloadDecoderFactoryMethods> Clone for StMndProtocolXette
 /// st_mnd_stmt_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndStmtXetters<StMysqlndStmtMethods> {
-    pub get: OptExternFn0<*mut StMysqlndStmtMethods>,
-    pub set: OptExternFn1<*mut StMysqlndStmtMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndStmtMethods>,
+    pub set: OptRustFn1<*mut StMysqlndStmtMethods, ()>,
 }
 impl<StMysqlndStmtMethods> Copy for StMndStmtXetters<StMysqlndStmtMethods> {}
 impl<StMysqlndStmtMethods> Clone for StMndStmtXetters<StMysqlndStmtMethods> {
@@ -13659,8 +13659,8 @@ impl<StMysqlndStmtMethods> Clone for StMndStmtXetters<StMysqlndStmtMethods> {
 /// st_mnd_buffered_result_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {
-    pub get: OptExternFn0<*mut StMysqlndResultBufferedMethods>,
-    pub set: OptExternFn1<*mut StMysqlndResultBufferedMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndResultBufferedMethods>,
+    pub set: OptRustFn1<*mut StMysqlndResultBufferedMethods, ()>,
 }
 impl<StMysqlndResultBufferedMethods> Copy for StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {}
 impl<StMysqlndResultBufferedMethods> Clone for StMndBufferedResultXetters<StMysqlndResultBufferedMethods> {
@@ -13672,8 +13672,8 @@ impl<StMysqlndResultBufferedMethods> Clone for StMndBufferedResultXetters<StMysq
 /// st_mnd_unbuffered_result_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {
-    pub get: OptExternFn0<*mut StMysqlndResultUnbufferedMethods>,
-    pub set: OptExternFn1<*mut StMysqlndResultUnbufferedMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndResultUnbufferedMethods>,
+    pub set: OptRustFn1<*mut StMysqlndResultUnbufferedMethods, ()>,
 }
 impl<StMysqlndResultUnbufferedMethods> Copy for StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {}
 impl<StMysqlndResultUnbufferedMethods> Clone for StMndUnbufferedResultXetters<StMysqlndResultUnbufferedMethods> {
@@ -13685,8 +13685,8 @@ impl<StMysqlndResultUnbufferedMethods> Clone for StMndUnbufferedResultXetters<St
 /// st_mnd_result_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndResultXetters<StMysqlndResMethods> {
-    pub get: OptExternFn0<*mut StMysqlndResMethods>,
-    pub set: OptExternFn1<*mut StMysqlndResMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndResMethods>,
+    pub set: OptRustFn1<*mut StMysqlndResMethods, ()>,
 }
 impl<StMysqlndResMethods> Copy for StMndResultXetters<StMysqlndResMethods> {}
 impl<StMysqlndResMethods> Clone for StMndResultXetters<StMysqlndResMethods> {
@@ -13698,8 +13698,8 @@ impl<StMysqlndResMethods> Clone for StMndResultXetters<StMysqlndResMethods> {
 /// st_mnd_connection_data_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndConnectionDataXetters<StMysqlndConnDataMethods> {
-    pub get: OptExternFn0<*mut StMysqlndConnDataMethods>,
-    pub set: OptExternFn1<*mut StMysqlndConnDataMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndConnDataMethods>,
+    pub set: OptRustFn1<*mut StMysqlndConnDataMethods, ()>,
 }
 impl<StMysqlndConnDataMethods> Copy for StMndConnectionDataXetters<StMysqlndConnDataMethods> {}
 impl<StMysqlndConnDataMethods> Clone for StMndConnectionDataXetters<StMysqlndConnDataMethods> {
@@ -13711,8 +13711,8 @@ impl<StMysqlndConnDataMethods> Clone for StMndConnectionDataXetters<StMysqlndCon
 /// st_mnd_connection_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndConnectionXetters<StMysqlndConnMethods> {
-    pub get: OptExternFn0<*mut StMysqlndConnMethods>,
-    pub set: OptExternFn1<*mut StMysqlndConnMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndConnMethods>,
+    pub set: OptRustFn1<*mut StMysqlndConnMethods, ()>,
 }
 impl<StMysqlndConnMethods> Copy for StMndConnectionXetters<StMysqlndConnMethods> {}
 impl<StMysqlndConnMethods> Clone for StMndConnectionXetters<StMysqlndConnMethods> {
@@ -13724,8 +13724,8 @@ impl<StMysqlndConnMethods> Clone for StMndConnectionXetters<StMysqlndConnMethods
 /// st_mnd_object_factory_xetters (shared layout, round 83).
 #[repr(C)]
 pub struct StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {
-    pub get: OptExternFn0<*mut StMysqlndObjectFactoryMethods>,
-    pub set: OptExternFn1<*mut StMysqlndObjectFactoryMethods, ()>,
+    pub get: OptRustFn0<*mut StMysqlndObjectFactoryMethods>,
+    pub set: OptRustFn1<*mut StMysqlndObjectFactoryMethods, ()>,
 }
 impl<StMysqlndObjectFactoryMethods> Copy for StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {}
 impl<StMysqlndObjectFactoryMethods> Clone for StMndObjectFactoryXetters<StMysqlndObjectFactoryMethods> {
@@ -14548,8 +14548,8 @@ impl<PharArchiveData, PhpStream, ZendOff: Copy, PharEntryInfo> Clone for PharEnt
 pub struct MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {
     pub pname: *const core::ffi::c_char,
     pub pname_length: usize,
-    pub r_func: OptExternFn3<*mut MysqliObject, *mut Zv, bool, ZendResult>,
-    pub w_func: OptExternFn2<*mut MysqliObject, *mut Zv, ZendResult>,
+    pub r_func: OptRustFn3<*mut MysqliObject, *mut Zv, bool, ZendResult>,
+    pub w_func: OptRustFn2<*mut MysqliObject, *mut Zv, ZendResult>,
 }
 impl<Zv: Copy, MysqliObject, ZendResult> Copy for MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {}
 impl<Zv: Copy, MysqliObject, ZendResult> Clone for MysqliPropertyEntry<Zv, MysqliObject, ZendResult> {
@@ -16463,8 +16463,8 @@ impl Clone for ZendDomGlobals {
 /// dom_html5_serialize_context (shared layout, round 83).
 #[repr(C)]
 pub struct DomHtml5SerializeContext<ZendResult, PhpDomPrivateData> {
-    pub write_string: OptExternFn2<*mut core::ffi::c_void, *const core::ffi::c_char, ZendResult>,
-    pub write_string_len: OptExternFn3<*mut core::ffi::c_void, *const core::ffi::c_char, usize, ZendResult>,
+    pub write_string: OptRustFn2<*mut core::ffi::c_void, *const core::ffi::c_char, ZendResult>,
+    pub write_string_len: OptRustFn3<*mut core::ffi::c_void, *const core::ffi::c_char, usize, ZendResult>,
     pub application_data: *mut core::ffi::c_void,
     pub private_data: *mut PhpDomPrivateData,
 }
@@ -21913,10 +21913,10 @@ pub type FuncMysqlndObjectFactoryGetPfc<MYSQLNDSTATS, MYSQLNDERRORINFO, MYSQLNDP
 pub type FuncMysqlndObjectFactoryGetPreparedStatement<MYSQLNDCONNDATA, MYSQLNDSTMT> = OptExternFn1<*mut MYSQLNDCONNDATA, *mut MYSQLNDSTMT>;
 pub type FuncMysqlndObjectFactoryCloneConnectionObject<MYSQLND> = OptExternFn1<*mut MYSQLND, *mut MYSQLND>;
 pub type FuncMysqlndObjectFactoryGetConnection<StMysqlndObjectFactoryMethods, MYSQLND> = OptExternFn2<*mut StMysqlndObjectFactoryMethods, bool, *mut MYSQLND>;
-pub type FuncMysqlndLocalInfileEnd = OptExternFn1<*mut core::ffi::c_void, ()>;
-pub type FuncMysqlndLocalInfileError = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_uint, core::ffi::c_int>;
-pub type FuncMysqlndLocalInfileRead = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_uchar, core::ffi::c_uint, core::ffi::c_int>;
-pub type FuncMysqlndLocalInfileInit = OptExternFn2<*mut *mut core::ffi::c_void, *const core::ffi::c_char, core::ffi::c_int>;
+pub type FuncMysqlndLocalInfileEnd = OptRustFn1<*mut core::ffi::c_void, ()>;
+pub type FuncMysqlndLocalInfileError = OptRustFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_uint, core::ffi::c_int>;
+pub type FuncMysqlndLocalInfileRead = OptRustFn3<*mut core::ffi::c_void, *mut core::ffi::c_uchar, core::ffi::c_uint, core::ffi::c_int>;
+pub type FuncMysqlndLocalInfileInit = OptRustFn2<*mut *mut core::ffi::c_void, *const core::ffi::c_char, core::ffi::c_int>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
@@ -21969,12 +21969,12 @@ pub type XmlFreeFunc = OptExternFn1<*mut core::ffi::c_void, ()>;
 pub type ZendFiberClean<ZendFiberContext> = OptExternFn1<*mut ZendFiberContext, ()>;
 pub type ZendFiberCoroutine<ZendFiberTransfer> = OptExternFn1<*mut ZendFiberTransfer, ()>;
 pub type MbCutFn<ZendString> = OptExternFn4<*mut core::ffi::c_uchar, usize, usize, *mut core::ffi::c_uchar, *mut ZendString>;
-pub type MbCheckFn = OptExternFn2<*mut core::ffi::c_uchar, usize, bool>;
+pub type MbCheckFn = OptRustFn2<*mut core::ffi::c_uchar, usize, bool>;
 pub type MbFromWcharFn<MbConvertBuf> = OptExternFn4<*mut u32, usize, *mut MbConvertBuf, bool, ()>;
-pub type MbToWcharFn = OptExternFn5<*mut *mut core::ffi::c_uchar, *mut usize, *mut u32, usize, *mut core::ffi::c_uint, usize>;
-pub type FlushFunctionT = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
-pub type OutputFunctionT = OptExternFn2<core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>;
-pub type FilterFlushT<MbflConvertFilter> = OptExternFn1<*mut MbflConvertFilter, core::ffi::c_int>;
+pub type MbToWcharFn = OptRustFn5<*mut *mut core::ffi::c_uchar, *mut usize, *mut u32, usize, *mut core::ffi::c_uint, usize>;
+pub type FlushFunctionT = OptRustFn1<*mut core::ffi::c_void, core::ffi::c_int>;
+pub type OutputFunctionT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type FilterFlushT<MbflConvertFilter> = OptRustFn1<*mut MbflConvertFilter, core::ffi::c_int>;
 pub type SighandlerT = OptExternFn1<core::ffi::c_int, ()>;
 pub type ZendStreamReaderT = OptRustFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, usize, isize>;
 
@@ -22020,10 +22020,10 @@ pub type UriFuncMalloc<UriMemoryManagerStruct> = OptExternFn2<*mut UriMemoryMana
 pub type CopyCtorFuncT<Zval> = OptExternFn1<*mut Zval, ()>;
 pub type UriFuncCalloc<UriMemoryManagerStruct> = OptExternFn3<*mut UriMemoryManagerStruct, usize, usize, *mut core::ffi::c_void>;
 pub type PhpHashSerializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = OptExternFn3<*const PhpHashcontextObject, *mut i64, *mut Zval, HashSpecResult>;
-pub type PhpHashCopyFuncT = OptExternFn3<*const core::ffi::c_void, *const core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int>;
-pub type PhpHashFinalFuncT = OptExternFn2<*mut core::ffi::c_uchar, *mut core::ffi::c_void, ()>;
+pub type PhpHashCopyFuncT = OptRustFn3<*const core::ffi::c_void, *const core::ffi::c_void, *mut core::ffi::c_void, core::ffi::c_int>;
+pub type PhpHashFinalFuncT = OptRustFn2<*mut core::ffi::c_uchar, *mut core::ffi::c_void, ()>;
 pub type PhpHashInitFuncT<HashTable> = OptExternFn2<*mut core::ffi::c_void, *mut HashTable, ()>;
-pub type CompareFuncT = OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
+pub type CompareFuncT = OptRustFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
@@ -22031,10 +22031,10 @@ pub type ApplyFuncArgT<Zval> = OptExternFn2<*mut Zval, *mut core::ffi::c_void, c
 pub type XmlCharEncodingOutputFunc = OptExternFn4<*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int, core::ffi::c_int>;
 pub type XmlCharEncodingInputFunc = OptExternFn4<*mut core::ffi::c_uchar, *mut core::ffi::c_int, *const core::ffi::c_uchar, *mut core::ffi::c_int, core::ffi::c_int>;
 pub type PhpHashUnserializeFuncT<PhpHashcontextObject, Zval, HashSpecResult> = OptExternFn3<*mut PhpHashcontextObject, i64, *const Zval, HashSpecResult>;
-pub type PhpHashUpdateFuncT = OptExternFn3<*mut core::ffi::c_void, *const core::ffi::c_uchar, usize, ()>;
+pub type PhpHashUpdateFuncT = OptRustFn3<*mut core::ffi::c_void, *const core::ffi::c_uchar, usize, ()>;
 pub type RsrcDtorFuncT<ZendResource> = OptExternFn1<*mut ZendResource, ()>;
 pub type LexborSerializeCbF<LxbCharT, LxbStatusT> = OptExternFn3<*const LxbCharT, usize, *mut core::ffi::c_void, LxbStatusT>;
-pub type SwapFuncT = OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
+pub type SwapFuncT = OptRustFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
 pub type XmlStructuredErrorFunc<XmlErrorPtr> = OptExternFn2<*mut core::ffi::c_void, XmlErrorPtr, ()>;
 pub type OpArrayPersistFuncT<ZendOpArray> = OptExternFn2<*mut ZendOpArray, *mut core::ffi::c_void, usize>;
 pub type OpArrayPersistCalcFuncT<ZendOpArray> = OptExternFn1<*mut ZendOpArray, usize>;
@@ -22044,12 +22044,12 @@ pub type FcallEndHandlerFuncT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteDa
 pub type FcallBeginHandlerFuncT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, ()>;
 pub type StatementHandlerFuncT<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, ()>;
 pub type OpArrayHandlerFuncT<ZendOpArray> = OptExternFn1<*mut ZendOpArray, ()>;
-pub type MessageHandlerFuncT = OptExternFn2<core::ffi::c_int, *mut core::ffi::c_void, ()>;
-pub type DeactivateFuncT = OptExternFn0<()>;
+pub type MessageHandlerFuncT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, ()>;
+pub type DeactivateFuncT = OptRustFn0<()>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type ActivateFuncT = OptExternFn0<()>;
+pub type ActivateFuncT = OptRustFn0<()>;
 pub type ShutdownFuncT<ZendExtension> = OptExternFn1<*mut ZendExtension, ()>;
 pub type StartupFuncT<ZendExtension> = OptExternFn1<*mut ZendExtension, core::ffi::c_int>;
 pub type PhpUriPropertyHandlerWrite<Zval> = OptExternFn3<*mut core::ffi::c_void, *mut Zval, *mut Zval, core::ffi::c_int>;
@@ -22073,13 +22073,13 @@ pub type FailableResultCallback<ZendExecuteData, Zval, RedisSock, RedisCmdCtx> =
 pub type ZendNewInternedStringFuncT<ZendString> = OptExternFn1<*mut ZendString, *mut ZendString>;
 pub type XmlInputCloseCallback = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
 pub type XmlInputReadCallback = OptExternFn3<*mut core::ffi::c_void, *mut core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>;
-pub type ZendWriteFuncT = OptExternFn2<*const core::ffi::c_char, usize, usize>;
+pub type ZendWriteFuncT = OptRustFn2<*const core::ffi::c_char, usize, usize>;
 pub type PhpdbgCommandHandlerT<PhpdbgParamT> = OptExternFn1<*const PhpdbgParamT, core::ffi::c_int>;
 pub type ApcSerializeT<Zval> = OptExternFn4<*mut *mut core::ffi::c_uchar, *mut usize, *const Zval, *mut core::ffi::c_void, core::ffi::c_int>;
 pub type ApcUnserializeT<Zval> = OptExternFn4<*mut Zval, *mut core::ffi::c_uchar, usize, *mut core::ffi::c_void, core::ffi::c_int>;
 pub type XmlOutputCloseCallback = OptExternFn1<*mut core::ffi::c_void, core::ffi::c_int>;
 pub type XmlOutputWriteCallback = OptExternFn3<*mut core::ffi::c_void, *const core::ffi::c_char, core::ffi::c_int, core::ffi::c_int>;
-pub type ZendEncodingFilter = OptExternFn4<*mut *mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize, usize>;
+pub type ZendEncodingFilter = OptRustFn4<*mut *mut core::ffi::c_uchar, *mut usize, *const core::ffi::c_uchar, usize, usize>;
 pub type XmlParserInputDeallocate<XmlChar> = OptExternFn1<*mut XmlChar, ()>;
 pub type XmlValidityWarningFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
 pub type XmlValidityErrorFunc = Option<unsafe extern "C" fn(*mut core::ffi::c_void, *const core::ffi::c_char, ...) -> ()>;
@@ -22115,8 +22115,8 @@ pub type InternalSubsetSAXFunc<XmlChar> = OptExternFn4<*mut core::ffi::c_void, *
 
 /// Fn-typedef nominal cluster (round 109): duplicated
 /// callback typedefs, anchored types as parameters.
-pub type LlistApplyFuncT = OptExternFn1<*mut core::ffi::c_void, ()>;
-pub type LlistApplyWithArgFuncT = OptExternFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
+pub type LlistApplyFuncT = OptRustFn1<*mut core::ffi::c_void, ()>;
+pub type LlistApplyWithArgFuncT = OptRustFn2<*mut core::ffi::c_void, *mut core::ffi::c_void, ()>;
 pub type BinaryOpType<Zval> = OptExternFn3<*mut Zval, *mut Zval, *mut Zval, core::ffi::c_int>;
 pub type ApcSmaExpungeF<ZendBool> = OptExternFn2<*mut core::ffi::c_void, usize, ZendBool>;
 pub type XmlMallocFunc = OptExternFn1<usize, *mut core::ffi::c_void>;
@@ -22125,12 +22125,12 @@ pub type XmlXPathFunction<XmlXPathParserContextPtr> = OptExternFn2<XmlXPathParse
 pub type XmlXPathVariableLookupFunc<XmlChar, XmlXPathObjectPtr> = OptExternFn3<*mut core::ffi::c_void, *const XmlChar, *const XmlChar, XmlXPathObjectPtr>;
 pub type XmlXPathAxisFunc<XmlXPathParserContextPtr, XmlXPathObjectPtr> = OptExternFn2<XmlXPathParserContextPtr, XmlXPathObjectPtr, XmlXPathObjectPtr>;
 pub type XmlXPathConvertFunc<XmlXPathObjectPtr> = OptExternFn2<XmlXPathObjectPtr, core::ffi::c_int, core::ffi::c_int>;
-pub type PhpEventBreakLoopCleanup = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type PhpEventBreakLoopCleanup = OptRustFn1<*mut core::ffi::c_void, ()>;
 pub type PemPasswordCb = unsafe extern "C" fn(*mut core::ffi::c_char, core::ffi::c_int, core::ffi::c_int, *mut core::ffi::c_void,) -> core::ffi::c_int;
 pub type LxbCssStyleSerializeF<LexborSerializeCbF, LxbStatusT> = OptExternFn3<*const core::ffi::c_void, LexborSerializeCbF, *mut core::ffi::c_void, LxbStatusT>;
 pub type VerifyPathFunc<CwdState> = OptExternFn1<*const CwdState, core::ffi::c_int>;
 pub type ZendAutoGlobalCallback<ZendString> = OptExternFn1<*mut ZendString, bool>;
-pub type ComparFnT = OptExternFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
+pub type ComparFnT = OptRustFn2<*const core::ffi::c_void, *const core::ffi::c_void, core::ffi::c_int>;
 pub type PhpOutputHandlerContextFuncT<PhpOutputContext> = OptExternFn2<*mut *mut core::ffi::c_void, *mut PhpOutputContext, core::ffi::c_int>;
 pub type LexborHashCmpF<LxbCharT> = OptExternFn3<*const LxbCharT, *const LxbCharT, usize, bool>;
 pub type LexborHashIdF<LxbCharT> = OptExternFn2<*const LxbCharT, usize, u32>;
@@ -22157,11 +22157,11 @@ pub type DetachSegmentT<ZendSharedSegment> = OptExternFn1<*mut ZendSharedSegment
 pub type ZendObserverFcallBeginHandler<ZendExecuteData> = OptExternFn1<*mut ZendExecuteData, ()>;
 pub type ZendObserverFiberSwitchHandler<ZendFiberContext> = OptExternFn2<*mut ZendFiberContext, *mut ZendFiberContext, ()>;
 pub type UnaryOpType<Zval> = OptExternFn2<*mut Zval, *mut Zval, core::ffi::c_int>;
-pub type ApcSmaMallocInitF = OptExternFn1<*mut core::ffi::c_void, ()>;
+pub type ApcSmaMallocInitF = OptRustFn1<*mut core::ffi::c_void, ()>;
 pub type PhpLibxmlExportNode<Zval> = OptExternFn1<*mut Zval, *mut core::ffi::c_void>;
 pub type PhpDomXpathCallbacksProxyFactory<XmlNodePtr, Zval, DomObject, XmlXPathParserContextPtr> = OptExternFn4<XmlNodePtr, *mut Zval, *mut DomObject, XmlXPathParserContextPtr, ()>;
 pub type PhpDomXpathCallbacksRegisterFuncCtx<ZendString> = OptExternFn3<*mut core::ffi::c_void, *const ZendString, *const ZendString, ()>;
-pub type PhpOutputHandlerConflictCheckT = OptExternFn2<*const core::ffi::c_char, usize, core::ffi::c_int>;
+pub type PhpOutputHandlerConflictCheckT = OptRustFn2<*const core::ffi::c_char, usize, core::ffi::c_int>;
 pub type ZendStringInitExistingInternedFuncT<ZendString> = OptExternFn3<*const core::ffi::c_char, usize, bool, *mut ZendString>;
 pub type ZifHandler<ZendExecuteData, Zval> = Option<unsafe fn(*mut ZendExecuteData, *mut Zval)>;
 pub type LxbDomNodeSimpleWalkerF<LxbDomNodeT, LexborActionT> = OptExternFn2<*mut LxbDomNodeT, *mut core::ffi::c_void, LexborActionT>;
@@ -22195,7 +22195,7 @@ pub type PhpEventPropGetPtrPtrT<Zval> = OptExternFn1<*mut core::ffi::c_void, *mu
 pub type PhpEventPropWriteT<Zval> = OptExternFn2<*mut core::ffi::c_void, *mut Zval, core::ffi::c_int>;
 pub type PhpEventPropReadT<Zval> = OptExternFn2<*mut core::ffi::c_void, *mut Zval, *mut Zval>;
 pub type LlistCompareFuncT<ZendLlistElement> = OptExternFn2<*mut *const ZendLlistElement, *mut *const ZendLlistElement, core::ffi::c_int>;
-pub type FcgiApplyFunc = OptExternFn5<*const core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_void, ()>;
+pub type FcgiApplyFunc = OptRustFn5<*const core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_char, core::ffi::c_uint, *mut core::ffi::c_void, ()>;
 pub type ApcRegisterSerializerT<ApcSerializeT, ApcUnserializeT> = OptExternFn4<*const core::ffi::c_char, ApcSerializeT, ApcUnserializeT, *mut core::ffi::c_void, core::ffi::c_int>;
 pub type MagickProgressMonitor<MagickOffsetType, MagickSizeType, MagickBooleanType> = OptExternFn4<*const core::ffi::c_char, MagickOffsetType, MagickSizeType, *mut core::ffi::c_void, MagickBooleanType>;
 pub type StreamHandler<Image> = OptExternFn3<*const Image, *const core::ffi::c_void, usize, usize>;
@@ -22216,8 +22216,8 @@ pub type LexborMemoryFreeF = OptExternFn1<*mut core::ffi::c_void, ()>;
 pub type LxbPunycodeEncodeCbF<LxbCharT, LxbStatusT> = OptExternFn4<*const LxbCharT, usize, *mut core::ffi::c_void, bool, LxbStatusT>;
 pub type PhpImageGetInfo<PhpStream, PhpGfxinfo> = OptExternFn1<*mut PhpStream, *mut PhpGfxinfo>;
 pub type PhpImageIdentify<PhpStream> = OptExternFn1<*mut PhpStream, core::ffi::c_int>;
-pub type PhpOutputHandlerFuncT = OptExternFn5<*mut core::ffi::c_char, usize, *mut *mut core::ffi::c_char, *mut usize, core::ffi::c_int, ()>;
-pub type PhpRfc1867EncodingTranslationT = OptExternFn0<core::ffi::c_int>;
+pub type PhpOutputHandlerFuncT = OptRustFn5<*mut core::ffi::c_char, usize, *mut *mut core::ffi::c_char, *mut usize, core::ffi::c_int, ()>;
+pub type PhpRfc1867EncodingTranslationT = OptRustFn0<core::ffi::c_int>;
 pub type PhpRfc1867GetDetectOrderT<ZendEncoding> = OptExternFn2<*mut *mut *const ZendEncoding, *mut usize, ()>;
 pub type PhpRfc1867SetInputEncodingT<ZendEncoding> = OptExternFn1<*const ZendEncoding, ()>;
 pub type PhpRfc1867GetwordT<ZendEncoding> = OptExternFn3<*const ZendEncoding, *mut *mut core::ffi::c_char, core::ffi::c_char, *mut core::ffi::c_char>;
@@ -22255,8 +22255,8 @@ pub type RedisCmdCb<ZendExecuteData, Zval, RedisSock, RedisCmd> = unsafe extern 
 pub type FromZvalWriteField<Zval, SerContext> = unsafe extern "C" fn(*const Zval, *mut core::ffi::c_char, *mut SerContext,) -> ();
 pub type ToZvalReadField<Zval, ResContext> = unsafe extern "C" fn(*const core::ffi::c_char, *mut Zval, *mut ResContext,) -> ();
 pub type CalculateReqSpace<Zval, SerContext> = unsafe extern "C" fn(*const Zval, *mut SerContext,) -> usize;
-pub type ReadStreamT = OptExternFn2<*mut core::ffi::c_void, usize, *const u8>;
-pub type SkipStreamT = OptExternFn2<*mut core::ffi::c_void, usize, ()>;
+pub type ReadStreamT = OptRustFn2<*mut core::ffi::c_void, usize, *const u8>;
+pub type SkipStreamT = OptRustFn2<*mut core::ffi::c_void, usize, ()>;
 pub type ApplyFuncArgsT<Zval, ZendHashKey> = Option<unsafe extern "C" fn(*mut Zval, core::ffi::c_int, ::core::ffi::VaList, *mut ZendHashKey,) -> core::ffi::c_int>;
 pub type XMLEndNamespaceDeclHandler<XMLChar> = OptExternFn2<*mut core::ffi::c_void, *const XMLChar, ()>;
 pub type XMLStartNamespaceDeclHandler<XMLChar> = OptExternFn3<*mut core::ffi::c_void, *const XMLChar, *const XMLChar, ()>;

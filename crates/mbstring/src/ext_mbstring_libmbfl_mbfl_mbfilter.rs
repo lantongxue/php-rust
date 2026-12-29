@@ -130,10 +130,10 @@ pub const mbfl_no_encoding_invalid: mbfl_no_encoding = -1;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptExternFn1<*mut mbfl_convert_filter, ()>,
+    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
     pub filter_copy:
-        php_zend_layout::OptExternFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
+    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
     pub filter_flush: filter_flush_t,
     pub output_function: output_function_t,
     pub flush_function: flush_function_t,
@@ -352,7 +352,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             &raw const mbfl_encoding_wchar,
             (*string).encoding,
             Some(
-                mbfl_memory_device_output
+                php_zend_helpers::transmute_const(mbfl_memory_device_output as *const ())
                    ,
             ),
             None,
@@ -365,7 +365,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             (*string).encoding,
             &raw const mbfl_encoding_wchar,
             Some(
-                mbfl_filter_output_null
+                php_zend_helpers::transmute_const(mbfl_filter_output_null as *const ())
                    ,
             ),
             None,
@@ -405,7 +405,7 @@ pub unsafe extern "C" fn mbfl_strcut(
         match current_block {
             9925100494328262799 => {
                 (*encoder).output_function = ::core::mem::transmute::<
-                    php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
+                    php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
                     output_function_t,
                 >((*decoder).filter_function);
                 (*encoder).flush_function = ::core::mem::transmute::<

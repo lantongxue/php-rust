@@ -475,27 +475,27 @@ pub static php_hash_sha1_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_z
             c2rust_padding: [0; 7],
             algo: b"sha1\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA1_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_SHA1_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
-                PHP_SHA1InitArgs,
+                php_zend_helpers::transmute_const(PHP_SHA1InitArgs as *const ()),
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA1_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_SHA1_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
-                PHP_SHA1Update
+                php_zend_helpers::transmute_const(PHP_SHA1Update as *const ())
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA1_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA1_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
-                PHP_SHA1Final
+                php_zend_helpers::transmute_const(PHP_SHA1Final as *const ())
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -522,28 +522,28 @@ pub static php_hash_sha256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"sha256\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA256_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_SHA256_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA256InitArgs
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA256_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_SHA256_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA256Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA256_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA256_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA256Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -570,28 +570,28 @@ pub static php_hash_sha224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"sha224\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA224_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_SHA224_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA224InitArgs
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA224_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_SHA224_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA224Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA224_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA224_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA224Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -612,7 +612,7 @@ pub static php_hash_sha224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
         init
     });
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA256InitArgs(
+pub unsafe fn PHP_SHA256InitArgs(
     mut context: *mut PHP_SHA256_CTX,
     mut args: *mut HashTable,
 ) {
@@ -662,7 +662,7 @@ fn SHA256Transform(state: *mut uint32_t, block: *const ::core::ffi::c_uchar) {
         php_hash_algorithms::sha256::compress(&mut *state.cast::<[u32; 8]>(), &*block.cast::<[u8; 64]>());
     }
 }
-pub unsafe extern "C" fn PHP_SHA224InitArgs(
+pub unsafe fn PHP_SHA224InitArgs(
     mut context: *mut PHP_SHA224_CTX,
     mut args: *mut HashTable,
 ) {
@@ -682,7 +682,7 @@ pub unsafe extern "C" fn PHP_SHA224InitArgs(
     (*context).state[7 as ::core::ffi::c_int as usize] =
         0xbefa4fa4 as ::core::ffi::c_uint as uint32_t;
 }
-pub unsafe extern "C" fn PHP_SHA224Update(
+pub unsafe fn PHP_SHA224Update(
     mut context: *mut PHP_SHA224_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -736,7 +736,7 @@ pub unsafe extern "C" fn PHP_SHA224Update(
         inputLen.wrapping_sub(i),
     );
 }
-pub unsafe extern "C" fn PHP_SHA224Final(
+pub unsafe fn PHP_SHA224Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA224_CTX,
 ) {
@@ -789,7 +789,7 @@ pub unsafe extern "C" fn PHP_SHA224Final(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA256Update(
+pub unsafe fn PHP_SHA256Update(
     mut context: *mut PHP_SHA256_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -844,7 +844,7 @@ pub unsafe extern "C" fn PHP_SHA256Update(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA256Final(
+pub unsafe fn PHP_SHA256Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA256_CTX,
 ) {
@@ -932,7 +932,7 @@ unsafe fn SHAEncode64(
         j = j.wrapping_add(8 as ::core::ffi::c_uint);
     }
 }
-pub unsafe extern "C" fn PHP_SHA384InitArgs(
+pub unsafe fn PHP_SHA384InitArgs(
     mut context: *mut PHP_SHA384_CTX,
     mut args: *mut HashTable,
 ) {
@@ -946,7 +946,7 @@ unsafe fn SHA512Transform(state: *mut uint64_t, block: *const ::core::ffi::c_uch
     php_hash_algorithms::sha512::compress(state, block, &mut words);
     explicit_bzero(words.as_mut_ptr().cast(), ::core::mem::size_of_val(&words));
 }
-pub unsafe extern "C" fn PHP_SHA384Update(
+pub unsafe fn PHP_SHA384Update(
     mut context: *mut PHP_SHA384_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -998,7 +998,7 @@ pub unsafe extern "C" fn PHP_SHA384Update(
         inputLen.wrapping_sub(i),
     );
 }
-pub unsafe extern "C" fn PHP_SHA384Final(
+pub unsafe fn PHP_SHA384Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA384_CTX,
 ) {
@@ -1081,28 +1081,28 @@ pub static php_hash_sha384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"sha384\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA384_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_SHA384_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA384InitArgs
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA384_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_SHA384_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA384Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA384_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA384_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA384Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -1123,21 +1123,21 @@ pub static php_hash_sha384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
         init
     });
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA512InitArgs(
+pub unsafe fn PHP_SHA512InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
     (*context).count = [0; 2];
     (*context).state = php_hash_algorithms::sha512::SHA512_IV;
 }
-pub unsafe extern "C" fn PHP_SHA512_256InitArgs(
+pub unsafe fn PHP_SHA512_256InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
     (*context).count = [0; 2];
     (*context).state = php_hash_algorithms::sha512::SHA512_256_IV;
 }
-pub unsafe extern "C" fn PHP_SHA512_224InitArgs(
+pub unsafe fn PHP_SHA512_224InitArgs(
     mut context: *mut PHP_SHA512_CTX,
     mut args: *mut HashTable,
 ) {
@@ -1145,7 +1145,7 @@ pub unsafe extern "C" fn PHP_SHA512_224InitArgs(
     (*context).state = php_hash_algorithms::sha512::SHA512_224_IV;
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA512Update(
+pub unsafe fn PHP_SHA512Update(
     mut context: *mut PHP_SHA512_CTX,
     mut input: *const ::core::ffi::c_uchar,
     mut inputLen: size_t,
@@ -1200,7 +1200,7 @@ pub unsafe extern "C" fn PHP_SHA512Update(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn PHP_SHA512Final(
+pub unsafe fn PHP_SHA512Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA512_CTX,
 ) {
@@ -1276,7 +1276,7 @@ pub unsafe extern "C" fn PHP_SHA512Final(
         ::core::mem::size_of::<PHP_SHA512_CTX>() as size_t,
     );
 }
-pub unsafe extern "C" fn PHP_SHA512_256Final(
+pub unsafe fn PHP_SHA512_256Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA512_CTX,
 ) {
@@ -1288,7 +1288,7 @@ pub unsafe extern "C" fn PHP_SHA512_256Final(
         32 as size_t,
     );
 }
-pub unsafe extern "C" fn PHP_SHA512_224Final(
+pub unsafe fn PHP_SHA512_224Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_SHA512_CTX,
 ) {
@@ -1307,28 +1307,28 @@ pub static php_hash_sha512_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
             c2rust_padding: [0; 7],
             algo: b"sha512\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA512InitArgs
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA512Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA512Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -1355,28 +1355,28 @@ pub static php_hash_sha512_256_ops: php_zend_helpers::SyncStatic<php_hash_ops> =
             c2rust_padding: [0; 7],
             algo: b"sha512/256\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA512_256InitArgs
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA512Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA512_256Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -1403,28 +1403,28 @@ pub static php_hash_sha512_224_ops: php_zend_helpers::SyncStatic<php_hash_ops> =
             c2rust_padding: [0; 7],
             algo: b"sha512/224\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_SHA512_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_SHA512_224InitArgs
                    ,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_SHA512_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_SHA512Update
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_SHA512_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_SHA512_224Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(

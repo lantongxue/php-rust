@@ -87,7 +87,7 @@ static mut next_free_slot: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub fn fpm_event_poll_module() -> *mut fpm_event_module_s {
     return &raw mut poll_module;
 }
-unsafe extern "C" fn fpm_event_poll_init(
+unsafe fn fpm_event_poll_init(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
@@ -141,7 +141,7 @@ unsafe extern "C" fn fpm_event_poll_init(
     npollfds = max;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_event_poll_clean() -> ::core::ffi::c_int {
+unsafe fn fpm_event_poll_clean() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(pollfds.is_null()) {
         free(pollfds as *mut ::core::ffi::c_void);
         pollfds = ::core::ptr::null_mut::<pollfd>();
@@ -153,7 +153,7 @@ unsafe extern "C" fn fpm_event_poll_clean() -> ::core::ffi::c_int {
     npollfds = 0 as ::core::ffi::c_int;
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_event_poll_wait(
+unsafe fn fpm_event_poll_wait(
     mut queue: *mut fpm_event_queue_s,
     mut timeout: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
@@ -201,7 +201,7 @@ unsafe extern "C" fn fpm_event_poll_wait(
     }
     return ret;
 }
-unsafe extern "C" fn fpm_event_poll_add(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
+unsafe fn fpm_event_poll_add(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
     if (*pollfds.offset(next_free_slot as isize)).fd == -(1 as ::core::ffi::c_int) {
         (*pollfds.offset(next_free_slot as isize)).fd = (*ev).fd;
@@ -241,7 +241,7 @@ unsafe extern "C" fn fpm_event_poll_add(mut ev: *mut fpm_event_s) -> ::core::ffi
     );
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn fpm_event_poll_remove(
+unsafe fn fpm_event_poll_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;

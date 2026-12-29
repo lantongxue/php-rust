@@ -256,7 +256,7 @@ pub unsafe fn php_remove_tick_function(
         ),
     );
 }
-unsafe extern "C" fn php_tick_iterator(
+unsafe fn php_tick_iterator(
     mut d: *mut ::core::ffi::c_void,
     mut arg: *mut ::core::ffi::c_void,
 ) {
@@ -270,7 +270,7 @@ pub unsafe extern "C" fn php_run_ticks(mut count: ::core::ffi::c_int) {
     zend_llist_apply_with_argument(
         &raw mut core_globals.tick_functions,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
             llist_apply_with_arg_func_t,
         >(Some(
             php_tick_iterator

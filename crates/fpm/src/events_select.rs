@@ -74,7 +74,7 @@ static mut fds: fd_set = fd_set { fds_bits: [0; 16] };
 pub fn fpm_event_select_module() -> *mut fpm_event_module_s {
     return &raw mut select_module;
 }
-unsafe extern "C" fn fpm_event_select_init(
+unsafe fn fpm_event_select_init(
     mut max: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut __i: ::core::ffi::c_uint = 0;
@@ -89,7 +89,7 @@ unsafe extern "C" fn fpm_event_select_init(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_event_select_wait(
+unsafe fn fpm_event_select_wait(
     mut queue: *mut fpm_event_queue_s,
     mut timeout: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
@@ -140,7 +140,7 @@ unsafe extern "C" fn fpm_event_select_wait(
     }
     return ret;
 }
-unsafe extern "C" fn fpm_event_select_add(
+unsafe fn fpm_event_select_add(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
     if (*ev).fd >= FD_SETSIZE {
@@ -164,7 +164,7 @@ unsafe extern "C" fn fpm_event_select_add(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_event_select_remove(
+unsafe fn fpm_event_select_remove(
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {
     if fds.fds_bits[((*ev).fd / __NFDBITS) as usize]

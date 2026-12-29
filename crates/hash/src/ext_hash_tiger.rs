@@ -225,14 +225,14 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // spec and the unserialize validation below are unchanged.
 pub type PHP_TIGER_CTX = php_hash_algorithms::tiger::TigerContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn PHP_3TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_3TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_TIGER_CTX::new(false)) };
 }
-pub unsafe extern "C" fn PHP_4TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
+pub unsafe fn PHP_4TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
     { context.write(PHP_TIGER_CTX::new(true)) };
 }
-pub unsafe extern "C" fn PHP_TIGERUpdate(
+pub unsafe fn PHP_TIGERUpdate(
     context: *mut PHP_TIGER_CTX,
     input: *const ::core::ffi::c_uchar,
     len: size_t,
@@ -244,7 +244,7 @@ pub unsafe extern "C" fn PHP_TIGERUpdate(
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
 }
-pub unsafe extern "C" fn PHP_TIGER128Final(
+pub unsafe fn PHP_TIGER128Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_TIGER_CTX,
 ) {
@@ -253,7 +253,7 @@ pub unsafe extern "C" fn PHP_TIGER128Final(
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-pub unsafe extern "C" fn PHP_TIGER160Final(
+pub unsafe fn PHP_TIGER160Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_TIGER_CTX,
 ) {
@@ -262,7 +262,7 @@ pub unsafe extern "C" fn PHP_TIGER160Final(
     // Zend reserves 20 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-pub unsafe extern "C" fn PHP_TIGER192Final(
+pub unsafe fn PHP_TIGER192Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_TIGER_CTX,
 ) {
@@ -300,27 +300,27 @@ pub static php_hash_3tiger128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
             c2rust_padding: [0; 7],
             algo: b"tiger128,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3TIGERInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER128Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -347,27 +347,27 @@ pub static php_hash_3tiger160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
             c2rust_padding: [0; 7],
             algo: b"tiger160,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3TIGERInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER160Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -394,27 +394,27 @@ pub static php_hash_3tiger192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
             c2rust_padding: [0; 7],
             algo: b"tiger192,3\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_3TIGERInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER192Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -441,27 +441,27 @@ pub static php_hash_4tiger128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
             c2rust_padding: [0; 7],
             algo: b"tiger128,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4TIGERInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER128Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -488,27 +488,27 @@ pub static php_hash_4tiger160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
             c2rust_padding: [0; 7],
             algo: b"tiger160,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4TIGERInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER160Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(
@@ -535,27 +535,27 @@ pub static php_hash_4tiger192_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
             c2rust_padding: [0; 7],
             algo: b"tiger192,4\0" as *const u8 as *const ::core::ffi::c_char,
             hash_init: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
+                php_zend_layout::OptRustFn2<*mut PHP_TIGER_CTX, *mut HashTable, ()>,
                 php_hash_init_func_t,
             >(Some(
                 PHP_4TIGERInit,
             )),
             hash_update: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
+                php_zend_layout::OptRustFn3<*mut PHP_TIGER_CTX, *const ::core::ffi::c_uchar, size_t, ()>,
                 php_hash_update_func_t,
             >(Some(
                 PHP_TIGERUpdate
                    ,
             )),
             hash_final: php_zend_helpers::transmute_const::<
-                php_zend_layout::OptExternFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
+                php_zend_layout::OptRustFn2<*mut ::core::ffi::c_uchar, *mut PHP_TIGER_CTX, ()>,
                 php_hash_final_func_t,
             >(Some(
                 PHP_TIGER192Final
                    ,
             )),
             hash_copy: Some(
-                php_hash_copy
+                php_zend_helpers::transmute_const(php_hash_copy as *const ())
                    ,
             ),
             hash_serialize: Some(

@@ -167,7 +167,7 @@ pub const PHP_GLOB_LIMIT_READDIR: ::core::ffi::c_int = 16384 as ::core::ffi::c_i
 pub unsafe extern "C" fn php_glob(
     mut pattern: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
-    mut errfunc: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+    mut errfunc: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
     mut pglob: *mut php_glob_t,
 ) -> ::core::ffi::c_int {
     let mut patnext: *const uint8_t = ::core::ptr::null::<uint8_t>();
@@ -767,7 +767,7 @@ unsafe fn glob0(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn compare(
+unsafe fn compare(
     mut p: *const ::core::ffi::c_void,
     mut q: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -776,7 +776,7 @@ unsafe extern "C" fn compare(
         *(q as *mut *mut ::core::ffi::c_char),
     );
 }
-unsafe extern "C" fn compare_gps(
+unsafe fn compare_gps(
     mut _p: *const ::core::ffi::c_void,
     mut _q: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -943,7 +943,7 @@ unsafe fn glob3(
     let mut dirp: *mut DIR = ::core::ptr::null_mut::<DIR>();
     let mut err: ::core::ffi::c_int = 0;
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut readdirfunc: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent> =
+    let mut readdirfunc: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut dirent> =
         None;
     if pathend > pathend_last {
         return 1 as ::core::ffi::c_int;
@@ -974,7 +974,7 @@ unsafe fn glob3(
     } else {
         readdirfunc = ::core::mem::transmute::<
             php_zend_layout::OptExternFn1<*mut DIR, *mut dirent>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, *mut dirent>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, *mut dirent>,
         >(Some(
             readdir,
         ));
