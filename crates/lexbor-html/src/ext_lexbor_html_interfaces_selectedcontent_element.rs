@@ -16,25 +16,25 @@ pub struct lxb_html_option_element {
     pub _unused: [u8; 0],
 }
 extern "C" {
+    fn lxb_dom_node_replace_all_spec(
+        parent: *mut lxb_dom_node_t,
+        node: *mut lxb_dom_node_t,
+    ) -> lxb_dom_exception_code_t;
+    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
+    fn lxb_dom_node_insert_child_wo_events(
+        to: *mut lxb_dom_node_t,
+        node: *mut lxb_dom_node_t,
+    );
+    fn lxb_dom_node_clone(node: *mut lxb_dom_node_t, deep: bool) -> *mut lxb_dom_node_t;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_clone(node: *mut lxb_dom_node_t, deep: bool) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_insert_child_wo_events(
-        to: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_dom_node_replace_all_spec(
-        parent: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    ) -> lxb_dom_exception_code_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

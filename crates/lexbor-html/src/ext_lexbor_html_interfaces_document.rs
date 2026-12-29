@@ -14,6 +14,53 @@ pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
+    fn lxb_dom_node_text_content_set(
+        node: *mut lxb_dom_node_t,
+        content: *const lxb_char_t,
+        len: size_t,
+    ) -> lxb_status_t;
+    fn lxb_dom_node_simple_walk(
+        root: *mut lxb_dom_node_t,
+        walker_cb: lxb_dom_node_simple_walker_f,
+        ctx: *mut ::core::ffi::c_void,
+    );
+    fn lxb_dom_node_insert_child(to: *mut lxb_dom_node_t, node: *mut lxb_dom_node_t);
+    fn lxb_dom_document_init(
+        document: *mut lxb_dom_document_t,
+        owner: *mut lxb_dom_document_t,
+        create_interface: lxb_dom_interface_create_f,
+        clone_interface: lxb_dom_interface_clone_f,
+        destroy_interface: lxb_dom_interface_destroy_f,
+        type_0: lxb_dom_document_dtype_t,
+        ns: ::core::ffi::c_uint,
+    ) -> lxb_status_t;
+    fn lxb_dom_document_import_node(
+        doc: *mut lxb_dom_document_t,
+        node: *mut lxb_dom_node_t,
+        deep: bool,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_dom_document_destroy_element(
+        element: *mut lxb_dom_element_t,
+    ) -> *mut lxb_dom_element_t;
+    fn lxb_dom_document_destroy(
+        document: *mut lxb_dom_document_t,
+    ) -> *mut lxb_dom_document_t;
+    fn lxb_dom_document_create_element(
+        document: *mut lxb_dom_document_t,
+        local_name: *const lxb_char_t,
+        lname_len: size_t,
+        reserved_for_opt: *mut ::core::ffi::c_void,
+    ) -> *mut lxb_dom_element_t;
+    fn lxb_dom_document_clean(document: *mut lxb_dom_document_t) -> lxb_status_t;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_parser_unref(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;
     fn lxb_html_parser_init(parser: *mut lxb_html_parser_t) -> lxb_status_t;
     fn lxb_html_parser_destroy(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;
@@ -55,53 +102,6 @@ extern "C" {
         document: *mut lxb_dom_document_t,
         intrfc: *const ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_node_insert_child(to: *mut lxb_dom_node_t, node: *mut lxb_dom_node_t);
-    fn lxb_dom_node_simple_walk(
-        root: *mut lxb_dom_node_t,
-        walker_cb: lxb_dom_node_simple_walker_f,
-        ctx: *mut ::core::ffi::c_void,
-    );
-    fn lxb_dom_node_text_content_set(
-        node: *mut lxb_dom_node_t,
-        content: *const lxb_char_t,
-        len: size_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_document_init(
-        document: *mut lxb_dom_document_t,
-        owner: *mut lxb_dom_document_t,
-        create_interface: lxb_dom_interface_create_f,
-        clone_interface: lxb_dom_interface_clone_f,
-        destroy_interface: lxb_dom_interface_destroy_f,
-        type_0: lxb_dom_document_dtype_t,
-        ns: ::core::ffi::c_uint,
-    ) -> lxb_status_t;
-    fn lxb_dom_document_clean(document: *mut lxb_dom_document_t) -> lxb_status_t;
-    fn lxb_dom_document_destroy(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_document_t;
-    fn lxb_dom_document_create_element(
-        document: *mut lxb_dom_document_t,
-        local_name: *const lxb_char_t,
-        lname_len: size_t,
-        reserved_for_opt: *mut ::core::ffi::c_void,
-    ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_document_destroy_element(
-        element: *mut lxb_dom_element_t,
-    ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_document_import_node(
-        doc: *mut lxb_dom_document_t,
-        node: *mut lxb_dom_node_t,
-        deep: bool,
-    ) -> *mut lxb_dom_node_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

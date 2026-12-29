@@ -16,20 +16,20 @@ pub struct lxb_html_selectedcontent_element {
     pub _unused: [u8; 0],
 }
 extern "C" {
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
     fn lxb_dom_node_simple_walk(
         root: *mut lxb_dom_node_t,
         walker_cb: lxb_dom_node_simple_walker_f,
         ctx: *mut ::core::ffi::c_void,
     );
+    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
     fn lxb_dom_element_attr_by_id(
         element: *mut lxb_dom_element_t,
         attr_id: lxb_dom_attr_id_t,
     ) -> *mut lxb_dom_attr_t;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
