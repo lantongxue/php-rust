@@ -1488,7 +1488,7 @@ static mut accelerator_orig_inheritance_cache_add: php_zend_layout::OptExternFn5
 static mut accelerator_orig_zend_stream_open_function: php_zend_layout::OptExternFn1<*mut zend_file_handle, zend_result> = None;
 static mut accelerator_orig_zend_resolve_path: php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string> = None;
 static mut orig_chdir: zif_handler = None;
-static mut orig_include_path_on_modify: php_zend_layout::OptExternFn6<*mut zend_ini_entry, *mut zend_string, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int> = None;
+static mut orig_include_path_on_modify: php_zend_layout::OptRustFn6<*mut zend_ini_entry, *mut zend_string, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int, ::core::ffi::c_int> = None;
 static mut orig_post_startup_cb: php_zend_layout::OptExternFn0<zend_result> = None;
 pub const ZCG_KEY_LEN: ::core::ffi::c_int = MAXPATHLEN * 8 as ::core::ffi::c_int;
 unsafe fn bzero_aligned(mut mem: *mut ::core::ffi::c_void, mut size: size_t) {
@@ -5977,7 +5977,7 @@ unsafe extern "C" fn accel_post_startup() -> zend_result {
         accel_globals.include_path = (*ini_entry).value;
         orig_include_path_on_modify = (*ini_entry).on_modify;
         (*ini_entry).on_modify = Some(
-            accel_include_path_on_modify
+            php_zend_helpers::transmute_const(accel_include_path_on_modify as *const ())
                ,
         )
            ;
@@ -8875,7 +8875,7 @@ unsafe extern "C" fn accel_preload(
         _zend_hash_init(
             &raw mut executor_globals.symbol_table,
             0 as uint32_t,
-            Some(zval_ptr_dtor),
+            Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
             false,
         );
         compiler_globals.map_ptr_last = orig_map_ptr_last;

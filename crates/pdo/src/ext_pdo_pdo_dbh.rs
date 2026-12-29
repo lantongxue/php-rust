@@ -4203,7 +4203,7 @@ pub unsafe fn zim_PDO_getAvailableDrivers(
         _p = _p.offset(1);
     }
 }
-unsafe extern "C" fn cls_method_dtor(mut el: *mut zval) {
+unsafe fn cls_method_dtor(mut el: *mut zval) {
     let mut func: *mut zend_function = (*el).value.ptr as *mut zend_function;
     if php_zend_type_core::ptr_is_present((*func).common.function_name.is_null()) {
         zend_string_release_ex(
@@ -4219,7 +4219,7 @@ unsafe extern "C" fn cls_method_dtor(mut el: *mut zval) {
     }
     _efree(func as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn cls_method_pdtor(mut el: *mut zval) {
+unsafe fn cls_method_pdtor(mut el: *mut zval) {
     let mut func: *mut zend_function = (*el).value.ptr as *mut zend_function;
     if php_zend_type_core::ptr_is_present((*func).common.function_name.is_null()) {
         zend_string_release_ex(
@@ -4637,7 +4637,7 @@ pub unsafe extern "C" fn pdo_hash_methods(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn dbh_method_get(
+unsafe fn dbh_method_get(
     mut object: *mut *mut zend_object,
     mut method_name: *mut zend_string,
     mut key: *const zval,
@@ -4684,7 +4684,7 @@ unsafe extern "C" fn dbh_method_get(
     }
     return fbc;
 }
-unsafe extern "C" fn dbh_get_gc(
+unsafe fn dbh_get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,
@@ -4729,7 +4729,7 @@ static mut pdo_dbh_object_handlers: zend_object_handlers = _zend_object_handlers
 pub unsafe fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
     pdo_dbh_ce = register_class_PDO();
     (*pdo_dbh_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_dbh_new)
+        Some(php_zend_helpers::transmute_const(pdo_dbh_new as *const ()))
            ;
     (*pdo_dbh_ce).default_object_handlers = &raw mut pdo_dbh_object_handlers;
     memcpy(
@@ -4746,7 +4746,7 @@ pub unsafe fn pdo_dbh_init(mut module_number: ::core::ffi::c_int) {
            ,
     );
     pdo_dbh_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     pdo_dbh_object_handlers.get_gc = Some(
@@ -4821,7 +4821,7 @@ unsafe fn dbh_free(mut dbh: *mut pdo_dbh_t, mut free_persistent: bool) {
         _efree(dbh as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn pdo_dbh_free_storage(mut std: *mut zend_object) {
+unsafe fn pdo_dbh_free_storage(mut std: *mut zend_object) {
     let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner(std);
     if php_zend_type_core::ptr_is_absent(dbh.is_null()) {
         return;

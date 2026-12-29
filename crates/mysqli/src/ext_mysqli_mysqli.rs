@@ -1953,7 +1953,7 @@ pub static mut mysqli_warning_class_entry: *mut zend_class_entry =
 pub static mut mysqli_exception_class_entry: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut le_pmysqli: ::core::ffi::c_int = 0;
-unsafe extern "C" fn free_prop_handler(mut el: *mut zval) {
+unsafe fn free_prop_handler(mut el: *mut zval) {
     if true {
         free((*el).value.ptr);
     } else {
@@ -2018,7 +2018,7 @@ pub unsafe extern "C" fn php_clear_mysql(mut mysql: *mut MY_MYSQL) {
         (*mysql).li_read.u1.type_info = IS_UNDEF as uint32_t;
     }
 }
-unsafe extern "C" fn mysqli_objects_free_storage(mut object: *mut zend_object) {
+unsafe fn mysqli_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) {
@@ -2026,7 +2026,7 @@ unsafe extern "C" fn mysqli_objects_free_storage(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn mysqli_link_free_storage(mut object: *mut zend_object) {
+unsafe fn mysqli_link_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -2044,10 +2044,10 @@ unsafe extern "C" fn mysqli_link_free_storage(mut object: *mut zend_object) {
     }
     mysqli_objects_free_storage(object);
 }
-unsafe extern "C" fn mysqli_driver_free_storage(mut object: *mut zend_object) {
+unsafe fn mysqli_driver_free_storage(mut object: *mut zend_object) {
     mysqli_objects_free_storage(object);
 }
-unsafe extern "C" fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
+unsafe fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -2056,7 +2056,7 @@ unsafe extern "C" fn mysqli_stmt_free_storage(mut object: *mut zend_object) {
     }
     mysqli_objects_free_storage(object);
 }
-unsafe extern "C" fn mysqli_result_free_storage(mut object: *mut zend_object) {
+unsafe fn mysqli_result_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -2070,7 +2070,7 @@ unsafe extern "C" fn mysqli_result_free_storage(mut object: *mut zend_object) {
     }
     mysqli_objects_free_storage(object);
 }
-unsafe extern "C" fn mysqli_warning_free_storage(mut object: *mut zend_object) {
+unsafe fn mysqli_warning_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut mysqli_object = php_mysqli_fetch_object(object);
     let mut my_res: *mut MYSQLI_RESOURCE = (*intern).ptr as *mut MYSQLI_RESOURCE;
     if php_zend_type_core::ptr_is_present(my_res.is_null()) && php_zend_type_core::ptr_is_present((*my_res).ptr.is_null()) {
@@ -2092,7 +2092,7 @@ unsafe extern "C" fn mysqli_read_na(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn mysqli_read_property(
+pub unsafe fn mysqli_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -2117,7 +2117,7 @@ pub unsafe extern "C" fn mysqli_read_property(
     }
     return zend_std_read_property(object, name, type_0, cache_slot, rv as *mut zval) as *mut zval;
 }
-pub unsafe extern "C" fn mysqli_write_property(
+pub unsafe fn mysqli_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -2209,7 +2209,7 @@ pub unsafe fn mysqli_add_property(
     );
     zend_string_release_ex(name as *mut zend_string, true);
 }
-unsafe extern "C" fn mysqli_object_has_property(
+unsafe fn mysqli_object_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
@@ -2260,7 +2260,7 @@ unsafe extern "C" fn mysqli_object_has_property(
     }
     return has_property as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn mysqli_object_get_debug_info(
+pub unsafe fn mysqli_object_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -2316,7 +2316,7 @@ pub unsafe extern "C" fn mysqli_object_get_debug_info(
     *is_temp = 1 as ::core::ffi::c_int;
     return retval;
 }
-pub unsafe extern "C" fn mysqli_objects_new(
+pub unsafe fn mysqli_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut mysqli_object = ::core::ptr::null_mut::<mysqli_object>();
@@ -21809,7 +21809,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.max_links\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21817,7 +21817,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                display_link_numbers
+                php_zend_helpers::transmute_const(display_link_numbers as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
@@ -21829,7 +21829,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.max_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 32 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21837,7 +21837,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"-1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                display_link_numbers
+                php_zend_helpers::transmute_const(display_link_numbers as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as usize)
@@ -21849,7 +21849,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.allow_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21857,7 +21857,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -21869,7 +21869,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.rollback_on_cached_plink\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 128 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21877,7 +21877,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -21889,7 +21889,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.default_host\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21909,7 +21909,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.default_user\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21929,7 +21929,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.default_pw\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21949,7 +21949,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.default_port\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21969,7 +21969,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.default_socket\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateStringUnempty
+                php_zend_helpers::transmute_const(OnUpdateStringUnempty as *const ())
                    ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21989,7 +21989,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.allow_local_infile\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 88 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21997,7 +21997,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -22009,7 +22009,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqli.local_infile_directory\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateString
+                php_zend_helpers::transmute_const(OnUpdateString as *const ())
                    ,
             ),
             mh_arg1: 96 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

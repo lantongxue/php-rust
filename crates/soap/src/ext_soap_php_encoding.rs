@@ -10186,7 +10186,7 @@ pub unsafe fn encode_reset_ns() {
     _zend_hash_init(
         soap_globals.ref_map,
         0 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
 }
@@ -10440,7 +10440,7 @@ unsafe fn delete_mapping(mut data: *mut ::core::ffi::c_void) {
     zval_ptr_dtor(&raw mut (*map).to_zval);
     _efree(map as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn delete_encoder(mut zv: *mut zval) {
+pub unsafe fn delete_encoder(mut zv: *mut zval) {
     let mut t: encodePtr = (*zv).value.ptr as encodePtr;
     if php_zend_type_core::ptr_is_present((*t).details.ns.is_null()) {
         _efree((*t).details.ns as *mut ::core::ffi::c_void);
@@ -10459,7 +10459,7 @@ pub unsafe extern "C" fn delete_encoder(mut zv: *mut zval) {
     }
     _efree(t as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn delete_encoder_persistent(mut zv: *mut zval) {
+pub unsafe fn delete_encoder_persistent(mut zv: *mut zval) {
     let mut t: encodePtr = (*zv).value.ptr as encodePtr;
     if php_zend_type_core::ptr_is_present((*t).details.ns.is_null()) {
         free((*t).details.ns as *mut ::core::ffi::c_void);

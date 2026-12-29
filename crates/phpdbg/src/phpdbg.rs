@@ -1359,29 +1359,29 @@ pub static mut phpdbg_startup_run: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut phpdbg_booted: bool = false;
 static mut phpdbg_fully_started: bool = false;
 static mut use_mm_wrappers: bool = true;
-unsafe extern "C" fn php_phpdbg_destroy_bp_file(mut brake: *mut zval) {
+unsafe fn php_phpdbg_destroy_bp_file(mut brake: *mut zval) {
     zend_hash_destroy((*brake).value.arr as *mut HashTable);
     _efree((*brake).value.arr as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn php_phpdbg_destroy_bp_symbol(mut brake: *mut zval) {
+unsafe fn php_phpdbg_destroy_bp_symbol(mut brake: *mut zval) {
     _efree(
         (*((*brake).value.ptr as *mut phpdbg_breaksymbol_t)).symbol
             as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
     );
     _efree((*brake).value.ptr);
 }
-unsafe extern "C" fn php_phpdbg_destroy_bp_opcode(mut brake: *mut zval) {
+unsafe fn php_phpdbg_destroy_bp_opcode(mut brake: *mut zval) {
     _efree(
         (*((*brake).value.ptr as *mut phpdbg_breakop_t)).name as *mut ::core::ffi::c_char
             as *mut ::core::ffi::c_void,
     );
     _efree((*brake).value.ptr);
 }
-unsafe extern "C" fn php_phpdbg_destroy_bp_opline(mut brake: *mut zval) {
+unsafe fn php_phpdbg_destroy_bp_opline(mut brake: *mut zval) {
     _efree((*brake).value.ptr);
 }
 use self::php_phpdbg_destroy_bp_file as php_phpdbg_destroy_bp_methods;
-unsafe extern "C" fn php_phpdbg_destroy_bp_condition(mut data: *mut zval) {
+unsafe fn php_phpdbg_destroy_bp_condition(mut data: *mut zval) {
     let mut brake: *mut phpdbg_breakcond_t = (*data).value.ptr
         as *mut phpdbg_breakcond_t;
     if php_zend_type_core::ptr_is_present((*brake).ops.is_null()) {
@@ -1391,7 +1391,7 @@ unsafe extern "C" fn php_phpdbg_destroy_bp_condition(mut data: *mut zval) {
     _efree((*brake).code as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     _efree(brake as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn php_phpdbg_destroy_file_source(mut data: *mut zval) {
+unsafe fn php_phpdbg_destroy_file_source(mut data: *mut zval) {
     let mut source: *mut phpdbg_file_source = (*data).value.ptr
         as *mut phpdbg_file_source;
     destroy_op_array(&raw mut (*source).op_array);

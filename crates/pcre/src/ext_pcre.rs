@@ -1111,7 +1111,7 @@ static mut char_tables: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-unsafe extern "C" fn php_pcre_free_char_table(mut data: *mut zval) {
+unsafe fn php_pcre_free_char_table(mut data: *mut zval) {
     let mut ptr: *mut ::core::ffi::c_void = (*data).value.ptr;
     if true {
         free(ptr);
@@ -1150,7 +1150,7 @@ fn php_pcre_get_error_msg(
     return crate::pcre_core::error_msg(error_code as ::core::ffi::c_uint).as_ptr()
         as *const ::core::ffi::c_char;
 }
-unsafe extern "C" fn php_free_pcre_cache(mut data: *mut zval) {
+unsafe fn php_free_pcre_cache(mut data: *mut zval) {
     let mut pce: *mut pcre_cache_entry = (*data).value.ptr as *mut pcre_cache_entry;
     if php_zend_type_core::ptr_is_absent(pce.is_null()) {
         return;
@@ -1434,7 +1434,7 @@ unsafe fn zm_globals_dtor_pcre(mut pcre_globals_0: *mut zend_pcre_globals) {
     php_pcre_shutdown_pcre2();
     zend_hash_destroy(&raw mut char_tables);
 }
-unsafe extern "C" fn OnUpdateBacktrackLimit(
+unsafe fn OnUpdateBacktrackLimit(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1448,7 +1448,7 @@ unsafe extern "C" fn OnUpdateBacktrackLimit(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateRecursionLimit(
+unsafe fn OnUpdateRecursionLimit(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1462,7 +1462,7 @@ unsafe extern "C" fn OnUpdateRecursionLimit(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateJit(
+unsafe fn OnUpdateJit(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -9044,7 +9044,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

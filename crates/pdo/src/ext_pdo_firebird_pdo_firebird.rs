@@ -731,7 +731,7 @@ pub unsafe fn zm_startup_pdo_firebird(
     }
     PdoFirebird_ce = register_class_Pdo_Firebird(pdo_dbh_ce);
     (*PdoFirebird_ce).c2rust_unnamed_0.create_object = Some(
-        pdo_dbh_new,
+        php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
     zend_signal_globals.check = false;
     return php_pdo_register_driver_specific_ce(

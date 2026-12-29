@@ -861,23 +861,23 @@ unsafe fn _phpdbg_break_mapping(
         table as *mut ::core::ffi::c_void,
     );
 }
-unsafe extern "C" fn phpdbg_file_breaks_dtor(mut data: *mut zval) {
+unsafe fn phpdbg_file_breaks_dtor(mut data: *mut zval) {
     let mut bp: *mut phpdbg_breakfile_t = (*data).value.ptr as *mut phpdbg_breakfile_t;
     _efree((*bp).filename as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     _efree(bp as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn phpdbg_class_breaks_dtor(mut data: *mut zval) {
+unsafe fn phpdbg_class_breaks_dtor(mut data: *mut zval) {
     let mut bp: *mut phpdbg_breakmethod_t = (*data).value.ptr
         as *mut phpdbg_breakmethod_t;
     _efree((*bp).class_name as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     _efree((*bp).func_name as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     _efree(bp as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn phpdbg_opline_class_breaks_dtor(mut data: *mut zval) {
+unsafe fn phpdbg_opline_class_breaks_dtor(mut data: *mut zval) {
     zend_hash_destroy((*data).value.arr as *mut HashTable);
     _efree((*data).value.arr as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn phpdbg_opline_breaks_dtor(mut data: *mut zval) {
+unsafe fn phpdbg_opline_breaks_dtor(mut data: *mut zval) {
     let mut bp: *mut phpdbg_breakopline_t = (*data).value.ptr
         as *mut phpdbg_breakopline_t;
     if php_zend_type_core::ptr_is_present((*bp).class_name.is_null()) {

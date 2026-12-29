@@ -911,7 +911,7 @@ pub unsafe fn zm_startup_pdo_dblib(
     }
     PdoDblib_ce = register_class_Pdo_Dblib(pdo_dbh_ce);
     (*PdoDblib_ce).c2rust_unnamed_0.create_object = Some(
-        pdo_dbh_new,
+        php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
     if FAILURE as ::core::ffi::c_int
         == php_pdo_register_driver(&raw const pdo_dblib_driver) as ::core::ffi::c_int

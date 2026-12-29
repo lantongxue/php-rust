@@ -2866,7 +2866,7 @@ unsafe extern "C" fn php_mb_rfc1867_basename(
         return filename;
     };
 }
-unsafe extern "C" fn OnUpdate_mbstring_language(
+unsafe fn OnUpdate_mbstring_language(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -2888,7 +2888,7 @@ unsafe extern "C" fn OnUpdate_mbstring_language(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdate_mbstring_detect_order(
+unsafe fn OnUpdate_mbstring_detect_order(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -2984,7 +2984,7 @@ unsafe fn _php_mb_ini_mbstring_http_input_set(
     mbstring_globals.http_input_list_size = size;
     return SUCCESS;
 }
-unsafe extern "C" fn OnUpdate_mbstring_http_input(
+unsafe fn OnUpdate_mbstring_http_input(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -3024,7 +3024,7 @@ unsafe fn _php_mb_ini_mbstring_http_output_set(
     mbstring_globals.current_http_output_encoding = encoding;
     return SUCCESS;
 }
-unsafe extern "C" fn OnUpdate_mbstring_http_output(
+unsafe fn OnUpdate_mbstring_http_output(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -3082,7 +3082,7 @@ unsafe fn _php_mb_ini_mbstring_internal_encoding_set(
     php_mb_regex_set_mbctype(new_value);
     return SUCCESS;
 }
-unsafe extern "C" fn OnUpdate_mbstring_internal_encoding(
+unsafe fn OnUpdate_mbstring_internal_encoding(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -3116,7 +3116,7 @@ unsafe extern "C" fn OnUpdate_mbstring_internal_encoding(
             as ::core::ffi::c_int;
     };
 }
-unsafe extern "C" fn OnUpdate_mbstring_substitute_character(
+unsafe fn OnUpdate_mbstring_substitute_character(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -3189,7 +3189,7 @@ unsafe extern "C" fn OnUpdate_mbstring_substitute_character(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdate_mbstring_encoding_translation(
+unsafe fn OnUpdate_mbstring_encoding_translation(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -3210,7 +3210,7 @@ unsafe extern "C" fn OnUpdate_mbstring_encoding_translation(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdate_mbstring_http_output_conv_mimetypes(
+unsafe fn OnUpdate_mbstring_http_output_conv_mimetypes(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -12926,7 +12926,7 @@ pub unsafe fn zif_mb_send_mail(
     _zend_hash_init(
         &raw mut ht_headers,
         0 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     if php_zend_type_core::ptr_is_present(str_headers.is_null()) {
@@ -26821,7 +26821,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -26856,7 +26856,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mbstring.strict_detection\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 173 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -26864,7 +26864,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -26879,7 +26879,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mbstring.regex_stack_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 208 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -26899,7 +26899,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mbstring.regex_retry_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 240 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

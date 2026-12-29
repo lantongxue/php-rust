@@ -514,7 +514,7 @@ static mut ancillary_registry: C2RustUnnamed_18 = C2RustUnnamed_18 {
         pDestructor: None,
     },
 };
-unsafe extern "C" fn ancillary_registery_free_elem(mut el: *mut zval) {
+unsafe fn ancillary_registery_free_elem(mut el: *mut zval) {
     if true {
         free((*el).value.ptr);
     } else {

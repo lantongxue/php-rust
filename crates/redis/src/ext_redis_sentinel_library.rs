@@ -416,7 +416,7 @@ static mut redis_sentinel_object_handlers: zend_object_handlers = _zend_object_h
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn free_redis_sentinel_object(mut object: *mut zend_object) {
+unsafe fn free_redis_sentinel_object(mut object: *mut zend_object) {
     let mut obj: *mut redis_sentinel_object = (object as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_sentinel_object;
     if php_zend_type_core::ptr_is_present((*obj).sock.is_null()) {
@@ -441,7 +441,7 @@ pub unsafe fn redis_sentinel_init_object_handlers() {
         free_redis_sentinel_object,
     );
 }
-pub unsafe extern "C" fn create_sentinel_object(
+pub unsafe fn create_sentinel_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut obj: *mut redis_sentinel_object = _ecalloc(

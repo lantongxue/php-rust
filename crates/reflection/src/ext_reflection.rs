@@ -1909,7 +1909,7 @@ unsafe fn reflection_free_parameter_reference(mut reference: *mut parameter_refe
     _free_function((*reference).fptr);
     _efree(reference as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn reflection_free_objects_storage(mut object: *mut zend_object) {
+unsafe fn reflection_free_objects_storage(mut object: *mut zend_object) {
     let mut intern: *mut reflection_object = reflection_object_from_obj(object);
     if php_zend_type_core::ptr_is_present((*intern).ptr.is_null()) {
         match (*intern).ref_type as ::core::ffi::c_uint {
@@ -1944,7 +1944,7 @@ unsafe extern "C" fn reflection_free_objects_storage(mut object: *mut zend_objec
     zval_ptr_dtor(&raw mut (*intern).obj);
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn reflection_get_gc(
+unsafe fn reflection_get_gc(
     mut obj: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_data_count: *mut ::core::ffi::c_int,
@@ -1954,7 +1954,7 @@ unsafe extern "C" fn reflection_get_gc(
     *gc_data_count = 1 as ::core::ffi::c_int;
     return zend_std_get_properties(obj);
 }
-unsafe extern "C" fn reflection_objects_new(
+unsafe fn reflection_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut reflection_object = zend_object_alloc(
@@ -14224,7 +14224,7 @@ pub unsafe fn zim_ReflectionClass_isIterable(
     (*return_value).u1.type_info = (if (*ce).get_iterator.is_some()
         && (*ce).get_iterator
             != Some(
-                zend_hooked_object_get_iterator
+                php_zend_helpers::transmute_const(zend_hooked_object_get_iterator as *const ())
                    ,
             )
         || php_zend_type_core::value_is_nonzero(instanceof_function(ce, zend_ce_traversable) as ::core::ffi::c_int)
@@ -15923,7 +15923,7 @@ unsafe fn reflection_property_check_lazy_compatible(
     }
     if ((*(*object).handlers).write_property
         != Some(
-            zend_std_write_property
+            php_zend_helpers::transmute_const(zend_std_write_property as *const ())
                ,
         ))
     {
@@ -20053,7 +20053,7 @@ pub unsafe fn zim_ReflectionFiber_getCallable(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-unsafe extern "C" fn _reflection_write_property(
+unsafe fn _reflection_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,

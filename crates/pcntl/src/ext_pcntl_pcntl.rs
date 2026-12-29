@@ -1205,7 +1205,7 @@ pub unsafe fn zm_activate_pcntl(
     _zend_hash_init(
         &raw mut pcntl_globals.php_signal_table,
         16 as uint32_t,
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     pcntl_globals.spares = ::core::ptr::null_mut::<php_pcntl_pending_signal>();

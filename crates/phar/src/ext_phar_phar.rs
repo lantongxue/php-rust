@@ -1017,7 +1017,7 @@ unsafe extern "C" fn phar_set_writeable_bit(
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-pub unsafe extern "C" fn phar_ini_modify_handler(
+pub unsafe fn phar_ini_modify_handler(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1249,7 +1249,7 @@ unsafe fn phar_split_cache_list() {
     );
     _efree(tmp as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn phar_ini_cache_list(
+pub unsafe fn phar_ini_cache_list(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1538,7 +1538,7 @@ unsafe extern "C" fn phar_tmpclose_apply(mut zv: *mut zval) -> ::core::ffi::c_in
     }
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn destroy_phar_data(mut zv: *mut zval) {
+unsafe fn destroy_phar_data(mut zv: *mut zval) {
     let mut phar_data: *mut phar_archive_data = (*zv).value.ptr
         as *mut phar_archive_data;
     if phar_globals.request_ends {
@@ -1601,7 +1601,7 @@ pub unsafe fn destroy_phar_manifest_entry_int(
         (*entry).tmp = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-pub unsafe extern "C" fn destroy_phar_manifest_entry(mut zv: *mut zval) {
+pub unsafe fn destroy_phar_manifest_entry(mut zv: *mut zval) {
     let mut entry: *mut phar_entry_info = (*zv).value.ptr as *mut phar_entry_info;
     destroy_phar_manifest_entry_int(entry);
     if (*entry).is_persistent() as ::core::ffi::c_int != 0 {
@@ -7573,7 +7573,7 @@ pub unsafe extern "C" fn phar_compile_file(
     }
     return res;
 }
-unsafe extern "C" fn mime_type_dtor(mut zv: *mut zval) {
+unsafe fn mime_type_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
 pub unsafe fn zm_globals_ctor_phar(
@@ -8601,7 +8601,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -8623,7 +8623,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

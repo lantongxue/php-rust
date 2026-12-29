@@ -2911,7 +2911,7 @@ pub unsafe fn phpdbg_watch_parent_ht(mut element: *mut phpdbg_watch_element) {
             _zend_hash_init(
                 &raw mut (*hti).watches,
                 0 as uint32_t,
-                Some(zval_ptr_dtor),
+                Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
                 false,
             );
             phpdbg_btree_insert_or_update(

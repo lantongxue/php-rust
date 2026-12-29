@@ -14458,7 +14458,7 @@ unsafe fn delete_psdl_int(mut p: *mut sdl_cache_bucket) {
     }
     free(tmp as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn delete_psdl(mut zv: *mut zval) {
+unsafe fn delete_psdl(mut zv: *mut zval) {
     delete_psdl_int((*zv).value.ptr as *mut sdl_cache_bucket);
     free((*zv).value.ptr);
 }
@@ -15431,10 +15431,10 @@ unsafe fn delete_binding_ex(mut zv: *mut zval, mut persistent: bool) {
         _efree(binding as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn delete_binding(mut zv: *mut zval) {
+unsafe fn delete_binding(mut zv: *mut zval) {
     delete_binding_ex(zv, false_0 != 0);
 }
-unsafe extern "C" fn delete_binding_persistent(mut zv: *mut zval) {
+unsafe fn delete_binding_persistent(mut zv: *mut zval) {
     delete_binding_ex(zv, true_0 != 0);
 }
 unsafe fn delete_sdl_soap_binding_function_body(
@@ -15531,10 +15531,10 @@ unsafe fn delete_function_ex(mut zv: *mut zval, mut persistent: bool) {
         _efree(function as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn delete_function(mut zv: *mut zval) {
+unsafe fn delete_function(mut zv: *mut zval) {
     delete_function_ex(zv, false_0 != 0);
 }
-unsafe extern "C" fn delete_function_persistent(mut zv: *mut zval) {
+unsafe fn delete_function_persistent(mut zv: *mut zval) {
     delete_function_ex(zv, true_0 != 0);
 }
 unsafe fn delete_parameter_ex(mut zv: *mut zval, mut persistent: bool) {
@@ -15552,10 +15552,10 @@ unsafe fn delete_parameter_ex(mut zv: *mut zval, mut persistent: bool) {
         _efree(param as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn delete_parameter(mut zv: *mut zval) {
+unsafe fn delete_parameter(mut zv: *mut zval) {
     delete_parameter_ex(zv, false_0 != 0);
 }
-unsafe extern "C" fn delete_parameter_persistent(mut zv: *mut zval) {
+unsafe fn delete_parameter_persistent(mut zv: *mut zval) {
     delete_parameter_ex(zv, true_0 != 0);
 }
 unsafe fn delete_header_int_ex(
@@ -15593,12 +15593,12 @@ unsafe fn delete_header_int_ex(
 unsafe fn delete_header_int(mut hdr: sdlSoapBindingFunctionHeaderPtr) {
     delete_header_int_ex(hdr, false_0 != 0);
 }
-unsafe extern "C" fn delete_header(mut zv: *mut zval) {
+unsafe fn delete_header(mut zv: *mut zval) {
     let mut hdr: sdlSoapBindingFunctionHeaderPtr = (*zv).value.ptr
         as sdlSoapBindingFunctionHeaderPtr;
     delete_header_int_ex(hdr, false_0 != 0);
 }
-unsafe extern "C" fn delete_header_persistent(mut zv: *mut zval) {
+unsafe fn delete_header_persistent(mut zv: *mut zval) {
     let mut hdr: sdlSoapBindingFunctionHeaderPtr = (*zv).value.ptr
         as sdlSoapBindingFunctionHeaderPtr;
     delete_header_int_ex(hdr, true_0 != 0);
@@ -15642,13 +15642,13 @@ unsafe fn delete_fault_ex(mut zv: *mut zval, mut persistent: bool) {
         _efree(fault as *mut ::core::ffi::c_void);
     };
 }
-unsafe extern "C" fn delete_fault(mut zv: *mut zval) {
+unsafe fn delete_fault(mut zv: *mut zval) {
     delete_fault_ex(zv, false_0 != 0);
 }
-unsafe extern "C" fn delete_fault_persistent(mut zv: *mut zval) {
+unsafe fn delete_fault_persistent(mut zv: *mut zval) {
     delete_fault_ex(zv, true_0 != 0);
 }
-unsafe extern "C" fn delete_document(mut zv: *mut zval) {
+unsafe fn delete_document(mut zv: *mut zval) {
     let mut doc: xmlDocPtr = (*zv).value.ptr as xmlDocPtr;
     xmlFreeDoc(doc);
 }

@@ -1338,12 +1338,12 @@ unsafe fn snmp_session_free(mut session: *mut *mut php_snmp_session) {
         *session = ::core::ptr::null_mut::<php_snmp_session>();
     }
 }
-unsafe extern "C" fn php_snmp_object_free_storage(mut object: *mut zend_object) {
+unsafe fn php_snmp_object_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut php_snmp_object = php_snmp_fetch_object(object);
     snmp_session_free(&raw mut (*intern).session);
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-unsafe extern "C" fn php_snmp_object_new(
+unsafe fn php_snmp_object_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_snmp_object = ::core::ptr::null_mut::<php_snmp_object>();
@@ -6318,7 +6318,7 @@ pub unsafe extern "C" fn php_snmp_add_property(
     );
     zend_string_release_ex(str as *mut zend_string, true);
 }
-pub unsafe extern "C" fn php_snmp_read_property(
+pub unsafe fn php_snmp_read_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -6352,7 +6352,7 @@ pub unsafe extern "C" fn php_snmp_read_property(
     }
     return retval;
 }
-pub unsafe extern "C" fn php_snmp_write_property(
+pub unsafe fn php_snmp_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -6414,7 +6414,7 @@ pub unsafe extern "C" fn php_snmp_write_property(
     return zend_std_write_property(object, name, value as *mut zval, cache_slot)
         as *mut zval;
 }
-unsafe extern "C" fn php_snmp_has_property(
+unsafe fn php_snmp_has_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
@@ -6476,7 +6476,7 @@ unsafe extern "C" fn php_snmp_has_property(
     }
     return ret;
 }
-unsafe extern "C" fn php_snmp_get_gc(
+unsafe fn php_snmp_get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_data_count: *mut ::core::ffi::c_int,
@@ -6485,7 +6485,7 @@ unsafe extern "C" fn php_snmp_get_gc(
     *gc_data_count = 0 as ::core::ffi::c_int;
     return zend_std_get_properties(object);
 }
-unsafe extern "C" fn php_snmp_get_properties(
+unsafe fn php_snmp_get_properties(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
     let mut obj: *mut php_snmp_object = ::core::ptr::null_mut::<php_snmp_object>();
@@ -6533,7 +6533,7 @@ unsafe extern "C" fn php_snmp_get_properties(
     }
     return (*obj).zo.properties;
 }
-unsafe extern "C" fn php_snmp_get_property_ptr_ptr(
+unsafe fn php_snmp_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -6837,7 +6837,7 @@ unsafe extern "C" fn php_snmp_write_exceptions_enabled(
     (*snmp_object).exceptions_enabled = zval_get_long(newval) as ::core::ffi::c_int;
     return ret;
 }
-unsafe extern "C" fn free_php_snmp_properties(mut el: *mut zval) {
+unsafe fn free_php_snmp_properties(mut el: *mut zval) {
     if true {
         free((*el).value.ptr);
     } else {

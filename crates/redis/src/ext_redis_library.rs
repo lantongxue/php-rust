@@ -1804,7 +1804,7 @@ pub unsafe extern "C" fn redis_pubsub_response(
         }
     };
 }
-unsafe extern "C" fn ht_free_subs(mut data: *mut zval) {
+unsafe fn ht_free_subs(mut data: *mut zval) {
     _efree((*data).value.ptr);
 }
 #[no_mangle]

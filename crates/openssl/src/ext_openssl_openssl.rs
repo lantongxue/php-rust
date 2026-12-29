@@ -1961,7 +1961,7 @@ pub unsafe fn php_openssl_is_certificate_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_certificate_ce;
 }
-unsafe extern "C" fn php_openssl_certificate_create_object(
+unsafe fn php_openssl_certificate_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_openssl_certificate_object = zend_object_alloc(
@@ -1972,7 +1972,7 @@ unsafe extern "C" fn php_openssl_certificate_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn php_openssl_certificate_get_constructor(
+unsafe fn php_openssl_certificate_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1982,7 +1982,7 @@ unsafe extern "C" fn php_openssl_certificate_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn php_openssl_certificate_free_obj(mut object: *mut zend_object) {
+unsafe fn php_openssl_certificate_free_obj(mut object: *mut zend_object) {
     let mut x509_object: *mut php_openssl_certificate_object = php_openssl_certificate_from_obj(
         object,
     );
@@ -2024,7 +2024,7 @@ pub unsafe fn php_openssl_is_request_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_request_ce;
 }
-unsafe extern "C" fn php_openssl_request_create_object(
+unsafe fn php_openssl_request_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_openssl_request_object = zend_object_alloc(
@@ -2035,7 +2035,7 @@ unsafe extern "C" fn php_openssl_request_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn php_openssl_request_get_constructor(
+unsafe fn php_openssl_request_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -2045,7 +2045,7 @@ unsafe extern "C" fn php_openssl_request_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn php_openssl_request_free_obj(mut object: *mut zend_object) {
+unsafe fn php_openssl_request_free_obj(mut object: *mut zend_object) {
     let mut x509_request: *mut php_openssl_request_object = php_openssl_request_from_obj(
         object,
     );
@@ -2100,7 +2100,7 @@ pub unsafe extern "C" fn php_openssl_pkey_object_init(
     (*obj).pkey = pkey;
     (*obj).is_private = is_private;
 }
-unsafe extern "C" fn php_openssl_pkey_create_object(
+unsafe fn php_openssl_pkey_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_openssl_pkey_object = zend_object_alloc(
@@ -2111,7 +2111,7 @@ unsafe extern "C" fn php_openssl_pkey_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn php_openssl_pkey_get_constructor(
+unsafe fn php_openssl_pkey_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -2121,7 +2121,7 @@ unsafe extern "C" fn php_openssl_pkey_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn php_openssl_pkey_free_obj(mut object: *mut zend_object) {
+unsafe fn php_openssl_pkey_free_obj(mut object: *mut zend_object) {
     let mut key_object: *mut php_openssl_pkey_object = php_openssl_pkey_from_obj(object);
     EVP_PKEY_free((*key_object).pkey);
     zend_object_std_dtor(&raw mut (*key_object).std);
@@ -2391,7 +2391,7 @@ pub unsafe fn php_openssl_get_stream_from_ssl_handle(
 pub unsafe fn php_openssl_get_ssl_stream_data_index() -> ::core::ffi::c_int {
     return ssl_stream_data_index;
 }
-unsafe extern "C" fn OnUpdateLibCtx(
+unsafe fn OnUpdateLibCtx(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -2484,7 +2484,7 @@ pub unsafe fn zm_startup_openssl(
     );
     php_openssl_certificate_object_handlers.clone_obj = None;
     php_openssl_certificate_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     php_openssl_request_ce = register_class_OpenSSLCertificateSigningRequest();
@@ -2509,7 +2509,7 @@ pub unsafe fn zm_startup_openssl(
     );
     php_openssl_request_object_handlers.clone_obj = None;
     php_openssl_request_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     php_openssl_pkey_ce = register_class_OpenSSLAsymmetricKey();
@@ -2534,7 +2534,7 @@ pub unsafe fn zm_startup_openssl(
     );
     php_openssl_pkey_object_handlers.clone_obj = None;
     php_openssl_pkey_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_openssl_symbols(module_number);

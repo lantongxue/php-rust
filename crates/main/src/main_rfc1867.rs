@@ -856,7 +856,7 @@ unsafe fn register_http_post_files_variable_ex(
 ) -> bool {
     return safe_php_register_variable_ex(var, val, http_post_files, override_protection);
 }
-unsafe extern "C" fn free_filename(mut el: *mut zval) {
+unsafe fn free_filename(mut el: *mut zval) {
     let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;
     zend_string_release_ex(filename as *mut zend_string, false);
 }

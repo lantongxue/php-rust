@@ -846,7 +846,7 @@ use php_zend_helpers::smart_str_appendl_ex;
 use php_zend_helpers::smart_str_appendl;
 
 pub static mut php_mb_oniguruma_version: [::core::ffi::c_char; 256] = [0; 256];
-unsafe extern "C" fn php_mb_regex_free_cache(mut el: *mut zval) {
+unsafe fn php_mb_regex_free_cache(mut el: *mut zval) {
     onig_free((*el).value.ptr as OnigRegex);
 }
 unsafe fn _php_mb_regex_globals_ctor(

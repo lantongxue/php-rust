@@ -797,7 +797,7 @@ pub unsafe fn zm_startup_pdo_odbc(
     );
     pdo_odbc_ce = register_class_Pdo_Odbc(pdo_dbh_ce);
     (*pdo_odbc_ce).c2rust_unnamed_0.create_object = Some(
-        pdo_dbh_new,
+        php_zend_helpers::transmute_const(pdo_dbh_new as *const ()),
     );
     return php_pdo_register_driver_specific_ce(&raw const pdo_odbc_driver, pdo_odbc_ce);
 }

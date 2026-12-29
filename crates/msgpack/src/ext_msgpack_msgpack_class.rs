@@ -494,7 +494,7 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
             IS_OBJECT => {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
-                        zend_std_cast_object_tostring
+                        php_zend_helpers::transmute_const(zend_std_cast_object_tostring as *const ())
                            ,
                     )) as ::core::ffi::c_int as ::core::ffi::c_long != 0
                 {
@@ -2078,7 +2078,7 @@ static mut msgpack_unpacker_methods: [zend_function_entry; 8] = [_zend_function_
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 8];
-pub unsafe extern "C" fn php_msgpack_base_new(
+pub unsafe fn php_msgpack_base_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_msgpack_base_t = _ecalloc(
@@ -2091,14 +2091,14 @@ pub unsafe extern "C" fn php_msgpack_base_new(
     (*intern).object.handlers = &raw mut msgpack_handlers;
     return &raw mut (*intern).object;
 }
-unsafe extern "C" fn php_msgpack_base_free(mut object: *mut zend_object) {
+unsafe fn php_msgpack_base_free(mut object: *mut zend_object) {
     let mut intern: *mut php_msgpack_base_t = msgpack_base_fetch_object(object);
     if intern.is_null() {
         return;
     }
     zend_object_std_dtor(&raw mut (*intern).object);
 }
-pub unsafe extern "C" fn php_msgpack_unpacker_new(
+pub unsafe fn php_msgpack_unpacker_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_msgpack_unpacker_t = _ecalloc(
@@ -2111,7 +2111,7 @@ pub unsafe extern "C" fn php_msgpack_unpacker_new(
     (*intern).object.handlers = &raw mut msgpack_unpacker_handlers;
     return &raw mut (*intern).object;
 }
-unsafe extern "C" fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
+unsafe fn php_msgpack_unpacker_free(mut object: *mut zend_object) {
     let mut intern: *mut php_msgpack_unpacker_t = msgpack_unpacker_fetch_object(object);
     if intern.is_null() {
         return;

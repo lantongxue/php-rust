@@ -120,7 +120,7 @@ unsafe fn sapi_globals_ctor(globals: *mut sapi_globals_struct) {
     _zend_hash_init(
         &raw mut (*globals).known_post_content_types,
         8,
-        Some(type_dtor),
+        Some(php_zend_helpers::transmute_const(type_dtor as *const ())),
         true,
     );
     php_setup_sapi_content_types();

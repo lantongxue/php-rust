@@ -13195,7 +13195,7 @@ unsafe fn build_hash_context_ht(
     _zend_hash_init(
         ht,
         zend_hash_num_elements(&*(htsrc)),
-        Some(zval_ptr_dtor),
+        Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         false,
     );
     let mut __ht: *const HashTable = htsrc;

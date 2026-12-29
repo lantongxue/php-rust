@@ -1176,7 +1176,7 @@ unsafe fn php_stream_tidy_wrapper_error_log(mut wrapper: *mut php_stream_wrapper
 unsafe extern "C" fn wrapper_error_dtor(mut error: *mut ::core::ffi::c_void) {
     _efree(*(error as *mut *mut ::core::ffi::c_char) as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn wrapper_list_dtor(mut item: *mut zval) {
+unsafe fn wrapper_list_dtor(mut item: *mut zval) {
     let mut list: *mut zend_llist = (*item).value.ptr as *mut zend_llist;
     zend_llist_destroy(list);
     _efree(list as *mut ::core::ffi::c_void);

@@ -1067,7 +1067,7 @@ unsafe fn free_cols(mut stmt: *mut pdo_stmt_t, mut S: *mut pdo_odbc_stmt) {
         (*S).set_col_count(0 as ::core::ffi::c_int as ::core::ffi::c_int);
     }
 }
-unsafe extern "C" fn odbc_free_out_buffer(mut el: *mut zval) {
+unsafe fn odbc_free_out_buffer(mut el: *mut zval) {
     _efree((*el).value.ptr);
 }
 unsafe extern "C" fn odbc_stmt_dtor(mut stmt: *mut pdo_stmt_t) -> ::core::ffi::c_int {

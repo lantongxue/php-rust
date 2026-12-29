@@ -2544,7 +2544,7 @@ static sqlite_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_
             pdo_sqlite_in_transaction,
         ),
         get_gc: Some(
-            pdo_sqlite_get_gc
+            php_zend_helpers::transmute_const(pdo_sqlite_get_gc as *const ())
                ,
         ),
         scanner: Some(

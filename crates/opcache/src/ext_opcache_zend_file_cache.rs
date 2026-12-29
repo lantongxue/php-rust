@@ -2718,7 +2718,7 @@ unsafe extern "C" fn zend_file_cache_serialize_class(
     if (*ce).get_iterator.is_some() {
         (*ce).get_iterator = ::core::mem::transmute::<
             *mut ::core::ffi::c_void,
-            php_zend_layout::OptExternFn3<*mut zend_class_entry, *mut zval, ::core::ffi::c_int, *mut zend_object_iterator>,
+            php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zval, ::core::ffi::c_int, *mut zend_object_iterator>,
         >(HOOKED_ITERATOR_PLACEHOLDER);
     }
 }
@@ -3708,7 +3708,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_zval(
                         zend_file_cache_unserialize_zval
                            ,
                     ),
-                    Some(zval_ptr_dtor),
+                    Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
                 );
             }
         }
@@ -4116,7 +4116,7 @@ unsafe fn zend_file_cache_unserialize_op_array(
                 zend_file_cache_unserialize_zval
                    ,
             ),
-            Some(zval_ptr_dtor),
+            Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ())),
         );
     }
     if php_zend_type_core::ptr_is_present((*op_array).literals.is_null()) {
@@ -4753,7 +4753,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
             zend_file_cache_unserialize_func
                ,
         ),
-        Some(zend_function_dtor),
+        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ())),
     );
     if php_zend_type_core::ptr_is_present((*ce).default_properties_table.is_null()) {
         let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5498,7 +5498,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
     }
     if (*ce).get_iterator.is_some() {
         (*ce).get_iterator = Some(
-            zend_hooked_object_get_iterator
+            php_zend_helpers::transmute_const(zend_hooked_object_get_iterator as *const ())
                ,
         )
            ;
@@ -5810,7 +5810,7 @@ unsafe fn zend_file_cache_unserialize(
             zend_file_cache_unserialize_class
                ,
         ),
-        Some(destroy_zend_class),
+        Some(php_zend_helpers::transmute_const(destroy_zend_class as *const ())),
     );
     zend_file_cache_unserialize_hash(
         &raw mut (*script).script.function_table,
@@ -5820,7 +5820,7 @@ unsafe fn zend_file_cache_unserialize(
             zend_file_cache_unserialize_func
                ,
         ),
-        Some(zend_function_dtor),
+        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ())),
     );
     zend_file_cache_unserialize_op_array(&raw mut (*script).script.main_op_array, script, buf);
     zend_file_cache_unserialize_warnings(script, buf);

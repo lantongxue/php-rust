@@ -440,7 +440,7 @@ unsafe extern "C" fn serialize(
     zend_hash_next_index_insert(data, &raw mut z);
     return true_0 != 0;
 }
-unsafe extern "C" fn unserialize(
+unsafe fn unserialize(
     mut state: *mut ::core::ffi::c_void,
     mut data: *mut HashTable,
 ) -> bool {
@@ -487,10 +487,10 @@ pub static php_random_algo_pcgoneseq128xslrr64: php_random_algo = {
                ,
         ),
         serialize: Some(
-            serialize,
+            php_zend_helpers::transmute_const(serialize as *const ()),
         ),
         unserialize: Some(
-            unserialize,
+            php_zend_helpers::transmute_const(unserialize as *const ()),
         ),
     }
 };

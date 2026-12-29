@@ -1012,14 +1012,14 @@ pub unsafe fn php_random_range64(
     }
     return result.wrapping_rem(umax);
 }
-unsafe extern "C" fn php_random_engine_mt19937_new(
+unsafe fn php_random_engine_mt19937_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
        )(ce, &raw const php_random_algo_mt19937))
     .std;
 }
-unsafe extern "C" fn php_random_engine_pcgoneseq128xslrr64_new(
+unsafe fn php_random_engine_pcgoneseq128xslrr64_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
@@ -1028,7 +1028,7 @@ unsafe extern "C" fn php_random_engine_pcgoneseq128xslrr64_new(
     ))
     .std;
 }
-unsafe extern "C" fn php_random_engine_xoshiro256starstar_new(
+unsafe fn php_random_engine_xoshiro256starstar_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
@@ -1037,14 +1037,14 @@ unsafe extern "C" fn php_random_engine_xoshiro256starstar_new(
     ))
     .std;
 }
-unsafe extern "C" fn php_random_engine_secure_new(
+unsafe fn php_random_engine_secure_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_random_engine_common_init
        )(ce, &raw const php_random_algo_secure))
     .std;
 }
-unsafe extern "C" fn php_random_randomizer_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+unsafe fn php_random_randomizer_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut randomizer: *mut php_random_randomizer = zend_object_alloc(
         ::core::mem::size_of::<php_random_randomizer>() as size_t,
         ce,
@@ -1053,7 +1053,7 @@ unsafe extern "C" fn php_random_randomizer_new(mut ce: *mut zend_class_entry) ->
     object_properties_init(&raw mut (*randomizer).std, ce);
     return &raw mut (*randomizer).std;
 }
-unsafe extern "C" fn randomizer_free_obj(mut object: *mut zend_object) {
+unsafe fn randomizer_free_obj(mut object: *mut zend_object) {
     let mut randomizer: *mut php_random_randomizer = php_random_randomizer_from_obj(object);
     if (*randomizer).is_userland_algo {
         php_random_status_free((*randomizer).engine.state, false_0 != 0);
@@ -1106,12 +1106,12 @@ pub unsafe extern "C" fn php_random_engine_common_init(
     };
     return engine;
 }
-pub unsafe extern "C" fn php_random_engine_common_free_object(mut object: *mut zend_object) {
+pub unsafe fn php_random_engine_common_free_object(mut object: *mut zend_object) {
     let mut engine: *mut php_random_engine = php_random_engine_from_obj(object);
     php_random_status_free((*engine).engine.state, false_0 != 0);
     zend_object_std_dtor(object);
 }
-pub unsafe extern "C" fn php_random_engine_common_clone_object(
+pub unsafe fn php_random_engine_common_clone_object(
     mut object: *mut zend_object,
 ) -> *mut zend_object {
     let mut old_engine: *mut php_random_engine = php_random_engine_from_obj(object);

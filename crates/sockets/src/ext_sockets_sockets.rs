@@ -1044,7 +1044,7 @@ static mut socket_object_handlers: zend_object_handlers = _zend_object_handlers 
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn socket_create_object(
+unsafe fn socket_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_socket = zend_object_alloc(
@@ -1060,7 +1060,7 @@ unsafe extern "C" fn socket_create_object(
     (*intern).zstream.u1.type_info = IS_UNDEF as uint32_t;
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn socket_get_constructor(
+unsafe fn socket_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1070,7 +1070,7 @@ unsafe extern "C" fn socket_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn socket_free_obj(mut object: *mut zend_object) {
+unsafe fn socket_free_obj(mut object: *mut zend_object) {
     let mut socket_0: *mut php_socket = socket_from_obj(object);
     if zval_get_type(&raw mut (*socket_0).zstream) as ::core::ffi::c_int == IS_UNDEF {
         if !((*socket_0).bsd_socket < 0 as ::core::ffi::c_int) {
@@ -1081,7 +1081,7 @@ unsafe extern "C" fn socket_free_obj(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*socket_0).std);
 }
-unsafe extern "C" fn socket_get_gc(
+unsafe fn socket_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -1129,7 +1129,7 @@ fn address_info_from_obj(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut php_addrinfo;
 }
-unsafe extern "C" fn address_info_create_object(
+unsafe fn address_info_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_addrinfo = zend_object_alloc(
@@ -1140,7 +1140,7 @@ unsafe extern "C" fn address_info_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-unsafe extern "C" fn address_info_get_constructor(
+unsafe fn address_info_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1150,7 +1150,7 @@ unsafe extern "C" fn address_info_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn address_info_free_obj(mut object: *mut zend_object) {
+unsafe fn address_info_free_obj(mut object: *mut zend_object) {
     let mut address_info: *mut php_addrinfo = address_info_from_obj(object);
     if php_zend_type_core::ptr_is_present((*address_info).addrinfo.ai_canonname.is_null()) {
         _efree((*address_info).addrinfo.ai_canonname as *mut ::core::ffi::c_void);
@@ -1464,7 +1464,7 @@ pub unsafe fn zm_startup_sockets(
            ,
     );
     socket_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     address_info_ce = register_class_AddressInfo();
@@ -1489,7 +1489,7 @@ pub unsafe fn zm_startup_sockets(
     );
     address_info_object_handlers.clone_obj = None;
     address_info_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_sockets_symbols(module_number);

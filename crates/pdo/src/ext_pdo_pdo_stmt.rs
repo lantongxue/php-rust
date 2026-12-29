@@ -1172,7 +1172,7 @@ unsafe fn i_zend_is_true(mut op: *const zval) -> bool {
             IsTrueDecision::Object => {
                 if ((*(*(*op).value.obj).handlers).cast_object
                     == Some(
-                        zend_std_cast_object_tostring
+                        php_zend_helpers::transmute_const(zend_std_cast_object_tostring as *const ())
                            ,
                     ))
                 {
@@ -1480,7 +1480,7 @@ unsafe fn pdo_get_lazy_object(mut stmt: *mut pdo_stmt_t, mut return_value: *mut 
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-unsafe extern "C" fn param_dtor(mut el: *mut zval) {
+unsafe fn param_dtor(mut el: *mut zval) {
     let mut param: *mut pdo_bound_param_data = (*el).value.ptr as *mut pdo_bound_param_data;
     if (*(*(*param).stmt).methods).param_hook.is_some() {
         (*(*(*param).stmt).methods)
@@ -5623,7 +5623,7 @@ pub unsafe fn zim_PDOStatement_getIterator(
     }
     zend_create_internal_iterator_zval(return_value, &raw mut (*execute_data).This);
 }
-unsafe extern "C" fn dbstmt_prop_write(
+unsafe fn dbstmt_prop_write(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -5647,7 +5647,7 @@ unsafe extern "C" fn dbstmt_prop_write(
     }
     return zend_std_write_property(object, name, value as *mut zval, cache_slot) as *mut zval;
 }
-unsafe extern "C" fn dbstmt_prop_delete(
+unsafe fn dbstmt_prop_delete(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -5665,7 +5665,7 @@ unsafe extern "C" fn dbstmt_prop_delete(
         zend_std_unset_property(object, name, cache_slot);
     };
 }
-unsafe extern "C" fn dbstmt_method_get(
+unsafe fn dbstmt_method_get(
     mut object_pp: *mut *mut zend_object,
     mut method_name: *mut zend_string,
     mut key: *const zval,
@@ -5722,7 +5722,7 @@ unsafe extern "C" fn dbstmt_method_get(
     }
     return fbc;
 }
-unsafe extern "C" fn dbstmt_get_gc(
+unsafe fn dbstmt_get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,
@@ -6119,18 +6119,18 @@ pub unsafe fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
     }
     zend_object_std_dtor(&raw mut (*stmt).std);
 }
-pub unsafe extern "C" fn pdo_dbstmt_free_storage(mut std: *mut zend_object) {
+pub unsafe fn pdo_dbstmt_free_storage(mut std: *mut zend_object) {
     let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(&mut *(std));
     php_pdo_free_statement(stmt);
 }
-pub unsafe extern "C" fn pdo_dbstmt_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+pub unsafe fn pdo_dbstmt_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut stmt: *mut pdo_stmt_t = ::core::ptr::null_mut::<pdo_stmt_t>();
     stmt = zend_object_alloc(::core::mem::size_of::<pdo_stmt_t>() as size_t, ce) as *mut pdo_stmt_t;
     zend_object_std_init(&raw mut (*stmt).std, ce);
     object_properties_init(&raw mut (*stmt).std, ce);
     return &raw mut (*stmt).std;
 }
-unsafe extern "C" fn pdo_stmt_iter_dtor(mut iter: *mut zend_object_iterator) {
+unsafe fn pdo_stmt_iter_dtor(mut iter: *mut zend_object_iterator) {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
     zval_ptr_dtor(&raw mut (*I).iter.data);
     if !(zval_get_type(&raw mut (*I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF) {
@@ -6138,7 +6138,7 @@ unsafe extern "C" fn pdo_stmt_iter_dtor(mut iter: *mut zend_object_iterator) {
         (*I).fetch_ahead.u1.type_info = IS_UNDEF as uint32_t;
     }
 }
-unsafe extern "C" fn pdo_stmt_iter_valid(mut iter: *mut zend_object_iterator) -> zend_result {
+unsafe fn pdo_stmt_iter_valid(mut iter: *mut zend_object_iterator) -> zend_result {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
     return (if zval_get_type(&raw mut (*I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF {
         FAILURE as ::core::ffi::c_int
@@ -6146,14 +6146,14 @@ unsafe extern "C" fn pdo_stmt_iter_valid(mut iter: *mut zend_object_iterator) ->
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn pdo_stmt_iter_get_data(mut iter: *mut zend_object_iterator) -> *mut zval {
+unsafe fn pdo_stmt_iter_get_data(mut iter: *mut zend_object_iterator) -> *mut zval {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
     if zval_get_type(&raw mut (*I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF {
         return ::core::ptr::null_mut::<zval>();
     }
     return &raw mut (*I).fetch_ahead;
 }
-unsafe extern "C" fn pdo_stmt_iter_get_key(
+unsafe fn pdo_stmt_iter_get_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -6166,7 +6166,7 @@ unsafe extern "C" fn pdo_stmt_iter_get_key(
         (*__z).u1.type_info = IS_LONG as uint32_t;
     };
 }
-unsafe extern "C" fn pdo_stmt_iter_move_forwards(mut iter: *mut zend_object_iterator) {
+unsafe fn pdo_stmt_iter_move_forwards(mut iter: *mut zend_object_iterator) {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
     let mut stmt: *mut pdo_stmt_t =
         php_pdo_stmt_fetch_object(&mut *((*I).iter.data.value.obj as *mut zend_object));
@@ -6216,7 +6216,7 @@ static pdo_stmt_iter_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_fu
         get_gc: None,
     }
 });
-pub unsafe extern "C" fn pdo_stmt_iter_get(
+pub unsafe fn pdo_stmt_iter_get(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
@@ -6300,7 +6300,7 @@ unsafe fn row_read_column_number(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn row_prop_read(
+unsafe fn row_prop_read(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -6341,7 +6341,7 @@ unsafe extern "C" fn row_prop_read(
     }
     return retval;
 }
-unsafe extern "C" fn row_dim_read(
+unsafe fn row_dim_read(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -6387,7 +6387,7 @@ unsafe extern "C" fn row_dim_read(
         return result;
     };
 }
-unsafe extern "C" fn row_prop_write(
+unsafe fn row_prop_write(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -6399,7 +6399,7 @@ unsafe extern "C" fn row_prop_write(
     );
     return value;
 }
-unsafe extern "C" fn row_dim_write(
+unsafe fn row_dim_write(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut value: *mut zval,
@@ -6416,7 +6416,7 @@ unsafe extern "C" fn row_dim_write(
         );
     };
 }
-unsafe extern "C" fn row_prop_exists(
+unsafe fn row_prop_exists(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
@@ -6453,7 +6453,7 @@ unsafe extern "C" fn row_prop_exists(
     zval_ptr_dtor_nogc(retval as *mut zval);
     return res as ::core::ffi::c_int;
 }
-unsafe extern "C" fn row_dim_exists(
+unsafe fn row_dim_exists(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -6495,7 +6495,7 @@ unsafe extern "C" fn row_dim_exists(
         return result;
     };
 }
-unsafe extern "C" fn row_prop_delete(
+unsafe fn row_prop_delete(
     mut object: *mut zend_object,
     mut offset: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -6505,13 +6505,13 @@ unsafe extern "C" fn row_prop_delete(
         b"Cannot unset PDORow property\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn row_dim_delete(mut object: *mut zend_object, mut offset: *mut zval) {
+unsafe fn row_dim_delete(mut object: *mut zend_object, mut offset: *mut zval) {
     zend_throw_error(
         ::core::ptr::null_mut::<zend_class_entry>(),
         b"Cannot unset PDORow offset\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-unsafe extern "C" fn row_get_properties_for(
+unsafe fn row_get_properties_for(
     mut object: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -6554,7 +6554,7 @@ unsafe extern "C" fn row_get_properties_for(
     }
     return props;
 }
-unsafe extern "C" fn row_get_ctor(mut object: *mut zend_object) -> *mut zend_function {
+unsafe fn row_get_ctor(mut object: *mut zend_object) -> *mut zend_function {
     zend_throw_exception_ex(
         php_pdo_get_exception(),
         0 as zend_long,
@@ -6562,7 +6562,7 @@ unsafe extern "C" fn row_get_ctor(mut object: *mut zend_object) -> *mut zend_fun
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn pdo_row_get_property_ptr_ptr(
+unsafe fn pdo_row_get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -6587,7 +6587,7 @@ unsafe extern "C" fn pdo_row_get_property_ptr_ptr(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-unsafe extern "C" fn pdo_row_free_storage(mut std: *mut zend_object) {
+unsafe fn pdo_row_free_storage(mut std: *mut zend_object) {
     let mut row: *mut pdo_row_t = php_pdo_row_fetch_object(std);
     if php_zend_type_core::ptr_is_present((*row).stmt.is_null()) {
         (*(*row).stmt).lazy_object_ref = ::core::ptr::null_mut::<zend_object>();
@@ -6595,7 +6595,7 @@ unsafe extern "C" fn pdo_row_free_storage(mut std: *mut zend_object) {
     }
     zend_object_std_dtor(std);
 }
-unsafe extern "C" fn pdo_row_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+unsafe fn pdo_row_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut row: *mut pdo_row_t =
         zend_object_alloc(::core::mem::size_of::<pdo_row_t>() as size_t, ce) as *mut pdo_row_t;
     zend_object_std_init(&raw mut (*row).std, ce);
@@ -6634,7 +6634,7 @@ pub unsafe fn pdo_stmt_init() {
            ,
     );
     pdo_dbstmt_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     pdo_dbstmt_object_handlers.clone_obj = None;
@@ -6695,7 +6695,7 @@ pub unsafe fn pdo_stmt_init() {
     pdo_row_object_handlers.get_constructor =
         Some(row_get_ctor);
     pdo_row_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
 }

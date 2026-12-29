@@ -2374,7 +2374,7 @@ unsafe extern "C" fn cluster_cache_dtor(mut rsrc: *mut zend_resource) {
         cluster_cache_free((*rsrc).ptr as *mut redisCachedCluster);
     }
 }
-pub unsafe extern "C" fn free_redis_object(mut object: *mut zend_object) {
+pub unsafe fn free_redis_object(mut object: *mut zend_object) {
     let mut redis: *mut redis_object = (object as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_object;
     zend_object_std_dtor(&raw mut (*redis).std);
@@ -2387,7 +2387,7 @@ pub unsafe extern "C" fn free_redis_object(mut object: *mut zend_object) {
         redis_free_socket((*redis).sock);
     }
 }
-pub unsafe extern "C" fn create_redis_object(
+pub unsafe fn create_redis_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut redis: *mut redis_object = _ecalloc(
@@ -2860,7 +2860,7 @@ unsafe fn redis_bless_scan_this(mut zv: *mut zval) -> *mut redisBlessScan {
     return (phpredis_zval_object(zv) as *mut ::core::ffi::c_char)
         .offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut redisBlessScan;
 }
-unsafe extern "C" fn redis_bless_scan_create(
+unsafe fn redis_bless_scan_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut scan: *mut redisBlessScan = zend_object_alloc(
@@ -2872,7 +2872,7 @@ unsafe extern "C" fn redis_bless_scan_create(
     (*scan).std.handlers = &raw mut redis_bless_scan_handlers;
     return &raw mut (*scan).std;
 }
-unsafe extern "C" fn redis_bless_scan_free(mut object: *mut zend_object) {
+unsafe fn redis_bless_scan_free(mut object: *mut zend_object) {
     let mut scan: *mut redisBlessScan = (object as *mut ::core::ffi::c_char)
         .offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut redisBlessScan;
     zval_ptr_dtor(&raw mut (*scan).client);
@@ -2887,7 +2887,7 @@ unsafe extern "C" fn redis_bless_scan_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn redis_bless_scan_get_constructor(
+unsafe fn redis_bless_scan_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -2898,7 +2898,7 @@ unsafe extern "C" fn redis_bless_scan_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn redis_bless_scan_get_gc(
+unsafe fn redis_bless_scan_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,

@@ -2420,17 +2420,17 @@ pub unsafe fn zm_startup_redis_cluster(
     redis_cluster_init_object_handlers();
     return SUCCESS;
 }
-unsafe extern "C" fn ht_free_seed(mut data: *mut zval) {
+unsafe fn ht_free_seed(mut data: *mut zval) {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
     if php_zend_type_core::ptr_is_present(redis_sock.is_null()) {
         redis_free_socket(redis_sock);
     }
 }
-unsafe extern "C" fn ht_free_node(mut data: *mut zval) {
+unsafe fn ht_free_node(mut data: *mut zval) {
     let mut node: *mut redisClusterNode = (*data).value.ptr as *mut redisClusterNode;
     cluster_free_node(node);
 }
-pub unsafe extern "C" fn create_cluster_context(
+pub unsafe fn create_cluster_context(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut cluster: *mut redisCluster = ::core::ptr::null_mut::<redisCluster>();
@@ -2601,7 +2601,7 @@ pub unsafe extern "C" fn create_cluster_context(
     (*cluster).std.handlers = &raw mut RedisCluster_handlers;
     return &raw mut (*cluster).std;
 }
-pub unsafe extern "C" fn free_cluster_context(mut object: *mut zend_object) {
+pub unsafe fn free_cluster_context(mut object: *mut zend_object) {
     let mut cluster: *mut redisCluster = (object as *mut ::core::ffi::c_char)
         .offset(-(148888 as ::core::ffi::c_ulong as isize)) as *mut redisCluster;
     cluster_free_queue(cluster);

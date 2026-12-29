@@ -1732,7 +1732,7 @@ fn soap_server_object_fetch(
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_server_object;
 }
-unsafe extern "C" fn soap_server_object_create(
+unsafe fn soap_server_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut obj: *mut soap_server_object = zend_object_alloc(
@@ -1743,14 +1743,14 @@ unsafe extern "C" fn soap_server_object_create(
     object_properties_init(&raw mut (*obj).std, ce);
     return &raw mut (*obj).std;
 }
-unsafe extern "C" fn soap_server_object_free(mut obj: *mut zend_object) {
+unsafe fn soap_server_object_free(mut obj: *mut zend_object) {
     let mut server_obj: *mut soap_server_object = soap_server_object_fetch(&mut *(obj));
     if php_zend_type_core::ptr_is_present((*server_obj).service.is_null()) {
         delete_service((*server_obj).service);
     }
     zend_object_std_dtor(obj);
 }
-unsafe extern "C" fn soap_url_object_create(
+unsafe fn soap_url_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut url_obj: *mut soap_url_object = zend_object_alloc(
@@ -1761,7 +1761,7 @@ unsafe extern "C" fn soap_url_object_create(
     object_properties_init(&raw mut (*url_obj).std, ce);
     return &raw mut (*url_obj).std;
 }
-unsafe extern "C" fn soap_url_object_free(mut obj: *mut zend_object) {
+unsafe fn soap_url_object_free(mut obj: *mut zend_object) {
     let mut url_obj: *mut soap_url_object = soap_url_object_fetch(obj);
     if php_zend_type_core::ptr_is_present((*url_obj).uri.is_null()) {
         php_uri_struct_free((*url_obj).uri);
@@ -1769,7 +1769,7 @@ unsafe extern "C" fn soap_url_object_free(mut obj: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*url_obj).std);
 }
-unsafe extern "C" fn soap_url_object_get_constructor(
+unsafe fn soap_url_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1779,7 +1779,7 @@ unsafe extern "C" fn soap_url_object_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-unsafe extern "C" fn soap_url_cast_object(
+unsafe fn soap_url_cast_object(
     mut obj: *mut zend_object,
     mut result: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -1799,7 +1799,7 @@ fn soap_sdl_object_fetch(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_sdl_object;
 }
-unsafe extern "C" fn soap_sdl_object_create(
+unsafe fn soap_sdl_object_create(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut sdl_obj: *mut soap_sdl_object = zend_object_alloc(
@@ -1810,7 +1810,7 @@ unsafe extern "C" fn soap_sdl_object_create(
     object_properties_init(&raw mut (*sdl_obj).std, ce);
     return &raw mut (*sdl_obj).std;
 }
-unsafe extern "C" fn soap_sdl_object_free(mut obj: *mut zend_object) {
+unsafe fn soap_sdl_object_free(mut obj: *mut zend_object) {
     let mut sdl_obj: *mut soap_sdl_object = soap_sdl_object_fetch(obj);
     if php_zend_type_core::ptr_is_present((*sdl_obj).sdl.is_null()) {
         delete_sdl((*sdl_obj).sdl);
@@ -1818,7 +1818,7 @@ unsafe extern "C" fn soap_sdl_object_free(mut obj: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*sdl_obj).std);
 }
-unsafe extern "C" fn soap_sdl_object_get_constructor(
+unsafe fn soap_sdl_object_get_constructor(
     mut object: *mut zend_object,
 ) -> *mut zend_function {
     zend_throw_error(
@@ -1949,7 +1949,7 @@ pub static mut soap_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn OnUpdateCacheMode(
+pub unsafe fn OnUpdateCacheMode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1963,7 +1963,7 @@ pub unsafe extern "C" fn OnUpdateCacheMode(
         as ::core::ffi::c_char;
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn OnUpdateCacheDir(
+unsafe fn OnUpdateCacheDir(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -2392,7 +2392,7 @@ pub unsafe fn zm_startup_soap(
            ,
     );
     soap_url_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     soap_sdl_class_entry = register_class_Soap_Sdl();
@@ -2420,7 +2420,7 @@ pub unsafe fn zm_startup_soap(
            ,
     );
     soap_sdl_object_handlers.compare = Some(
-        zend_objects_not_comparable
+        php_zend_helpers::transmute_const(zend_objects_not_comparable as *const ())
            ,
     );
     register_soap_symbols(module_number);
@@ -21374,7 +21374,7 @@ unsafe extern "C" fn run_static_initializers() {
             name: b"soap.wsdl_cache_enabled\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateBool
+                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
                    ,
             ),
             mh_arg1: 50 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21382,7 +21382,7 @@ unsafe extern "C" fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                zend_ini_boolean_displayer_cb
+                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -21415,7 +21415,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"soap.wsdl_cache_ttl\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -21453,7 +21453,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"soap.wsdl_cache_limit\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateLong
+                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

@@ -1577,7 +1577,7 @@ pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = {
         ),
     }
 };
-unsafe extern "C" fn free_ptr(mut zv: *mut zval) {
+unsafe fn free_ptr(mut zv: *mut zval) {
     _efree((*zv).value.ptr);
 }
 pub unsafe extern "C" fn mysqlnd_debug_init(

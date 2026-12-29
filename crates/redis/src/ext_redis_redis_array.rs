@@ -784,7 +784,7 @@ unsafe fn redis_array_free(mut ra: *mut RedisArray) {
     }
     _efree(ra as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn free_redis_array_object(mut object: *mut zend_object) {
+pub unsafe fn free_redis_array_object(mut object: *mut zend_object) {
     let mut obj: *mut redis_array_object = (object as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_array_object;
     if php_zend_type_core::ptr_is_present((*obj).ra.is_null()) {
@@ -807,7 +807,7 @@ unsafe fn redis_array_init_object_handlers() {
     );
     redis_array_object_handlers.clone_obj = None;
 }
-pub unsafe extern "C" fn create_redis_array_object(
+pub unsafe fn create_redis_array_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut obj: *mut redis_array_object = _ecalloc(

@@ -4490,7 +4490,7 @@ static pgsql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
             pgsql_handle_in_transaction,
         ),
         get_gc: Some(
-            pdo_pgsql_get_gc
+            php_zend_helpers::transmute_const(pdo_pgsql_get_gc as *const ())
                ,
         ),
         scanner: Some(

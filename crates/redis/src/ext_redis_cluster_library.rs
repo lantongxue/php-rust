@@ -1661,7 +1661,7 @@ pub unsafe fn cluster_send_discard(
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn cluster_dist_free_ht(mut p: *mut zval) {
+unsafe fn cluster_dist_free_ht(mut p: *mut zval) {
     let mut dl: *mut clusterDistList = (*p).value.ptr as *mut clusterDistList;
     let mut i: size_t = 0;
     i = 0 as size_t;
@@ -2104,7 +2104,7 @@ unsafe fn cluster_set_err(
         }
     }
 }
-unsafe extern "C" fn ht_free_slave(mut data: *mut zval) {
+unsafe fn ht_free_slave(mut data: *mut zval) {
     let mut node: *mut redisClusterNode = (*data).value.ptr as *mut redisClusterNode;
     if php_zend_type_core::ptr_is_present(node.is_null()) {
         cluster_free_node(node);
@@ -2683,13 +2683,13 @@ unsafe fn cluster_get_asking_sock(
 ) -> *mut RedisSock {
     return (*cluster_get_asking_node(c)).sock;
 }
-pub(crate) unsafe extern "C" fn ht_free_seed(mut data: *mut zval) {
+pub(crate) unsafe fn ht_free_seed(mut data: *mut zval) {
     let mut redis_sock: *mut RedisSock = (*data).value.ptr as *mut RedisSock;
     if php_zend_type_core::ptr_is_present(redis_sock.is_null()) {
         redis_free_socket(redis_sock);
     }
 }
-pub(crate) unsafe extern "C" fn ht_free_node(mut data: *mut zval) {
+pub(crate) unsafe fn ht_free_node(mut data: *mut zval) {
     let mut node: *mut redisClusterNode = (*data).value.ptr as *mut redisClusterNode;
     cluster_free_node(node);
 }

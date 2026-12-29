@@ -1821,7 +1821,7 @@ pub unsafe fn zm_startup_pdo_sqlite(
     );
     pdosqlite_ce = register_class_Pdo_Sqlite(pdo_dbh_ce);
     (*pdosqlite_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_dbh_new)
+        Some(php_zend_helpers::transmute_const(pdo_dbh_new as *const ()))
            ;
     if php_pdo_register_driver(&raw const pdo_sqlite_driver) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int

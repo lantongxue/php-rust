@@ -1775,7 +1775,7 @@ pub unsafe fn zm_startup_pdo_mysql(
     mysqlnd_reverse_api_register_api(&raw const pdo_mysql_reverse_api as *const _);
     pdo_mysql_ce = register_class_Pdo_Mysql(pdo_dbh_ce);
     (*pdo_mysql_ce).c2rust_unnamed_0.create_object =
-        Some(pdo_dbh_new)
+        Some(php_zend_helpers::transmute_const(pdo_dbh_new as *const ()))
            ;
     if php_pdo_register_driver(&raw const pdo_mysql_driver) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -2538,7 +2538,7 @@ unsafe extern "C" fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"pdo_mysql.default_socket\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                OnUpdateStringUnempty
+                php_zend_helpers::transmute_const(OnUpdateStringUnempty as *const ())
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),

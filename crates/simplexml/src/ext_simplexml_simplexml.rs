@@ -1395,7 +1395,7 @@ unsafe fn sxe_prop_dim_read(
     }
     return rv;
 }
-unsafe extern "C" fn sxe_property_read(
+unsafe fn sxe_property_read(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -1418,7 +1418,7 @@ unsafe extern "C" fn sxe_property_read(
     }) as uint32_t;
     return sxe_prop_dim_read(object, &raw mut member, SXE_ACCESS_ELEMENTS, type_0, rv);
 }
-unsafe extern "C" fn sxe_dimension_read(
+unsafe fn sxe_dimension_read(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -1905,7 +1905,7 @@ unsafe fn sxe_prop_dim_write(
     }
     return value;
 }
-unsafe extern "C" fn sxe_property_write(
+unsafe fn sxe_property_write(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -1938,7 +1938,7 @@ unsafe extern "C" fn sxe_property_write(
         retval
     };
 }
-unsafe extern "C" fn sxe_dimension_write(
+unsafe fn sxe_dimension_write(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
@@ -1951,7 +1951,7 @@ unsafe extern "C" fn sxe_dimension_write(
         ::core::ptr::null_mut::<xmlNodePtr>(),
     );
 }
-unsafe extern "C" fn sxe_property_get_adr(
+unsafe fn sxe_property_get_adr(
     mut object: *mut zend_object,
     mut zname: *mut zend_string,
     mut fetch_type: ::core::ffi::c_int,
@@ -2229,7 +2229,7 @@ unsafe fn sxe_prop_dim_exists(
     }
     return exists;
 }
-unsafe extern "C" fn sxe_property_exists(
+unsafe fn sxe_property_exists(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut check_empty: ::core::ffi::c_int,
@@ -2256,7 +2256,7 @@ unsafe extern "C" fn sxe_property_exists(
         SXE_ACCESS_ELEMENTS,
     );
 }
-unsafe extern "C" fn sxe_dimension_exists(
+unsafe fn sxe_dimension_exists(
     mut object: *mut zend_object,
     mut member: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -2435,7 +2435,7 @@ unsafe fn sxe_prop_dim_delete(
         zval_ptr_dtor_str(&raw mut tmp_zv);
     }
 }
-unsafe extern "C" fn sxe_property_delete(
+unsafe fn sxe_property_delete(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -2456,7 +2456,7 @@ unsafe extern "C" fn sxe_property_delete(
     }) as uint32_t;
     sxe_prop_dim_delete(object, &raw mut member, SXE_ACCESS_ELEMENTS);
 }
-unsafe extern "C" fn sxe_dimension_delete(
+unsafe fn sxe_dimension_delete(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
@@ -3102,7 +3102,7 @@ unsafe fn sxe_get_prop_hash(
     zend_hash_clean(rv);
     return rv;
 }
-unsafe extern "C" fn sxe_get_gc(
+unsafe fn sxe_get_gc(
     mut object: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -3113,7 +3113,7 @@ unsafe extern "C" fn sxe_get_gc(
     *n = 1 as ::core::ffi::c_int;
     return (*sxe).properties;
 }
-unsafe extern "C" fn sxe_get_properties(mut object: *mut zend_object) -> *mut HashTable {
+unsafe fn sxe_get_properties(mut object: *mut zend_object) -> *mut HashTable {
     return sxe_get_prop_hash(object, 0 as ::core::ffi::c_int);
 }
 pub unsafe fn zim_SimpleXMLElement___debugInfo(
@@ -3134,7 +3134,7 @@ pub unsafe fn zim_SimpleXMLElement___debugInfo(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-unsafe extern "C" fn sxe_objects_compare(
+unsafe fn sxe_objects_compare(
     mut object1: *mut zval,
     mut object2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -4319,7 +4319,7 @@ unsafe fn sxe_object_cast_ex(
     }
     return rv;
 }
-unsafe extern "C" fn sxe_object_cast(
+unsafe fn sxe_object_cast(
     mut readobj: *mut zend_object,
     mut writeobj: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -4379,7 +4379,7 @@ unsafe fn php_sxe_count_elements_helper(
     }
     return count;
 }
-unsafe extern "C" fn sxe_count_elements(
+unsafe fn sxe_count_elements(
     mut object: *mut zend_object,
     mut count: *mut zend_long,
 ) -> zend_result {
@@ -4712,7 +4712,7 @@ static mut sxe_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-unsafe extern "C" fn sxe_object_clone(mut object: *mut zend_object) -> *mut zend_object {
+unsafe fn sxe_object_clone(mut object: *mut zend_object) -> *mut zend_object {
     let mut sxe: *mut php_sxe_object = php_sxe_fetch_object(object);
     let mut clone: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut nodep: xmlNodePtr = ::core::ptr::null_mut::<xmlNode>();
@@ -4757,7 +4757,7 @@ unsafe extern "C" fn sxe_object_clone(mut object: *mut zend_object) -> *mut zend
     php_libxml_increment_node_ptr(clone as *mut php_libxml_node_object, nodep, NULL_0);
     return &raw mut (*clone).zo;
 }
-unsafe extern "C" fn sxe_object_free_storage(mut object: *mut zend_object) {
+unsafe fn sxe_object_free_storage(mut object: *mut zend_object) {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     sxe = php_sxe_fetch_object(object);
     zend_object_std_dtor(&raw mut (*sxe).zo);
@@ -4795,7 +4795,7 @@ unsafe fn php_sxe_object_new(
     object_properties_init(&raw mut (*intern).zo, ce);
     return intern;
 }
-pub unsafe extern "C" fn sxe_object_new(
+pub unsafe fn sxe_object_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     let mut intern: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
@@ -5295,7 +5295,7 @@ unsafe fn php_sxe_reset_iterator(mut sxe: *mut php_sxe_object) -> xmlNodePtr {
     }
     return php_sxe_reset_iterator_no_clear_iter_data(sxe, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn php_sxe_get_iterator(
+pub unsafe fn php_sxe_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
     mut by_ref: ::core::ffi::c_int,
@@ -5392,7 +5392,7 @@ pub unsafe extern "C" fn php_sxe_get_iterator(
     (*iterator).sxe = php_sxe_fetch_object((*object).value.obj as *mut zend_object);
     return iterator as *mut zend_object_iterator;
 }
-unsafe extern "C" fn php_sxe_iterator_dtor(mut iter: *mut zend_object_iterator) {
+unsafe fn php_sxe_iterator_dtor(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
     if !(zval_get_type(&raw mut (*iterator).intern.data) as ::core::ffi::c_int
         == IS_UNDEF)
@@ -5400,7 +5400,7 @@ unsafe extern "C" fn php_sxe_iterator_dtor(mut iter: *mut zend_object_iterator) 
         zval_ptr_dtor(&raw mut (*iterator).intern.data);
     }
 }
-unsafe extern "C" fn php_sxe_iterator_valid(
+unsafe fn php_sxe_iterator_valid(
     mut iter: *mut zend_object_iterator,
 ) -> zend_result {
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
@@ -5412,7 +5412,7 @@ unsafe extern "C" fn php_sxe_iterator_valid(
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
 }
-unsafe extern "C" fn php_sxe_iterator_current_data(
+unsafe fn php_sxe_iterator_current_data(
     mut iter: *mut zend_object_iterator,
 ) -> *mut zval {
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
@@ -5422,7 +5422,7 @@ unsafe extern "C" fn php_sxe_iterator_current_data(
     }
     return data;
 }
-unsafe extern "C" fn php_sxe_iterator_current_key(
+unsafe fn php_sxe_iterator_current_key(
     mut iter: *mut zend_object_iterator,
     mut key: *mut zval,
 ) {
@@ -5474,14 +5474,14 @@ pub unsafe fn php_sxe_move_forward_iterator(mut sxe: *mut php_sxe_object) {
         php_sxe_iterator_fetch(sxe, (*node).next as xmlNodePtr, 1 as ::core::ffi::c_int);
     }
 }
-unsafe extern "C" fn php_sxe_iterator_move_forward(mut iter: *mut zend_object_iterator) {
+unsafe fn php_sxe_iterator_move_forward(mut iter: *mut zend_object_iterator) {
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
     php_sxe_move_forward_iterator((*iterator).sxe);
 }
 pub unsafe fn php_sxe_rewind_iterator(mut sxe: *mut php_sxe_object) {
     php_sxe_reset_iterator(sxe);
 }
-unsafe extern "C" fn php_sxe_iterator_rewind(mut iter: *mut zend_object_iterator) {
+unsafe fn php_sxe_iterator_rewind(mut iter: *mut zend_object_iterator) {
     let mut sxe: *mut php_sxe_object = ::core::ptr::null_mut::<php_sxe_object>();
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
     sxe = (*iterator).sxe;

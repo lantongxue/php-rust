@@ -1179,7 +1179,7 @@ unsafe extern "C" fn default_scanner(mut s: *mut pdo_scanner_t) -> ::core::ffi::
         }
     };
 }
-unsafe extern "C" fn free_param_name(mut el: *mut zval) {
+unsafe fn free_param_name(mut el: *mut zval) {
     zend_string_release((*el).value.ptr as *mut zend_string);
 }
 #[no_mangle]
