@@ -695,14 +695,14 @@ pub static mut finfo_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
 #[inline]
-unsafe extern "C" fn php_finfo_fetch_object(
-    mut obj: *mut zend_object,
+extern "C" fn php_finfo_fetch_object(
+    obj: &mut zend_object,
 ) -> *mut finfo_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut finfo_object;
+    return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut finfo_object;
 }
 unsafe extern "C" fn finfo_objects_free(mut object: *mut zend_object) {
-    let mut intern: *mut finfo_object = php_finfo_fetch_object(object);
+    let mut intern: *mut finfo_object = php_finfo_fetch_object(&mut *(object));
     magic_close((*intern).magic as magic_t);
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
@@ -842,12 +842,10 @@ pub unsafe extern "C" fn zif_finfo_open(
             &raw mut zeh,
         );
         magic_close(
-            (*php_finfo_fetch_object((*object).value.obj as *mut zend_object)).magic
+            (*php_finfo_fetch_object(&mut *((*object).value.obj as *mut zend_object))).magic
                 as magic_t,
         );
-        let ref mut fresh2 = (*php_finfo_fetch_object(
-            (*object).value.obj as *mut zend_object,
-        ))
+        let ref mut fresh2 = (*php_finfo_fetch_object(&mut *((*object).value.obj as *mut zend_object)))
             .magic;
         *fresh2 = ::core::ptr::null_mut::<magic_set>();
     }
@@ -895,14 +893,12 @@ pub unsafe extern "C" fn zif_finfo_open(
                 magic_close(magic as magic_t);
             } else if php_zend_type_core::ptr_is_present(object.is_null()) {
                 zend_restore_error_handling(&raw mut zeh);
-                let mut obj: *mut finfo_object = php_finfo_fetch_object(
-                    (*object).value.obj as *mut zend_object,
-                );
+                let mut obj: *mut finfo_object = php_finfo_fetch_object(&mut *((*object).value.obj as *mut zend_object));
                 (*obj).magic = magic;
                 return;
             } else {
                 let mut zobj: *mut zend_object = finfo_objects_new(finfo_class_entry);
-                let mut obj_0: *mut finfo_object = php_finfo_fetch_object(zobj);
+                let mut obj_0: *mut finfo_object = php_finfo_fetch_object(&mut *(zobj));
                 (*obj_0).magic = magic;
                 let mut __z: *mut zval = return_value;
                 (*__z).value.obj = zobj as *mut zend_object;
@@ -965,7 +961,7 @@ pub unsafe extern "C" fn zif_finfo_set_flags(
     {
         return;
     }
-    if (*php_finfo_fetch_object((*self_0).value.obj as *mut zend_object)).magic.is_null()
+    if (*php_finfo_fetch_object(&mut *((*self_0).value.obj as *mut zend_object))).magic.is_null()
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -974,7 +970,7 @@ pub unsafe extern "C" fn zif_finfo_set_flags(
         return;
     }
     magic_setflags(
-        (*php_finfo_fetch_object((*self_0).value.obj as *mut zend_object)).magic
+        (*php_finfo_fetch_object(&mut *((*self_0).value.obj as *mut zend_object))).magic
             as magic_t,
         options as ::core::ffi::c_int,
     );
@@ -1076,7 +1072,7 @@ pub unsafe extern "C" fn zif_finfo_file(
     {
         return;
     }
-    if (*php_finfo_fetch_object((*self_0).value.obj as *mut zend_object)).magic.is_null()
+    if (*php_finfo_fetch_object(&mut *((*self_0).value.obj as *mut zend_object))).magic.is_null()
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1084,9 +1080,7 @@ pub unsafe extern "C" fn zif_finfo_file(
         );
         return;
     }
-    let mut magic: *mut magic_set = (*php_finfo_fetch_object(
-        (*self_0).value.obj as *mut zend_object,
-    ))
+    let mut magic: *mut magic_set = (*php_finfo_fetch_object(&mut *((*self_0).value.obj as *mut zend_object)))
         .magic;
     if (php_zend_type_core::value_is_zero((*path).len)) {
         zend_argument_must_not_be_empty_error(
@@ -1191,7 +1185,7 @@ pub unsafe extern "C" fn zif_finfo_buffer(
             return;
         }
     }
-    if (*php_finfo_fetch_object((*self_0).value.obj as *mut zend_object)).magic.is_null()
+    if (*php_finfo_fetch_object(&mut *((*self_0).value.obj as *mut zend_object))).magic.is_null()
     {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -1199,9 +1193,7 @@ pub unsafe extern "C" fn zif_finfo_buffer(
         );
         return;
     }
-    let mut magic: *mut magic_set = (*php_finfo_fetch_object(
-        (*self_0).value.obj as *mut zend_object,
-    ))
+    let mut magic: *mut magic_set = (*php_finfo_fetch_object(&mut *((*self_0).value.obj as *mut zend_object)))
         .magic;
     let mut old_options: ::core::ffi::c_int = magic_getflags(magic as magic_t);
     if php_zend_type_core::value_is_nonzero(options) {

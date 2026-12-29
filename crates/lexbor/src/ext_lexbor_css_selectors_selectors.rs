@@ -351,14 +351,14 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
-    mut tkz: *mut lxb_css_syntax_tokenizer_t,
-    mut data: *const lxb_char_t,
+extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
+    tkz: &mut lxb_css_syntax_tokenizer_t,
+    data: &lxb_char_t,
     mut size: size_t,
 ) {
-    (*tkz).in_begin = data;
-    (*tkz).in_p = data;
-    (*tkz).in_end = data.offset(size as isize);
+    (*tkz).in_begin = (data as *const lxb_char_t);
+    (*tkz).in_p = (data as *const lxb_char_t);
+    (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
 #[inline]
 unsafe extern "C" fn lxb_css_parser_buffer_set(
@@ -366,7 +366,7 @@ unsafe extern "C" fn lxb_css_parser_buffer_set(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
-    lxb_css_syntax_tokenizer_buffer_set((*parser).tkz, data, length);
+    lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
 }
 static mut lxb_css_selectors_complex_list_cb: lxb_css_syntax_cb_components_t = {
     lxb_css_syntax_cb_components {

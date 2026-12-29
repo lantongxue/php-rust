@@ -1246,16 +1246,16 @@ unsafe extern "C" fn handle_base64_end(
 ) -> *mut uint32_t {
     if abrupt as ::core::ffi::c_int != 0 || php_zend_type_core::value_is_nonzero(*surrogate1 as ::core::ffi::c_int) {
         let fresh31 = out;
-        out = out.offset(1);
+        out = out.wrapping_offset(1);
         *fresh31 = MBFL_BAD_INPUT as uint32_t;
         *surrogate1 = 0 as uint16_t;
     }
     if n as ::core::ffi::c_int == ILLEGAL {
         let fresh32 = out;
-        out = out.offset(1);
+        out = out.wrapping_offset(1);
         *fresh32 = MBFL_BAD_INPUT as uint32_t;
     } else if n as ::core::ffi::c_int == DIRECT || n as ::core::ffi::c_int == ASCII {
-        *p = (*p).offset(-1);
+        *p = (*p).wrapping_offset(-1);
     }
     *base64 = php_zend_type_core::value_is_nonzero(false_0);
     return out;
@@ -1282,49 +1282,21 @@ unsafe extern "C" fn mb_utf7_to_wchar(
             p = p.offset(1);
             let mut n1: ::core::ffi::c_uchar = decode_base64(*fresh12);
             if is_base64_end(n1) {
-                out = handle_base64_end(
-                    n1,
-                    &raw mut p,
-                    out,
-                    &raw mut base64,
-                    php_zend_type_core::value_is_nonzero(false_0),
-                    &raw mut surrogate1,
-                );
+                out = handle_base64_end(n1, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(false_0), &raw mut surrogate1);
             } else if p == e {
-                out = handle_base64_end(
-                    n1,
-                    &raw mut p,
-                    out,
-                    &raw mut base64,
-                    php_zend_type_core::value_is_nonzero(true_0),
-                    &raw mut surrogate1,
-                );
+                out = handle_base64_end(n1, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
             } else {
                 let fresh13 = p;
                 p = p.offset(1);
                 let mut n2: ::core::ffi::c_uchar = decode_base64(*fresh13);
                 if is_base64_end(n2) as ::core::ffi::c_int != 0 || p == e {
-                    out = handle_base64_end(
-                        n2,
-                        &raw mut p,
-                        out,
-                        &raw mut base64,
-                        php_zend_type_core::value_is_nonzero(true_0),
-                        &raw mut surrogate1,
-                    );
+                    out = handle_base64_end(n2, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
                 } else {
                     let fresh14 = p;
                     p = p.offset(1);
                     let mut n3: ::core::ffi::c_uchar = decode_base64(*fresh14);
                     if is_base64_end(n3) {
-                        out = handle_base64_end(
-                            n3,
-                            &raw mut p,
-                            out,
-                            &raw mut base64,
-                            php_zend_type_core::value_is_nonzero(true_0),
-                            &raw mut surrogate1,
-                        );
+                        out = handle_base64_end(n3, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
                     } else {
                         out = handle_utf16_cp(
                             ((n1 as ::core::ffi::c_int) << 10 as ::core::ffi::c_int
@@ -1350,49 +1322,21 @@ unsafe extern "C" fn mb_utf7_to_wchar(
                             p = p.offset(1);
                             let mut n4: ::core::ffi::c_uchar = decode_base64(*fresh16);
                             if is_base64_end(n4) {
-                                out = handle_base64_end(
-                                    n4,
-                                    &raw mut p,
-                                    out,
-                                    &raw mut base64,
-                                    n3 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int != 0,
-                                    &raw mut surrogate1,
-                                );
+                                out = handle_base64_end(n4, &raw mut p, out, &raw mut base64, n3 as ::core::ffi::c_int & 0x3 as ::core::ffi::c_int != 0, &raw mut surrogate1);
                             } else if p == e {
-                                out = handle_base64_end(
-                                    n4,
-                                    &raw mut p,
-                                    out,
-                                    &raw mut base64,
-                                    php_zend_type_core::value_is_nonzero(true_0),
-                                    &raw mut surrogate1,
-                                );
+                                out = handle_base64_end(n4, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
                             } else {
                                 let fresh17 = p;
                                 p = p.offset(1);
                                 let mut n5: ::core::ffi::c_uchar = decode_base64(*fresh17);
                                 if is_base64_end(n5) as ::core::ffi::c_int != 0 || p == e {
-                                    out = handle_base64_end(
-                                        n5,
-                                        &raw mut p,
-                                        out,
-                                        &raw mut base64,
-                                        php_zend_type_core::value_is_nonzero(true_0),
-                                        &raw mut surrogate1,
-                                    );
+                                    out = handle_base64_end(n5, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
                                 } else {
                                     let fresh18 = p;
                                     p = p.offset(1);
                                     let mut n6: ::core::ffi::c_uchar = decode_base64(*fresh18);
                                     if is_base64_end(n6) {
-                                        out = handle_base64_end(
-                                            n6,
-                                            &raw mut p,
-                                            out,
-                                            &raw mut base64,
-                                            php_zend_type_core::value_is_nonzero(true_0),
-                                            &raw mut surrogate1,
-                                        );
+                                        out = handle_base64_end(n6, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
                                     } else {
                                         out = handle_utf16_cp(
                                             ((n3 as ::core::ffi::c_int) << 14 as ::core::ffi::c_int
@@ -1424,39 +1368,18 @@ unsafe extern "C" fn mb_utf7_to_wchar(
                                             let mut n7: ::core::ffi::c_uchar =
                                                 decode_base64(*fresh20);
                                             if is_base64_end(n7) {
-                                                out = handle_base64_end(
-                                                    n7,
-                                                    &raw mut p,
-                                                    out,
-                                                    &raw mut base64,
-                                                    n6 as ::core::ffi::c_int
+                                                out = handle_base64_end(n7, &raw mut p, out, &raw mut base64, n6 as ::core::ffi::c_int
                                                         & 0xf as ::core::ffi::c_int
-                                                        != 0,
-                                                    &raw mut surrogate1,
-                                                );
+                                                        != 0, &raw mut surrogate1);
                                             } else if p == e {
-                                                out = handle_base64_end(
-                                                    n7,
-                                                    &raw mut p,
-                                                    out,
-                                                    &raw mut base64,
-                                                    php_zend_type_core::value_is_nonzero(true_0),
-                                                    &raw mut surrogate1,
-                                                );
+                                                out = handle_base64_end(n7, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
                                             } else {
                                                 let fresh21 = p;
                                                 p = p.offset(1);
                                                 let mut n8: ::core::ffi::c_uchar =
                                                     decode_base64(*fresh21);
                                                 if is_base64_end(n8) {
-                                                    out = handle_base64_end(
-                                                        n8,
-                                                        &raw mut p,
-                                                        out,
-                                                        &raw mut base64,
-                                                        php_zend_type_core::value_is_nonzero(true_0),
-                                                        &raw mut surrogate1,
-                                                    );
+                                                    out = handle_base64_end(n8, &raw mut p, out, &raw mut base64, php_zend_type_core::value_is_nonzero(true_0), &raw mut surrogate1);
                                                 } else {
                                                     out = handle_utf16_cp(
                                                         ((n6 as ::core::ffi::c_int)

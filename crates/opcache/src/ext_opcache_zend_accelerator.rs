@@ -3926,7 +3926,7 @@ unsafe extern "C" fn file_cache_compile_file(
         ::core::ptr::null_mut::<zend_persistent_script>();
     let mut op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut from_memory: bool = false;
-    if php_is_stream_path(&raw mut (*(*file_handle).filename).val as *mut ::core::ffi::c_char)
+    if php_is_stream_path(&raw const (*(*file_handle).filename).val as *mut ::core::ffi::c_char)
         as ::core::ffi::c_int
         != 0
         && !is_cacheable_stream_path((*file_handle).filename)
@@ -4364,9 +4364,7 @@ pub unsafe extern "C" fn persistent_compile_file(
             }
             persistent_script = zend_accel_hash_find(&raw mut (*accel_shared_globals).hash, key)
                 as *mut zend_persistent_script;
-        } else if (php_is_stream_path(
-            &raw mut (*(*file_handle).filename).val as *mut ::core::ffi::c_char,
-        ) as ::core::ffi::c_int
+        } else if (php_is_stream_path(&raw const (*(*file_handle).filename).val as *mut ::core::ffi::c_char) as ::core::ffi::c_int
             != 0
             && !is_cacheable_stream_path((*file_handle).filename))
         {
@@ -6340,8 +6338,8 @@ unsafe extern "C" fn preload_restart() {
 unsafe extern "C" fn preload_try_strip_filename(mut filename: *mut zend_string) -> size_t {
     if (*filename).len > ::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize
         && *(&raw mut (*filename).val as *mut ::core::ffi::c_char)
-            .offset((*filename).len as isize)
-            .offset(-(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize as isize))
+            .wrapping_offset((*filename).len as isize)
+            .wrapping_offset(-(::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize as isize))
             as ::core::ffi::c_int
             == ':' as i32
     {
@@ -6353,7 +6351,7 @@ unsafe extern "C" fn preload_try_strip_filename(mut filename: *mut zend_string) 
             .wrapping_sub(1 as size_t);
         while php_zend_type_core::value_is_nonzero(cfilenamelen) && {
             cfilenamelen = cfilenamelen.wrapping_sub(1);
-            *cfilename.offset(cfilenamelen as isize) as ::core::ffi::c_int != '(' as i32
+            *cfilename.wrapping_offset(cfilenamelen as isize) as ::core::ffi::c_int != '(' as i32
         } {}
         return cfilenamelen;
     }
@@ -7498,7 +7496,7 @@ unsafe extern "C" fn preload_link() {
     }
 }
 unsafe extern "C" fn preload_resolve_path(mut filename: *mut zend_string) -> *mut zend_string {
-    if php_is_stream_path(&raw mut (*filename).val as *mut ::core::ffi::c_char) {
+    if php_is_stream_path(&raw const (*filename).val as *mut ::core::ffi::c_char) {
         return ::core::ptr::null_mut::<zend_string>();
     }
     return zend_resolve_path.expect("non-null function pointer")(filename);
@@ -9634,12 +9632,12 @@ unsafe extern "C" fn php_is_stream_path(mut filename: *const ::core::ffi::c_char
         || *p as ::core::ffi::c_int == '-' as i32
         || *p as ::core::ffi::c_int == '.' as i32
     {
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
     }
     return p != filename
-        && *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == ':' as i32
-        && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
-        && *p.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32;
+        && *p.wrapping_offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == ':' as i32
+        && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32
+        && *p.wrapping_offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int == '/' as i32;
 }
 pub const F_GETLK64: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const F_SETLK64: ::core::ffi::c_int = 6 as ::core::ffi::c_int;

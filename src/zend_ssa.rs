@@ -434,8 +434,8 @@ unsafe extern "C" fn dominates(
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
 ) -> bool {
-    while (*blocks.offset(b as isize)).level > (*blocks.offset(a as isize)).level {
-        b = (*blocks.offset(b as isize)).idom;
+    while (*blocks.wrapping_offset(b as isize)).level > (*blocks.wrapping_offset(a as isize)).level {
+        b = (*blocks.wrapping_offset(b as isize)).idom;
     }
     return a == b;
 }
@@ -6770,7 +6770,7 @@ unsafe extern "C" fn zend_worklist_stack_push(
 ) {
     let fresh10 = (*stack).len;
     (*stack).len = (*stack).len + 1;
-    *(*stack).buf.offset(fresh10 as isize) = i;
+    *(*stack).buf.wrapping_offset(fresh10 as isize) = i;
 }
 use crate::zend_cfg::zend_worklist_stack_pop as zend_worklist_stack_pop;
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;

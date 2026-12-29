@@ -1774,11 +1774,11 @@ static mut soap_sdl_object_handlers: zend_object_handlers = _zend_object_handler
 pub static mut soap_lang_en: *mut zend_string = ::core::ptr::null::<zend_string>()
     as *mut zend_string;
 #[inline]
-unsafe extern "C" fn soap_server_object_fetch(
-    mut obj: *mut zend_object,
+extern "C" fn soap_server_object_fetch(
+    obj: &mut zend_object,
 ) -> *mut soap_server_object {
-    return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_server_object;
+    return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_server_object;
 }
 unsafe extern "C" fn soap_server_object_create(
     mut ce: *mut zend_class_entry,
@@ -1792,7 +1792,7 @@ unsafe extern "C" fn soap_server_object_create(
     return &raw mut (*obj).std;
 }
 unsafe extern "C" fn soap_server_object_free(mut obj: *mut zend_object) {
-    let mut server_obj: *mut soap_server_object = soap_server_object_fetch(obj);
+    let mut server_obj: *mut soap_server_object = soap_server_object_fetch(&mut *(obj));
     if php_zend_type_core::ptr_is_present((*server_obj).service.is_null()) {
         delete_service((*server_obj).service);
     }
@@ -4551,9 +4551,7 @@ pub unsafe extern "C" fn zim_SoapServer___construct(
     if php_zend_type_core::ptr_is_present(typemap_ht.is_null()) {
         (*service).typemap = soap_create_typemap((*service).sdl, typemap_ht);
     }
-    let mut server_obj: *mut soap_server_object = soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut server_obj: *mut soap_server_object = soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object));
     (*server_obj).service = service;
     soap_globals.use_soap_error_handler = ::core::ptr::read_volatile(_old_handler_ptr);
     soap_globals.error_code = ::core::ptr::read_volatile(_old_error_code_ptr);
@@ -4575,9 +4573,7 @@ pub unsafe extern "C" fn zim_SoapServer_setPersistence(
     {
         return;
     }
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -4641,9 +4637,7 @@ pub unsafe extern "C" fn zim_SoapServer_setClass(
     {
         return;
     }
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -4695,9 +4689,7 @@ pub unsafe extern "C" fn zim_SoapServer_setObject(
     {
         return;
     }
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -4733,9 +4725,7 @@ pub unsafe extern "C" fn zim_SoapServer_getFunctions(
     {
         return;
     }
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -4848,9 +4838,7 @@ pub unsafe extern "C" fn zim_SoapServer_addFunction(
     {
         return;
     }
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -5173,9 +5161,7 @@ pub unsafe extern "C" fn zim_SoapServer_handle(
     soap_globals.error_code = b"Server\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
     soap_globals.error_object.value.obj = (*execute_data).This.value.obj;
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -6380,9 +6366,7 @@ pub unsafe extern "C" fn zim_SoapServer_fault(
     soap_globals.error_code = b"Server\0" as *const u8 as *const ::core::ffi::c_char
         as *mut ::core::ffi::c_char;
     soap_globals.error_object.value.obj = (*execute_data).This.value.obj;
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -6417,9 +6401,7 @@ pub unsafe extern "C" fn zim_SoapServer_addSoapHeader(
     {
         return;
     }
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -6535,9 +6517,7 @@ pub unsafe extern "C" fn zim_SoapServer___getLastResponse(
         zend_wrong_parameters_none_error();
         return;
     }
-    service = (*soap_server_object_fetch(
-        (*execute_data).This.value.obj as *mut zend_object,
-    ))
+    service = (*soap_server_object_fetch(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .service;
     if php_zend_type_core::ptr_is_absent(service.is_null()) {
         zend_throw_error(
@@ -6824,9 +6804,7 @@ unsafe fn soap_real_error_handler(
                     soap_server_class_entry,
                 ) as ::core::ffi::c_int != 0
                 && {
-                    service = (*soap_server_object_fetch(
-                        (*error_object).value.obj as *mut zend_object,
-                    ))
+                    service = (*soap_server_object_fetch(&mut *((*error_object).value.obj as *mut zend_object)))
                         .service;
                     php_zend_type_core::ptr_is_present(service.is_null())
                 } && php_zend_type_core::value_is_zero((*service).send_errors)

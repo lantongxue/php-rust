@@ -509,7 +509,7 @@ unsafe extern "C" fn lxb_css_parser_failed_set_by_id(
     mut idx: ::core::ffi::c_int,
     mut is: bool,
 ) {
-    let mut rules: *mut lxb_css_syntax_rule_t = (*parser).rules.offset(idx as isize);
+    let mut rules: *mut lxb_css_syntax_rule_t = (*parser).rules.wrapping_offset(idx as isize);
     if rules > (*parser).rules_begin && rules < (*parser).rules_end {
         (*rules).failed = is;
     }
@@ -539,11 +539,11 @@ unsafe extern "C" fn lxb_css_parser_rule_deep(
     return (*(*parser).rules).deep;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_pop(
-    mut parser: *mut lxb_css_parser_t,
+extern "C" fn lxb_css_parser_states_pop(
+    parser: &mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
     let fresh0 = (*parser).states;
-    (*parser).states = (*parser).states.offset(-1);
+    (*parser).states = (*parser).states.wrapping_offset(-1);
     return fresh0;
 }
 #[inline]
@@ -552,7 +552,7 @@ unsafe extern "C" fn lxb_css_parser_states_to_root(
 ) -> *mut lxb_css_parser_state_t {
     let mut entry: *mut lxb_css_parser_state_t = (*parser).states;
     while !(*entry).root {
-        entry = entry.offset(-1);
+        entry = entry.wrapping_offset(-1);
     }
     (*parser).states = entry;
     return entry;
@@ -574,7 +574,7 @@ fn lxb_css_parser_states_current(parser: &lxb_css_parser_t) -> *mut lxb_css_pars
 static lxb_css_selectors_module_name: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"Selectors\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
 unsafe fn lxb_css_selectors_done(mut parser: *mut lxb_css_parser_t) -> bool {
-    lxb_css_parser_states_pop(parser);
+    lxb_css_parser_states_pop(&mut *(parser));
     return lxb_css_parser_states_set_back(parser);
 }
 #[inline]
@@ -3387,7 +3387,7 @@ unsafe fn lxb_css_selectors_state_list_end(
                     );
                 }
             }
-            lxb_css_parser_states_pop(parser);
+            lxb_css_parser_states_pop(&mut *(parser));
             return lxb_css_parser_success(parser);
         }
         return lxb_css_selectors_done(parser);
@@ -3438,7 +3438,7 @@ unsafe extern "C" fn lxb_css_selectors_state_end(
                 );
             }
         }
-        lxb_css_parser_states_pop(parser);
+        lxb_css_parser_states_pop(&mut *(parser));
         return lxb_css_parser_success(parser);
     }
     return lxb_css_selectors_done(parser);

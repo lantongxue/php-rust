@@ -1334,7 +1334,7 @@ unsafe extern "C" fn zend_check_arg_send_type(
         }
         arg_num = (*zf).common.num_args;
     }
-    return ((*(*zf).common.arg_info.offset(arg_num as isize))
+    return ((*(*zf).common.arg_info.wrapping_offset(arg_num as isize))
         .type_0
         .type_mask
         >> 25 as ::core::ffi::c_int
@@ -15854,11 +15854,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                             )
                             .wrapping_add(1 as uint32_t);
                         }
-                        if zend_check_arg_send_type(
-                            (*(*execute_data).call).func,
-                            tmp_arg_num,
-                            ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                        ) {
+                        if zend_check_arg_send_type((*(*execute_data).call).func, tmp_arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                             separate = crate::zend_type_core::c_bool_is_true(1);
                             break;
                         } else {
@@ -15968,11 +15964,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                         (*(*execute_data).call).This.u2.num_args =
                             (*(*execute_data).call).This.u2.num_args.wrapping_add(1);
                     }
-                    if zend_check_arg_send_type(
-                        (*(*execute_data).call).func,
-                        arg_num,
-                        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                    ) {
+                    if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                         if crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int) {
                             zval_addref_p(arg as *mut zval);
                             let mut __z_2: *mut zval = top;
@@ -16447,11 +16439,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                             {
                                 zval_addref_p(_pz_0 as *mut zval);
                             }
-                            if zend_check_arg_send_type(
-                                (*(*execute_data).call).func,
-                                arg_num,
-                                ZEND_SEND_BY_REF as uint32_t,
-                            ) {
+                            if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
                                 let mut _ref_1: *mut zend_reference = (if false {
                                     if ::core::mem::size_of::<zend_reference>() as usize
                                         <= 8 as usize
@@ -16669,11 +16657,7 @@ unsafe extern "C" fn ZEND_SEND_UNPACK_SPEC_HANDLER(
                         }
                         (*(*execute_data).call).This.u2.num_args =
                             (*(*execute_data).call).This.u2.num_args.wrapping_add(1);
-                        if zend_check_arg_send_type(
-                            (*(*execute_data).call).func,
-                            arg_num,
-                            ZEND_SEND_BY_REF as uint32_t,
-                        ) {
+                        if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
                             let mut _ref_2: *mut zend_reference = (if false {
                                 if ::core::mem::size_of::<zend_reference>() as usize <= 8 as usize {
                                     _emalloc_8()
@@ -17038,21 +17022,13 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                         if arg_num.wrapping_sub(1 as uint32_t) as zend_long >= len {
                             break;
                         }
-                        if zend_check_arg_send_type(
-                            (*(*execute_data).call).func,
-                            arg_num,
-                            ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                        ) {
+                        if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                             if !(crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int))
                                 as ::core::ffi::c_int
                                 as ::core::ffi::c_long
                                 != 0
                             {
-                                if !zend_check_arg_send_type(
-                                    (*(*execute_data).call).func,
-                                    arg_num,
-                                    ZEND_SEND_PREFER_REF as uint32_t,
-                                ) {
+                                if !zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_PREFER_REF as uint32_t) {
                                     zend_param_must_be_ref((*(*execute_data).call).func, arg_num);
                                     must_wrap = crate::zend_type_core::c_bool_is_true(1);
                                 }
@@ -17326,18 +17302,10 @@ unsafe extern "C" fn ZEND_SEND_ARRAY_SPEC_HANDLER(
                     return opline;
                 }
                 let mut must_wrap_0: bool = crate::zend_type_core::c_bool_is_true(0);
-                if zend_check_arg_send_type(
-                    (*(*execute_data).call).func,
-                    arg_num,
-                    ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-                ) {
+                if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
                     if !(crate::zend_type_core::zval_type_is_reference(zval_get_type(arg) as ::core::ffi::c_int))
                     {
-                        if !zend_check_arg_send_type(
-                            (*(*execute_data).call).func,
-                            arg_num,
-                            ZEND_SEND_PREFER_REF as uint32_t,
-                        ) {
+                        if !zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_PREFER_REF as uint32_t) {
                             zend_param_must_be_ref((*(*execute_data).call).func, arg_num);
                             must_wrap_0 = crate::zend_type_core::c_bool_is_true(1);
                         }
@@ -23215,11 +23183,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CONST_HANDLER(
         as *mut zval;
     param = ((*execute_data).call as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        (*opline).op2.num,
-        1 as uint32_t,
-    )
+    if zend_check_arg_send_type((*(*execute_data).call).func, (*opline).op2.num, 1 as uint32_t)
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
@@ -29703,11 +29667,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_CONST_HANDLER(
         } else {
             current_block_13 = 8236137900636309791;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
         current_block_13 = 10599921512955367680;
     } else {
         current_block_13 = 8236137900636309791;
@@ -38402,11 +38362,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_HANDLER(
         } else {
             current_block_13 = 8236137900636309791;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
         current_block_13 = 10599921512955367680;
     } else {
         current_block_13 = 8236137900636309791;
@@ -38479,11 +38435,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_CONST_UNUSED_QUICK_HANDLER(
         } else {
             current_block_13 = 8236137900636309791;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
         current_block_13 = 10599921512955367680;
     } else {
         current_block_13 = 8236137900636309791;
@@ -60809,11 +60761,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
     arg = _get_zval_ptr_tmp((*opline).op1.var, &mut *(execute_data));
     param = ((*execute_data).call as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        (*opline).op2.num,
-        1 as uint32_t,
-    )
+    if zend_check_arg_send_type((*(*execute_data).call).func, (*opline).op2.num, 1 as uint32_t)
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
@@ -62754,11 +62702,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_CONST_HANDLER(
         } else {
             current_block_14 = 9606288038608642794;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
         current_block_14 = 12599329904712511516;
     } else {
         current_block_14 = 9606288038608642794;
@@ -65639,11 +65583,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_HANDLER(
         } else {
             current_block_14 = 9606288038608642794;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
         current_block_14 = 12599329904712511516;
     } else {
         current_block_14 = 9606288038608642794;
@@ -65720,11 +65660,7 @@ unsafe extern "C" fn ZEND_SEND_VAL_EX_SPEC_TMP_UNUSED_QUICK_HANDLER(
         } else {
             current_block_14 = 9606288038608642794;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t) {
         current_block_14 = 12599329904712511516;
     } else {
         current_block_14 = 9606288038608642794;
@@ -68822,11 +68758,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_VAR_HANDLER(
     arg = _get_zval_ptr_var_deref((*opline).op1.var, execute_data);
     param = ((*execute_data).call as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        (*opline).op2.num,
-        1 as uint32_t,
-    )
+    if zend_check_arg_send_type((*(*execute_data).call).func, (*opline).op2.num, 1 as uint32_t)
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
@@ -77789,11 +77721,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_CONST_HANDLER(
             }
             current_block = 2480299350034459858;
         }
-    } else if !zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if !zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block = 5204828064651622140;
     } else {
         varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
@@ -78215,11 +78143,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_CONST_HANDLER(
         } else {
             current_block_42 = 6450597802325118133;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block_42 = 1819913026603052018;
     } else {
         current_block_42 = 6450597802325118133;
@@ -91225,11 +91149,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_HANDLER(
             }
             current_block = 2480299350034459858;
         }
-    } else if !zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if !zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block = 1681704852465736593;
     } else {
         varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
@@ -91539,11 +91459,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_NO_REF_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
             }
             current_block = 2480299350034459858;
         }
-    } else if !zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if !zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block = 16767770720704289782;
     } else {
         varptr = _get_zval_ptr_var((*opline).op1.var, &mut *(execute_data));
@@ -91965,11 +91881,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_HANDLER(
         } else {
             current_block_42 = 6450597802325118133;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block_42 = 17493455328422084634;
     } else {
         current_block_42 = 6450597802325118133;
@@ -92263,11 +92175,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_VAR_UNUSED_QUICK_HANDLER(
         } else {
             current_block_42 = 6450597802325118133;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block_42 = 8390958242584348475;
     } else {
         current_block_42 = 6450597802325118133;
@@ -106812,11 +106720,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_CONST_HANDLER(
                 & !((1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int))
                 as uint32_t;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         (*(*execute_data).call).This.u1.type_info =
             ((*(*execute_data).call).This.u1.type_info as ::core::ffi::c_uint
                 | (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int) as uint32_t;
@@ -114316,11 +114220,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_HANDLER(
                 & !((1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int))
                 as uint32_t;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         (*(*execute_data).call).This.u1.type_info =
             ((*(*execute_data).call).This.u1.type_info as ::core::ffi::c_uint
                 | (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int) as uint32_t;
@@ -114380,11 +114280,7 @@ unsafe extern "C" fn ZEND_CHECK_FUNC_ARG_SPEC_UNUSED_UNUSED_QUICK_HANDLER(
                 & !((1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int))
                 as uint32_t;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         (*(*execute_data).call).This.u1.type_info =
             ((*(*execute_data).call).This.u1.type_info as ::core::ffi::c_uint
                 | (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int) as uint32_t;
@@ -122513,11 +122409,7 @@ unsafe extern "C" fn ZEND_SEND_USER_SPEC_CV_HANDLER(
     arg = _get_zval_ptr_cv_deref_BP_VAR_R((*opline).op1.var, execute_data);
     param = ((*execute_data).call as *mut ::core::ffi::c_char)
         .offset((*opline).result.var as ::core::ffi::c_int as isize) as *mut zval;
-    if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        (*opline).op2.num,
-        1 as uint32_t,
-    )
+    if zend_check_arg_send_type((*(*execute_data).call).func, (*opline).op2.num, 1 as uint32_t)
     {
         zend_param_must_be_ref((*(*execute_data).call).func, (*opline).op2.num);
         let mut _pz: *mut zval = arg;
@@ -134137,11 +134029,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_CONST_HANDLER(
         } else {
             current_block_40 = 14072441030219150333;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block_40 = 8531505131568343992;
     } else {
         current_block_40 = 14072441030219150333;
@@ -149983,11 +149871,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_HANDLER(
         } else {
             current_block_40 = 14072441030219150333;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block_40 = 11491780106669761389;
     } else {
         current_block_40 = 14072441030219150333;
@@ -150272,11 +150156,7 @@ unsafe extern "C" fn ZEND_SEND_VAR_EX_SPEC_CV_UNUSED_QUICK_HANDLER(
         } else {
             current_block_40 = 14072441030219150333;
         }
-    } else if zend_check_arg_send_type(
-        (*(*execute_data).call).func,
-        arg_num,
-        ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t,
-    ) {
+    } else if zend_check_arg_send_type((*(*execute_data).call).func, arg_num, ZEND_SEND_BY_REF as uint32_t | ZEND_SEND_PREFER_REF as uint32_t) {
         current_block_40 = 17313425455902409767;
     } else {
         current_block_40 = 14072441030219150333;

@@ -3493,7 +3493,7 @@ unsafe extern "C" fn in_hitlist(
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < jmp_hitlist_count {
-        if *jmp_hitlist.offset(i as isize) == target {
+        if *jmp_hitlist.wrapping_offset(i as isize) == target {
             return true;
         }
         i += 1;

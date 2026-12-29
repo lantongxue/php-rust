@@ -1053,10 +1053,10 @@ pub static mut spl_ce_SplFileObject: *mut zend_class_entry =
 pub static mut spl_ce_SplTempFileObject: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 #[inline]
-unsafe extern "C" fn spl_filesystem_from_obj(
-    mut obj: *mut zend_object,
+extern "C" fn spl_filesystem_from_obj(
+    obj: &mut zend_object,
 ) -> *mut spl_filesystem_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(4224 as ::core::ffi::c_ulong as isize))
+    return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(4224 as ::core::ffi::c_ulong as isize))
         as *mut spl_filesystem_object;
 }
 #[inline]
@@ -1092,7 +1092,7 @@ unsafe fn spl_filesystem_file_free_line(mut intern: *mut spl_filesystem_object) 
     }
 }
 unsafe extern "C" fn spl_filesystem_object_destroy_object(mut object: *mut zend_object) {
-    let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(object);
+    let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(&mut *(object));
     zend_objects_destroy_object(object);
     match (*intern).type_0 as ::core::ffi::c_uint {
         1 => {
@@ -1116,7 +1116,7 @@ unsafe extern "C" fn spl_filesystem_object_destroy_object(mut object: *mut zend_
     };
 }
 unsafe extern "C" fn spl_filesystem_object_free_storage(mut object: *mut zend_object) {
-    let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(object);
+    let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(&mut *(object));
     if php_zend_type_core::ptr_is_present((*intern).oth_handler.is_null()) && (*(*intern).oth_handler).dtor.is_some() {
         (*(*intern).oth_handler)
             .dtor
@@ -1594,9 +1594,9 @@ unsafe extern "C" fn spl_filesystem_object_clone(
     let mut new_object: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
     let mut intern: *mut spl_filesystem_object = ::core::ptr::null_mut::<spl_filesystem_object>();
     let mut source: *mut spl_filesystem_object = ::core::ptr::null_mut::<spl_filesystem_object>();
-    source = spl_filesystem_from_obj(old_object);
+    source = spl_filesystem_from_obj(&mut *(old_object));
     new_object = spl_filesystem_object_new((*old_object).ce as *mut zend_class_entry);
-    intern = spl_filesystem_from_obj(new_object);
+    intern = spl_filesystem_from_obj(&mut *(new_object));
     (*intern).flags = (*source).flags;
     match (*source).type_0 as ::core::ffi::c_uint {
         0 => {
@@ -1714,7 +1714,7 @@ unsafe fn spl_filesystem_object_create_info(
         u1: C2RustUnnamed_0 { type_info: 0 },
         u2: C2RustUnnamed { next: 0 },
     };
-    intern = spl_filesystem_from_obj(spl_filesystem_object_new(ce));
+    intern = spl_filesystem_from_obj(&mut *(spl_filesystem_object_new(ce)));
     let mut __z: *mut zval = return_value;
     (*__z).value.obj = &raw mut (*intern).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -1785,7 +1785,7 @@ unsafe fn spl_filesystem_object_create_type(
             } else {
                 (*source).info_class
             };
-            intern = spl_filesystem_from_obj(spl_filesystem_object_new(ce));
+            intern = spl_filesystem_from_obj(&mut *(spl_filesystem_object_new(ce)));
             let mut __z: *mut zval = return_value;
             (*__z).value.obj = &raw mut (*intern).std as *mut zend_object;
             (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -1838,7 +1838,7 @@ unsafe fn spl_filesystem_object_create_type(
             {
                 return ::core::ptr::null_mut::<spl_filesystem_object>();
             }
-            intern = spl_filesystem_from_obj(spl_filesystem_object_new(ce));
+            intern = spl_filesystem_from_obj(&mut *(spl_filesystem_object_new(ce)));
             let mut __z_1: *mut zval = return_value;
             (*__z_1).value.obj = &raw mut (*intern).std as *mut zend_object;
             (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -1933,7 +1933,7 @@ unsafe fn spl_filesystem_object_get_pathname(
 unsafe fn spl_filesystem_object_get_debug_info(
     mut object: *mut zend_object,
 ) -> *mut HashTable {
-    let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(object);
+    let mut intern: *mut spl_filesystem_object = spl_filesystem_from_obj(&mut *(object));
     let mut tmp: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2111,7 +2111,7 @@ unsafe extern "C" fn spl_filesystem_object_get_method_check(
     mut method: *mut zend_string,
     mut key: *const zval,
 ) -> *mut zend_function {
-    let mut fsobj: *mut spl_filesystem_object = spl_filesystem_from_obj(*object);
+    let mut fsobj: *mut spl_filesystem_object = spl_filesystem_from_obj(&mut *(*object));
     if php_zend_type_core::ptr_is_absent((*fsobj).u.dir.dirp.is_null()) && php_zend_type_core::ptr_is_absent((*fsobj).orig_path.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2165,7 +2165,7 @@ unsafe fn spl_filesystem_object_construct(
         zend_argument_must_not_be_empty_error(1 as uint32_t);
         return;
     }
-    intern = spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+    intern = spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_present((*intern).path.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -2215,7 +2215,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2245,7 +2245,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_key(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2286,7 +2286,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_current(
     {
         return;
     }
-    if (*spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object))
+    if (*spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object)))
         .u
         .dir
         .dirp
@@ -2310,7 +2310,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut skip_dots: bool = if (*intern).flags & 0x1000 as zend_long != 0 {
         1 as ::core::ffi::c_int
     } else {
@@ -2358,7 +2358,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_seek(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut retval: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -2425,7 +2425,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_valid(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2460,7 +2460,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPath(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2500,7 +2500,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFilename(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2554,7 +2554,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getFilename(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2588,7 +2588,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut flen: size_t = 0;
@@ -2670,7 +2670,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getExtension(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut p: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut idx: size_t = 0;
     let mut fname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2733,7 +2733,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getBasename(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut fname: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut suffix: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut flen: size_t = 0;
@@ -2787,7 +2787,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getBasename(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut suffix: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut slen: size_t = 0 as size_t;
     let mut fname: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
@@ -2830,7 +2830,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathname(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -2870,7 +2870,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_key(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2916,7 +2916,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_current(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -2973,7 +2973,7 @@ pub unsafe extern "C" fn zim_DirectoryIterator_isDot(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3019,7 +3019,7 @@ pub unsafe extern "C" fn zim_SplFileInfo___construct(
     {
         return;
     }
-    intern = spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+    intern = spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_filesystem_info_set_filename(intern, path);
 }
 #[no_mangle]
@@ -3028,7 +3028,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPerms(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3064,7 +3064,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getInode(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3100,7 +3100,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getSize(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3136,7 +3136,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getOwner(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3172,7 +3172,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getGroup(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3208,7 +3208,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getATime(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3244,7 +3244,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getMTime(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3280,7 +3280,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getCTime(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3316,7 +3316,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getType(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3352,7 +3352,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isWritable(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3388,7 +3388,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isReadable(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3424,7 +3424,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isExecutable(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3460,7 +3460,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isFile(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3496,7 +3496,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isDir(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3532,7 +3532,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_isLink(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3568,7 +3568,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getLinkTarget(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ret: ssize_t = 0;
     let mut buff: [::core::ffi::c_char; 4096] = [0; 4096];
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -3657,7 +3657,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getRealPath(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut buff: [::core::ffi::c_char; 4096] = [0; 4096];
     let mut filename: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
@@ -3713,7 +3713,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_openFile(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_filesystem_object_create_type(
         (*execute_data).This.u2.num_args as ::core::ffi::c_int,
         intern,
@@ -3728,7 +3728,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_setFileClass(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = spl_ce_SplFileObject;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -3747,7 +3747,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_setInfoClass(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = spl_ce_SplFileInfo;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -3766,7 +3766,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFileInfo(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = (*intern).info_class;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -3791,7 +3791,7 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathInfo(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -3894,7 +3894,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut skip_dots: bool = if (*intern).flags & 0x1000 as zend_long != 0 {
         1 as ::core::ffi::c_int
     } else {
@@ -3934,7 +3934,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_getFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -3959,7 +3959,7 @@ pub unsafe extern "C" fn zim_FilesystemIterator_setFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut flags: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -3985,7 +3985,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
 ) {
     let mut allow_links: bool = false;
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let _flags: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     let mut _min_num_args: uint32_t = 0 as uint32_t;
     let mut _max_num_args: uint32_t = 1 as ::core::ffi::c_int as uint32_t;
@@ -4095,7 +4095,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getChildren(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut subdir: *mut spl_filesystem_object = ::core::ptr::null_mut::<spl_filesystem_object>();
     let mut slash: ::core::ffi::c_char = (if if (*intern).flags & 0x2000 as zend_long != 0 {
         1 as ::core::ffi::c_int
@@ -4156,7 +4156,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getChildren(
     if is_initialized as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         return;
     }
-    subdir = spl_filesystem_from_obj((*return_value).value.obj as *mut zend_object);
+    subdir = spl_filesystem_from_obj(&mut *((*return_value).value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_present(subdir.is_null()) {
         let mut name_len: size_t =
             strlen(&raw mut (*intern).u.dir.entry.d_name as *mut ::core::ffi::c_char);
@@ -4210,7 +4210,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPath(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4248,7 +4248,7 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPathname(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut slash: ::core::ffi::c_char = (if if (*intern).flags & 0x2000 as zend_long != 0 {
         1 as ::core::ffi::c_int
     } else {
@@ -4318,7 +4318,7 @@ pub unsafe extern "C" fn zim_GlobIterator_count(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -4391,7 +4391,7 @@ unsafe extern "C" fn spl_filesystem_dir_get_iterator(
         );
         return ::core::ptr::null_mut::<zend_object_iterator>();
     }
-    dir_object = spl_filesystem_from_obj((*object).value.obj as *mut zend_object);
+    dir_object = spl_filesystem_from_obj(&mut *((*object).value.obj as *mut zend_object));
     iterator = spl_filesystem_object_to_iterator(dir_object);
     let mut __z: *mut zval = &raw mut (*iterator).intern.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
@@ -4635,7 +4635,7 @@ unsafe extern "C" fn spl_filesystem_tree_get_iterator(
         );
         return ::core::ptr::null_mut::<zend_object_iterator>();
     }
-    dir_object = spl_filesystem_from_obj((*object).value.obj as *mut zend_object);
+    dir_object = spl_filesystem_from_obj(&mut *((*object).value.obj as *mut zend_object));
     iterator = spl_filesystem_object_to_iterator(dir_object);
     let mut __z: *mut zval = &raw mut (*iterator).intern.data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
@@ -4952,7 +4952,7 @@ pub unsafe extern "C" fn zim_SplFileObject___construct(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut file_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut open_mode: *mut zend_string = zend_one_char_string['r' as i32 as usize];
     let mut stream_context: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -5029,7 +5029,7 @@ pub unsafe extern "C" fn zim_SplTempFileObject___construct(
     let mut file_name: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut max_memory: zend_long = PHP_STREAM_MAX_MEM as zend_long;
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut error_handling: zend_error_handling = zend_error_handling {
         handling: EH_NORMAL,
         exception: ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5094,7 +5094,7 @@ pub unsafe extern "C" fn zim_SplFileObject_rewind(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5115,7 +5115,7 @@ pub unsafe extern "C" fn zim_SplFileObject_eof(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5148,7 +5148,7 @@ pub unsafe extern "C" fn zim_SplFileObject_valid(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5193,7 +5193,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgets(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5235,7 +5235,7 @@ pub unsafe extern "C" fn zim_SplFileObject_current(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5301,7 +5301,7 @@ pub unsafe extern "C" fn zim_SplFileObject_key(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5324,7 +5324,7 @@ pub unsafe extern "C" fn zim_SplFileObject_next(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5361,7 +5361,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"l\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5378,7 +5378,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getFlags(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5402,7 +5402,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setMaxLineLen(
 ) {
     let mut max_len: zend_long = 0;
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"l\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5427,7 +5427,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getMaxLineLen(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5510,7 +5510,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: ::core::ffi::c_char = (*intern).u.file.delimiter;
     let mut enclosure: ::core::ffi::c_char = (*intern).u.file.enclosure;
     let mut delim: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5583,7 +5583,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: ::core::ffi::c_char = (*intern).u.file.delimiter;
     let mut enclosure: ::core::ffi::c_char = (*intern).u.file.enclosure;
     let mut delim: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5663,7 +5663,7 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: ::core::ffi::c_char = ',' as i32 as ::core::ffi::c_char;
     let mut enclosure: ::core::ffi::c_char = '"' as i32 as ::core::ffi::c_char;
     let mut delim: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -5722,7 +5722,7 @@ pub unsafe extern "C" fn zim_SplFileObject_getCsvControl(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut delimiter: [::core::ffi::c_char; 2] = [0; 2];
     let mut enclosure: [::core::ffi::c_char; 2] = [0; 2];
     let mut escape: [::core::ffi::c_char; 2] = [0; 2];
@@ -5771,7 +5771,7 @@ pub unsafe extern "C" fn zim_SplFileObject_flock(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut wouldblock: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut operation: zend_long = 0 as zend_long;
     if zend_parse_parameters(
@@ -5805,7 +5805,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fflush(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5838,7 +5838,7 @@ pub unsafe extern "C" fn zim_SplFileObject_ftell(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut ret: zend_long = 0;
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -5876,7 +5876,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fseek(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut pos: zend_long = 0;
     let mut whence: zend_long = SEEK_SET as zend_long;
     if zend_parse_parameters(
@@ -5911,7 +5911,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetc(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5956,7 +5956,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fpassthru(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -5989,7 +5989,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fscanf(
     let mut format_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut varargs: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
         b"S*\0" as *const u8 as *const ::core::ffi::c_char,
@@ -6032,7 +6032,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut str_len: size_t = 0;
     let mut length: zend_long = 0 as zend_long;
@@ -6177,7 +6177,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fread(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut length: zend_long = 0 as zend_long;
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_parse_parameters(
@@ -6224,7 +6224,7 @@ pub unsafe extern "C" fn zim_SplFileObject_fstat(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if (if (php_zend_type_core::value_is_zero((*execute_data).This.u2.num_args)) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -6252,7 +6252,7 @@ pub unsafe extern "C" fn zim_SplFileObject_ftruncate(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut size: zend_long = 0;
     if zend_parse_parameters(
         (*execute_data).This.u2.num_args,
@@ -6311,7 +6311,7 @@ pub unsafe extern "C" fn zim_SplFileObject_seek(
     mut return_value: *mut zval,
 ) {
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     let mut line_pos: zend_long = 0;
     let mut i: zend_long = 0;
     if zend_parse_parameters(
@@ -6377,7 +6377,7 @@ pub unsafe extern "C" fn zim_SplFileObject___toString(
         return;
     }
     let mut intern: *mut spl_filesystem_object =
-        spl_filesystem_from_obj((*execute_data).This.value.obj as *mut zend_object);
+        spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*intern).u.file.stream.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),

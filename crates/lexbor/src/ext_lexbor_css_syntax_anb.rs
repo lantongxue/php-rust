@@ -358,14 +358,14 @@ extern "C" fn lexbor_conv_double_to_long(
     return number as ::core::ffi::c_long;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
-    mut tkz: *mut lxb_css_syntax_tokenizer_t,
-    mut data: *const lxb_char_t,
+extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
+    tkz: &mut lxb_css_syntax_tokenizer_t,
+    data: &lxb_char_t,
     mut size: size_t,
 ) {
-    (*tkz).in_begin = data;
-    (*tkz).in_p = data;
-    (*tkz).in_end = data.offset(size as isize);
+    (*tkz).in_begin = (data as *const lxb_char_t);
+    (*tkz).in_p = (data as *const lxb_char_t);
+    (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
 #[inline]
 unsafe extern "C" fn lxb_css_parser_buffer_set(
@@ -373,7 +373,7 @@ unsafe extern "C" fn lxb_css_parser_buffer_set(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
-    lxb_css_syntax_tokenizer_buffer_set((*parser).tkz, data, length);
+    lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
 }
 static mut lxb_css_syntax_anb_pipe: lxb_css_syntax_cb_pipe_t = {
     lxb_css_syntax_cb_pipe {

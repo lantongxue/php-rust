@@ -1258,7 +1258,7 @@ unsafe extern "C" fn php_pdo_dbh_fetch_inner(
     mut obj: *mut zend_object,
 ) -> *mut pdo_dbh_t {
     return (*((obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut pdo_dbh_object_t))
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut pdo_dbh_object_t))
         .inner;
 }
 pub const InvalidOid: Oid = 0 as ::core::ffi::c_int as Oid;
@@ -1615,9 +1615,7 @@ unsafe extern "C" fn pgsql_lob_close(
 ) -> ::core::ffi::c_int {
     let mut self_0: *mut pdo_pgsql_lob_self = (*stream).abstract_0
         as *mut pdo_pgsql_lob_self;
-    let mut H: *mut pdo_pgsql_db_handle = (*php_pdo_dbh_fetch_inner(
-        (*self_0).dbh.value.obj as *mut zend_object,
-    ))
+    let mut H: *mut pdo_pgsql_db_handle = (*php_pdo_dbh_fetch_inner((*self_0).dbh.value.obj as *mut zend_object))
         .driver_data as *mut pdo_pgsql_db_handle;
     if php_zend_type_core::value_is_nonzero(close_handle) {
         lo_close((*self_0).conn, (*self_0).lfd);
@@ -4256,9 +4254,7 @@ pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlSetNoticeCallback(
     {
         return;
     }
-    let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner(
-        (*execute_data).This.value.obj as *mut zend_object,
-    );
+    let mut dbh: *mut pdo_dbh_t = php_pdo_dbh_fetch_inner((*execute_data).This.value.obj as *mut zend_object);
     if php_zend_type_core::ptr_is_absent((*dbh).driver.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),

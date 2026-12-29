@@ -1222,13 +1222,13 @@ pub const PDO_FIRST_INVALID_FLAG: ::core::ffi::c_uint =
 pub const PDO_ERR_NONE: [::core::ffi::c_char; 6] =
     { const __S: &[u8; 6] = b"00000\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe extern "C" fn php_pdo_dbh_fetch_object(mut obj: *mut zend_object) -> *mut pdo_dbh_object_t {
-    return (obj as *mut ::core::ffi::c_char).offset(-(8 as ::core::ffi::c_ulong as isize))
+extern "C" fn php_pdo_dbh_fetch_object(obj: &mut zend_object) -> *mut pdo_dbh_object_t {
+    return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t;
 }
 #[inline]
-unsafe extern "C" fn php_pdo_stmt_fetch_object(mut obj: *mut zend_object) -> *mut pdo_stmt_t {
-    return (obj as *mut ::core::ffi::c_char).offset(-(160 as ::core::ffi::c_ulong as isize))
+extern "C" fn php_pdo_stmt_fetch_object(obj: &mut zend_object) -> *mut pdo_stmt_t {
+    return ((obj as *mut zend_object) as *mut ::core::ffi::c_char).wrapping_offset(-(160 as ::core::ffi::c_ulong as isize))
         as *mut pdo_stmt_t;
 }
 #[inline]
@@ -1831,7 +1831,7 @@ pub unsafe extern "C" fn zim_PDOStatement_execute(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3134,7 +3134,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetch(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3310,7 +3310,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchObject(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3432,7 +3432,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchColumn(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -3636,7 +3636,7 @@ pub unsafe extern "C" fn zim_PDOStatement_fetchAll(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4127,7 +4127,7 @@ unsafe fn register_bound_param(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4344,7 +4344,7 @@ pub unsafe extern "C" fn zim_PDOStatement_bindValue(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4419,7 +4419,7 @@ pub unsafe extern "C" fn zim_PDOStatement_rowCount(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4446,7 +4446,7 @@ pub unsafe extern "C" fn zim_PDOStatement_errorCode(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4484,7 +4484,7 @@ pub unsafe extern "C" fn zim_PDOStatement_errorInfo(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4627,7 +4627,7 @@ pub unsafe extern "C" fn zim_PDOStatement_setAttribute(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4760,7 +4760,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getAttribute(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4835,7 +4835,7 @@ pub unsafe extern "C" fn zim_PDOStatement_columnCount(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -4920,7 +4920,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getColumnMeta(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5301,7 +5301,7 @@ pub unsafe extern "C" fn zim_PDOStatement_setFetchMode(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5350,7 +5350,7 @@ pub unsafe extern "C" fn zim_PDOStatement_nextRowset(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5402,7 +5402,7 @@ pub unsafe extern "C" fn zim_PDOStatement_closeCursor(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5485,7 +5485,7 @@ pub unsafe extern "C" fn zim_PDOStatement_debugDumpParams(
         return;
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*execute_data).This.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*execute_data).This.value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),
@@ -5702,14 +5702,14 @@ unsafe extern "C" fn dbstmt_method_get(
         lc_method_name as *mut zend_string,
     ) as *mut zend_function;
     if php_zend_type_core::ptr_is_absent(fbc.is_null()) {
-        let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(object);
+        let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(&mut *(object));
         if php_zend_type_core::ptr_is_present((*stmt).dbh.is_null()) {
             if (*(*stmt).dbh).cls_methods
                 [PDO_DBH_DRIVER_METHOD_KIND_STMT as ::core::ffi::c_int as usize]
                 .is_null()
             {
                 if !pdo_hash_methods(
-                    php_pdo_dbh_fetch_object((*stmt).database_object_handle),
+                    php_pdo_dbh_fetch_object(&mut *((*stmt).database_object_handle)),
                     PDO_DBH_DRIVER_METHOD_KIND_STMT as ::core::ffi::c_int,
                 ) || (*(*stmt).dbh).cls_methods
                     [PDO_DBH_DRIVER_METHOD_KIND_STMT as ::core::ffi::c_int as usize]
@@ -5749,7 +5749,7 @@ unsafe extern "C" fn dbstmt_get_gc(
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
-    let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(object);
+    let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(&mut *(object));
     let mut default_fetch_mode: pdo_fetch_type =
         ((*stmt).default_fetch_type as ::core::ffi::c_uint & !PDO_FETCH_FLAGS) as pdo_fetch_type;
     let mut gc_buffer: *mut zend_get_gc_buffer = zend_get_gc_buffer_create();
@@ -6146,7 +6146,7 @@ pub unsafe extern "C" fn php_pdo_free_statement(mut stmt: *mut pdo_stmt_t) {
 }
 #[no_mangle]
 pub unsafe extern "C" fn pdo_dbstmt_free_storage(mut std: *mut zend_object) {
-    let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(std);
+    let mut stmt: *mut pdo_stmt_t = php_pdo_stmt_fetch_object(&mut *(std));
     php_pdo_free_statement(stmt);
 }
 #[no_mangle]
@@ -6196,7 +6196,7 @@ unsafe extern "C" fn pdo_stmt_iter_get_key(
 unsafe extern "C" fn pdo_stmt_iter_move_forwards(mut iter: *mut zend_object_iterator) {
     let mut I: *mut php_pdo_iterator = iter as *mut php_pdo_iterator;
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*I).iter.data.value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*I).iter.data.value.obj as *mut zend_object));
     if !(zval_get_type(&raw mut (*I).fetch_ahead) as ::core::ffi::c_int == IS_UNDEF) {
         zval_ptr_dtor(&raw mut (*I).fetch_ahead);
         (*I).fetch_ahead.u1.type_info = IS_UNDEF as uint32_t;
@@ -6258,7 +6258,7 @@ pub unsafe extern "C" fn pdo_stmt_iter_get(
         return ::core::ptr::null_mut::<zend_object_iterator>();
     }
     let mut stmt: *mut pdo_stmt_t =
-        php_pdo_stmt_fetch_object((*object).value.obj as *mut zend_object);
+        php_pdo_stmt_fetch_object(&mut *((*object).value.obj as *mut zend_object));
     if php_zend_type_core::ptr_is_absent((*stmt).dbh.is_null()) {
         zend_throw_error(
             ::core::ptr::null_mut::<zend_class_entry>(),

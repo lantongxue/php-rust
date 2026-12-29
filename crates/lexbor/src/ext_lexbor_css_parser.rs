@@ -337,14 +337,14 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
 #[inline]
-unsafe extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
-    mut tkz: *mut lxb_css_syntax_tokenizer_t,
-    mut data: *const lxb_char_t,
+extern "C" fn lxb_css_syntax_tokenizer_buffer_set(
+    tkz: &mut lxb_css_syntax_tokenizer_t,
+    data: &lxb_char_t,
     mut size: size_t,
 ) {
-    (*tkz).in_begin = data;
-    (*tkz).in_p = data;
-    (*tkz).in_end = data.offset(size as isize);
+    (*tkz).in_begin = (data as *const lxb_char_t);
+    (*tkz).in_p = (data as *const lxb_char_t);
+    (*tkz).in_end = (data as *const lxb_char_t).wrapping_offset(size as isize);
 }
 #[inline]
 fn lxb_css_parser_status(parser: &lxb_css_parser_t) -> lxb_status_t {
@@ -393,7 +393,7 @@ unsafe extern "C" fn lxb_css_parser_failed_set_by_id(
     mut idx: ::core::ffi::c_int,
     mut is: bool,
 ) {
-    let mut rules: *mut lxb_css_syntax_rule_t = (*parser).rules.offset(idx as isize);
+    let mut rules: *mut lxb_css_syntax_rule_t = (*parser).rules.wrapping_offset(idx as isize);
     if rules > (*parser).rules_begin && rules < (*parser).rules_end {
         (*rules).failed = is;
     }
@@ -426,7 +426,7 @@ unsafe extern "C" fn lxb_css_parser_buffer_set(
     mut data: *const lxb_char_t,
     mut length: size_t,
 ) {
-    lxb_css_syntax_tokenizer_buffer_set((*parser).tkz, data, length);
+    lxb_css_syntax_tokenizer_buffer_set(&mut *((*parser).tkz), &*(data), length);
 }
 #[inline]
 unsafe extern "C" fn lxb_css_parser_state(
@@ -452,11 +452,11 @@ unsafe extern "C" fn lxb_css_parser_rule_deep(
     return (*(*parser).rules).deep;
 }
 #[inline]
-unsafe extern "C" fn lxb_css_parser_states_pop(
-    mut parser: *mut lxb_css_parser_t,
+extern "C" fn lxb_css_parser_states_pop(
+    parser: &mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
     let fresh1 = (*parser).states;
-    (*parser).states = (*parser).states.offset(-1);
+    (*parser).states = (*parser).states.wrapping_offset(-1);
     return fresh1;
 }
 #[inline]
@@ -465,7 +465,7 @@ unsafe extern "C" fn lxb_css_parser_states_to_root(
 ) -> *mut lxb_css_parser_state_t {
     let mut entry: *mut lxb_css_parser_state_t = (*parser).states;
     while !(*entry).root {
-        entry = entry.offset(-1);
+        entry = entry.wrapping_offset(-1);
     }
     (*parser).states = entry;
     return entry;
@@ -529,7 +529,7 @@ unsafe extern "C" fn lxb_css_syntax_set_return(
     mut parser: *mut lxb_css_parser_t,
     mut value: *mut ::core::ffi::c_void,
 ) {
-    let ref mut fresh2 = (*(*parser).rules.offset(-(1 as ::core::ffi::c_int) as isize))
+    let ref mut fresh2 = (*(*parser).rules.wrapping_offset(-(1 as ::core::ffi::c_int) as isize))
         .returned;
     *fresh2 = value;
 }
@@ -1028,7 +1028,7 @@ pub unsafe extern "C" fn lxb_css_parser_rule_deep_noi(
 pub unsafe extern "C" fn lxb_css_parser_states_pop_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> *mut lxb_css_parser_state_t {
-    return lxb_css_parser_states_pop(parser);
+    return lxb_css_parser_states_pop(&mut *(parser));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_parser_states_to_root_noi(

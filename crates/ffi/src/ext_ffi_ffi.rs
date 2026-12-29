@@ -2687,9 +2687,9 @@ unsafe extern "C" fn zend_ffi_bit_field_read(
         .wrapping_add((*field).bits as size_t)
         .wrapping_sub(1 as size_t);
     let mut p: *mut uint8_t = (ptr as *mut uint8_t)
-        .offset(bit.wrapping_div(8 as size_t) as isize);
+        .wrapping_offset(bit.wrapping_div(8 as size_t) as isize);
     let mut last_p: *mut uint8_t = (ptr as *mut uint8_t)
-        .offset(last_bit.wrapping_div(8 as size_t) as isize);
+        .wrapping_offset(last_bit.wrapping_div(8 as size_t) as isize);
     let mut pos: size_t = bit.wrapping_rem(8 as size_t);
     let mut insert_pos: size_t = 0 as size_t;
     let mut mask: uint8_t = 0;
@@ -2705,14 +2705,14 @@ unsafe extern "C" fn zend_ffi_bit_field_read(
         mask = ((1 as ::core::ffi::c_uint) << num_bits)
             .wrapping_sub(1 as ::core::ffi::c_uint) as uint8_t;
         let fresh2 = p;
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
         val = (*fresh2 as ::core::ffi::c_int >> pos & mask as ::core::ffi::c_int)
             as uint64_t;
         insert_pos = insert_pos.wrapping_add(num_bits);
     }
     while p < last_p {
         let fresh3 = p;
-        p = p.offset(1);
+        p = p.wrapping_offset(1);
         val |= (*fresh3 as uint64_t) << insert_pos;
         insert_pos = insert_pos.wrapping_add(8 as size_t);
     }
@@ -15389,45 +15389,45 @@ unsafe extern "C" fn zend_ffi_skip_ws_and_comments(
         if *p as ::core::ffi::c_int == ' ' as i32
             || *p as ::core::ffi::c_int == '\t' as i32
         {
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
         } else if php_zend_type_core::value_is_nonzero(allow_standalone_newline as ::core::ffi::c_int)
             && (*p as ::core::ffi::c_int == '\r' as i32
                 || *p as ::core::ffi::c_int == '\n' as i32
                 || *p as ::core::ffi::c_int == '\u{c}' as i32
                 || *p as ::core::ffi::c_int == '\u{b}' as i32)
         {
-            p = p.offset(1);
+            p = p.wrapping_offset(1);
         } else if php_zend_type_core::value_is_nonzero(allow_standalone_newline as ::core::ffi::c_int)
             && *p as ::core::ffi::c_int == '/' as i32
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+            && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 == '/' as i32
         {
-            p = p.offset(2 as ::core::ffi::c_int as isize);
+            p = p.wrapping_offset(2 as ::core::ffi::c_int as isize);
             while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                 && *p as ::core::ffi::c_int != '\r' as i32
                 && *p as ::core::ffi::c_int != '\n' as i32
             {
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
             }
         } else {
             if !(*p as ::core::ffi::c_int == '/' as i32
-                && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                && *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                     == '*' as i32)
             {
                 break;
             }
-            p = p.offset(2 as ::core::ffi::c_int as isize);
+            p = p.wrapping_offset(2 as ::core::ffi::c_int as isize);
             while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
                 && (*p as ::core::ffi::c_int != '*' as i32
-                    || *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
+                    || *p.wrapping_offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                         != '/' as i32)
             {
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
             }
             if *p as ::core::ffi::c_int == '*' as i32 {
-                p = p.offset(1);
+                p = p.wrapping_offset(1);
                 if *p as ::core::ffi::c_int == '/' as i32 {
-                    p = p.offset(1);
+                    p = p.wrapping_offset(1);
                 }
             }
         }
@@ -15455,14 +15455,11 @@ unsafe extern "C" fn zend_ffi_parse_directives(
         {
             break;
         }
-        p = zend_ffi_skip_ws_and_comments(
-            code_pos
+        p = zend_ffi_skip_ws_and_comments(code_pos
                 .offset(
                     ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize as isize,
                 )
-                .offset(-(1 as ::core::ffi::c_int as isize)),
-            false_0 != 0,
-        );
+                .offset(-(1 as ::core::ffi::c_int as isize)), false_0 != 0);
         let mut target: *mut *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
             *mut ::core::ffi::c_char,
         >();
@@ -15476,15 +15473,12 @@ unsafe extern "C" fn zend_ffi_parse_directives(
                 .wrapping_sub(1 as size_t),
         ) == 0 as ::core::ffi::c_int
         {
-            p = zend_ffi_skip_ws_and_comments(
-                p
+            p = zend_ffi_skip_ws_and_comments(p
                     .offset(
                         ::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize
                             as isize,
                     )
-                    .offset(-(1 as ::core::ffi::c_int as isize)),
-                false_0 != 0,
-            );
+                    .offset(-(1 as ::core::ffi::c_int as isize)), false_0 != 0);
             target = scope_name;
             target_name = b"FFI_SCOPE\0" as *const u8 as *const ::core::ffi::c_char;
         } else if strncmp(
@@ -15494,15 +15488,12 @@ unsafe extern "C" fn zend_ffi_parse_directives(
                 .wrapping_sub(1 as size_t),
         ) == 0 as ::core::ffi::c_int
         {
-            p = zend_ffi_skip_ws_and_comments(
-                p
+            p = zend_ffi_skip_ws_and_comments(p
                     .offset(
                         ::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize
                             as isize,
                     )
-                    .offset(-(1 as ::core::ffi::c_int as isize)),
-                false_0 != 0,
-            );
+                    .offset(-(1 as ::core::ffi::c_int as isize)), false_0 != 0);
             target = lib;
             target_name = b"FFI_LIB\0" as *const u8 as *const ::core::ffi::c_char;
         } else {

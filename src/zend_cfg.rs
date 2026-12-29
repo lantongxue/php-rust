@@ -2233,8 +2233,8 @@ unsafe extern "C" fn dominates(
     mut a: ::core::ffi::c_int,
     mut b: ::core::ffi::c_int,
 ) -> bool {
-    while (*blocks.offset(b as isize)).level > (*blocks.offset(a as isize)).level {
-        b = (*blocks.offset(b as isize)).idom;
+    while (*blocks.wrapping_offset(b as isize)).level > (*blocks.wrapping_offset(a as isize)).level {
+        b = (*blocks.wrapping_offset(b as isize)).idom;
     }
     return a == b;
 }
@@ -3073,7 +3073,7 @@ unsafe extern "C" fn zend_worklist_stack_push(
 ) {
     let fresh36 = (*stack).len;
     (*stack).len = (*stack).len + 1;
-    *(*stack).buf.offset(fresh36 as isize) = i;
+    *(*stack).buf.wrapping_offset(fresh36 as isize) = i;
 }
 #[inline]
 unsafe extern "C" fn zend_worklist_stack_peek(
@@ -3081,7 +3081,7 @@ unsafe extern "C" fn zend_worklist_stack_peek(
 ) -> ::core::ffi::c_int {
     return *(*stack)
         .buf
-        .offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
+        .wrapping_offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
 }
 #[inline]
 pub(crate) unsafe extern "C" fn zend_worklist_stack_pop(

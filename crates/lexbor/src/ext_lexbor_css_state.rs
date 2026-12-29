@@ -835,7 +835,7 @@ unsafe extern "C" fn lxb_css_syntax_set_return(
     mut parser: *mut lxb_css_parser_t,
     mut value: *mut ::core::ffi::c_void,
 ) {
-    let ref mut fresh0 = (*(*parser).rules.offset(-(1 as ::core::ffi::c_int) as isize))
+    let ref mut fresh0 = (*(*parser).rules.wrapping_offset(-(1 as ::core::ffi::c_int) as isize))
         .returned;
     *fresh0 = value;
 }

@@ -718,7 +718,7 @@ unsafe extern "C" fn zend_ssa_next_use(
     mut var: ::core::ffi::c_int,
     mut use_0: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
-    ssa_op = ssa_op.offset(use_0 as isize);
+    ssa_op = ssa_op.wrapping_offset(use_0 as isize);
     let mut current_block_7: u64;
     if (*ssa_op).op1_use == var {
         current_block_7 = 9386390421034826751;
@@ -2103,9 +2103,7 @@ unsafe fn zend_ssa_check_scc_var(
                 _ => {
                     (*ssa).sccs -= 1;
                     while (*stack).len > 0 as ::core::ffi::c_int {
-                        let mut var2_0: ::core::ffi::c_int = zend_worklist_stack_peek(
-                            stack,
-                        );
+                        let mut var2_0: ::core::ffi::c_int = zend_worklist_stack_peek(stack);
                         if (*(*ssa).vars.offset(var2_0 as isize)).scc
                             < (*(*ssa).vars.offset(var as isize)).scc
                         {
@@ -44399,13 +44397,13 @@ unsafe extern "C" fn zend_worklist_stack_push(
 ) {
     let fresh24 = (*stack).len;
     (*stack).len = (*stack).len + 1;
-    *(*stack).buf.offset(fresh24 as isize) = i;
+    *(*stack).buf.wrapping_offset(fresh24 as isize) = i;
 }
 #[inline]
 unsafe extern "C" fn zend_worklist_stack_peek(
     mut stack: *const zend_worklist_stack,
 ) -> ::core::ffi::c_int {
-    return *(*stack).buf.offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
+    return *(*stack).buf.wrapping_offset(((*stack).len - 1 as ::core::ffi::c_int) as isize);
 }
 use crate::zend_cfg::zend_worklist_stack_pop as zend_worklist_stack_pop;
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;

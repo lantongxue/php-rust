@@ -1633,11 +1633,11 @@ unsafe extern "C" fn adler32_do16_loop(
         // ADLER32_SCALAR_DO16(buf): 16x { s1 += *buf; s2 += s1; buf++ }
         let mut i: ::core::ffi::c_int = 0;
         while i < 16 as ::core::ffi::c_int {
-            s1 = s1.wrapping_add(*buf.offset(i as isize) as ::core::ffi::c_uint);
+            s1 = s1.wrapping_add(*buf.wrapping_offset(i as isize) as ::core::ffi::c_uint);
             s2 = s2.wrapping_add(s1);
             i = i.wrapping_add(1);
         }
-        buf = buf.offset(16 as isize);
+        buf = buf.wrapping_offset(16 as isize);
         if !(buf != end) {
             break;
         }
