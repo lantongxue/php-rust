@@ -601,7 +601,7 @@ unsafe extern "C" fn shmop_free_obj(mut object: *mut zend_object) {
     shmdt((*shmop).addr as *const ::core::ffi::c_void);
     zend_object_std_dtor(&raw mut (*shmop).std);
 }
-pub unsafe extern "C" fn zm_startup_shmop(
+pub unsafe fn zm_startup_shmop(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -632,7 +632,7 @@ pub unsafe extern "C" fn zm_startup_shmop(
     register_shmop_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_shmop(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_shmop(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

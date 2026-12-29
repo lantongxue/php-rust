@@ -3232,7 +3232,7 @@ pub unsafe fn zif_xmlwriter_flush(
 ) {
     php_xmlwriter_flush(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zm_startup_xmlwriter(
+pub unsafe fn zm_startup_xmlwriter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3254,7 +3254,7 @@ pub unsafe extern "C" fn zm_startup_xmlwriter(
     (*xmlwriter_class_entry_ce).default_object_handlers = &raw mut xmlwriter_object_handlers;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_xmlwriter(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_xmlwriter(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

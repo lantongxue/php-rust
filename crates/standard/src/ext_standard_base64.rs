@@ -550,7 +550,7 @@ pub unsafe extern "C" fn php_base64_decode_ex(
 }
 #[cfg(not(any(target_arch = "x86", target_arch = "x86_64")))]
 #[no_mangle]
-pub extern "C" fn zm_startup_base64_intrin(
+pub fn zm_startup_base64_intrin(
     _type: ::core::ffi::c_int,
     _module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -562,7 +562,7 @@ pub extern "C" fn zm_startup_base64_intrin(
 
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[no_mangle]
-pub unsafe extern "C" fn zm_startup_base64_intrin(
+pub unsafe fn zm_startup_base64_intrin(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

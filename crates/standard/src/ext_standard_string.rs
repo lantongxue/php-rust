@@ -11025,7 +11025,7 @@ fn zend_cpu_supports_sse42() -> ::core::ffi::c_int {
     let cpuid = ::core::arch::x86_64::__cpuid_count(1, 0);
     ((cpuid.ecx >> 20) & 1) as ::core::ffi::c_int
 }
-pub unsafe extern "C" fn zm_startup_string_intrin(
+pub unsafe fn zm_startup_string_intrin(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

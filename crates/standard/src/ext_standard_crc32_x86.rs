@@ -28,7 +28,7 @@ pub fn crc32_x86_simd_update(
     crc32_sse42_pclmul_update(kind, crc, input, len)
 }
 
-pub extern "C" fn zm_startup_crc32_x86_intrin(
+pub fn zm_startup_crc32_x86_intrin(
     _type: core::ffi::c_int,
     _module_number: core::ffi::c_int,
 ) -> zend_result {

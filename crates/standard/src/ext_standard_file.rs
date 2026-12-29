@@ -1119,7 +1119,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 5] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 5];
-pub unsafe extern "C" fn zm_startup_file(
+pub unsafe fn zm_startup_file(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

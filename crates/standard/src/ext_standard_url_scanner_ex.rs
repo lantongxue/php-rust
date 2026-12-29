@@ -4011,7 +4011,7 @@ pub unsafe fn php_url_scanner_reset_var(
 ) -> zend_result {
     return php_url_scanner_reset_var_impl(name, encode, php_zend_type_core::value_is_nonzero(false_0));
 }
-pub unsafe extern "C" fn zm_startup_url_scanner_ex(
+pub unsafe fn zm_startup_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -4029,7 +4029,7 @@ pub unsafe fn zm_shutdown_url_scanner_ex(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_url_scanner_ex(
+pub unsafe fn zm_activate_url_scanner_ex(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

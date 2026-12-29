@@ -2837,7 +2837,7 @@ pub fn php_get_nan() -> ::core::ffi::c_double {
 pub fn php_get_inf() -> ::core::ffi::c_double {
     return ::core::f32::INFINITY as ::core::ffi::c_double;
 }
-pub unsafe extern "C" fn zm_startup_basic(
+pub unsafe fn zm_startup_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2964,7 +2964,7 @@ pub unsafe extern "C" fn zm_startup_basic(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_basic(
+pub unsafe fn zm_shutdown_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2983,7 +2983,7 @@ pub unsafe extern "C" fn zm_shutdown_basic(
     zm_shutdown_image(type_0, module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_basic(
+pub unsafe fn zm_activate_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3029,7 +3029,7 @@ pub unsafe extern "C" fn zm_activate_basic(
     file_globals.stream_filters = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_basic(
+pub unsafe fn zm_deactivate_basic(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3084,7 +3084,7 @@ pub unsafe extern "C" fn php_basic_early_rinit() {
     );
     php_url_scanner_early_rinit();
 }
-pub unsafe extern "C" fn zm_info_basic(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_basic(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     zm_info_dl(zend_module);
     zm_info_mail(zend_module);

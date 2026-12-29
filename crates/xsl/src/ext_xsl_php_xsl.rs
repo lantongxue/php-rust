@@ -1445,7 +1445,7 @@ unsafe extern "C" fn xsl_libxslt_error_handler(
         php_libxml_error_handler_va(PHP_LIBXML_ERROR, ctx, msg, args.clone());
     };
 }
-pub unsafe extern "C" fn zm_startup_xsl(
+pub unsafe fn zm_startup_xsl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1537,7 +1537,7 @@ pub unsafe extern "C" fn php_xsl_set_object(
     (*object).ptr = obj;
     xsl_object_set_data(obj, wrapper);
 }
-pub unsafe extern "C" fn zm_shutdown_xsl(
+pub unsafe fn zm_shutdown_xsl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1554,7 +1554,7 @@ pub unsafe extern "C" fn zm_shutdown_xsl(
     xsltSetGenericErrorFunc(NULL, None);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_xsl(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_xsl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     let mut buffer: [::core::ffi::c_char; 128] = [0; 128];
     let mut major: ::core::ffi::c_int = 0;

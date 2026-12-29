@@ -1309,7 +1309,7 @@ pub const SNMP_ORIGINAL_NAMES_AS_KEYS: ::core::ffi::c_int = (1 as ::core::ffi::c
     << 8 as ::core::ffi::c_int;
 pub const SNMP_USE_SUFFIX_AS_KEYS: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 9 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zm_globals_ctor_snmp(mut snmp_globals_0: *mut zend_snmp_globals) {
+pub unsafe fn zm_globals_ctor_snmp(mut snmp_globals_0: *mut zend_snmp_globals) {
     (*snmp_globals_0).valueretrieval = SNMP_VALUE_LIBRARY;
 }
 unsafe fn snmp_session_free(mut session: *mut *mut php_snmp_session) {
@@ -6953,7 +6953,7 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             write_func: None,
         },
     ]);
-pub unsafe extern "C" fn zm_startup_snmp(
+pub unsafe fn zm_startup_snmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -7033,7 +7033,7 @@ pub unsafe extern "C" fn zm_startup_snmp(
     register_snmp_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_snmp(
+pub unsafe fn zm_shutdown_snmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -7041,7 +7041,7 @@ pub unsafe extern "C" fn zm_shutdown_snmp(
     zend_hash_destroy(&raw mut php_snmp_properties);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -7098,8 +7098,8 @@ pub static mut snmp_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const snmp_globals as *mut zend_snmp_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_snmp_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_snmp_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_snmp

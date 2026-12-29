@@ -7939,13 +7939,13 @@ unsafe fn php_rinit_session(mut auto_start: bool) -> zend_result {
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_session(
+pub unsafe fn zm_activate_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return php_rinit_session(ps_globals.auto_start);
 }
-pub unsafe extern "C" fn zm_deactivate_session(
+pub unsafe fn zm_deactivate_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -8024,7 +8024,7 @@ pub unsafe extern "C" fn zm_deactivate_session(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_globals_ctor_ps(mut ps_globals_0: *mut zend_ps_globals) {
+pub unsafe fn zm_globals_ctor_ps(mut ps_globals_0: *mut zend_ps_globals) {
     (*ps_globals_0).save_path = ::core::ptr::null_mut::<zend_string>();
     (*ps_globals_0).session_name = ::core::ptr::null_mut::<zend_string>();
     (*ps_globals_0).id = ::core::ptr::null_mut::<zend_string>();
@@ -8059,7 +8059,7 @@ pub unsafe extern "C" fn zm_globals_ctor_ps(mut ps_globals_0: *mut zend_ps_globa
     };
     (*ps_globals_0).random_seeded = false_0 != 0;
 }
-pub unsafe extern "C" fn zm_startup_session(
+pub unsafe fn zm_startup_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -8111,7 +8111,7 @@ pub unsafe extern "C" fn zm_startup_session(
     register_session_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_session(
+pub unsafe fn zm_shutdown_session(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -8138,7 +8138,7 @@ pub unsafe extern "C" fn zm_shutdown_session(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_session(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_session(mut zend_module: *mut zend_module_entry) {
     let mut current_save_handler: *mut *const ps_module = ::core::ptr::null_mut::<
         *const ps_module,
     >();
@@ -8843,8 +8843,8 @@ pub static mut session_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const ps_globals as *mut zend_ps_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_ps_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_ps_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(Some(zm_globals_ctor_ps)),
         globals_dtor: None,
         post_deactivate_func: None,

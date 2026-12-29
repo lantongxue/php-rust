@@ -5646,7 +5646,7 @@ pub static mut simplexml_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub unsafe extern "C" fn zm_startup_simplexml(
+pub unsafe fn zm_startup_simplexml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -5741,14 +5741,14 @@ pub unsafe extern "C" fn zm_startup_simplexml(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_simplexml(
+pub unsafe fn zm_shutdown_simplexml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     ce_SimpleXMLElement = ::core::ptr::null_mut::<zend_class_entry>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_simplexml(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_simplexml(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

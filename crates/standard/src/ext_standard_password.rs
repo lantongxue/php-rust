@@ -1324,7 +1324,7 @@ pub static php_password_algo_argon2id: php_zend_helpers::SyncStatic<php_password
         valid: None,
     }
 });
-pub unsafe extern "C" fn zm_startup_password(
+pub unsafe fn zm_startup_password(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

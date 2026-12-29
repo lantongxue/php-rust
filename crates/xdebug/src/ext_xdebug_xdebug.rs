@@ -1738,7 +1738,7 @@ pub unsafe fn xdebug_is_output_tty() -> ::core::ffi::c_int {
     }
     return xdebug_globals.globals.base.output_is_tty;
 }
-pub unsafe extern "C" fn zm_startup_xdebug(
+pub unsafe fn zm_startup_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1854,7 +1854,7 @@ pub unsafe extern "C" fn zm_startup_xdebug(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_xdebug(
+pub unsafe fn zm_shutdown_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1931,7 +1931,7 @@ unsafe fn xdebug_init_auto_globals() {
             .wrapping_sub(1 as size_t),
     );
 }
-pub unsafe extern "C" fn zm_activate_xdebug(
+pub unsafe fn zm_activate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2007,7 +2007,7 @@ pub unsafe extern "C" fn zm_activate_xdebug(
     xdebug_base_rinit();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_post_zend_deactivate_xdebug() -> zend_result {
+pub unsafe fn zm_post_zend_deactivate_xdebug() -> zend_result {
     if xdebug_global_mode == XDEBUG_MODE_OFF {
         return SUCCESS;
     }
@@ -2060,7 +2060,7 @@ pub unsafe extern "C" fn zm_post_zend_deactivate_xdebug() -> zend_result {
     xdebug_library_post_deactivate();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_xdebug(
+pub unsafe fn zm_deactivate_xdebug(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2088,7 +2088,7 @@ pub unsafe extern "C" fn zm_deactivate_xdebug(
     xdebug_base_rshutdown();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_xdebug(mut zend_module: *mut zend_module_entry) {
     xdebug_print_info();
     if zend_xdebug_initialised == 0 as ::core::ffi::c_int {
         php_info_print_table_start();

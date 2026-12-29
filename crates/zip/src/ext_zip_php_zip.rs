@@ -7394,7 +7394,7 @@ unsafe extern "C" fn php_zip_free_prop_handler(mut el: *mut zval) {
         _efree((*el).value.ptr);
     };
 }
-pub unsafe extern "C" fn zm_startup_zip(
+pub unsafe fn zm_startup_zip(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -7522,7 +7522,7 @@ pub unsafe extern "C" fn zm_startup_zip(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_zip(
+pub unsafe fn zm_shutdown_zip(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -7532,7 +7532,7 @@ pub unsafe extern "C" fn zm_shutdown_zip(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_zip(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_zip(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

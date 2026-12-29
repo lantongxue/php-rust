@@ -2808,7 +2808,7 @@ unsafe fn spl_build_class_list_string(
     _efree(*list as *mut ::core::ffi::c_void);
     *list = res;
 }
-pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     let mut list: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -3677,7 +3677,7 @@ pub unsafe extern "C" fn zm_info_spl(mut zend_module: *mut zend_module_entry) {
     _efree(strg as *mut ::core::ffi::c_void);
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zm_startup_spl(
+pub unsafe fn zm_startup_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3696,7 +3696,7 @@ pub unsafe extern "C" fn zm_startup_spl(
     zm_startup_spl_observer(type_0, module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_spl(
+pub unsafe fn zm_activate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3704,7 +3704,7 @@ pub unsafe extern "C" fn zm_activate_spl(
     spl_autoload_functions = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_spl(
+pub unsafe fn zm_deactivate_spl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

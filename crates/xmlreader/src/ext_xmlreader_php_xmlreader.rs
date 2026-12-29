@@ -3259,7 +3259,7 @@ pub unsafe extern "C" fn xmlreader_fixup_temporaries() -> zend_result {
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_xmlreader(
+pub unsafe fn zm_startup_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3579,14 +3579,14 @@ pub unsafe extern "C" fn zm_startup_xmlreader(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_shutdown_xmlreader(
+pub unsafe fn zm_shutdown_xmlreader(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_hash_destroy(&raw mut xmlreader_prop_handlers);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_xmlreader(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_xmlreader(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

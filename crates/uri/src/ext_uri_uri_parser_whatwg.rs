@@ -1578,7 +1578,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_fragment_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_uri_parser_whatwg(
+pub unsafe fn zm_activate_uri_parser_whatwg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

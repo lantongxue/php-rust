@@ -2245,7 +2245,7 @@ pub unsafe extern "C" fn php_soap_init_globals(mut soap_globals_0: *mut zend_soa
     (*soap_globals_0).ref_map = ::core::ptr::null_mut::<HashTable>();
     (*soap_globals_0).decode_depth = 0 as ::core::ffi::c_uint;
 }
-pub unsafe extern "C" fn zm_shutdown_soap(
+pub unsafe fn zm_shutdown_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2287,7 +2287,7 @@ pub unsafe extern "C" fn zm_shutdown_soap(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_soap(
+pub unsafe fn zm_activate_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2305,7 +2305,7 @@ pub unsafe extern "C" fn zm_activate_soap(
     soap_globals.ref_map = ::core::ptr::null_mut::<HashTable>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_soap(
+pub unsafe fn zm_startup_soap(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -2467,7 +2467,7 @@ pub unsafe extern "C" fn zm_startup_soap(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_soap(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_soap(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

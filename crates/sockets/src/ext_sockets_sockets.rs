@@ -1190,8 +1190,8 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
         globals_ptr: &raw const sockets_globals as *mut zend_sockets_globals
             as *mut ::core::ffi::c_void,
         globals_ctor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_sockets_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_sockets_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_ctor_sockets
@@ -1199,8 +1199,8 @@ pub static mut sockets_module_entry: zend_module_entry = unsafe {
             ),
         ),
         globals_dtor: ::core::mem::transmute::<
-            php_zend_layout::OptExternFn1<*mut zend_sockets_globals, ()>,
-            php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn1<*mut zend_sockets_globals, ()>,
+            php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         >(
             Some(
                 zm_globals_dtor_sockets
@@ -1426,16 +1426,16 @@ pub unsafe extern "C" fn sockets_strerror(
         b"\0" as *const u8 as *const ::core::ffi::c_char
     }) as *mut ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn zm_globals_ctor_sockets(
+pub unsafe fn zm_globals_ctor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,
 ) {
     (*sockets_globals_0).last_error = 0 as ::core::ffi::c_int;
     (*sockets_globals_0).strerror_buf = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-extern "C" fn zm_globals_dtor_sockets(
+fn zm_globals_dtor_sockets(
     mut sockets_globals_0: *mut zend_sockets_globals,
 ) {}
-pub unsafe extern "C" fn zm_startup_sockets(
+pub unsafe fn zm_startup_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1496,14 +1496,14 @@ pub unsafe extern "C" fn zm_startup_sockets(
     php_socket_sendrecvmsg_init(type_0, module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_sockets(
+unsafe fn zm_shutdown_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     php_socket_sendrecvmsg_shutdown(type_0, module_number);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_info_sockets(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_sockets(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -1512,7 +1512,7 @@ unsafe extern "C" fn zm_info_sockets(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zm_deactivate_sockets(
+pub unsafe fn zm_deactivate_sockets(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

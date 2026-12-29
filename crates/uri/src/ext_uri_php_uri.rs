@@ -3724,7 +3724,7 @@ pub unsafe fn php_uri_parser_register(
     zend_string_release_ex(key as *mut zend_string, true_0 != 0);
     return result;
 }
-pub unsafe extern "C" fn zm_startup_uri(
+pub unsafe fn zm_startup_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3796,7 +3796,7 @@ pub unsafe extern "C" fn zm_startup_uri(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn zm_info_uri(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_uri(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
@@ -3810,14 +3810,14 @@ unsafe extern "C" fn zm_info_uri(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-unsafe extern "C" fn zm_shutdown_uri(
+unsafe fn zm_shutdown_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_hash_destroy(&raw mut uri_parsers);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_uri(
+pub unsafe fn zm_activate_uri(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3828,7 +3828,7 @@ pub unsafe extern "C" fn zm_activate_uri(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_post_zend_deactivate_uri() -> zend_result {
+pub unsafe fn zm_post_zend_deactivate_uri() -> zend_result {
     if zm_post_zend_deactivate_uri_parser_whatwg() as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {

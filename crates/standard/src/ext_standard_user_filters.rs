@@ -821,7 +821,7 @@ unsafe extern "C" fn php_bucket_dtor(mut res: *mut zend_resource) {
         bucket = ::core::ptr::null_mut::<php_stream_bucket>();
     }
 }
-pub unsafe extern "C" fn zm_startup_user_filters(
+pub unsafe fn zm_startup_user_filters(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

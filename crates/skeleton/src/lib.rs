@@ -395,13 +395,13 @@ pub unsafe fn zif_test2(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub extern "C" fn zm_activate_skeleton(
+pub fn zm_activate_skeleton(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_skeleton(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_skeleton(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

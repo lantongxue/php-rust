@@ -760,7 +760,7 @@ fn standard_module_entry() -> *mut c::_zend_module_entry {
         // back to the plain "Version" row (ext/standard/info.c:152)
         // — the same class of gap round 19 fixed for the Core entry
         // below (cross-module fn pointer, same transmute idiom).
-        let info_func: unsafe extern "C" fn(*mut bf::zend_module_entry) =
+        let info_func: unsafe fn(*mut bf::zend_module_entry) =
             bf::zm_info_basic;
         module.info_func = Some(std::mem::transmute(info_func));
         let deps = Box::leak(Box::new([
@@ -815,7 +815,7 @@ fn core_module_entry() -> *mut c::_zend_module_entry {
         // row (ext/standard/info.c:152). Cross-module fn pointer,
         // so it needs the usual transmute (via a typed binding —
         // transmuting the zero-sized fn item directly is rejected).
-        let info_func: unsafe extern "C" fn(*mut mm::zend_module_entry) =
+        let info_func: unsafe fn(*mut mm::zend_module_entry) =
             mm::zm_info_php_core;
         module.info_func = Some(std::mem::transmute(info_func));
         module.module_number = CORE_MODULE_NUMBER;
@@ -894,7 +894,7 @@ static CLI_SERVER_INI_ENTRIES: php_zend_helpers::SyncStatic<[zi::zend_ini_entry_
 /// is just DISPLAY_INI_ENTRIES (php_cli_server.c:483-486). Cross-module
 /// fn pointer, so it needs the usual transmute (via a typed binding —
 /// transmuting the zero-sized fn item directly is rejected).
-unsafe extern "C" fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
+unsafe fn zm_info_cli_server(module: *mut c::_zend_module_entry) {
     ini::display_ini_entries(std::mem::transmute(module));
 }
 
@@ -915,7 +915,7 @@ fn cgi_module_entry() -> *mut c::_zend_module_entry {
         module.type_0 = crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         module.name = b"cgi-fcgi\0".as_ptr() as *mut c_char;
         module.version = mm::PHP_VERSION.as_ptr();
-        let info_func: unsafe extern "C" fn(*mut c::_zend_module_entry) =
+        let info_func: unsafe fn(*mut c::_zend_module_entry) =
             zm_info_cgi;
         module.info_func = Some(std::mem::transmute(info_func));
         module.module_number = CGI_MODULE_NUMBER;
@@ -930,7 +930,7 @@ fn cli_server_module_entry() -> *mut c::_zend_module_entry {
         module.type_0 = crate::zend::MODULE_PERSISTENT as std::ffi::c_uchar;
         module.name = b"cli_server\0".as_ptr() as *mut c_char;
         module.version = mm::PHP_VERSION.as_ptr();
-        let info_func: unsafe extern "C" fn(*mut c::_zend_module_entry) =
+        let info_func: unsafe fn(*mut c::_zend_module_entry) =
             zm_info_cli_server;
         module.info_func = Some(std::mem::transmute(info_func));
         module.module_number = CLI_SERVER_MODULE_NUMBER;

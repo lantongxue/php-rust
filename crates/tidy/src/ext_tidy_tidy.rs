@@ -3008,7 +3008,7 @@ unsafe fn php_tidy_parse_string(
     tidy_doc_update_properties(obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_tidy(
+pub unsafe fn zm_startup_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3090,7 +3090,7 @@ pub unsafe extern "C" fn zm_startup_tidy(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_activate_tidy(
+pub unsafe fn zm_activate_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3101,7 +3101,7 @@ pub unsafe extern "C" fn zm_activate_tidy(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_deactivate_tidy(
+pub unsafe fn zm_deactivate_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -3112,14 +3112,14 @@ pub unsafe extern "C" fn zm_deactivate_tidy(
     ) != 0;
     return SUCCESS;
 }
-unsafe extern "C" fn zm_shutdown_tidy(
+unsafe fn zm_shutdown_tidy(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-unsafe extern "C" fn zm_info_tidy(mut zend_module: *mut zend_module_entry) {
+unsafe fn zm_info_tidy(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

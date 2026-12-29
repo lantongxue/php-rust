@@ -663,7 +663,7 @@ unsafe extern "C" fn sysvmsg_queue_free_obj(mut object: *mut zend_object) {
     let mut sysvmsg_queue: *mut sysvmsg_queue_t = sysvmsg_queue_from_obj(object);
     zend_object_std_dtor(&raw mut (*sysvmsg_queue).std);
 }
-pub unsafe extern "C" fn zm_startup_sysvmsg(
+pub unsafe fn zm_startup_sysvmsg(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -695,7 +695,7 @@ pub unsafe extern "C" fn zm_startup_sysvmsg(
     register_sysvmsg_symbols(module_number);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_sysvmsg(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,

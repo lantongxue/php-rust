@@ -784,7 +784,7 @@ pub unsafe fn zm_activate_dir(
     dir_globals.default_dir = ::core::ptr::null_mut::<zend_resource>();
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_startup_dir(
+pub unsafe fn zm_startup_dir(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {

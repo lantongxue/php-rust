@@ -1047,7 +1047,7 @@ unsafe extern "C" fn sysvsem_free_obj(mut object: *mut zend_object) {
     semop((*sem_ptr).semid, &raw mut sop as *mut sembuf, opcount as size_t);
     zend_object_std_dtor(&raw mut (*sem_ptr).std);
 }
-pub unsafe extern "C" fn zm_startup_sysvsem(
+pub unsafe fn zm_startup_sysvsem(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1077,7 +1077,7 @@ pub unsafe extern "C" fn zm_startup_sysvsem(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zm_info_sysvsem(mut zend_module: *mut zend_module_entry) {
+pub unsafe fn zm_info_sysvsem(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
         2 as ::core::ffi::c_int,
