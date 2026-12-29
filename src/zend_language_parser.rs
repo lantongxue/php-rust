@@ -102,7 +102,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn zend_ast_destroy(ast: *mut zend_ast);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;

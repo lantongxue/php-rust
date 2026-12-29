@@ -91,12 +91,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memmove(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -198,19 +192,10 @@ extern "C" {
     fn _emalloc_48() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_hash_add_empty_element(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_strtod(
         s00: *const ::core::ffi::c_char,

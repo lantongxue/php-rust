@@ -82,11 +82,9 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zend_hash_destroy(ht: *mut HashTable);
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_store_del(object: *mut zend_object);
     static mut zend_ce_fiber: *mut zend_class_entry;
     fn zend_objects_destroy_object(object: *mut zend_object);
     fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
-    fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

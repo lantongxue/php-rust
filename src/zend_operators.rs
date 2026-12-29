@@ -65,21 +65,11 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn strcoll(
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
@@ -89,18 +79,9 @@ extern "C" {
         __x: ::core::ffi::c_double,
         __y: ::core::ffi::c_double,
     ) -> ::core::ffi::c_double;
-    fn fmod(
-        __x: ::core::ffi::c_double,
-        __y: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
     static std_object_handlers: zend_object_handlers;
     static mut zend_ce_closure: *mut zend_class_entry;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
-    fn zend_std_cast_object_tostring(
-        object: *mut zend_object,
-        writeobj: *mut zval,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_get_properties_for(
         obj: *mut zval,
         purpose: zend_prop_purpose,
@@ -133,19 +114,6 @@ extern "C" {
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn object_init(arg: *mut zval);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc_1536() -> *mut ::core::ffi::c_void;
     fn _emalloc_192() -> *mut ::core::ffi::c_void;
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
@@ -178,50 +146,9 @@ extern "C" {
     fn _emalloc_8() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree_768(_: *mut ::core::ffi::c_void);
-    fn _efree_3072(_: *mut ::core::ffi::c_void);
-    fn _efree_8(_: *mut ::core::ffi::c_void);
-    fn _efree_16(_: *mut ::core::ffi::c_void);
-    fn _efree_24(_: *mut ::core::ffi::c_void);
-    fn _efree_32(_: *mut ::core::ffi::c_void);
-    fn _efree_40(_: *mut ::core::ffi::c_void);
-    fn _efree_48(_: *mut ::core::ffi::c_void);
-    fn _efree_56(_: *mut ::core::ffi::c_void);
-    fn _efree_64(_: *mut ::core::ffi::c_void);
-    fn _efree_80(_: *mut ::core::ffi::c_void);
-    fn _efree_96(_: *mut ::core::ffi::c_void);
-    fn _efree_112(_: *mut ::core::ffi::c_void);
-    fn _efree_128(_: *mut ::core::ffi::c_void);
-    fn _efree_160(_: *mut ::core::ffi::c_void);
-    fn _efree_192(_: *mut ::core::ffi::c_void);
-    fn _efree_256(_: *mut ::core::ffi::c_void);
-    fn _efree_320(_: *mut ::core::ffi::c_void);
-    fn _efree_384(_: *mut ::core::ffi::c_void);
-    fn _efree_448(_: *mut ::core::ffi::c_void);
-    fn _efree_512(_: *mut ::core::ffi::c_void);
-    fn _efree_640(_: *mut ::core::ffi::c_void);
-    fn _efree_896(_: *mut ::core::ffi::c_void);
-    fn _efree_1024(_: *mut ::core::ffi::c_void);
-    fn _efree_1280(_: *mut ::core::ffi::c_void);
-    fn _efree_1536(_: *mut ::core::ffi::c_void);
-    fn _efree_1792(_: *mut ::core::ffi::c_void);
-    fn _efree_2048(_: *mut ::core::ffi::c_void);
-    fn _efree_2560(_: *mut ::core::ffi::c_void);
-    fn _efree_224(_: *mut ::core::ffi::c_void);
-    fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
-    fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     fn zend_hash_add_new(
         ht: *mut HashTable,
         key: *mut zend_string,
@@ -247,7 +174,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
     fn zend_proptable_to_symtable(
         ht: *mut HashTable,
@@ -256,7 +182,6 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_add_ref(p: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,
@@ -270,7 +195,6 @@ extern "C" {
     ) -> ::core::ffi::c_double;
     pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut zend_ce_arithmetic_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;

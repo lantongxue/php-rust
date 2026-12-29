@@ -45,24 +45,7 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_copy_ctor_func(zvalue: *mut zval);
-    fn zend_memnstr_ex(
-        haystack: *const ::core::ffi::c_char,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        end: *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
     fn _convert_to_string(op: *mut zval);
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strcasecmp(

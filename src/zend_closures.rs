@@ -91,15 +91,6 @@ extern "C" {
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
     ) -> zend_result;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn zend_wrong_parameters_none_error();
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
@@ -109,16 +100,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
@@ -195,7 +176,6 @@ extern "C" {
         str3_len: size_t,
     ) -> *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     static zend_empty_array: HashTable;
     fn zend_hash_real_init_mixed(ht: *mut HashTable);
     fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
@@ -210,10 +190,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,

@@ -86,21 +86,11 @@ extern "C" {
     fn write(__fd: ::core::ffi::c_int, __buf: *const ::core::ffi::c_void, __n: size_t) -> ssize_t;
     fn _exit(__status: ::core::ffi::c_int) -> !;
     fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_vspprintf(
@@ -203,8 +193,6 @@ extern "C" {
     fn _efree_40(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn is_zend_mm() -> bool;
     fn zend_handle_delayed_oom();
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
@@ -213,7 +201,6 @@ extern "C" {
         signo: ::core::ffi::c_int,
         handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
     );
-    fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn zend_string_concat3(
         str1: *const ::core::ffi::c_char,
@@ -223,13 +210,11 @@ extern "C" {
         str3: *const ::core::ffi::c_char,
         str3_len: size_t,
     ) -> *mut zend_string;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     fn zend_str_tolower_copy(
         dest: *mut ::core::ffi::c_char,
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
     fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
     pub static mut compiler_globals: _zend_compiler_globals;
@@ -243,8 +228,6 @@ extern "C" {
     fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
     fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
-    fn zend_objects_store_del(object: *mut zend_object);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn zend_get_constant_ex(
         name: *mut zend_string,
         scope: *mut zend_class_entry,

@@ -46,11 +46,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_1280() -> *mut ::core::ffi::c_void;
@@ -85,7 +80,6 @@ extern "C" {
     fn _emalloc_384() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;

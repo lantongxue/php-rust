@@ -45,12 +45,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -110,8 +104,6 @@ extern "C" {
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,
@@ -125,7 +117,6 @@ extern "C" {
     );
     fn zend_llist_destroy(l: *mut zend_llist);
     fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
 }

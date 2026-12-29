@@ -48,16 +48,6 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn memrchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strrchr(
         __s: *const ::core::ffi::c_char,
         __c: ::core::ffi::c_int,
@@ -83,7 +73,6 @@ extern "C" {
         name: *const zend_string,
         scope: *mut zend_class_entry,
     ) -> zend_result;
-    fn zend_separate_class_constants_table(class_type: *mut zend_class_entry) -> *mut HashTable;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
@@ -119,7 +108,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
@@ -129,20 +117,11 @@ extern "C" {
         pDestructor: dtor_func_t,
         persistent: bool,
     );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_apply_with_argument(
         ht: *mut HashTable,
         apply_func: apply_func_arg_t,
         _: *mut ::core::ffi::c_void,
     );
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     fn zend_str_tolower_copy(
         dest: *mut ::core::ffi::c_char,
@@ -169,14 +148,6 @@ extern "C" {
         attributes: *mut HashTable,
         str: *const ::core::ffi::c_char,
         len: size_t,
-    ) -> *mut zend_attribute;
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
     ) -> *mut zend_attribute;
 }
 pub type size_t = usize;

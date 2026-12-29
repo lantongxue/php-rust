@@ -43,7 +43,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -73,11 +72,6 @@ extern "C" {
         value: *mut zval,
         cache_slot: *mut *mut ::core::ffi::c_void,
     ) -> *mut zval;
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     fn zend_error_at(
         type_0: ::core::ffi::c_int,
         filename: *mut zend_string,
@@ -121,16 +115,6 @@ extern "C" {
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
-    fn zval_get_double_func(op: *const zval) -> ::core::ffi::c_double;
-    fn zend_string_tolower_ex(
-        str: *mut zend_string,
-        persistent: bool,
-    ) -> *mut zend_string;
     static mut zend_func_info_rid: ::core::ffi::c_int;
     fn zend_get_func_info(
         call_info: *const zend_call_info,

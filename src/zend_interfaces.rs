@@ -54,11 +54,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_cast_object_tostring(
-        object: *mut zend_object,
-        writeobj: *mut zval,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
@@ -97,7 +92,6 @@ extern "C" {
     fn zend_iterator_init(iter: *mut zend_object_iterator);
     fn zend_iterator_dtor(iter: *mut zend_object_iterator);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;
     fn _emalloc_56() -> *mut ::core::ffi::c_void;
@@ -131,48 +125,9 @@ extern "C" {
     fn _emalloc_40() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree_160(_: *mut ::core::ffi::c_void);
-    fn _efree_56(_: *mut ::core::ffi::c_void);
-    fn _efree_64(_: *mut ::core::ffi::c_void);
-    fn _efree_80(_: *mut ::core::ffi::c_void);
-    fn _efree_96(_: *mut ::core::ffi::c_void);
-    fn _efree_112(_: *mut ::core::ffi::c_void);
-    fn _efree_128(_: *mut ::core::ffi::c_void);
-    fn _efree_192(_: *mut ::core::ffi::c_void);
-    fn _efree_224(_: *mut ::core::ffi::c_void);
-    fn _efree_256(_: *mut ::core::ffi::c_void);
-    fn _efree_320(_: *mut ::core::ffi::c_void);
-    fn _efree_384(_: *mut ::core::ffi::c_void);
-    fn _efree_448(_: *mut ::core::ffi::c_void);
-    fn _efree_512(_: *mut ::core::ffi::c_void);
-    fn _efree_640(_: *mut ::core::ffi::c_void);
-    fn _efree_896(_: *mut ::core::ffi::c_void);
-    fn _efree_1024(_: *mut ::core::ffi::c_void);
-    fn _efree_1280(_: *mut ::core::ffi::c_void);
-    fn _efree_1536(_: *mut ::core::ffi::c_void);
-    fn _efree_8(_: *mut ::core::ffi::c_void);
-    fn _efree_16(_: *mut ::core::ffi::c_void);
-    fn _efree_1792(_: *mut ::core::ffi::c_void);
-    fn _efree_24(_: *mut ::core::ffi::c_void);
-    fn _efree_2048(_: *mut ::core::ffi::c_void);
-    fn _efree_2560(_: *mut ::core::ffi::c_void);
-    fn _efree_3072(_: *mut ::core::ffi::c_void);
-    fn _efree_32(_: *mut ::core::ffi::c_void);
-    fn _efree_40(_: *mut ::core::ffi::c_void);
-    fn _efree_48(_: *mut ::core::ffi::c_void);
-    fn _efree_768(_: *mut ::core::ffi::c_void);
-    fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
-    fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn zend_hash_str_find_ptr_lc(
         ht: *const HashTable,
         str: *const ::core::ffi::c_char,
@@ -180,7 +135,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
-    fn zend_get_gc_buffer_grow(gc_buffer: *mut zend_get_gc_buffer);
     fn zend_hooked_object_get_iterator(
         ce: *mut zend_class_entry,
         object: *mut zval,
@@ -190,8 +144,6 @@ extern "C" {
         class_ce: *const zend_class_entry,
         interface_ce: *const zend_class_entry,
     ) -> bool;
-    fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
-    fn zend_object_is_true(op: *const zval) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);

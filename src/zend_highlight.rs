@@ -40,7 +40,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut zend_write: zend_write_func_t;
     fn lex_scan(zendlval: *mut zval, elem: *mut zend_parser_stack_elem) -> ::core::ffi::c_int;
     fn _efree(ptr: *mut ::core::ffi::c_void);

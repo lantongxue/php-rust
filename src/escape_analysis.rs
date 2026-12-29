@@ -56,7 +56,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_objects_destroy_object(object: *mut zend_object);
-    fn zend_array_type_info(zv: *const zval) -> uint32_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

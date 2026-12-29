@@ -53,18 +53,11 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memrchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_bad_method_call(
@@ -73,7 +66,6 @@ extern "C" {
         scope: *const zend_class_entry,
     );
     fn zend_abstract_method_call(fbc: *const zend_function);
-    fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
@@ -157,7 +149,6 @@ extern "C" {
         ht: *const HashTable,
         key: *mut zend_string,
     ) -> *mut ::core::ffi::c_void;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
@@ -167,9 +158,7 @@ extern "C" {
     fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zval_get_double_func(op: *const zval) -> ::core::ffi::c_double;
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn _try_convert_to_string(op: *mut zval) -> bool;
     fn zend_is_true(op: *const zval) -> bool;
-    fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
@@ -188,8 +177,6 @@ extern "C" {
         scope: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zval;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_append_double(
         str: *mut smart_str,
         num: ::core::ffi::c_double,

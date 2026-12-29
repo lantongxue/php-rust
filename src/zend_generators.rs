@@ -139,24 +139,14 @@ extern "C" {
     fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
-    fn zend_get_gc_buffer_grow(gc_buffer: *mut zend_get_gc_buffer);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
     fn zend_clean_and_cache_symbol_table(symbol_table: *mut zend_array);
     fn zend_free_compiled_variables(execute_data: *mut zend_execute_data);
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
     static mut zend_ce_iterator: *mut zend_class_entry;

@@ -63,15 +63,6 @@ extern "C" {
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn zend_call_function(
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
@@ -121,21 +112,13 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
-    fn zend_get_gc_buffer_grow(gc_buffer: *mut zend_get_gc_buffer);
     fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_vm_stack_destroy();
-    fn zend_objects_store_del(object: *mut zend_object);
     fn make_fcontext(
         sp: *mut ::core::ffi::c_void,
         size: size_t,
@@ -182,7 +165,6 @@ extern "C" {
         __len: size_t,
         __advice: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

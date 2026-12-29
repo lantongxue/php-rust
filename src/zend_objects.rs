@@ -31,9 +31,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     static std_object_handlers: zend_object_handlers;
-    fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
@@ -46,15 +44,6 @@ extern "C" {
         ...
     );
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
@@ -122,7 +111,6 @@ extern "C" {
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_real_init_mixed(ht: *mut HashTable);
     fn zend_hash_extend(ht: *mut HashTable, nSize: uint32_t, packed: bool);
@@ -130,9 +118,7 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_add_ref(p: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_ref_add_type_source(
@@ -145,7 +131,6 @@ extern "C" {
     );
     fn zend_get_executed_scope() -> *mut zend_class_entry;
     fn zend_objects_store_put(object: *mut zend_object);
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_get_property_info_for_slot_slow(
         obj: *mut zend_object,
         slot: *mut zval,

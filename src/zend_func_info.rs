@@ -35,14 +35,12 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,
@@ -50,10 +48,8 @@ extern "C" {
         persistent: bool,
     );
     fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     fn zend_get_resource_handle(module_name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn zend_array_type_info(zv: *const zval) -> uint32_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;

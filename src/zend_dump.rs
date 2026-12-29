@@ -34,7 +34,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
@@ -45,7 +44,6 @@ extern "C" {
     static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
     fn zend_get_opcode_flags(opcode: uint8_t) -> uint32_t;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_func_info_rid: ::core::ffi::c_int;
     fn smart_str_append_escaped(str: *mut smart_str, s: *const ::core::ffi::c_char, l: size_t);
 }

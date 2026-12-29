@@ -135,8 +135,6 @@ extern "C" {
     );
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_array_destroy(ht: *mut HashTable);
-    fn rc_dtor_func(p: *mut zend_refcounted);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn sub_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;

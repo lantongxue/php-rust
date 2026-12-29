@@ -95,16 +95,6 @@ extern "C" {
         file_handle: *mut zend_file_handle,
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
@@ -209,12 +199,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn zend_string_init(
         str: *const ::core::ffi::c_char,
@@ -293,16 +277,8 @@ extern "C" {
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_handle_delayed_oom();
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn gc_enable(enable: bool) -> bool;
     fn gc_enabled() -> bool;
     static zend_empty_array: HashTable;
@@ -315,7 +291,6 @@ extern "C" {
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_add_empty_element(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_graceful_reverse_destroy(ht: *mut HashTable);
-    fn zend_array_destroy(ht: *mut HashTable);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
@@ -348,7 +323,6 @@ extern "C" {
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_is_executing() -> bool;
-    fn zend_objects_store_del(object: *mut zend_object);
     fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
     fn zend_destroy_rsrc_list(ht: *mut HashTable);
     static mut zend_ce_error: *mut zend_class_entry;
@@ -379,8 +353,6 @@ extern "C" {
         limit: ::core::ffi::c_int,
     );
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_append_double(
         str: *mut smart_str,
         num: ::core::ffi::c_double,
@@ -397,7 +369,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
