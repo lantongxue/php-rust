@@ -60544,7 +60544,7 @@ unsafe fn z_try_addref_p(pz: *mut zval) {
 }
 
 use crate::ext_opcache_jit_zend_jit_helpers::help603c_zval_null as zval_set_null;
-unsafe fn zval_set_double(z: *mut zval, d: f64) {
+fn zval_set_double(z: &mut zval, d: f64) {
     (*z).value.dval = d;
     (*z).u1.type_info = IS_DOUBLE as u32;
 }
@@ -60702,12 +60702,9 @@ pub unsafe extern "C" fn zend_jit_trace_exit(
                     .i as zend_long,
                 );
             } else if stack_type(stack, i) == IS_DOUBLE {
-                zval_set_double(
-                    ex_var_num_ptr(execute_data, i),
-                    (*(*t).constants
+                zval_set_double(&mut *(ex_var_num_ptr(execute_data, i)), (*(*t).constants
                         .add(stack_ref(stack, i) as usize))
-                    .d,
-                );
+                    .d);
             } else {
                 unreachable!() // ZEND_UNREACHABLE
             }
@@ -60774,10 +60771,7 @@ pub unsafe extern "C" fn zend_jit_trace_exit(
                     *(ptr as *const zend_long),
                 );
             } else if stack_type(stack, i) == IS_DOUBLE {
-                zval_set_double(
-                    ex_var_num_ptr(execute_data, i),
-                    *(ptr as *const f64),
-                );
+                zval_set_double(&mut *(ex_var_num_ptr(execute_data, i)), *(ptr as *const f64));
             } else {
                 unreachable!() // ZEND_UNREACHABLE
             }
@@ -60790,7 +60784,7 @@ pub unsafe extern "C" fn zend_jit_trace_exit(
             } else if stack_type(stack, i) == IS_DOUBLE {
                 let val = (*regs).fpr
                     [(stack_reg(stack, i) - ZREG_FIRST_FPR) as usize];
-                zval_set_double(ex_var_num_ptr(execute_data, i), val);
+                zval_set_double(&mut *(ex_var_num_ptr(execute_data, i)), val);
             } else {
                 unreachable!() // ZEND_UNREACHABLE
             }

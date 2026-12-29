@@ -40,15 +40,15 @@ unsafe fn val_at(values: *const ir_sccp_val, ref_: ir_ref) -> *mut ir_sccp_val {
     values.offset(ref_ as isize) as *mut ir_sccp_val
 }
 /// insn->opt (op | type<<8, the uint16 overlay).
-unsafe fn opt_of(insn: *const ir_insn) -> u32 {
+fn opt_of(insn: &ir_insn) -> u32 {
     (*insn).optx() & 0xffff
 }
-unsafe fn set_opt(insn: *mut ir_insn, opt: u32) {
+fn set_opt(insn: &mut ir_insn, opt: u32) {
     (*insn).op = opt as u8;
     (*insn).type_ = (opt >> 8) as u8;
 }
 use crate::ext_opcache_jit_ir::set_optx as set_optx;
-unsafe fn set_val_u64(insn: *mut ir_insn, v: u64) {
+fn set_val_u64(insn: &mut ir_insn, v: u64) {
     (*insn).op2 = v as u32 as ir_ref;
     (*insn).op3 = (v >> 32) as u32 as ir_ref;
 }
@@ -276,10 +276,10 @@ unsafe fn ir_sccp_meet_const(
     debug_assert!(ir_is_const_op((*val_insn).op) || ir_is_sym_const((*val_insn).op));
 
     if (*val_at(values, ref_)).op == IR_TOP {
-        set_optx(val_at(values, ref_), opt_of(val_insn));
-        set_val_u64(val_at(values, ref_), (*val_insn).val().u64_);
+        set_optx(val_at(values, ref_), opt_of(&*(val_insn)));
+        set_val_u64(&mut *(val_at(values, ref_)), (*val_insn).val().u64_);
         return true;
-    } else if opt_of(val_at(values, ref_)) == opt_of(val_insn) {
+    } else if opt_of(&*(val_at(values, ref_))) == opt_of(&*(val_insn)) {
         if (*val_at(values, ref_)).val().u64_ == (*val_insn).val().u64_ {
             return false;
         }
@@ -318,7 +318,7 @@ unsafe fn ir_sccp_fold(
     ref_: ir_ref,
     mut insn: *const ir_insn,
 ) -> ir_ref {
-    let mut opt = opt_of(insn);
+    let mut opt = opt_of(&*(insn));
     let mut op1 = ir_sccp_identity(ctx, values, (*insn).op1);
     let mut op2 = ir_sccp_identity(ctx, values, (*insn).op2);
     let mut op3 = ir_sccp_identity(ctx, values, (*insn).op3);
@@ -507,7 +507,7 @@ unsafe fn ir_sccp_analyze_phi(
             }
             if check_const
                 && (php_zend_type_core::ptr_is_absent(new_const.is_null())
-                    || opt_of(new_const) != opt_of(v)
+                    || opt_of(&*(new_const)) != opt_of(&*(v))
                     || (*new_const).val().u64_ != (*v).val().u64_)
             {
                 make_bottom_ex!(ctx, values, worklist, i);
@@ -962,7 +962,7 @@ unsafe fn ir_sccp_make_nop(ctx: *mut ir_ctx, ref_: ir_ref) {
     clear_uses(ctx, ref_);
     let insn = base(ctx, ref_);
     let n = (*insn).inputs_count as ir_ref;
-    set_opt(insn, IR_NOP as u32);
+    set_opt(&mut *(insn), IR_NOP as u32);
     let mut j: ir_ref = 1;
     let mut p = ops_ptr(insn).add(1);
     while j <= n {
@@ -982,7 +982,7 @@ unsafe fn ir_sccp_remove_insn(
     clear_uses(ctx, ref_);
     let insn = base(ctx, ref_);
     let n = (*insn).inputs_count as ir_ref;
-    set_opt(insn, IR_NOP as u32);
+    set_opt(&mut *(insn), IR_NOP as u32);
     let mut j: ir_ref = 1;
     let mut p = ops_ptr(insn).add(1);
     while j <= n {
@@ -1023,7 +1023,7 @@ unsafe fn ir_sccp_replace_insn(
     }
 
     let mut n = (*insn).inputs_count as ir_ref;
-    set_opt(insn, IR_NOP as u32);
+    set_opt(&mut *(insn), IR_NOP as u32);
     let mut j: ir_ref = 1;
     let mut p = ops_ptr(insn).add(1);
     while j <= n {
@@ -1345,7 +1345,7 @@ unsafe fn ir_iter_remove_insn(
     clear_uses(ctx, ref_);
     let insn = base(ctx, ref_);
     let n = (*insn).inputs_count as ir_ref;
-    set_opt(insn, IR_NOP as u32);
+    set_opt(&mut *(insn), IR_NOP as u32);
     let mut j: ir_ref = 1;
     let mut p = ops_ptr(insn).add(1);
     while j <= n {
@@ -1420,7 +1420,7 @@ unsafe fn ir_iter_replace_insn(
 ) {
     let insn = base(ctx, ref_);
     let n = (*insn).inputs_count as ir_ref;
-    set_opt(insn, IR_NOP as u32);
+    set_opt(&mut *(insn), IR_NOP as u32);
     let mut j: ir_ref = 1;
     let mut p = ops_ptr(insn).add(1);
     while j <= n {
@@ -1519,7 +1519,7 @@ unsafe fn ir_iter_find_cse(
                 let use_ = *p;
                 if use_ != ref_ {
                     let use_insn = base(ctx, use_);
-                    if opt_of(use_insn) == opt
+                    if opt_of(&*(use_insn)) == opt
                         && (*use_insn).op1 == op1
                         && (*use_insn).op2 == op2
                     {
@@ -1546,7 +1546,7 @@ unsafe fn ir_iter_find_cse(
                 let use_ = *p;
                 if use_ != ref_ {
                     let use_insn = base(ctx, use_);
-                    if opt_of(use_insn) == opt {
+                    if opt_of(&*(use_insn)) == opt {
                         debug_assert!((*use_insn).op1 == op1);
                         debug_assert!((*use_insn).op2 == op2);
                         debug_assert!((*use_insn).op3 == op3);
@@ -1582,7 +1582,7 @@ unsafe fn ir_iter_find_cse(
                 let use_ = *p;
                 if use_ != ref_ {
                     let use_insn = base(ctx, use_);
-                    if opt_of(use_insn) == opt
+                    if opt_of(&*(use_insn)) == opt
                         && (*use_insn).op1 == op1
                         && (*use_insn).op2 == op2
                         && (*use_insn).op3 == op3
@@ -1605,7 +1605,7 @@ unsafe fn ir_iter_find_cse(
 // ir_iter_fold (ir_sccp.c:1449-1535).
 unsafe fn ir_iter_fold(ctx: *mut ir_ctx, ref_: ir_ref, worklist: *mut ir_bitqueue) {
     let mut insn = base(ctx, ref_);
-    let mut opt = opt_of(insn);
+    let mut opt = opt_of(&*(insn));
     let mut op1 = (*insn).op1;
     let mut op2 = (*insn).op2;
     let mut op3 = (*insn).op3;
@@ -1629,7 +1629,7 @@ unsafe fn ir_iter_fold(ctx: *mut ir_ctx, ref_: ir_ref, worklist: *mut ir_bitqueu
                     let copy = ir_iter_find_cse(
                         ctx,
                         ref_,
-                        opt_of(&(*ctx).fold_insn),
+                        opt_of(&*(&(*ctx).fold_insn)),
                         (*ctx).fold_insn.op1,
                         (*ctx).fold_insn.op2,
                         (*ctx).fold_insn.op3,
@@ -1641,12 +1641,12 @@ unsafe fn ir_iter_fold(ctx: *mut ir_ctx, ref_: ir_ref, worklist: *mut ir_bitqueu
                     }
                 }
                 insn = base(ctx, ref_);
-                if opt_of(insn) != opt_of(&(*ctx).fold_insn)
+                if opt_of(&*(insn)) != opt_of(&*(&(*ctx).fold_insn))
                     || (*insn).op1 != (*ctx).fold_insn.op1
                     || (*insn).op2 != (*ctx).fold_insn.op2
                     || (*insn).op3 != (*ctx).fold_insn.op3
                 {
-                    set_optx(insn, opt_of(&(*ctx).fold_insn));
+                    set_optx(insn, opt_of(&*(&(*ctx).fold_insn)));
                     debug_assert!(
                         ir_op_flags[(opt & IR_OPT_OP_MASK) as usize]
                             & IR_OP_FLAG_VAR_INPUTS == 0
@@ -3833,7 +3833,7 @@ unsafe fn ir_iter_optimize_condition(
         condition_insn = base(ctx, condition);
     }
 
-    if opt_of(condition_insn) == ir_opt(IR_NOT as u32, IR_BOOL as u32) {
+    if opt_of(&*(condition_insn)) == ir_opt(IR_NOT as u32, IR_BOOL as u32) {
         *swap = true;
         condition = (*condition_insn).op1;
         condition_insn = base(ctx, condition);

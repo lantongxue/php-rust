@@ -297,14 +297,14 @@ fn helpa_ex_var_to_num(n: u32) -> u32 {
 use crate::ext_opcache_jit_zend_jit_vm_helpers::rt_constant as helpa_rt_constant;
 
 /// Z_TYPE_P(zv) (zend_types.h:682,693).
-unsafe fn helpa_z_type_p(zv: *const zval) -> u8 {
+unsafe fn helpa_z_type_p(mut zv: *const zval) -> u8 {
     (*zv).u1.v.type_
 }
 
 /// Z_PTR_P(zv) and friends (Z_FUNC_P / Z_STR_P /
 /// Z_CE_P / Z_OBJ_P / Z_REF_P are all the value
 /// word cast, zend_types.h:1026-1094).
-unsafe fn helpa_z_ptr_p(zv: *const zval) -> *mut c_void {
+unsafe fn helpa_z_ptr_p(mut zv: *const zval) -> *mut c_void {
     (*zv).value.ptr
 }
 
@@ -1449,7 +1449,7 @@ unsafe fn helpb_z_str_p(zv: *mut zval) -> *mut zend_string {
 }
 
 /// Z_DVAL_P(zv) (zend_types.h:1037).
-unsafe fn helpb_z_dval_p(zv: *mut zval) -> f64 {
+unsafe fn helpb_z_dval_p(mut zv: *mut zval) -> f64 {
     (*zv).value.dval
 }
 
@@ -1495,7 +1495,7 @@ unsafe fn helpb_gc_refcount(p: *const c_void) -> u32 {
 /// ZVAL_COPY_VALUE(z, v) (zend_types.h:1457-1463,
 /// SIZEOF_SIZE_T == 8 arm): value word + type_info,
 /// u2 untouched.
-unsafe fn helpb_zval_copy_value(z: *mut zval, v: *mut zval) {
+unsafe fn helpb_zval_copy_value(mut z: *mut zval, mut v: *mut zval) {
     (*z).value.ptr = (*v).value.ptr;
     (*z).u1.type_info = (*v).u1.type_info;
 }
@@ -2627,7 +2627,7 @@ unsafe fn helpc_zstr_set_h(s: *mut zend_string, h: zend_ulong) {
 }
 
 /// Z_TYPE_FLAGS_P(z): u1.v.type_flags (byte at +9).
-unsafe fn helpc_z_type_flags_p(z: *const zval) -> u8 {
+unsafe fn helpc_z_type_flags_p(mut z: *const zval) -> u8 {
     (*z).u1.v.type_flags
 }
 
@@ -3828,20 +3828,20 @@ unsafe fn help603a_cache_addr(
 }
 
 /// Z_TYPE_P(zv) (zend_types.h:682,693).
-unsafe fn help603a_z_type_p(zv: *const zval) -> u8 {
+unsafe fn help603a_z_type_p(mut zv: *const zval) -> u8 {
     (*zv).u1.v.type_
 }
 
 /// Z_PTR_P(zv) and friends (Z_OBJ_P / Z_STR_P / Z_ARR_P
 /// / Z_REF_P / Z_INDIRECT_P are all the value word cast,
 /// zend_types.h:1026-1094).
-unsafe fn help603a_z_ptr_p(zv: *const zval) -> *mut c_void {
+unsafe fn help603a_z_ptr_p(mut zv: *const zval) -> *mut c_void {
     (*zv).value.ptr
 }
 
 /// Z_REFCOUNTED_P(z): the #if 1 form, type_flags != 0
 /// (zend_types.h:965-972).
-unsafe fn help603a_z_refcounted_p(zv: *const zval) -> bool {
+unsafe fn help603a_z_refcounted_p(mut zv: *const zval) -> bool {
     php_zend_type_core::value_is_nonzero((*zv).u1.v.type_flags)
 }
 
@@ -3931,7 +3931,7 @@ use self::helpc_zval_set_ptr_type as help603a_zval_set_ptr_type;
 /// SIZEOF_SIZE_T==8 form): value word + type_info; u2
 /// is not copied. Both words are loaded before either
 /// store, as upstream.
-unsafe fn help603a_zval_copy_value(z: *mut zval, v: *const zval) {
+unsafe fn help603a_zval_copy_value(mut z: *mut zval, mut v: *const zval) {
     let gc = (*v).value.ptr;
     let t = (*v).u1.type_info;
     (*z).value.ptr = gc;
@@ -4860,10 +4860,7 @@ pub unsafe extern "C" fn zend_jit_fetch_global_helper(
             as *mut zend_reference;
         *(new_ref as *mut u32) = 2;
         *((new_ref as *mut u8).add(4) as *mut u32) = HELP603A_GC_REFERENCE;
-        help603a_zval_copy_value(
-            (new_ref as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval,
-            value,
-        );
+        help603a_zval_copy_value((new_ref as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval, value);
         *((new_ref as *mut u8).add(HELP603A_REF_SOURCES_OFFSET)
             as *mut *mut c_void) = ::core::ptr::null_mut();
         help603a_zval_set_ptr_type(
@@ -5739,7 +5736,7 @@ use self::helpa_zval_copy_value as help603b_zval_copy_value;
 /// value, then GC_ADDREF if the copied type_info is
 /// refcounted (type_flags php_zend_type_core::value_is_nonzero(byte), the #if 1 form
 /// at zend_types.h:968-972).
-unsafe fn help603b_zval_copy(z: *mut zval, v: *const zval) {
+unsafe fn help603b_zval_copy(mut z: *mut zval, mut v: *const zval) {
     let gc = (*v).value.ptr;
     let t = (*v).u1.type_info;
     (*z).value.ptr = gc;
@@ -7347,7 +7344,7 @@ unsafe fn help603c_z_iserror_p(z: *const zval) -> bool {
 /// Z_PROP_FLAG_P(z) &= ~IS_PROP_REINITABLE
 /// (zend_types.h:1622-1624): Z_EXTRA_P(z) is
 /// z->u2.extra (offset 12).
-unsafe fn help603c_clear_prop_reinitable(z: *mut zval) {
+fn help603c_clear_prop_reinitable(z: &mut zval) {
     (*z).u2 &= !HELP603C_IS_PROP_REINITABLE;
 }
 
@@ -7629,7 +7626,7 @@ pub unsafe extern "C" fn zend_jit_assign_op_to_typed_prop(
         &mut z_copy,
         help603c_ex_uses_strict_types(execute_data),
     ) {
-        help603c_clear_prop_reinitable(zptr);
+        help603c_clear_prop_reinitable(&mut *(zptr));
         zval_ptr_dtor(zptr);
         helpc_zval_copy_value(zptr, &z_copy);
     } else {
@@ -7759,7 +7756,7 @@ pub unsafe extern "C" fn zend_jit_inc_typed_prop(
             let val = _zend_jit_throw_inc_prop_error(prop_info);
             help603c_zval_long(var_ptr, val);
         } else {
-            help603c_clear_prop_reinitable(var_ptr);
+            help603c_clear_prop_reinitable(&mut *(var_ptr));
         }
     } else if !zend_verify_property_type(
         prop_info,
@@ -7769,7 +7766,7 @@ pub unsafe extern "C" fn zend_jit_inc_typed_prop(
         zval_ptr_dtor(var_ptr);
         helpc_zval_copy_value(var_ptr, &tmp);
     } else {
-        help603c_clear_prop_reinitable(var_ptr);
+        help603c_clear_prop_reinitable(&mut *(var_ptr));
         zval_ptr_dtor(&mut tmp);
     }
 }
@@ -7800,7 +7797,7 @@ pub unsafe extern "C" fn zend_jit_dec_typed_prop(
             let val = _zend_jit_throw_dec_prop_error(prop_info);
             help603c_zval_long(var_ptr, val);
         } else {
-            help603c_clear_prop_reinitable(var_ptr);
+            help603c_clear_prop_reinitable(&mut *(var_ptr));
         }
     } else if !zend_verify_property_type(
         prop_info,
@@ -7810,7 +7807,7 @@ pub unsafe extern "C" fn zend_jit_dec_typed_prop(
         zval_ptr_dtor(var_ptr);
         helpc_zval_copy_value(var_ptr, &tmp);
     } else {
-        help603c_clear_prop_reinitable(var_ptr);
+        help603c_clear_prop_reinitable(&mut *(var_ptr));
         zval_ptr_dtor(&mut tmp);
     }
 }
@@ -7873,7 +7870,7 @@ pub unsafe extern "C" fn zend_jit_post_inc_typed_prop(
             let val = _zend_jit_throw_inc_prop_error(prop_info);
             help603c_zval_long(var_ptr, val);
         } else {
-            help603c_clear_prop_reinitable(var_ptr);
+            help603c_clear_prop_reinitable(&mut *(var_ptr));
         }
     } else if !zend_verify_property_type(
         prop_info,
@@ -7884,7 +7881,7 @@ pub unsafe extern "C" fn zend_jit_post_inc_typed_prop(
         helpc_zval_copy_value(var_ptr, result);
         help603c_zval_undef(result);
     } else {
-        help603c_clear_prop_reinitable(var_ptr);
+        help603c_clear_prop_reinitable(&mut *(var_ptr));
     }
 }
 
@@ -7917,7 +7914,7 @@ pub unsafe extern "C" fn zend_jit_post_dec_typed_prop(
             let val = _zend_jit_throw_dec_prop_error(prop_info);
             help603c_zval_long(var_ptr, val);
         } else {
-            help603c_clear_prop_reinitable(var_ptr);
+            help603c_clear_prop_reinitable(&mut *(var_ptr));
         }
     } else if !zend_verify_property_type(
         prop_info,
@@ -7928,7 +7925,7 @@ pub unsafe extern "C" fn zend_jit_post_dec_typed_prop(
         helpc_zval_copy_value(var_ptr, result);
         help603c_zval_undef(result);
     } else {
-        help603c_clear_prop_reinitable(var_ptr);
+        help603c_clear_prop_reinitable(&mut *(var_ptr));
     }
 }
 

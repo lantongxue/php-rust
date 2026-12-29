@@ -518,7 +518,7 @@ unsafe fn ir_gdbjit_initsect(ctx: *mut ir_gdbjit_ctx, sect: usize) {
         ((*ctx).p as usize).wrapping_sub(&raw const (*ctx).obj as usize);
 }
 
-unsafe fn ir_gdbjit_initsect_done(ctx: *mut ir_gdbjit_ctx, sect: usize) {
+fn ir_gdbjit_initsect_done(ctx: &mut ir_gdbjit_ctx, sect: usize) {
     (*ctx).obj.sect[sect].size = (*ctx).p as usize - (*ctx).startp as usize;
 }
 
@@ -546,25 +546,25 @@ unsafe fn ir_gdbjit_buildobj(ctx: *mut ir_gdbjit_ctx, sp_offset: u32, sp_adjustm
     (*ctx).p = (*obj).space.as_mut_ptr();
     ir_gdbjit_initsect(ctx, GDBJIT_SECT_shstrtab);
     ir_gdbjit_secthdr(ctx);
-    ir_gdbjit_initsect_done(ctx, GDBJIT_SECT_shstrtab);
+    ir_gdbjit_initsect_done(&mut *(ctx), GDBJIT_SECT_shstrtab);
     ir_gdbjit_initsect(ctx, GDBJIT_SECT_strtab);
     ir_gdbjit_symtab(ctx);
-    ir_gdbjit_initsect_done(ctx, GDBJIT_SECT_strtab);
+    ir_gdbjit_initsect_done(&mut *(ctx), GDBJIT_SECT_strtab);
     ir_gdbjit_initsect(ctx, GDBJIT_SECT_debug_info);
     ir_gdbjit_debuginfo(ctx);
-    ir_gdbjit_initsect_done(ctx, GDBJIT_SECT_debug_info);
+    ir_gdbjit_initsect_done(&mut *(ctx), GDBJIT_SECT_debug_info);
     ir_gdbjit_initsect(ctx, GDBJIT_SECT_debug_abbrev);
     ir_gdbjit_debugabbrev(ctx);
-    ir_gdbjit_initsect_done(ctx, GDBJIT_SECT_debug_abbrev);
+    ir_gdbjit_initsect_done(&mut *(ctx), GDBJIT_SECT_debug_abbrev);
     ir_gdbjit_initsect(ctx, GDBJIT_SECT_debug_line);
     ir_gdbjit_debugline(ctx);
-    ir_gdbjit_initsect_done(ctx, GDBJIT_SECT_debug_line);
+    ir_gdbjit_initsect_done(&mut *(ctx), GDBJIT_SECT_debug_line);
     // SECTALIGN(ctx->p, sizeof(uintptr_t))
     (*ctx).p = (((*ctx).p as usize + (::core::mem::size_of::<usize>() - 1))
         & !(::core::mem::size_of::<usize>() - 1)) as *mut u8;
     ir_gdbjit_initsect(ctx, GDBJIT_SECT_eh_frame);
     ir_gdbjit_ehframe(ctx, sp_offset, sp_adjustment);
-    ir_gdbjit_initsect_done(ctx, GDBJIT_SECT_eh_frame);
+    ir_gdbjit_initsect_done(&mut *(ctx), GDBJIT_SECT_eh_frame);
     (*ctx).objsize = ((*ctx).p as usize).wrapping_sub(obj as usize);
 
     debug_assert!((*ctx).objsize < ::core::mem::size_of::<ir_gdbjit_obj>());

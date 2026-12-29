@@ -1323,7 +1323,7 @@ fn ir_is_power_of_two(x: u64) -> bool {
 }
 /// IR_IS_FP_ZERO (ir_emit_x86.h:1519); takes the insn
 /// by value like the C macro.
-unsafe fn ir_is_fp_zero(insn: *const ir_insn) -> bool {
+unsafe fn ir_is_fp_zero(mut insn: *const ir_insn) -> bool {
     if (*insn).type_ == IR_DOUBLE {
         (*insn).val().u64_ == 0
     } else {

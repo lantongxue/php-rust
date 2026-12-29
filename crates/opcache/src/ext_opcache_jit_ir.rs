@@ -1964,7 +1964,7 @@ pub(crate) unsafe fn set_optx(insn: *mut ir_insn, optx: u32) {
     (*insn).type_ = (optx >> 8) as u8;
     (*insn).inputs_count = (optx >> 16) as u16;
 }
-unsafe fn set_val_u64(insn: *mut ir_insn, val: u64) {
+fn set_val_u64(insn: &mut ir_insn, val: u64) {
     (*insn).op2 = val as u32 as ir_ref;
     (*insn).op3 = (val >> 32) as u32 as ir_ref;
 }
@@ -2104,11 +2104,11 @@ pub unsafe extern "C" fn ir_init(
     (*ctx).ir_base = buf.offset(consts_limit as isize);
     make_nop(base_insn(ctx, IR_UNUSED));
     set_optx(base_insn(ctx, IR_NULL), ir_opt(IR_C_ADDR as u32, IR_ADDR as u32));
-    set_val_u64(base_insn(ctx, IR_NULL), 0);
+    set_val_u64(&mut *(base_insn(ctx, IR_NULL)), 0);
     set_optx(base_insn(ctx, IR_FALSE), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
-    set_val_u64(base_insn(ctx, IR_FALSE), 0);
+    set_val_u64(&mut *(base_insn(ctx, IR_FALSE)), 0);
     set_optx(base_insn(ctx, IR_TRUE), ir_opt(IR_C_BOOL as u32, IR_BOOL as u32));
-    set_val_u64(base_insn(ctx, IR_TRUE), 1);
+    set_val_u64(&mut *(base_insn(ctx, IR_TRUE)), 1);
 }
 
 #[no_mangle]
@@ -2185,7 +2185,7 @@ pub unsafe extern "C" fn ir_unique_const_addr(ctx: *mut ir_ctx, addr: usize) -> 
     let insn = base_insn(ctx, ref_);
     // C: IR_OPT(IR_ADDR, IR_ADDR) — op 6 is IR_C_ADDR.
     set_optx(insn, ir_opt(IR_ADDR as u32, IR_ADDR as u32));
-    set_val_u64(insn, addr as u64);
+    set_val_u64(&mut *(insn), addr as u64);
     (*insn).op1 = IR_UNUSED; // prev_const: not in the chain
     ref_
 }
@@ -2245,7 +2245,7 @@ pub unsafe extern "C" fn ir_const_ex(
     let insn = base_insn(ctx, ref_);
     (*insn).op1 = prev; // prev_const
     set_optx(insn, optx);
-    set_val_u64(insn, val.u64_);
+    set_val_u64(&mut *(insn), val.u64_);
     ref_
 }
 
@@ -5277,7 +5277,7 @@ unsafe fn fold_const(ctx: *mut ir_ctx, opt: u32, val: ir_val) -> FoldOutcome {
         let t = ir_opt_type(opt);
         (*ctx).fold_insn.op = t as u8;
         (*ctx).fold_insn.type_ = t as u8;
-        set_val_u64(&mut (*ctx).fold_insn, val.u64_);
+        set_val_u64(&mut *(&mut (*ctx).fold_insn), val.u64_);
         FoldOutcome::Done(IR_FOLD_DO_CONST)
     }
 }
