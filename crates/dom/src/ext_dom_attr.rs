@@ -417,7 +417,7 @@ pub unsafe fn zim_DOMAttr___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn dom_attr_name_read(
+pub unsafe fn dom_attr_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -449,7 +449,7 @@ pub unsafe extern "C" fn dom_attr_name_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_attr_specified_read(
+pub unsafe fn dom_attr_specified_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -468,7 +468,7 @@ pub unsafe fn dom_attr_value_will_change(
     }
     dom_mark_ids_modified((*obj).document);
 }
-pub unsafe extern "C" fn dom_attr_value_read(
+pub unsafe fn dom_attr_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -480,7 +480,7 @@ pub unsafe extern "C" fn dom_attr_value_read(
     php_dom_get_content_into_zval(attrp as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_attr_value_write(
+pub unsafe fn dom_attr_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -508,7 +508,7 @@ pub unsafe extern "C" fn dom_attr_value_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_attr_owner_element_read(
+pub unsafe fn dom_attr_owner_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -521,7 +521,7 @@ pub unsafe extern "C" fn dom_attr_owner_element_read(
     php_dom_create_nullable_object(nodeparent, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_attr_schema_type_info_read(
+pub unsafe fn dom_attr_schema_type_info_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

@@ -375,7 +375,7 @@ unsafe fn dom_convert_number_unsigned(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn dom_characterdata_data_read(
+pub unsafe fn dom_characterdata_data_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -387,7 +387,7 @@ pub unsafe extern "C" fn dom_characterdata_data_read(
     php_dom_get_content_into_zval(nodep as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_characterdata_data_write(
+pub unsafe fn dom_characterdata_data_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -404,7 +404,7 @@ pub unsafe extern "C" fn dom_characterdata_data_write(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_characterdata_length_read(
+pub unsafe fn dom_characterdata_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

@@ -379,7 +379,7 @@ pub unsafe fn zim_DOMProcessingInstruction___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn dom_processinginstruction_target_read(
+pub unsafe fn dom_processinginstruction_target_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -399,7 +399,7 @@ pub unsafe extern "C" fn dom_processinginstruction_target_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_processinginstruction_data_read(
+pub unsafe fn dom_processinginstruction_data_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -411,7 +411,7 @@ pub unsafe extern "C" fn dom_processinginstruction_data_read(
     php_dom_get_content_into_zval(nodep as *const xmlNode, retval, false_0 != 0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_processinginstruction_data_write(
+pub unsafe fn dom_processinginstruction_data_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {

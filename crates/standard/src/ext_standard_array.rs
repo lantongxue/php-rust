@@ -2407,12 +2407,12 @@ fn php_get_data_compare_func_unstable(
                 }
             } else if php_zend_type_core::value_is_nonzero(reverse) {
                 return Some(
-                    php_array_reverse_data_compare_string_unstable
+                    php_zend_helpers::transmute_const(php_array_reverse_data_compare_string_unstable as *const ())
                        ,
                 );
             } else {
                 return Some(
-                    php_array_data_compare_string_unstable
+                    php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
                        ,
                 );
             }
@@ -4954,7 +4954,7 @@ pub unsafe fn zif_min(
         return;
     };
 }
-pub unsafe extern "C" fn zflf_min_2(
+pub unsafe fn zflf_min_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -5272,7 +5272,7 @@ pub unsafe fn zif_max(
         return;
     };
 }
-pub unsafe extern "C" fn zflf_max_2(
+pub unsafe fn zflf_max_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -6680,7 +6680,7 @@ pub unsafe fn zif_in_array(
 ) {
     php_search_array(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zflf_in_array_2(
+pub unsafe fn zflf_in_array_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -6700,7 +6700,7 @@ pub unsafe extern "C" fn zflf_in_array_2(
         );
     };
 }
-pub unsafe extern "C" fn zflf_in_array_3(
+pub unsafe fn zflf_in_array_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
     mut arg2: *mut zval,
@@ -18308,7 +18308,7 @@ pub unsafe fn zif_array_change_key_case(
         _count = _count.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn array_bucketindex_swap(
+unsafe fn array_bucketindex_swap(
     mut p: *mut ::core::ffi::c_void,
     mut q: *mut ::core::ffi::c_void,
 ) {
@@ -18888,7 +18888,7 @@ pub unsafe fn zif_array_unique(
         ::core::mem::size_of::<bucketindex>() as size_t,
         ::core::mem::transmute::<bucket_compare_func_t, compare_func_t>(cmp),
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
             swap_func_t,
         >(Some(
             array_bucketindex_swap
@@ -18936,13 +18936,13 @@ pub unsafe fn zif_array_unique(
         zval_addref_p(return_value as *mut zval);
     }
 }
-unsafe extern "C" fn zval_compare(
+unsafe fn zval_compare(
     mut first: *mut zval,
     mut second: *mut zval,
 ) -> ::core::ffi::c_int {
     return string_compare_function(first as *mut zval, second as *mut zval);
 }
-unsafe extern "C" fn zval_user_compare(mut a: *mut zval, mut b: *mut zval) -> ::core::ffi::c_int {
+unsafe fn zval_user_compare(mut a: *mut zval, mut b: *mut zval) -> ::core::ffi::c_int {
     let mut args: [zval; 2] = [_zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -18993,7 +18993,7 @@ unsafe fn php_array_intersect_key(
     let mut argc: uint32_t = 0;
     let mut i: uint32_t = 0;
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut intersect_data_compare_func: php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int> = None;
+    let mut intersect_data_compare_func: php_zend_layout::OptRustFn2<*mut zval, *mut zval, ::core::ffi::c_int> = None;
     let mut ok: bool = false;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -19277,7 +19277,7 @@ unsafe fn php_array_intersect(
             param_spec =
                 b"+\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             intersect_data_compare_func = Some(
-                php_array_data_compare_string_unstable
+                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
                    ,
             );
         } else if data_compare_type == INTERSECT_COMP_DATA_USER {
@@ -19315,7 +19315,7 @@ unsafe fn php_array_intersect(
                    ,
             );
             intersect_data_compare_func = Some(
-                php_array_data_compare_string_unstable
+                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
                    ,
             );
         } else if data_compare_type == INTERSECT_COMP_DATA_USER
@@ -19343,7 +19343,7 @@ unsafe fn php_array_intersect(
                    ,
             );
             intersect_data_compare_func = Some(
-                php_array_data_compare_string_unstable
+                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
                    ,
             );
             fci_key = &raw mut fci1;
@@ -19651,7 +19651,7 @@ unsafe fn php_array_intersect(
                             php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            zend_hash_bucket_swap
+                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
                                ,
                         )),
                     );
@@ -19667,7 +19667,7 @@ unsafe fn php_array_intersect(
                             php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            zend_hash_bucket_swap
+                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
                                ,
                         )),
                     );
@@ -19955,7 +19955,7 @@ unsafe fn php_array_diff_key(
     let mut argc: uint32_t = 0;
     let mut i: uint32_t = 0;
     let mut args: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut diff_data_compare_func: php_zend_layout::OptExternFn2<*mut zval, *mut zval, ::core::ffi::c_int> = None;
+    let mut diff_data_compare_func: php_zend_layout::OptRustFn2<*mut zval, *mut zval, ::core::ffi::c_int> = None;
     let mut ok: bool = false;
     let mut val: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut data: *mut zval = ::core::ptr::null_mut::<zval>();
@@ -20247,7 +20247,7 @@ unsafe fn php_array_diff(
             param_spec =
                 b"+\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
             diff_data_compare_func = Some(
-                php_array_data_compare_string_unstable
+                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
                    ,
             );
         } else if data_compare_type == DIFF_COMP_DATA_USER {
@@ -20285,7 +20285,7 @@ unsafe fn php_array_diff(
                    ,
             );
             diff_data_compare_func = Some(
-                php_array_data_compare_string_unstable
+                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
                    ,
             );
         } else if data_compare_type == DIFF_COMP_DATA_USER
@@ -20313,7 +20313,7 @@ unsafe fn php_array_diff(
                    ,
             );
             diff_data_compare_func = Some(
-                php_array_data_compare_string_unstable
+                php_zend_helpers::transmute_const(php_array_data_compare_string_unstable as *const ())
                    ,
             );
             fci_key = &raw mut fci1;
@@ -20620,7 +20620,7 @@ unsafe fn php_array_diff(
                             php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            zend_hash_bucket_swap
+                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
                                ,
                         )),
                     );
@@ -20636,7 +20636,7 @@ unsafe fn php_array_diff(
                             php_zend_layout::OptExternFn2<*mut Bucket, *mut Bucket, ()>,
                             swap_func_t,
                         >(Some(
-                            zend_hash_bucket_swap
+                            php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ())
                                ,
                         )),
                     );
@@ -21256,7 +21256,7 @@ pub unsafe fn php_multisort_compare(
     }
     return stable_sort_fallback(ab.offset(r as isize) as *mut Bucket, bb.offset(r as isize) as *mut Bucket);
 }
-unsafe extern "C" fn array_bucket_p_sawp(
+unsafe fn array_bucket_p_sawp(
     mut p: *mut ::core::ffi::c_void,
     mut q: *mut ::core::ffi::c_void,
 ) {
@@ -21560,7 +21560,7 @@ pub unsafe fn zif_array_multisort(
                ,
         ),
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ()>,
             swap_func_t,
         >(Some(
             array_bucket_p_sawp

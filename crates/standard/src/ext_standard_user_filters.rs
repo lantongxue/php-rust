@@ -1328,7 +1328,7 @@ static user_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_facto
         ),
     }
 });
-unsafe extern "C" fn filter_item_dtor(mut zv: *mut zval) {
+unsafe fn filter_item_dtor(mut zv: *mut zval) {
     let mut fdat: *mut php_user_filter_data = (*zv).value.ptr as *mut php_user_filter_data;
     zend_string_release_ex(
         (*fdat).classname as *mut zend_string,
@@ -2167,7 +2167,7 @@ pub unsafe fn zif_stream_filter_register(
         _zend_hash_init(
             basic_globals.user_filter_map,
             8 as uint32_t,
-            ::core::mem::transmute::<php_zend_layout::OptExternFn1<*mut zval, ()>, dtor_func_t>(
+            ::core::mem::transmute::<php_zend_layout::OptRustFn1<*mut zval, ()>, dtor_func_t>(
                 Some(filter_item_dtor),
             ),
             false,

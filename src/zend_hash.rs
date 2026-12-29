@@ -11368,7 +11368,7 @@ pub unsafe fn zend_hash_sort_internal(
                    ,
             )
         } else {
-            Some(zend_hash_bucket_swap)
+            Some(php_zend_helpers::transmute_const(zend_hash_bucket_swap as *const ()))
         }),
     );
     (*ht).nInternalPointer = 0 as uint32_t;

@@ -304,14 +304,14 @@ pub type DB = __db;
 #[repr(C)]
 pub struct __db {
     pub type_0: DBTYPE,
-    pub close: php_zend_layout::OptExternFn1<*mut __db, ::core::ffi::c_int>,
-    pub del: php_zend_layout::OptExternFn3<*const __db, *const DBT, u_int, ::core::ffi::c_int>,
-    pub get: php_zend_layout::OptExternFn4<*const __db, *const DBT, *mut DBT, u_int, ::core::ffi::c_int>,
-    pub put: php_zend_layout::OptExternFn4<*const __db, *mut DBT, *const DBT, u_int, ::core::ffi::c_int>,
-    pub seq: php_zend_layout::OptExternFn4<*const __db, *mut DBT, *mut DBT, u_int, ::core::ffi::c_int>,
-    pub sync: php_zend_layout::OptExternFn2<*const __db, u_int, ::core::ffi::c_int>,
+    pub close: php_zend_layout::OptRustFn1<*mut __db, ::core::ffi::c_int>,
+    pub del: php_zend_layout::OptRustFn3<*const __db, *const DBT, u_int, ::core::ffi::c_int>,
+    pub get: php_zend_layout::OptRustFn4<*const __db, *const DBT, *mut DBT, u_int, ::core::ffi::c_int>,
+    pub put: php_zend_layout::OptRustFn4<*const __db, *mut DBT, *const DBT, u_int, ::core::ffi::c_int>,
+    pub seq: php_zend_layout::OptRustFn4<*const __db, *mut DBT, *mut DBT, u_int, ::core::ffi::c_int>,
+    pub sync: php_zend_layout::OptRustFn2<*const __db, u_int, ::core::ffi::c_int>,
     pub internal: *mut ::core::ffi::c_void,
-    pub fd: php_zend_layout::OptExternFn1<*const __db, ::core::ffi::c_int>,
+    pub fd: php_zend_layout::OptRustFn1<*const __db, ::core::ffi::c_int>,
 }
 #[derive(Copy, Clone)]
 #[repr(C)]

@@ -1310,7 +1310,7 @@ pub unsafe fn dom_token_list_has_dimension(
         }
     };
 }
-pub unsafe extern "C" fn dom_token_list_length_read(
+pub unsafe fn dom_token_list_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1324,7 +1324,7 @@ pub unsafe extern "C" fn dom_token_list_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_token_list_value_read(
+pub unsafe fn dom_token_list_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1353,7 +1353,7 @@ pub unsafe extern "C" fn dom_token_list_value_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_token_list_value_write(
+pub unsafe fn dom_token_list_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {

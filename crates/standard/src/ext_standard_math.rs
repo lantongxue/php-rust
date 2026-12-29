@@ -3630,7 +3630,7 @@ pub unsafe fn zif_dechex(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
+pub unsafe fn zflf_dechex_1(mut return_value: *mut zval, mut arg1: *mut zval) {
     let mut arg: zend_long = 0;
     if !zend_parse_arg_long_ex(
         arg1,

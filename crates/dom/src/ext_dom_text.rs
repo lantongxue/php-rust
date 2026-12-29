@@ -449,7 +449,7 @@ pub unsafe fn zim_DOMText___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn dom_text_whole_text_read(
+pub unsafe fn dom_text_whole_text_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

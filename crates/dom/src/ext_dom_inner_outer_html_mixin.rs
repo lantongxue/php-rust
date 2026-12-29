@@ -1323,7 +1323,7 @@ unsafe fn dom_element_html_fragment_serialize(
         return smart_str_extract(&raw mut str);
     };
 }
-pub unsafe extern "C" fn dom_element_inner_html_read(
+pub unsafe fn dom_element_inner_html_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1783,7 +1783,7 @@ pub unsafe fn dom_parse_fragment(
 ) -> xmlNodePtr {
     return dom_parse_fragment_ex(obj, context_node, input, false_0 != 0);
 }
-pub unsafe extern "C" fn dom_element_inner_html_write(
+pub unsafe fn dom_element_inner_html_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1833,7 +1833,7 @@ pub unsafe extern "C" fn dom_element_inner_html_write(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-pub unsafe extern "C" fn dom_element_outer_html_read(
+pub unsafe fn dom_element_outer_html_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1893,7 +1893,7 @@ pub unsafe extern "C" fn dom_element_outer_html_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_element_outer_html_write(
+pub unsafe fn dom_element_outer_html_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {

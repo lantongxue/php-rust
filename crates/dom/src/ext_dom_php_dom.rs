@@ -332,6 +332,8 @@ use crate::ext_dom_xpath::zim_DOMXPath_registerPhpFunctions;
 use crate::ext_dom_xpath::zim_DOMXPath_registerPhpFunctionNS;
 use crate::ext_dom_xpath::zim_DOMXPath_quote;
 use php_zend_helpers::zend_call_stack_position;
+use crate::ext_dom_node::{dom_modern_node_child_nodes_read, dom_node_first_child_read};
+use crate::ext_dom_documenttype::{dom_documenttype_notations_read, dom_documenttype_public_id_read};
 
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -347,20 +349,7 @@ extern "C" {
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
     fn dom_parent_node_children(obj: *mut dom_object) -> *mut zval;
-    fn dom_documenttype_public_id_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
-    fn dom_documenttype_notations_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
-    fn dom_node_first_child_read(obj: *mut dom_object, retval: *mut zval) -> zend_result;
-    fn dom_modern_node_child_nodes_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
     static php_dom_obj_map_noop: php_dom_obj_map_handler;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_obj_map_get_ns_named_item_into_zval(
@@ -1133,8 +1122,8 @@ pub struct dom_prop_handler {
     pub read_func: dom_read_t,
     pub write_func: dom_write_t,
 }
-pub type dom_write_t = php_zend_layout::OptExternFn2<*mut dom_object, *mut zval, zend_result>;
-pub type dom_read_t = php_zend_layout::OptExternFn2<*mut dom_object, *mut zval, zend_result>;
+pub type dom_write_t = php_zend_layout::OptRustFn2<*mut dom_object, *mut zval, zend_result>;
+pub type dom_read_t = php_zend_layout::OptRustFn2<*mut dom_object, *mut zval, zend_result>;
 pub type dom_token_list_object = php_zend_layout::DomTokenListObject<HashTable, php_libxml_cache_tag, dom_object>;
 #[derive(Copy, Clone)]
 #[repr(C)]
@@ -1153,11 +1142,11 @@ pub const PHP_DOM_REG_FUNC_MODE_NONE: php_dom_register_functions_mode = 0;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
-    pub length: php_zend_layout::OptExternFn1<*mut dom_nnodemap_object, zend_long>,
-    pub get_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
-    pub get_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
-    pub has_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
-    pub collection_named_item_iter: php_zend_layout::OptExternFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
+    pub length: php_zend_layout::OptRustFn1<*mut dom_nnodemap_object, zend_long>,
+    pub get_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
+    pub get_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
+    pub has_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
+    pub collection_named_item_iter: php_zend_layout::OptRustFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }

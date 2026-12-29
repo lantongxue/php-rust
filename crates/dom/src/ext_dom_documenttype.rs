@@ -368,11 +368,11 @@ pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
-    pub length: php_zend_layout::OptExternFn1<*mut dom_nnodemap_object, zend_long>,
-    pub get_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
-    pub get_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
-    pub has_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
-    pub collection_named_item_iter: php_zend_layout::OptExternFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
+    pub length: php_zend_layout::OptRustFn1<*mut dom_nnodemap_object, zend_long>,
+    pub get_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
+    pub get_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
+    pub has_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
+    pub collection_named_item_iter: php_zend_layout::OptRustFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -439,7 +439,7 @@ use php_zend_helpers::smart_str_appendl;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe extern "C" fn dom_documenttype_name_read(
+pub unsafe fn dom_documenttype_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -463,7 +463,7 @@ pub unsafe extern "C" fn dom_documenttype_name_read(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_documenttype_entities_read(
+pub unsafe fn dom_documenttype_entities_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -493,7 +493,7 @@ pub unsafe extern "C" fn dom_documenttype_entities_read(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dom_documenttype_notations_read(
+pub unsafe fn dom_documenttype_notations_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -523,7 +523,7 @@ pub unsafe extern "C" fn dom_documenttype_notations_read(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dom_documenttype_public_id_read(
+pub unsafe fn dom_documenttype_public_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -551,7 +551,7 @@ pub unsafe extern "C" fn dom_documenttype_public_id_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_documenttype_system_id_read(
+pub unsafe fn dom_documenttype_system_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -579,7 +579,7 @@ pub unsafe extern "C" fn dom_documenttype_system_id_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_documenttype_internal_subset_read(
+pub unsafe fn dom_documenttype_internal_subset_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

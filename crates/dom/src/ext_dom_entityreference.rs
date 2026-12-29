@@ -337,7 +337,7 @@ pub unsafe fn dom_entity_reference_fetch_and_sync_declaration(
     };
     return entity;
 }
-pub unsafe extern "C" fn dom_entity_reference_child_read(
+pub unsafe fn dom_entity_reference_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -352,7 +352,7 @@ pub unsafe extern "C" fn dom_entity_reference_child_read(
     php_dom_create_nullable_object(entity as xmlNodePtr, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_entity_reference_text_content_read(
+pub unsafe fn dom_entity_reference_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -364,7 +364,7 @@ pub unsafe extern "C" fn dom_entity_reference_text_content_read(
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_text_content_read(obj, retval);
 }
-pub unsafe extern "C" fn dom_entity_reference_child_nodes_read(
+pub unsafe fn dom_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -376,7 +376,7 @@ pub unsafe extern "C" fn dom_entity_reference_child_nodes_read(
     dom_entity_reference_fetch_and_sync_declaration(nodep as xmlNodePtr);
     return dom_node_child_nodes_read(obj, retval);
 }
-pub unsafe extern "C" fn dom_modern_entity_reference_child_nodes_read(
+pub unsafe fn dom_modern_entity_reference_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

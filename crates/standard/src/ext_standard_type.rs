@@ -2851,7 +2851,7 @@ pub unsafe fn zif_is_numeric(
     }
     _zend_is_numeric(return_value, arg);
 }
-pub unsafe extern "C" fn zflf_is_numeric_1(
+pub unsafe fn zflf_is_numeric_1(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
 ) {

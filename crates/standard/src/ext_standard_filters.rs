@@ -357,9 +357,9 @@ pub struct _php_conv {
     pub convert_op: php_conv_convert_func,
     pub dtor: php_conv_dtor_func,
 }
-pub type php_conv_dtor_func = php_zend_layout::OptExternFn1<*mut php_conv, ()>;
+pub type php_conv_dtor_func = php_zend_layout::OptRustFn1<*mut php_conv, ()>;
 pub type php_conv = _php_conv;
-pub type php_conv_convert_func = php_zend_layout::OptExternFn5<*mut php_conv, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>;
+pub type php_conv_convert_func = php_zend_layout::OptRustFn5<*mut php_conv, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct _php_conv_base64_encode {
@@ -907,14 +907,14 @@ unsafe fn php_conv_base64_encode_ctor(
     mut persistent: bool,
 ) -> php_conv_err_t {
     (*inst)._super.convert_op = ::core::mem::transmute::<
-        php_zend_layout::OptExternFn5<*mut php_conv_base64_encode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
+        php_zend_layout::OptRustFn5<*mut php_conv_base64_encode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
         php_conv_convert_func,
     >(Some(
         php_conv_base64_encode_convert
            ,
     ));
     (*inst)._super.dtor = ::core::mem::transmute::<
-        php_zend_layout::OptExternFn1<*mut php_conv_base64_encode, ()>,
+        php_zend_layout::OptRustFn1<*mut php_conv_base64_encode, ()>,
         php_conv_dtor_func,
     >(Some(
         php_conv_base64_encode_dtor,
@@ -940,7 +940,7 @@ unsafe fn php_conv_base64_encode_ctor(
     (*inst).persistent = persistent;
     return PHP_CONV_ERR_SUCCESS;
 }
-unsafe extern "C" fn php_conv_base64_encode_dtor(mut inst: *mut php_conv_base64_encode) {
+unsafe fn php_conv_base64_encode_dtor(mut inst: *mut php_conv_base64_encode) {
     if php_zend_type_core::value_is_nonzero((*inst).lbchars_dup) && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
             free((*inst).lbchars as *mut ::core::ffi::c_void);
@@ -1058,7 +1058,7 @@ unsafe fn php_conv_base64_encode_flush(
     (*inst).line_ccnt = line_ccnt;
     return err;
 }
-unsafe extern "C" fn php_conv_base64_encode_convert(
+unsafe fn php_conv_base64_encode_convert(
     mut inst: *mut php_conv_base64_encode,
     mut in_pp: *mut *const ::core::ffi::c_char,
     mut in_left_p: *mut size_t,
@@ -1556,14 +1556,14 @@ static b64_tbl_dec: [::core::ffi::c_uint; 256] = [
 ];
 unsafe fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_decode) {
     (*inst)._super.convert_op = ::core::mem::transmute::<
-        php_zend_layout::OptExternFn5<*mut php_conv_base64_decode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
+        php_zend_layout::OptRustFn5<*mut php_conv_base64_decode, *mut *const ::core::ffi::c_char, *mut size_t, *mut *mut ::core::ffi::c_char, *mut size_t, php_conv_err_t>,
         php_conv_convert_func,
     >(Some(
         php_conv_base64_decode_convert
            ,
     ));
     (*inst)._super.dtor = ::core::mem::transmute::<
-        php_zend_layout::OptExternFn1<*mut php_conv_base64_decode, ()>,
+        php_zend_layout::OptRustFn1<*mut php_conv_base64_decode, ()>,
         php_conv_dtor_func,
     >(Some(
         php_conv_base64_decode_dtor,
@@ -1573,8 +1573,8 @@ unsafe fn php_conv_base64_decode_ctor(mut inst: *mut php_conv_base64_decode) {
     (*inst).ustat = 0 as ::core::ffi::c_uint;
     (*inst).eos = 0 as ::core::ffi::c_int;
 }
-extern "C" fn php_conv_base64_decode_dtor(mut inst: *mut php_conv_base64_decode) {}
-unsafe extern "C" fn php_conv_base64_decode_convert(
+fn php_conv_base64_decode_dtor(mut inst: *mut php_conv_base64_decode) {}
+unsafe fn php_conv_base64_decode_convert(
     mut inst: *mut php_conv_base64_decode,
     mut in_pp: *mut *const ::core::ffi::c_char,
     mut in_left_p: *mut size_t,
@@ -1690,7 +1690,7 @@ unsafe extern "C" fn php_conv_base64_decode_convert(
 }
 pub const PHP_CONV_QPRINT_OPT_BINARY: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_CONV_QPRINT_OPT_FORCE_ENCODE_FIRST: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-unsafe extern "C" fn php_conv_qprint_encode_dtor(base: *mut php_conv) {
+unsafe fn php_conv_qprint_encode_dtor(base: *mut php_conv) {
     let inst = base.cast::<php_conv_qprint_encode>();
     if php_zend_type_core::value_is_nonzero((*inst).lbchars_dup) && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
@@ -1700,7 +1700,7 @@ unsafe extern "C" fn php_conv_qprint_encode_dtor(base: *mut php_conv) {
         };
     }
 }
-unsafe extern "C" fn php_conv_qprint_encode_convert(
+unsafe fn php_conv_qprint_encode_convert(
     base: *mut php_conv,
     in_pp: *mut *const ::core::ffi::c_char,
     in_left_p: *mut size_t,
@@ -1790,7 +1790,7 @@ unsafe fn php_conv_qprint_encode_ctor(
     (*inst).persistent = persistent;
     return PHP_CONV_ERR_SUCCESS;
 }
-unsafe extern "C" fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
+unsafe fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
     let inst = base.cast::<php_conv_qprint_decode>();
     if php_zend_type_core::value_is_nonzero((*inst).lbchars_dup) && php_zend_type_core::ptr_is_present((*inst).lbchars.is_null()) {
         if php_zend_type_core::value_is_nonzero((*inst).persistent as ::core::ffi::c_int) {
@@ -1800,7 +1800,7 @@ unsafe extern "C" fn php_conv_qprint_decode_dtor(base: *mut php_conv) {
         };
     }
 }
-unsafe extern "C" fn php_conv_qprint_decode_convert(
+unsafe fn php_conv_qprint_decode_convert(
     base: *mut php_conv,
     in_pp: *mut *const ::core::ffi::c_char,
     in_left_p: *mut size_t,

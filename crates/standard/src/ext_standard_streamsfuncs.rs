@@ -112,7 +112,7 @@ extern "C" {
         ...
     ) -> size_t;
     static mut zend_resolve_path:
-        php_zend_layout::OptExternFn1<*mut zend_string, *mut zend_string>;
+        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);

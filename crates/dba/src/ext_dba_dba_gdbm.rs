@@ -71,7 +71,7 @@ extern "C" {
         _: ::core::ffi::c_int,
         _: ::core::ffi::c_int,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn1<*const ::core::ffi::c_char, ()>,
+        _: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ()>,
     ) -> GDBM_FILE;
     fn gdbm_close(_: GDBM_FILE) -> ::core::ffi::c_int;
     fn gdbm_store(

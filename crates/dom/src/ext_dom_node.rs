@@ -796,7 +796,7 @@ pub type xmlXPathTypePtr = *mut xmlXPathType;
 pub type xmlXPathType = _xmlXPathType;
 pub type _xmlXPathType = php_xml_layout::Xmlxpathtype<xmlChar, xmlXPathConvertFunc>;
 pub type xmlXPathConvertFunc = php_zend_layout::XmlXPathConvertFunc<xmlXPathObjectPtr>;
-pub type xmlC14NIsVisibleCallback = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, xmlNodePtr, xmlNodePtr, ::core::ffi::c_int>;
+pub type xmlC14NIsVisibleCallback = php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, xmlNodePtr, xmlNodePtr, ::core::ffi::c_int>;
 pub type _libxml_doc_props = php_xml_layout::LibxmlDocProps<HashTable>;
 pub type libxml_doc_props = _libxml_doc_props;
 pub type php_libxml_cache_tag = php_xml_layout::PhpLibxmlCacheTag;
@@ -844,11 +844,11 @@ pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
-    pub length: php_zend_layout::OptExternFn1<*mut dom_nnodemap_object, zend_long>,
-    pub get_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
-    pub get_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
-    pub has_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
-    pub collection_named_item_iter: php_zend_layout::OptExternFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
+    pub length: php_zend_layout::OptRustFn1<*mut dom_nnodemap_object, zend_long>,
+    pub get_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
+    pub get_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
+    pub has_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
+    pub collection_named_item_iter: php_zend_layout::OptRustFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -1026,7 +1026,7 @@ pub unsafe fn php_dom_is_node_connected(mut node: *const xmlNode) -> bool {
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn dom_node_node_name_read(
+pub unsafe fn dom_node_node_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1190,7 +1190,7 @@ pub unsafe extern "C" fn dom_node_node_name_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_node_value_read(
+pub unsafe fn dom_node_node_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1247,7 +1247,7 @@ pub unsafe extern "C" fn dom_node_node_value_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_node_value_write(
+pub unsafe fn dom_node_node_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1311,7 +1311,7 @@ pub unsafe extern "C" fn dom_node_node_value_write(
     php_libxml_invalidate_node_list_cache((*obj).document);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_node_type_read(
+pub unsafe fn dom_node_node_type_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1355,19 +1355,19 @@ unsafe fn dom_node_parent_get(
     php_dom_create_object(nodeparent, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_parent_node_read(
+pub unsafe fn dom_node_parent_node_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
     return dom_node_parent_get(obj, retval, false_0 != 0);
 }
-pub unsafe extern "C" fn dom_node_parent_element_read(
+pub unsafe fn dom_node_parent_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
     return dom_node_parent_get(obj, retval, true_0 != 0);
 }
-pub unsafe extern "C" fn dom_node_child_nodes_read(
+pub unsafe fn dom_node_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1391,7 +1391,7 @@ pub unsafe extern "C" fn dom_node_child_nodes_read(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dom_modern_node_child_nodes_read(
+pub unsafe fn dom_modern_node_child_nodes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1415,7 +1415,7 @@ pub unsafe extern "C" fn dom_modern_node_child_nodes_read(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dom_node_first_child_read(
+pub unsafe fn dom_node_first_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1431,7 +1431,7 @@ pub unsafe extern "C" fn dom_node_first_child_read(
     php_dom_create_nullable_object(first, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_last_child_read(
+pub unsafe fn dom_node_last_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn dom_node_last_child_read(
     php_dom_create_nullable_object(last, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_previous_sibling_read(
+pub unsafe fn dom_node_previous_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1460,7 +1460,7 @@ pub unsafe extern "C" fn dom_node_previous_sibling_read(
     php_dom_create_nullable_object(prevsib, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_next_sibling_read(
+pub unsafe fn dom_node_next_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1473,7 +1473,7 @@ pub unsafe extern "C" fn dom_node_next_sibling_read(
     php_dom_create_nullable_object(nextsib, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_previous_element_sibling_read(
+pub unsafe fn dom_node_previous_element_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1492,7 +1492,7 @@ pub unsafe extern "C" fn dom_node_previous_element_sibling_read(
     php_dom_create_nullable_object(prevsib, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_next_element_sibling_read(
+pub unsafe fn dom_node_next_element_sibling_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1511,7 +1511,7 @@ pub unsafe extern "C" fn dom_node_next_element_sibling_read(
     php_dom_create_nullable_object(nextsib, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_attributes_read(
+pub unsafe fn dom_node_attributes_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1540,7 +1540,7 @@ pub unsafe extern "C" fn dom_node_attributes_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_is_connected_read(
+pub unsafe fn dom_node_is_connected_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1558,7 +1558,7 @@ pub unsafe extern "C" fn dom_node_is_connected_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_owner_document_read(
+pub unsafe fn dom_node_owner_document_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1582,7 +1582,7 @@ pub unsafe extern "C" fn dom_node_owner_document_read(
     php_dom_create_object(docp as xmlNodePtr, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_namespace_uri_read(
+pub unsafe fn dom_node_namespace_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1617,7 +1617,7 @@ pub unsafe extern "C" fn dom_node_namespace_uri_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_prefix_read(
+pub unsafe fn dom_node_prefix_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1656,7 +1656,7 @@ pub unsafe extern "C" fn dom_node_prefix_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_modern_node_prefix_read(
+pub unsafe fn dom_modern_node_prefix_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1682,7 +1682,7 @@ pub unsafe extern "C" fn dom_modern_node_prefix_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_prefix_write(
+pub unsafe fn dom_node_prefix_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1796,7 +1796,7 @@ pub unsafe extern "C" fn dom_node_prefix_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_local_name_read(
+pub unsafe fn dom_node_local_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1827,7 +1827,7 @@ pub unsafe extern "C" fn dom_node_local_name_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_base_uri_read(
+pub unsafe fn dom_node_base_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1856,7 +1856,7 @@ pub unsafe extern "C" fn dom_node_base_uri_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_modern_node_base_uri_read(
+pub unsafe fn dom_modern_node_base_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1924,7 +1924,7 @@ unsafe fn dom_skip_text_content(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn dom_node_text_content_read(
+pub unsafe fn dom_node_text_content_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1940,7 +1940,7 @@ pub unsafe extern "C" fn dom_node_text_content_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_node_text_content_write(
+pub unsafe fn dom_node_text_content_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -4730,7 +4730,7 @@ pub unsafe fn zim_DOMNode_lookupNamespaceURI(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-unsafe extern "C" fn dom_canonicalize_node_parent_lookup_cb(
+unsafe fn dom_canonicalize_node_parent_lookup_cb(
     mut user_data: *mut ::core::ffi::c_void,
     mut node: xmlNodePtr,
     mut parent: xmlNodePtr,

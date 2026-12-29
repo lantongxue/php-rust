@@ -328,11 +328,11 @@ pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
-    pub length: php_zend_layout::OptExternFn1<*mut dom_nnodemap_object, zend_long>,
-    pub get_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
-    pub get_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
-    pub has_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
-    pub collection_named_item_iter: php_zend_layout::OptExternFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
+    pub length: php_zend_layout::OptRustFn1<*mut dom_nnodemap_object, zend_long>,
+    pub get_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
+    pub get_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
+    pub has_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
+    pub collection_named_item_iter: php_zend_layout::OptRustFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -412,7 +412,7 @@ pub unsafe fn dom_nodelist_iter_start_first_child(
     }
     return (*nodep).children as xmlNodePtr;
 }
-pub unsafe extern "C" fn dom_nodelist_length_read(
+pub unsafe fn dom_nodelist_length_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

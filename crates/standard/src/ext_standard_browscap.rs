@@ -1284,7 +1284,7 @@ unsafe fn browscap_entry_to_array(
     browscap_entry_add_kv_to_existing_array(bdata, entry, ht);
     return ht;
 }
-unsafe extern "C" fn php_browscap_parser_cb(
+unsafe fn php_browscap_parser_cb(
     mut arg1: *mut zval,
     mut arg2: *mut zval,
     mut arg3: *mut zval,
@@ -1901,7 +1901,7 @@ unsafe fn browscap_read_file(
         persistent,
         ZEND_INI_SCANNER_RAW,
         ::core::mem::transmute::<
-            php_zend_layout::OptExternFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
+            php_zend_layout::OptRustFn5<*mut zval, *mut zval, *mut zval, ::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
             zend_ini_parser_cb_t,
         >(Some(
             php_browscap_parser_cb

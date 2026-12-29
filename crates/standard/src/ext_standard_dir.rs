@@ -212,7 +212,7 @@ extern "C" {
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
-        _: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
+        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
@@ -2048,7 +2048,7 @@ pub unsafe fn zif_scandir(
                 php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                php_stream_dirent_alphasort
+                php_zend_helpers::transmute_const(php_stream_dirent_alphasort as *const ())
                    ,
             ))),
         );
@@ -2073,7 +2073,7 @@ pub unsafe fn zif_scandir(
                 php_zend_layout::OptExternFn2<*mut *const zend_string, *mut *const zend_string, ::core::ffi::c_int>,
                 *mut ::core::ffi::c_void,
             >(Some(
-                php_stream_dirent_alphasortr
+                php_zend_helpers::transmute_const(php_stream_dirent_alphasortr as *const ())
                    ,
             ))),
         );

@@ -894,7 +894,7 @@ pub struct _xmlDOMWrapCtxt {
     pub namespaceMap: *mut ::core::ffi::c_void,
     pub getNsForNodeFunc: xmlDOMWrapAcquireNsFunction,
 }
-pub type xmlDOMWrapAcquireNsFunction = php_zend_layout::OptExternFn4<xmlDOMWrapCtxtPtr, xmlNodePtr, *const xmlChar, *const xmlChar, xmlNsPtr>;
+pub type xmlDOMWrapAcquireNsFunction = php_zend_layout::OptRustFn4<xmlDOMWrapCtxtPtr, xmlNodePtr, *const xmlChar, *const xmlChar, xmlNsPtr>;
 pub type xmlDOMWrapCtxtPtr = *mut xmlDOMWrapCtxt;
 pub type xmlDOMWrapCtxt = _xmlDOMWrapCtxt;
 pub type xmlValidCtxtPtr = *mut xmlValidCtxt;
@@ -1119,7 +1119,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe extern "C" fn dom_document_doctype_read(
+pub unsafe fn dom_document_doctype_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1132,14 +1132,14 @@ pub unsafe extern "C" fn dom_document_doctype_read(
     php_dom_create_nullable_object(dtdptr as xmlNodePtr, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_implementation_read(
+pub unsafe fn dom_document_implementation_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
     php_dom_create_implementation(retval, false_0 != 0);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_document_element_read(
+pub unsafe fn dom_document_document_element_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1152,7 +1152,7 @@ pub unsafe extern "C" fn dom_document_document_element_read(
     php_dom_create_nullable_object(root, retval, obj);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_encoding_read(
+pub unsafe fn dom_document_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1178,7 +1178,7 @@ pub unsafe extern "C" fn dom_document_encoding_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_actual_encoding_read(
+pub unsafe fn dom_document_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1196,7 +1196,7 @@ pub unsafe extern "C" fn dom_document_actual_encoding_read(
     }
     return dom_document_encoding_read(obj, retval);
 }
-pub unsafe extern "C" fn dom_document_encoding_write(
+pub unsafe fn dom_document_encoding_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1233,7 +1233,7 @@ pub unsafe extern "C" fn dom_document_encoding_write(
     );
     return FAILURE;
 }
-pub unsafe extern "C" fn dom_document_standalone_read(
+pub unsafe fn dom_document_standalone_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1249,7 +1249,7 @@ pub unsafe extern "C" fn dom_document_standalone_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_standalone_write(
+pub unsafe fn dom_document_standalone_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1262,7 +1262,7 @@ pub unsafe extern "C" fn dom_document_standalone_write(
         as ::core::ffi::c_int;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_version_read(
+pub unsafe fn dom_document_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1288,7 +1288,7 @@ pub unsafe extern "C" fn dom_document_version_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_version_write(
+pub unsafe fn dom_document_version_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1335,7 +1335,7 @@ pub unsafe extern "C" fn dom_document_version_write(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_strict_error_checking_read(
+pub unsafe fn dom_document_strict_error_checking_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1349,7 +1349,7 @@ pub unsafe extern "C" fn dom_document_strict_error_checking_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_strict_error_checking_write(
+pub unsafe fn dom_document_strict_error_checking_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1359,7 +1359,7 @@ pub unsafe extern "C" fn dom_document_strict_error_checking_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_format_output_read(
+pub unsafe fn dom_document_format_output_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1373,7 +1373,7 @@ pub unsafe extern "C" fn dom_document_format_output_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_format_output_write(
+pub unsafe fn dom_document_format_output_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1383,7 +1383,7 @@ pub unsafe extern "C" fn dom_document_format_output_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_validate_on_parse_read(
+pub unsafe fn dom_document_validate_on_parse_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1397,7 +1397,7 @@ pub unsafe extern "C" fn dom_document_validate_on_parse_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_validate_on_parse_write(
+pub unsafe fn dom_document_validate_on_parse_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1407,7 +1407,7 @@ pub unsafe extern "C" fn dom_document_validate_on_parse_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_resolve_externals_read(
+pub unsafe fn dom_document_resolve_externals_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1422,7 +1422,7 @@ pub unsafe extern "C" fn dom_document_resolve_externals_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_resolve_externals_write(
+pub unsafe fn dom_document_resolve_externals_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1432,7 +1432,7 @@ pub unsafe extern "C" fn dom_document_resolve_externals_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_preserve_whitespace_read(
+pub unsafe fn dom_document_preserve_whitespace_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1448,7 +1448,7 @@ pub unsafe extern "C" fn dom_document_preserve_whitespace_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_preserve_whitespace_write(
+pub unsafe fn dom_document_preserve_whitespace_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1458,7 +1458,7 @@ pub unsafe extern "C" fn dom_document_preserve_whitespace_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_recover_read(
+pub unsafe fn dom_document_recover_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1472,7 +1472,7 @@ pub unsafe extern "C" fn dom_document_recover_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_recover_write(
+pub unsafe fn dom_document_recover_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1482,7 +1482,7 @@ pub unsafe extern "C" fn dom_document_recover_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_substitute_entities_read(
+pub unsafe fn dom_document_substitute_entities_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1498,7 +1498,7 @@ pub unsafe extern "C" fn dom_document_substitute_entities_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_substitute_entities_write(
+pub unsafe fn dom_document_substitute_entities_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1508,7 +1508,7 @@ pub unsafe extern "C" fn dom_document_substitute_entities_write(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_document_uri_read(
+pub unsafe fn dom_document_document_uri_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1544,7 +1544,7 @@ pub unsafe extern "C" fn dom_document_document_uri_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_document_uri_write(
+pub unsafe fn dom_document_document_uri_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1571,7 +1571,7 @@ pub unsafe extern "C" fn dom_document_document_uri_write(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_document_config_read(
+pub unsafe fn dom_document_config_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

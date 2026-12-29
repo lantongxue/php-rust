@@ -456,11 +456,11 @@ pub type php_password_algo = _php_password_algo;
 #[repr(C)]
 pub struct _php_password_algo {
     pub name: *const ::core::ffi::c_char,
-    pub hash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, *mut zend_string>,
-    pub verify: php_zend_layout::OptExternFn2<*const zend_string, *const zend_string, bool>,
-    pub needs_rehash: php_zend_layout::OptExternFn2<*const zend_string, *mut zend_array, bool>,
-    pub get_info: php_zend_layout::OptExternFn2<*mut zval, *const zend_string, ::core::ffi::c_int>,
-    pub valid: php_zend_layout::OptExternFn1<*const zend_string, bool>,
+    pub hash: php_zend_layout::OptRustFn2<*const zend_string, *mut zend_array, *mut zend_string>,
+    pub verify: php_zend_layout::OptRustFn2<*const zend_string, *const zend_string, bool>,
+    pub needs_rehash: php_zend_layout::OptRustFn2<*const zend_string, *mut zend_array, bool>,
+    pub get_info: php_zend_layout::OptRustFn2<*mut zval, *const zend_string, ::core::ffi::c_int>,
+    pub valid: php_zend_layout::OptRustFn1<*const zend_string, bool>,
 }
 pub type argon2_type = Argon2_type;
 pub type Argon2_type = ::core::ffi::c_uint;
@@ -795,11 +795,11 @@ unsafe fn php_password_bcrypt_get_cost(
             - '0' as i32)) as zend_long;
     return *cost >= 4 as zend_long && *cost <= 31 as zend_long;
 }
-unsafe extern "C" fn php_password_bcrypt_valid(mut hash: *const zend_string) -> bool {
+unsafe fn php_password_bcrypt_valid(mut hash: *const zend_string) -> bool {
     let mut cost: zend_long = 0;
     return php_password_bcrypt_get_cost(hash, &raw mut cost);
 }
-unsafe extern "C" fn php_password_bcrypt_get_info(
+unsafe fn php_password_bcrypt_get_info(
     mut return_value: *mut zval,
     mut hash: *const zend_string,
 ) -> ::core::ffi::c_int {
@@ -814,7 +814,7 @@ unsafe extern "C" fn php_password_bcrypt_get_info(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_password_bcrypt_needs_rehash(
+unsafe fn php_password_bcrypt_needs_rehash(
     mut hash: *const zend_string,
     mut options: *mut zend_array,
 ) -> bool {
@@ -839,7 +839,7 @@ unsafe extern "C" fn php_password_bcrypt_needs_rehash(
     }
     return old_cost != new_cost;
 }
-unsafe extern "C" fn php_password_bcrypt_verify(
+unsafe fn php_password_bcrypt_verify(
     mut password: *const zend_string,
     mut hash: *const zend_string,
 ) -> bool {
@@ -862,7 +862,7 @@ unsafe extern "C" fn php_password_bcrypt_verify(
     zend_string_free(ret as *mut zend_string);
     return status == 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_password_bcrypt_hash(
+unsafe fn php_password_bcrypt_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
@@ -1025,7 +1025,7 @@ unsafe fn extract_argon2_parameters(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_password_argon2_get_info(
+unsafe fn php_password_argon2_get_info(
     mut return_value: *mut zval,
     mut hash: *const zend_string,
 ) -> ::core::ffi::c_int {
@@ -1057,7 +1057,7 @@ unsafe extern "C" fn php_password_argon2_get_info(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_password_argon2_needs_rehash(
+unsafe fn php_password_argon2_needs_rehash(
     mut hash: *const zend_string,
     mut options: *mut zend_array,
 ) -> bool {
@@ -1248,7 +1248,7 @@ unsafe fn php_password_argon2_hash(
         }
     }
 }
-unsafe extern "C" fn php_password_argon2i_verify(
+unsafe fn php_password_argon2i_verify(
     password: *const zend_string,
     hash: *const zend_string,
 ) -> bool {
@@ -1258,7 +1258,7 @@ unsafe extern "C" fn php_password_argon2i_verify(
         })
     }
 }
-unsafe extern "C" fn php_password_argon2i_hash(
+unsafe fn php_password_argon2i_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
@@ -1286,7 +1286,7 @@ pub static php_password_algo_argon2i: php_zend_helpers::SyncStatic<php_password_
         valid: None,
     }
 });
-unsafe extern "C" fn php_password_argon2id_verify(
+unsafe fn php_password_argon2id_verify(
     password: *const zend_string,
     hash: *const zend_string,
 ) -> bool {
@@ -1296,7 +1296,7 @@ unsafe extern "C" fn php_password_argon2id_verify(
         })
     }
 }
-unsafe extern "C" fn php_password_argon2id_hash(
+unsafe fn php_password_argon2id_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {

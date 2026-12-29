@@ -366,7 +366,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-pub unsafe extern "C" fn dom_entity_public_id_read(
+pub unsafe fn dom_entity_public_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -394,7 +394,7 @@ pub unsafe extern "C" fn dom_entity_public_id_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_entity_system_id_read(
+pub unsafe fn dom_entity_system_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -422,7 +422,7 @@ pub unsafe extern "C" fn dom_entity_system_id_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_entity_notation_name_read(
+pub unsafe fn dom_entity_notation_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -455,7 +455,7 @@ pub unsafe extern "C" fn dom_entity_notation_name_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_entity_actual_encoding_read(
+pub unsafe fn dom_entity_actual_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -474,7 +474,7 @@ pub unsafe extern "C" fn dom_entity_actual_encoding_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_entity_encoding_read(
+pub unsafe fn dom_entity_encoding_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -493,7 +493,7 @@ pub unsafe extern "C" fn dom_entity_encoding_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_entity_version_read(
+pub unsafe fn dom_entity_version_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

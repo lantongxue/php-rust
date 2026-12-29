@@ -1054,7 +1054,7 @@ pub struct dom_character_encoding_data {
     pub encoding_data: *const lxb_encoding_data_t,
     pub bom_shift: size_t,
 }
-pub type dom_write_output = php_zend_layout::OptExternFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, size_t, zend_result>;
+pub type dom_write_output = php_zend_layout::OptRustFn3<*mut ::core::ffi::c_void, *const ::core::ffi::c_char, size_t, zend_result>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct dom_output_ctx {
@@ -1184,7 +1184,7 @@ unsafe fn lxb_html_encoding_meta_entry(
     return lexbor_array_obj_get(&raw mut (*em).result, idx)
         as *mut lxb_html_encoding_entry_t;
 }
-pub unsafe extern "C" fn dom_modern_document_implementation_read(
+pub unsafe fn dom_modern_document_implementation_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -3056,7 +3056,7 @@ pub unsafe fn zim_Dom_HTMLDocument_createFromFile(
         zend_string_release_ex(opened_path as *mut zend_string, false_0 != 0);
     }
 }
-unsafe extern "C" fn dom_write_output_smart_str(
+unsafe fn dom_write_output_smart_str(
     mut ctx: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut size: size_t,
@@ -3064,7 +3064,7 @@ unsafe extern "C" fn dom_write_output_smart_str(
     smart_str_appendl(ctx as *mut smart_str, buf, size);
     return SUCCESS;
 }
-unsafe extern "C" fn dom_write_output_stream(
+unsafe fn dom_write_output_stream(
     mut application_data: *mut ::core::ffi::c_void,
     mut buf: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -3541,7 +3541,7 @@ pub unsafe fn zim_Dom_HTMLDocument_saveHtml(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub unsafe extern "C" fn dom_html_document_encoding_write(
+pub unsafe fn dom_html_document_encoding_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -3571,7 +3571,7 @@ pub unsafe extern "C" fn dom_html_document_encoding_write(
 }
 unsafe fn dom_html_document_element_read_raw(
     mut docp: *const xmlDoc,
-    mut accept: php_zend_layout::OptExternFn1<*const xmlChar, bool>,
+    mut accept: php_zend_layout::OptRustFn1<*const xmlChar, bool>,
 ) -> xmlNodePtr {
     let mut root: *const xmlNode = xmlDocGetRootElement(docp) as *const xmlNode;
     if php_zend_type_core::ptr_is_absent(root.is_null())
@@ -3602,7 +3602,7 @@ unsafe fn dom_html_document_element_read_raw(
 pub unsafe fn dom_html_document_element_read_helper(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
-    mut accept: php_zend_layout::OptExternFn1<*const xmlChar, bool>,
+    mut accept: php_zend_layout::OptRustFn1<*const xmlChar, bool>,
 ) -> zend_result {
     let mut docp: *const xmlDoc = dom_object_get_node(obj) as *const xmlDoc;
     if php_zend_type_core::ptr_is_absent(docp.is_null()) {
@@ -3616,7 +3616,7 @@ pub unsafe fn dom_html_document_element_read_helper(
     php_dom_create_nullable_object(element as xmlNodePtr, retval, obj);
     return SUCCESS;
 }
-unsafe extern "C" fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
+unsafe fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
     return xmlStrEqual(
         name,
         b"body\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
@@ -3626,13 +3626,13 @@ unsafe extern "C" fn dom_accept_body_name(mut name: *const xmlChar) -> bool {
             b"frameset\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
         ) != 0;
 }
-unsafe extern "C" fn dom_accept_head_name(mut name: *const xmlChar) -> bool {
+unsafe fn dom_accept_head_name(mut name: *const xmlChar) -> bool {
     return xmlStrEqual(
         name,
         b"head\0" as *const u8 as *const ::core::ffi::c_char as *mut xmlChar,
     ) != 0;
 }
-pub unsafe extern "C" fn dom_html_document_body_read(
+pub unsafe fn dom_html_document_body_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -3642,7 +3642,7 @@ pub unsafe extern "C" fn dom_html_document_body_read(
         Some(dom_accept_body_name),
     );
 }
-pub unsafe extern "C" fn dom_html_document_head_read(
+pub unsafe fn dom_html_document_head_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -3652,7 +3652,7 @@ pub unsafe extern "C" fn dom_html_document_head_read(
         Some(dom_accept_head_name),
     );
 }
-pub unsafe extern "C" fn dom_html_document_body_write(
+pub unsafe fn dom_html_document_body_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -3780,7 +3780,7 @@ unsafe fn dom_get_svg_title_element(mut svg: xmlNodePtr) -> xmlNodePtr {
     }
     return cur;
 }
-pub unsafe extern "C" fn dom_html_document_title_read(
+pub unsafe fn dom_html_document_title_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -3841,7 +3841,7 @@ unsafe fn dom_string_replace_all(
     ) as *mut xmlNode;
     xmlAddChild(element, text as xmlNodePtr);
 }
-pub unsafe extern "C" fn dom_html_document_title_write(
+pub unsafe fn dom_html_document_title_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {

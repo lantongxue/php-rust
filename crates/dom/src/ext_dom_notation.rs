@@ -319,7 +319,7 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-pub unsafe extern "C" fn dom_notation_public_id_read(
+pub unsafe fn dom_notation_public_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -347,7 +347,7 @@ pub unsafe extern "C" fn dom_notation_public_id_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_notation_system_id_read(
+pub unsafe fn dom_notation_system_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {

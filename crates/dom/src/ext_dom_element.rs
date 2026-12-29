@@ -666,11 +666,11 @@ pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct php_dom_obj_map_handler {
-    pub length: php_zend_layout::OptExternFn1<*mut dom_nnodemap_object, zend_long>,
-    pub get_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
-    pub get_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
-    pub has_ns_named_item: php_zend_layout::OptExternFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
-    pub collection_named_item_iter: php_zend_layout::OptExternFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
+    pub length: php_zend_layout::OptRustFn1<*mut dom_nnodemap_object, zend_long>,
+    pub get_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
+    pub get_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
+    pub has_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
+    pub collection_named_item_iter: php_zend_layout::OptRustFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
     pub use_cache: bool,
     pub nameless: bool,
 }
@@ -906,7 +906,7 @@ pub unsafe fn zim_DOMElement___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn dom_element_tag_name_read(
+pub unsafe fn dom_element_tag_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -980,7 +980,7 @@ unsafe fn dom_element_reflected_attribute_write(
             as *const xmlChar,
     );
 }
-pub unsafe extern "C" fn dom_element_class_name_read(
+pub unsafe fn dom_element_class_name_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -990,7 +990,7 @@ pub unsafe extern "C" fn dom_element_class_name_read(
         b"class\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn dom_element_class_name_write(
+pub unsafe fn dom_element_class_name_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1022,7 +1022,7 @@ pub unsafe fn dom_element_class_list_zval(
         b"classList\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn dom_element_class_list_read(
+pub unsafe fn dom_element_class_list_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1039,7 +1039,7 @@ pub unsafe extern "C" fn dom_element_class_list_read(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_element_id_read(
+pub unsafe fn dom_element_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -1049,7 +1049,7 @@ pub unsafe extern "C" fn dom_element_id_read(
         b"id\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn dom_element_id_write(
+pub unsafe fn dom_element_id_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
@@ -1064,7 +1064,7 @@ pub unsafe extern "C" fn dom_element_id_write(
     php_set_attribute_id(attr, true_0 != 0, (*obj).document);
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_element_schema_type_info_read(
+pub unsafe fn dom_element_schema_type_info_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -5244,7 +5244,7 @@ pub unsafe fn zim_Dom_Element_closest(
     thisp = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     dom_element_closest(thisp, intern, return_value, selectors_str);
 }
-pub unsafe extern "C" fn dom_modern_element_substituted_node_value_read(
+pub unsafe fn dom_modern_element_substituted_node_value_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
 ) -> zend_result {
@@ -5271,7 +5271,7 @@ pub unsafe extern "C" fn dom_modern_element_substituted_node_value_read(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn dom_modern_element_substituted_node_value_write(
+pub unsafe fn dom_modern_element_substituted_node_value_write(
     mut obj: *mut dom_object,
     mut newval: *mut zval,
 ) -> zend_result {
