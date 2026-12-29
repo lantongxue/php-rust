@@ -1,3 +1,510 @@
+use crate::ext_standard_array::zm_startup_array;
+use crate::ext_standard_array::zm_shutdown_array;
+use crate::ext_standard_array::zif_krsort;
+use crate::ext_standard_array::zif_ksort;
+use crate::ext_standard_array::zif_count;
+use crate::ext_standard_array::zif_natsort;
+use crate::ext_standard_array::zif_natcasesort;
+use crate::ext_standard_array::zif_asort;
+use crate::ext_standard_array::zif_arsort;
+use crate::ext_standard_array::zif_sort;
+use crate::ext_standard_array::zif_rsort;
+use crate::ext_standard_array::zif_usort;
+use crate::ext_standard_array::zif_uasort;
+use crate::ext_standard_array::zif_uksort;
+use crate::ext_standard_array::zif_end;
+use crate::ext_standard_array::zif_prev;
+use crate::ext_standard_array::zif_next;
+use crate::ext_standard_array::zif_reset;
+use crate::ext_standard_array::zif_current;
+use crate::ext_standard_array::zif_key;
+use crate::ext_standard_array::zif_min;
+use crate::ext_standard_array::zflf_min_2;
+use crate::ext_standard_array::zif_max;
+use crate::ext_standard_array::zflf_max_2;
+use crate::ext_standard_array::zif_array_walk;
+use crate::ext_standard_array::zif_array_walk_recursive;
+use crate::ext_standard_array::zif_in_array;
+use crate::ext_standard_array::zflf_in_array_2;
+use crate::ext_standard_array::zflf_in_array_3;
+use crate::ext_standard_array::zif_array_search;
+use crate::ext_standard_array::zif_extract;
+use crate::ext_standard_array::zif_compact;
+use crate::ext_standard_array::zif_array_fill;
+use crate::ext_standard_array::zif_array_fill_keys;
+use crate::ext_standard_array::zif_range;
+use crate::ext_standard_array::zif_shuffle;
+use crate::ext_standard_array::zif_array_push;
+use crate::ext_standard_array::zif_array_pop;
+use crate::ext_standard_array::zif_array_shift;
+use crate::ext_standard_array::zif_array_unshift;
+use crate::ext_standard_array::zif_array_splice;
+use crate::ext_standard_array::zif_array_slice;
+use crate::ext_standard_array::zif_array_merge;
+use crate::ext_standard_array::zif_array_merge_recursive;
+use crate::ext_standard_array::zif_array_replace;
+use crate::ext_standard_array::zif_array_replace_recursive;
+use crate::ext_standard_array::zif_array_keys;
+use crate::ext_standard_array::zif_array_key_first;
+use crate::ext_standard_array::zif_array_key_last;
+use crate::ext_standard_array::zif_array_first;
+use crate::ext_standard_array::zif_array_last;
+use crate::ext_standard_array::zif_array_values;
+use crate::ext_standard_array::zif_array_count_values;
+use crate::ext_standard_array::zif_array_column;
+use crate::ext_standard_array::zif_array_reverse;
+use crate::ext_standard_array::zif_array_pad;
+use crate::ext_standard_array::zif_array_flip;
+use crate::ext_standard_array::zif_array_change_key_case;
+use crate::ext_standard_array::zif_array_unique;
+use crate::ext_standard_array::zif_array_intersect_key;
+use crate::ext_standard_array::zif_array_intersect_ukey;
+use crate::ext_standard_array::zif_array_intersect;
+use crate::ext_standard_array::zif_array_uintersect;
+use crate::ext_standard_array::zif_array_intersect_assoc;
+use crate::ext_standard_array::zif_array_intersect_uassoc;
+use crate::ext_standard_array::zif_array_uintersect_assoc;
+use crate::ext_standard_array::zif_array_uintersect_uassoc;
+use crate::ext_standard_array::zif_array_diff_key;
+use crate::ext_standard_array::zif_array_diff_ukey;
+use crate::ext_standard_array::zif_array_diff;
+use crate::ext_standard_array::zif_array_udiff;
+use crate::ext_standard_array::zif_array_diff_assoc;
+use crate::ext_standard_array::zif_array_diff_uassoc;
+use crate::ext_standard_array::zif_array_udiff_assoc;
+use crate::ext_standard_array::zif_array_udiff_uassoc;
+use crate::ext_standard_array::zif_array_multisort;
+use crate::ext_standard_array::zif_array_rand;
+use crate::ext_standard_array::zif_array_sum;
+use crate::ext_standard_array::zif_array_product;
+use crate::ext_standard_array::zif_array_reduce;
+use crate::ext_standard_array::zif_array_filter;
+use crate::ext_standard_array::zif_array_find;
+use crate::ext_standard_array::zif_array_find_key;
+use crate::ext_standard_array::zif_array_any;
+use crate::ext_standard_array::zif_array_all;
+use crate::ext_standard_array::zif_array_map;
+use crate::ext_standard_array::zif_array_key_exists;
+use crate::ext_standard_array::zif_array_chunk;
+use crate::ext_standard_array::zif_array_combine;
+use crate::ext_standard_assert::assertion_error_ce;
+use crate::ext_standard_assert::zm_startup_assert;
+use crate::ext_standard_assert::zm_shutdown_assert;
+use crate::ext_standard_assert::zm_deactivate_assert;
+use crate::ext_standard_assert::zm_info_assert;
+use crate::ext_standard_assert::zif_assert;
+use crate::ext_standard_assert::zif_assert_options;
+use crate::ext_standard_base64::zif_base64_encode;
+use crate::ext_standard_base64::zif_base64_decode;
+use crate::ext_standard_browscap::zm_startup_browscap;
+use crate::ext_standard_browscap::zm_deactivate_browscap;
+use crate::ext_standard_browscap::zm_shutdown_browscap;
+use crate::ext_standard_browscap::zif_get_browser;
+use crate::ext_standard_crc32::zif_crc32;
+use crate::ext_standard_crc32_x86::zm_startup_crc32_x86_intrin;
+use crate::ext_standard_crypt::zm_startup_crypt;
+use crate::ext_standard_crypt::zm_shutdown_crypt;
+use crate::ext_standard_crypt::zif_crypt;
+use crate::ext_standard_datetime::zif_strptime;
+use crate::ext_standard_dir::zm_activate_dir;
+use crate::ext_standard_dir::zm_startup_dir;
+use crate::ext_standard_dir::zif_opendir;
+use crate::ext_standard_dir::zif_dir;
+use crate::ext_standard_dir::zif_closedir;
+use crate::ext_standard_dir::zif_rewinddir;
+use crate::ext_standard_dir::zif_readdir;
+use crate::ext_standard_dir::zif_chroot;
+use crate::ext_standard_dir::zif_chdir;
+use crate::ext_standard_dir::zif_getcwd;
+use crate::ext_standard_dir::zif_glob;
+use crate::ext_standard_dir::zif_scandir;
+use crate::ext_standard_dl::zm_info_dl;
+use crate::ext_standard_dns::zif_gethostname;
+use crate::ext_standard_dns::zif_gethostbyaddr;
+use crate::ext_standard_dns::zif_gethostbyname;
+use crate::ext_standard_dns::zif_gethostbynamel;
+use crate::ext_standard_dns::zif_dns_check_record;
+use crate::ext_standard_dns::zif_dns_get_record;
+use crate::ext_standard_dns::zif_dns_get_mx;
+use crate::ext_standard_exec::zm_startup_exec;
+use crate::ext_standard_exec::zif_exec;
+use crate::ext_standard_exec::zif_system;
+use crate::ext_standard_exec::zif_passthru;
+use crate::ext_standard_exec::zif_escapeshellcmd;
+use crate::ext_standard_exec::zif_escapeshellarg;
+use crate::ext_standard_exec::zif_shell_exec;
+use crate::ext_standard_exec::zif_proc_nice;
+use crate::ext_standard_file::zm_startup_file;
+use crate::ext_standard_file::zm_shutdown_file;
+use crate::ext_standard_file::zif_flock;
+use crate::ext_standard_file::zif_get_meta_tags;
+use crate::ext_standard_file::zif_file_get_contents;
+use crate::ext_standard_file::zif_file_put_contents;
+use crate::ext_standard_file::zif_file;
+use crate::ext_standard_file::zif_tempnam;
+use crate::ext_standard_file::zif_tmpfile;
+use crate::ext_standard_file::zif_fopen;
+use crate::ext_standard_file::zif_popen;
+use crate::ext_standard_file::zif_pclose;
+use crate::ext_standard_file::zif_fscanf;
+use crate::ext_standard_file::zif_mkdir;
+use crate::ext_standard_file::zif_rmdir;
+use crate::ext_standard_file::zif_readfile;
+use crate::ext_standard_file::zif_umask;
+use crate::ext_standard_file::zif_rename;
+use crate::ext_standard_file::zif_unlink;
+use crate::ext_standard_file::zif_fsync;
+use crate::ext_standard_file::zif_fdatasync;
+use crate::ext_standard_file::zif_ftruncate;
+use crate::ext_standard_file::zif_fstat;
+use crate::ext_standard_file::zif_copy;
+use crate::ext_standard_file::php_copy_file_ex;
+use crate::ext_standard_file::zif_fputcsv;
+use crate::ext_standard_file::zif_fgetcsv;
+use crate::ext_standard_file::zif_realpath;
+use crate::ext_standard_file::zif_fnmatch;
+use crate::ext_standard_file::zif_sys_get_temp_dir;
+use crate::ext_standard_filestat::zm_activate_filestat;
+use crate::ext_standard_filestat::zm_deactivate_filestat;
+use crate::ext_standard_filestat::zif_disk_total_space;
+use crate::ext_standard_filestat::zif_disk_free_space;
+use crate::ext_standard_filestat::zif_chgrp;
+use crate::ext_standard_filestat::zif_lchgrp;
+use crate::ext_standard_filestat::zif_chown;
+use crate::ext_standard_filestat::zif_lchown;
+use crate::ext_standard_filestat::zif_chmod;
+use crate::ext_standard_filestat::zif_touch;
+use crate::ext_standard_filestat::zif_clearstatcache;
+use crate::ext_standard_filestat::zif_fileperms;
+use crate::ext_standard_filestat::zif_fileinode;
+use crate::ext_standard_filestat::zif_filesize;
+use crate::ext_standard_filestat::zif_fileowner;
+use crate::ext_standard_filestat::zif_filegroup;
+use crate::ext_standard_filestat::zif_fileatime;
+use crate::ext_standard_filestat::zif_filemtime;
+use crate::ext_standard_filestat::zif_filectime;
+use crate::ext_standard_filestat::zif_filetype;
+use crate::ext_standard_filestat::zif_is_writable;
+use crate::ext_standard_filestat::zif_is_readable;
+use crate::ext_standard_filestat::zif_is_executable;
+use crate::ext_standard_filestat::zif_is_file;
+use crate::ext_standard_filestat::zif_is_dir;
+use crate::ext_standard_filestat::zif_is_link;
+use crate::ext_standard_filestat::zif_file_exists;
+use crate::ext_standard_filestat::zif_lstat;
+use crate::ext_standard_filestat::zif_stat;
+use crate::ext_standard_filestat::zif_realpath_cache_size;
+use crate::ext_standard_filestat::zif_realpath_cache_get;
+use crate::ext_standard_filters::zm_startup_standard_filters;
+use crate::ext_standard_filters::zm_shutdown_standard_filters;
+use crate::ext_standard_formatted_print::zif_sprintf;
+use crate::ext_standard_formatted_print::zif_vsprintf;
+use crate::ext_standard_formatted_print::zif_printf;
+use crate::ext_standard_formatted_print::zif_vprintf;
+use crate::ext_standard_formatted_print::zif_fprintf;
+use crate::ext_standard_formatted_print::zif_vfprintf;
+use crate::ext_standard_fsock::zif_fsockopen;
+use crate::ext_standard_fsock::zif_pfsockopen;
+use crate::ext_standard_ftok::zif_ftok;
+use crate::ext_standard_head::zif_header;
+use crate::ext_standard_head::zif_header_remove;
+use crate::ext_standard_head::zif_setcookie;
+use crate::ext_standard_head::zif_setrawcookie;
+use crate::ext_standard_head::zif_headers_sent;
+use crate::ext_standard_head::zif_headers_list;
+use crate::ext_standard_head::zif_http_response_code;
+use crate::ext_standard_hrtime::zif_hrtime;
+use crate::ext_standard_html::zif_htmlspecialchars;
+use crate::ext_standard_html::zif_htmlspecialchars_decode;
+use crate::ext_standard_html::zif_html_entity_decode;
+use crate::ext_standard_html::zif_htmlentities;
+use crate::ext_standard_html::zif_get_html_translation_table;
+use crate::ext_standard_http::zif_http_build_query;
+use crate::ext_standard_http::zif_request_parse_body;
+use crate::ext_standard_http::zif_http_get_last_response_headers;
+use crate::ext_standard_http::zif_http_clear_last_response_headers;
+use crate::ext_standard_image::zif_image_type_to_mime_type;
+use crate::ext_standard_image::zif_image_type_to_extension;
+use crate::ext_standard_image::zif_getimagesize;
+use crate::ext_standard_image::zif_getimagesizefromstring;
+use crate::ext_standard_image::zm_startup_image;
+use crate::ext_standard_image::zm_shutdown_image;
+use crate::ext_standard_incomplete_class::php_register_incomplete_class_handlers;
+use crate::ext_standard_info::zif_phpinfo;
+use crate::ext_standard_info::zif_phpversion;
+use crate::ext_standard_info::zif_phpcredits;
+use crate::ext_standard_info::zif_php_sapi_name;
+use crate::ext_standard_info::zif_php_uname;
+use crate::ext_standard_info::zif_php_ini_scanned_files;
+use crate::ext_standard_info::zif_php_ini_loaded_file;
+use crate::ext_standard_iptc::zif_iptcembed;
+use crate::ext_standard_iptc::zif_iptcparse;
+use crate::ext_standard_levenshtein::zif_levenshtein;
+use crate::ext_standard_link::zif_readlink;
+use crate::ext_standard_link::zif_linkinfo;
+use crate::ext_standard_link::zif_symlink;
+use crate::ext_standard_link::zif_link;
+use crate::ext_standard_mail::zif_mail;
+use crate::ext_standard_mail::zm_info_mail;
+use crate::ext_standard_math::zif_abs;
+use crate::ext_standard_math::zif_ceil;
+use crate::ext_standard_math::zif_floor;
+use crate::ext_standard_math::zif_round;
+use crate::ext_standard_math::zif_sin;
+use crate::ext_standard_math::zif_cos;
+use crate::ext_standard_math::zif_tan;
+use crate::ext_standard_math::zif_asin;
+use crate::ext_standard_math::zif_acos;
+use crate::ext_standard_math::zif_atan;
+use crate::ext_standard_math::zif_atan2;
+use crate::ext_standard_math::zif_sinh;
+use crate::ext_standard_math::zif_cosh;
+use crate::ext_standard_math::zif_tanh;
+use crate::ext_standard_math::zif_asinh;
+use crate::ext_standard_math::zif_acosh;
+use crate::ext_standard_math::zif_atanh;
+use crate::ext_standard_math::zif_pi;
+use crate::ext_standard_math::zif_is_finite;
+use crate::ext_standard_math::zif_is_infinite;
+use crate::ext_standard_math::zif_is_nan;
+use crate::ext_standard_math::zif_pow;
+use crate::ext_standard_math::zif_exp;
+use crate::ext_standard_math::zif_expm1;
+use crate::ext_standard_math::zif_log1p;
+use crate::ext_standard_math::zif_log;
+use crate::ext_standard_math::zif_log10;
+use crate::ext_standard_math::zif_sqrt;
+use crate::ext_standard_math::zif_hypot;
+use crate::ext_standard_math::zif_deg2rad;
+use crate::ext_standard_math::zif_rad2deg;
+use crate::ext_standard_math::zif_bindec;
+use crate::ext_standard_math::zif_hexdec;
+use crate::ext_standard_math::zif_octdec;
+use crate::ext_standard_math::zif_decbin;
+use crate::ext_standard_math::zif_decoct;
+use crate::ext_standard_math::zif_dechex;
+use crate::ext_standard_math::zflf_dechex_1;
+use crate::ext_standard_math::zif_base_convert;
+use crate::ext_standard_math::zif_number_format;
+use crate::ext_standard_math::zif_fmod;
+use crate::ext_standard_math::zif_fdiv;
+use crate::ext_standard_math::zif_fpow;
+use crate::ext_standard_math::zif_intdiv;
+use crate::ext_standard_md5::zif_md5;
+use crate::ext_standard_md5::zif_md5_file;
+use crate::ext_standard_metaphone::zif_metaphone;
+use crate::ext_standard_microtime::zif_microtime;
+use crate::ext_standard_microtime::zif_gettimeofday;
+use crate::ext_standard_microtime::zif_getrusage;
+use crate::ext_standard_net::zif_net_get_interfaces;
+use crate::ext_standard_pack::zif_pack;
+use crate::ext_standard_pack::zif_unpack;
+use crate::ext_standard_pageinfo::zif_getmyuid;
+use crate::ext_standard_pageinfo::zif_getmygid;
+use crate::ext_standard_pageinfo::zif_getmypid;
+use crate::ext_standard_pageinfo::zif_getmyinode;
+use crate::ext_standard_pageinfo::zif_getlastmod;
+use crate::ext_standard_password::zm_startup_password;
+use crate::ext_standard_password::zm_shutdown_password;
+use crate::ext_standard_password::zif_password_get_info;
+use crate::ext_standard_password::zif_password_needs_rehash;
+use crate::ext_standard_password::zif_password_verify;
+use crate::ext_standard_password::zif_password_hash;
+use crate::ext_standard_password::zif_password_algos;
+use crate::ext_standard_php_fopen_wrapper::php_stream_php_wrapper;
+use crate::ext_standard_proc_open::zm_startup_proc_open;
+use crate::ext_standard_proc_open::zif_proc_terminate;
+use crate::ext_standard_proc_open::zif_proc_close;
+use crate::ext_standard_proc_open::zif_proc_get_status;
+use crate::ext_standard_proc_open::zif_proc_open;
+use crate::ext_standard_quot_print::zif_quoted_printable_decode;
+use crate::ext_standard_quot_print::zif_quoted_printable_encode;
+use crate::ext_standard_sha1::zif_sha1;
+use crate::ext_standard_sha1::zif_sha1_file;
+use crate::ext_standard_soundex::zif_soundex;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_pair;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_client;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_server;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_accept;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_get_name;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_sendto;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_recvfrom;
+use crate::ext_standard_streamsfuncs::zif_stream_get_contents;
+use crate::ext_standard_streamsfuncs::zif_stream_copy_to_stream;
+use crate::ext_standard_streamsfuncs::zif_stream_get_meta_data;
+use crate::ext_standard_streamsfuncs::zif_stream_get_transports;
+use crate::ext_standard_streamsfuncs::zif_stream_get_wrappers;
+use crate::ext_standard_streamsfuncs::zif_stream_select;
+use crate::ext_standard_streamsfuncs::zif_stream_context_get_options;
+use crate::ext_standard_streamsfuncs::zif_stream_context_set_option;
+use crate::ext_standard_streamsfuncs::zif_stream_context_set_options;
+use crate::ext_standard_streamsfuncs::zif_stream_context_set_params;
+use crate::ext_standard_streamsfuncs::zif_stream_context_get_params;
+use crate::ext_standard_streamsfuncs::zif_stream_context_get_default;
+use crate::ext_standard_streamsfuncs::zif_stream_context_set_default;
+use crate::ext_standard_streamsfuncs::zif_stream_context_create;
+use crate::ext_standard_streamsfuncs::zif_stream_filter_prepend;
+use crate::ext_standard_streamsfuncs::zif_stream_filter_append;
+use crate::ext_standard_streamsfuncs::zif_stream_filter_remove;
+use crate::ext_standard_streamsfuncs::zif_stream_get_line;
+use crate::ext_standard_streamsfuncs::zif_stream_set_blocking;
+use crate::ext_standard_streamsfuncs::zif_stream_set_timeout;
+use crate::ext_standard_streamsfuncs::zif_stream_set_write_buffer;
+use crate::ext_standard_streamsfuncs::zif_stream_set_chunk_size;
+use crate::ext_standard_streamsfuncs::zif_stream_set_read_buffer;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_enable_crypto;
+use crate::ext_standard_streamsfuncs::zif_stream_resolve_include_path;
+use crate::ext_standard_streamsfuncs::zif_stream_is_local;
+use crate::ext_standard_streamsfuncs::zif_stream_supports_lock;
+use crate::ext_standard_streamsfuncs::zif_stream_isatty;
+use crate::ext_standard_streamsfuncs::zif_stream_socket_shutdown;
+use crate::ext_standard_string::zif_bin2hex;
+use crate::ext_standard_string::zif_hex2bin;
+use crate::ext_standard_string::zif_strspn;
+use crate::ext_standard_string::zif_strcspn;
+use crate::ext_standard_string::zif_nl_langinfo;
+use crate::ext_standard_string::zif_strcoll;
+use crate::ext_standard_string::zif_trim;
+use crate::ext_standard_string::zflf_trim_1;
+use crate::ext_standard_string::zflf_trim_2;
+use crate::ext_standard_string::zif_rtrim;
+use crate::ext_standard_string::zif_ltrim;
+use crate::ext_standard_string::zif_wordwrap;
+use crate::ext_standard_string::zif_explode;
+use crate::ext_standard_string::zif_implode;
+use crate::ext_standard_string::zflf_implode_1;
+use crate::ext_standard_string::zflf_implode_2;
+use crate::ext_standard_string::zif_strtok;
+use crate::ext_standard_string::zif_strtoupper;
+use crate::ext_standard_string::zif_strtolower;
+use crate::ext_standard_string::zif_str_increment;
+use crate::ext_standard_string::zif_str_decrement;
+use crate::ext_standard_string::zif_basename;
+use crate::ext_standard_string::zif_dirname;
+use crate::ext_standard_string::zflf_dirname_1;
+use crate::ext_standard_string::zflf_dirname_2;
+use crate::ext_standard_string::zif_pathinfo;
+use crate::ext_standard_string::zif_stristr;
+use crate::ext_standard_string::zif_strstr;
+use crate::ext_standard_string::zflf_strstr_2;
+use crate::ext_standard_string::zflf_strstr_3;
+use crate::ext_standard_string::zif_str_contains;
+use crate::ext_standard_string::zflf_str_contains_2;
+use crate::ext_standard_string::zif_str_starts_with;
+use crate::ext_standard_string::zflf_str_starts_with_2;
+use crate::ext_standard_string::zif_str_ends_with;
+use crate::ext_standard_string::zif_strpos;
+use crate::ext_standard_string::zflf_strpos_2;
+use crate::ext_standard_string::zflf_strpos_3;
+use crate::ext_standard_string::zif_stripos;
+use crate::ext_standard_string::zif_strrpos;
+use crate::ext_standard_string::zif_strripos;
+use crate::ext_standard_string::zif_strrchr;
+use crate::ext_standard_string::zif_chunk_split;
+use crate::ext_standard_string::zif_substr;
+use crate::ext_standard_string::zflf_substr_2;
+use crate::ext_standard_string::zflf_substr_3;
+use crate::ext_standard_string::zif_substr_replace;
+use crate::ext_standard_string::zif_quotemeta;
+use crate::ext_standard_string::zif_ord;
+use crate::ext_standard_string::zif_chr;
+use crate::ext_standard_string::zif_ucfirst;
+use crate::ext_standard_string::zif_lcfirst;
+use crate::ext_standard_string::zif_ucwords;
+use crate::ext_standard_string::zif_strtr;
+use crate::ext_standard_string::zflf_strtr_2;
+use crate::ext_standard_string::zflf_strtr_3;
+use crate::ext_standard_string::zif_strrev;
+use crate::ext_standard_string::zif_similar_text;
+use crate::ext_standard_string::zif_addcslashes;
+use crate::ext_standard_string::zif_addslashes;
+use crate::ext_standard_string::zif_stripcslashes;
+use crate::ext_standard_string::zif_stripslashes;
+use crate::ext_standard_string::zm_startup_string_intrin;
+use crate::ext_standard_string::zif_str_replace;
+use crate::ext_standard_string::zflf_str_replace_3;
+use crate::ext_standard_string::zif_str_ireplace;
+use crate::ext_standard_string::zif_hebrev;
+use crate::ext_standard_string::zif_nl2br;
+use crate::ext_standard_string::zif_strip_tags;
+use crate::ext_standard_string::zif_setlocale;
+use crate::ext_standard_string::zif_parse_str;
+use crate::ext_standard_string::zif_str_getcsv;
+use crate::ext_standard_string::zif_str_repeat;
+use crate::ext_standard_string::zif_count_chars;
+use crate::ext_standard_string::zif_strnatcmp;
+use crate::ext_standard_string::zif_strnatcasecmp;
+use crate::ext_standard_string::zif_localeconv;
+use crate::ext_standard_string::zif_substr_count;
+use crate::ext_standard_string::zif_str_pad;
+use crate::ext_standard_string::zif_sscanf;
+use crate::ext_standard_string::zif_str_rot13;
+use crate::ext_standard_string::zif_str_shuffle;
+use crate::ext_standard_string::zif_str_word_count;
+use crate::ext_standard_string::zif_str_split;
+use crate::ext_standard_string::zif_strpbrk;
+use crate::ext_standard_string::zif_substr_compare;
+use crate::ext_standard_string::zif_utf8_encode;
+use crate::ext_standard_string::zif_utf8_decode;
+use crate::ext_standard_syslog::zm_startup_syslog;
+use crate::ext_standard_syslog::zm_deactivate_syslog;
+use crate::ext_standard_syslog::zif_openlog;
+use crate::ext_standard_syslog::zif_closelog;
+use crate::ext_standard_syslog::zif_syslog;
+use crate::ext_standard_type::zif_gettype;
+use crate::ext_standard_type::zif_get_debug_type;
+use crate::ext_standard_type::zif_settype;
+use crate::ext_standard_type::zif_intval;
+use crate::ext_standard_type::zif_floatval;
+use crate::ext_standard_type::zif_boolval;
+use crate::ext_standard_type::zif_strval;
+use crate::ext_standard_type::zif_is_null;
+use crate::ext_standard_type::zif_is_resource;
+use crate::ext_standard_type::zif_is_bool;
+use crate::ext_standard_type::zif_is_int;
+use crate::ext_standard_type::zif_is_float;
+use crate::ext_standard_type::zif_is_string;
+use crate::ext_standard_type::zif_is_array;
+use crate::ext_standard_type::zif_array_is_list;
+use crate::ext_standard_type::zif_is_object;
+use crate::ext_standard_type::zif_is_numeric;
+use crate::ext_standard_type::zflf_is_numeric_1;
+use crate::ext_standard_type::zif_is_scalar;
+use crate::ext_standard_type::zif_is_callable;
+use crate::ext_standard_type::zif_is_iterable;
+use crate::ext_standard_type::zif_is_countable;
+use crate::ext_standard_uniqid::zif_uniqid;
+use crate::ext_standard_url::zif_parse_url;
+use crate::ext_standard_url::zif_urlencode;
+use crate::ext_standard_url::zif_urldecode;
+use crate::ext_standard_url::zif_rawurlencode;
+use crate::ext_standard_url::zif_rawurldecode;
+use crate::ext_standard_url::zif_get_headers;
+use crate::ext_standard_url_scanner_ex::php_url_scanner_early_rinit;
+use crate::ext_standard_url_scanner_ex::zm_startup_url_scanner_ex;
+use crate::ext_standard_url_scanner_ex::zm_shutdown_url_scanner_ex;
+use crate::ext_standard_url_scanner_ex::zm_activate_url_scanner_ex;
+use crate::ext_standard_url_scanner_ex::zm_deactivate_url_scanner_ex;
+use crate::ext_standard_user_filters::zm_startup_user_filters;
+use crate::ext_standard_user_filters::zm_deactivate_user_filters;
+use crate::ext_standard_user_filters::zif_stream_bucket_make_writeable;
+use crate::ext_standard_user_filters::zif_stream_bucket_prepend;
+use crate::ext_standard_user_filters::zif_stream_bucket_append;
+use crate::ext_standard_user_filters::zif_stream_bucket_new;
+use crate::ext_standard_user_filters::zif_stream_get_filters;
+use crate::ext_standard_user_filters::zif_stream_filter_register;
+use crate::ext_standard_uuencode::zif_convert_uuencode;
+use crate::ext_standard_uuencode::zif_convert_uudecode;
+use crate::ext_standard_var::zif_var_dump;
+use crate::ext_standard_var::zif_debug_zval_dump;
+use crate::ext_standard_var::zif_var_export;
+use crate::ext_standard_var::zif_serialize;
+use crate::ext_standard_var::zif_unserialize;
+use crate::ext_standard_var::zif_memory_get_usage;
+use crate::ext_standard_var::zif_memory_get_peak_usage;
+use crate::ext_standard_var::zif_memory_reset_peak_usage;
+use crate::ext_standard_var::zm_startup_var;
+use crate::ext_standard_versioning::zif_version_compare;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -508,33 +1015,11 @@ extern "C" {
     static php_stream_rfc2397_wrapper: php_stream_wrapper;
     fn php_check_open_basedir(path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn cfg_get_entry_ex(name: *mut zend_string) -> *mut zval;
-    fn zm_startup_assert(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_assert(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_deactivate_assert(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_info_assert(module: *mut zend_module_entry);
-    static mut assertion_error_ce: *mut zend_class_entry;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_flush() -> ::core::ffi::c_int;
     fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char;
     static mut php_load_environment_variables: php_zend_layout::OptExternFn1<*mut zval, ()>;
-    fn zm_startup_image(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_image(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut core_globals: _php_core_globals;
     fn tzset();
     fn nanosleep(
@@ -542,14 +1027,6 @@ extern "C" {
         __remaining: *mut timespec,
     ) -> ::core::ffi::c_int;
     fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
-    fn zm_activate_filestat(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_deactivate_filestat(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_strip();
     fn highlight_file(
         filename: *const ::core::ffi::c_char,
@@ -560,40 +1037,7 @@ extern "C" {
         syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
         str_name: *const ::core::ffi::c_char,
     );
-    fn zm_startup_url_scanner_ex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_url_scanner_ex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_activate_url_scanner_ex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_deactivate_url_scanner_ex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn php_url_scanner_early_rinit();
-    fn zm_startup_user_filters(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_deactivate_user_filters(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_deactivate_browscap(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut rounding_mode_ce: *mut zend_class_entry;
-    fn zm_startup_string_intrin(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn setlocale(
         __category: ::core::ffi::c_int,
         __locale: *const ::core::ffi::c_char,
@@ -602,13 +1046,6 @@ extern "C" {
         type_0: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zm_startup_dir(type_0: ::core::ffi::c_int, module_number: ::core::ffi::c_int)
-        -> zend_result;
-    fn zm_activate_dir(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_info_mail(module: *mut zend_module_entry);
     fn php_mail(
         to: *const ::core::ffi::c_char,
         subject: *const ::core::ffi::c_char,
@@ -616,14 +1053,6 @@ extern "C" {
         headers: *const ::core::ffi::c_char,
         extra_cmd: *const ::core::ffi::c_char,
     ) -> bool;
-    fn zm_startup_proc_open(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_startup_exec(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn getservbyname(
         __name: *const ::core::ffi::c_char,
         __proto: *const ::core::ffi::c_char,
@@ -634,14 +1063,6 @@ extern "C" {
     ) -> *mut servent;
     fn getprotobyname(__name: *const ::core::ffi::c_char) -> *mut protoent;
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
-    fn zm_startup_file(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_file(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zif_fclose(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_feof(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_fread(execute_data: *mut zend_execute_data, return_value: *mut zval);
@@ -657,59 +1078,10 @@ extern "C" {
         type_0: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> zend_result;
-    fn php_copy_file_ex(
-        src: *const ::core::ffi::c_char,
-        dest: *const ::core::ffi::c_char,
-        src_flags: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut file_globals: php_file_globals;
-    fn zm_startup_browscap(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_browscap(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn zm_startup_var(type_0: ::core::ffi::c_int, module_number: ::core::ffi::c_int)
-        -> zend_result;
-    fn zm_info_dl(module: *mut zend_module_entry);
-    fn zm_startup_crypt(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_crypt(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_startup_password(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_password(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_startup_standard_filters(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_standard_filters(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_startup_array(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_shutdown_array(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut php_ce_incomplete_class: *mut zend_class_entry;
-    fn php_register_incomplete_class_handlers();
     static mut php_optidx: ::core::ffi::c_int;
     fn php_getopt(
         argc: ::core::ffi::c_int,
@@ -739,10 +1111,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         value: *mut zval,
     );
-    fn zm_startup_crc32_x86_intrin(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_save_lexical_state(lex_state: *mut zend_lex_state);
     fn zend_restore_lexical_state(lex_state: *mut zend_lex_state);
     fn inet_pton(
@@ -762,35 +1130,6 @@ extern "C" {
     );
     static php_stream_http_wrapper: php_stream_wrapper;
     static php_stream_ftp_wrapper: php_stream_wrapper;
-    static php_stream_php_wrapper: php_stream_wrapper;
-    fn zflf_min_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_max_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_in_array_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_in_array_3(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval, arg3: *mut zval);
-    fn zflf_trim_1(return_value: *mut zval, arg1: *mut zval);
-    fn zflf_trim_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_implode_1(return_value: *mut zval, arg1: *mut zval);
-    fn zflf_implode_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_dirname_1(return_value: *mut zval, arg1: *mut zval);
-    fn zflf_dirname_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_strstr_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_strstr_3(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval, arg3: *mut zval);
-    fn zflf_strpos_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_strpos_3(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval, arg3: *mut zval);
-    fn zflf_str_contains_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_str_starts_with_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_substr_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_substr_3(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval, arg3: *mut zval);
-    fn zflf_strtr_2(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval);
-    fn zflf_strtr_3(return_value: *mut zval, arg1: *mut zval, arg2: *mut zval, arg3: *mut zval);
-    fn zflf_str_replace_3(
-        return_value: *mut zval,
-        arg1: *mut zval,
-        arg2: *mut zval,
-        arg3: *mut zval,
-    );
-    fn zflf_dechex_1(return_value: *mut zval, arg1: *mut zval);
-    fn zflf_is_numeric_1(return_value: *mut zval, arg1: *mut zval);
     fn zif_set_time_limit(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_ob_start(execute_data: *mut zend_execute_data, return_value: *mut zval);
@@ -811,485 +1150,6 @@ extern "C" {
     fn zif_stream_wrapper_register(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_stream_wrapper_unregister(execute_data: *mut zend_execute_data, return_value: *mut zval);
     fn zif_stream_wrapper_restore(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_push(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_krsort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ksort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_natsort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_natcasesort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_asort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_arsort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rsort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_usort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_uasort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_uksort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_end(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_prev(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_next(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_reset(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_current(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_key(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_min(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_max(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_walk(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_walk_recursive(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_in_array(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_search(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_extract(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_compact(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_fill(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_fill_keys(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_range(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_shuffle(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_pop(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_shift(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_unshift(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_splice(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_slice(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_merge(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_merge_recursive(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_replace(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_replace_recursive(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_keys(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_key_first(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_key_last(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_first(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_last(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_values(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_count_values(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_column(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_reverse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_pad(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_flip(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_change_key_case(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_unique(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_intersect_key(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_intersect_ukey(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_intersect(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_uintersect(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_intersect_assoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_uintersect_assoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_intersect_uassoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_uintersect_uassoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_diff_key(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_diff_ukey(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_diff(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_udiff(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_diff_assoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_diff_uassoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_udiff_assoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_udiff_uassoc(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_multisort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_rand(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_sum(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_product(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_reduce(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_filter(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_find(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_find_key(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_any(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_all(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_map(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_key_exists(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_chunk(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_combine(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_array_is_list(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_base64_encode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_base64_decode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_get_browser(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_crc32(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_crypt(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strptime(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_gethostname(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_gethostbyaddr(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_gethostbyname(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_gethostbynamel(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_dns_check_record(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_dns_get_record(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_dns_get_mx(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_net_get_interfaces(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ftok(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_hrtime(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_md5(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_md5_file(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getmyuid(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getmygid(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getmypid(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getmyinode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getlastmod(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sha1(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sha1_file(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_openlog(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_closelog(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_syslog(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_metaphone(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_header(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_header_remove(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_setrawcookie(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_setcookie(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_http_response_code(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_headers_sent(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_headers_list(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_htmlspecialchars(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_htmlspecialchars_decode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_html_entity_decode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_htmlentities(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_get_html_translation_table(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_assert(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_assert_options(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_bin2hex(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_hex2bin(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strspn(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strcspn(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_nl_langinfo(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strcoll(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_trim(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rtrim(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ltrim(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_wordwrap(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_explode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_implode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strtok(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strtoupper(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strtolower(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_increment(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_decrement(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_basename(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_dirname(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_pathinfo(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stristr(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strstr(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strpos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stripos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strrpos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strripos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strrchr(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_contains(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_starts_with(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_ends_with(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_chunk_split(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_substr(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_substr_replace(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_quotemeta(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ord(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_chr(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ucfirst(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_lcfirst(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ucwords(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strtr(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strrev(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_similar_text(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_addcslashes(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_addslashes(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stripcslashes(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stripslashes(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_replace(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_ireplace(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_hebrev(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_nl2br(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strip_tags(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_setlocale(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_parse_str(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_getcsv(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_repeat(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_count_chars(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strnatcmp(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_localeconv(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strnatcasecmp(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_substr_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_pad(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sscanf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_rot13(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_shuffle(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_word_count(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_str_split(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strpbrk(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_substr_compare(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_utf8_encode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_utf8_decode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_opendir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_dir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_closedir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_chdir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_chroot(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getcwd(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rewinddir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_readdir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_scandir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_glob(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_exec(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_system(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_passthru(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_escapeshellcmd(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_escapeshellarg(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_shell_exec(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_proc_nice(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_flock(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_get_meta_tags(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_pclose(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_popen(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_readfile(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rmdir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_umask(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fopen(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fscanf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ftruncate(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fstat(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fsync(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fdatasync(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mkdir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rename(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_copy(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_tempnam(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_tmpfile(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_file(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_file_get_contents(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_unlink(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_file_put_contents(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fputcsv(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fgetcsv(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_realpath(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fnmatch(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sys_get_temp_dir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fileatime(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_filectime(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_filegroup(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fileinode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_filemtime(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fileowner(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fileperms(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_filesize(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_filetype(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_file_exists(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_writable(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_readable(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_executable(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_file(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_dir(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_link(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stat(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_lstat(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_chown(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_chgrp(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_lchown(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_lchgrp(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_chmod(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_touch(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_clearstatcache(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_disk_total_space(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_disk_free_space(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_realpath_cache_get(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_realpath_cache_size(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sprintf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_printf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_vprintf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_vsprintf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fprintf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_vfprintf(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fsockopen(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_pfsockopen(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_http_build_query(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_http_get_last_response_headers(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_http_clear_last_response_headers(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_request_parse_body(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_image_type_to_mime_type(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_image_type_to_extension(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getimagesize(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getimagesizefromstring(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_phpinfo(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_phpversion(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_phpcredits(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_php_sapi_name(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_php_uname(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_php_ini_scanned_files(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_php_ini_loaded_file(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_iptcembed(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_iptcparse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_levenshtein(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_readlink(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_linkinfo(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_symlink(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_link(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_mail(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_abs(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_ceil(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_floor(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_round(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sin(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_cos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_tan(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_asin(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_acos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_atan(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_atanh(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_atan2(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sinh(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_cosh(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_tanh(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_asinh(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_acosh(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_expm1(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_log1p(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_pi(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_finite(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_nan(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intdiv(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_infinite(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_pow(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_exp(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_log(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_log10(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_sqrt(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_hypot(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_deg2rad(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rad2deg(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_bindec(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_hexdec(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_octdec(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_decbin(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_decoct(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_dechex(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_base_convert(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_number_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fmod(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fdiv(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_fpow(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_microtime(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_gettimeofday(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_getrusage(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_pack(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_unpack(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_password_get_info(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_password_hash(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_password_needs_rehash(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_password_verify(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_password_algos(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_proc_open(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_proc_close(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_proc_terminate(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_proc_get_status(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_quoted_printable_decode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_quoted_printable_encode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_soundex(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_select(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_context_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_context_set_params(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_context_get_params(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_context_set_option(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_context_set_options(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_stream_context_get_options(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_stream_context_get_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_stream_context_set_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_stream_filter_prepend(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_filter_append(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_filter_remove(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_client(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_server(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_accept(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_get_name(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_recvfrom(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_sendto(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_enable_crypto(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_stream_socket_shutdown(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_socket_pair(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_copy_to_stream(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_get_contents(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_supports_lock(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_set_write_buffer(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_set_read_buffer(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_set_blocking(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_get_meta_data(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_get_line(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_resolve_include_path(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_stream_get_wrappers(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_get_transports(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_is_local(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_isatty(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_set_chunk_size(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_set_timeout(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_gettype(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_get_debug_type(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_settype(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intval(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_floatval(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_boolval(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_strval(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_null(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_resource(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_bool(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_int(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_float(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_numeric(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_string(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_array(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_object(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_scalar(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_callable(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_iterable(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_is_countable(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_uniqid(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_parse_url(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_urlencode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_urldecode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rawurlencode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_rawurldecode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_get_headers(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_bucket_make_writeable(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_stream_bucket_prepend(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_bucket_append(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_bucket_new(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_get_filters(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_stream_filter_register(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_convert_uuencode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_convert_uudecode(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_var_dump(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_var_export(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_debug_zval_dump(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_serialize(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_unserialize(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_memory_get_usage(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_memory_get_peak_usage(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_memory_reset_peak_usage(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_version_compare(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zm_startup_syslog(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_deactivate_syslog(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

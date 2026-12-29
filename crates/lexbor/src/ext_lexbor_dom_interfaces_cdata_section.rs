@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_dom_interfaces_text::lxb_dom_text_interface_copy;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -15,10 +16,6 @@ extern "C" {
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn lxb_dom_text_interface_destroy(text: *mut lxb_dom_text_t) -> *mut lxb_dom_text_t;
-    fn lxb_dom_text_interface_copy(
-        dst: *mut lxb_dom_text_t,
-        src: *const lxb_dom_text_t,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -121,7 +118,6 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_cdata_section_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_cdata_section_t {

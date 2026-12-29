@@ -6,7 +6,24 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_serialize_str;
+use crate::ext_lexbor_css_unit::lxb_css_unit_absolute_relative_by_name;
+use crate::ext_lexbor_css_unit::lxb_css_unit_angle_by_name;
 extern "C" {
+    fn lxb_css_value_by_name(
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> lxb_css_value_type_t;
+    fn lxb_css_syntax_parser_token_wo_ws(
+        parser: *mut lxb_css_parser_t,
+    ) -> *const lxb_css_syntax_token_t;
+    fn lxb_css_syntax_parser_token(
+        parser: *mut lxb_css_parser_t,
+    ) -> *const lxb_css_syntax_token_t;
+    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
+    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
+    fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
+    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -21,33 +38,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut lxb_char_t;
-    fn lxb_css_value_by_name(
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> lxb_css_value_type_t;
-    fn lxb_css_syntax_token_serialize_str(
-        token: *const lxb_css_syntax_token_t,
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-    ) -> lxb_status_t;
-    fn lxb_css_syntax_parser_token(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_token_wo_ws(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_unit_absolute_relative_by_name(
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_css_data_t;
-    fn lxb_css_unit_angle_by_name(
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_css_data_t;
     static lexbor_str_res_map_hex: [lxb_char_t; 256];
     static lexbor_str_res_map_lowercase: [lxb_char_t; 256];
 }

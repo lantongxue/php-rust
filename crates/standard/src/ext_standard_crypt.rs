@@ -1,3 +1,10 @@
+use crate::ext_standard_crypt_blowfish::php_crypt_blowfish_rn;
+use crate::ext_standard_crypt_sha256::php_sha256_crypt_r;
+use crate::ext_standard_crypt_sha512::php_sha512_crypt_r;
+use crate::ext_standard_php_crypt_r::php_init_crypt_r;
+use crate::ext_standard_php_crypt_r::php_shutdown_crypt_r;
+use crate::ext_standard_php_crypt_r::_crypt_extended_init_r;
+use crate::ext_standard_php_crypt_r::php_md5_crypt_r;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -9,6 +16,11 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
+    fn _crypt_extended_r(
+        key: *const ::core::ffi::c_uchar,
+        setting: *const ::core::ffi::c_char,
+        data: *mut php_crypt_extended_data,
+    ) -> *mut ::core::ffi::c_char;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -80,37 +92,6 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn _crypt_extended_r(
-        key: *const ::core::ffi::c_uchar,
-        setting: *const ::core::ffi::c_char,
-        data: *mut php_crypt_extended_data,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_init_crypt_r();
-    fn php_shutdown_crypt_r();
-    fn _crypt_extended_init_r();
-    fn php_md5_crypt_r(
-        pw: *const ::core::ffi::c_char,
-        salt: *const ::core::ffi::c_char,
-        out: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_sha512_crypt_r(
-        key: *const ::core::ffi::c_char,
-        salt: *const ::core::ffi::c_char,
-        buffer: *mut ::core::ffi::c_char,
-        buflen: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_sha256_crypt_r(
-        key: *const ::core::ffi::c_char,
-        salt: *const ::core::ffi::c_char,
-        buffer: *mut ::core::ffi::c_char,
-        buflen: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn php_crypt_blowfish_rn(
-        key: *const ::core::ffi::c_char,
-        setting: *const ::core::ffi::c_char,
-        output: *mut ::core::ffi::c_char,
-        size: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -380,7 +361,6 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_crypt(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -388,7 +368,6 @@ pub unsafe extern "C" fn zm_startup_crypt(
     php_init_crypt_r();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_crypt(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -944,7 +923,6 @@ pub unsafe extern "C" fn php_crypt(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_crypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

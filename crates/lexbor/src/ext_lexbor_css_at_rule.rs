@@ -6,7 +6,163 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_css::lxb_css_serialize_str_handler;
 extern "C" {
+    fn lxb_css_rule_list_serialize(
+        list: *const lxb_css_rule_list_t,
+        cb: lexbor_serialize_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_css_rule_at_destroy(
+        at: *mut lxb_css_rule_at_t,
+        self_destroy: bool,
+    ) -> *mut lxb_css_rule_at_t;
+    fn lxb_css_make_data(
+        parser: *mut lxb_css_parser_t,
+        str: *mut lexbor_str_t,
+        begin: size_t,
+        end: size_t,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_namespace_prelude_failed(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule_namespace_prelude_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_namespace_prelude(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule_namespace_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_namespace_block(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        out_rule: *mut *mut ::core::ffi::c_void,
+    ) -> *const lxb_css_syntax_cb_block_t;
+    fn lxb_css_at_rule_media_prelude_failed(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule_media_prelude_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_media_prelude(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule_media_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_media_block(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        out_rule: *mut *mut ::core::ffi::c_void,
+    ) -> *const lxb_css_syntax_cb_block_t;
+    fn lxb_css_at_rule_font_face_prelude_failed(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule_font_face_prelude_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_font_face_prelude(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule_font_face_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_font_face_block(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        out_rule: *mut *mut ::core::ffi::c_void,
+    ) -> *const lxb_css_syntax_cb_block_t;
+    fn lxb_css_at_rule__undef_prelude_failed(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule__undef_prelude_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule__undef_prelude(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule__undef_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule__undef_block(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        out_rule: *mut *mut ::core::ffi::c_void,
+    ) -> *const lxb_css_syntax_cb_block_t;
+    fn lxb_css_at_rule__custom_prelude_failed(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule__custom_prelude_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule__custom_prelude(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_at_rule__custom_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule__custom_block(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        out_rule: *mut *mut ::core::ffi::c_void,
+    ) -> *const lxb_css_syntax_cb_block_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -31,167 +187,6 @@ extern "C" {
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lxb_css_rule_list_serialize(
-        list: *const lxb_css_rule_list_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_css_rule_at_destroy(
-        at: *mut lxb_css_rule_at_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_rule_at_t;
-    fn lxb_css_make_data(
-        parser: *mut lxb_css_parser_t,
-        str: *mut lexbor_str_t,
-        begin: size_t,
-        end: size_t,
-    ) -> lxb_status_t;
-    fn lxb_css_serialize_str_handler(
-        style: *const ::core::ffi::c_void,
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        cb: lxb_css_style_serialize_f,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule__undef_prelude(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule__undef_prelude_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule__undef_block(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        out_rule: *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_block_t;
-    fn lxb_css_at_rule__undef_prelude_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule__undef_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule__custom_prelude(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule__custom_prelude_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule__custom_block(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        out_rule: *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_block_t;
-    fn lxb_css_at_rule__custom_prelude_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule__custom_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule_namespace_prelude(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule_namespace_prelude_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule_namespace_block(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        out_rule: *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_block_t;
-    fn lxb_css_at_rule_namespace_prelude_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule_namespace_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule_media_prelude(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule_media_prelude_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule_media_block(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        out_rule: *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_block_t;
-    fn lxb_css_at_rule_media_prelude_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule_media_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule_font_face_prelude(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule_font_face_prelude_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule_font_face_block(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        out_rule: *mut *mut ::core::ffi::c_void,
-    ) -> *const lxb_css_syntax_cb_block_t;
-    fn lxb_css_at_rule_font_face_prelude_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_at_rule_font_face_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
     fn lexbor_shs_entry_get_lower_static(
         root: *const lexbor_shs_entry_t,
         key: *const lxb_char_t,
@@ -782,7 +777,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_by_name(
     }
     return (*entry).value as *const lxb_css_entry_at_rule_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_by_id(
     mut id: uintptr_t,
 ) -> *const lxb_css_entry_at_rule_data_t {
@@ -947,7 +941,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_serialize_str(
     }
     return lxb_css_serialize_str_handler(style, str, mraw, (*data).serialize);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_serialize_name(
     mut style: *const ::core::ffi::c_void,
     mut type_0: lxb_css_at_rule_type_t,
@@ -1024,7 +1017,6 @@ pub unsafe extern "C" fn lxb_css_at_rule__undef_create(
         ::core::mem::size_of::<lxb_css_at_rule__undef_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule__undef_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,
@@ -1244,7 +1236,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_media_create(
         ::core::mem::size_of::<lxb_css_at_rule_media_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_media_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,
@@ -1267,7 +1258,6 @@ pub unsafe extern "C" fn lxb_css_at_rule_namespace_create(
         ::core::mem::size_of::<lxb_css_at_rule_namespace_t>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_at_rule_namespace_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut style: *mut ::core::ffi::c_void,

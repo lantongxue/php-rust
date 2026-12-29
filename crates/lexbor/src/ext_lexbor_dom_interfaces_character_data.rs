@@ -10,6 +10,11 @@ pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    fn lxb_dom_node_interface_copy(
+        dst: *mut lxb_dom_node_t,
+        src: *const lxb_dom_node_t,
+        is_attr: bool,
+    ) -> lxb_status_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -40,11 +45,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
     ) -> *mut lxb_char_t;
     fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_interface_copy(
-        dst: *mut lxb_dom_node_t,
-        src: *const lxb_dom_node_t,
-        is_attr: bool,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -187,7 +187,6 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_clone(
     }
     return new;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_character_data_interface_destroy(
     mut character_data: *mut lxb_dom_character_data_t,
 ) -> *mut lxb_dom_character_data_t {
@@ -204,7 +203,6 @@ pub unsafe extern "C" fn lxb_dom_character_data_interface_destroy(
     lexbor_str_destroy(&raw mut data, (*doc).text, false_0 != 0);
     return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_character_data_interface_copy(
     mut dst: *mut lxb_dom_character_data_t,
     mut src: *const lxb_dom_character_data_t,

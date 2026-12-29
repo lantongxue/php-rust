@@ -7,6 +7,22 @@
     unused_mut
 )]
 extern "C" {
+    fn lxb_css_syntax_parse_declarations(
+        parser: *mut lxb_css_parser_t,
+        cb: *const lxb_css_syntax_cb_declarations_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_css_rule_declaration_list_t;
+    fn lxb_css_state_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t;
+    fn lxb_css_rule_declaration_destroy(
+        declr: *mut lxb_css_rule_declaration_t,
+        self_destroy: bool,
+    ) -> *mut lxb_css_rule_declaration_t;
+    fn lxb_css_property_by_name(
+        name: *const lxb_char_t,
+        length: size_t,
+    ) -> *const lxb_css_entry_data_t;
+    fn lxb_css_property_by_id(id: uintptr_t) -> *const lxb_css_entry_data_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -21,22 +37,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut lxb_char_t;
-    fn lxb_css_syntax_parse_declarations(
-        parser: *mut lxb_css_parser_t,
-        cb: *const lxb_css_syntax_cb_declarations_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_css_rule_declaration_list_t;
-    fn lxb_css_property_by_name(
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_css_entry_data_t;
-    fn lxb_css_property_by_id(id: uintptr_t) -> *const lxb_css_entry_data_t;
-    fn lxb_css_rule_declaration_destroy(
-        declr: *mut lxb_css_rule_declaration_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_rule_declaration_t;
-    fn lxb_css_state_cb_declarations() -> *const lxb_css_syntax_cb_declarations_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

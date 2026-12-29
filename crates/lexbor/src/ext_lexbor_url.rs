@@ -1,4 +1,27 @@
+use crate::ext_lexbor_encoding_decode::lxb_encoding_decode_valid_utf_8_single_reverse;
 extern "C" {
+    fn lxb_unicode_idna_to_unicode(
+        idna: *mut lxb_unicode_idna_t,
+        data: *const lxb_char_t,
+        length: size_t,
+        cb: lexbor_serialize_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+        flags: lxb_unicode_idna_flag_t,
+    ) -> lxb_status_t;
+    fn lxb_unicode_idna_to_ascii(
+        idna: *mut lxb_unicode_idna_t,
+        data: *const lxb_char_t,
+        length: size_t,
+        cb: lexbor_serialize_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+        flags: lxb_unicode_idna_flag_t,
+    ) -> lxb_status_t;
+    fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t;
+    fn lxb_encoding_encode_iso_2022_jp_eof_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> int8_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -102,43 +125,17 @@ extern "C" {
     ) -> *mut lexbor_plog_t;
     fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lxb_encoding_encode_iso_2022_jp_eof_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> int8_t;
     fn lxb_encoding_decode_valid_utf_8_single(
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_valid_utf_8_single_reverse(
-        end: *mut *const lxb_char_t,
-        begin: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
     fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn lxb_unicode_idna_create() -> *mut lxb_unicode_idna_t;
     fn lxb_unicode_idna_init(idna: *mut lxb_unicode_idna_t) -> lxb_status_t;
     fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
     fn lxb_unicode_idna_destroy(
         idna: *mut lxb_unicode_idna_t,
         self_destroy: bool,
     ) -> *mut lxb_unicode_idna_t;
-    fn lxb_unicode_idna_to_ascii(
-        idna: *mut lxb_unicode_idna_t,
-        data: *const lxb_char_t,
-        length: size_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-        flags: lxb_unicode_idna_flag_t,
-    ) -> lxb_status_t;
-    fn lxb_unicode_idna_to_unicode(
-        idna: *mut lxb_unicode_idna_t,
-        data: *const lxb_char_t,
-        length: size_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-        flags: lxb_unicode_idna_flag_t,
-    ) -> lxb_status_t;
     static lexbor_str_res_alphanumeric_character: [size_t; 256];
     static lexbor_str_res_alpha_character: [size_t; 256];
     static mut lexbor_str_res_char_to_two_hex_value: [*const ::core::ffi::c_char; 257];

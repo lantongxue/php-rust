@@ -29,7 +29,6 @@ pub type lxb_css_syntax_tokenizer_error_t = php_lexbor_layout::LxbCssSyntaxToken
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_tokenizer_error_add(
     mut parse_errors: *mut lexbor_array_obj_t,
     mut pos: *const lxb_char_t,

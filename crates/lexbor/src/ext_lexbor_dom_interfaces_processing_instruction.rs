@@ -6,6 +6,8 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_dom_interfaces_character_data::lxb_dom_character_data_interface_destroy;
+use crate::ext_lexbor_dom_interfaces_character_data::lxb_dom_character_data_interface_copy;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -24,13 +26,6 @@ extern "C" {
         target: *const lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
     ) -> *mut lxb_char_t;
-    fn lxb_dom_character_data_interface_destroy(
-        character_data: *mut lxb_dom_character_data_t,
-    ) -> *mut lxb_dom_character_data_t;
-    fn lxb_dom_character_data_interface_copy(
-        dst: *mut lxb_dom_character_data_t,
-        src: *const lxb_dom_character_data_t,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -142,7 +137,6 @@ pub(crate) unsafe extern "C" fn lxb_dom_processing_instruction_target(
     }
     return (*pi).target.data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_processing_instruction_interface_create(
     mut document: *mut lxb_dom_document_t,
 ) -> *mut lxb_dom_processing_instruction_t {

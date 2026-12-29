@@ -6,7 +6,29 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_css::lxb_css_memory_create;
+use crate::ext_lexbor_css_css::lxb_css_memory_init;
+use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
+use crate::ext_lexbor_css_css::lxb_css_memory_ref_inc;
+use crate::ext_lexbor_css_css::lxb_css_memory_ref_dec_destroy;
 extern "C" {
+    fn lxb_css_syntax_parse_list_rules(
+        parser: *mut lxb_css_parser_t,
+        cb: *const lxb_css_syntax_cb_list_rules_t,
+        data: *const lxb_char_t,
+        length: size_t,
+    ) -> *mut lxb_css_rule_list_t;
+    fn lxb_css_state_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t;
+    fn lxb_css_selectors_init(selectors: *mut lxb_css_selectors_t) -> lxb_status_t;
+    fn lxb_css_selectors_destroy(
+        selectors: *mut lxb_css_selectors_t,
+        self_destroy: bool,
+    ) -> *mut lxb_css_selectors_t;
+    fn lxb_css_selectors_clean(selectors: *mut lxb_css_selectors_t);
+    fn lxb_css_rule_destroy(
+        node: *mut lxb_css_rule_t,
+        self_destroy: bool,
+    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_calloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
@@ -15,36 +37,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_memory_create() -> *mut lxb_css_memory_t;
-    fn lxb_css_memory_init(
-        memory: *mut lxb_css_memory_t,
-        prepare_count: size_t,
-    ) -> lxb_status_t;
-    fn lxb_css_memory_destroy(
-        memory: *mut lxb_css_memory_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_memory_t;
-    fn lxb_css_memory_ref_inc(memory: *mut lxb_css_memory_t) -> *mut lxb_css_memory_t;
-    fn lxb_css_memory_ref_dec_destroy(
-        memory: *mut lxb_css_memory_t,
-    ) -> *mut lxb_css_memory_t;
-    fn lxb_css_syntax_parse_list_rules(
-        parser: *mut lxb_css_parser_t,
-        cb: *const lxb_css_syntax_cb_list_rules_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_css_rule_list_t;
-    fn lxb_css_selectors_init(selectors: *mut lxb_css_selectors_t) -> lxb_status_t;
-    fn lxb_css_selectors_clean(selectors: *mut lxb_css_selectors_t);
-    fn lxb_css_selectors_destroy(
-        selectors: *mut lxb_css_selectors_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_selectors_t;
-    fn lxb_css_rule_destroy(
-        node: *mut lxb_css_rule_t,
-        self_destroy: bool,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_state_cb_list_rules() -> *const lxb_css_syntax_cb_list_rules_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

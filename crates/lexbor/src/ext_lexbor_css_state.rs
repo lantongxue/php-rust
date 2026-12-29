@@ -7,24 +7,16 @@
     unused_mut
 )]
 extern "C" {
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
-    fn lxb_css_at_rule_create(
-        parser: *mut lxb_css_parser_t,
-        name: *const lxb_char_t,
-        length: size_t,
-        out_entry: *mut *const lxb_css_entry_at_rule_data_t,
-    ) -> *mut lxb_css_rule_at_t;
-    fn lxb_css_property__undef_create(
-        memory: *mut lxb_css_memory_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_parser_token(
         parser: *mut lxb_css_parser_t,
     ) -> *const lxb_css_syntax_token_t;
     fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
+    fn lxb_css_selectors_state_complex_list(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
     fn lxb_css_selectors_clean(selectors: *mut lxb_css_selectors_t);
     fn lxb_css_rule_style_destroy(
         style: *mut lxb_css_rule_style_t,
@@ -34,31 +26,39 @@ extern "C" {
         declr: *mut lxb_css_rule_declaration_t,
         self_destroy: bool,
     ) -> *mut lxb_css_rule_declaration_t;
-    fn lxb_css_parser_stop(parser: *mut lxb_css_parser_t) -> bool;
+    fn lxb_css_property__undef_create(
+        memory: *mut lxb_css_memory_t,
+    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
+    fn lxb_css_parser_stop(parser: *mut lxb_css_parser_t) -> bool;
+    fn lxb_css_parser_memory_fail_status(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_parser_memory_fail_null(
         parser: *mut lxb_css_parser_t,
     ) -> *mut ::core::ffi::c_void;
     fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_memory_fail_status(parser: *mut lxb_css_parser_t) -> lxb_status_t;
-    fn lxb_css_declaration_create(
-        parser: *mut lxb_css_parser_t,
-        name: *const lxb_char_t,
-        length: size_t,
-        out_entry: *mut *const lxb_css_entry_data_t,
-    ) -> *mut lxb_css_rule_declaration_t;
-    fn lxb_css_selectors_state_complex_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_make_data(
         parser: *mut lxb_css_parser_t,
         str: *mut lexbor_str_t,
         begin: size_t,
         end: size_t,
     ) -> lxb_status_t;
+    fn lxb_css_declaration_create(
+        parser: *mut lxb_css_parser_t,
+        name: *const lxb_char_t,
+        length: size_t,
+        out_entry: *mut *const lxb_css_entry_data_t,
+    ) -> *mut lxb_css_rule_declaration_t;
+    fn lxb_css_at_rule_create(
+        parser: *mut lxb_css_parser_t,
+        name: *const lxb_char_t,
+        length: size_t,
+        out_entry: *mut *const lxb_css_entry_at_rule_data_t,
+    ) -> *mut lxb_css_rule_at_t;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -6,7 +6,107 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
+use crate::ext_lexbor_css_syntax_anb::lxb_css_syntax_anb_serialize;
 extern "C" {
+    fn lxb_css_state_failed(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_where(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_nth_of_type(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_nth_last_of_type(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_nth_last_col(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_nth_last_child(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_nth_col(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_nth_child(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_not(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_lexbor_contains(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_lang(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_is(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_has(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_dir(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function_current(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_pseudo_class_function__undef(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_function_forgiving_relative(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_selectors_state_function_forgiving(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
+    fn lxb_css_selectors_state_function_end(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+        failed: bool,
+    ) -> lxb_status_t;
     fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lexbor_serialize_length_cb(
@@ -28,113 +128,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_memory_destroy(
-        memory: *mut lxb_css_memory_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_memory_t;
-    fn lxb_css_syntax_anb_serialize(
-        anb: *mut lxb_css_syntax_anb_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_css_state_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_function_end(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_selectors_state_function_forgiving(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_selectors_state_function_forgiving_relative(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-        failed: bool,
-    ) -> lxb_status_t;
-    fn lxb_css_selectors_state_pseudo_class_function__undef(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_current(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_dir(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_has(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_is(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_lang(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_not(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_nth_child(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_nth_col(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_nth_last_child(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_nth_last_col(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_nth_last_of_type(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_nth_of_type(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_where(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_pseudo_class_function_lexbor_contains(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

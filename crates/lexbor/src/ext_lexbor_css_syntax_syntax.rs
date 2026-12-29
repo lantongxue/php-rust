@@ -6,7 +6,70 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_syntax_state::lxb_css_syntax_res_name_map;
 extern "C" {
+    fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
+    fn lxb_css_syntax_parser_qualified_push(
+        parser: *mut lxb_css_parser_t,
+        qualified: *const lxb_css_syntax_cb_qualified_rule_t,
+        back: lxb_css_parser_state_f,
+        ctx: *mut ::core::ffi::c_void,
+        stop: lxb_css_syntax_token_type_t,
+        nested: bool,
+    ) -> *mut lxb_css_syntax_rule_t;
+    fn lxb_css_syntax_parser_list_rules_push(
+        parser: *mut lxb_css_parser_t,
+        list_rules: *const lxb_css_syntax_cb_list_rules_t,
+        back: lxb_css_parser_state_f,
+        ctx: *mut ::core::ffi::c_void,
+        stop: lxb_css_syntax_token_type_t,
+    ) -> *mut lxb_css_syntax_rule_t;
+    fn lxb_css_syntax_parser_function_push(
+        parser: *mut lxb_css_parser_t,
+        func: *const lxb_css_syntax_cb_function_t,
+        back: lxb_css_parser_state_f,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> *mut lxb_css_syntax_rule_t;
+    fn lxb_css_syntax_parser_declarations_push(
+        parser: *mut lxb_css_parser_t,
+        declr: *const lxb_css_syntax_cb_declarations_t,
+        back: lxb_css_parser_state_f,
+        ctx: *mut ::core::ffi::c_void,
+        stop: lxb_css_syntax_token_type_t,
+        name_validate: bool,
+        nested: bool,
+    ) -> *mut lxb_css_syntax_rule_t;
+    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
+    fn lxb_css_syntax_parser_components_push(
+        parser: *mut lxb_css_parser_t,
+        comp: *const lxb_css_syntax_cb_components_t,
+        back: lxb_css_parser_state_f,
+        ctx: *mut ::core::ffi::c_void,
+        stop: lxb_css_syntax_token_type_t,
+    ) -> *mut lxb_css_syntax_rule_t;
+    fn lxb_css_syntax_parser_block_push(
+        parser: *mut lxb_css_parser_t,
+        block: *const lxb_css_syntax_cb_block_t,
+        back: lxb_css_parser_state_f,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> *mut lxb_css_syntax_rule_t;
+    fn lxb_css_syntax_parser_at_rule_push(
+        parser: *mut lxb_css_parser_t,
+        at_rule: *const lxb_css_syntax_cb_at_rule_t,
+        back: lxb_css_parser_state_f,
+        ctx: *mut ::core::ffi::c_void,
+        stop: lxb_css_syntax_token_type_t,
+        nested: bool,
+    ) -> *mut lxb_css_syntax_rule_t;
+    fn lxb_css_rule_list_destroy(
+        list: *mut lxb_css_rule_list_t,
+        self_destroy: bool,
+    ) -> *mut lxb_css_rule_list_t;
+    fn lxb_css_rule_declaration_list_destroy(
+        list: *mut lxb_css_rule_declaration_list_t,
+        self_destroy: bool,
+    ) -> *mut lxb_css_rule_declaration_list_t;
+    fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -20,72 +83,9 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_syntax_parser_list_rules_push(
-        parser: *mut lxb_css_parser_t,
-        list_rules: *const lxb_css_syntax_cb_list_rules_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_at_rule_push(
-        parser: *mut lxb_css_parser_t,
-        at_rule: *const lxb_css_syntax_cb_at_rule_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-        nested: bool,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_qualified_push(
-        parser: *mut lxb_css_parser_t,
-        qualified: *const lxb_css_syntax_cb_qualified_rule_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-        nested: bool,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_block_push(
-        parser: *mut lxb_css_parser_t,
-        block: *const lxb_css_syntax_cb_block_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_declarations_push(
-        parser: *mut lxb_css_parser_t,
-        declr: *const lxb_css_syntax_cb_declarations_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-        name_validate: bool,
-        nested: bool,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_components_push(
-        parser: *mut lxb_css_parser_t,
-        comp: *const lxb_css_syntax_cb_components_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-        stop: lxb_css_syntax_token_type_t,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_syntax_parser_function_push(
-        parser: *mut lxb_css_parser_t,
-        func: *const lxb_css_syntax_cb_function_t,
-        back: lxb_css_parser_state_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_rule_list_destroy(
-        list: *mut lxb_css_rule_list_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_rule_list_t;
-    fn lxb_css_rule_declaration_list_destroy(
-        list: *mut lxb_css_rule_declaration_list_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_rule_declaration_list_t;
-    fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
     static lexbor_str_res_map_hex: [lxb_char_t; 256];
     static mut lexbor_str_res_char_to_two_hex_value_lowercase: [*const ::core::ffi::c_char; 257];
-    static lxb_css_syntax_res_name_map: [lxb_char_t; 256];
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -805,7 +805,6 @@ pub unsafe extern "C" fn lxb_css_syntax_stack_expand(
     (*parser).rules = p.offset(cur_len as isize);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_codepoint_to_ascii(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut cp: lxb_codepoint_t,
@@ -1082,7 +1081,6 @@ pub unsafe extern "C" fn lxb_css_syntax_string_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_ident_or_string_serialize(
     mut data: *const lxb_char_t,
     mut length: size_t,

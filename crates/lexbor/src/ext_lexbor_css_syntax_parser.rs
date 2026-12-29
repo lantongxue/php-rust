@@ -6,37 +6,18 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_log::lxb_css_log_format;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_colon;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_important;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_declaration_ws_end;
 extern "C" {
-    fn lxb_css_log_format(
-        log: *mut lxb_css_log_t,
-        type_0: lxb_css_log_type_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut lxb_css_log_message_t;
+    fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
     fn lxb_css_syntax_token(
         tkz: *mut lxb_css_syntax_tokenizer_t,
     ) -> *mut lxb_css_syntax_token_t;
-    fn lxb_css_syntax_token_consume(tkz: *mut lxb_css_syntax_tokenizer_t);
-    fn lxb_css_syntax_tokenizer_lookup_colon(
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-    ) -> bool;
-    fn lxb_css_syntax_tokenizer_lookup_important(
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-        stop: lxb_css_syntax_token_type_t,
-        stop_ch: lxb_char_t,
-    ) -> bool;
-    fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-        stop: lxb_css_syntax_token_type_t,
-        stop_ch: lxb_char_t,
-    ) -> bool;
     fn lxb_css_syntax_stack_expand(
         parser: *mut lxb_css_parser_t,
         count: size_t,
-    ) -> lxb_status_t;
-    fn lxb_css_parser_types_push(
-        parser: *mut lxb_css_parser_t,
-        type_0: lxb_css_syntax_token_type_t,
     ) -> lxb_status_t;
     fn lxb_css_state_success(
         parser: *mut lxb_css_parser_t,
@@ -53,6 +34,10 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
+    fn lxb_css_parser_types_push(
+        parser: *mut lxb_css_parser_t,
+        type_0: lxb_css_syntax_token_type_t,
+    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -343,14 +343,12 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_create() -> *mut lxb_css_memory_t {
     return lexbor_calloc(
         1 as size_t,
         ::core::mem::size_of::<lxb_css_memory_t>() as size_t,
     ) as *mut lxb_css_memory_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_init(
     mut memory: *mut lxb_css_memory_t,
     mut prepare_count: size_t,
@@ -418,7 +416,6 @@ pub unsafe extern "C" fn lxb_css_memory_init(
     lxb_css_memory_destroy(memory, false_0 != 0);
     return status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_clean(mut memory: *mut lxb_css_memory_t) {
     if php_zend_type_core::ptr_is_present((*memory).objs.is_null()) {
         lexbor_dobject_clean((*memory).objs);
@@ -430,7 +427,6 @@ pub unsafe extern "C" fn lxb_css_memory_clean(mut memory: *mut lxb_css_memory_t)
         lexbor_mraw_clean((*memory).tree);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_destroy(
     mut memory: *mut lxb_css_memory_t,
     mut self_destroy: bool,
@@ -452,7 +448,6 @@ pub unsafe extern "C" fn lxb_css_memory_destroy(
     }
     return memory;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_ref_inc(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_memory_t {
@@ -467,7 +462,6 @@ pub unsafe extern "C" fn lxb_css_memory_ref_dec(mut memory: *mut lxb_css_memory_
         (*memory).ref_count = (*memory).ref_count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_memory_ref_dec_destroy(
     mut memory: *mut lxb_css_memory_t,
 ) -> *mut lxb_css_memory_t {
@@ -559,7 +553,6 @@ pub unsafe extern "C" fn lxb_css_serialize_char_handler(
     }
     return ::core::ptr::null_mut::<lxb_char_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_serialize_str_handler(
     mut style: *const ::core::ffi::c_void,
     mut str: *mut lexbor_str_t,

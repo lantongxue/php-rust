@@ -6,9 +6,15 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_ns::lxb_ns_append;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    fn lxb_dom_node_interface_copy(
+        dst: *mut lxb_dom_node_t,
+        src: *const lxb_dom_node_t,
+        is_attr: bool,
+    ) -> lxb_status_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -83,16 +89,6 @@ extern "C" {
         length: size_t,
     ) -> *const lxb_ns_prefix_data_t;
     fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_interface_copy(
-        dst: *mut lxb_dom_node_t,
-        src: *const lxb_dom_node_t,
-        is_attr: bool,
-    ) -> lxb_status_t;
-    fn lxb_ns_append(
-        hash: *mut lexbor_hash_t,
-        link: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_ns_data_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -802,7 +798,6 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_ATTRIBUTE;
     return attr;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_interface_clone(
     mut document: *mut lxb_dom_document_t,
     mut attr: *const lxb_dom_attr_t,
@@ -891,7 +886,6 @@ pub unsafe extern "C" fn lxb_dom_attr_interface_destroy(
     }
     return ::core::ptr::null_mut::<lxb_dom_attr_t>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_set_name(
     mut attr: *mut lxb_dom_attr_t,
     mut name: *const lxb_char_t,
@@ -968,7 +962,6 @@ pub unsafe extern "C" fn lxb_dom_attr_set_name_ns(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_set_value(
     mut attr: *mut lxb_dom_attr_t,
     mut value: *const lxb_char_t,
@@ -1071,7 +1064,6 @@ pub unsafe extern "C" fn lxb_dom_attr_clone_name_value(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_compare(
     mut first: *mut lxb_dom_attr_t,
     mut second: *mut lxb_dom_attr_t,
@@ -1099,7 +1091,6 @@ pub unsafe extern "C" fn lxb_dom_attr_compare(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_remove(mut attr: *mut lxb_dom_attr_t) {
     let mut element: *mut lxb_dom_element_t = (*attr).owner;
     let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
@@ -1218,7 +1209,6 @@ pub unsafe extern "C" fn lxb_dom_attr_data_by_local_name(
     return lexbor_hash_search(hash, lexbor_hash_search_lower, name, length)
         as *const lxb_dom_attr_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_data_by_qualified_name(
     mut hash: *mut lexbor_hash_t,
     mut name: *const lxb_char_t,

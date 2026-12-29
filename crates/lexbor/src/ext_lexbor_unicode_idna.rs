@@ -1,3 +1,6 @@
+use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
+use crate::ext_lexbor_punycode::lxb_punycode_encode_cp;
+use crate::ext_lexbor_punycode::lxb_punycode_decode_cp;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -41,25 +44,12 @@ extern "C" {
         entry: *const lxb_unicode_idna_entry_t,
         out_length: *mut size_t,
     ) -> *const lxb_codepoint_t;
-    fn lxb_punycode_encode_cp(
-        cps: *const lxb_codepoint_t,
-        length: size_t,
-        cb: lxb_punycode_encode_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_punycode_decode_cp(
-        data: *const lxb_codepoint_t,
-        length: size_t,
-        cb: lexbor_serialize_cb_cp_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
     fn lxb_encoding_encode_utf_8_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_utf_8_length(cp: lxb_codepoint_t) -> int8_t;
     fn lxb_encoding_decode_valid_utf_8_single(
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,

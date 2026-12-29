@@ -314,7 +314,6 @@ static mut lxb_ns_res_shs_link_data: [lexbor_shs_entry_t; 23] = [lexbor_shs_entr
     key_len: 0,
     next: 0,
 }; 23];
-#[no_mangle]
 pub unsafe extern "C" fn lxb_ns_append(
     mut hash: *mut lexbor_hash_t,
     mut link: *const lxb_char_t,
@@ -359,7 +358,6 @@ pub unsafe extern "C" fn lxb_ns_by_id(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_ns_data_by_id(
     mut hash: *mut lexbor_hash_t,
     mut ns_id: lxb_ns_id_t,
@@ -425,7 +423,6 @@ pub unsafe extern "C" fn lxb_ns_prefix_append(
     (*data).prefix_id = data as lxb_ns_prefix_id_t;
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_ns_prefix_data_by_id(
     mut hash: *mut lexbor_hash_t,
     mut prefix_id: lxb_ns_prefix_id_t,
@@ -439,7 +436,6 @@ pub unsafe extern "C" fn lxb_ns_prefix_data_by_id(
     return (&raw const lxb_ns_prefix_res_data as *const lxb_ns_prefix_data_t)
         .offset(prefix_id as isize) as *const lxb_ns_prefix_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_ns_prefix_data_by_name(
     mut hash: *mut lexbor_hash_t,
     mut prefix: *const lxb_char_t,

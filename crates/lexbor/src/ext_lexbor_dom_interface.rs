@@ -8,6 +8,10 @@
 )]
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 extern "C" {
+    fn lxb_dom_element_interface_clone(
+        document: *mut lxb_dom_document_t,
+        element: *const lxb_dom_element_t,
+    ) -> *mut lxb_dom_element_t;
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
@@ -51,10 +55,6 @@ extern "C" {
     ) -> *mut lxb_dom_document_type_t;
     fn lxb_dom_element_interface_create(
         document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_element_interface_clone(
-        document: *mut lxb_dom_document_t,
-        element: *const lxb_dom_element_t,
     ) -> *mut lxb_dom_element_t;
     fn lxb_dom_element_interface_destroy(
         element: *mut lxb_dom_element_t,
@@ -237,7 +237,6 @@ pub unsafe extern "C" fn lxb_dom_interface_clone(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_interface_destroy(
     mut intrfc: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {

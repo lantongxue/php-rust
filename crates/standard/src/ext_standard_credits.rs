@@ -1,3 +1,4 @@
+use crate::ext_standard_info::php_print_info_htmlhead;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -11,7 +12,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_print_info_htmlhead();
     fn php_info_print_table_colspan_header(
         num_cols: ::core::ffi::c_int,
         header: *const ::core::ffi::c_char,
@@ -227,7 +227,6 @@ pub const PHP_CREDITS_FULLPAGE: ::core::ffi::c_int =
 pub const PHP_CREDITS_QA: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;
 pub const PHP_CREDITS_WEB: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_print_credits(mut flag: ::core::ffi::c_int) {
     if php_zend_type_core::value_is_zero(sapi_module.phpinfo_as_text) && php_zend_type_core::flags_any_set(flag, PHP_CREDITS_FULLPAGE) {
         php_print_info_htmlhead();

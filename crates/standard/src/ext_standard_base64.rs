@@ -1388,7 +1388,6 @@ pub unsafe extern "C" fn php_base64_decode_ex_default(
     (*result).len = outl;
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_base64_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1534,7 +1533,6 @@ pub unsafe extern "C" fn zif_base64_encode(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_base64_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

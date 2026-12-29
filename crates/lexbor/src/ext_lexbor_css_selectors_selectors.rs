@@ -6,18 +6,10 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_css::lxb_css_memory_create;
+use crate::ext_lexbor_css_css::lxb_css_memory_init;
+use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
 extern "C" {
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lxb_css_memory_create() -> *mut lxb_css_memory_t;
-    fn lxb_css_memory_init(
-        memory: *mut lxb_css_memory_t,
-        prepare_count: size_t,
-    ) -> lxb_status_t;
-    fn lxb_css_memory_destroy(
-        memory: *mut lxb_css_memory_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_memory_t;
     fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_syntax_parser_components_push(
         parser: *mut lxb_css_parser_t,
@@ -26,28 +18,17 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
         stop: lxb_css_syntax_token_type_t,
     ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_selector_list_selectors_remove(
-        selectors: *mut lxb_css_selectors_t,
-        list: *mut lxb_css_selector_list_t,
-    );
-    fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
-    fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
     fn lxb_css_state_failed(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lxb_css_selectors_state_complex_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_compound_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
     fn lxb_css_selectors_state_simple_list(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_state_simple(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
@@ -62,7 +43,7 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lxb_css_selectors_state_complex(
+    fn lxb_css_selectors_state_compound_list(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
@@ -72,11 +53,24 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lxb_css_selectors_state_simple(
+    fn lxb_css_selectors_state_complex_list(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
+    fn lxb_css_selectors_state_complex(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selector_list_selectors_remove(
+        selectors: *mut lxb_css_selectors_t,
+        list: *mut lxb_css_selector_list_t,
+    );
+    fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
+    fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

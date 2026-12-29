@@ -7,28 +7,28 @@
     unused_mut
 )]
 extern "C" {
-    fn lxb_css_at_rule_convert_to_undef(
-        parser: *mut lxb_css_parser_t,
-        at: *mut lxb_css_rule_at_t,
-    ) -> lxb_status_t;
     fn lxb_css_syntax_parser_token(
         parser: *mut lxb_css_parser_t,
     ) -> *const lxb_css_syntax_token_t;
     fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_memory_fail_status(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_state_at_rule_block_begin(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
         out_rule: *mut *mut ::core::ffi::c_void,
     ) -> *const lxb_css_syntax_cb_block_t;
+    fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
+    fn lxb_css_parser_memory_fail_status(parser: *mut lxb_css_parser_t) -> lxb_status_t;
+    fn lxb_css_parser_failed(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_make_data(
         parser: *mut lxb_css_parser_t,
         str: *mut lexbor_str_t,
         begin: size_t,
         end: size_t,
+    ) -> lxb_status_t;
+    fn lxb_css_at_rule_convert_to_undef(
+        parser: *mut lxb_css_parser_t,
+        at: *mut lxb_css_rule_at_t,
     ) -> lxb_status_t;
 }
 pub type size_t = usize;

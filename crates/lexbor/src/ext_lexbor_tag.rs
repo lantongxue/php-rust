@@ -2900,7 +2900,6 @@ static mut lxb_tag_res_shs_data_default: [lexbor_shs_entry_t; 263] = [lexbor_shs
     key_len: 0,
     next: 0,
 }; 263];
-#[no_mangle]
 pub unsafe extern "C" fn lxb_tag_append(
     mut hash: *mut lexbor_hash_t,
     mut tag_id: lxb_tag_id_t,
@@ -2953,7 +2952,6 @@ pub unsafe extern "C" fn lxb_tag_append_lower(
     (*data).tag_id = data as lxb_tag_id_t;
     return data;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_tag_data_by_id(
     mut tag_id: lxb_tag_id_t,
 ) -> *const lxb_tag_data_t {

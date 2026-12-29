@@ -1,3 +1,4 @@
+use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -21,7 +22,6 @@ extern "C" {
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_utf_8_length(cp: lxb_codepoint_t) -> int8_t;
     fn lxb_encoding_decode_valid_utf_8_single(
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
@@ -540,7 +540,6 @@ pub unsafe extern "C" fn lxb_punycode_encode(
     }
     return status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_punycode_encode_cp(
     mut cps: *const lxb_codepoint_t,
     mut length: size_t,
@@ -677,7 +676,6 @@ unsafe extern "C" fn lxb_punycode_callback_cp(
     }
     return status;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_punycode_decode_cp(
     mut data: *const lxb_codepoint_t,
     mut length: size_t,

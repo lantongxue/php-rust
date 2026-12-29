@@ -83,7 +83,6 @@ pub type uint32_t = __uint32_t;
 pub type uint64_t = __uint64_t;
 pub type uintptr_t = usize;
 pub type zend_ulong = uint64_t;
-#[no_mangle]
 pub unsafe extern "C" fn php_sha256_crypt_r(
     key: *const ::core::ffi::c_char,
     salt: *const ::core::ffi::c_char,

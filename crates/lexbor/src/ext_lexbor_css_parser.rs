@@ -6,7 +6,32 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_css::lxb_css_memory_clean;
+use crate::ext_lexbor_css_log::lxb_css_log_create;
+use crate::ext_lexbor_css_log::lxb_css_log_init;
+use crate::ext_lexbor_css_log::lxb_css_log_clean;
+use crate::ext_lexbor_css_log::lxb_css_log_destroy;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_create;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_init;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_clean;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_destroy;
 extern "C" {
+    fn lxb_css_syntax_token_error(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        module_name: *const ::core::ffi::c_char,
+    ) -> *mut lxb_css_log_message_t;
+    fn lxb_css_state_success(
+        parser: *mut lxb_css_parser_t,
+        token: *const lxb_css_syntax_token_t,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> bool;
+    fn lxb_css_selectors_init(selectors: *mut lxb_css_selectors_t) -> lxb_status_t;
+    fn lxb_css_selectors_destroy(
+        selectors: *mut lxb_css_selectors_t,
+        self_destroy: bool,
+    ) -> *mut lxb_css_selectors_t;
+    fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -19,43 +44,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lxb_css_memory_clean(memory: *mut lxb_css_memory_t);
-    fn lxb_css_log_create() -> *mut lxb_css_log_t;
-    fn lxb_css_log_init(
-        log: *mut lxb_css_log_t,
-        mraw: *mut lexbor_mraw_t,
-    ) -> lxb_status_t;
-    fn lxb_css_log_clean(log: *mut lxb_css_log_t);
-    fn lxb_css_log_destroy(
-        log: *mut lxb_css_log_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_log_t;
-    fn lxb_css_syntax_token_error(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        module_name: *const ::core::ffi::c_char,
-    ) -> *mut lxb_css_log_message_t;
-    fn lxb_css_syntax_tokenizer_create() -> *mut lxb_css_syntax_tokenizer_t;
-    fn lxb_css_syntax_tokenizer_init(
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-    ) -> lxb_status_t;
-    fn lxb_css_syntax_tokenizer_clean(
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-    ) -> lxb_status_t;
-    fn lxb_css_syntax_tokenizer_destroy(
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-    ) -> *mut lxb_css_syntax_tokenizer_t;
-    fn lxb_css_selectors_create() -> *mut lxb_css_selectors_t;
-    fn lxb_css_selectors_init(selectors: *mut lxb_css_selectors_t) -> lxb_status_t;
-    fn lxb_css_selectors_destroy(
-        selectors: *mut lxb_css_selectors_t,
-        self_destroy: bool,
-    ) -> *mut lxb_css_selectors_t;
-    fn lxb_css_state_success(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

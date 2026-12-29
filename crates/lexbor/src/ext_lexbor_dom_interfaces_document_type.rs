@@ -9,6 +9,11 @@
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 extern "C" {
+    fn lxb_dom_node_interface_copy(
+        dst: *mut lxb_dom_node_t,
+        src: *const lxb_dom_node_t,
+        is_attr: bool,
+    ) -> lxb_status_t;
     fn lexbor_mraw_alloc(
         mraw: *mut lexbor_mraw_t,
         size: size_t,
@@ -37,11 +42,6 @@ extern "C" {
         length: size_t,
     ) -> *mut lxb_char_t;
     fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_interface_copy(
-        dst: *mut lxb_dom_node_t,
-        src: *const lxb_dom_node_t,
-        is_attr: bool,
-    ) -> lxb_status_t;
     fn lxb_dom_attr_data_by_id(
         hash: *mut lexbor_hash_t,
         attr_id: lxb_dom_attr_id_t,

@@ -6,9 +6,23 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_dom_interface::lxb_dom_interface_destroy;
+use crate::ext_lexbor_dom_interfaces_cdata_section::lxb_dom_cdata_section_interface_create;
+use crate::ext_lexbor_dom_interfaces_element::lxb_dom_element_create;
+use crate::ext_lexbor_dom_interfaces_element::lxb_dom_element_destroy;
+use crate::ext_lexbor_dom_interfaces_processing_instruction::lxb_dom_processing_instruction_interface_create;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    fn lxb_dom_interface_create(
+        document: *mut lxb_dom_document_t,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lxb_dom_interface_clone(
+        document: *mut lxb_dom_document_t,
+        intrfc: *const ::core::ffi::c_void,
+    ) -> *mut ::core::ffi::c_void;
     fn memcmp(
         __s1: *const ::core::ffi::c_void,
         __s2: *const ::core::ffi::c_void,
@@ -52,18 +66,6 @@ extern "C" {
         hash: *mut lexbor_hash_t,
         destroy_obj: bool,
     ) -> *mut lexbor_hash_t;
-    fn lxb_dom_interface_create(
-        document: *mut lxb_dom_document_t,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_interface_clone(
-        document: *mut lxb_dom_document_t,
-        intrfc: *const ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_dom_interface_destroy(
-        intrfc: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
@@ -82,33 +84,12 @@ extern "C" {
     ) -> *mut lxb_char_t;
     fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
     fn lxb_dom_node_insert_child(to: *mut lxb_dom_node_t, node: *mut lxb_dom_node_t);
-    fn lxb_dom_element_create(
-        document: *mut lxb_dom_document_t,
-        local_name: *const lxb_char_t,
-        lname_len: size_t,
-        ns_name: *const lxb_char_t,
-        ns_len: size_t,
-        prefix: *const lxb_char_t,
-        prefix_len: size_t,
-        is: *const lxb_char_t,
-        is_len: size_t,
-        sync_custom: bool,
-    ) -> *mut lxb_dom_element_t;
-    fn lxb_dom_element_destroy(
-        element: *mut lxb_dom_element_t,
-    ) -> *mut lxb_dom_element_t;
     fn lxb_dom_document_fragment_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_document_fragment_t;
-    fn lxb_dom_cdata_section_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_cdata_section_t;
     fn lxb_dom_cdata_section_interface_destroy(
         cdata_section: *mut lxb_dom_cdata_section_t,
     ) -> *mut lxb_dom_cdata_section_t;
-    fn lxb_dom_processing_instruction_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_processing_instruction_t;
     fn lxb_dom_processing_instruction_interface_destroy(
         processing_instruction: *mut lxb_dom_processing_instruction_t,
     ) -> *mut lxb_dom_processing_instruction_t;

@@ -144,12 +144,10 @@ static lxb_css_log_types_map: php_zend_helpers::SyncStatic<[lxb_css_log_type_str
         length: 12 as size_t,
     },
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_create() -> *mut lxb_css_log_t {
     return lexbor_calloc(1 as size_t, ::core::mem::size_of::<lxb_css_log_t>() as size_t)
         as *mut lxb_css_log_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_init(
     mut log: *mut lxb_css_log_t,
     mut mraw: *mut lexbor_mraw_t,
@@ -175,7 +173,6 @@ pub unsafe extern "C" fn lxb_css_log_init(
     (*log).mraw = lexbor_mraw_create();
     return lexbor_mraw_init((*log).mraw, 4096 as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_clean(mut log: *mut lxb_css_log_t) {
     if php_zend_type_core::ptr_is_present(log.is_null()) {
         lexbor_array_obj_clean(&raw mut (*log).messages);
@@ -184,7 +181,6 @@ pub unsafe extern "C" fn lxb_css_log_clean(mut log: *mut lxb_css_log_t) {
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_destroy(
     mut log: *mut lxb_css_log_t,
     mut self_destroy: bool,
@@ -247,7 +243,6 @@ pub unsafe extern "C" fn lxb_css_log_push(
     (*msg).type_0 = type_0;
     return msg;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_format(
     mut log: *mut lxb_css_log_t,
     mut type_0: lxb_css_log_type_t,
@@ -273,7 +268,6 @@ pub unsafe extern "C" fn lxb_css_log_format(
     (*msg).text.length = psize;
     return msg;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_log_not_supported(
     mut log: *mut lxb_css_log_t,
     mut module_name: *const ::core::ffi::c_char,

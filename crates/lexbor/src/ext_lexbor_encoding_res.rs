@@ -1,135 +1,132 @@
 extern "C" {
-    fn lxb_encoding_encode_default(
+    fn lxb_encoding_encode_x_user_defined_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_x_user_defined(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_auto(
+    fn lxb_encoding_encode_x_mac_cyrillic_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_x_mac_cyrillic(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_undefined(
+    fn lxb_encoding_encode_windows_874_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_874(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_big5(
+    fn lxb_encoding_encode_windows_1258_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1258(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_euc_jp(
+    fn lxb_encoding_encode_windows_1257_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1257(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_euc_kr(
+    fn lxb_encoding_encode_windows_1256_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1256(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_gbk(
+    fn lxb_encoding_encode_windows_1255_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1255(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_ibm866(
+    fn lxb_encoding_encode_windows_1254_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1254(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_2022_jp(
+    fn lxb_encoding_encode_windows_1253_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1253(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_10(
+    fn lxb_encoding_encode_windows_1252_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1252(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_13(
+    fn lxb_encoding_encode_windows_1251_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1251(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_14(
+    fn lxb_encoding_encode_windows_1250_single(
         ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_15(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_16(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_2(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_3(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_4(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_5(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_6(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_7(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_8(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_iso_8859_8_i(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_koi8_r(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_koi8_u(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_shift_jis(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_utf_16be(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_utf_16le(
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_windows_1250(
         ctx: *mut lxb_encoding_encode_t,
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
@@ -139,201 +136,94 @@ extern "C" {
         cp: *mut *const lxb_codepoint_t,
         end: *const lxb_codepoint_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_encode_gb18030(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_macintosh(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_replacement(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1250(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1251(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1252(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1253(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1254(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1255(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1256(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1257(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_1258(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_windows_874(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_x_mac_cyrillic(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_x_user_defined(
-        ctx: *mut lxb_encoding_encode_t,
-        cp: *mut *const lxb_codepoint_t,
-        end: *const lxb_codepoint_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_encode_default_single(
+    fn lxb_encoding_encode_utf_16le_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_auto_single(
+    fn lxb_encoding_encode_utf_16le(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_utf_16be_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
+    fn lxb_encoding_encode_utf_16be(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
     fn lxb_encoding_encode_undefined_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_big5_single(
+    fn lxb_encoding_encode_undefined(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_shift_jis_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_euc_jp_single(
+    fn lxb_encoding_encode_shift_jis(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_replacement_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_euc_kr_single(
+    fn lxb_encoding_encode_replacement(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_macintosh_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_gbk_single(
+    fn lxb_encoding_encode_macintosh(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_koi8_u_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_ibm866_single(
+    fn lxb_encoding_encode_koi8_u(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_koi8_r_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_iso_2022_jp_single(
+    fn lxb_encoding_encode_koi8_r(
         ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_10_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_13_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_14_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_15_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_16_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_2_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_3_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_4_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_5_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_6_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_iso_8859_7_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
     fn lxb_encoding_encode_iso_8859_8_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
@@ -346,447 +236,436 @@ extern "C" {
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_koi8_r_single(
+    fn lxb_encoding_encode_iso_8859_8_i(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_8(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_7_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_koi8_u_single(
+    fn lxb_encoding_encode_iso_8859_7(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_6_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_shift_jis_single(
+    fn lxb_encoding_encode_iso_8859_6(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_5_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_utf_16be_single(
+    fn lxb_encoding_encode_iso_8859_5(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_4_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_utf_16le_single(
+    fn lxb_encoding_encode_iso_8859_4(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_3_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_utf_8_single(
+    fn lxb_encoding_encode_iso_8859_3(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_2_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
+    fn lxb_encoding_encode_iso_8859_2(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_16_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_iso_8859_16(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_15_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_iso_8859_15(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_14_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_iso_8859_14(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_13_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_iso_8859_13(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_8859_10_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_iso_8859_10(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_iso_2022_jp_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_iso_2022_jp(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_ibm866_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_ibm866(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_gbk_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_encode_gbk(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
     fn lxb_encoding_encode_gb18030_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_macintosh_single(
+    fn lxb_encoding_encode_gb18030(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_euc_kr_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_replacement_single(
+    fn lxb_encoding_encode_euc_kr(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_euc_jp_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_windows_1250_single(
+    fn lxb_encoding_encode_euc_jp(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_default_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_windows_1251_single(
+    fn lxb_encoding_encode_default(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_big5_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_windows_1252_single(
+    fn lxb_encoding_encode_big5(
+        ctx: *mut lxb_encoding_encode_t,
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_auto_single(
         ctx: *mut lxb_encoding_encode_t,
         data: *mut *mut lxb_char_t,
         end: *const lxb_char_t,
         cp: lxb_codepoint_t,
     ) -> int8_t;
-    fn lxb_encoding_encode_windows_1253_single(
+    fn lxb_encoding_encode_auto(
         ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_windows_1254_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_windows_1255_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_windows_1256_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_windows_1257_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_windows_1258_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_windows_874_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_x_mac_cyrillic_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_encode_x_user_defined_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
-    fn lxb_encoding_decode_default(
+        cp: *mut *const lxb_codepoint_t,
+        end: *const lxb_codepoint_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_x_user_defined_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_auto(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_undefined(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_big5(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_euc_jp(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_euc_kr(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_gbk(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_ibm866(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_2022_jp(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_10(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_13(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_14(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_15(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_16(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_2(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_3(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_4(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_5(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_6(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_7(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_8(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_iso_8859_8_i(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_koi8_r(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_koi8_u(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_shift_jis(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_utf_16be(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_utf_16le(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_utf_8(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_gb18030(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_macintosh(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_replacement(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1250(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1251(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1252(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1253(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1254(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1255(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1256(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1257(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_1258(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_windows_874(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
-    fn lxb_encoding_decode_x_mac_cyrillic(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_status_t;
+    ) -> lxb_codepoint_t;
     fn lxb_encoding_decode_x_user_defined(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_status_t;
-    fn lxb_encoding_decode_default_single(
+    fn lxb_encoding_decode_x_mac_cyrillic_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_auto_single(
+    fn lxb_encoding_decode_x_mac_cyrillic(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_874_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_874(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1258_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1258(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1257_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1257(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1256_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1256(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1255_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1255(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1254_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1254(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1253_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1253(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1252_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1252(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1251_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1251(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_windows_1250_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_windows_1250(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_utf_16le_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_utf_16le(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_utf_16be_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_utf_16be(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
     fn lxb_encoding_decode_undefined_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_big5_single(
+    fn lxb_encoding_decode_undefined(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_shift_jis_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_euc_jp_single(
+    fn lxb_encoding_decode_shift_jis(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_replacement_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_euc_kr_single(
+    fn lxb_encoding_decode_replacement(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_macintosh_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_gbk_single(
+    fn lxb_encoding_decode_macintosh(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_koi8_u_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_ibm866_single(
+    fn lxb_encoding_decode_koi8_u(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_koi8_r_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_2022_jp_single(
+    fn lxb_encoding_decode_koi8_r(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_10_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_13_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_14_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_15_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_16_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_2_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_3_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_4_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_5_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_6_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_iso_8859_7_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
+    ) -> lxb_status_t;
     fn lxb_encoding_decode_iso_8859_8_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
@@ -797,107 +676,228 @@ extern "C" {
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_koi8_r_single(
+    fn lxb_encoding_decode_iso_8859_8_i(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_8(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_7_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_koi8_u_single(
+    fn lxb_encoding_decode_iso_8859_7(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_6_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_shift_jis_single(
+    fn lxb_encoding_decode_iso_8859_6(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_5_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_utf_16be_single(
+    fn lxb_encoding_decode_iso_8859_5(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_4_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_utf_16le_single(
+    fn lxb_encoding_decode_iso_8859_4(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_3_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_utf_8_single(
+    fn lxb_encoding_decode_iso_8859_3(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_2_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_iso_8859_2(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_16_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_iso_8859_16(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_15_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_iso_8859_15(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_14_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_iso_8859_14(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_13_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_iso_8859_13(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_8859_10_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_iso_8859_10(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_iso_2022_jp_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_iso_2022_jp(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_ibm866_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_ibm866(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_gbk_single(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_codepoint_t;
+    fn lxb_encoding_decode_gbk(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
     fn lxb_encoding_decode_gb18030_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_macintosh_single(
+    fn lxb_encoding_decode_gb18030(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_euc_kr_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_replacement_single(
+    fn lxb_encoding_decode_euc_kr(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_euc_jp_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1250_single(
+    fn lxb_encoding_decode_euc_jp(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_default_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1251_single(
+    fn lxb_encoding_decode_default(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_big5_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1252_single(
+    fn lxb_encoding_decode_big5(
+        ctx: *mut lxb_encoding_decode_t,
+        data: *mut *const lxb_char_t,
+        end: *const lxb_char_t,
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_auto_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1253_single(
+    fn lxb_encoding_decode_auto(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1254_single(
+    ) -> lxb_status_t;
+    fn lxb_encoding_encode_utf_8_single(
+        ctx: *mut lxb_encoding_encode_t,
+        data: *mut *mut lxb_char_t,
+        end: *const lxb_char_t,
+        cp: lxb_codepoint_t,
+    ) -> int8_t;
+    fn lxb_encoding_decode_utf_8(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1255_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1256_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1257_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_1258_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_windows_874_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_x_mac_cyrillic_single(
-        ctx: *mut lxb_encoding_decode_t,
-        data: *mut *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> lxb_codepoint_t;
-    fn lxb_encoding_decode_x_user_defined_single(
+    ) -> lxb_status_t;
+    fn lxb_encoding_decode_utf_8_single(
         ctx: *mut lxb_encoding_decode_t,
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
@@ -1887,7 +1887,6 @@ pub static mut lxb_encoding_res_map: [lxb_encoding_data_t; 43] = {
         },
     ]
 };
-#[no_mangle]
 pub static mut lxb_encoding_res_shs_entities: [lexbor_shs_entry_t; 220] = [lexbor_shs_entry_t {
     key: ::core::ptr::null_mut::<::core::ffi::c_char>(),
     value: ::core::ptr::null_mut::<::core::ffi::c_void>(),

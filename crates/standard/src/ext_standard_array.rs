@@ -1,3 +1,5 @@
+use crate::ext_standard_math::_php_math_round;
+use crate::ext_standard_strnatcmp::strnatcmp_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -396,18 +398,6 @@ extern "C" {
     fn php_random_default_algo() -> *const php_random_algo;
     fn php_random_default_status() -> *mut ::core::ffi::c_void;
     static mut basic_globals: php_basic_globals;
-    fn _php_math_round(
-        value: ::core::ffi::c_double,
-        places: ::core::ffi::c_int,
-        mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_double;
-    fn strnatcmp_ex(
-        a: *const ::core::ffi::c_char,
-        a_len: size_t,
-        b: *const ::core::ffi::c_char,
-        b_len: size_t,
-        is_case_insensitive: bool,
-    ) -> ::core::ffi::c_int;
     fn zend_clear_exception();
 }
 pub type size_t = usize;
@@ -1335,7 +1325,6 @@ unsafe fn php_array_init_globals(mut array_globals_0: *mut zend_array_globals) {
         ::core::mem::size_of::<zend_array_globals>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1343,7 +1332,6 @@ pub unsafe extern "C" fn zm_startup_array(
     php_array_init_globals(&raw mut array_globals);
     return SUCCESS;
 }
-#[no_mangle]
 pub extern "C" fn zm_shutdown_array(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2487,7 +2475,6 @@ extern "C" fn php_get_data_compare_func_unstable(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_krsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2621,7 +2608,6 @@ pub unsafe extern "C" fn zif_krsort(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2832,7 +2818,6 @@ unsafe fn php_get_long(mut zv: *mut zval) -> zend_long {
         return ret;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3100,21 +3085,18 @@ unsafe fn php_natsort(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_natsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_natsort(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_natcasesort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_natsort(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_asort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3248,7 +3230,6 @@ pub unsafe extern "C" fn zif_asort(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_arsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3382,7 +3363,6 @@ pub unsafe extern "C" fn zif_arsort(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3516,7 +3496,6 @@ pub unsafe extern "C" fn zif_sort(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_rsort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3924,7 +3903,6 @@ unsafe fn php_usort(
     basic_globals.user_compare_fci_cache = old_user_compare_fci_cache;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_usort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3939,7 +3917,6 @@ pub unsafe extern "C" fn zif_usort(
         true,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_uasort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4098,7 +4075,6 @@ unsafe extern "C" fn php_array_user_key_compare(
     }
     return stable_sort_fallback(a, b);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_uksort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4206,7 +4182,6 @@ unsafe fn php_array_iter_return_current(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_end(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4308,7 +4283,6 @@ pub unsafe extern "C" fn zif_end(
         php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_prev(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4410,7 +4384,6 @@ pub unsafe extern "C" fn zif_prev(
         php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(false_0));
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4512,7 +4485,6 @@ pub unsafe extern "C" fn zif_next(
         php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(true_0));
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4614,7 +4586,6 @@ pub unsafe extern "C" fn zif_reset(
         php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(true_0));
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4685,7 +4656,6 @@ pub unsafe extern "C" fn zif_current(
     let mut array: *mut HashTable = get_ht_for_iap(array_zv, php_zend_type_core::value_is_nonzero(false_0));
     php_array_iter_return_current(return_value, array, php_zend_type_core::value_is_nonzero(true_0));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4765,7 +4735,6 @@ unsafe extern "C" fn php_data_compare(
 ) -> ::core::ffi::c_int {
     return zend_compare(f as *mut zval, s as *mut zval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_min(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4991,7 +4960,6 @@ pub unsafe extern "C" fn zif_min(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_min_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -5085,7 +5053,6 @@ pub unsafe extern "C" fn zflf_min_2(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_max(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5311,7 +5278,6 @@ pub unsafe extern "C" fn zif_max(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_max_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -5873,7 +5839,6 @@ unsafe fn php_array_walk(
     zend_hash_iterator_del(ht_iter);
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6056,7 +6021,6 @@ pub unsafe extern "C" fn zif_array_walk(
     php_array_walk(&raw mut context, array, userdata, php_zend_type_core::value_is_nonzero(false_0));
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_walk_recursive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6716,14 +6680,12 @@ unsafe fn php_search_array(
     }
     _php_search_array(return_value, value, array, strict, behavior);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_in_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_search_array(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_in_array_2(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -6744,7 +6706,6 @@ pub unsafe extern "C" fn zflf_in_array_2(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zflf_in_array_3(
     mut return_value: *mut zval,
     mut arg1: *mut zval,
@@ -6770,7 +6731,6 @@ pub unsafe extern "C" fn zflf_in_array_3(
         _php_search_array(return_value, value, array, strict, 0 as ::core::ffi::c_int);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10806,7 +10766,6 @@ unsafe fn php_extract_skip(
     }
     return count;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_extract(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11251,7 +11210,6 @@ unsafe fn php_compact_var(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_compact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11360,7 +11318,6 @@ pub unsafe extern "C" fn zif_compact(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_fill(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11592,7 +11549,6 @@ pub unsafe extern "C" fn zif_array_fill(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_fill_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11840,7 +11796,6 @@ unsafe fn php_range_process_input(
     }
     return IS_DOUBLE as uint8_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_range(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12848,7 +12803,6 @@ pub unsafe extern "C" fn php_array_data_shuffle(
     }
     return php_zend_type_core::value_is_nonzero(true_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_shuffle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13279,7 +13233,6 @@ unsafe fn php_splice(
     (*in_hash).c2rust_unnamed.arData = out_hash.c2rust_unnamed.arData;
     (*in_hash).pDestructor = out_hash.pDestructor;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13416,7 +13369,6 @@ pub unsafe extern "C" fn zif_array_push(
     (*__z_0).value.lval = zend_hash_num_elements(&*((*stack).value.arr)) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_pop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13572,7 +13524,6 @@ pub unsafe extern "C" fn zif_array_pop(
         zend_unwrap_reference(return_value as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_shift(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -13813,7 +13764,6 @@ pub unsafe extern "C" fn zif_array_shift(
         zend_unwrap_reference(return_value as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_unshift(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14031,7 +13981,6 @@ pub unsafe extern "C" fn zif_array_unshift(
     (*__z_1).value.lval = zend_hash_num_elements(&*((*stack).value.arr)) as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_splice(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14372,7 +14321,6 @@ unsafe fn find_packed_val_at_offset(
         .arPacked
         .offset((*ht).nNumUsed as isize);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_slice(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -15963,35 +15911,30 @@ unsafe fn php_array_merge_wrapper(
         zend_gc_addref(&mut (*dest).gc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_merge(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_merge_wrapper(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_merge_recursive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_merge_wrapper(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_replace_wrapper(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_replace_recursive(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_replace_wrapper(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16388,7 +16331,6 @@ pub unsafe extern "C" fn zif_array_keys(
         (*__fill_ht).nInternalPointer = 0 as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_key_first(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16460,7 +16402,6 @@ pub unsafe extern "C" fn zif_array_key_first(
     let mut pos: HashPosition = 0 as HashPosition;
     zend_hash_get_current_key_zval_ex(target_hash, return_value as *mut zval, &raw mut pos);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_key_last(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16533,7 +16474,6 @@ pub unsafe extern "C" fn zif_array_key_last(
     zend_hash_internal_pointer_end_ex(target_hash, &raw mut pos);
     zend_hash_get_current_key_zval_ex(target_hash, return_value as *mut zval, &raw mut pos);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_first(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16643,7 +16583,6 @@ pub unsafe extern "C" fn zif_array_first(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_last(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16755,7 +16694,6 @@ pub unsafe extern "C" fn zif_array_last(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_values(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -16853,7 +16791,6 @@ pub unsafe extern "C" fn zif_array_values(
     (*__z_1).value.arr = __arr_0 as *mut zend_array;
     (*__z_1).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_count_values(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -17087,7 +17024,6 @@ unsafe fn array_column_fetch_prop(
     }
     return prop;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_column(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -17410,7 +17346,6 @@ pub unsafe extern "C" fn zif_array_column(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_reverse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -17650,7 +17585,6 @@ unsafe fn php_array_pad_release(mut pad_value: *mut zval, mut num_pads: zend_lon
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_pad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -18017,7 +17951,6 @@ pub unsafe extern "C" fn zif_array_pad(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_flip(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -18200,7 +18133,6 @@ pub unsafe extern "C" fn zif_array_flip(
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_change_key_case(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -18405,7 +18337,6 @@ unsafe extern "C" fn array_bucketindex_swap(
     *f = *g;
     *g = t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_unique(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -19945,14 +19876,12 @@ unsafe fn php_array_intersect(
         zval_addref_p(return_value as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_intersect_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_intersect_key(execute_data, return_value, INTERSECT_COMP_DATA_NONE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_intersect_ukey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -19965,7 +19894,6 @@ pub unsafe extern "C" fn zif_array_intersect_ukey(
         INTERSECT_COMP_KEY_USER,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_intersect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -19978,7 +19906,6 @@ pub unsafe extern "C" fn zif_array_intersect(
         INTERSECT_COMP_KEY_INTERNAL,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_uintersect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -19991,14 +19918,12 @@ pub unsafe extern "C" fn zif_array_uintersect(
         INTERSECT_COMP_KEY_INTERNAL,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_intersect_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_intersect_key(execute_data, return_value, INTERSECT_COMP_DATA_INTERNAL);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_intersect_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -20011,14 +19936,12 @@ pub unsafe extern "C" fn zif_array_intersect_uassoc(
         INTERSECT_COMP_KEY_USER,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_uintersect_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_intersect_key(execute_data, return_value, INTERSECT_COMP_DATA_USER);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_uintersect_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -20889,14 +20812,12 @@ unsafe fn php_array_diff(
     _efree(ptrs as *mut ::core::ffi::c_void);
     _efree(lists as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_diff_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_diff_key(execute_data, return_value, DIFF_COMP_DATA_NONE);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_diff_ukey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -20909,7 +20830,6 @@ pub unsafe extern "C" fn zif_array_diff_ukey(
         DIFF_COMP_KEY_USER,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_diff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -21262,7 +21182,6 @@ pub unsafe extern "C" fn zif_array_diff(
     }
     zend_hash_destroy(&raw mut exclude);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_udiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -21275,14 +21194,12 @@ pub unsafe extern "C" fn zif_array_udiff(
         DIFF_COMP_KEY_INTERNAL,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_diff_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_diff_key(execute_data, return_value, DIFF_COMP_DATA_INTERNAL);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_diff_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -21295,14 +21212,12 @@ pub unsafe extern "C" fn zif_array_diff_uassoc(
         DIFF_COMP_KEY_USER,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_udiff_assoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_array_diff_key(execute_data, return_value, DIFF_COMP_DATA_USER);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_udiff_uassoc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -21359,7 +21274,6 @@ unsafe extern "C" fn array_bucket_p_sawp(
     *f = *g;
     *g = t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_multisort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -22021,7 +21935,6 @@ pub unsafe extern "C" fn php_array_pick_keys(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_rand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -22313,7 +22226,6 @@ unsafe fn php_array_binop(
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_sum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -22326,7 +22238,6 @@ pub unsafe extern "C" fn zif_array_sum(
         0 as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_product(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -22339,7 +22250,6 @@ pub unsafe extern "C" fn zif_array_product(
         1 as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_reduce(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -22583,7 +22493,6 @@ unsafe fn php_is_true(mut zv: *mut zval) -> bool {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_filter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -23039,7 +22948,6 @@ unsafe fn php_array_find(
     }
     return PHP_ARRAY_FIND_NONE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_find(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -23182,7 +23090,6 @@ pub unsafe extern "C" fn zif_array_find(
         php_zend_type_core::value_is_nonzero(false_0),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_find_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -23325,7 +23232,6 @@ pub unsafe extern "C" fn zif_array_find_key(
         php_zend_type_core::value_is_nonzero(false_0),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_any(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -23474,7 +23380,6 @@ pub unsafe extern "C" fn zif_array_any(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_all(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -23623,7 +23528,6 @@ pub unsafe extern "C" fn zif_array_all(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_map(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -24160,7 +24064,6 @@ pub unsafe extern "C" fn zif_array_map(
         _efree(array_pos as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_key_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -24332,7 +24235,6 @@ pub unsafe extern "C" fn zif_array_key_exists(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_chunk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -24604,7 +24506,6 @@ pub unsafe extern "C" fn zif_array_chunk(
         add_next_index_zval(return_value, &raw mut chunk);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_array_combine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

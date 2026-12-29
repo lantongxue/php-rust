@@ -7,15 +7,15 @@
     unused_mut
 )]
 extern "C" {
+    fn lxb_css_syntax_parser_token(
+        parser: *mut lxb_css_parser_t,
+    ) -> *const lxb_css_syntax_token_t;
+    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
     fn lxb_css_state_failed(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lxb_css_syntax_parser_token(
-        parser: *mut lxb_css_parser_t,
-    ) -> *const lxb_css_syntax_token_t;
-    fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
 }
 pub type size_t = usize;

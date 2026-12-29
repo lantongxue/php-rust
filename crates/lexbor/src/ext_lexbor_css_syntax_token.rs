@@ -6,6 +6,8 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_log::lxb_css_log_format;
+use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_token;
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -74,15 +76,6 @@ extern "C" {
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lxb_css_log_format(
-        log: *mut lxb_css_log_t,
-        type_0: lxb_css_log_type_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut lxb_css_log_message_t;
-    fn lxb_css_syntax_tokenizer_token(
-        tkz: *mut lxb_css_syntax_tokenizer_t,
-    ) -> *mut lxb_css_syntax_token_t;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -1320,7 +1313,6 @@ pub unsafe extern "C" fn lxb_css_syntax_token_consume_n(
         lxb_css_syntax_token_consume(tkz);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_string_dup(
     mut token: *mut lxb_css_syntax_token_string_t,
     mut str: *mut lexbor_str_t,
@@ -1349,7 +1341,6 @@ pub unsafe extern "C" fn lxb_css_syntax_token_string_dup(
     (*str).length = (*token).length;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_string_make(
     mut tkz: *mut lxb_css_syntax_tokenizer_t,
     mut token: *mut lxb_css_syntax_token_t,
@@ -2004,7 +1995,6 @@ pub unsafe extern "C" fn lxb_css_syntax_token_serialize(
         _ => return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_serialize_str(
     mut token: *const lxb_css_syntax_token_t,
     mut str: *mut lexbor_str_t,

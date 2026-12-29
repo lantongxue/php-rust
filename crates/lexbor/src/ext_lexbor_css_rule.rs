@@ -6,7 +6,21 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_by_id;
+use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_serialize_name;
+use crate::ext_lexbor_css_at_rule::lxb_css_at_rule__undef_destroy;
+use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_media_destroy;
+use crate::ext_lexbor_css_at_rule::lxb_css_at_rule_namespace_destroy;
+use crate::ext_lexbor_css_property::lxb_css_property_destroy;
+use crate::ext_lexbor_css_property::lxb_css_property_serialize_name;
 extern "C" {
+    fn lxb_css_selector_serialize_list_chain(
+        list: *mut lxb_css_selector_list_t,
+        cb: lexbor_serialize_cb_f,
+        ctx: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
+    fn lxb_css_property_by_id(id: uintptr_t) -> *const lxb_css_entry_data_t;
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
@@ -16,47 +30,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         destroy_obj: bool,
     ) -> *mut lexbor_str_t;
-    fn lxb_css_at_rule_by_id(id: uintptr_t) -> *const lxb_css_entry_at_rule_data_t;
-    fn lxb_css_at_rule_serialize_name(
-        style: *const ::core::ffi::c_void,
-        type_0: lxb_css_at_rule_type_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_css_at_rule__undef_destroy(
-        memory: *mut lxb_css_memory_t,
-        style: *mut ::core::ffi::c_void,
-        self_destroy: bool,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_at_rule_media_destroy(
-        memory: *mut lxb_css_memory_t,
-        style: *mut ::core::ffi::c_void,
-        self_destroy: bool,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_at_rule_namespace_destroy(
-        memory: *mut lxb_css_memory_t,
-        style: *mut ::core::ffi::c_void,
-        self_destroy: bool,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_property_by_id(id: uintptr_t) -> *const lxb_css_entry_data_t;
-    fn lxb_css_property_destroy(
-        memory: *mut lxb_css_memory_t,
-        style: *mut ::core::ffi::c_void,
-        type_0: lxb_css_property_type_t,
-        self_destroy: bool,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_css_property_serialize_name(
-        style: *const ::core::ffi::c_void,
-        type_0: lxb_css_property_type_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
-    fn lxb_css_selector_serialize_list_chain(
-        list: *mut lxb_css_selector_list_t,
-        cb: lexbor_serialize_cb_f,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

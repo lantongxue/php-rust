@@ -292,7 +292,6 @@ static mut lxb_css_unit_duration_shs: [lexbor_shs_entry_t; 6] = [lexbor_shs_entr
     key_len: 0,
     next: 0,
 }; 6];
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_absolute_relative_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -338,7 +337,6 @@ pub unsafe extern "C" fn lxb_css_unit_relative_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_angle_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -399,7 +397,6 @@ pub unsafe extern "C" fn lxb_css_unit_duration_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_css_unit_by_id(
     mut id: lxb_css_type_t,
 ) -> *const lxb_css_data_t {

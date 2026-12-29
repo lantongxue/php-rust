@@ -6,9 +6,78 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_interface_clone;
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_name;
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_value;
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_compare;
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_remove;
+use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_data_by_qualified_name;
+use crate::ext_lexbor_ns::lxb_ns_append;
+use crate::ext_lexbor_ns::lxb_ns_data_by_id;
+use crate::ext_lexbor_ns::lxb_ns_prefix_data_by_id;
+use crate::ext_lexbor_tag::lxb_tag_append;
+use crate::ext_lexbor_tag::lxb_tag_data_by_id;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 extern "C" {
+    fn lxb_dom_node_interface_copy(
+        dst: *mut lxb_dom_node_t,
+        src: *const lxb_dom_node_t,
+        is_attr: bool,
+    ) -> lxb_status_t;
+    fn lxb_dom_node_by_tag_name(
+        root: *mut lxb_dom_node_t,
+        collection: *mut lxb_dom_collection_t,
+        qualified_name: *const lxb_char_t,
+        len: size_t,
+    ) -> lxb_status_t;
+    fn lxb_dom_node_by_id(
+        root: *mut lxb_dom_node_t,
+        qualified_name: *const lxb_char_t,
+        len: size_t,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_dom_node_by_class_name(
+        root: *mut lxb_dom_node_t,
+        collection: *mut lxb_dom_collection_t,
+        class_name: *const lxb_char_t,
+        len: size_t,
+    ) -> lxb_status_t;
+    fn lxb_dom_node_by_attr_end(
+        root: *mut lxb_dom_node_t,
+        collection: *mut lxb_dom_collection_t,
+        qualified_name: *const lxb_char_t,
+        qname_len: size_t,
+        value: *const lxb_char_t,
+        value_len: size_t,
+        case_insensitive: bool,
+    ) -> lxb_status_t;
+    fn lxb_dom_node_by_attr_contain(
+        root: *mut lxb_dom_node_t,
+        collection: *mut lxb_dom_collection_t,
+        qualified_name: *const lxb_char_t,
+        qname_len: size_t,
+        value: *const lxb_char_t,
+        value_len: size_t,
+        case_insensitive: bool,
+    ) -> lxb_status_t;
+    fn lxb_dom_node_by_attr_begin(
+        root: *mut lxb_dom_node_t,
+        collection: *mut lxb_dom_collection_t,
+        qualified_name: *const lxb_char_t,
+        qname_len: size_t,
+        value: *const lxb_char_t,
+        value_len: size_t,
+        case_insensitive: bool,
+    ) -> lxb_status_t;
+    fn lxb_dom_node_by_attr(
+        root: *mut lxb_dom_node_t,
+        collection: *mut lxb_dom_collection_t,
+        qualified_name: *const lxb_char_t,
+        qname_len: size_t,
+        value: *const lxb_char_t,
+        value_len: size_t,
+        case_insensitive: bool,
+    ) -> lxb_status_t;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -39,128 +108,25 @@ extern "C" {
         length: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_interface_copy(
-        dst: *mut lxb_dom_node_t,
-        src: *const lxb_dom_node_t,
-        is_attr: bool,
-    ) -> lxb_status_t;
-    fn lxb_dom_node_by_id(
-        root: *mut lxb_dom_node_t,
-        qualified_name: *const lxb_char_t,
-        len: size_t,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_by_tag_name(
-        root: *mut lxb_dom_node_t,
-        collection: *mut lxb_dom_collection_t,
-        qualified_name: *const lxb_char_t,
-        len: size_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_node_by_class_name(
-        root: *mut lxb_dom_node_t,
-        collection: *mut lxb_dom_collection_t,
-        class_name: *const lxb_char_t,
-        len: size_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr(
-        root: *mut lxb_dom_node_t,
-        collection: *mut lxb_dom_collection_t,
-        qualified_name: *const lxb_char_t,
-        qname_len: size_t,
-        value: *const lxb_char_t,
-        value_len: size_t,
-        case_insensitive: bool,
-    ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr_begin(
-        root: *mut lxb_dom_node_t,
-        collection: *mut lxb_dom_collection_t,
-        qualified_name: *const lxb_char_t,
-        qname_len: size_t,
-        value: *const lxb_char_t,
-        value_len: size_t,
-        case_insensitive: bool,
-    ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr_end(
-        root: *mut lxb_dom_node_t,
-        collection: *mut lxb_dom_collection_t,
-        qualified_name: *const lxb_char_t,
-        qname_len: size_t,
-        value: *const lxb_char_t,
-        value_len: size_t,
-        case_insensitive: bool,
-    ) -> lxb_status_t;
-    fn lxb_dom_node_by_attr_contain(
-        root: *mut lxb_dom_node_t,
-        collection: *mut lxb_dom_collection_t,
-        qualified_name: *const lxb_char_t,
-        qname_len: size_t,
-        value: *const lxb_char_t,
-        value_len: size_t,
-        case_insensitive: bool,
-    ) -> lxb_status_t;
-    fn lxb_ns_data_by_id(
-        hash: *mut lexbor_hash_t,
-        ns_id: lxb_ns_id_t,
-    ) -> *const lxb_ns_data_t;
     fn lxb_ns_prefix_append(
         hash: *mut lexbor_hash_t,
         prefix: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_ns_prefix_data_t;
-    fn lxb_ns_prefix_data_by_id(
-        hash: *mut lexbor_hash_t,
-        prefix_id: lxb_ns_prefix_id_t,
-    ) -> *const lxb_ns_prefix_data_t;
     fn lxb_dom_attr_interface_create(
         document: *mut lxb_dom_document_t,
     ) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_interface_clone(
-        document: *mut lxb_dom_document_t,
-        attr: *const lxb_dom_attr_t,
-    ) -> *mut lxb_dom_attr_t;
     fn lxb_dom_attr_interface_destroy(attr: *mut lxb_dom_attr_t) -> *mut lxb_dom_attr_t;
-    fn lxb_dom_attr_set_name(
-        attr: *mut lxb_dom_attr_t,
-        local_name: *const lxb_char_t,
-        local_name_len: size_t,
-        to_lowercase: bool,
-    ) -> lxb_status_t;
-    fn lxb_dom_attr_set_value(
-        attr: *mut lxb_dom_attr_t,
-        value: *const lxb_char_t,
-        value_len: size_t,
-    ) -> lxb_status_t;
-    fn lxb_dom_attr_compare(
-        first: *mut lxb_dom_attr_t,
-        second: *mut lxb_dom_attr_t,
-    ) -> bool;
-    fn lxb_dom_attr_remove(attr: *mut lxb_dom_attr_t);
     fn lxb_dom_attr_data_by_local_name(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_dom_attr_data_t;
-    fn lxb_dom_attr_data_by_qualified_name(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_dom_attr_data_t;
-    fn lxb_tag_data_by_id(tag_id: lxb_tag_id_t) -> *const lxb_tag_data_t;
-    fn lxb_tag_append(
-        hash: *mut lexbor_hash_t,
-        tag_id: lxb_tag_id_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_tag_data_t;
     fn lxb_tag_append_lower(
         hash: *mut lexbor_hash_t,
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_tag_data_t;
-    fn lxb_ns_append(
-        hash: *mut lexbor_hash_t,
-        link: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_ns_data_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -740,7 +706,6 @@ pub unsafe extern "C" fn lxb_dom_element_qualified_name_set(
     (*element).qualified_name = tag_data as lxb_tag_id_t as lxb_dom_attr_id_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_create(
     mut document: *mut lxb_dom_document_t,
     mut local_name: *const lxb_char_t,
@@ -818,7 +783,6 @@ pub unsafe extern "C" fn lxb_dom_element_create(
     }
     return element;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_destroy(
     mut element: *mut lxb_dom_element_t,
 ) -> *mut lxb_dom_element_t {
