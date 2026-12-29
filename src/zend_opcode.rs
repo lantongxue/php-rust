@@ -2162,12 +2162,12 @@ unsafe fn emit_live_range(
     }
     emit_live_range_raw(op_array, var_num, kind, start, end);
 }
-unsafe fn is_fake_def(mut opline: *mut zend_op) -> bool {
+fn is_fake_def(opline: &mut zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ROPE_ADD
         || (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_ELEMENT
         || (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_UNPACK;
 }
-unsafe fn keeps_op1_alive(mut opline: *mut zend_op) -> bool {
+fn keeps_op1_alive(opline: &mut zend_op) -> bool {
     if (*opline).opcode as ::core::ffi::c_int == ZEND_CASE
         || (*opline).opcode as ::core::ffi::c_int == ZEND_CASE_STRICT
         || (*opline).opcode as ::core::ffi::c_int == ZEND_SWITCH_LONG
@@ -2403,7 +2403,7 @@ unsafe fn zend_calc_live_ranges(
             continue;
         }
         if (*opline).result_type as ::core::ffi::c_int & (IS_TMP_VAR | IS_VAR) != 0
-            && !is_fake_def(opline)
+            && !is_fake_def(&mut *(opline))
         {
             let mut var_num: uint32_t = (((*opline).result.var as usize)
                 .wrapping_div(::core::mem::size_of::<zval>() as usize)
@@ -2434,7 +2434,7 @@ unsafe fn zend_calc_live_ranges(
                 .wrapping_sub(var_offset);
             if (*last_use.offset(var_num_0 as isize) == -(1 as ::core::ffi::c_int) as uint32_t)
             {
-                if !keeps_op1_alive(opline) {
+                if !keeps_op1_alive(&mut *(opline)) {
                     *last_use.offset(var_num_0 as isize) = opnum.wrapping_sub(
                         ((*opline).opcode as ::core::ffi::c_int == ZEND_OP_DATA)
                             as ::core::ffi::c_int as uint32_t,

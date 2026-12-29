@@ -1054,10 +1054,10 @@ unsafe fn can_replace_op1(
     }
     return true;
 }
-unsafe fn can_replace_op2(
-    mut op_array: *const zend_op_array,
-    mut opline: *mut zend_op,
-    mut ssa_op: *mut zend_ssa_op,
+fn can_replace_op2(
+    op_array: &zend_op_array,
+    opline: &mut zend_op,
+    ssa_op: &mut zend_ssa_op,
 ) -> bool {
     match (*opline).opcode as ::core::ffi::c_int {
         ZEND_DECLARE_CLASS_DELAYED | ZEND_BIND_LEXICAL | ZEND_FE_FETCH_R | ZEND_FE_FETCH_RW => {
@@ -1106,7 +1106,7 @@ unsafe fn try_replace_op2(
     mut value: *mut zval,
 ) -> bool {
     if (*ssa_op).op2_use == var
-        && crate::zend_type_core::value_is_nonzero(can_replace_op2((*ctx).scdf.op_array, opline, ssa_op) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(can_replace_op2(&*((*ctx).scdf.op_array), &mut *(opline), &mut *(ssa_op)) as ::core::ffi::c_int)
     {
         let mut zv: zval = _zval_struct {
             value: _zend_value { lval: 0 },

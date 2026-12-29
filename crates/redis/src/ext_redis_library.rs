@@ -8504,8 +8504,8 @@ unsafe fn redis_pool_poll_timeout() -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe fn redis_poll_fd_set(
-    mut pfd: *mut php_pollfd,
+fn redis_poll_fd_set(
+    pfd: &mut php_pollfd,
     mut fd: php_socket_t,
     mut events: ::core::ffi::c_int,
 ) {
@@ -8543,7 +8543,7 @@ unsafe fn redis_stream_detect_dirty(
     if fd == -(1 as ::core::ffi::c_int) {
         return FAILURE as ::core::ffi::c_int;
     }
-    redis_poll_fd_set(&raw mut pfd, fd, PHP_POLLREADABLE);
+    redis_poll_fd_set(&mut pfd, fd, PHP_POLLREADABLE);
     rv = poll(&raw mut pfd, 1 as nfds_t, redis_pool_poll_timeout());
     return if rv == 0 as ::core::ffi::c_int {
         SUCCESS as ::core::ffi::c_int

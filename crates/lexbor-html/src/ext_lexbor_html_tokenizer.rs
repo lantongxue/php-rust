@@ -581,8 +581,8 @@ fn lxb_html_tokenizer_mraw(tkz: &lxb_html_tokenizer_t) -> *mut lexbor_mraw_t {
     return tkz.mraw;
 }
 #[inline]
-unsafe fn lxb_html_tokenizer_input_validation_set(
-    mut tkz: *mut lxb_html_tokenizer_t,
+fn lxb_html_tokenizer_input_validation_set(
+    tkz: &mut lxb_html_tokenizer_t,
     mut enabled: bool,
 ) {
     if enabled {
@@ -1652,7 +1652,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_input_validation_set_noi(
     mut tkz: *mut lxb_html_tokenizer_t,
     mut enabled: bool,
 ) {
-    lxb_html_tokenizer_input_validation_set(tkz, enabled);
+    lxb_html_tokenizer_input_validation_set(&mut *(tkz), enabled);
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_html_tokenizer_mraw_noi(

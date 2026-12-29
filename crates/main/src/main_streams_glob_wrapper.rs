@@ -383,8 +383,8 @@ pub unsafe extern "C" fn _php_glob_stream_get_pattern(
     };
 }
 #[inline]
-unsafe fn php_glob_stream_get_result_count(
-    mut pglob: *mut glob_s_t,
+fn php_glob_stream_get_result_count(
+    pglob: &mut glob_s_t,
 ) -> ::core::ffi::c_int {
     return (if php_zend_type_core::value_is_nonzero((*pglob).open_basedir_used as ::core::ffi::c_int) {
         (*pglob).open_basedir_indexmap_size as ::core::ffi::c_int as size_t
@@ -402,7 +402,7 @@ pub unsafe extern "C" fn _php_glob_stream_get_count(
         if php_zend_type_core::ptr_is_present(pflags.is_null()) {
             *pflags = (*pglob).flags;
         }
-        return php_glob_stream_get_result_count(pglob);
+        return php_glob_stream_get_result_count(&mut *(pglob));
     } else {
         if php_zend_type_core::ptr_is_present(pflags.is_null()) {
             *pflags = 0 as ::core::ffi::c_int;
@@ -445,7 +445,7 @@ unsafe extern "C" fn php_glob_stream_read(
     let mut glob_result_count: ::core::ffi::c_int = 0;
     let mut index: size_t = 0;
     if count == ::core::mem::size_of::<php_stream_dirent>() as usize && php_zend_type_core::ptr_is_present(pglob.is_null()) {
-        glob_result_count = php_glob_stream_get_result_count(pglob);
+        glob_result_count = php_glob_stream_get_result_count(&mut *(pglob));
         if (*pglob).index < glob_result_count as size_t {
             index = if php_zend_type_core::value_is_nonzero((*pglob).open_basedir_used as ::core::ffi::c_int)
                 && php_zend_type_core::ptr_is_present((*pglob).open_basedir_indexmap.is_null())

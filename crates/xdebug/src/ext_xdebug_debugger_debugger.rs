@@ -841,8 +841,8 @@ pub unsafe extern "C" fn xdebug_debugger_set_program_name(
         ) as *mut zend_string;
     }
 }
-unsafe fn xdebug_handle_hit_value(
-    mut brk_info: *mut xdebug_brk_info,
+fn xdebug_handle_hit_value(
+    brk_info: &mut xdebug_brk_info,
 ) -> ::core::ffi::c_int {
     if (*brk_info).temporary != 0 {
         (*brk_info).disabled = 1 as ::core::ffi::c_int;
@@ -1425,7 +1425,7 @@ pub unsafe extern "C" fn xdebug_debugger_statement_call(
                         zval_ptr_dtor_nogc(&raw mut retval);
                     }
                 }
-                if break_ok != 0 && xdebug_handle_hit_value(extra_brk_info) != 0 {
+                if break_ok != 0 && xdebug_handle_hit_value(&mut *(extra_brk_info)) != 0 {
                     if !((*xdebug_globals.globals.debugger.context.handler)
                         .remote_breakpoint
                         .expect(
@@ -1522,7 +1522,7 @@ pub unsafe extern "C" fn xdebug_debugger_throw_exception_hook(
             }
         }
     }
-    if exception_breakpoint_found != 0 && xdebug_handle_hit_value(extra_brk_info) != 0 {
+    if exception_breakpoint_found != 0 && xdebug_handle_hit_value(&mut *(extra_brk_info)) != 0 {
         if (*xdebug_globals.globals.debugger.context.handler)
             .remote_breakpoint
             .expect(
@@ -1626,7 +1626,7 @@ pub unsafe extern "C" fn xdebug_debugger_error_cb(
                 as *mut *mut ::core::ffi::c_void,
         ) != 0
     {
-        if xdebug_handle_hit_value(extra_brk_info) != 0 {
+        if xdebug_handle_hit_value(&mut *(extra_brk_info)) != 0 {
             let mut type_str: *mut ::core::ffi::c_char = xdebug_sprintf(
                 b"%ld\0" as *const u8 as *const ::core::ffi::c_char,
                 type_0,
@@ -1746,7 +1746,7 @@ unsafe fn handle_function_breakpoints(
                     && (*extra_brk_info).function_break_type
                         == breakpoint_type & XDEBUG_BREAKPOINT_TYPES_MASK
                 {
-                    if xdebug_handle_hit_value(extra_brk_info) != 0 {
+                    if xdebug_handle_hit_value(&mut *(extra_brk_info)) != 0 {
                         if (*fse).user_defined() as ::core::ffi::c_int == XDEBUG_BUILT_IN
                             || php_zend_type_core::flags_any_set(breakpoint_type, XDEBUG_BREAKPOINT_TYPE_RETURN)
                         {

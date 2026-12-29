@@ -6121,8 +6121,8 @@ unsafe fn update_errors_warnings(mut last_errors: *mut *mut timelib_error_contai
     timelib_error_container_dtor(*last_errors);
     *last_errors = ::core::ptr::null_mut::<timelib_error_container>();
 }
-unsafe fn php_date_set_time_fraction(
-    mut time_0: *mut timelib_time,
+fn php_date_set_time_fraction(
+    time_0: &mut timelib_time,
     mut microsecond: ::core::ffi::c_int,
 ) {
     (*time_0).us = microsecond as timelib_sll;
@@ -6288,7 +6288,7 @@ pub unsafe extern "C" fn php_date_initialize(
     }
     php_date_get_current_time_with_fraction(&raw mut sec, &raw mut usec);
     timelib_unixtime2local(now, sec as timelib_sll);
-    php_date_set_time_fraction(now, usec as ::core::ffi::c_int);
+    php_date_set_time_fraction(&mut *(now), usec as ::core::ffi::c_int);
     if php_zend_type_core::ptr_is_absent(format.is_null())
         && time_str_len
             == (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as usize)
@@ -6325,7 +6325,7 @@ pub unsafe extern "C" fn php_date_initialize_from_ts_long(
     (*(*dateobj).time).zone_type = TIMELIB_ZONETYPE_OFFSET as ::core::ffi::c_uint;
     timelib_unixtime2gmt((*dateobj).time, sec as timelib_sll);
     timelib_update_ts((*dateobj).time, ::core::ptr::null_mut::<timelib_tzinfo>());
-    php_date_set_time_fraction((*dateobj).time, usec);
+    php_date_set_time_fraction(&mut *((*dateobj).time), usec);
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_date_initialize_from_ts_double(
@@ -10825,7 +10825,7 @@ unsafe fn php_date_timestamp_set(
     }
     timelib_unixtime2local((*dateobj).time, timestamp as timelib_sll);
     timelib_update_ts((*dateobj).time, ::core::ptr::null_mut::<timelib_tzinfo>());
-    php_date_set_time_fraction((*dateobj).time, 0 as ::core::ffi::c_int);
+    php_date_set_time_fraction(&mut *((*dateobj).time), 0 as ::core::ffi::c_int);
 }
 #[no_mangle]
 pub unsafe extern "C" fn zif_date_timestamp_set(
@@ -11033,7 +11033,7 @@ pub unsafe extern "C" fn zim_DateTimeImmutable_setMicrosecond(
     }
     date_clone_immutable(object, &raw mut new_object);
     new_dateobj = php_date_obj_from_obj(new_object.value.obj as *mut zend_object);
-    php_date_set_time_fraction((*new_dateobj).time, us as ::core::ffi::c_int);
+    php_date_set_time_fraction(&mut *((*new_dateobj).time), us as ::core::ffi::c_int);
     let mut __z_0: *mut zval = return_value;
     (*__z_0).value.obj = new_object.value.obj;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
@@ -11124,7 +11124,7 @@ pub unsafe extern "C" fn zim_DateTime_setMicrosecond(
         date_throw_uninitialized_error((*(*object).value.obj).ce as *mut zend_class_entry);
         return;
     }
-    php_date_set_time_fraction((*dateobj).time, us as ::core::ffi::c_int);
+    php_date_set_time_fraction(&mut *((*dateobj).time), us as ::core::ffi::c_int);
     let mut __z_0: *mut zval = return_value;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
     zend_gc_addref(&raw mut (*__o).gc);

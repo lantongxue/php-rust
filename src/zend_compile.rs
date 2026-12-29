@@ -5552,9 +5552,9 @@ pub unsafe extern "C" fn zend_dirname(
         .offset_from(path) as ::core::ffi::c_long as size_t)
         .wrapping_add(len_adjust as size_t);
 }
-unsafe fn zend_adjust_for_fetch_type(
-    mut opline: *mut zend_op,
-    mut result: *mut znode,
+fn zend_adjust_for_fetch_type(
+    opline: &mut zend_op,
+    result: &mut znode,
     mut type_0: uint32_t,
 ) {
     let mut factor: uint_fast8_t =
@@ -5934,7 +5934,7 @@ unsafe fn zend_assert_not_short_circuited(mut ast: *const zend_ast) {
     }
 }
 pub const ZEND_SHORT_CIRCUITING_INNER: ::core::ffi::c_int = 0x8000 as ::core::ffi::c_int;
-unsafe fn zend_short_circuiting_mark_inner(mut ast: *mut zend_ast) {
+fn zend_short_circuiting_mark_inner(ast: &mut zend_ast) {
     if zend_ast_kind_is_short_circuited((*ast).kind) {
         (*ast).attr =
             ((*ast).attr as ::core::ffi::c_int | ZEND_SHORT_CIRCUITING_INNER) as zend_ast_attr;
@@ -6227,7 +6227,7 @@ pub unsafe extern "C" fn zend_emit_final_return(mut return_one: bool) {
     (*ret).extended_value = -(1 as ::core::ffi::c_int) as uint32_t;
 }
 #[inline]
-unsafe fn zend_is_variable(mut ast: *mut zend_ast) -> bool {
+fn zend_is_variable(ast: &mut zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int == ZEND_AST_VAR as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_DIM as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_PROP as ::core::ffi::c_int
@@ -6235,7 +6235,7 @@ unsafe fn zend_is_variable(mut ast: *mut zend_ast) -> bool {
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_STATIC_PROP as ::core::ffi::c_int;
 }
 #[inline]
-unsafe fn zend_is_call(mut ast: *mut zend_ast) -> bool {
+fn zend_is_call(ast: &mut zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int == ZEND_AST_CALL as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_METHOD_CALL as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int
@@ -6245,11 +6245,11 @@ unsafe fn zend_is_call(mut ast: *mut zend_ast) -> bool {
 }
 #[inline]
 unsafe fn zend_is_variable_or_call(mut ast: *mut zend_ast) -> bool {
-    return crate::zend_type_core::value_is_nonzero(zend_is_variable(ast) as ::core::ffi::c_int)
-        || crate::zend_type_core::value_is_nonzero(zend_is_call(ast) as ::core::ffi::c_int);
+    return crate::zend_type_core::value_is_nonzero(zend_is_variable(&mut *(ast)) as ::core::ffi::c_int)
+        || crate::zend_type_core::value_is_nonzero(zend_is_call(&mut *(ast)) as ::core::ffi::c_int);
 }
 #[inline]
-unsafe fn zend_is_unticked_stmt(mut ast: *mut zend_ast) -> bool {
+fn zend_is_unticked_stmt(ast: &mut zend_ast) -> bool {
     return (*ast).kind as ::core::ffi::c_int == ZEND_AST_STMT_LIST as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_LABEL as ::core::ffi::c_int
         || (*ast).kind as ::core::ffi::c_int == ZEND_AST_PROP_DECL as ::core::ffi::c_int
@@ -6534,7 +6534,7 @@ unsafe fn zend_compile_simple_var_no_cv(
         }
         (*opline).extended_value = ZEND_FETCH_LOCAL as uint32_t;
     }
-    zend_adjust_for_fetch_type(opline, result, type_0);
+    zend_adjust_for_fetch_type(&mut *(opline), &mut *(result), type_0);
     return opline;
 }
 unsafe fn is_this_fetch(mut ast: *mut zend_ast) -> bool {
@@ -6646,7 +6646,7 @@ unsafe fn zend_separate_if_call_and_write(
     if type_0 != BP_VAR_R as uint32_t
         && type_0 != BP_VAR_IS as uint32_t
         && type_0 != BP_VAR_FUNC_ARG as uint32_t
-        && crate::zend_type_core::value_is_nonzero(zend_is_call(ast) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(zend_is_call(&mut *(ast)) as ::core::ffi::c_int)
     {
         if (*node).op_type as ::core::ffi::c_int == IS_VAR {
             let mut opline: *mut zend_op = zend_emit_op(
@@ -6731,10 +6731,10 @@ unsafe fn zend_delayed_compile_dim(
             ::core::ptr::null_mut::<znode>(),
         );
         (*opline).extended_value = ZEND_FETCH_GLOBAL as uint32_t;
-        zend_adjust_for_fetch_type(opline, result, type_0);
+        zend_adjust_for_fetch_type(&mut *(opline), &mut *(result), type_0);
         return opline;
     } else {
-        zend_short_circuiting_mark_inner(var_ast);
+        zend_short_circuiting_mark_inner(&mut *(var_ast));
         opline = zend_delayed_compile_var(
             &raw mut var_node,
             var_ast,
@@ -6780,7 +6780,7 @@ unsafe fn zend_delayed_compile_dim(
         &raw mut var_node,
         &raw mut dim_node,
     );
-    zend_adjust_for_fetch_type(opline, result, type_0);
+    zend_adjust_for_fetch_type(&mut *(opline), &mut *(result), type_0);
     if by_ref {
         (*opline).extended_value = ZEND_FETCH_DIM_REF as uint32_t;
     }
@@ -6839,7 +6839,7 @@ unsafe fn zend_delayed_compile_prop(
         (*compiler_globals.active_op_array).fn_flags |= ZEND_ACC_USES_THIS as uint32_t;
     } else {
         let mut offset: uint32_t = zend_delayed_oplines_stack_size();
-        zend_short_circuiting_mark_inner(obj_ast);
+        zend_short_circuiting_mark_inner(&mut *(obj_ast));
         opline = zend_delayed_compile_var(
             &raw mut obj_node,
             obj_ast,
@@ -6930,7 +6930,7 @@ unsafe fn zend_delayed_compile_prop(
         );
         (*opline).extended_value = zend_alloc_cache_slots(3 as ::core::ffi::c_uint);
     }
-    zend_adjust_for_fetch_type(opline, result, type_0);
+    zend_adjust_for_fetch_type(&mut *(opline), &mut *(result), type_0);
     return opline;
 }
 unsafe fn zend_compile_prop(
@@ -6972,7 +6972,7 @@ unsafe fn zend_compile_static_prop(
         },
     };
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    zend_short_circuiting_mark_inner(class_ast);
+    zend_short_circuiting_mark_inner(&mut *(class_ast));
     zend_compile_class_ref(
         &raw mut class_node,
         class_ast,
@@ -7031,7 +7031,7 @@ unsafe fn zend_compile_static_prop(
     {
         (*opline).extended_value |= ZEND_FETCH_REF as uint32_t;
     }
-    zend_adjust_for_fetch_type(opline, result, type_0);
+    zend_adjust_for_fetch_type(&mut *(opline), &mut *(result), type_0);
     return opline;
 }
 unsafe fn zend_verify_list_assign_target(
@@ -7295,7 +7295,7 @@ unsafe fn zend_is_assign_to_self(
     {
         return crate::zend_type_core::c_bool_is_true(0);
     }
-    while crate::zend_type_core::value_is_nonzero(zend_is_variable(var_ast) as ::core::ffi::c_int)
+    while crate::zend_type_core::value_is_nonzero(zend_is_variable(&mut *(var_ast)) as ::core::ffi::c_int)
         && (*var_ast).kind as ::core::ffi::c_int != ZEND_AST_VAR as ::core::ffi::c_int
     {
         var_ast = *(&raw mut (*var_ast).child as *mut *mut zend_ast)
@@ -7575,7 +7575,7 @@ unsafe fn zend_compile_assign_ref(mut result: *mut znode, mut ast: *mut zend_ast
     }
     opline = zend_delayed_compile_end(offset);
     if source_node.op_type as ::core::ffi::c_int != IS_VAR
-        && crate::zend_type_core::value_is_nonzero(zend_is_call(source_ast) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(zend_is_call(&mut *(source_ast)) as ::core::ffi::c_int)
     {
         zend_error_noreturn(
             E_COMPILE_ERROR,
@@ -7583,7 +7583,7 @@ unsafe fn zend_compile_assign_ref(mut result: *mut znode, mut ast: *mut zend_ast
                 as *const ::core::ffi::c_char,
         );
     }
-    flags = (if crate::zend_type_core::value_is_nonzero(zend_is_call(source_ast) as ::core::ffi::c_int) {
+    flags = (if crate::zend_type_core::value_is_nonzero(zend_is_call(&mut *(source_ast)) as ::core::ffi::c_int) {
         ZEND_RETURNS_FUNCTION
     } else {
         0 as ::core::ffi::c_int
@@ -7863,7 +7863,7 @@ unsafe fn zend_compile_args(
                 }
                 arg_count = arg_count.wrapping_add(1);
             }
-            if crate::zend_type_core::value_is_nonzero(zend_is_call(arg) as ::core::ffi::c_int)
+            if crate::zend_type_core::value_is_nonzero(zend_is_call(&mut *(arg)) as ::core::ffi::c_int)
                 || crate::zend_type_core::value_is_nonzero(is_globals_fetch(arg) as ::core::ffi::c_int)
             {
                 zend_compile_var(
@@ -7897,7 +7897,7 @@ unsafe fn zend_compile_args(
                 } else {
                     opcode = ZEND_SEND_VAR_NO_REF_EX as uint8_t;
                 }
-            } else if crate::zend_type_core::value_is_nonzero(zend_is_variable(arg) as ::core::ffi::c_int)
+            } else if crate::zend_type_core::value_is_nonzero(zend_is_variable(&mut *(arg)) as ::core::ffi::c_int)
                 && !zend_ast_is_short_circuited(arg)
             {
                 if crate::zend_type_core::ptr_is_present(fbc.is_null()) && arg_num != -(1 as ::core::ffi::c_int) as uint32_t {
@@ -10530,7 +10530,7 @@ unsafe fn zend_compile_method_call(
         }
         (*compiler_globals.active_op_array).fn_flags |= ZEND_ACC_USES_THIS as uint32_t;
     } else {
-        zend_short_circuiting_mark_inner(obj_ast);
+        zend_short_circuiting_mark_inner(&mut *(obj_ast));
         zend_compile_expr(&raw mut obj_node, obj_ast);
         if nullsafe {
             zend_emit_jmp_null(&raw mut obj_node, type_0);
@@ -10666,7 +10666,7 @@ unsafe fn zend_compile_static_call(
     if zend_compile_parent_property_hook_call(result, ast, type_0) {
         return;
     }
-    zend_short_circuiting_mark_inner(class_ast);
+    zend_short_circuiting_mark_inner(&mut *(class_ast));
     zend_compile_class_ref(
         &raw mut class_node,
         class_ast,
@@ -11246,7 +11246,7 @@ unsafe fn zend_compile_return(mut ast: *mut zend_ast) {
         expr_node.op_type = IS_CONST as uint8_t;
         expr_node.u.constant.u1.type_info = IS_NULL as uint32_t;
     } else if crate::zend_type_core::value_is_nonzero(by_ref as ::core::ffi::c_int)
-        && crate::zend_type_core::value_is_nonzero(zend_is_variable(expr_ast) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(zend_is_variable(&mut *(expr_ast)) as ::core::ffi::c_int)
     {
         zend_assert_not_short_circuited(expr_ast);
         zend_compile_var(
@@ -11331,9 +11331,9 @@ unsafe fn zend_compile_return(mut ast: *mut zend_ast) {
         ::core::ptr::null_mut::<znode>(),
     );
     if crate::zend_type_core::value_is_nonzero(by_ref as ::core::ffi::c_int) && crate::zend_type_core::ptr_is_present(expr_ast.is_null()) {
-        if zend_is_call(expr_ast) {
+        if zend_is_call(&mut *(expr_ast)) {
             (*opline).extended_value = ZEND_RETURNS_FUNCTION as uint32_t;
-        } else if !zend_is_variable(expr_ast)
+        } else if !zend_is_variable(&mut *(expr_ast))
             || crate::zend_type_core::value_is_nonzero(zend_ast_is_short_circuited(expr_ast) as ::core::ffi::c_int)
         {
             (*opline).extended_value = ZEND_RETURNS_VALUE as uint32_t;
@@ -11900,7 +11900,7 @@ unsafe fn zend_compile_foreach(mut ast: *mut zend_ast) {
         *(&raw mut (*ast).child as *mut *mut zend_ast).offset(3 as ::core::ffi::c_int as isize);
     let mut by_ref: bool =
         (*value_ast).kind as ::core::ffi::c_int == ZEND_AST_REF as ::core::ffi::c_int;
-    let mut is_variable: bool = crate::zend_type_core::value_is_nonzero(zend_is_variable(expr_ast) as ::core::ffi::c_int)
+    let mut is_variable: bool = crate::zend_type_core::value_is_nonzero(zend_is_variable(&mut *(expr_ast)) as ::core::ffi::c_int)
         && crate::zend_type_core::value_is_nonzero(zend_can_write_to_variable(expr_ast) as ::core::ffi::c_int);
     let mut expr_node: znode = _znode {
         op_type: 0,
@@ -21056,7 +21056,7 @@ unsafe fn zend_compile_yield(mut result: *mut znode, mut ast: *mut zend_ast) {
     }
     if crate::zend_type_core::ptr_is_present(value_ast.is_null()) {
         if crate::zend_type_core::value_is_nonzero(returns_by_ref as ::core::ffi::c_int)
-            && crate::zend_type_core::value_is_nonzero(zend_is_variable(value_ast) as ::core::ffi::c_int)
+            && crate::zend_type_core::value_is_nonzero(zend_is_variable(&mut *(value_ast)) as ::core::ffi::c_int)
         {
             zend_assert_not_short_circuited(value_ast);
             zend_compile_var(
@@ -21073,7 +21073,7 @@ unsafe fn zend_compile_yield(mut result: *mut znode, mut ast: *mut zend_ast) {
     opline = zend_emit_op(result, ZEND_YIELD as uint8_t, value_node_ptr, key_node_ptr);
     if crate::zend_type_core::ptr_is_present(value_ast.is_null())
         && crate::zend_type_core::value_is_nonzero(returns_by_ref as ::core::ffi::c_int)
-        && crate::zend_type_core::value_is_nonzero(zend_is_call(value_ast) as ::core::ffi::c_int)
+        && crate::zend_type_core::value_is_nonzero(zend_is_call(&mut *(value_ast)) as ::core::ffi::c_int)
     {
         (*opline).extended_value = ZEND_RETURNS_FUNCTION as uint32_t;
     }
@@ -21191,7 +21191,7 @@ unsafe fn zend_compile_isset_or_empty(mut result: *mut znode, mut ast: *mut zend
         },
     };
     let mut opline: *mut zend_op = ::core::ptr::null_mut::<zend_op>();
-    if !zend_is_variable(var_ast) {
+    if !zend_is_variable(&mut *(var_ast)) {
         if (*ast).kind as ::core::ffi::c_int == ZEND_AST_EMPTY as ::core::ffi::c_int {
             let mut not_ast: *mut zend_ast = zend_ast_create_ex_1(
                 ZEND_AST_UNARY_OP as ::core::ffi::c_int as zend_ast_kind,
@@ -21252,7 +21252,7 @@ unsafe fn zend_compile_isset_or_empty(mut result: *mut znode, mut ast: *mut zend
             })) as uint32_t;
         return;
     }
-    zend_short_circuiting_mark_inner(var_ast);
+    zend_short_circuiting_mark_inner(&mut *(var_ast));
     match (*var_ast).kind as ::core::ffi::c_int {
         256 => {
             if is_this_fetch(var_ast) {
@@ -22519,7 +22519,7 @@ unsafe fn zend_compile_stmt(mut ast: *mut zend_ast) {
     }
     compiler_globals.zend_lineno = (*ast).lineno as ::core::ffi::c_int;
     if crate::zend_type_core::flags_any_set(compiler_globals.compiler_options, ZEND_COMPILE_EXTENDED_STMT as uint32_t)
-        && !zend_is_unticked_stmt(ast)
+        && !zend_is_unticked_stmt(&mut *(ast))
     {
         zend_do_extended_stmt(::core::ptr::null_mut::<znode>());
     }
@@ -22634,7 +22634,7 @@ unsafe fn zend_compile_stmt(mut ast: *mut zend_ast) {
             zend_do_free(&raw mut result);
         }
     }
-    if crate::zend_type_core::value_is_nonzero(compiler_globals.file_context.declarables.ticks) && !zend_is_unticked_stmt(ast) {
+    if crate::zend_type_core::value_is_nonzero(compiler_globals.file_context.declarables.ticks) && !zend_is_unticked_stmt(&mut *(ast)) {
         zend_emit_tick();
     }
 }

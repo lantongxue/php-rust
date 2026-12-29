@@ -2127,7 +2127,7 @@ fn lxb_url_is_url_codepoint(mut cp: lxb_codepoint_t) -> bool {
         as ::core::ffi::c_int != 0xff as ::core::ffi::c_int;
 }
 #[inline]
-unsafe fn lxb_url_is_special(mut url: *const lxb_url_t) -> bool {
+fn lxb_url_is_special(url: &lxb_url_t) -> bool {
     return (*url).scheme.type_0 as ::core::ffi::c_uint
         != LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
@@ -2139,8 +2139,8 @@ unsafe fn lxb_url_scheme_by_type(
         .offset(type_0 as isize) as *const lxb_url_scheme_data_t;
 }
 #[inline]
-unsafe fn lxb_url_scheme_is_special(
-    mut scheme: *const lxb_url_scheme_data_t,
+fn lxb_url_scheme_is_special(
+    scheme: &lxb_url_scheme_data_t,
 ) -> bool {
     return (*scheme).type_0 as ::core::ffi::c_uint
         != LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uint;
@@ -2469,7 +2469,7 @@ unsafe fn lxb_url_host_eq(
     return false_0 != 0;
 }
 #[inline]
-unsafe fn lxb_url_port_set(mut url: *mut lxb_url_t, mut port: uint16_t) {
+fn lxb_url_port_set(url: &mut lxb_url_t, mut port: uint16_t) {
     (*url).port = port;
     (*url).has_port = true_0 != 0;
 }
@@ -2845,7 +2845,7 @@ unsafe fn lxb_url_parse_basic_h(
                         p = p.offset(1 as ::core::ffi::c_int as isize);
                         state = LXB_URL_STATE_RELATIVE_SLASH_STATE;
                         continue;
-                    } else if php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                    } else if php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
                         && *p as ::core::ffi::c_int == '\\' as i32
                     {
                         p = p.offset(1 as ::core::ffi::c_int as isize);
@@ -2899,7 +2899,7 @@ unsafe fn lxb_url_parse_basic_h(
                     return status;
                 }
                 if (*base_url).has_port {
-                    lxb_url_port_set(url, (*base_url).port);
+                    lxb_url_port_set(&mut *(url), (*base_url).port);
                 }
                 status = lxb_url_path_copy(base_url, url);
                 if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
@@ -2955,7 +2955,7 @@ unsafe fn lxb_url_parse_basic_h(
                 } else {
                     '\0' as i32
                 }) as lxb_char_t;
-                if php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                if php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
                     && (c as ::core::ffi::c_int == '/' as i32
                         || c as ::core::ffi::c_int == '\\' as i32)
                 {
@@ -3015,7 +3015,7 @@ unsafe fn lxb_url_parse_basic_h(
                         return status;
                     }
                     if (*base_url).has_port {
-                        lxb_url_port_set(url, (*base_url).port);
+                        lxb_url_port_set(&mut *(url), (*base_url).port);
                     }
                     state = LXB_URL_STATE_PATH_STATE;
                     continue;
@@ -3147,7 +3147,7 @@ unsafe fn lxb_url_parse_basic_h(
                             if !(c as ::core::ffi::c_int == '\\' as i32) {
                                 break;
                             }
-                            if lxb_url_is_special(url) {
+                            if lxb_url_is_special(&*(url)) {
                                 break;
                             }
                             p = p.offset(1 as ::core::ffi::c_int as isize);
@@ -3196,7 +3196,7 @@ unsafe fn lxb_url_parse_basic_h(
                     state = LXB_URL_STATE_FILE_HOST_STATE;
                     continue;
                 } else {
-                    opt = !lxb_url_is_special(url) as ::core::ffi::c_int
+                    opt = !lxb_url_is_special(&*(url)) as ::core::ffi::c_int
                         as lxb_url_host_opt_t;
                     while p < end {
                         c = *p;
@@ -3205,7 +3205,7 @@ unsafe fn lxb_url_parse_basic_h(
                                 break;
                             }
                             92 => {
-                                if lxb_url_is_special(url) {
+                                if lxb_url_is_special(&*(url)) {
                                     break;
                                 }
                             }
@@ -3287,7 +3287,7 @@ unsafe fn lxb_url_parse_basic_h(
                         }
                         p = p.offset(1);
                     }
-                    if begin == p && php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int) {
+                    if begin == p && php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int) {
                         current_block = 13579527806571410707;
                         break;
                     }
@@ -3341,7 +3341,7 @@ unsafe fn lxb_url_parse_basic_h(
                     } else if p >= end || c as ::core::ffi::c_int == '/' as i32
                         || c as ::core::ffi::c_int == '?' as i32
                         || c as ::core::ffi::c_int == '#' as i32
-                        || php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                        || php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
                             && c as ::core::ffi::c_int == '\\' as i32
                         || override_state as ::core::ffi::c_uint
                             != LXB_URL_STATE__UNDEF as ::core::ffi::c_int
@@ -3389,7 +3389,7 @@ unsafe fn lxb_url_parse_basic_h(
                                         as ::core::ffi::c_int as lxb_status_t;
                                 }
                             }
-                            if !lxb_url_is_special(url)
+                            if !lxb_url_is_special(&*(url))
                                 || !lxb_url_scheme_equal_port(
                                     (*url).scheme.type_0,
                                     port as uint16_t,
@@ -3654,7 +3654,7 @@ unsafe fn lxb_url_parse_basic_h(
             }
             16 => {
                 begin = p;
-                opt = !lxb_url_is_special(url) as ::core::ffi::c_int
+                opt = !lxb_url_is_special(&*(url)) as ::core::ffi::c_int
                     as lxb_url_host_opt_t;
                 loop {
                     if p < end {
@@ -3867,7 +3867,7 @@ unsafe fn lxb_url_parse_basic_h(
             17 => {
                 c = (if p < end { *p as ::core::ffi::c_int } else { '\0' as i32 })
                     as lxb_char_t;
-                if lxb_url_is_special(url) {
+                if lxb_url_is_special(&*(url)) {
                     if c as ::core::ffi::c_int == '\\' as i32 {
                         status = lxb_url_log_append(
                             parser,
@@ -4099,7 +4099,7 @@ unsafe fn lxb_url_parse_basic_h(
             20 => {
                 if encoding as ::core::ffi::c_uint
                     != LXB_ENCODING_UTF_8 as ::core::ffi::c_int as ::core::ffi::c_uint
-                    && (!lxb_url_is_special(url)
+                    && (!lxb_url_is_special(&*(url))
                         || (*schm).type_0 as ::core::ffi::c_uint
                             == LXB_URL_SCHEMEL_TYPE_WS as ::core::ffi::c_int
                                 as ::core::ffi::c_uint
@@ -4127,7 +4127,7 @@ unsafe fn lxb_url_parse_basic_h(
                                 as ::core::ffi::c_uint
                             && *p as ::core::ffi::c_int == '#' as i32
                     {
-                        if lxb_url_is_special(url) {
+                        if lxb_url_is_special(&*(url)) {
                             map_type = LXB_URL_MAP_SPECIAL_QUERY;
                         } else {
                             map_type = LXB_URL_MAP_QUERY;
@@ -4278,8 +4278,8 @@ unsafe fn lxb_url_parse_basic_h(
         if override_state as ::core::ffi::c_uint
             != LXB_URL_STATE__UNDEF as ::core::ffi::c_int as ::core::ffi::c_uint
         {
-            if lxb_url_is_special(url) as ::core::ffi::c_int
-                != lxb_url_scheme_is_special(schm) as ::core::ffi::c_int
+            if lxb_url_is_special(&*(url)) as ::core::ffi::c_int
+                != lxb_url_scheme_is_special(&*(schm)) as ::core::ffi::c_int
             {
                 if buf != orig_data {
                     (*parser).buffer = buf as *mut lxb_char_t;
@@ -4369,7 +4369,7 @@ unsafe fn lxb_url_parse_basic_h(
                 }
             }
             state = LXB_URL_STATE_FILE_STATE;
-        } else if lxb_url_scheme_is_special(schm) {
+        } else if lxb_url_scheme_is_special(&*(schm)) {
             if php_zend_type_core::ptr_is_present(base_url.is_null())
                 && lxb_url_scheme_is_equal(
                     &raw mut (*url).scheme,
@@ -4472,7 +4472,7 @@ unsafe fn lxb_url_path_fast_path(
                             as ::core::ffi::c_int == '/' as i32
                         || *p.offset(-(1 as ::core::ffi::c_int) as isize)
                             as ::core::ffi::c_int == '\\' as i32
-                            && php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int))
+                            && php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int))
                 {
                     (*url).path.length = count;
                     status = lxb_url_path_try_dot(
@@ -4500,7 +4500,7 @@ unsafe fn lxb_url_path_fast_path(
                     break;
                 }
                 if c as ::core::ffi::c_int == '\\' as i32
-                    && php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                    && php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
                 {
                     count = count.wrapping_add(1 as size_t);
                     status = lxb_url_log_append(
@@ -4531,7 +4531,7 @@ unsafe fn lxb_url_path_fast_path(
                             as ::core::ffi::c_int == '/' as i32
                         || *p.offset(-(1 as ::core::ffi::c_int) as isize)
                             as ::core::ffi::c_int == '\\' as i32
-                            && php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                            && php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
                     {
                         (*url).path.length = count;
                         status = lxb_url_path_try_dot(
@@ -4759,7 +4759,7 @@ pub unsafe extern "C" fn lxb_url_path_slow_path(
                 count = count.wrapping_add(1 as size_t);
                 last = sbuf;
             } else if c as ::core::ffi::c_int == '\\' as i32
-                && php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                && php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
             {
                 status = lxb_url_log_append(
                     parser,
@@ -5143,7 +5143,7 @@ unsafe fn lxb_url_path_try_dot(
         c = *p;
         if c as ::core::ffi::c_int == '/' as i32
             || c as ::core::ffi::c_int == '\\' as i32
-                && php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                && php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
             || (c as ::core::ffi::c_int == '?' as i32
                 || c as ::core::ffi::c_int == '#' as i32)
                 && php_zend_type_core::value_is_nonzero(bqs as ::core::ffi::c_int)
@@ -5237,7 +5237,7 @@ unsafe fn lxb_url_path_dot_count(
         c = *p;
         if c as ::core::ffi::c_int == '/' as i32
             || c as ::core::ffi::c_int == '\\' as i32
-                && php_zend_type_core::value_is_nonzero(lxb_url_is_special(url) as ::core::ffi::c_int)
+                && php_zend_type_core::value_is_nonzero(lxb_url_is_special(&*(url)) as ::core::ffi::c_int)
             || (c as ::core::ffi::c_int == '?' as i32
                 || c as ::core::ffi::c_int == '#' as i32)
                 && php_zend_type_core::value_is_nonzero(bqs as ::core::ffi::c_int)

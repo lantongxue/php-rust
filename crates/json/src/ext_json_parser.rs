@@ -1240,10 +1240,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
                     }) as yysymbol_kind_t;
                     if php_zend_type_core::value_is_zero(yyerrstatus) {
                         php_json_yynerrs += 1;
-                        php_json_yyerror(
-                            parser,
-                            b"syntax error\0" as *const u8 as *const ::core::ffi::c_char,
-                        );
+                        php_json_yyerror(&mut *(parser), &*(b"syntax error\0" as *const u8 as *const ::core::ffi::c_char));
                     }
                     if yyerrstatus == 3 as ::core::ffi::c_int {
                         if yychar <= PHP_JSON_YYEOF as ::core::ffi::c_int {
@@ -1631,10 +1628,7 @@ pub unsafe extern "C" fn php_json_yyparse(mut parser: *mut php_json_parser) -> :
             yyresult = 1 as ::core::ffi::c_int;
         }
         _ => {
-            php_json_yyerror(
-                parser,
-                b"memory exhausted\0" as *const u8 as *const ::core::ffi::c_char,
-            );
+            php_json_yyerror(&mut *(parser), &*(b"memory exhausted\0" as *const u8 as *const ::core::ffi::c_char));
             yyresult = 2 as ::core::ffi::c_int;
         }
     }
@@ -1812,9 +1806,9 @@ unsafe fn php_json_yylex(
     }
     return token;
 }
-unsafe fn php_json_yyerror(
-    mut parser: *mut php_json_parser,
-    mut msg: *const ::core::ffi::c_char,
+fn php_json_yyerror(
+    parser: &mut php_json_parser,
+    msg: &::core::ffi::c_char,
 ) {
     if php_zend_type_core::value_is_zero((*parser).scanner.errcode as u64) {
         (*parser).scanner.errcode = PHP_JSON_ERROR_SYNTAX;

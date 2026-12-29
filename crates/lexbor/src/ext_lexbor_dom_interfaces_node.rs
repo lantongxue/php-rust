@@ -616,7 +616,7 @@ unsafe fn lxb_dom_collection_append(
     return lexbor_array_push(&raw mut (*col).array, value);
 }
 #[inline]
-unsafe fn lxb_dom_node_tag_id(mut node: *mut lxb_dom_node_t) -> lxb_tag_id_t {
+fn lxb_dom_node_tag_id(node: &mut lxb_dom_node_t) -> lxb_tag_id_t {
     return (*node).local_name as lxb_tag_id_t;
 }
 #[inline]
@@ -2471,7 +2471,7 @@ pub unsafe extern "C" fn lxb_dom_node_adopt(
 pub unsafe extern "C" fn lxb_dom_node_tag_id_noi(
     mut node: *mut lxb_dom_node_t,
 ) -> lxb_tag_id_t {
-    return lxb_dom_node_tag_id(node);
+    return lxb_dom_node_tag_id(&mut *(node));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_next_noi(

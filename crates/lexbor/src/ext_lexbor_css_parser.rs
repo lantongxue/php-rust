@@ -374,8 +374,8 @@ unsafe extern "C" fn lxb_css_parser_is_running(
         == LXB_CSS_PARSER_RUN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 #[inline]
-unsafe fn lxb_css_parser_status_is_unexpected_data(
-    mut parser: *mut lxb_css_parser_t,
+fn lxb_css_parser_status_is_unexpected_data(
+    parser: &mut lxb_css_parser_t,
 ) -> bool {
     return (*parser).status
         == LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int as lxb_status_t;
@@ -481,7 +481,7 @@ unsafe extern "C" fn lxb_css_parser_states_set_back(
     return true_0 != 0;
 }
 #[inline]
-unsafe fn lxb_css_parser_states_clean(mut parser: *mut lxb_css_parser_t) {
+fn lxb_css_parser_states_clean(parser: &mut lxb_css_parser_t) {
     (*parser).states = (*parser).states_begin;
 }
 #[inline]
@@ -957,7 +957,7 @@ pub unsafe extern "C" fn lxb_css_parser_is_running_noi(
 pub unsafe extern "C" fn lxb_css_parser_status_is_unexpected_data_noi(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
-    return lxb_css_parser_status_is_unexpected_data(parser);
+    return lxb_css_parser_status_is_unexpected_data(&mut *(parser));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_parser_failed_set_noi(
@@ -1046,7 +1046,7 @@ pub unsafe extern "C" fn lxb_css_parser_states_set_back_noi(
 pub unsafe extern "C" fn lxb_css_parser_states_clean_noi(
     mut parser: *mut lxb_css_parser_t,
 ) {
-    lxb_css_parser_states_clean(parser);
+    lxb_css_parser_states_clean(&mut *(parser));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_parser_states_current_noi(

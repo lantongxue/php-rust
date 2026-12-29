@@ -1614,7 +1614,7 @@ extern "C" fn dom_lexbor_libxml2_bridge_status_code_to_string(
         _ => return b"unknown error\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-unsafe fn dom_reset_line_column_cache(mut cache: *mut dom_line_column_cache) {
+fn dom_reset_line_column_cache(cache: &mut dom_line_column_cache) {
     (*cache).last_line = 1 as size_t;
     (*cache).last_column = 1 as size_t;
     (*cache).last_offset = 0 as size_t;
@@ -2456,7 +2456,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromString(
     application_data.current_total_offset = 0 as size_t;
     application_data.html_no_implied = options
         & HTML_PARSE_NOIMPLIED as ::core::ffi::c_int as zend_long != 0;
-    dom_reset_line_column_cache(&raw mut application_data.cache_tokenizer);
+    dom_reset_line_column_cache(&mut application_data.cache_tokenizer);
     let mut ctx: lexbor_libxml2_bridge_parse_context = lexbor_libxml2_bridge_parse_context {
         tokenizer_error_reporter: None,
         tree_error_reporter: None,
@@ -2747,7 +2747,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromFile(
     application_data.current_total_offset = 0 as size_t;
     application_data.html_no_implied = options
         & HTML_PARSE_NOIMPLIED as ::core::ffi::c_int as zend_long != 0;
-    dom_reset_line_column_cache(&raw mut application_data.cache_tokenizer);
+    dom_reset_line_column_cache(&mut application_data.cache_tokenizer);
     let mut ctx: lexbor_libxml2_bridge_parse_context = lexbor_libxml2_bridge_parse_context {
         tokenizer_error_reporter: None,
         tree_error_reporter: None,

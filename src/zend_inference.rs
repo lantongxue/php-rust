@@ -3800,12 +3800,12 @@ extern "C" fn maxAND(
     }
     return b & d;
 }
-unsafe fn zend_ssa_range_or(
+fn zend_ssa_range_or(
     mut a: zend_long,
     mut b: zend_long,
     mut c: zend_long,
     mut d: zend_long,
-    mut tmp: *mut zend_ssa_range,
+    tmp: &mut zend_ssa_range,
 ) {
     let mut x: ::core::ffi::c_int = (if crate::zend_type_core::value_is_negative(a) {
         8 as ::core::ffi::c_int
@@ -3923,12 +3923,12 @@ unsafe fn zend_ssa_range_or(
         _ => {}
     };
 }
-unsafe fn zend_ssa_range_and(
+fn zend_ssa_range_and(
     mut a: zend_long,
     mut b: zend_long,
     mut c: zend_long,
     mut d: zend_long,
-    mut tmp: *mut zend_ssa_range,
+    tmp: &mut zend_ssa_range,
 ) {
     let mut x: ::core::ffi::c_int = (if crate::zend_type_core::value_is_negative(a) {
         8 as ::core::ffi::c_int
@@ -5014,7 +5014,7 @@ unsafe fn zend_inference_calc_binary_op_range(
                             op2_min = _ssa_op2_min_range(op_array, ssa, opline, ssa_op);
                             op1_max = _ssa_op1_max_range(op_array, ssa, opline, ssa_op);
                             op2_max = _ssa_op2_max_range(op_array, ssa, opline, ssa_op);
-                            zend_ssa_range_or(op1_min, op1_max, op2_min, op2_max, tmp);
+                            zend_ssa_range_or(op1_min, op1_max, op2_min, op2_max, &mut *(tmp));
                         }
                         _ => {
                             (*tmp).min = ZEND_LONG_MIN as zend_long;
@@ -5059,7 +5059,7 @@ unsafe fn zend_inference_calc_binary_op_range(
                             op2_min = _ssa_op2_min_range(op_array, ssa, opline, ssa_op);
                             op1_max = _ssa_op1_max_range(op_array, ssa, opline, ssa_op);
                             op2_max = _ssa_op2_max_range(op_array, ssa, opline, ssa_op);
-                            zend_ssa_range_and(op1_min, op1_max, op2_min, op2_max, tmp);
+                            zend_ssa_range_and(op1_min, op1_max, op2_min, op2_max, &mut *(tmp));
                         }
                         _ => {
                             (*tmp).min = ZEND_LONG_MIN as zend_long;
@@ -7002,9 +7002,9 @@ unsafe fn zend_inference_init_range(
     (*(*ssa).var_info.offset(var as isize)).range.max = max;
     (*(*ssa).var_info.offset(var as isize)).range.overflow = overflow;
 }
-unsafe fn zend_inference_widening_meet(
-    mut var_info: *mut zend_ssa_var_info,
-    mut r: *mut zend_ssa_range,
+fn zend_inference_widening_meet(
+    var_info: &mut zend_ssa_var_info,
+    r: &mut zend_ssa_range,
 ) -> bool {
     let mut current_block_17: u64;
     if !(*var_info).has_range() {
@@ -7101,10 +7101,7 @@ unsafe fn zend_ssa_range_widening(
     match current_block_4 {
         792017965103506125 => {
             let mut current_block_2: u64;
-            if zend_inference_widening_meet(
-                (*ssa).var_info.offset(var as isize) as *mut zend_ssa_var_info,
-                &raw mut tmp,
-            ) {
+            if zend_inference_widening_meet(&mut *((*ssa).var_info.offset(var as isize) as *mut zend_ssa_var_info), &mut tmp) {
                 current_block_2 = 10771263883588581193;
             } else {
                 current_block_2 = 12517898123489920830;
@@ -7118,9 +7115,9 @@ unsafe fn zend_ssa_range_widening(
     }
     return false;
 }
-unsafe fn zend_inference_narrowing_meet(
-    mut var_info: *mut zend_ssa_var_info,
-    mut r: *mut zend_ssa_range,
+fn zend_inference_narrowing_meet(
+    var_info: &mut zend_ssa_var_info,
+    r: &mut zend_ssa_range,
 ) -> bool {
     let mut current_block_17: u64;
     if !(*var_info).has_range() {
@@ -7233,10 +7230,7 @@ unsafe fn zend_ssa_range_narrowing(
     match current_block_4 {
         792017965103506125 => {
             let mut current_block_2: u64;
-            if zend_inference_narrowing_meet(
-                (*ssa).var_info.offset(var as isize) as *mut zend_ssa_var_info,
-                &raw mut tmp,
-            ) {
+            if zend_inference_narrowing_meet(&mut *((*ssa).var_info.offset(var as isize) as *mut zend_ssa_var_info), &mut tmp) {
                 current_block_2 = 10771263883588581193;
             } else {
                 current_block_2 = 12517898123489920830;
@@ -7541,11 +7535,8 @@ unsafe fn zend_infer_ranges_warmup(
                                     match current_block_102 {
                                         14576567515993809846 => {
                                             let mut current_block_100: u64;
-                                            if zend_inference_narrowing_meet(
-                                                (*ssa).var_info.offset(j as isize)
-                                                    as *mut zend_ssa_var_info,
-                                                &raw mut tmp,
-                                            ) {
+                                            if zend_inference_narrowing_meet(&mut *((*ssa).var_info.offset(j as isize)
+                                                    as *mut zend_ssa_var_info), &mut tmp) {
                                                 current_block_100 = 5634871135123216486;
                                             } else {
                                                 current_block_100 = 1658462350791934405;
@@ -40441,7 +40432,7 @@ unsafe fn zend_infer_types_ex(
     }
     return SUCCESS;
 }
-unsafe fn is_narrowable_instr(mut opline: *mut zend_op) -> bool {
+fn is_narrowable_instr(opline: &mut zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ADD
         || (*opline).opcode as ::core::ffi::c_int == ZEND_SUB
         || (*opline).opcode as ::core::ffi::c_int == ZEND_MUL
@@ -40509,7 +40500,7 @@ unsafe fn can_convert_to_double(
         match current_block_130 {
             10886091980245723256 => {
                 let mut current_block_6: u64;
-                if !is_narrowable_instr(opline) {
+                if !is_narrowable_instr(&mut *(opline)) {
                     current_block_6 = 17216689946888361452;
                 } else {
                     current_block_6 = 1394248824506584008;

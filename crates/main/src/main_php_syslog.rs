@@ -265,7 +265,7 @@ pub unsafe extern "C" fn php_syslog_str(
                 sbuf.len as ::core::ffi::c_int,
                 sbuf.c,
             );
-            smart_string_reset(&raw mut sbuf);
+            smart_string_reset(&mut sbuf);
         } else if (c as ::core::ffi::c_int) < 0x20 as ::core::ffi::c_int
             && core_globals.syslog_filter == PHP_SYSLOG_FILTER_ALL as zend_long
         {
@@ -366,7 +366,7 @@ pub(crate) unsafe extern "C" fn smart_string_appendc_ex(
 use php_zend_helpers::smart_string_appendl_ex;
 
 #[inline(always)]
-unsafe fn smart_string_reset(mut str: *mut smart_string) {
+fn smart_string_reset(str: &mut smart_string) {
     (*str).len = 0 as size_t;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

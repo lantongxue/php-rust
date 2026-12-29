@@ -1250,8 +1250,8 @@ unsafe fn redis_cmd_set_ctx(
     redis_cmd_set_ctx_ex(cmd, ptr, None);
 }
 #[inline(always)]
-unsafe fn redis_cmd_set_ctx_mode(
-    mut cmd: *mut RedisCmd,
+fn redis_cmd_set_ctx_mode(
+    cmd: &mut RedisCmd,
     mut mode: RedisCtxMode,
 ) {
     (*cmd).ctx.c2rust_unnamed.mode = mode;
@@ -3999,8 +3999,8 @@ unsafe fn redis_get_zcmd_flags(
     }
     unreachable!();
 }
-unsafe fn validate_zlex_arg(
-    mut str: *const ::core::ffi::c_char,
+fn validate_zlex_arg(
+    str: &::core::ffi::c_char,
     mut len: size_t,
 ) -> ::core::ffi::c_int {
     return (len > 1 as size_t
@@ -4014,10 +4014,7 @@ unsafe fn validate_zlex_arg(
 unsafe fn validate_zlex_arg_zstr(
     mut z: *const zend_string,
 ) -> ::core::ffi::c_int {
-    return validate_zlex_arg(
-        &raw const (*z).val as *const ::core::ffi::c_char,
-        (*z).len,
-    );
+    return validate_zlex_arg(&*(&raw const (*z).val as *const ::core::ffi::c_char), (*z).len);
 }
 unsafe fn validate_zlex_arg_zval(mut z: *const zval) -> ::core::ffi::c_int {
     return (zval_get_type(z) as ::core::ffi::c_int == IS_STRING
@@ -4397,14 +4394,11 @@ pub unsafe extern "C" fn redis_zrange_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    redis_cmd_set_ctx_mode(
-        cmd,
-        (if php_zend_type_core::value_is_nonzero(opt.withscores as ::core::ffi::c_int) {
+    redis_cmd_set_ctx_mode(&mut *(cmd), (if php_zend_type_core::value_is_nonzero(opt.withscores as ::core::ffi::c_int) {
             REDIS_CTX_WITHSCORES as ::core::ffi::c_int
         } else {
             REDIS_CTX_DEFAULT as ::core::ffi::c_int
-        }) as RedisCtxMode,
-    );
+        }) as RedisCtxMode);
     return cmd;
 }
 unsafe fn redis_build_config_get_cmd(
@@ -4807,7 +4801,7 @@ pub unsafe extern "C" fn redis_config_cmd(
         return ::core::ptr::null_mut::<RedisCmd>();
     }
     if php_zend_type_core::ptr_is_present(cmd.is_null()) {
-        redis_cmd_set_ctx_mode(cmd, mode);
+        redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     }
     return cmd;
 }
@@ -5226,7 +5220,7 @@ pub unsafe extern "C" fn redis_function_cmd(
         zend_string_release(arg as *mut zend_string);
         i += 1;
     }
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -5659,7 +5653,7 @@ pub unsafe extern "C" fn redis_zrandmember_cmd(
         );
         mode = REDIS_CTX_WITHSCORES;
     }
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -5841,7 +5835,7 @@ pub unsafe extern "C" fn redis_zdiff_cmd(
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_WITHSCORES);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_WITHSCORES);
     }
     return cmd;
 }
@@ -6493,7 +6487,7 @@ pub unsafe extern "C" fn redis_zinterunion_cmd(
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_WITHSCORES);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_WITHSCORES);
     }
     return cmd;
 }
@@ -7211,7 +7205,7 @@ pub unsafe extern "C" fn redis_pubsub_cmd(
             _count = _count.wrapping_sub(1);
         }
     }
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -9216,14 +9210,11 @@ pub unsafe extern "C" fn redis_mpop_cmd(
         );
         redis_cmd_cat_long(cmd, count);
     }
-    redis_cmd_set_ctx_mode(
-        cmd,
-        (if php_zend_type_core::value_is_nonzero(is_zmpop) {
+    redis_cmd_set_ctx_mode(&mut *(cmd), (if php_zend_type_core::value_is_nonzero(is_zmpop) {
             REDIS_CTX_WITHSCORES as ::core::ffi::c_int
         } else {
             REDIS_CTX_DEFAULT as ::core::ffi::c_int
-        }) as RedisCtxMode,
-    );
+        }) as RedisCtxMode);
     return cmd;
 }
 #[no_mangle]
@@ -9441,7 +9432,7 @@ pub unsafe extern "C" fn redis_pop_cmd(
     redis_cmd_cat_key_zstr(cmd, key);
     if php_zend_type_core::value_is_positive(count) {
         redis_cmd_cat_long(cmd, count);
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_COUNT);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_COUNT);
     }
     return cmd;
 }
@@ -9766,7 +9757,7 @@ pub unsafe extern "C" fn redis_acl_cmd(
         zend_string_release(zstr as *mut zend_string);
         i += 1;
     }
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -10761,7 +10752,7 @@ pub unsafe extern "C" fn redis_set_cmd(
             (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_STRING);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_STRING);
     }
     redis_cmd_cat_expiry(cmd, &raw mut opt.expiry);
     return cmd;
@@ -12024,7 +12015,7 @@ pub unsafe extern "C" fn redis_increx_cmd(
         );
     }
     if opts.byfloat {
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_INCR);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_INCR);
     }
     return cmd;
 }
@@ -17889,7 +17880,7 @@ pub unsafe extern "C" fn redis_lpos_cmd(
                 .wrapping_sub(1 as size_t),
         );
         redis_cmd_cat_long(cmd, count);
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_COUNT);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_COUNT);
     }
     if php_zend_type_core::value_is_nonnegative(maxlen) {
         redis_cmd_cat_str(
@@ -18941,7 +18932,7 @@ pub unsafe extern "C" fn redis_hrandfield_cmd(
         );
         mode = REDIS_CTX_WITHVALUES;
     }
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -19155,7 +19146,7 @@ pub unsafe extern "C" fn redis_randmember_cmd(
         redis_cmd_cat_long(cmd, count);
     }
     if argc == 2 as uint32_t {
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_COUNT);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_COUNT);
     }
     return cmd;
 }
@@ -20074,7 +20065,7 @@ pub unsafe extern "C" fn redis_zadd_cmd(
         pos += 2 as ::core::ffi::c_int;
     }
     if incr {
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_INCR);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_INCR);
     }
     return cmd;
 }
@@ -20240,7 +20231,7 @@ pub unsafe extern "C" fn redis_object_cmd(
     );
     redis_cmd_cat_zstr(cmd, subcmd);
     redis_cmd_cat_key_zstr(cmd, key);
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -24200,7 +24191,7 @@ pub unsafe extern "C" fn redis_himport_cmd(
         || hop as ::core::ffi::c_uint
             == HIMPORT_OP_DISCARDALL as ::core::ffi::c_int as ::core::ffi::c_uint
     {
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_LONG);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_LONG);
     }
     return cmd;
 }
@@ -26524,7 +26515,7 @@ pub unsafe extern "C" fn redis_client_cmd(
     if php_zend_type_core::ptr_is_absent(cmd.is_null()) {
         return ::core::ptr::null_mut::<RedisCmd>();
     }
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -26730,7 +26721,7 @@ pub unsafe extern "C" fn redis_command_cmd(
         i += 1;
     }
     redis_cmd_randslot(cmd);
-    redis_cmd_set_ctx_mode(cmd, mode);
+    redis_cmd_set_ctx_mode(&mut *(cmd), mode);
     return cmd;
 }
 #[no_mangle]
@@ -29698,7 +29689,7 @@ pub unsafe extern "C" fn redis_xautoclaim_cmd(
                 .wrapping_sub(1 as size_t),
         );
     }
-    redis_cmd_set_ctx_mode(cmd, REDIS_CTX_XAUTOCLAIM);
+    redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_XAUTOCLAIM);
     return cmd;
 }
 #[no_mangle]
@@ -30364,7 +30355,7 @@ pub unsafe extern "C" fn redis_xgroup_cmd(
     );
     redis_cmd_cat_zstr(cmd, op);
     if nargs == 0 as ::core::ffi::c_int {
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_VARIANT_STRINGS);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_VARIANT_STRINGS);
     }
     let fresh2 = nargs;
     nargs = nargs - 1;
@@ -30615,7 +30606,7 @@ pub unsafe extern "C" fn redis_xinfo_cmd(
                 .wrapping_sub(1 as size_t),
         ) == 0
     {
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_VARIANT_STRINGS);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_VARIANT_STRINGS);
     }
     if php_zend_type_core::ptr_is_present(key.is_null()) {
         redis_cmd_cat_key_zstr(cmd, key);
@@ -32543,7 +32534,7 @@ pub unsafe extern "C" fn redis_vsim_cmd(
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_WITHSCORES);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_WITHSCORES);
     }
     if php_zend_type_core::value_is_positive(opts.count) {
         redis_cmd_cat_str(
@@ -32907,7 +32898,7 @@ pub unsafe extern "C" fn redis_vlinks_cmd(
             (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
         );
-        redis_cmd_set_ctx_mode(cmd, REDIS_CTX_WITHSCORES);
+        redis_cmd_set_ctx_mode(&mut *(cmd), REDIS_CTX_WITHSCORES);
     }
     return cmd;
 }
@@ -33056,14 +33047,11 @@ pub unsafe extern "C" fn redis_vgetattr_cmd(
     );
     redis_cmd_cat_key_zstr(cmd, key);
     redis_cmd_cat_zval(cmd, member);
-    redis_cmd_set_ctx_mode(
-        cmd,
-        (if php_zend_type_core::value_is_nonzero(raw as ::core::ffi::c_int) {
+    redis_cmd_set_ctx_mode(&mut *(cmd), (if php_zend_type_core::value_is_nonzero(raw as ::core::ffi::c_int) {
             REDIS_CTX_DEFAULT as ::core::ffi::c_int
         } else {
             REDIS_CTX_DECODE_JSON as ::core::ffi::c_int
-        }) as RedisCtxMode,
-    );
+        }) as RedisCtxMode);
     return cmd;
 }
 #[no_mangle]

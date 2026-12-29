@@ -980,9 +980,9 @@ pub unsafe extern "C" fn cdf_zero_stream(
     (*scn).sst_tab = NULL;
     return -(1 as ::core::ffi::c_int);
 }
-unsafe fn cdf_check_stream(
-    mut sst: *const cdf_stream_t,
-    mut h: *const cdf_header_t,
+fn cdf_check_stream(
+    sst: &cdf_stream_t,
+    h: &cdf_header_t,
 ) -> size_t {
     return (*sst).sst_ss;
 }
@@ -998,7 +998,7 @@ unsafe fn cdf_check_stream_offset(
     let mut e: *const ::core::ffi::c_char = (p as uintptr_t
         as *const ::core::ffi::c_char)
         .offset(tail as isize);
-    let mut ss: size_t = cdf_check_stream(sst, h);
+    let mut ss: size_t = cdf_check_stream(&*(sst), &*(h));
     &raw mut line;
     if e >= b
         && e.offset_from(b) as ::core::ffi::c_long as size_t
@@ -2814,7 +2814,7 @@ pub unsafe extern "C" fn cdf_unpack_catalog(
     mut sst: *const cdf_stream_t,
     mut cat: *mut *mut cdf_catalog_t,
 ) -> ::core::ffi::c_int {
-    let mut ss: size_t = cdf_check_stream(sst, h);
+    let mut ss: size_t = cdf_check_stream(&*(sst), &*(h));
     let mut b: *const ::core::ffi::c_char = (*sst).sst_tab as *const ::core::ffi::c_char;
     let mut nb: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
     let mut eb: *const ::core::ffi::c_char = b

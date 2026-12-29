@@ -490,7 +490,7 @@ unsafe fn smart_string_append_unsigned_ex(
     );
 }
 #[inline(always)]
-unsafe fn smart_string_reset(mut str: *mut smart_string) {
+fn smart_string_reset(str: &mut smart_string) {
     (*str).len = 0 as size_t;
 }
 #[inline(always)]
@@ -732,7 +732,7 @@ pub unsafe extern "C" fn redis_cmd_reset(
     mut kwlen: size_t,
 ) {
     redis_cmd_free_ctx(cmd);
-    smart_string_reset(&raw mut (*cmd).s);
+    smart_string_reset(&mut (*cmd).s);
     (*cmd).argc = 0 as uint32_t;
     (*cmd).head = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*cmd).slot = -(1 as ::core::ffi::c_int) as ::core::ffi::c_short;

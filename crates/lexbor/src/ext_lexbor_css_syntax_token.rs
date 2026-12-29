@@ -394,8 +394,8 @@ unsafe fn lxb_css_syntax_token_destroy(
         as *mut lxb_css_syntax_token_t;
 }
 #[inline]
-unsafe fn lxb_css_syntax_token_type_name(
-    mut token: *const lxb_css_syntax_token_t,
+fn lxb_css_syntax_token_type_name(
+    token: &lxb_css_syntax_token_t,
 ) -> *const lxb_char_t {
     return lxb_css_syntax_token_type_name_by_id((*token).type_0);
 }
@@ -2195,7 +2195,7 @@ pub unsafe extern "C" fn lxb_css_syntax_token_destroy_noi(
 pub unsafe extern "C" fn lxb_css_syntax_token_type_name_noi(
     mut token: *mut lxb_css_syntax_token_t,
 ) -> *const lxb_char_t {
-    return lxb_css_syntax_token_type_name(token);
+    return lxb_css_syntax_token_type_name(&*(token));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_syntax_token_type_noi(

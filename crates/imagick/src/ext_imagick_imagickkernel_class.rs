@@ -870,10 +870,10 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromMatrix(
         RelinquishAlignedMemory(values as *mut ::core::ffi::c_void);
     }
 }
-unsafe fn imagick_fiddle_with_geometry_info(
+fn imagick_fiddle_with_geometry_info(
     mut type_0: ssize_t,
     mut flags: GeometryFlags,
-    mut geometry_info: *mut GeometryInfo,
+    geometry_info: &mut GeometryInfo,
 ) {
     match type_0 {
         1 => {
@@ -984,11 +984,7 @@ pub unsafe extern "C" fn zim_ImagickKernel_fromBuiltin(
         return;
     }
     flags = ParseGeometry(string, &raw mut geometry_info) as GeometryFlags;
-    imagick_fiddle_with_geometry_info(
-        kernel_type as ssize_t,
-        flags,
-        &raw mut geometry_info,
-    );
+    imagick_fiddle_with_geometry_info(kernel_type as ssize_t, flags, &mut geometry_info);
     kernel_info = AcquireKernelBuiltIn(
         kernel_type as KernelInfoType,
         &raw mut geometry_info,

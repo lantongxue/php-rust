@@ -173,7 +173,7 @@ unsafe fn retval_str(return_value: *mut zval, s: *mut zend_string) {
     (*return_value).value.str_0 = s;
     (*return_value).u1 = IS_STRING_EX;
 }
-unsafe fn retval_bool(return_value: *mut zval, b: bool) {
+fn retval_bool(return_value: &mut zval, b: bool) {
     (*return_value).u1 = if b { IS_TRUE } else { IS_FALSE };
 }
 
@@ -240,7 +240,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
         if php_zend_type_core::ptr_is_present(uinput.is_null()) {
             _efree(uinput as *mut ::core::ffi::c_void);
         }
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
 
@@ -272,7 +272,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
         );
         _efree(uret_buf as *mut ::core::ffi::c_void);
         _efree(uinput as *mut ::core::ffi::c_void);
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
 
@@ -300,7 +300,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
             );
             _efree(uret_buf as *mut ::core::ffi::c_void);
             _efree(uinput as *mut ::core::ffi::c_void);
-            retval_bool(return_value, false);
+            retval_bool(&mut *(return_value), false);
             return;
         }
     }
@@ -316,7 +316,7 @@ pub unsafe extern "C" fn zif_normalizer_normalize(
             b"error converting normalized text UTF-8\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
     retval_str(return_value, u8str);
@@ -382,7 +382,7 @@ pub unsafe extern "C" fn zif_normalizer_is_normalized(
         if php_zend_type_core::ptr_is_present(uinput.is_null()) {
             _efree(uinput as *mut ::core::ffi::c_void);
         }
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
 
@@ -394,10 +394,10 @@ pub unsafe extern "C" fn zif_normalizer_is_normalized(
             b"Error testing if string is the given normalization form.\0".as_ptr()
                 as *const ::core::ffi::c_char,
         );
-        retval_bool(return_value, false);
+        retval_bool(&mut *(return_value), false);
         return;
     }
-    retval_bool(return_value, uret);
+    retval_bool(&mut *(return_value), uret);
 }
 
 // ICU U8_NEXT (unicode/utf8.h): decode one code point at *offset,

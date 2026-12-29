@@ -815,7 +815,7 @@ pub unsafe extern "C" fn php_network_getaddresses(
     return n;
 }
 #[inline]
-unsafe fn sub_times(mut a: timeval, mut b: timeval, mut result: *mut timeval) {
+fn sub_times(mut a: timeval, mut b: timeval, result: &mut timeval) {
     (*result).tv_usec = a.tv_usec - b.tv_usec;
     if (*result).tv_usec < 0 as ::core::ffi::c_long {
         a.tv_sec -= 1;
@@ -947,7 +947,7 @@ pub unsafe extern "C" fn php_network_connect_socket(
                         error = PHP_TIMEOUT_ERROR_VALUE;
                         break;
                     } else {
-                        sub_times(limit_time, time_now, &raw mut working_timeout);
+                        sub_times(limit_time, time_now, &mut working_timeout);
                     }
                 } else {
                     ret = -(1 as ::core::ffi::c_int);
@@ -1736,7 +1736,7 @@ pub unsafe extern "C" fn php_network_connect_socket_to_host(
                         {
                             fatal = 1 as ::core::ffi::c_int;
                         } else {
-                            sub_times(limit_time, time_now, &raw mut working_timeout);
+                            sub_times(limit_time, time_now, &mut working_timeout);
                         }
                     }
                     close(sock as ::core::ffi::c_int);

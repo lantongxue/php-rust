@@ -1172,7 +1172,7 @@ unsafe fn may_break_varargs(
     return false;
 }
 #[inline]
-unsafe fn may_throw_dce_exception(mut opline: *const zend_op) -> bool {
+fn may_throw_dce_exception(opline: &zend_op) -> bool {
     return (*opline).opcode as ::core::ffi::c_int == ZEND_ADD_ARRAY_ELEMENT
         && (*opline).op2_type as ::core::ffi::c_int == IS_UNUSED;
 }
@@ -1306,9 +1306,7 @@ pub unsafe extern "C" fn dce_optimize_op_array(
                         ssa,
                     ) as ::core::ffi::c_int
                         != 0
-                        && !may_throw_dce_exception(
-                            (*op_array).opcodes.offset(i as isize) as *mut zend_op
-                        )
+                        && !may_throw_dce_exception(&*((*op_array).opcodes.offset(i as isize) as *mut zend_op))
                     || crate::zend_type_core::value_is_nonzero(has_varargs as ::core::ffi::c_int)
                         && may_break_varargs(
                             op_array,

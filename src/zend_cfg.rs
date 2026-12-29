@@ -819,7 +819,7 @@ unsafe fn zend_mark_reachable(
         &raw mut work,
         b.offset_from((*cfg).blocks) as ::core::ffi::c_long as ::core::ffi::c_int,
     );
-    while zend_worklist_len(&raw mut work) != 0 {
+    while zend_worklist_len(&work) != 0 {
         let mut i: ::core::ffi::c_int = 0;
         b = (*cfg)
             .blocks
@@ -2918,7 +2918,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
     );
     zend_worklist_push(&raw mut work, 0 as ::core::ffi::c_int);
     time = 0 as ::core::ffi::c_int;
-    while zend_worklist_len(&raw mut work) != 0 {
+    while zend_worklist_len(&work) != 0 {
         '_next: loop {
             i = zend_worklist_peek(&raw mut work);
             if *entry_times.offset(i as isize) == -(1 as ::core::ffi::c_int) {
@@ -2984,7 +2984,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
                     if dominates(blocks, i, pred) {
                         (*blocks.offset(i as isize)).flags |= ZEND_BB_LOOP_HEADER as uint32_t;
                         flag &= !ZEND_FUNC_NO_LOOPS;
-                        if zend_worklist_len(&raw mut work) == 0 {
+                        if zend_worklist_len(&work) == 0 {
                             zend_bitset_clear(
                                 work.visited,
                                 zend_bitset_len((*cfg).blocks_count as uint32_t),
@@ -3001,7 +3001,7 @@ pub unsafe extern "C" fn zend_cfg_identify_loops(
                 }
                 j += 1;
             }
-            while zend_worklist_len(&raw mut work) != 0 {
+            while zend_worklist_len(&work) != 0 {
                 j = zend_worklist_pop(&raw mut work);
                 while (*blocks.offset(j as isize)).loop_header >= 0 as ::core::ffi::c_int {
                     j = (*blocks.offset(j as isize)).loop_header;
@@ -3091,7 +3091,7 @@ pub(crate) unsafe extern "C" fn zend_worklist_stack_pop(
     return *(*stack).buf.offset((*stack).len as isize);
 }
 #[inline]
-unsafe fn zend_worklist_len(mut worklist: *const zend_worklist) -> ::core::ffi::c_int {
+fn zend_worklist_len(worklist: &zend_worklist) -> ::core::ffi::c_int {
     return (*worklist).stack.len;
 }
 #[inline]

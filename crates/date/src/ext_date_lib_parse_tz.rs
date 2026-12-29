@@ -245,7 +245,7 @@ unsafe fn read_32bit_header(
     (*tz)._bit32.charcnt = timelib_conv_int_unsigned(buffer[5 as ::core::ffi::c_int as usize]);
     *tzf = (*tzf).offset(::core::mem::size_of::<[uint32_t; 6]>() as usize as isize);
 }
-unsafe fn detect_slim_file(mut tz: *mut timelib_tzinfo) -> ::core::ffi::c_int {
+fn detect_slim_file(tz: &mut timelib_tzinfo) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero((*tz)._bit32.ttisgmtcnt)
         && php_zend_type_core::value_is_zero((*tz)._bit32.ttisstdcnt)
         && php_zend_type_core::value_is_zero((*tz)._bit32.leapcnt)
@@ -2602,7 +2602,7 @@ pub unsafe extern "C" fn timelib_dump_tzinfo(mut tz: *mut timelib_tzinfo) {
     );
     printf(
         b"Slim File:         %s\n\0" as *const u8 as *const ::core::ffi::c_char,
-        if detect_slim_file(tz) != 0 {
+        if detect_slim_file(&mut *(tz)) != 0 {
             b"yes\0" as *const u8 as *const ::core::ffi::c_char
         } else {
             b"no\0" as *const u8 as *const ::core::ffi::c_char

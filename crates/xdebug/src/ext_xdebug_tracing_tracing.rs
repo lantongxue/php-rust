@@ -929,7 +929,7 @@ unsafe fn xdebug_find_referenced_opline(
     }
     return scan_opcode;
 }
-unsafe fn is_fetch_op(mut op: *const zend_op) -> ::core::ffi::c_int {
+fn is_fetch_op(op: &zend_op) -> ::core::ffi::c_int {
     return ((*op).opcode as ::core::ffi::c_int == ZEND_FETCH_DIM_W
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_DIM_RW
         || (*op).opcode as ::core::ffi::c_int == ZEND_FETCH_OBJ_W
@@ -1071,7 +1071,7 @@ unsafe fn xdebug_find_var_name(
             gohungfound = 1 as ::core::ffi::c_int;
         }
         opcode_ptr = prev_opcode;
-        while opcode_ptr >= lower_bound && is_fetch_op(opcode_ptr) != 0 {
+        while opcode_ptr >= lower_bound && is_fetch_op(&*(opcode_ptr)) != 0 {
             opcode_ptr = opcode_ptr.offset(-(1 as ::core::ffi::c_int as isize));
             gohungfound = 1 as ::core::ffi::c_int;
         }
@@ -1199,7 +1199,7 @@ unsafe fn xdebug_find_var_name(
             if (*opcode_ptr).op1_type as ::core::ffi::c_int == IS_CV {
                 cv_found = 1 as ::core::ffi::c_int;
             }
-            if !(cv_found == 0 && is_fetch_op(opcode_ptr) != 0) {
+            if !(cv_found == 0 && is_fetch_op(&*(opcode_ptr)) != 0) {
                 break;
             }
         }

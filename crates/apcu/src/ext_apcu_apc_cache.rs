@@ -671,15 +671,15 @@ unsafe fn apc_entry_key_equals(
             (*key).len,
         ) == 0 as ::core::ffi::c_int;
 }
-unsafe fn apc_cache_entry_hard_expired(
-    mut entry: *mut apc_cache_entry_t,
+fn apc_cache_entry_hard_expired(
+    entry: &mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
     return crate::apcu_core::hard_expired((*entry).ttl, (*entry).ctime as zend_long, t);
 }
-unsafe fn apc_cache_entry_soft_expired(
-    mut cache: *mut apc_cache_t,
-    mut entry: *mut apc_cache_entry_t,
+fn apc_cache_entry_soft_expired(
+    cache: &mut apc_cache_t,
+    entry: &mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
     return crate::apcu_core::soft_expired(
@@ -694,8 +694,8 @@ unsafe fn apc_cache_entry_expired(
     mut entry: *mut apc_cache_entry_t,
     mut t: time_t,
 ) -> zend_bool {
-    return php_zend_type_core::value_is_nonzero(apc_cache_entry_hard_expired(entry, t) as ::core::ffi::c_int)
-        || php_zend_type_core::value_is_nonzero(apc_cache_entry_soft_expired(cache, entry, t) as ::core::ffi::c_int);
+    return php_zend_type_core::value_is_nonzero(apc_cache_entry_hard_expired(&mut *(entry), t) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(apc_cache_entry_soft_expired(&mut *(cache), &mut *(entry), t) as ::core::ffi::c_int);
 }
 unsafe extern "C" fn apc_cache_wlocked_move_entry(
     mut cache: *mut apc_cache_t,
@@ -1008,7 +1008,7 @@ unsafe fn apc_cache_wlocked_insert(
             .wrapping_add(*entry_offset) as *mut apc_cache_entry_t;
         if apc_entry_key_equals(entry, key) {
             if php_zend_type_core::value_is_nonzero(exclusive as ::core::ffi::c_int)
-                && !apc_cache_entry_hard_expired(entry, t)
+                && !apc_cache_entry_hard_expired(&mut *(entry), t)
             {
                 return false;
             }
@@ -1082,7 +1082,7 @@ unsafe fn apc_cache_rlocked_find_nostat(
         let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
             .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
         if apc_entry_key_equals(entry, key) {
-            if apc_cache_entry_hard_expired(entry, t) {
+            if apc_cache_entry_hard_expired(&mut *(entry), t) {
                 break;
             }
             return entry;
@@ -1105,7 +1105,7 @@ unsafe fn apc_cache_rlocked_find(
         let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
             .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
         if apc_entry_key_equals(entry, key) {
-            if apc_cache_entry_hard_expired(entry, t) {
+            if apc_cache_entry_hard_expired(&mut *(entry), t) {
                 break;
             }
             let fresh6 = &raw mut (*(*cache).header).nhits;

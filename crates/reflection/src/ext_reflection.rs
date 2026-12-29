@@ -1680,7 +1680,7 @@ use php_zend_helpers::zend_object_is_lazy;
 use php_zend_helpers::zend_object_is_lazy_proxy;
 
 #[inline(always)]
-unsafe fn zend_lazy_object_initialized(mut obj: *const zend_object) -> bool {
+fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 pub const REFLECTION_ATTRIBUTE_IS_INSTANCEOF: ::core::ffi::c_int =
@@ -13183,7 +13183,7 @@ pub unsafe extern "C" fn reflection_class_new_lazy(
         return;
     }
     if is_reset {
-        if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(obj) as ::core::ffi::c_int) && !zend_lazy_object_initialized(obj)
+        if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(obj) as ::core::ffi::c_int) && !zend_lazy_object_initialized(&*(obj))
         {
             zend_throw_exception_ex(
                 reflection_exception_ptr,
@@ -13361,7 +13361,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_isUninitializedLazyObject(
         return;
     }
     (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
-        && !zend_lazy_object_initialized(object)
+        && !zend_lazy_object_initialized(&*(object))
     {
         IS_TRUE
     } else {
@@ -13458,11 +13458,11 @@ pub unsafe extern "C" fn zim_ReflectionClass_initializeLazyObject(
         return;
     }
     if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
-        && !zend_lazy_object_initialized(object)
+        && !zend_lazy_object_initialized(&*(object))
     {
         zend_lazy_object_init(object);
     }
-    if zend_lazy_object_initialized(object) {
+    if zend_lazy_object_initialized(&*(object)) {
         let mut __z_0: *mut zval = return_value;
         let mut __o: *mut zend_object = zend_lazy_object_get_instance(object);
         zend_gc_addref(&raw mut (*__o).gc);
@@ -13563,11 +13563,11 @@ pub unsafe extern "C" fn zim_ReflectionClass_markLazyObjectAsInitialized(
         return;
     }
     if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
-        && !zend_lazy_object_initialized(object)
+        && !zend_lazy_object_initialized(&*(object))
     {
         zend_lazy_object_mark_as_initialized(object);
     }
-    if zend_lazy_object_initialized(object) {
+    if zend_lazy_object_initialized(&*(object)) {
         let mut __z_0: *mut zval = return_value;
         let mut __o: *mut zend_object = zend_lazy_object_get_instance(object);
         zend_gc_addref(&raw mut (*__o).gc);
@@ -13668,7 +13668,7 @@ pub unsafe extern "C" fn zim_ReflectionClass_getLazyInitializer(
         return;
     }
     if !zend_object_is_lazy(object)
-        || php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(object) as ::core::ffi::c_int)
+        || php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         (*return_value).u1.type_info = IS_NULL as uint32_t;
         return;
@@ -16278,7 +16278,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
         return;
     }
     while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(object) as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(object) as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         object = zend_lazy_object_get_instance(object);
     }
@@ -16311,14 +16311,14 @@ pub unsafe extern "C" fn zim_ReflectionProperty_setRawValueWithoutLazyInitializa
         && php_zend_type_core::value_is_nonzero(prop_was_lazy as ::core::ffi::c_int)
         && zval_get_type(var_ptr) as ::core::ffi::c_int == IS_UNDEF
         && php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
-        && !zend_lazy_object_initialized(object)
+        && !zend_lazy_object_initialized(&*(object))
     {
         (*var_ptr).u2.extra |= IS_PROP_LAZY as uint32_t;
     }
     if php_zend_type_core::value_is_nonzero(prop_was_lazy as ::core::ffi::c_int)
         && php_zend_type_core::flags_are_clear((*var_ptr).u2.extra, IS_PROP_LAZY as uint32_t)
         && php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
-        && !zend_lazy_object_initialized(object)
+        && !zend_lazy_object_initialized(&*(object))
     {
         if zend_lazy_object_decr_lazy_props(object) {
             zend_lazy_object_realize(object);
@@ -16420,7 +16420,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
         return;
     }
     while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(object) as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(object) as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         object = zend_lazy_object_get_instance(object);
     }
@@ -16465,7 +16465,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_skipLazyInitialization(
     }
     (*dst).u2.extra = (*src).u2.extra;
     if php_zend_type_core::value_is_nonzero(zend_object_is_lazy(object) as ::core::ffi::c_int)
-        && !zend_lazy_object_initialized(object)
+        && !zend_lazy_object_initialized(&*(object))
     {
         if zend_lazy_object_decr_lazy_props(object) {
             zend_lazy_object_realize(object);
@@ -16567,7 +16567,7 @@ pub unsafe extern "C" fn zim_ReflectionProperty_isLazy(
         return;
     }
     while php_zend_type_core::value_is_nonzero(zend_object_is_lazy_proxy(object) as ::core::ffi::c_int)
-        && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(object) as ::core::ffi::c_int)
+        && php_zend_type_core::value_is_nonzero(zend_lazy_object_initialized(&*(object)) as ::core::ffi::c_int)
     {
         object = zend_lazy_object_get_instance(object);
     }

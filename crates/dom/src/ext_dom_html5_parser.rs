@@ -1042,8 +1042,8 @@ unsafe extern "C" fn lexbor_array_obj_get(
 }
 
 #[inline]
-unsafe fn lxb_html_tree_node_is(
-    mut node: *const lxb_dom_node_t,
+fn lxb_html_tree_node_is(
+    node: &lxb_dom_node_t,
     mut tag_id: lxb_tag_id_t,
 ) -> bool {
     return (*node).local_name == tag_id
@@ -1338,10 +1338,7 @@ unsafe fn lexbor_libxml2_bridge_convert(
                 let mut lxml_child_parent: xmlNodePtr = lxml_element;
                 let mut child_node: *mut lxb_dom_node_t = (*element).node.last_child;
                 let mut child_in_template: bool = in_template;
-                if lxb_html_tree_node_is(
-                    &raw mut (*element).node,
-                    LXB_TAG_TEMPLATE as ::core::ffi::c_int as lxb_tag_id_t,
-                ) {
+                if lxb_html_tree_node_is(&(*element).node, LXB_TAG_TEMPLATE as ::core::ffi::c_int as lxb_tag_id_t) {
                     child_in_template = true_0 != 0;
                     if create_default_ns {
                         lxml_child_parent = xmlNewDocFragment(lxml_doc);

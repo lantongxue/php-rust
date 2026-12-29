@@ -12608,10 +12608,10 @@ unsafe extern "C" fn mb_sjismac_to_wchar(
     *in_0 = p;
     return out.offset_from(buf) as ::core::ffi::c_long as size_t;
 }
-unsafe fn process_s_form(
+fn process_s_form(
     mut w: uint32_t,
     mut w2: uint32_t,
-    mut s: *mut ::core::ffi::c_uint,
+    s: &mut ::core::ffi::c_uint,
 ) -> bool {
     if w2 == 0xf87a as uint32_t {
         let mut i: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -12814,7 +12814,7 @@ unsafe extern "C" fn mb_wchar_to_sjismac(
                             in_0 = in_0.offset(1);
                             let mut w2: uint32_t = *fresh176;
                             len = len.wrapping_sub(1);
-                            if !process_s_form(w, w2, &raw mut s) {
+                            if !process_s_form(w, w2, &mut s) {
                                 in_0 = in_0.offset(-1);
                                 len = len.wrapping_add(1);
                                 let mut i_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

@@ -572,15 +572,15 @@ unsafe fn lxb_dom_element_class(
     return lxb_dom_attr_value((*element).attr_class, len);
 }
 #[inline]
-unsafe fn lxb_dom_element_is_custom(
-    mut element: *mut lxb_dom_element_t,
+fn lxb_dom_element_is_custom(
+    element: &mut lxb_dom_element_t,
 ) -> bool {
     return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0;
 }
 #[inline]
-unsafe fn lxb_dom_element_custom_is_defined(
-    mut element: *mut lxb_dom_element_t,
+fn lxb_dom_element_custom_is_defined(
+    element: &mut lxb_dom_element_t,
 ) -> bool {
     return (*element).custom_state as ::core::ffi::c_uint & LXB_DOM_ELEMENT_CUSTOM_STATE_CUSTOM as ::core::ffi::c_int
             as ::core::ffi::c_uint != 0
@@ -1388,13 +1388,13 @@ pub unsafe extern "C" fn lxb_dom_element_class_noi(
 pub unsafe extern "C" fn lxb_dom_element_is_custom_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
-    return lxb_dom_element_is_custom(element);
+    return lxb_dom_element_is_custom(&mut *(element));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_custom_is_defined_noi(
     mut element: *mut lxb_dom_element_t,
 ) -> bool {
-    return lxb_dom_element_custom_is_defined(element);
+    return lxb_dom_element_custom_is_defined(&mut *(element));
 }
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_element_first_attribute_noi(

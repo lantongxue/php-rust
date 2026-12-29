@@ -10932,7 +10932,7 @@ pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
         return ::core::ptr::null_mut::<HashTable>();
     };
 }
-unsafe fn zend_swap_operands(mut op: *mut zend_op) {
+fn zend_swap_operands(op: &mut zend_op) {
     let mut tmp: znode_op = _znode_op { constant: 0 };
     let mut tmp_type: uint8_t = 0;
     tmp = (*op).op1;
@@ -177426,7 +177426,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler(mut op: *mut zend_op) {
     let mut opcode: uint8_t = zend_user_opcodes[(*op).opcode as usize];
     if crate::zend_type_core::flags_any_set(*zend_spec_handlers.offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t) {
         if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-            zend_swap_operands(op);
+            zend_swap_operands(&mut *(op));
         }
     }
     (*op).handler = *zend_opcode_handlers.offset(zend_vm_get_opcode_handler_idx(
@@ -177458,7 +177458,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
                         | SPEC_RULE_COMMUTATIVE) as uint32_t;
                     if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int
                     {
-                        zend_swap_operands(op);
+                        zend_swap_operands(&mut *(op));
                     }
                 }
             } else if crate::zend_type_core::info_is_may_be_long(op1_info) && crate::zend_type_core::info_is_may_be_long(op2_info) {
@@ -177471,7 +177471,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
                         | SPEC_RULE_COMMUTATIVE) as uint32_t;
                     if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int
                     {
-                        zend_swap_operands(op);
+                        zend_swap_operands(&mut *(op));
                     }
                 }
             } else if crate::zend_type_core::info_is_may_be_double(op1_info) && crate::zend_type_core::info_is_may_be_double(op2_info)
@@ -177485,7 +177485,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
                         | SPEC_RULE_COMMUTATIVE) as uint32_t;
                     if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int
                     {
-                        zend_swap_operands(op);
+                        zend_swap_operands(&mut *(op));
                     }
                 }
             }
@@ -177517,7 +177517,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         ZEND_MUL => {
             if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-                zend_swap_operands(op);
+                zend_swap_operands(&mut *(op));
             }
             if crate::zend_type_core::info_is_may_be_long(res_info)
                 && crate::zend_type_core::info_is_may_be_long(op1_info)
@@ -177554,7 +177554,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         ZEND_IS_IDENTICAL => {
             if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-                zend_swap_operands(op);
+                zend_swap_operands(&mut *(op));
             }
             if crate::zend_type_core::info_is_may_be_long(op1_info) && crate::zend_type_core::info_is_may_be_long(op2_info) {
                 if !(crate::zend_type_core::op_is_const_i32((*op).op1_type as ::core::ffi::c_int)
@@ -177610,7 +177610,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         ZEND_IS_NOT_IDENTICAL => {
             if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-                zend_swap_operands(op);
+                zend_swap_operands(&mut *(op));
             }
             if crate::zend_type_core::info_is_may_be_long(op1_info) && crate::zend_type_core::info_is_may_be_long(op2_info) {
                 if !(crate::zend_type_core::op_is_const_i32((*op).op1_type as ::core::ffi::c_int)
@@ -177666,7 +177666,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         ZEND_IS_EQUAL => {
             if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-                zend_swap_operands(op);
+                zend_swap_operands(&mut *(op));
             }
             if crate::zend_type_core::info_is_may_be_long(op1_info) && crate::zend_type_core::info_is_may_be_long(op2_info) {
                 if !(crate::zend_type_core::op_is_const_i32((*op).op1_type as ::core::ffi::c_int)
@@ -177693,7 +177693,7 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         ZEND_IS_NOT_EQUAL => {
             if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-                zend_swap_operands(op);
+                zend_swap_operands(&mut *(op));
             }
             if crate::zend_type_core::info_is_may_be_long(op1_info) && crate::zend_type_core::info_is_may_be_long(op2_info) {
                 if !(crate::zend_type_core::op_is_const_i32((*op).op1_type as ::core::ffi::c_int)
@@ -177916,14 +177916,14 @@ pub unsafe extern "C" fn zend_vm_set_opcode_handler_ex(
         }
         ZEND_BW_OR | ZEND_BW_AND | ZEND_BW_XOR | ZEND_BOOL_XOR => {
             if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-                zend_swap_operands(op);
+                zend_swap_operands(&mut *(op));
             }
         }
         ZEND_USER_OPCODE => {
             if crate::zend_type_core::flags_any_set(*zend_spec_handlers.offset((*op).opcode as isize), SPEC_RULE_COMMUTATIVE as uint32_t)
             {
                 if ((*op).op1_type as ::core::ffi::c_int) < (*op).op2_type as ::core::ffi::c_int {
-                    zend_swap_operands(op);
+                    zend_swap_operands(&mut *(op));
                 }
             }
         }

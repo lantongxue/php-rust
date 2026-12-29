@@ -992,9 +992,9 @@ unsafe fn apc_iterator_search_match(
     }
     return rval;
 }
-unsafe fn apc_iterator_check_expiry(
-    mut cache: *mut apc_cache_t,
-    mut entry: *mut apc_cache_entry_t,
+fn apc_iterator_check_expiry(
+    cache: &mut apc_cache_t,
+    entry: &mut apc_cache_entry_t,
     mut t: time_t,
 ) -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero((*entry).ttl) {
@@ -1051,7 +1051,7 @@ unsafe extern "C" fn apc_iterator_fetch_active(
                     let mut entry: *mut apc_cache_entry_t = ((*cache).header
                         as uintptr_t)
                         .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
-                    if apc_iterator_check_expiry(cache, entry, t) != 0 {
+                    if apc_iterator_check_expiry(&mut *(cache), &mut *(entry), t) != 0 {
                         if apc_iterator_search_match(iterator, entry) != 0 {
                             count = count.wrapping_add(1);
                             apc_stack_push(
@@ -1234,7 +1234,7 @@ unsafe fn apc_iterator_totals(mut iterator: *mut apc_iterator_t) {
             while php_zend_type_core::value_is_nonzero(entry_offset) {
                 let mut entry: *mut apc_cache_entry_t = ((*cache).header as uintptr_t)
                     .wrapping_add(entry_offset) as *mut apc_cache_entry_t;
-                if apc_iterator_check_expiry(cache, entry, t) != 0 {
+                if apc_iterator_check_expiry(&mut *(cache), &mut *(entry), t) != 0 {
                     if apc_iterator_search_match(iterator, entry) != 0 {
                         (*iterator).size = (*iterator)
                             .size

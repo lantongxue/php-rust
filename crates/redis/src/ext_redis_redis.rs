@@ -2215,12 +2215,12 @@ unsafe extern "C" fn redis_sock_is_atomic(
     return (*redis_sock).mode as ::core::ffi::c_int == ATOMIC;
 }
 #[inline(always)]
-unsafe fn redis_sock_is_multi(mut redis_sock: *const RedisSock) -> zend_bool {
+fn redis_sock_is_multi(redis_sock: &RedisSock) -> zend_bool {
     return php_zend_type_core::flags_any_set((*redis_sock).mode as ::core::ffi::c_int, MULTI);
 }
 #[inline(always)]
-unsafe fn redis_sock_is_pipeline(
-    mut redis_sock: *const RedisSock,
+fn redis_sock_is_pipeline(
+    redis_sock: &RedisSock,
 ) -> zend_bool {
     return php_zend_type_core::flags_any_set((*redis_sock).mode as ::core::ffi::c_int, PIPELINE);
 }
@@ -3537,8 +3537,8 @@ pub unsafe extern "C" fn zim_Redis___destruct(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_multi(redis_sock) {
-        if !redis_sock_is_pipeline(redis_sock) && php_zend_type_core::ptr_is_present((*redis_sock).stream.is_null()) {
+    if redis_sock_is_multi(&*(redis_sock)) {
+        if !redis_sock_is_pipeline(&*(redis_sock)) && php_zend_type_core::ptr_is_present((*redis_sock).stream.is_null()) {
             redis_send_discard(redis_sock);
         }
         redis_free_reply_callbacks(redis_sock);
@@ -4018,7 +4018,7 @@ unsafe fn redis_process_request_strl(
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
     let mut res: ::core::ffi::c_int = SUCCESS as ::core::ffi::c_int;
-    if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_pipeline(&*(redis_sock)) {
         pipeline_enqueue_cmd_strl(redis_sock, cmd, len);
     } else if (redis_sock_write(redis_sock, cmd, len as size_t)
         < 0 as ::core::ffi::c_int)
@@ -4076,7 +4076,7 @@ unsafe fn redis_process_cmd(
         return;
     }
     ctx = redis_cmd_pop_ctx(cmd);
-    if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_pipeline(&*(redis_sock)) {
         pipeline_enqueue_cmd(redis_sock, cmd);
         res = SUCCESS as ::core::ffi::c_int;
     } else {
@@ -4107,7 +4107,7 @@ unsafe fn redis_process_cmd(
         );
         redis_cmd_ctx_free(ctx);
     } else {
-        if !redis_sock_is_pipeline(redis_sock) {
+        if !redis_sock_is_pipeline(&*(redis_sock)) {
             if redis_response_enqueued(redis_sock) != SUCCESS as ::core::ffi::c_int {
                 redis_cmd_ctx_free(ctx);
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -4204,7 +4204,7 @@ pub unsafe extern "C" fn redis_process_kw_cmd(
         return;
     }
     ctx = redis_cmd_pop_ctx(cmd);
-    if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_pipeline(&*(redis_sock)) {
         pipeline_enqueue_cmd(redis_sock, cmd);
         res = SUCCESS as ::core::ffi::c_int;
     } else {
@@ -4235,7 +4235,7 @@ pub unsafe extern "C" fn redis_process_kw_cmd(
         );
         redis_cmd_ctx_free(ctx);
     } else {
-        if !redis_sock_is_pipeline(redis_sock) {
+        if !redis_sock_is_pipeline(&*(redis_sock)) {
             if redis_response_enqueued(redis_sock) != SUCCESS as ::core::ffi::c_int {
                 redis_cmd_ctx_free(ctx);
                 (*return_value).u1.type_info = IS_FALSE as uint32_t;
@@ -4390,7 +4390,7 @@ pub unsafe extern "C" fn zim_Redis_reset(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_pipeline(&*(redis_sock)) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,
@@ -5098,7 +5098,7 @@ pub unsafe extern "C" fn zim_Redis_multi(
         return;
     }
     if multi_value == PIPELINE as zend_long {
-        if redis_sock_is_multi(redis_sock) {
+        if redis_sock_is_multi(&*(redis_sock)) {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_ERROR,
@@ -5113,8 +5113,8 @@ pub unsafe extern "C" fn zim_Redis_multi(
                 as ::core::ffi::c_short;
         }
     } else if multi_value == MULTI as zend_long {
-        if !redis_sock_is_multi(redis_sock) {
-            if redis_sock_is_pipeline(redis_sock) {
+        if !redis_sock_is_multi(&*(redis_sock)) {
+            if redis_sock_is_pipeline(&*(redis_sock)) {
                 pipeline_enqueue_cmd_strl(
                     redis_sock,
                     b"*1\r\n$5\r\nMULTI\r\n\0" as *const u8
@@ -5243,13 +5243,13 @@ pub unsafe extern "C" fn zim_Redis_discard(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_pipeline(&*(redis_sock)) {
         ret = SUCCESS as ::core::ffi::c_int;
         smart_string_free_ex(
             &raw mut (*redis_sock).pipeline_cmd,
             false,
         );
-    } else if redis_sock_is_multi(redis_sock) {
+    } else if redis_sock_is_multi(&*(redis_sock)) {
         ret = redis_send_discard(redis_sock);
     }
     if ret == SUCCESS as ::core::ffi::c_int {
@@ -5346,8 +5346,8 @@ pub unsafe extern "C" fn zim_Redis_exec(
         return;
     }
     z_ret.u1.type_info = IS_FALSE as uint32_t;
-    if redis_sock_is_multi(redis_sock) {
-        if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_multi(&*(redis_sock)) {
+        if redis_sock_is_pipeline(&*(redis_sock)) {
             pipeline_enqueue_cmd_strl(
                 redis_sock,
                 b"*1\r\n$4\r\nEXEC\r\n\0" as *const u8 as *const ::core::ffi::c_char,
@@ -5426,7 +5426,7 @@ pub unsafe extern "C" fn zim_Redis_exec(
             z_ret.u1.type_info = IS_FALSE as uint32_t;
         }
     }
-    if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_pipeline(&*(redis_sock)) {
         if php_zend_type_core::value_is_zero((*redis_sock).pipeline_cmd.len) {
             let mut __z_0: *mut zval = &raw mut z_ret;
             (*__z_0).value.arr = &raw const zend_empty_array as *mut zend_array
@@ -5693,7 +5693,7 @@ pub unsafe extern "C" fn zim_Redis_pipeline(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_multi(redis_sock) {
+    if redis_sock_is_multi(&*(redis_sock)) {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             E_ERROR,
@@ -6079,11 +6079,11 @@ pub unsafe extern "C" fn zim_Redis_getMode(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
         return;
     }
-    if redis_sock_is_pipeline(redis_sock) {
+    if redis_sock_is_pipeline(&*(redis_sock)) {
         let mut __z: *mut zval = return_value;
         (*__z).value.lval = 2 as zend_long;
         (*__z).u1.type_info = IS_LONG as uint32_t;
-    } else if redis_sock_is_multi(redis_sock) {
+    } else if redis_sock_is_multi(&*(redis_sock)) {
         let mut __z_0: *mut zval = return_value;
         (*__z_0).value.lval = 1 as zend_long;
         (*__z_0).u1.type_info = IS_LONG as uint32_t;

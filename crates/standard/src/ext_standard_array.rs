@@ -21429,10 +21429,7 @@ pub unsafe extern "C" fn php_multisort_compare(
             break;
         }
     }
-    return stable_sort_fallback(
-        ab.offset(r as isize) as *mut Bucket,
-        bb.offset(r as isize) as *mut Bucket,
-    );
+    return stable_sort_fallback(ab.offset(r as isize) as *mut Bucket, bb.offset(r as isize) as *mut Bucket);
 }
 unsafe extern "C" fn array_bucket_p_sawp(
     mut p: *mut ::core::ffi::c_void,

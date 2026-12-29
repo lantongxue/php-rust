@@ -4073,13 +4073,13 @@ pub unsafe extern "C" fn php_openssl_load_cipher_mode(
     match cipher_mode {
         EVP_CIPH_GCM_MODE | EVP_CIPH_CCM_MODE | EVP_CIPH_OCB_MODE => {
             (*mode).set_tag_length_always = cipher_mode == EVP_CIPH_OCB_MODE;
-            php_openssl_set_aead_flags(mode);
+            php_openssl_set_aead_flags(&mut *(mode));
             (*mode).set_tag_length_when_encrypting = cipher_mode == EVP_CIPH_CCM_MODE;
             (*mode).is_single_run_aead = cipher_mode == EVP_CIPH_CCM_MODE;
         }
         _ => {
             if EVP_CIPHER_get_nid(cipher_type) == NID_chacha20_poly1305 {
-                php_openssl_set_aead_flags(mode);
+                php_openssl_set_aead_flags(&mut *(mode));
             }
         }
     };
@@ -4970,7 +4970,7 @@ pub unsafe extern "C" fn php_openssl_random_pseudo_bytes(
 }
 pub const MIN_KEY_LENGTH: ::core::ffi::c_int = 384 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_openssl_set_aead_flags(mut mode: *mut php_openssl_cipher_mode) {
+fn php_openssl_set_aead_flags(mode: &mut php_openssl_cipher_mode) {
     (*mode).is_aead = true_0 != 0;
     (*mode).aead_get_tag_flag = EVP_CTRL_AEAD_GET_TAG;
     (*mode).aead_set_tag_flag = EVP_CTRL_AEAD_SET_TAG;

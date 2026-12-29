@@ -4670,9 +4670,9 @@ pub unsafe extern "C" fn zim_PDOStatement_setAttribute(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-unsafe fn generic_stmt_attr_get(
-    mut stmt: *mut pdo_stmt_t,
-    mut return_value: *mut zval,
+fn generic_stmt_attr_get(
+    stmt: &mut pdo_stmt_t,
+    return_value: &mut zval,
     mut attr: zend_long,
 ) -> bool {
     match attr {
@@ -4771,7 +4771,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getAttribute(
         return;
     }
     if (*(*stmt).methods).get_attribute.is_none() {
-        if !generic_stmt_attr_get(stmt, return_value, attr) {
+        if !generic_stmt_attr_get(&mut *(stmt), &mut *(return_value), attr) {
             pdo_raise_impl_error(
                 (*stmt).dbh,
                 stmt,
@@ -4805,7 +4805,7 @@ pub unsafe extern "C" fn zim_PDOStatement_getAttribute(
             return;
         }
         0 => {
-            if !generic_stmt_attr_get(stmt, return_value, attr) {
+            if !generic_stmt_attr_get(&mut *(stmt), &mut *(return_value), attr) {
                 pdo_raise_impl_error(
                     (*stmt).dbh,
                     stmt,

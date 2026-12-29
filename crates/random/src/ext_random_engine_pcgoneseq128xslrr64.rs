@@ -352,7 +352,7 @@ extern "C" fn php_random_pcgoneseq128xslrr64_rotr64(
 use php_zend_helpers::php_random_engine_from_obj;
 
 #[inline]
-unsafe fn step(mut s: *mut php_random_status_state_pcgoneseq128xslrr64) {
+fn step(s: &mut php_random_status_state_pcgoneseq128xslrr64) {
     (*s).state = php_random_uint128_add(
         php_random_uint128_multiply(
             (*s).state,
@@ -376,14 +376,14 @@ pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_seed128(
     mut seed: php_random_uint128_t,
 ) {
     (*s).state = php_random_uint128_constant(0 as uint64_t, 0 as uint64_t);
-    step(s);
+    step(&mut *(s));
     (*s).state = php_random_uint128_add((*s).state, seed);
-    step(s);
+    step(&mut *(s));
 }
 unsafe extern "C" fn generate(mut state: *mut ::core::ffi::c_void) -> php_random_result {
     let mut s: *mut php_random_status_state_pcgoneseq128xslrr64 =
         state as *mut php_random_status_state_pcgoneseq128xslrr64;
-    step(s);
+    step(&mut *(s));
     return _php_random_result {
         result: php_random_pcgoneseq128xslrr64_rotr64((*s).state),
         size: ::core::mem::size_of::<uint64_t>() as size_t,

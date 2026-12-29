@@ -1807,7 +1807,7 @@ unsafe fn spl_fixedarray_empty(mut array: *mut spl_fixedarray) -> bool {
     }
     return true_0 != 0;
 }
-unsafe fn spl_fixedarray_resize_in_progress(mut array: *const spl_fixedarray) -> bool {
+fn spl_fixedarray_resize_in_progress(array: &spl_fixedarray) -> bool {
     return php_zend_type_core::value_is_nonnegative((*array).cached_resize);
 }
 unsafe fn spl_fixedarray_default_ctor(mut array: *mut spl_fixedarray) {
@@ -2486,7 +2486,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___construct(
     }
     intern = spl_fixed_array_from_obj((*object).value.obj as *mut zend_object);
     if (!spl_fixedarray_empty(&raw mut (*intern).array)
-        || php_zend_type_core::value_is_nonzero(spl_fixedarray_resize_in_progress(&raw mut (*intern).array) as ::core::ffi::c_int))
+        || php_zend_type_core::value_is_nonzero(spl_fixedarray_resize_in_progress(&(*intern).array) as ::core::ffi::c_int))
     {
         return;
     }
@@ -2519,7 +2519,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___wakeup(
         return;
     }
     if (php_zend_type_core::value_is_zero((*intern).array.size)
-        && !spl_fixedarray_resize_in_progress(&raw mut (*intern).array))
+        && !spl_fixedarray_resize_in_progress(&(*intern).array))
     {
         let mut index: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
         let mut size: ::core::ffi::c_int = zend_hash_num_elements(intern_ht) as ::core::ffi::c_int;
@@ -2689,7 +2689,7 @@ pub unsafe extern "C" fn zim_SplFixedArray___unserialize(
         return;
     }
     if (php_zend_type_core::value_is_zero((*intern).array.size)
-        && !spl_fixedarray_resize_in_progress(&raw mut (*intern).array))
+        && !spl_fixedarray_resize_in_progress(&(*intern).array))
     {
         size = zend_hash_num_elements(data) as zend_long;
         if (spl_fixedarray_init_non_empty_struct(&raw mut (*intern).array, size)

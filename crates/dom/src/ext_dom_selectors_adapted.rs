@@ -1313,9 +1313,9 @@ unsafe fn lxb_selectors_following_forward(
     return ::core::ptr::null::<xmlNode>();
 }
 #[inline]
-unsafe fn lxb_selectors_switch_to_found_check(
-    mut selectors: *mut lxb_selectors_t,
-    mut current: *mut lxb_selectors_nested_t,
+fn lxb_selectors_switch_to_found_check(
+    selectors: &mut lxb_selectors_t,
+    current: &mut lxb_selectors_nested_t,
 ) {
     if (*current).forward {
         (*selectors).state = Some(
@@ -1330,9 +1330,9 @@ unsafe fn lxb_selectors_switch_to_found_check(
     };
 }
 #[inline]
-unsafe fn lxb_selectors_switch_to_not_found(
-    mut selectors: *mut lxb_selectors_t,
-    mut current: *mut lxb_selectors_nested_t,
+fn lxb_selectors_switch_to_not_found(
+    selectors: &mut lxb_selectors_t,
+    current: &mut lxb_selectors_nested_t,
 ) {
     if (*current).forward {
         (*selectors).state = Some(
@@ -1929,7 +1929,7 @@ unsafe extern "C" fn lxb_selectors_state_after_find(
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
     (*selectors).current = (*(*selectors).current).parent;
-    lxb_selectors_switch_to_not_found(selectors, (*selectors).current);
+    lxb_selectors_switch_to_not_found(&mut *(selectors), &mut *((*selectors).current));
     return (*(*selectors).current).entry;
 }
 unsafe extern "C" fn lxb_selectors_state_after_not(
@@ -1937,7 +1937,7 @@ unsafe extern "C" fn lxb_selectors_state_after_not(
     mut entry: *mut lxb_selectors_entry_t,
 ) -> *mut lxb_selectors_entry_t {
     (*selectors).current = (*(*selectors).current).parent;
-    lxb_selectors_switch_to_found_check(selectors, (*selectors).current);
+    lxb_selectors_switch_to_found_check(&mut *(selectors), &mut *((*selectors).current));
     return (*(*selectors).current).entry;
 }
 #[inline]
@@ -1981,9 +1981,9 @@ unsafe fn lxb_selectors_state_nth_child_done(
         (*pseudo).data as *const lxb_css_selector_anb_of_t,
         index,
     ) {
-        lxb_selectors_switch_to_found_check(selectors, (*selectors).current);
+        lxb_selectors_switch_to_found_check(&mut *(selectors), &mut *((*selectors).current));
     } else {
-        lxb_selectors_switch_to_not_found(selectors, (*selectors).current);
+        lxb_selectors_switch_to_not_found(&mut *(selectors), &mut *((*selectors).current));
     }
     return (*(*selectors).current).entry;
 }
@@ -2001,7 +2001,7 @@ unsafe extern "C" fn lxb_selectors_state_after_nth_child(
     current = (*selectors).current;
     if php_zend_type_core::value_is_zero((*current).index) {
         (*selectors).current = (*(*selectors).current).parent;
-        lxb_selectors_switch_to_not_found(selectors, (*selectors).current);
+        lxb_selectors_switch_to_not_found(&mut *(selectors), &mut *((*selectors).current));
         return (*(*selectors).current).entry;
     }
     pseudo = &raw const (*(*(*(*current).parent).entry).selector).u.pseudo;
@@ -2991,7 +2991,7 @@ unsafe extern "C" fn lxb_selectors_cb_ok(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut selectors: *mut lxb_selectors_t = ctx as *mut lxb_selectors_t;
-    lxb_selectors_switch_to_found_check(selectors, (*(*selectors).current).parent);
+    lxb_selectors_switch_to_found_check(&mut *(selectors), &mut *((*(*selectors).current).parent));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 unsafe extern "C" fn lxb_selectors_cb_not(
@@ -3000,7 +3000,7 @@ unsafe extern "C" fn lxb_selectors_cb_not(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> lxb_status_t {
     let mut selectors: *mut lxb_selectors_t = ctx as *mut lxb_selectors_t;
-    lxb_selectors_switch_to_not_found(selectors, (*(*selectors).current).parent);
+    lxb_selectors_switch_to_not_found(&mut *(selectors), &mut *((*(*selectors).current).parent));
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 unsafe extern "C" fn lxb_selectors_cb_nth_ok(

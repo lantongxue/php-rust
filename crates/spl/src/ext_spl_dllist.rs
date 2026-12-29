@@ -726,7 +726,7 @@ unsafe fn spl_ptr_llist_init() -> *mut spl_ptr_llist {
     (*llist).count = 0 as ::core::ffi::c_int;
     return llist;
 }
-unsafe fn spl_ptr_llist_count(mut llist: *mut spl_ptr_llist) -> zend_long {
+fn spl_ptr_llist_count(llist: &mut spl_ptr_llist) -> zend_long {
     return (*llist).count as zend_long;
 }
 unsafe fn spl_ptr_llist_destroy(mut llist: *mut spl_ptr_llist) {
@@ -1194,7 +1194,7 @@ unsafe extern "C" fn spl_dllist_object_count_elements(
         *count = 0 as zend_long;
         return FAILURE;
     }
-    *count = spl_ptr_llist_count((*intern).llist);
+    *count = spl_ptr_llist_count(&mut *((*intern).llist));
     return SUCCESS;
 }
 #[inline]
@@ -1502,7 +1502,7 @@ pub unsafe extern "C" fn zim_SplDoublyLinkedList_count(
     {
         return;
     }
-    count = spl_ptr_llist_count((*intern).llist);
+    count = spl_ptr_llist_count(&mut *((*intern).llist));
     let mut __z: *mut zval = return_value;
     (*__z).value.lval = count;
     (*__z).u1.type_info = IS_LONG as uint32_t;
