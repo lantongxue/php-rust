@@ -16,7 +16,6 @@ use crate::ext_intl_collator_methods::{
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 
-#[no_mangle]
 pub static mut Collator_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut COLLATOR_HANDLERS: zend_object_handlers = zend_object_handlers {
     offset: 0,

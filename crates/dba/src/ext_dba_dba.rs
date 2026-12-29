@@ -1027,7 +1027,6 @@ pub const DBA_STREAM_OPEN: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const DBA_PERSISTENT: ::core::ffi::c_int = 0x20 as ::core::ffi::c_int;
 pub const DBA_CAST_AS_FD: ::core::ffi::c_int = 0x50 as ::core::ffi::c_int;
 pub const DBA_NO_APPEND: ::core::ffi::c_int = 0xd0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut dba_globals: zend_dba_globals = _zend_dba_globals {
     default_handler: ::core::ptr::null::<::core::ffi::c_char>(),
     default_hptr: ::core::ptr::null::<dba_handler>(),
@@ -1912,7 +1911,6 @@ pub unsafe extern "C" fn zm_globals_ctor_dba(mut dba_globals_0: *mut zend_dba_gl
 unsafe extern "C" fn zm_globals_dtor_dba(mut dba_globals_0: *mut zend_dba_globals) {
     zend_hash_destroy(&raw mut (*dba_globals_0).connections);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_dba(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

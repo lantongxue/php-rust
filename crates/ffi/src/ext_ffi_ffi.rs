@@ -15991,7 +15991,6 @@ pub unsafe extern "C" fn ffi_fixup_temporaries() -> zend_result {
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_ffi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -16512,7 +16511,6 @@ pub unsafe extern "C" fn zm_startup_ffi(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_ffi(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

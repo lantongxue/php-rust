@@ -5397,7 +5397,6 @@ pub unsafe extern "C" fn zif_fastcgi_finish_request(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_apache_request_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

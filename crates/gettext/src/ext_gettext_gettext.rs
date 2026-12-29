@@ -545,7 +545,6 @@ pub unsafe extern "C" fn zif_textdomain(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gettext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -458,7 +458,6 @@ use php_zend_helpers::zend_string_init;
 
 use php_zend_helpers::zend_string_release;
 
-#[no_mangle]
 pub static mut dl_test_globals: zend_dl_test_globals = _zend_dl_test_globals {
     long_value: 0,
     string_value: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,
@@ -1038,7 +1037,6 @@ pub static mut dl_test_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub extern "C" fn get_module() -> *mut zend_module_entry {
     return &raw mut dl_test_module_entry;
 }

@@ -1014,7 +1014,6 @@ unsafe extern "C" fn php_new_dom_dump_doc_to_str(
         encoding,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_new_dom_dump_node_to_file(
     mut filename: *const ::core::ffi::c_char,
     mut doc: xmlDocPtr,

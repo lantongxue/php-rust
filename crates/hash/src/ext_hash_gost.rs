@@ -232,7 +232,6 @@ pub unsafe extern "C" fn PHP_GOSTInit(context: *mut PHP_GOST_CTX, _args: *mut Ha
 pub unsafe extern "C" fn PHP_GOSTInitCrypto(context: *mut PHP_GOST_CTX, _args: *mut HashTable) {
     { context.write(PHP_GOST_CTX::new(true)) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_GOSTUpdate(
     context: *mut PHP_GOST_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -245,7 +244,6 @@ pub unsafe extern "C" fn PHP_GOSTUpdate(
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_GOSTFinal(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_GOST_CTX,

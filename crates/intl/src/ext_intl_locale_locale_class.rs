@@ -378,7 +378,6 @@ static mut CLASS_LOCALE_METHODS: [zend_function_entry; 22] = [
     },
 ];
 
-#[no_mangle]
 pub static mut Locale_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 
 unsafe fn register_class_locale() -> *mut zend_class_entry {

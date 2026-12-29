@@ -709,7 +709,6 @@ unsafe fn php_imagick_read_image_using_php_streams(
     MagickSetLastIterator((*intern).magick_wand);
     return IMAGICK_RW_OK as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_imagick_safe_mode_check(
     mut filename: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

@@ -889,7 +889,6 @@ use php_zend_helpers::zend_call_stack_overflowed;
 
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;
 pub const TRACK_VARS_ENV: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut filter_globals: zend_filter_globals = _zend_filter_globals {
     post_array: _zval_struct {
         value: _zend_value { lval: 0 },
@@ -1091,11 +1090,9 @@ static filter_list: php_zend_helpers::SyncStatic<[filter_list_entry; 21]> = php_
         },
     ]
 });
-#[no_mangle]
 pub static mut php_filter_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_filter_failed_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1207,7 +1204,6 @@ pub extern "C" fn php_filter_init_globals(
     (*filter_globals_0).server_array.u1.type_info = IS_UNDEF as uint32_t;
     (*filter_globals_0).default_filter = FILTER_DEFAULT as zend_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_filter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1248,7 +1244,6 @@ pub unsafe extern "C" fn zm_shutdown_filter(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_filter(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

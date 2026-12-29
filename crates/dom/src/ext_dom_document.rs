@@ -3568,7 +3568,6 @@ pub unsafe extern "C" fn zim_DOMDocument___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_get_valid_file_path(
     mut source: *const ::core::ffi::c_char,
     mut resolved_path: *mut ::core::ffi::c_char,

@@ -1029,7 +1029,6 @@ pub unsafe extern "C" fn PHP_5HAVAL256Init(
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_HAVAL_CTX::new(5, 256)) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_HAVALUpdate(
     context: *mut PHP_HAVAL_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -1042,7 +1041,6 @@ pub unsafe extern "C" fn PHP_HAVALUpdate(
     let bytes = { ::core::slice::from_raw_parts(input, input_len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL128Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
@@ -1052,7 +1050,6 @@ pub unsafe extern "C" fn PHP_HAVAL128Final(
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL160Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
@@ -1062,7 +1059,6 @@ pub unsafe extern "C" fn PHP_HAVAL160Final(
     // Zend reserves 20 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL192Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
@@ -1072,7 +1068,6 @@ pub unsafe extern "C" fn PHP_HAVAL192Final(
     // Zend reserves 24 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL224Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,
@@ -1082,7 +1077,6 @@ pub unsafe extern "C" fn PHP_HAVAL224Final(
     // Zend reserves 28 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_HAVAL256Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_HAVAL_CTX,

@@ -833,7 +833,6 @@ pub const GMP_BIG_ENDIAN: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 3 as ::core::ffi::c_int;
 pub const GMP_NATIVE_ENDIAN: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 4 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut gmp_globals: zend_gmp_globals = _zend_gmp_globals {
     rand_initialized: false,
     rand_state: [__gmp_randstate_struct {
@@ -1727,7 +1726,6 @@ unsafe extern "C" fn zm_globals_dtor_gmp(mut gmp_globals_0: *mut zend_gmp_global
             .offset(2 as ::core::ffi::c_int as isize) as mpz_ptr,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1778,7 +1776,6 @@ pub unsafe extern "C" fn zm_startup_gmp(
     register_gmp_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_gmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -2896,7 +2893,6 @@ pub unsafe extern "C" fn zif_gmp_div_r(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_gmp_div_q(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

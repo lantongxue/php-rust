@@ -251,7 +251,6 @@ pub unsafe extern "C" fn grapheme_split_string(
 }
 
 /// grapheme_count_graphemes
-#[no_mangle]
 pub unsafe extern "C" fn grapheme_count_graphemes(
     bi: *mut UBreakIterator,
     string: *mut u16,
@@ -274,7 +273,6 @@ pub unsafe extern "C" fn grapheme_count_graphemes(
 }
 
 /// grapheme_get_haystack_offset
-#[no_mangle]
 pub unsafe extern "C" fn grapheme_get_haystack_offset(
     bi: *mut UBreakIterator,
     mut offset: i32,

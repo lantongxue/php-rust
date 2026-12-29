@@ -610,7 +610,6 @@ use php_zend_helpers::zend_add_function_attribute;
 
 use php_zend_helpers::zend_add_global_constant_attribute;
 
-#[no_mangle]
 pub static mut enchant_broker_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -660,7 +659,6 @@ unsafe extern "C" fn enchant_broker_create_object(
     object_properties_init(&raw mut (*intern).std, class_type);
     return &raw mut (*intern).std;
 }
-#[no_mangle]
 pub static mut enchant_dict_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -880,7 +878,6 @@ unsafe extern "C" fn php_enchant_dict_free(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_enchant(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1600,7 +1597,6 @@ pub unsafe extern "C" fn zif_enchant_dict_suggest(
         enchant_dict_free_string_list((*pdict).pdict, suggs);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_enchant_dict_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1725,7 +1721,6 @@ pub unsafe extern "C" fn zif_enchant_dict_remove_from_session(
     }
     enchant_dict_remove_from_session((*pdict).pdict, word, wordlen as ssize_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_enchant_dict_is_added(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

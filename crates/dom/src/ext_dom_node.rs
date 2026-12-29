@@ -2105,7 +2105,6 @@ unsafe fn dom_set_document_ref_pointers_node(
     }
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_set_document_ref_pointers(
     mut node: xmlNodePtr,
     mut document: *mut php_libxml_ref_obj,

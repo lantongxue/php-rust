@@ -1060,7 +1060,6 @@ unsafe extern "C" fn ftp_object_destroy(mut zobj: *mut zend_object) {
     }
     zend_object_std_dtor(zobj);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_ftp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -4000,7 +3999,6 @@ pub unsafe extern "C" fn zif_ftp_site(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_ftp_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -845,7 +845,6 @@ pub const PHP_ICONV_MIME_DECODE_STRICT: ::core::ffi::c_int = (1 as ::core::ffi::
     << 0 as ::core::ffi::c_int;
 pub const PHP_ICONV_MIME_DECODE_CONTINUE_ON_ERROR: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut iconv_globals: zend_iconv_globals = _zend_iconv_globals {
     input_encoding: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
@@ -989,7 +988,6 @@ pub static mut ini_entries: [zend_ini_entry_def; 4] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 4];
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_miconv(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1370,7 +1368,6 @@ unsafe fn _php_check_ignore(mut charset: *const ::core::ffi::c_char) -> bool {
         strlen(charset),
     ));
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_iconv_string(
     mut in_p: *const ::core::ffi::c_char,
     mut in_len: size_t,

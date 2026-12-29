@@ -1203,7 +1203,6 @@ static arginfo_igbinary_unserialize: php_zend_helpers::SyncStatic<[zend_internal
             default_value: b"[]\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-#[no_mangle]
 pub static mut igbinary_functions: [zend_function_entry; 3] = [_zend_function_entry {
     fname: ::core::ptr::null::<::core::ffi::c_char>(),
     handler: None,
@@ -1239,7 +1238,6 @@ static mut igbinary_module_deps: [zend_module_dep; 4] = [
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ];
-#[no_mangle]
 pub static mut igbinary_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -1276,7 +1274,6 @@ pub static mut igbinary_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub static mut igbinary_globals: zend_igbinary_globals = _zend_igbinary_globals {
     compact_strings: false,
     unserialize_max_depth: 0,
@@ -1299,7 +1296,6 @@ pub fn php_igbinary_init_globals(
     (*igbinary_globals_0).compact_strings = 1 as ::core::ffi::c_int != 0;
     (*igbinary_globals_0).unserialize_max_depth = 4096 as zend_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_igbinary(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

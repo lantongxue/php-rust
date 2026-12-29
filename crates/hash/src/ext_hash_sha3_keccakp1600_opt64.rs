@@ -62,7 +62,6 @@ pub unsafe extern "C" fn KeccakP1600_AddLanes(
         { KeccakP1600_AddBytes(state, data, 0, 8 * laneCount) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_AddBytes(
     state: *mut ::core::ffi::c_void,
     data: *const ::core::ffi::c_uchar,
@@ -104,7 +103,6 @@ pub unsafe extern "C" fn KeccakP1600_OverwriteLanes(
         { KeccakP1600_OverwriteBytes(state, data, 0, 8 * laneCount) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_OverwriteBytes(
     state: *mut ::core::ffi::c_void,
     data: *const ::core::ffi::c_uchar,
@@ -187,7 +185,6 @@ pub unsafe extern "C" fn KeccakP1600_ExtractLanes(
         { KeccakP1600_ExtractBytes(state, data, 0, 8 * laneCount) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractBytes(
     state: *const ::core::ffi::c_void,
     data: *mut ::core::ffi::c_uchar,
@@ -228,7 +225,6 @@ pub unsafe extern "C" fn KeccakP1600_ExtractAndAddLanes(
         { KeccakP1600_ExtractAndAddBytes(state, input, output, 0, 8 * laneCount) };
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn KeccakP1600_ExtractAndAddBytes(
     state: *const ::core::ffi::c_void,
     input: *const ::core::ffi::c_uchar,

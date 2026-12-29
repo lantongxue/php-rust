@@ -3611,7 +3611,6 @@ pub static mut bcmath_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn OnUpdateScale(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,

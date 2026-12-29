@@ -398,7 +398,6 @@ pub unsafe extern "C" fn inifile_val_free(mut val: *mut val_type) {
         ::core::mem::size_of::<val_type>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn inifile_line_free(mut ln: *mut line_type) {
     inifile_key_free(&raw mut (*ln).key);
     inifile_val_free(&raw mut (*ln).val);

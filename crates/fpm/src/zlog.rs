@@ -109,7 +109,6 @@ static level_names: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 6]
     b"ERROR\0" as *const u8 as *const ::core::ffi::c_char,
     b"ALERT\0" as *const u8 as *const ::core::ffi::c_char,
 ]);
-#[no_mangle]
 pub static syslog_priorities: [::core::ffi::c_int; 6] = [
     0,
     LOG_DEBUG,
@@ -1148,7 +1147,6 @@ pub unsafe extern "C" fn zlog_stream_set_msg_suffix(
     }
     return ZLOG_TRUE as zlog_bool;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zlog_stream_prefix_ex(
     mut stream: *mut zlog_stream,
     mut function: *const ::core::ffi::c_char,
@@ -1454,7 +1452,6 @@ pub unsafe extern "C" fn zlog_stream_finish(mut stream: *mut zlog_stream) -> zlo
     (*stream).set_finished(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
     return ZLOG_TRUE as zlog_bool;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zlog_stream_destroy(mut stream: *mut zlog_stream) {
     if php_zend_type_core::ptr_is_present((*stream).buf.data.is_null()) {
         free((*stream).buf.data as *mut ::core::ffi::c_void);

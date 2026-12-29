@@ -1012,7 +1012,6 @@ pub unsafe extern "C" fn lxb_selectors_init(
     (*selectors).options = LXB_SELECTORS_OPT_DEFAULT;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn lxb_selectors_clean(mut selectors: *mut lxb_selectors_t) {
     lexbor_dobject_clean((*selectors).objs);
     lexbor_dobject_clean((*selectors).nested);

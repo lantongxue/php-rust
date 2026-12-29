@@ -1042,7 +1042,6 @@ pub unsafe extern "C" fn zm_info_exif(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub static mut exif_globals: zend_exif_globals = _zend_exif_globals {
     encode_unicode: ::core::ptr::null::<::core::ffi::c_char>()
         as *mut ::core::ffi::c_char,
@@ -1057,7 +1056,6 @@ pub static mut exif_globals: zend_exif_globals = _zend_exif_globals {
         as *mut ::core::ffi::c_char,
     tag_table_cache: ::core::ptr::null::<HashTable>() as *mut HashTable,
 };
-#[no_mangle]
 pub unsafe extern "C" fn OnUpdateEncode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1097,7 +1095,6 @@ pub unsafe extern "C" fn OnUpdateEncode(
     }
     return OnUpdateString(entry, new_value, mh_arg1, mh_arg2, mh_arg3, stage);
 }
-#[no_mangle]
 pub unsafe extern "C" fn OnUpdateDecode(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -1158,7 +1155,6 @@ pub unsafe extern "C" fn zm_globals_ctor_exif(mut exif_globals_0: *mut zend_exif
     (*exif_globals_0).decode_jis_le = ::core::ptr::null_mut::<::core::ffi::c_char>();
     (*exif_globals_0).tag_table_cache = ::core::ptr::null_mut::<HashTable>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_exif(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

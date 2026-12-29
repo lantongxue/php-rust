@@ -2212,35 +2212,27 @@ pub static mut dom_modern_node_class_entry: *mut zend_class_entry = ::core::ptr:
 pub static mut dom_domexception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_parentnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_parentnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_childnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_childnode_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_domimplementation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_domimplementation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_documentfragment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_documentfragment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2280,11 +2272,9 @@ pub static mut dom_modern_dtd_namednodemap_class_entry: *mut zend_class_entry = 
 pub static mut dom_html_collection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_characterdata_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_characterdata_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2304,31 +2294,24 @@ pub static mut dom_element_class_entry: *mut zend_class_entry = ::core::ptr::nul
 pub static mut dom_modern_element_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_html_element_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_text_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_text_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_comment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_comment_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_cdatasection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_cdatasection_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2340,35 +2323,27 @@ pub static mut dom_documenttype_class_entry: *mut zend_class_entry = ::core::ptr
 pub static mut dom_modern_documenttype_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_notation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_notation_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_entity_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_entity_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_entityreference_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_entityreference_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_processinginstruction_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_processinginstruction_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2380,11 +2355,9 @@ pub static mut dom_abstract_base_document_class_entry: *mut zend_class_entry = :
 pub static mut dom_token_list_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_xpath_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut dom_modern_xpath_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -2708,7 +2681,6 @@ static mut dom_token_list_object_handlers: zend_object_handlers = _zend_object_h
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut dom_xpath_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,
@@ -4207,7 +4179,6 @@ unsafe extern "C" fn dom_get_debug_info(
 ) -> *mut HashTable {
     return dom_get_debug_info_helper(object, is_temp);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_export_node(
     mut object: *mut zval,
 ) -> *mut ::core::ffi::c_void {
@@ -4544,7 +4515,6 @@ pub static mut dom_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_dom(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8809,7 +8779,6 @@ pub unsafe extern "C" fn zm_info_dom(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_dom(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8869,7 +8838,6 @@ pub unsafe extern "C" fn node_list_unlink(mut node: xmlNodePtr) {
         node = next;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_objects_free_storage(mut object: *mut zend_object) {
     let mut intern: *mut dom_object = php_dom_obj_from_obj(object);
     zend_object_std_dtor(&raw mut (*intern).std);
@@ -8918,7 +8886,6 @@ unsafe fn dom_objects_set_class(
     dom_objects_set_class_ex(class_type, intern);
     return intern;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -8946,7 +8913,6 @@ unsafe extern "C" fn dom_object_namespace_node_free_storage(
     }
     dom_objects_free_storage(object);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_xpath_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -9003,7 +8969,6 @@ pub unsafe extern "C" fn dom_nnodemap_objects_free_storage(
     php_libxml_decrement_doc_ref(intern as *mut php_libxml_node_object);
     zend_object_std_dtor(&raw mut (*intern).std);
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_nnodemap_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -9235,7 +9200,6 @@ pub unsafe extern "C" fn dom_has_feature(
     }
     return false_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_match_qualified_name_according_to_spec(
     mut qname: *const xmlChar,
     mut nodep: *const xmlNode,

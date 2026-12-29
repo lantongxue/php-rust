@@ -688,7 +688,6 @@ pub unsafe extern "C" fn PHP_SHA224InitArgs(
     (*context).state[7 as ::core::ffi::c_int as usize] =
         0xbefa4fa4 as ::core::ffi::c_uint as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA224Update(
     mut context: *mut PHP_SHA224_CTX,
     mut input: *const ::core::ffi::c_uchar,
@@ -953,7 +952,6 @@ unsafe fn SHA512Transform(state: *mut uint64_t, block: *const ::core::ffi::c_uch
     php_hash_algorithms::sha512::compress(state, block, &mut words);
     explicit_bzero(words.as_mut_ptr().cast(), ::core::mem::size_of_val(&words));
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_SHA384Update(
     mut context: *mut PHP_SHA384_CTX,
     mut input: *const ::core::ffi::c_uchar,

@@ -566,7 +566,6 @@ pub unsafe extern "C" fn flatfile_delete(
     _efree(buf as *mut ::core::ffi::c_void);
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn flatfile_findkey(
     mut dba: *mut flatfile,
     mut key_datum: datum,

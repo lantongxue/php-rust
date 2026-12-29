@@ -1069,7 +1069,6 @@ pub unsafe extern "C" fn cdf_read_header(
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_read_sector(
     mut info: *const cdf_info_t,
     mut buf: *mut ::core::ffi::c_void,
@@ -1310,7 +1309,6 @@ pub unsafe extern "C" fn cdf_read_sat(
     _efree((*sat).sat_tab as *mut ::core::ffi::c_void);
     return -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_count_chain(
     mut sat: *const cdf_sat_t,
     mut sid: cdf_secid_t,
@@ -1360,7 +1358,6 @@ pub unsafe extern "C" fn cdf_count_chain(
     *__errno_location() = EFTYPE;
     return -(1 as ::core::ffi::c_int) as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cdf_read_long_sector_chain(
     mut info: *const cdf_info_t,
     mut h: *const cdf_header_t,

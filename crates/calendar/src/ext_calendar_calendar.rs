@@ -478,7 +478,6 @@ pub static mut calendar_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_calendar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

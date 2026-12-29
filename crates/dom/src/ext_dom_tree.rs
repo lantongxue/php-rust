@@ -817,7 +817,6 @@ unsafe fn dom_free_node_after_zval_single_node_creation(
         child = next;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_zvals_to_single_node(
     mut document: *mut php_libxml_ref_obj,
     mut contextNode: *mut xmlNode,

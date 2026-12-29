@@ -708,7 +708,6 @@ pub unsafe extern "C" fn dom_query_selector_find_array_callback(
     zend_hash_next_index_insert_new((*qsa_ctx).list, &raw mut object);
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_query_selector_find_matches_callback(
     mut node: *const xmlNode,
     mut spec: lxb_css_selector_specificity_t,

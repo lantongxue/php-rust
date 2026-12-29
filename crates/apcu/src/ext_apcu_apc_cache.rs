@@ -10284,7 +10284,6 @@ pub unsafe extern "C" fn apc_cache_stat(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn apc_cache_defense(
     mut cache: *mut apc_cache_t,
     mut key: *mut zend_string,

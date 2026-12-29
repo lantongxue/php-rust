@@ -585,7 +585,6 @@ pub unsafe extern "C" fn file_checkfmt(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn file_vprintf(
     mut ms: *mut magic_set,
     mut fmt: *const ::core::ffi::c_char,

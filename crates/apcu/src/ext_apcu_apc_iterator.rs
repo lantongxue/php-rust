@@ -640,7 +640,6 @@ pub const APC_ITER_ALL: ::core::ffi::c_long = 0xffffffff as ::core::ffi::c_long;
 static mut apc_iterator_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut apc_iterator_object_handlers: zend_object_handlers = _zend_object_handlers {
     offset: 0,
     free_obj: None,

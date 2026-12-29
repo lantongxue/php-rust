@@ -690,7 +690,6 @@ static mut finfo_object_handlers: zend_object_handlers = _zend_object_handlers {
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub static mut finfo_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -706,7 +705,6 @@ unsafe extern "C" fn finfo_objects_free(mut object: *mut zend_object) {
     magic_close((*intern).magic as magic_t);
     zend_object_std_dtor(&raw mut (*intern).zo);
 }
-#[no_mangle]
 pub unsafe extern "C" fn finfo_objects_new(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -719,7 +717,6 @@ pub unsafe extern "C" fn finfo_objects_new(
     object_properties_init(&raw mut (*intern).zo, class_type);
     return &raw mut (*intern).zo;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_finfo(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -800,7 +797,6 @@ pub unsafe extern "C" fn zm_info_fileinfo(mut zend_module: *mut zend_module_entr
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_finfo_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -935,7 +931,6 @@ pub unsafe extern "C" fn zif_finfo_close(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_finfo_set_flags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1042,7 +1037,6 @@ unsafe fn php_fileinfo_from_path(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return ret_val;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_finfo_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1139,7 +1133,6 @@ pub unsafe extern "C" fn zif_finfo_file(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_finfo_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

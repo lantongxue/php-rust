@@ -225,16 +225,13 @@ pub type php_hash_init_func_t = php_zend_layout::PhpHashInitFuncT<HashTable>;
 // spec and the unserialize validation below are unchanged.
 pub type PHP_TIGER_CTX = php_hash_algorithms::tiger::TigerContext;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn PHP_3TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
     // Zend provides a writable, appropriately aligned context.
     { context.write(PHP_TIGER_CTX::new(false)) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_4TIGERInit(context: *mut PHP_TIGER_CTX, _args: *mut HashTable) {
     { context.write(PHP_TIGER_CTX::new(true)) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_TIGERUpdate(
     context: *mut PHP_TIGER_CTX,
     input: *const ::core::ffi::c_uchar,
@@ -247,7 +244,6 @@ pub unsafe extern "C" fn PHP_TIGERUpdate(
     let bytes = { ::core::slice::from_raw_parts(input, len) };
     { (&mut *context).update(bytes) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_TIGER128Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_TIGER_CTX,
@@ -257,7 +253,6 @@ pub unsafe extern "C" fn PHP_TIGER128Final(
     // Zend reserves 16 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_TIGER160Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_TIGER_CTX,
@@ -267,7 +262,6 @@ pub unsafe extern "C" fn PHP_TIGER160Final(
     // Zend reserves 20 output bytes.
     { ::core::ptr::copy_nonoverlapping(output.as_ptr(), digest, output.len()) };
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_TIGER192Final(
     digest: *mut ::core::ffi::c_uchar,
     context: *mut PHP_TIGER_CTX,

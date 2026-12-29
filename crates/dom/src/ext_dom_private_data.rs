@@ -757,7 +757,6 @@ pub unsafe extern "C" fn php_dom_ensure_templated_content(
     }
     return result;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_remove_templated_content(
     mut private_data: *mut php_dom_private_data,
     mut template_node: *const xmlNode,

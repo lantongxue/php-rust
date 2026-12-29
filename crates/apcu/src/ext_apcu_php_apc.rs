@@ -772,7 +772,6 @@ pub static mut apcu_globals: zend_apcu_globals = _zend_apcu_globals {
 #[no_mangle]
 pub static mut apc_user_cache: *mut apc_cache_t = ::core::ptr::null::<apc_cache_t>()
     as *mut apc_cache_t;
-#[no_mangle]
 pub static mut apc_sma: apc_sma_t = _apc_sma_t {
     initialized: false,
     expunge: None,
@@ -1718,7 +1717,6 @@ pub unsafe extern "C" fn zif_apcu_sma_info(
     );
     apc_sma_free_info(&raw mut apc_sma, info);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_apc_update(
     mut key: *mut zend_string,
     mut updater: apc_cache_atomic_updater_t,
@@ -3404,7 +3402,6 @@ pub unsafe extern "C" fn zif_apcu_entry(
         return_value,
     );
 }
-#[no_mangle]
 pub static mut apcu_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

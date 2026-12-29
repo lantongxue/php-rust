@@ -674,7 +674,6 @@ static sym_name: php_zend_helpers::SyncStatic<[*const ::core::ffi::c_char; 101]>
     b"<COMMENT>\0" as *const u8 as *const ::core::ffi::c_char,
     ::core::ptr::null::<::core::ffi::c_char>(),
 ]);
-#[no_mangle]
 pub unsafe extern "C" fn yy_escape(
     mut buf: *mut ::core::ffi::c_char,
     mut ch: ::core::ffi::c_uchar,

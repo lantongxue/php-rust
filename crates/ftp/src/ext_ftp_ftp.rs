@@ -936,7 +936,6 @@ pub unsafe extern "C" fn ftp_close(mut ftp: *mut ftpbuf_t) {
     ftp_gc(ftp);
     _efree(ftp as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ftp_gc(mut ftp: *mut ftpbuf_t) {
     if php_zend_type_core::ptr_is_absent(ftp.is_null()) {
         return;

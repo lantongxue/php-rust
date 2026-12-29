@@ -212,7 +212,6 @@ pub const X86_CRC32_MAX: X86_CRC32_TYPE = 3;
 pub const X86_CRC32C: X86_CRC32_TYPE = 2;
 pub const X86_CRC32B: X86_CRC32_TYPE = 1;
 pub const X86_CRC32: X86_CRC32_TYPE = 0;
-#[no_mangle]
 pub unsafe extern "C" fn PHP_CRC32Init(mut context: *mut PHP_CRC32_CTX, mut args: *mut HashTable) {
     (*context).state = php_hash_algorithms::crc::INIT;
 }
@@ -286,7 +285,6 @@ pub unsafe extern "C" fn PHP_CRC32LEFinal(
         (*context).state = 0;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_CRC32BEFinal(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_CRC32_CTX,
@@ -300,7 +298,6 @@ pub unsafe extern "C" fn PHP_CRC32BEFinal(
         (*context).state = 0;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_CRC32Copy(
     mut ops: *const php_hash_ops,
     mut orig_context: *const PHP_CRC32_CTX,

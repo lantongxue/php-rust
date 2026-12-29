@@ -405,7 +405,6 @@ pub static php_hash_fnv1a64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
         init.set_is_crypto(0 as ::core::ffi::c_uint);
         init
     });
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV132Init(
     mut context: *mut PHP_FNV132_CTX,
     mut args: *mut HashTable,
@@ -438,7 +437,6 @@ pub unsafe extern "C" fn PHP_FNV1a32Update(
     };
     (*context).state = php_hash_algorithms::fnv32_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV132Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV132_CTX,
@@ -448,7 +446,6 @@ pub unsafe extern "C" fn PHP_FNV132Final(
     bytes.reverse();
     ::core::ptr::copy_nonoverlapping(bytes.as_ptr(), digest, bytes.len());
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV164Init(
     mut context: *mut PHP_FNV164_CTX,
     mut args: *mut HashTable,
@@ -481,7 +478,6 @@ pub unsafe extern "C" fn PHP_FNV1a64Update(
     };
     (*context).state = php_hash_algorithms::fnv64_update((*context).state, input, php_hash_algorithms::FnvVariant::OneA);
 }
-#[no_mangle]
 pub unsafe extern "C" fn PHP_FNV164Final(
     mut digest: *mut ::core::ffi::c_uchar,
     mut context: *mut PHP_FNV164_CTX,

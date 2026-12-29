@@ -290,7 +290,6 @@ pub unsafe extern "C" fn cdb_hash(
 }
 #[no_mangle]
 pub extern "C" fn cdb_free(mut c: *mut cdb) {}
-#[no_mangle]
 pub unsafe extern "C" fn cdb_findstart(mut c: *mut cdb) {
     (*c).loop_0 = 0 as uint32;
 }

@@ -3648,7 +3648,6 @@ unsafe fn dom_html_document_element_read_raw(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn dom_html_document_element_read_helper(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

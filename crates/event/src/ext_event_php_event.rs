@@ -1369,7 +1369,6 @@ pub static mut php_event_bevent_ce: *mut zend_class_entry = ::core::ptr::null::<
 pub static mut php_event_buffer_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_util_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1377,7 +1376,6 @@ pub static mut php_event_util_ce: *mut zend_class_entry = ::core::ptr::null::<
 pub static mut php_event_dns_base_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_listener_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1385,7 +1383,6 @@ pub static mut php_event_listener_ce: *mut zend_class_entry = ::core::ptr::null:
 pub static mut php_event_http_conn_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_http_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1397,7 +1394,6 @@ pub static mut php_event_http_req_ce: *mut zend_class_entry = ::core::ptr::null:
 pub static mut php_event_ssl_context_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub static mut php_event_exception_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1897,7 +1893,6 @@ static mut event_deps: [zend_module_dep; 2] = [
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ];
-#[no_mangle]
 pub static mut event_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,
@@ -8189,7 +8184,6 @@ unsafe fn register_classes() {
         ZEND_ACC_PUBLIC,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -9575,7 +9569,6 @@ pub unsafe extern "C" fn zm_shutdown_event(
     zend_hash_destroy(&raw mut classes);
     return SUCCESS;
 }
-#[no_mangle]
 pub extern "C" fn zm_activate_event(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

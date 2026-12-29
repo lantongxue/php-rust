@@ -2344,7 +2344,6 @@ pub static mut curl_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zm_globals_ctor_curl(
     mut curl_globals_0: *mut zend_curl_globals,
 ) {
@@ -2651,7 +2650,6 @@ pub unsafe extern "C" fn zm_info_curl(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_curl(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3968,7 +3966,6 @@ pub unsafe extern "C" fn init_curl_handle_into_zval(
     init_curl_handle(ch);
     return ch;
 }
-#[no_mangle]
 pub unsafe extern "C" fn init_curl_handle(mut ch: *mut php_curl) {
     (*ch).to_free = _ecalloc(
         1 as size_t,

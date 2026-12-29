@@ -1600,7 +1600,6 @@ pub const PHP_GD_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_GD_FLIP_HORIZONTAL: zend_long = 1 as zend_long;
 pub const PHP_GD_FLIP_VERTICAL: zend_long = 2 as zend_long;
 pub const PHP_GD_FLIP_BOTH: zend_long = 3 as zend_long;
-#[no_mangle]
 pub static mut gd_image_ce: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -1649,7 +1648,6 @@ fn php_gd_exgdimage_from_zobj_p(
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(40 as ::core::ffi::c_ulong as isize)) as *mut php_gd_image_object;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_gd_libgdimageptr_from_zval_p(
     mut zp: *mut zval,
 ) -> *mut gdImageStruct {
@@ -1688,7 +1686,6 @@ unsafe extern "C" fn php_gd_image_object_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return zend_std_get_properties(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_gd_assign_libgdimageptr_as_extgdimage(
     mut val: *mut zval,
     mut image: gdImagePtr,
@@ -1881,7 +1878,6 @@ pub static mut ini_entries: [zend_ini_entry_def; 2] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 2];
-#[no_mangle]
 pub unsafe extern "C" fn php_gd_error_method(
     mut type_0: ::core::ffi::c_int,
     mut format: *const ::core::ffi::c_char,
@@ -1906,7 +1902,6 @@ pub unsafe extern "C" fn php_gd_error_method(
         args, // round 504: args is already core VaList (php_verror decl/definition ABI); c2rust as_va_list does not exist on it
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1943,7 +1938,6 @@ pub unsafe extern "C" fn zm_shutdown_gd(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_gd(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -16358,14 +16352,12 @@ pub unsafe extern "C" fn zif_imagegetclip(
 }
 pub const TTFTEXT_DRAW: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TTFTEXT_BBOX: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn zif_imageftbbox(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagettftext_common(execute_data, return_value, TTFTEXT_BBOX);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_imagefttext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

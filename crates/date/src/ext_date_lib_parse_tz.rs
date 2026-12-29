@@ -3992,7 +3992,6 @@ pub unsafe extern "C" fn timelib_tzinfo_clone(mut tz: *mut timelib_tzinfo) -> *m
     }
     return tmp;
 }
-#[no_mangle]
 pub unsafe extern "C" fn timelib_fetch_timezone_offset(
     mut tz: *mut timelib_tzinfo,
     mut ts: timelib_sll,

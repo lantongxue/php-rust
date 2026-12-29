@@ -926,7 +926,6 @@ unsafe extern "C" fn php_bz2iop_flush(
         as *mut php_bz2_stream_data_t;
     return BZ2_bzflush((*self_0).bz_file);
 }
-#[no_mangle]
 pub static mut php_stream_bz2io_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
@@ -966,7 +965,6 @@ unsafe fn php_bz2_bzdopen(
     }
     return bz;
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_bz2open_from_BZFILE(
     mut bz: *mut ::core::ffi::c_void,
     mut mode: *const ::core::ffi::c_char,
@@ -1108,7 +1106,6 @@ pub unsafe extern "C" fn _php_stream_bz2open_from_BZFILE(
         mode,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn _php_stream_bz2open(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,

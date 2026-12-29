@@ -705,7 +705,6 @@ unsafe extern "C" fn xpath_callbacks_entry_dtor(mut zv: *mut zval) {
     zend_fcc_dtor(fcc);
     _efree(fcc as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callback_ns_ctor(
     mut ns: *mut php_dom_xpath_callback_ns,
 ) {
@@ -717,7 +716,6 @@ pub unsafe extern "C" fn php_dom_xpath_callback_ns_ctor(
     );
     (*ns).mode = PHP_DOM_REG_FUNC_MODE_NONE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_dom_xpath_callback_ns_dtor(
     mut ns: *mut php_dom_xpath_callback_ns,
 ) {

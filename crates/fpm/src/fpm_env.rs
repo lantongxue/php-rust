@@ -78,7 +78,6 @@ static mut fpm_env_argv: *mut *mut ::core::ffi::c_char = ::core::ptr::null::<
     *mut ::core::ffi::c_char,
 >() as *mut *mut ::core::ffi::c_char;
 static mut fpm_env_argv_len: size_t = 0 as size_t;
-#[no_mangle]
 pub unsafe extern "C" fn fpm_env_setproctitle(mut title: *mut ::core::ffi::c_char) {
     let mut prefixlen: size_t = strlen(SETPROCTITLE_PREFIX.as_ptr());
     if php_zend_type_core::ptr_is_present(fpm_env_argv.is_null()) && fpm_env_argv_len > prefixlen.wrapping_add(3 as size_t)

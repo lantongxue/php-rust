@@ -1007,7 +1007,6 @@ static mut php_hash_hashtable: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
 pub static mut php_hashcontext_ce: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut php_hashcontext_handlers: zend_object_handlers = _zend_object_handlers {
@@ -1047,7 +1046,6 @@ pub unsafe extern "C" fn php_hash_fetch_ops(mut algo: *mut zend_string) -> *cons
     zend_string_release(lower as *mut zend_string);
     return ops;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_hash_register_algo(
     mut algo: *const ::core::ffi::c_char,
     mut ops: *const php_hash_ops,
@@ -4190,7 +4188,6 @@ pub unsafe extern "C" fn zim_HashContext___debugInfo(
         &raw mut tmp,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_hash(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

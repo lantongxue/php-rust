@@ -3376,7 +3376,6 @@ unsafe fn checkImagickVersion() {
         imageMagickLibraryVersion as ::core::ffi::c_ulong,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_startup_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3956,7 +3955,6 @@ pub unsafe extern "C" fn zm_shutdown_imagick(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_activate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -3967,7 +3965,6 @@ pub unsafe extern "C" fn zm_activate_imagick(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_deactivate_imagick(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -4009,7 +4006,6 @@ static mut imagick_deps: [zend_module_dep; 4] = [
         type_0: 0 as ::core::ffi::c_uchar,
     },
 ];
-#[no_mangle]
 pub static mut imagick_module_entry: zend_module_entry = {
     _zend_module_entry {
         size: ::core::mem::size_of::<zend_module_entry>() as ::core::ffi::c_ushort,

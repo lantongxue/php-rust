@@ -173,7 +173,6 @@ pub unsafe extern "C" fn zif_collator_create(
     }
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zim_Collator___construct(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -657,7 +656,6 @@ unsafe fn collator_skip_ws(mut end_ptr: *const u16) -> *const u16 {
 }
 
 /// collator_is_numeric(): returns IS_LONG / IS_DOUBLE / 0
-#[no_mangle]
 pub unsafe extern "C" fn collator_is_numeric(
     str_: *mut u16,
     length: i32,
@@ -792,7 +790,6 @@ pub unsafe extern "C" fn collator_convert_hash_from_utf16_to_utf8(
     });
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_zstr_utf16_to_utf8(
     utf16_zval: *mut zval,
     rv: *mut zval,
@@ -818,7 +815,6 @@ pub unsafe extern "C" fn collator_convert_zstr_utf16_to_utf8(
     rv
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_zstr_utf8_to_utf16(
     utf8_str: *mut zend_string,
 ) -> *mut zend_string {
@@ -835,7 +831,6 @@ pub unsafe extern "C" fn collator_convert_zstr_utf8_to_utf16(
     zstr
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_object_to_string(
     obj: *mut zval,
     rv: *mut zval,
@@ -880,7 +875,6 @@ pub unsafe extern "C" fn collator_convert_object_to_string(
     zstr
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_string_to_number_if_possible(
     str_: *mut zval,
     rv: *mut zval,
@@ -925,7 +919,6 @@ pub unsafe extern "C" fn collator_convert_string_to_number(
     num
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_convert_string_to_double(
     str_: *mut zval,
     rv: *mut zval,
@@ -937,7 +930,6 @@ pub unsafe extern "C" fn collator_convert_string_to_double(
     num
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_zval_to_string(arg: *mut zval) -> *mut zend_string {
     if (*arg).u1 & 0xff == IS_STRING {
         return zstr_copy((*arg).value.str_0);
@@ -948,7 +940,6 @@ pub unsafe extern "C" fn collator_zval_to_string(arg: *mut zval) -> *mut zend_st
     utf16_str
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn collator_normalize_sort_argument(
     arg: *mut zval,
     rv: *mut zval,
