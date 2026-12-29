@@ -457,7 +457,7 @@ pub unsafe extern "C" fn zif_intltz_create_enumeration(
         let mut st: UErrorCode = U_ZERO_ERROR;
         enum_to_vec(ucal_openCountryTimeZones(country.as_ptr(), &raw mut st))
     } else {
-        if timezone_shift < i32::MIN as i64 || timezone_shift > i32::MAX as i64 {
+        if !crate::intl_core::int32_arg_valid(timezone_shift) {
             zend_argument_value_error(
                 1,
                 b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
@@ -535,7 +535,7 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
     let mut offset: i32 = 0;
     let mut offsetp: *const i32 = ::core::ptr::null();
     if !arg3isnull {
-        if offset_arg < i32::MIN as i64 || offset_arg > i32::MAX as i64 {
+        if !crate::intl_core::int32_arg_valid(offset_arg) {
             zend_argument_value_error(
                 3,
                 b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
@@ -689,7 +689,7 @@ pub unsafe extern "C" fn zif_intltz_get_equivalent_id(
     {
         return;
     }
-    if index < i32::MIN as i64 || index > i32::MAX as i64 {
+    if !crate::intl_core::int32_arg_valid(index) {
         zend_argument_value_error(
             2,
             b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,

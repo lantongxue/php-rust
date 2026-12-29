@@ -1138,7 +1138,7 @@ unsafe fn convert_arg(
                 Some(Converted::Long(d as i32))
             } else if ty == IS_LONG {
                 let l = (*elem).value.lval;
-                if l > i32::MAX as i64 || l < i32::MIN as i64 {
+                if !crate::intl_core::int32_arg_valid(l) {
                     set_err_msg(mfo, U_ILLEGAL_ARGUMENT_ERROR, b"Found PHP integer with absolute value too large for 32 bit integer argument\0", ::core::ptr::null());
                     return None;
                 }
@@ -1361,7 +1361,7 @@ fn rewrite_arg(
     // cannot carry faithfully.
     if occ.arg_type == ArgType::Int64 {
         let v = value.as_int64();
-        if v > i32::MAX as i64 || v < i32::MIN as i64 {
+        if !crate::intl_core::int32_arg_valid(v) {
             let text = unsafe { format_int64_literal(locale, v) };
             quote_literal(out, &text);
             return;

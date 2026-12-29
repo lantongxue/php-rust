@@ -52,6 +52,14 @@ pub fn transliterate_range_error(start: i64, limit: i64) -> i32 {
     }
 }
 
+
+/// ICU int32 argument guard shared by the intl adapters:
+/// zend_long values outside the i32 range are ValueErrors
+/// before the ICU call.
+pub fn int32_arg_valid(v: i64) -> bool {
+    (i32::MIN as i64..=i32::MAX as i64).contains(&v)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -84,5 +92,7 @@ mod tests {
         assert_eq!(transliterate_range_error(-1, -2), 1);
         assert_eq!(transliterate_range_error(-1, -1), 2);
         assert_eq!(transliterate_range_error(3, 2), 3);
+        assert!(int32_arg_valid(-2147483648) && int32_arg_valid(2147483647));
+        assert!(!int32_arg_valid(-2147483649) && !int32_arg_valid(2147483648));
     }
 }

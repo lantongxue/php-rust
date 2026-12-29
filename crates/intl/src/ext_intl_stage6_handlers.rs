@@ -312,7 +312,7 @@ unsafe fn rb_array_fetch(
         key = zstr_val(offset_str);
         (*rb).child = ures_getByKey((*rb).me, key, (*rb).child, &raw mut (*rb).err.code);
     } else {
-        if offset_int < i32::MIN as i64 || offset_int > i32::MAX as i64 {
+        if !crate::intl_core::int32_arg_valid(offset_int) {
             if php_zend_type_core::value_is_nonzero(offset_arg_num) {
                 zend_argument_value_error(
                     offset_arg_num,

@@ -2193,7 +2193,7 @@ pub unsafe extern "C" fn zif_intlgregcal_is_leap_year(
     {
         return;
     }
-    if year < i32::MIN as i64 || year > i32::MAX as i64 {
+    if !crate::intl_core::int32_arg_valid(year) {
         zend_argument_value_error(
             arg_pos(execute_data, 2),
             b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
@@ -2424,7 +2424,7 @@ unsafe fn greg_constructor_body(
         (*co).handle = cal as *mut ::core::ffi::c_void;
     } else {
         for i in 0..variant {
-            if largs[i] < i32::MIN as i64 || largs[i] > i32::MAX as i64 {
+            if !crate::intl_core::int32_arg_valid(largs[i]) {
                 zend_argument_value_error(
                     (i + 1) as u32,
                     b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
@@ -2499,7 +2499,7 @@ pub unsafe extern "C" fn zim_IntlGregorianCalendar_createFromDate(
         return;
     }
     for (v, pos) in [(year, 1u32), (month, 2), (day, 3)] {
-        if v < i32::MIN as i64 || v > i32::MAX as i64 {
+        if !crate::intl_core::int32_arg_valid(v) {
             zend_argument_value_error(
                 pos,
                 b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
@@ -2536,7 +2536,7 @@ pub unsafe extern "C" fn zim_IntlGregorianCalendar_createFromDateTime(
         return;
     }
     for (v, pos) in [(year, 1u32), (month, 2), (day, 3), (hour, 4), (minute, 5)] {
-        if v < i32::MIN as i64 || v > i32::MAX as i64 {
+        if !crate::intl_core::int32_arg_valid(v) {
             zend_argument_value_error(
                 pos,
                 b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
@@ -2549,7 +2549,7 @@ pub unsafe extern "C" fn zim_IntlGregorianCalendar_createFromDateTime(
     if second_is_null {
         greg_create_from_fields(&[year, month, day, hour, minute, 0], 5, return_value);
     } else {
-        if second < i32::MIN as i64 || second > i32::MAX as i64 {
+        if !crate::intl_core::int32_arg_valid(second) {
             zend_argument_value_error(
                 6,
                 b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,

@@ -533,7 +533,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
     {
         return;
     }
-    if lstart < i32::MIN as i64 || lstart > i32::MAX as i64 {
+    if !crate::intl_core::int32_arg_valid(lstart) {
         zend_argument_value_error(
             2,
             b"is too large\0".as_ptr() as *const ::core::ffi::c_char,
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn zif_grapheme_substr(
     if no_length {
         length = str_len as i64;
     }
-    if length < i32::MIN as i64 || length > i32::MAX as i64 {
+    if !crate::intl_core::int32_arg_valid(length) {
         zend_argument_value_error(
             3,
             b"is too large\0".as_ptr() as *const ::core::ffi::c_char,

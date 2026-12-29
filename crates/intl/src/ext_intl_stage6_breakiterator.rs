@@ -819,7 +819,7 @@ unsafe fn bi_int32_arg(
     // fetch happens after range check upstream, but INIT_VARS
     // already reset the global error; object error reset is in
     // FETCH. Range check first:
-    if arg < i32::MIN as i64 || arg > i32::MAX as i64 {
+    if !crate::intl_core::int32_arg_valid(arg) {
         zend_argument_value_error(
             1,
             b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
@@ -907,7 +907,7 @@ pub unsafe extern "C" fn zim_IntlBreakIterator_isBoundary(
     {
         return;
     }
-    if offset < i32::MIN as i64 || offset > i32::MAX as i64 {
+    if !crate::intl_core::int32_arg_valid(offset) {
         zend_argument_value_error(
             1,
             b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,

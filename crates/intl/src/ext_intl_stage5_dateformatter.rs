@@ -1152,7 +1152,7 @@ unsafe fn arr_ele(
         return 0;
     }
     let v = (*ele).value.lval;
-    if v > i32::MAX as i64 || v < i32::MIN as i64 {
+    if !crate::intl_core::int32_arg_valid(v) {
         let mut msg: *mut ::core::ffi::c_char = ::core::ptr::null_mut();
         zend_spprintf(
             &raw mut msg,
@@ -1683,7 +1683,7 @@ unsafe fn parse_common(
     if php_zend_type_core::ptr_is_present(z_parse_pos.is_null()) {
         let tmp = zval_deref(z_parse_pos);
         let long_pos = offset_override.unwrap_or_else(|| zval_get_long(tmp));
-        if long_pos > i32::MAX as i64 || long_pos < i32::MIN as i64 {
+        if !crate::intl_core::int32_arg_valid(long_pos) {
             intl_error_set_code(::core::ptr::null_mut(), U_ILLEGAL_ARGUMENT_ERROR);
             intl_error_set_custom_msg(
                 ::core::ptr::null_mut(),

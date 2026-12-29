@@ -1285,7 +1285,7 @@ pub unsafe fn value_error_out_of_bound(
     value: i64,
     zpp_pos: u32,
 ) -> bool {
-    if value < i32::MIN as i64 || value > i32::MAX as i64 {
+    if !crate::intl_core::int32_arg_valid(value) {
         zend_argument_value_error(
             arg_pos(execute_data, zpp_pos),
             b"must be between %d and %d\0".as_ptr() as *const ::core::ffi::c_char,
