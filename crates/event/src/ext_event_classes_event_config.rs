@@ -205,7 +205,7 @@ use php_zend_helpers::zval_get_type;
 
 use php_zend_helpers::php_event_config_fetch_object;
 
-pub unsafe extern "C" fn zim_EventConfig___construct(
+pub unsafe fn zim_EventConfig___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -246,7 +246,7 @@ pub unsafe extern "C" fn zim_EventConfig___construct(
     };
     (*cfg).ptr = event_config_new();
 }
-pub unsafe extern "C" fn zim_EventConfig___sleep(
+pub unsafe fn zim_EventConfig___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -257,7 +257,7 @@ pub unsafe extern "C" fn zim_EventConfig___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventConfig___wakeup(
+pub unsafe fn zim_EventConfig___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -268,7 +268,7 @@ pub unsafe extern "C" fn zim_EventConfig___wakeup(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventConfig_avoidMethod(
+pub unsafe fn zim_EventConfig_avoidMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -304,7 +304,7 @@ pub unsafe extern "C" fn zim_EventConfig_avoidMethod(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventConfig_requireFeatures(
+pub unsafe fn zim_EventConfig_requireFeatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -336,7 +336,7 @@ pub unsafe extern "C" fn zim_EventConfig_requireFeatures(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventConfig_setMaxDispatchInterval(
+pub unsafe fn zim_EventConfig_setMaxDispatchInterval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -387,7 +387,7 @@ pub unsafe extern "C" fn zim_EventConfig_setMaxDispatchInterval(
         );
     };
 }
-pub unsafe extern "C" fn zim_EventConfig_setFlags(
+pub unsafe fn zim_EventConfig_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

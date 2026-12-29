@@ -1,3 +1,5 @@
+use crate::ext_dom_element::zim_DOMElement_getElementsByTagName;
+use crate::ext_dom_element::zim_DOMElement_getElementsByTagNameNS;
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
@@ -344,14 +346,6 @@ extern "C" {
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn zim_DOMElement_getElementsByTagNameNS(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zim_DOMElement_getElementsByTagName(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
     fn dom_parent_node_children(obj: *mut dom_object) -> *mut zval;
     fn dom_documenttype_public_id_read(
         obj: *mut dom_object,
@@ -3385,13 +3379,13 @@ unsafe fn dom_import_simplexml_common(
         return;
     };
 }
-pub unsafe extern "C" fn zif_dom_import_simplexml(
+pub unsafe fn zif_dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_import_simplexml_common(execute_data, return_value, PHP_LIBXML_CLASS_LEGACY);
 }
-pub unsafe extern "C" fn zif_Dom_import_simplexml(
+pub unsafe fn zif_Dom_import_simplexml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

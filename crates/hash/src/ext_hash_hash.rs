@@ -1480,7 +1480,7 @@ unsafe fn php_hash_do_hash(
         return;
     };
 }
-pub unsafe extern "C" fn zif_hash(
+pub unsafe fn zif_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1674,7 +1674,7 @@ pub unsafe extern "C" fn zif_hash(
         args,
     );
 }
-pub unsafe extern "C" fn zif_hash_file(
+pub unsafe fn zif_hash_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2147,7 +2147,7 @@ unsafe fn php_hash_do_hash_hmac(
         return;
     };
 }
-pub unsafe extern "C" fn zif_hash_hmac(
+pub unsafe fn zif_hash_hmac(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2182,7 +2182,7 @@ pub unsafe extern "C" fn zif_hash_hmac(
         false,
     );
 }
-pub unsafe extern "C" fn zif_hash_hmac_file(
+pub unsafe fn zif_hash_hmac_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2217,7 +2217,7 @@ pub unsafe extern "C" fn zif_hash_hmac_file(
         true,
     );
 }
-pub unsafe extern "C" fn zif_hash_init(
+pub unsafe fn zif_hash_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2385,7 +2385,7 @@ pub unsafe extern "C" fn zif_hash_init(
         (*hash).key = K as *mut ::core::ffi::c_uchar;
     }
 }
-pub unsafe extern "C" fn zif_hash_update(
+pub unsafe fn zif_hash_update(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2421,7 +2421,7 @@ pub unsafe extern "C" fn zif_hash_update(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_hash_update_stream(
+pub unsafe fn zif_hash_update_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2620,7 +2620,7 @@ pub unsafe extern "C" fn zif_hash_update_stream(
     (*__z_3).value.lval = didread;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_hash_update_file(
+pub unsafe fn zif_hash_update_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2700,7 +2700,7 @@ pub unsafe extern "C" fn zif_hash_update_file(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = (if php_zend_type_core::value_is_nonnegative(n) { IS_TRUE } else { IS_FALSE }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_hash_final(
+pub unsafe fn zif_hash_final(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2807,7 +2807,7 @@ pub unsafe extern "C" fn zif_hash_final(
         return;
     };
 }
-pub unsafe extern "C" fn zif_hash_copy(
+pub unsafe fn zif_hash_copy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2851,7 +2851,7 @@ pub unsafe extern "C" fn zif_hash_copy(
         return;
     }
 }
-pub unsafe extern "C" fn zif_hash_algos(
+pub unsafe fn zif_hash_algos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2905,7 +2905,7 @@ pub unsafe extern "C" fn zif_hash_algos(
         _p = _p.offset(1);
     }
 }
-pub unsafe extern "C" fn zif_hash_hmac_algos(
+pub unsafe fn zif_hash_hmac_algos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2963,7 +2963,7 @@ pub unsafe extern "C" fn zif_hash_hmac_algos(
         _p = _p.offset(1);
     }
 }
-pub unsafe extern "C" fn zif_hash_hkdf(
+pub unsafe fn zif_hash_hkdf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3337,7 +3337,7 @@ pub unsafe extern "C" fn zif_hash_hkdf(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_hash_pbkdf2(
+pub unsafe fn zif_hash_pbkdf2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3811,7 +3811,7 @@ pub unsafe extern "C" fn zif_hash_pbkdf2(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zif_hash_equals(
+pub unsafe fn zif_hash_equals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3851,7 +3851,7 @@ pub unsafe extern "C" fn zif_hash_equals(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_HashContext___construct(
+pub unsafe fn zim_HashContext___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3936,7 +3936,7 @@ unsafe extern "C" fn php_hashcontext_clone(mut zobj: *mut zend_object) -> *mut z
     }
     return znew;
 }
-pub unsafe extern "C" fn zim_HashContext___serialize(
+pub unsafe fn zim_HashContext___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4026,7 +4026,7 @@ pub unsafe extern "C" fn zim_HashContext___serialize(
         (*(*hash).ops).algo,
     );
 }
-pub unsafe extern "C" fn zim_HashContext___unserialize(
+pub unsafe fn zim_HashContext___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4139,7 +4139,7 @@ pub unsafe extern "C" fn zim_HashContext___unserialize(
         (*members_zv).value.arr as *mut HashTable,
     );
 }
-pub unsafe extern "C" fn zim_HashContext___debugInfo(
+pub unsafe fn zim_HashContext___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

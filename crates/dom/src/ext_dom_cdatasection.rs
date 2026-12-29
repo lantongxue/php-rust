@@ -262,7 +262,7 @@ pub const INDEX_SIZE_ERR: dom_exception_code = 1;
 pub const PHP_ERR: dom_exception_code = 0;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe extern "C" fn zim_DOMCdataSection___construct(
+pub unsafe fn zim_DOMCdataSection___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

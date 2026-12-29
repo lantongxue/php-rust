@@ -713,7 +713,7 @@ unsafe extern "C" fn _bev_ssl_callback(
     );
     return bev;
 }
-pub unsafe extern "C" fn zim_EventHttp___sleep(
+pub unsafe fn zim_EventHttp___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -724,7 +724,7 @@ pub unsafe extern "C" fn zim_EventHttp___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventHttp___wakeup(
+pub unsafe fn zim_EventHttp___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -746,7 +746,7 @@ pub unsafe extern "C" fn _php_event_free_http_cb(mut http_cb: *mut php_event_htt
     php_event_free_callback(&raw mut (*http_cb).cb);
     _efree(http_cb as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_EventHttp___construct(
+pub unsafe fn zim_EventHttp___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -828,7 +828,7 @@ pub unsafe extern "C" fn zim_EventHttp___construct(
         );
     }
 }
-pub unsafe extern "C" fn zim_EventHttp_accept(
+pub unsafe fn zim_EventHttp_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -867,7 +867,7 @@ pub unsafe extern "C" fn zim_EventHttp_accept(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttp_bind(
+pub unsafe fn zim_EventHttp_bind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -905,7 +905,7 @@ pub unsafe extern "C" fn zim_EventHttp_bind(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttp_setCallback(
+pub unsafe fn zim_EventHttp_setCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -987,7 +987,7 @@ pub unsafe extern "C" fn zim_EventHttp_setCallback(
     (*cb).next = cb_head;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttp_setDefaultCallback(
+pub unsafe fn zim_EventHttp_setDefaultCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1069,7 +1069,7 @@ pub unsafe extern "C" fn zim_EventHttp_setDefaultCallback(
         http as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zim_EventHttp_setAllowedMethods(
+pub unsafe fn zim_EventHttp_setAllowedMethods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1108,7 +1108,7 @@ pub unsafe extern "C" fn zim_EventHttp_setAllowedMethods(
     };
     evhttp_set_allowed_methods((*http).ptr, methods as uint16_t);
 }
-pub unsafe extern "C" fn zim_EventHttp_setMaxBodySize(
+pub unsafe fn zim_EventHttp_setMaxBodySize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1136,7 +1136,7 @@ pub unsafe extern "C" fn zim_EventHttp_setMaxBodySize(
     };
     evhttp_set_max_body_size((*http).ptr, value as ssize_t);
 }
-pub unsafe extern "C" fn zim_EventHttp_setMaxHeadersSize(
+pub unsafe fn zim_EventHttp_setMaxHeadersSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1164,7 +1164,7 @@ pub unsafe extern "C" fn zim_EventHttp_setMaxHeadersSize(
     };
     evhttp_set_max_headers_size((*http).ptr, value as ssize_t);
 }
-pub unsafe extern "C" fn zim_EventHttp_setTimeout(
+pub unsafe fn zim_EventHttp_setTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1192,7 +1192,7 @@ pub unsafe extern "C" fn zim_EventHttp_setTimeout(
     };
     evhttp_set_timeout((*http).ptr, value as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_EventHttp_addServerAlias(
+pub unsafe fn zim_EventHttp_addServerAlias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1228,7 +1228,7 @@ pub unsafe extern "C" fn zim_EventHttp_addServerAlias(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttp_removeServerAlias(
+pub unsafe fn zim_EventHttp_removeServerAlias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

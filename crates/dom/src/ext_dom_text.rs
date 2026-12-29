@@ -413,7 +413,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe extern "C" fn zim_DOMText___construct(
+pub unsafe fn zim_DOMText___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -495,7 +495,7 @@ pub unsafe extern "C" fn dom_text_whole_text_read(
     }) as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_DOMText_splitText(
+pub unsafe fn zim_DOMText_splitText(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -566,7 +566,7 @@ pub unsafe extern "C" fn zim_DOMText_splitText(
     }
     php_dom_create_object(nnode, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMText_isWhitespaceInElementContent(
+pub unsafe fn zim_DOMText_isWhitespaceInElementContent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

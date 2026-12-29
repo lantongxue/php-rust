@@ -422,7 +422,7 @@ pub unsafe extern "C" fn dom_characterdata_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_DOMCharacterData_substringData(
+pub unsafe fn zim_DOMCharacterData_substringData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -537,14 +537,14 @@ unsafe fn dom_character_data_append_data(
         arg_len as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_DOMCharacterData_appendData(
+pub unsafe fn zim_DOMCharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_character_data_append_data(execute_data, return_value);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Dom_CharacterData_appendData(
+pub unsafe fn zim_Dom_CharacterData_appendData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -621,13 +621,13 @@ unsafe fn dom_character_data_insert_data(
         return;
     }
 }
-pub unsafe extern "C" fn zim_DOMCharacterData_insertData(
+pub unsafe fn zim_DOMCharacterData_insertData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_character_data_insert_data(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_CharacterData_insertData(
+pub unsafe fn zim_Dom_CharacterData_insertData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -709,13 +709,13 @@ unsafe fn dom_character_data_delete_data(
         return;
     }
 }
-pub unsafe extern "C" fn zim_DOMCharacterData_deleteData(
+pub unsafe fn zim_DOMCharacterData_deleteData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_character_data_delete_data(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_CharacterData_deleteData(
+pub unsafe fn zim_Dom_CharacterData_deleteData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -809,13 +809,13 @@ unsafe fn dom_character_data_replace_data(
         return;
     }
 }
-pub unsafe extern "C" fn zim_DOMCharacterData_replaceData(
+pub unsafe fn zim_DOMCharacterData_replaceData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_character_data_replace_data(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_CharacterData_replaceData(
+pub unsafe fn zim_Dom_CharacterData_replaceData(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

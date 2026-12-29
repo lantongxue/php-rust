@@ -421,7 +421,7 @@ pub unsafe extern "C" fn dom_nodelist_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_DOMNodeList_count(
+pub unsafe fn zim_DOMNodeList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -438,7 +438,7 @@ pub unsafe extern "C" fn zim_DOMNodeList_count(
     (*__z).value.lval = php_dom_get_nodelist_length(intern);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_DOMNodeList_item(
+pub unsafe fn zim_DOMNodeList_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -519,7 +519,7 @@ pub unsafe extern "C" fn zim_DOMNodeList_item(
     let mut objmap: *mut dom_nnodemap_object = (*intern).ptr as *mut dom_nnodemap_object;
     php_dom_obj_map_get_item_into_zval(objmap, index, return_value);
 }
-pub unsafe extern "C" fn zim_DOMNodeList_getIterator(
+pub unsafe fn zim_DOMNodeList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

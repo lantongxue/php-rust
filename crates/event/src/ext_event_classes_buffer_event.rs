@@ -823,7 +823,7 @@ unsafe extern "C" fn bevent_event_cb(
 extern "C" fn is_valid_ssl_state(mut state: zend_long) -> zend_bool {
     return crate::event_core::is_valid_ssl_state(state);
 }
-pub unsafe extern "C" fn zim_EventBufferEvent___construct(
+pub unsafe fn zim_EventBufferEvent___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1026,7 +1026,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent___construct(
         );
     }
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_free(
+pub unsafe fn zim_EventBufferEvent_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1057,7 +1057,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_free(
         php_event_base_zval_release(&raw mut (*bev).base);
     }
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_close(
+pub unsafe fn zim_EventBufferEvent_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1086,7 +1086,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_close(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_createPair(
+pub unsafe fn zim_EventBufferEvent_createPair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1180,7 +1180,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_createPair(
         i += 1;
     }
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_connect(
+pub unsafe fn zim_EventBufferEvent_connect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1274,7 +1274,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_connect(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_connectHost(
+pub unsafe fn zim_EventBufferEvent_connectHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1359,7 +1359,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_connectHost(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_getDnsErrorString(
+pub unsafe fn zim_EventBufferEvent_getDnsErrorString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1416,7 +1416,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_getDnsErrorString(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_setCallbacks(
+pub unsafe fn zim_EventBufferEvent_setCallbacks(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1569,7 +1569,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_setCallbacks(
         bev as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_enable(
+pub unsafe fn zim_EventBufferEvent_enable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1611,7 +1611,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_enable(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_disable(
+pub unsafe fn zim_EventBufferEvent_disable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1653,7 +1653,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_disable(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_getEnabled(
+pub unsafe fn zim_EventBufferEvent_getEnabled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1695,7 +1695,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_getEnabled(
     (*__z).value.lval = bufferevent_get_enabled((*bev).bevent) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_getInput(
+pub unsafe fn zim_EventBufferEvent_getInput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1743,7 +1743,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_getInput(
     (*b).buf = bufferevent_get_input((*bev).bevent);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_getOutput(
+pub unsafe fn zim_EventBufferEvent_getOutput(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1791,7 +1791,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_getOutput(
     (*b).buf = bufferevent_get_output((*bev).bevent);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_setWatermark(
+pub unsafe fn zim_EventBufferEvent_setWatermark(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1838,7 +1838,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_setWatermark(
         highmark as size_t,
     );
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_write(
+pub unsafe fn zim_EventBufferEvent_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1886,7 +1886,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_write(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_writeBuffer(
+pub unsafe fn zim_EventBufferEvent_writeBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1935,7 +1935,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_writeBuffer(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_read(
+pub unsafe fn zim_EventBufferEvent_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2002,7 +2002,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_read(
     }
     _efree(data as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_readBuffer(
+pub unsafe fn zim_EventBufferEvent_readBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2051,7 +2051,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_readBuffer(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_setPriority(
+pub unsafe fn zim_EventBufferEvent_setPriority(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2093,7 +2093,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_setPriority(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_setTimeouts(
+pub unsafe fn zim_EventBufferEvent_setTimeouts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2146,7 +2146,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_setTimeouts(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_createSslFilter(
+pub unsafe fn zim_EventBufferEvent_createSslFilter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2266,7 +2266,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_createSslFilter(
     (*bev).output.u1.type_info = IS_UNDEF as uint32_t;
     (*bev).data.u1.type_info = IS_UNDEF as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_sslSocket(
+pub unsafe fn zim_EventBufferEvent_sslSocket(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2369,7 +2369,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_sslSocket(
     (*_z1).u1.type_info = _t;
     php_event_base_zval_copy(&raw mut (*bev).base, zbase);
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_sslError(
+pub unsafe fn zim_EventBufferEvent_sslError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2427,7 +2427,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_sslError(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_sslRenegotiate(
+pub unsafe fn zim_EventBufferEvent_sslRenegotiate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2467,7 +2467,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_sslRenegotiate(
     }
     bufferevent_ssl_renegotiate((*bev).bevent);
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_sslGetCipherInfo(
+pub unsafe fn zim_EventBufferEvent_sslGetCipherInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2539,7 +2539,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_sslGetCipherInfo(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_sslGetCipherName(
+pub unsafe fn zim_EventBufferEvent_sslGetCipherName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2595,7 +2595,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_sslGetCipherName(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_sslGetCipherVersion(
+pub unsafe fn zim_EventBufferEvent_sslGetCipherVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2651,7 +2651,7 @@ pub unsafe extern "C" fn zim_EventBufferEvent_sslGetCipherVersion(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBufferEvent_sslGetProtocol(
+pub unsafe fn zim_EventBufferEvent_sslGetProtocol(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

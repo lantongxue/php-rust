@@ -350,7 +350,7 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe extern "C" fn zim_DOMImplementation_hasFeature(
+pub unsafe fn zim_DOMImplementation_hasFeature(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -373,7 +373,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_hasFeature(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_DOMImplementation_createDocumentType(
+pub unsafe fn zim_DOMImplementation_createDocumentType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -463,7 +463,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocumentType(
         ::core::ptr::null_mut::<dom_object>(),
     );
 }
-pub unsafe extern "C" fn zim_Dom_Implementation_createDocumentType(
+pub unsafe fn zim_Dom_Implementation_createDocumentType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -523,7 +523,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocumentType(
         ::core::ptr::null_mut::<dom_object>(),
     );
 }
-pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
+pub unsafe fn zim_DOMImplementation_createDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -684,7 +684,7 @@ pub unsafe extern "C" fn zim_DOMImplementation_createDocument(
         );
     }
 }
-pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
+pub unsafe fn zim_Dom_Implementation_createDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -818,7 +818,7 @@ pub unsafe extern "C" fn zim_Dom_Implementation_createDocument(
     xmlFreeDoc(document);
     php_dom_private_data_destroy(private_data);
 }
-pub unsafe extern "C" fn zim_Dom_Implementation_createHTMLDocument(
+pub unsafe fn zim_Dom_Implementation_createHTMLDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

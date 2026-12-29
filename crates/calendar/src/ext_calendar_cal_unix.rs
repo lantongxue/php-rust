@@ -181,7 +181,7 @@ pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type tm = php_zend_layout::Tm;
 pub const IS_FALSE: ::core::ffi::c_int = 2;
 pub const IS_LONG: ::core::ffi::c_int = 4;
-pub unsafe extern "C" fn zif_unixtojd(
+pub unsafe fn zif_unixtojd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -236,7 +236,7 @@ pub unsafe extern "C" fn zif_unixtojd(
     ).unwrap_or(0);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_jdtounix(
+pub unsafe fn zif_jdtounix(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {

@@ -331,7 +331,7 @@ use php_zend_helpers::zend_string_init;
 
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe extern "C" fn zim_DOMProcessingInstruction___construct(
+pub unsafe fn zim_DOMProcessingInstruction___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

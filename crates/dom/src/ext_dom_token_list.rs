@@ -1376,7 +1376,7 @@ pub unsafe extern "C" fn dom_token_list_value_write(
     );
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_item(
+pub unsafe fn zim_Dom_TokenList_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1456,7 +1456,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_item(
         index,
     );
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_contains(
+pub unsafe fn zim_Dom_TokenList_contains(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1597,7 +1597,7 @@ unsafe fn dom_validate_tokens_varargs(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_add(
+pub unsafe fn zim_Dom_TokenList_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1673,7 +1673,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_add(
     }
     dom_token_list_update(intern);
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_remove(
+pub unsafe fn zim_Dom_TokenList_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1749,7 +1749,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_remove(
     }
     dom_token_list_update(intern);
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
+pub unsafe fn zim_Dom_TokenList_toggle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1887,7 +1887,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_toggle(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_replace(
+pub unsafe fn zim_Dom_TokenList_replace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2025,7 +2025,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_replace(
     dom_token_list_update(intern);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_supports(
+pub unsafe fn zim_Dom_TokenList_supports(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2104,7 +2104,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_supports(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_count(
+pub unsafe fn zim_Dom_TokenList_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2121,7 +2121,7 @@ pub unsafe extern "C" fn zim_Dom_TokenList_count(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Dom_TokenList_getIterator(
+pub unsafe fn zim_Dom_TokenList_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

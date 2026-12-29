@@ -2007,7 +2007,7 @@ pub unsafe extern "C" fn zm_info_gd(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zif_gd_info(
+pub unsafe fn zif_gd_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2105,7 +2105,7 @@ pub unsafe extern "C" fn zif_gd_info(
         false,
     );
 }
-pub unsafe extern "C" fn zif_imageloadfont(
+pub unsafe fn zif_imageloadfont(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2485,7 +2485,7 @@ pub unsafe extern "C" fn zif_imageloadfont(
         .font;
     *fresh6 = font;
 }
-pub unsafe extern "C" fn zif_imagesetstyle(
+pub unsafe fn zif_imagesetstyle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2648,7 +2648,7 @@ pub unsafe extern "C" fn zif_imagesetstyle(
     _efree(stylearr as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecreatetruecolor(
+pub unsafe fn zif_imagecreatetruecolor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2782,7 +2782,7 @@ pub unsafe extern "C" fn zif_imagecreatetruecolor(
     }
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, im);
 }
-pub unsafe extern "C" fn zif_imageistruecolor(
+pub unsafe fn zif_imageistruecolor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2873,7 +2873,7 @@ pub unsafe extern "C" fn zif_imageistruecolor(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagetruecolortopalette(
+pub unsafe fn zif_imagetruecolortopalette(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3055,7 +3055,7 @@ pub unsafe extern "C" fn zif_imagetruecolortopalette(
         return;
     };
 }
-pub unsafe extern "C" fn zif_imagepalettetotruecolor(
+pub unsafe fn zif_imagepalettetotruecolor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3148,7 +3148,7 @@ pub unsafe extern "C" fn zif_imagepalettetotruecolor(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolormatch(
+pub unsafe fn zif_imagecolormatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3316,7 +3316,7 @@ pub unsafe extern "C" fn zif_imagecolormatch(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesetthickness(
+pub unsafe fn zif_imagesetthickness(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3439,7 +3439,7 @@ pub unsafe extern "C" fn zif_imagesetthickness(
     gdImageSetThickness(im, thick as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagefilledellipse(
+pub unsafe fn zif_imagefilledellipse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3721,7 +3721,7 @@ pub unsafe extern "C" fn zif_imagefilledellipse(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagefilledarc(
+pub unsafe fn zif_imagefilledarc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4116,7 +4116,7 @@ pub unsafe extern "C" fn zif_imagefilledarc(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagealphablending(
+pub unsafe fn zif_imagealphablending(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4239,7 +4239,7 @@ pub unsafe extern "C" fn zif_imagealphablending(
     gdImageAlphaBlending(im, blend as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesavealpha(
+pub unsafe fn zif_imagesavealpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4362,7 +4362,7 @@ pub unsafe extern "C" fn zif_imagesavealpha(
     gdImageSaveAlpha(im, save as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagelayereffect(
+pub unsafe fn zif_imagelayereffect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4485,7 +4485,7 @@ pub unsafe extern "C" fn zif_imagelayereffect(
     gdImageAlphaBlending(im, effect as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorallocatealpha(
+pub unsafe fn zif_imagecolorallocatealpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4765,7 +4765,7 @@ pub unsafe extern "C" fn zif_imagecolorallocatealpha(
     (*__z_4).value.lval = ct as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorresolvealpha(
+pub unsafe fn zif_imagecolorresolvealpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5039,7 +5039,7 @@ pub unsafe extern "C" fn zif_imagecolorresolvealpha(
     ) as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorclosestalpha(
+pub unsafe fn zif_imagecolorclosestalpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5313,7 +5313,7 @@ pub unsafe extern "C" fn zif_imagecolorclosestalpha(
     ) as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorexactalpha(
+pub unsafe fn zif_imagecolorexactalpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5587,7 +5587,7 @@ pub unsafe extern "C" fn zif_imagecolorexactalpha(
     ) as zend_long;
     (*__z_4).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecopyresampled(
+pub unsafe fn zif_imagecopyresampled(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6025,7 +6025,7 @@ pub unsafe extern "C" fn zif_imagecopyresampled(
     gdImageCopyResampled(im_dst, im_src, dstX, dstY, srcX, srcY, dstW, dstH, srcW, srcH);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagerotate(
+pub unsafe fn zif_imagerotate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6202,7 +6202,7 @@ pub unsafe extern "C" fn zif_imagerotate(
     }
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, im_dst);
 }
-pub unsafe extern "C" fn zif_imagesettile(
+pub unsafe fn zif_imagesettile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6349,7 +6349,7 @@ pub unsafe extern "C" fn zif_imagesettile(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesetbrush(
+pub unsafe fn zif_imagesetbrush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6496,7 +6496,7 @@ pub unsafe extern "C" fn zif_imagesetbrush(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecreate(
+pub unsafe fn zif_imagecreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6627,7 +6627,7 @@ pub unsafe extern "C" fn zif_imagecreate(
     }
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, im);
 }
-pub unsafe extern "C" fn zif_imagetypes(
+pub unsafe fn zif_imagetypes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6705,7 +6705,7 @@ unsafe fn _php_image_create_from_string(
     (*io_ctx).gd_free.expect("non-null function pointer")(io_ctx as gdIOCtxPtr);
     return im;
 }
-pub unsafe extern "C" fn zif_imagecreatefromstring(
+pub unsafe fn zif_imagecreatefromstring(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7146,7 +7146,7 @@ unsafe fn _php_image_create_from(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecreatefromgif(
+pub unsafe fn zif_imagecreatefromgif(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7159,7 +7159,7 @@ pub unsafe extern "C" fn zif_imagecreatefromgif(
         Some(gdImageCreateFromGifCtx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromjpeg(
+pub unsafe fn zif_imagecreatefromjpeg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7172,7 +7172,7 @@ pub unsafe extern "C" fn zif_imagecreatefromjpeg(
         Some(gdImageCreateFromJpegCtx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefrompng(
+pub unsafe fn zif_imagecreatefrompng(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7185,7 +7185,7 @@ pub unsafe extern "C" fn zif_imagecreatefrompng(
         Some(gdImageCreateFromPngCtx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromwebp(
+pub unsafe fn zif_imagecreatefromwebp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7198,7 +7198,7 @@ pub unsafe extern "C" fn zif_imagecreatefromwebp(
         Some(gdImageCreateFromWebpCtx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromxbm(
+pub unsafe fn zif_imagecreatefromxbm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7211,7 +7211,7 @@ pub unsafe extern "C" fn zif_imagecreatefromxbm(
         None,
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromxpm(
+pub unsafe fn zif_imagecreatefromxpm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7224,7 +7224,7 @@ pub unsafe extern "C" fn zif_imagecreatefromxpm(
         None,
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromwbmp(
+pub unsafe fn zif_imagecreatefromwbmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7237,7 +7237,7 @@ pub unsafe extern "C" fn zif_imagecreatefromwbmp(
         Some(gdImageCreateFromWBMPCtx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromgd(
+pub unsafe fn zif_imagecreatefromgd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7250,7 +7250,7 @@ pub unsafe extern "C" fn zif_imagecreatefromgd(
         Some(gdImageCreateFromGdCtx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromgd2(
+pub unsafe fn zif_imagecreatefromgd2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7263,7 +7263,7 @@ pub unsafe extern "C" fn zif_imagecreatefromgd2(
         Some(gdImageCreateFromGd2Ctx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromgd2part(
+pub unsafe fn zif_imagecreatefromgd2part(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7276,7 +7276,7 @@ pub unsafe extern "C" fn zif_imagecreatefromgd2part(
         None,
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefrombmp(
+pub unsafe fn zif_imagecreatefrombmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7289,7 +7289,7 @@ pub unsafe extern "C" fn zif_imagecreatefrombmp(
         Some(gdImageCreateFromBmpCtx),
     );
 }
-pub unsafe extern "C" fn zif_imagecreatefromtga(
+pub unsafe fn zif_imagecreatefromtga(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7472,7 +7472,7 @@ unsafe fn _php_image_output(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagexbm(
+pub unsafe fn zif_imagexbm(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7689,7 +7689,7 @@ pub unsafe extern "C" fn zif_imagexbm(
     (*ctx).gd_free.expect("non-null function pointer")(ctx as gdIOCtxPtr);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagegif(
+pub unsafe fn zif_imagegif(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7717,7 +7717,7 @@ pub unsafe extern "C" fn zif_imagegif(
     (*ctx).gd_free.expect("non-null function pointer")(ctx as gdIOCtxPtr);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagepng(
+pub unsafe fn zif_imagepng(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7757,7 +7757,7 @@ pub unsafe extern "C" fn zif_imagepng(
     (*ctx).gd_free.expect("non-null function pointer")(ctx as gdIOCtxPtr);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagewebp(
+pub unsafe fn zif_imagewebp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7796,7 +7796,7 @@ pub unsafe extern "C" fn zif_imagewebp(
     (*ctx).gd_free.expect("non-null function pointer")(ctx as gdIOCtxPtr);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagejpeg(
+pub unsafe fn zif_imagejpeg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7834,7 +7834,7 @@ pub unsafe extern "C" fn zif_imagejpeg(
     (*ctx).gd_free.expect("non-null function pointer")(ctx as gdIOCtxPtr);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagewbmp(
+pub unsafe fn zif_imagewbmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8017,7 +8017,7 @@ pub unsafe extern "C" fn zif_imagewbmp(
     (*ctx).gd_free.expect("non-null function pointer")(ctx as gdIOCtxPtr);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagegd(
+pub unsafe fn zif_imagegd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8028,7 +8028,7 @@ pub unsafe extern "C" fn zif_imagegd(
         b"GD\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_imagegd2(
+pub unsafe fn zif_imagegd2(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8039,7 +8039,7 @@ pub unsafe extern "C" fn zif_imagegd2(
         b"GD2\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zif_imagebmp(
+pub unsafe fn zif_imagebmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8195,7 +8195,7 @@ pub unsafe extern "C" fn zif_imagebmp(
     (*ctx).gd_free.expect("non-null function pointer")(ctx as gdIOCtxPtr);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagedestroy(
+pub unsafe fn zif_imagedestroy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8280,7 +8280,7 @@ pub unsafe extern "C" fn zif_imagedestroy(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorallocate(
+pub unsafe fn zif_imagecolorallocate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8514,7 +8514,7 @@ pub unsafe extern "C" fn zif_imagecolorallocate(
     (*__z_3).value.lval = ct as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagepalettecopy(
+pub unsafe fn zif_imagepalettecopy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8647,7 +8647,7 @@ pub unsafe extern "C" fn zif_imagepalettecopy(
     dst = php_gd_libgdimageptr_from_zval_p(dstim) as gdImagePtr;
     gdImagePaletteCopy(dst, src);
 }
-pub unsafe extern "C" fn zif_imagecolorat(
+pub unsafe fn zif_imagecolorat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8844,7 +8844,7 @@ pub unsafe extern "C" fn zif_imagecolorat(
         return;
     };
 }
-pub unsafe extern "C" fn zif_imagecolorclosest(
+pub unsafe fn zif_imagecolorclosest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9072,7 +9072,7 @@ pub unsafe extern "C" fn zif_imagecolorclosest(
     ) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorclosesthwb(
+pub unsafe fn zif_imagecolorclosesthwb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9300,7 +9300,7 @@ pub unsafe extern "C" fn zif_imagecolorclosesthwb(
     ) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolordeallocate(
+pub unsafe fn zif_imagecolordeallocate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9439,7 +9439,7 @@ pub unsafe extern "C" fn zif_imagecolordeallocate(
         return;
     };
 }
-pub unsafe extern "C" fn zif_imagecolorresolve(
+pub unsafe fn zif_imagecolorresolve(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9667,7 +9667,7 @@ pub unsafe extern "C" fn zif_imagecolorresolve(
     ) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorexact(
+pub unsafe fn zif_imagecolorexact(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -9895,7 +9895,7 @@ pub unsafe extern "C" fn zif_imagecolorexact(
     ) as zend_long;
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorset(
+pub unsafe fn zif_imagecolorset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10208,7 +10208,7 @@ pub unsafe extern "C" fn zif_imagecolorset(
         return;
     };
 }
-pub unsafe extern "C" fn zif_imagecolorsforindex(
+pub unsafe fn zif_imagecolorsforindex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10390,7 +10390,7 @@ pub unsafe extern "C" fn zif_imagecolorsforindex(
         return;
     };
 }
-pub unsafe extern "C" fn zif_imagegammacorrect(
+pub unsafe fn zif_imagegammacorrect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10637,7 +10637,7 @@ pub unsafe extern "C" fn zif_imagegammacorrect(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesetpixel(
+pub unsafe fn zif_imagesetpixel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10837,7 +10837,7 @@ pub unsafe extern "C" fn zif_imagesetpixel(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imageline(
+pub unsafe fn zif_imageline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11115,7 +11115,7 @@ pub unsafe extern "C" fn zif_imageline(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagedashedline(
+pub unsafe fn zif_imagedashedline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11389,7 +11389,7 @@ pub unsafe extern "C" fn zif_imagedashedline(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagerectangle(
+pub unsafe fn zif_imagerectangle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11663,7 +11663,7 @@ pub unsafe extern "C" fn zif_imagerectangle(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagefilledrectangle(
+pub unsafe fn zif_imagefilledrectangle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11937,7 +11937,7 @@ pub unsafe extern "C" fn zif_imagefilledrectangle(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagearc(
+pub unsafe fn zif_imagearc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12295,7 +12295,7 @@ pub unsafe extern "C" fn zif_imagearc(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imageellipse(
+pub unsafe fn zif_imageellipse(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12569,7 +12569,7 @@ pub unsafe extern "C" fn zif_imageellipse(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagefilltoborder(
+pub unsafe fn zif_imagefilltoborder(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -12806,7 +12806,7 @@ pub unsafe extern "C" fn zif_imagefilltoborder(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagefill(
+pub unsafe fn zif_imagefill(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13006,7 +13006,7 @@ pub unsafe extern "C" fn zif_imagefill(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolorstotal(
+pub unsafe fn zif_imagecolorstotal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13095,7 +13095,7 @@ pub unsafe extern "C" fn zif_imagecolorstotal(
     (*__z_0).value.lval = (*im).colorsTotal as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecolortransparent(
+pub unsafe fn zif_imagecolortransparent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13224,7 +13224,7 @@ pub unsafe extern "C" fn zif_imagecolortransparent(
     (*__z_1).value.lval = (*im).transparent as zend_long;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imageinterlace(
+pub unsafe fn zif_imageinterlace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13644,19 +13644,19 @@ unsafe fn php_imagepolygon(
     _efree(points as *mut ::core::ffi::c_void);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagepolygon(
+pub unsafe fn zif_imagepolygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagepolygon(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_imageopenpolygon(
+pub unsafe fn zif_imageopenpolygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagepolygon(execute_data, return_value, -(1 as ::core::ffi::c_int));
 }
-pub unsafe extern "C" fn zif_imagefilledpolygon(
+pub unsafe fn zif_imagefilledpolygon(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -13764,13 +13764,13 @@ unsafe fn php_imagefontsize(
     (*__z_0).value.lval = (if php_zend_type_core::value_is_nonzero(arg) { (*font).h } else { (*font).w }) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagefontwidth(
+pub unsafe fn zif_imagefontwidth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagefontsize(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_imagefontheight(
+pub unsafe fn zif_imagefontheight(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14157,31 +14157,31 @@ unsafe fn php_imagechar(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagechar(
+pub unsafe fn zif_imagechar(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagechar(execute_data, return_value, 0 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_imagecharup(
+pub unsafe fn zif_imagecharup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagechar(execute_data, return_value, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_imagestring(
+pub unsafe fn zif_imagestring(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagechar(execute_data, return_value, 2 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_imagestringup(
+pub unsafe fn zif_imagestringup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagechar(execute_data, return_value, 3 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zif_imagecopy(
+pub unsafe fn zif_imagecopy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14543,7 +14543,7 @@ pub unsafe extern "C" fn zif_imagecopy(
     gdImageCopy(im_dst, im_src, dstX, dstY, srcX, srcY, srcW, srcH);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecopymerge(
+pub unsafe fn zif_imagecopymerge(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -14943,7 +14943,7 @@ pub unsafe extern "C" fn zif_imagecopymerge(
     gdImageCopyMerge(im_dst, im_src, dstX, dstY, srcX, srcY, srcW, srcH, pct);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecopymergegray(
+pub unsafe fn zif_imagecopymergegray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15343,7 +15343,7 @@ pub unsafe extern "C" fn zif_imagecopymergegray(
     gdImageCopyMergeGray(im_dst, im_src, dstX, dstY, srcX, srcY, srcW, srcH, pct);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecopyresized(
+pub unsafe fn zif_imagecopyresized(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15809,7 +15809,7 @@ pub unsafe extern "C" fn zif_imagecopyresized(
     gdImageCopyResized(im_dst, im_src, dstX, dstY, srcX, srcY, dstW, dstH, srcW, srcH);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesx(
+pub unsafe fn zif_imagesx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15898,7 +15898,7 @@ pub unsafe extern "C" fn zif_imagesx(
     (*__z_0).value.lval = (*im).sx as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesy(
+pub unsafe fn zif_imagesy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -15987,7 +15987,7 @@ pub unsafe extern "C" fn zif_imagesy(
     (*__z_0).value.lval = (*im).sy as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesetclip(
+pub unsafe fn zif_imagesetclip(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16224,7 +16224,7 @@ pub unsafe extern "C" fn zif_imagesetclip(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagegetclip(
+pub unsafe fn zif_imagegetclip(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -16334,13 +16334,13 @@ pub unsafe extern "C" fn zif_imagegetclip(
 }
 pub const TTFTEXT_DRAW: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TTFTEXT_BBOX: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zif_imageftbbox(
+pub unsafe fn zif_imageftbbox(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_imagettftext_common(execute_data, return_value, TTFTEXT_BBOX);
 }
-pub unsafe extern "C" fn zif_imagefttext(
+pub unsafe fn zif_imagefttext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18009,7 +18009,7 @@ unsafe extern "C" fn php_image_filter_scatter(
         return;
     };
 }
-pub unsafe extern "C" fn zif_imagefilter(
+pub unsafe fn zif_imagefilter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18096,7 +18096,7 @@ pub unsafe extern "C" fn zif_imagefilter(
     filters[filtertype as usize]
         .expect("non-null function pointer")(execute_data, return_value);
 }
-pub unsafe extern "C" fn zif_imageconvolution(
+pub unsafe fn zif_imageconvolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18385,7 +18385,7 @@ pub unsafe extern "C" fn zif_imageconvolution(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_imageflip(
+pub unsafe fn zif_imageflip(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18526,7 +18526,7 @@ pub unsafe extern "C" fn zif_imageflip(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imageantialias(
+pub unsafe fn zif_imageantialias(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18651,7 +18651,7 @@ pub unsafe extern "C" fn zif_imageantialias(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagecrop(
+pub unsafe fn zif_imagecrop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -18877,7 +18877,7 @@ pub unsafe extern "C" fn zif_imagecrop(
     }
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, im_crop);
 }
-pub unsafe extern "C" fn zif_imagecropauto(
+pub unsafe fn zif_imagecropauto(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19106,7 +19106,7 @@ pub unsafe extern "C" fn zif_imagecropauto(
     }
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, im_crop);
 }
-pub unsafe extern "C" fn zif_imagescale(
+pub unsafe fn zif_imagescale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19389,7 +19389,7 @@ pub unsafe extern "C" fn zif_imagescale(
     }
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, im_scaled);
 }
-pub unsafe extern "C" fn zif_imageaffine(
+pub unsafe fn zif_imageaffine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19679,7 +19679,7 @@ pub unsafe extern "C" fn zif_imageaffine(
     }
     php_gd_assign_libgdimageptr_as_extgdimage(return_value, dst);
 }
-pub unsafe extern "C" fn zif_imageaffinematrixget(
+pub unsafe fn zif_imageaffinematrixget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -19889,7 +19889,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixget(
         }
     };
 }
-pub unsafe extern "C" fn zif_imageaffinematrixconcat(
+pub unsafe fn zif_imageaffinematrixconcat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20083,7 +20083,7 @@ pub unsafe extern "C" fn zif_imageaffinematrixconcat(
         i += 1;
     }
 }
-pub unsafe extern "C" fn zif_imagegetinterpolation(
+pub unsafe fn zif_imagegetinterpolation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20172,7 +20172,7 @@ pub unsafe extern "C" fn zif_imagegetinterpolation(
     (*__z_0).value.lval = gdImageGetInterpolationMethod(im) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zif_imagesetinterpolation(
+pub unsafe fn zif_imagesetinterpolation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -20306,7 +20306,7 @@ pub unsafe extern "C" fn zif_imagesetinterpolation(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_imageresolution(
+pub unsafe fn zif_imageresolution(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -788,7 +788,7 @@ pub unsafe extern "C" fn zm_info_fileinfo(mut zend_module: *mut zend_module_entr
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zif_finfo_open(
+pub unsafe fn zif_finfo_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -906,7 +906,7 @@ pub unsafe extern "C" fn zif_finfo_open(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_finfo_close(
+pub unsafe fn zif_finfo_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -922,7 +922,7 @@ pub unsafe extern "C" fn zif_finfo_close(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_finfo_set_flags(
+pub unsafe fn zif_finfo_set_flags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1028,7 +1028,7 @@ unsafe fn php_fileinfo_from_path(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return ret_val;
 }
-pub unsafe extern "C" fn zif_finfo_file(
+pub unsafe fn zif_finfo_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1124,7 +1124,7 @@ pub unsafe extern "C" fn zif_finfo_file(
         return;
     };
 }
-pub unsafe extern "C" fn zif_finfo_buffer(
+pub unsafe fn zif_finfo_buffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1212,7 +1212,7 @@ pub unsafe extern "C" fn zif_finfo_buffer(
         return;
     };
 }
-pub unsafe extern "C" fn zif_mime_content_type(
+pub unsafe fn zif_mime_content_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

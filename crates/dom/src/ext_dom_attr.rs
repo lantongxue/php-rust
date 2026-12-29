@@ -364,7 +364,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe extern "C" fn zim_DOMAttr___construct(
+pub unsafe fn zim_DOMAttr___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -528,7 +528,7 @@ pub unsafe extern "C" fn dom_attr_schema_type_info_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_DOMAttr_isId(
+pub unsafe fn zim_DOMAttr_isId(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

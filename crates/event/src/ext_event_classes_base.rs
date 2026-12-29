@@ -312,7 +312,7 @@ use php_zend_helpers::php_event_event_fetch_object;
 
 use php_zend_helpers::php_event_config_fetch_object;
 
-pub unsafe extern "C" fn zim_EventBase___construct(
+pub unsafe fn zim_EventBase___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -370,7 +370,7 @@ pub unsafe extern "C" fn zim_EventBase___construct(
         }
     };
 }
-pub unsafe extern "C" fn zim_EventBase___sleep(
+pub unsafe fn zim_EventBase___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -381,7 +381,7 @@ pub unsafe extern "C" fn zim_EventBase___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventBase___wakeup(
+pub unsafe fn zim_EventBase___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -392,7 +392,7 @@ pub unsafe extern "C" fn zim_EventBase___wakeup(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventBase_free(
+pub unsafe fn zim_EventBase_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -429,7 +429,7 @@ pub unsafe extern "C" fn zim_EventBase_free(
         (*b).base = ::core::ptr::null_mut::<event_base>();
     }
 }
-pub unsafe extern "C" fn zim_EventBase_getMethod(
+pub unsafe fn zim_EventBase_getMethod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -476,7 +476,7 @@ pub unsafe extern "C" fn zim_EventBase_getMethod(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_getFeatures(
+pub unsafe fn zim_EventBase_getFeatures(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -516,7 +516,7 @@ pub unsafe extern "C" fn zim_EventBase_getFeatures(
     (*__z).value.lval = event_base_get_features((*b).base) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_priorityInit(
+pub unsafe fn zim_EventBase_priorityInit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -556,7 +556,7 @@ pub unsafe extern "C" fn zim_EventBase_priorityInit(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_loop(
+pub unsafe fn zim_EventBase_loop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn zim_EventBase_loop(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_dispatch(
+pub unsafe fn zim_EventBase_dispatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -645,7 +645,7 @@ pub unsafe extern "C" fn zim_EventBase_dispatch(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_exit(
+pub unsafe fn zim_EventBase_exit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -696,7 +696,7 @@ pub unsafe extern "C" fn zim_EventBase_exit(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_stop(
+pub unsafe fn zim_EventBase_stop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -738,7 +738,7 @@ pub unsafe extern "C" fn zim_EventBase_stop(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_set(
+pub unsafe fn zim_EventBase_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -807,7 +807,7 @@ pub unsafe extern "C" fn zim_EventBase_set(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_gotStop(
+pub unsafe fn zim_EventBase_gotStop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -849,7 +849,7 @@ pub unsafe extern "C" fn zim_EventBase_gotStop(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_gotExit(
+pub unsafe fn zim_EventBase_gotExit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -891,7 +891,7 @@ pub unsafe extern "C" fn zim_EventBase_gotExit(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_getTimeOfDayCached(
+pub unsafe fn zim_EventBase_getTimeOfDayCached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -937,7 +937,7 @@ pub unsafe extern "C" fn zim_EventBase_getTimeOfDayCached(
         + tv.tv_usec as ::core::ffi::c_double * 1e-6f64;
     (*__z).u1.type_info = IS_DOUBLE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_updateCacheTime(
+pub unsafe fn zim_EventBase_updateCacheTime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -979,7 +979,7 @@ pub unsafe extern "C" fn zim_EventBase_updateCacheTime(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_reInit(
+pub unsafe fn zim_EventBase_reInit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1021,7 +1021,7 @@ pub unsafe extern "C" fn zim_EventBase_reInit(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBase_resume(
+pub unsafe fn zim_EventBase_resume(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

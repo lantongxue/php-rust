@@ -3527,7 +3527,7 @@ unsafe fn _php_iconv_show_error(
         }
     };
 }
-pub unsafe extern "C" fn zif_iconv_strlen(
+pub unsafe fn zif_iconv_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3582,7 +3582,7 @@ pub unsafe extern "C" fn zif_iconv_strlen(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_iconv_substr(
+pub unsafe fn zif_iconv_substr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3659,7 +3659,7 @@ pub unsafe extern "C" fn zif_iconv_substr(
     smart_str_free(&raw mut retval);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_iconv_strpos(
+pub unsafe fn zif_iconv_strpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3756,7 +3756,7 @@ pub unsafe extern "C" fn zif_iconv_strpos(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_iconv_strrpos(
+pub unsafe fn zif_iconv_strrpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3822,7 +3822,7 @@ pub unsafe extern "C" fn zif_iconv_strrpos(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_iconv_mime_encode(
+pub unsafe fn zif_iconv_mime_encode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3987,7 +3987,7 @@ pub unsafe extern "C" fn zif_iconv_mime_encode(
         );
     }
 }
-pub unsafe extern "C" fn zif_iconv_mime_decode(
+pub unsafe fn zif_iconv_mime_decode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4056,7 +4056,7 @@ pub unsafe extern "C" fn zif_iconv_mime_decode(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-pub unsafe extern "C" fn zif_iconv_mime_decode_headers(
+pub unsafe fn zif_iconv_mime_decode_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4248,7 +4248,7 @@ pub unsafe extern "C" fn zif_iconv_mime_decode_headers(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     }
 }
-pub unsafe extern "C" fn zif_iconv(
+pub unsafe fn zif_iconv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4312,7 +4312,7 @@ pub unsafe extern "C" fn zif_iconv(
         return;
     };
 }
-pub unsafe extern "C" fn zif_iconv_set_encoding(
+pub unsafe fn zif_iconv_set_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4379,7 +4379,7 @@ pub unsafe extern "C" fn zif_iconv_set_encoding(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_iconv_get_encoding(
+pub unsafe fn zif_iconv_get_encoding(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

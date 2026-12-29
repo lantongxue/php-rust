@@ -407,7 +407,7 @@ unsafe fn _get_pos(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zim_EventBuffer___construct(
+pub unsafe fn zim_EventBuffer___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -448,7 +448,7 @@ pub unsafe extern "C" fn zim_EventBuffer___construct(
     };
     (*b).buf = evbuffer_new();
 }
-pub unsafe extern "C" fn zim_EventBuffer_freeze(
+pub unsafe fn zim_EventBuffer_freeze(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -480,7 +480,7 @@ pub unsafe extern "C" fn zim_EventBuffer_freeze(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_unfreeze(
+pub unsafe fn zim_EventBuffer_unfreeze(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -512,7 +512,7 @@ pub unsafe extern "C" fn zim_EventBuffer_unfreeze(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_lock(
+pub unsafe fn zim_EventBuffer_lock(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -542,7 +542,7 @@ pub unsafe extern "C" fn zim_EventBuffer_lock(
     };
     evbuffer_lock((*b).buf);
 }
-pub unsafe extern "C" fn zim_EventBuffer_unlock(
+pub unsafe fn zim_EventBuffer_unlock(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -572,7 +572,7 @@ pub unsafe extern "C" fn zim_EventBuffer_unlock(
     };
     evbuffer_unlock((*b).buf);
 }
-pub unsafe extern "C" fn zim_EventBuffer_enableLocking(
+pub unsafe fn zim_EventBuffer_enableLocking(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -602,7 +602,7 @@ pub unsafe extern "C" fn zim_EventBuffer_enableLocking(
     };
     evbuffer_enable_locking((*b).buf, NULL);
 }
-pub unsafe extern "C" fn zim_EventBuffer_add(
+pub unsafe fn zim_EventBuffer_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -638,7 +638,7 @@ pub unsafe extern "C" fn zim_EventBuffer_add(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_read(
+pub unsafe fn zim_EventBuffer_read(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -769,7 +769,7 @@ pub unsafe extern "C" fn zim_EventBuffer_read(
     }
     _efree(data as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_EventBuffer_addBuffer(
+pub unsafe fn zim_EventBuffer_addBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -812,7 +812,7 @@ pub unsafe extern "C" fn zim_EventBuffer_addBuffer(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_appendFrom(
+pub unsafe fn zim_EventBuffer_appendFrom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -856,7 +856,7 @@ pub unsafe extern "C" fn zim_EventBuffer_appendFrom(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_expand(
+pub unsafe fn zim_EventBuffer_expand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -888,7 +888,7 @@ pub unsafe extern "C" fn zim_EventBuffer_expand(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_prepend(
+pub unsafe fn zim_EventBuffer_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -924,7 +924,7 @@ pub unsafe extern "C" fn zim_EventBuffer_prepend(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_prependBuffer(
+pub unsafe fn zim_EventBuffer_prependBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -967,7 +967,7 @@ pub unsafe extern "C" fn zim_EventBuffer_prependBuffer(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_drain(
+pub unsafe fn zim_EventBuffer_drain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -999,7 +999,7 @@ pub unsafe extern "C" fn zim_EventBuffer_drain(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_copyout(
+pub unsafe fn zim_EventBuffer_copyout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1138,7 +1138,7 @@ pub unsafe extern "C" fn zim_EventBuffer_copyout(
     (*__z_0).value.lval = ret;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_readLine(
+pub unsafe fn zim_EventBuffer_readLine(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1183,7 +1183,7 @@ pub unsafe extern "C" fn zim_EventBuffer_readLine(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     free(res as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_EventBuffer_search(
+pub unsafe fn zim_EventBuffer_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1283,7 +1283,7 @@ pub unsafe extern "C" fn zim_EventBuffer_search(
     (*__z).value.lval = ptr_res.pos as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_searchEol(
+pub unsafe fn zim_EventBuffer_searchEol(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1349,7 +1349,7 @@ pub unsafe extern "C" fn zim_EventBuffer_searchEol(
     (*__z).value.lval = ptr_res.pos as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_pullup(
+pub unsafe fn zim_EventBuffer_pullup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1398,7 +1398,7 @@ pub unsafe extern "C" fn zim_EventBuffer_pullup(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_write(
+pub unsafe fn zim_EventBuffer_write(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1446,7 +1446,7 @@ pub unsafe extern "C" fn zim_EventBuffer_write(
     (*__z).value.lval = res;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_readFrom(
+pub unsafe fn zim_EventBuffer_readFrom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1490,7 +1490,7 @@ pub unsafe extern "C" fn zim_EventBuffer_readFrom(
     (*__z).value.lval = res;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventBuffer_substr(
+pub unsafe fn zim_EventBuffer_substr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -656,7 +656,7 @@ pub unsafe fn dom_mark_namespaces_as_attributes_too(
         );
     }
 }
-pub unsafe extern "C" fn zim_Dom_XMLDocument_createEmpty(
+pub unsafe fn zim_Dom_XMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -881,13 +881,13 @@ pub unsafe fn dom_document_convert_to_modern(
     ) as *mut php_libxml_private_data_header;
     dom_mark_namespaces_as_attributes_too(ns_mapper, lxml_doc);
 }
-pub unsafe extern "C" fn zim_Dom_XMLDocument_createFromString(
+pub unsafe fn zim_Dom_XMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     load_from_helper(execute_data, return_value, DOM_LOAD_STRING as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_Dom_XMLDocument_createFromFile(
+pub unsafe fn zim_Dom_XMLDocument_createFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

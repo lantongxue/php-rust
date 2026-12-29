@@ -1590,7 +1590,7 @@ pub unsafe extern "C" fn dom_document_config_read(
     (*retval).u1.type_info = IS_NULL as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_DOMDocument_createElement(
+pub unsafe fn zim_DOMDocument_createElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1738,7 +1738,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createElement(
     }
     php_dom_create_object(node, return_value, intern);
 }
-pub unsafe extern "C" fn zim_Dom_Document_createElement(
+pub unsafe fn zim_Dom_Document_createElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1868,7 +1868,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElement(
     }
     php_dom_create_object(node as xmlNodePtr, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createDocumentFragment(
+pub unsafe fn zim_DOMDocument_createDocumentFragment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1905,7 +1905,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createDocumentFragment(
     }
     php_dom_create_object(node as xmlNodePtr, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createTextNode(
+pub unsafe fn zim_DOMDocument_createTextNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2002,7 +2002,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createTextNode(
     }
     php_dom_create_object(node as xmlNodePtr, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createComment(
+pub unsafe fn zim_DOMDocument_createComment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2041,7 +2041,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createComment(
     }
     php_dom_create_object(node as xmlNodePtr, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createCDATASection(
+pub unsafe fn zim_DOMDocument_createCDATASection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2188,19 +2188,19 @@ unsafe fn dom_document_create_processing_instruction(
     }
     php_dom_create_object(node as xmlNodePtr, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createProcessingInstruction(
+pub unsafe fn zim_DOMDocument_createProcessingInstruction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_document_create_processing_instruction(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_Document_createProcessingInstruction(
+pub unsafe fn zim_Dom_Document_createProcessingInstruction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_document_create_processing_instruction(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createAttribute(
+pub unsafe fn zim_DOMDocument_createAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2331,7 +2331,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createAttribute(
     }
     php_dom_create_object(node as xmlNodePtr, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createEntityReference(
+pub unsafe fn zim_DOMDocument_createEntityReference(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2380,7 +2380,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createEntityReference(
     }
     php_dom_create_object(node, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMDocument_importNode(
+pub unsafe fn zim_DOMDocument_importNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2538,7 +2538,7 @@ unsafe fn dom_modern_document_import_node(
     }
     php_dom_create_object(retnodep, return_value, intern);
 }
-pub unsafe extern "C" fn zim_Dom_Document_importNode(
+pub unsafe fn zim_Dom_Document_importNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2548,13 +2548,13 @@ pub unsafe extern "C" fn zim_Dom_Document_importNode(
         dom_modern_node_class_entry,
     );
 }
-pub unsafe extern "C" fn zim_Dom_Document_importLegacyNode(
+pub unsafe fn zim_Dom_Document_importLegacyNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_modern_document_import_node(execute_data, return_value, dom_node_class_entry);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createElementNS(
+pub unsafe fn zim_DOMDocument_createElementNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2649,7 +2649,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createElementNS(
     }
     php_dom_create_object(nodep, return_value, intern);
 }
-pub unsafe extern "C" fn zim_Dom_Document_createElementNS(
+pub unsafe fn zim_Dom_Document_createElementNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2825,7 +2825,7 @@ pub unsafe extern "C" fn zim_Dom_Document_createElementNS(
     }
     xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_DOMDocument_createAttributeNS(
+pub unsafe fn zim_DOMDocument_createAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2963,7 +2963,7 @@ pub unsafe extern "C" fn zim_DOMDocument_createAttributeNS(
         return;
     };
 }
-pub unsafe extern "C" fn zim_DOMDocument_getElementById(
+pub unsafe fn zim_DOMDocument_getElementById(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3348,19 +3348,19 @@ unsafe fn dom_document_adopt_node(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_DOMDocument_adoptNode(
+pub unsafe fn zim_DOMDocument_adoptNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_document_adopt_node(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_Document_adoptNode(
+pub unsafe fn zim_Dom_Document_adoptNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_document_adopt_node(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_DOMDocument_normalizeDocument(
+pub unsafe fn zim_DOMDocument_normalizeDocument(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3391,7 +3391,7 @@ pub unsafe extern "C" fn zim_DOMDocument_normalizeDocument(
     docp = (*((*intern).ptr as *mut php_libxml_node_ptr)).node as xmlDocPtr;
     php_dom_normalize_legacy(docp as xmlNodePtr);
 }
-pub unsafe extern "C" fn zim_DOMDocument___construct(
+pub unsafe fn zim_DOMDocument___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3773,13 +3773,13 @@ unsafe fn dom_parse_document(
     }
     php_dom_finish_loading_document(&raw mut (*execute_data).This, return_value, newdoc);
 }
-pub unsafe extern "C" fn zim_DOMDocument_load(
+pub unsafe fn zim_DOMDocument_load(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_parse_document(execute_data, return_value, DOM_LOAD_FILE as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_DOMDocument_loadXML(
+pub unsafe fn zim_DOMDocument_loadXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3789,7 +3789,7 @@ pub unsafe extern "C" fn zim_DOMDocument_loadXML(
         DOM_LOAD_STRING as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_DOMDocument_save(
+pub unsafe fn zim_DOMDocument_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3975,13 +3975,13 @@ unsafe fn dom_document_save_xml(
         return;
     };
 }
-pub unsafe extern "C" fn zim_DOMDocument_saveXML(
+pub unsafe fn zim_DOMDocument_saveXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_document_save_xml(execute_data, return_value, dom_node_class_entry);
 }
-pub unsafe extern "C" fn zim_Dom_XMLDocument_saveXml(
+pub unsafe fn zim_Dom_XMLDocument_saveXml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4093,7 +4093,7 @@ unsafe fn dom_validate_ns_guard_end(mut guard: *mut dom_validate_ns_guard) {
         zend_hash_destroy(&raw mut (*guard).links);
     }
 }
-pub unsafe extern "C" fn zim_DOMDocument_xinclude(
+pub unsafe fn zim_DOMDocument_xinclude(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4146,7 +4146,7 @@ pub unsafe extern "C" fn zim_DOMDocument_xinclude(
         (*return_value).u1.type_info = IS_FALSE as uint32_t;
     };
 }
-pub unsafe extern "C" fn zim_Dom_XMLDocument_xinclude(
+pub unsafe fn zim_Dom_XMLDocument_xinclude(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4198,7 +4198,7 @@ pub unsafe extern "C" fn zim_Dom_XMLDocument_xinclude(
         return;
     };
 }
-pub unsafe extern "C" fn zim_DOMDocument_validate(
+pub unsafe fn zim_DOMDocument_validate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4575,7 +4575,7 @@ unsafe fn dom_document_schema_validate(
         return;
     };
 }
-pub unsafe extern "C" fn zim_DOMDocument_schemaValidate(
+pub unsafe fn zim_DOMDocument_schemaValidate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4585,7 +4585,7 @@ pub unsafe extern "C" fn zim_DOMDocument_schemaValidate(
         DOM_LOAD_FILE as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_DOMDocument_schemaValidateSource(
+pub unsafe fn zim_DOMDocument_schemaValidateSource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4809,7 +4809,7 @@ unsafe fn dom_document_relaxNG_validate(
         return;
     };
 }
-pub unsafe extern "C" fn zim_DOMDocument_relaxNGValidate(
+pub unsafe fn zim_DOMDocument_relaxNGValidate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4819,7 +4819,7 @@ pub unsafe extern "C" fn zim_DOMDocument_relaxNGValidate(
         DOM_LOAD_FILE as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zim_DOMDocument_relaxNGValidateSource(
+pub unsafe fn zim_DOMDocument_relaxNGValidateSource(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4925,19 +4925,19 @@ unsafe fn dom_load_html(
     htmlFreeParserCtxt(ctxt);
     php_dom_finish_loading_document(&raw mut (*execute_data).This, return_value, newdoc);
 }
-pub unsafe extern "C" fn zim_DOMDocument_loadHTMLFile(
+pub unsafe fn zim_DOMDocument_loadHTMLFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_load_html(execute_data, return_value, DOM_LOAD_FILE as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_DOMDocument_loadHTML(
+pub unsafe fn zim_DOMDocument_loadHTML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_load_html(execute_data, return_value, DOM_LOAD_STRING as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_DOMDocument_saveHTMLFile(
+pub unsafe fn zim_DOMDocument_saveHTMLFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4992,7 +4992,7 @@ pub unsafe extern "C" fn zim_DOMDocument_saveHTMLFile(
     (*__z).value.lval = bytes as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_DOMDocument_saveHTML(
+pub unsafe fn zim_DOMDocument_saveHTML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5221,19 +5221,19 @@ unsafe fn dom_document_register_node_class(
         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_DOMDocument_registerNodeClass(
+pub unsafe fn zim_DOMDocument_registerNodeClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_document_register_node_class(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_Document_registerNodeClass(
+pub unsafe fn zim_Dom_Document_registerNodeClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_document_register_node_class(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_DOMDocument_replaceChildren(
+pub unsafe fn zim_DOMDocument_replaceChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

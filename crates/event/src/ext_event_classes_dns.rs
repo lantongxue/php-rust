@@ -350,7 +350,7 @@ use php_zend_helpers::php_event_release_base;
 
 use php_zend_helpers::php_event_bind_base_obj;
 
-pub unsafe extern "C" fn zim_EventDnsBase___construct(
+pub unsafe fn zim_EventDnsBase___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -538,7 +538,7 @@ pub unsafe extern "C" fn zim_EventDnsBase___construct(
         }
     }
 }
-pub unsafe extern "C" fn zim_EventDnsBase_parseResolvConf(
+pub unsafe fn zim_EventDnsBase_parseResolvConf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -647,7 +647,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_parseResolvConf(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventDnsBase_addNameserverIp(
+pub unsafe fn zim_EventDnsBase_addNameserverIp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -685,7 +685,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_addNameserverIp(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventDnsBase_loadHosts(
+pub unsafe fn zim_EventDnsBase_loadHosts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -723,7 +723,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_loadHosts(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventDnsBase_clearSearch(
+pub unsafe fn zim_EventDnsBase_clearSearch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -755,7 +755,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_clearSearch(
     };
     evdns_base_search_clear((*dnsb).dns_base);
 }
-pub unsafe extern "C" fn zim_EventDnsBase_addSearch(
+pub unsafe fn zim_EventDnsBase_addSearch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -789,7 +789,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_addSearch(
     };
     evdns_base_search_add((*dnsb).dns_base, domain);
 }
-pub unsafe extern "C" fn zim_EventDnsBase_setSearchNdots(
+pub unsafe fn zim_EventDnsBase_setSearchNdots(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -819,7 +819,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_setSearchNdots(
     };
     evdns_base_search_ndots_set((*dnsb).dns_base, ndots as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_EventDnsBase_setOption(
+pub unsafe fn zim_EventDnsBase_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -863,7 +863,7 @@ pub unsafe extern "C" fn zim_EventDnsBase_setOption(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventDnsBase_countNameservers(
+pub unsafe fn zim_EventDnsBase_countNameservers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -2297,7 +2297,7 @@ unsafe extern "C" fn check_options_validity(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zim_Dom_HTMLDocument_createEmpty(
+pub unsafe fn zim_Dom_HTMLDocument_createEmpty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2355,7 +2355,7 @@ unsafe fn dom_should_register_error_handlers(mut options: zend_long) -> bool {
         || (executor_globals.error_reporting
             | executor_globals.user_error_handler_error_reporting) & E_WARNING != 0;
 }
-pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromString(
+pub unsafe fn zim_Dom_HTMLDocument_createFromString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2633,7 +2633,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromString(
     lxb_html_document_destroy(document);
     php_dom_throw_error(INVALID_STATE_ERR, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_HTMLDocument_createFromFile(
+pub unsafe fn zim_Dom_HTMLDocument_createFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3383,7 +3383,7 @@ unsafe fn dom_common_save(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtmlFile(
+pub unsafe fn zim_Dom_HTMLDocument_saveHtmlFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3459,7 +3459,7 @@ pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtmlFile(
     (*__z).value.lval = bytes;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_Dom_HTMLDocument_saveHtml(
+pub unsafe fn zim_Dom_HTMLDocument_saveHtml(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

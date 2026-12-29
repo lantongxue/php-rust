@@ -522,7 +522,7 @@ unsafe extern "C" fn _conn_close_cb(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn zim_EventHttpConnection___construct(
+pub unsafe fn zim_EventHttpConnection___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -662,7 +662,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection___construct(
     }
     (*evcon).data_closecb.u1.type_info = IS_UNDEF as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpConnection___sleep(
+pub unsafe fn zim_EventHttpConnection___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -673,7 +673,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventHttpConnection___wakeup(
+pub unsafe fn zim_EventHttpConnection___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -684,7 +684,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection___wakeup(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_getBase(
+pub unsafe fn zim_EventHttpConnection_getBase(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -755,7 +755,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_getBase(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_getPeer(
+pub unsafe fn zim_EventHttpConnection_getPeer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -808,7 +808,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_getPeer(
     (*__z_0).value.lval = port as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_setLocalAddress(
+pub unsafe fn zim_EventHttpConnection_setLocalAddress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -842,7 +842,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setLocalAddress(
     };
     evhttp_connection_set_local_address((*evcon).conn, address);
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_setLocalPort(
+pub unsafe fn zim_EventHttpConnection_setLocalPort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -872,7 +872,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setLocalPort(
     };
     evhttp_connection_set_local_port((*evcon).conn, port as uint16_t);
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_setTimeout(
+pub unsafe fn zim_EventHttpConnection_setTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -902,7 +902,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setTimeout(
     };
     evhttp_connection_set_timeout((*evcon).conn, timeout as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_setMaxHeadersSize(
+pub unsafe fn zim_EventHttpConnection_setMaxHeadersSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -932,7 +932,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setMaxHeadersSize(
     };
     evhttp_connection_set_max_headers_size((*evcon).conn, max_size as ssize_t);
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_setMaxBodySize(
+pub unsafe fn zim_EventHttpConnection_setMaxBodySize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -962,7 +962,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setMaxBodySize(
     };
     evhttp_connection_set_max_body_size((*evcon).conn, max_size as ssize_t);
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_setRetries(
+pub unsafe fn zim_EventHttpConnection_setRetries(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -992,7 +992,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_setRetries(
     };
     evhttp_connection_set_retries((*evcon).conn, retries as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_makeRequest(
+pub unsafe fn zim_EventHttpConnection_makeRequest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1059,7 +1059,7 @@ pub unsafe extern "C" fn zim_EventHttpConnection_makeRequest(
     (*http_req).internal = 1 as ::core::ffi::c_int != 0;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpConnection_setCloseCallback(
+pub unsafe fn zim_EventHttpConnection_setCloseCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -3757,7 +3757,7 @@ unsafe fn bc_pow_err(mut status: bc_raise_status, mut arg_num: uint32_t) {
         }
     };
 }
-pub unsafe extern "C" fn zif_bcadd(
+pub unsafe fn zif_bcadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3944,7 +3944,7 @@ pub unsafe extern "C" fn zif_bcadd(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcsub(
+pub unsafe fn zif_bcsub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4131,7 +4131,7 @@ pub unsafe extern "C" fn zif_bcsub(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcmul(
+pub unsafe fn zif_bcmul(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4318,7 +4318,7 @@ pub unsafe extern "C" fn zif_bcmul(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcdiv(
+pub unsafe fn zif_bcdiv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4511,7 +4511,7 @@ pub unsafe extern "C" fn zif_bcdiv(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcmod(
+pub unsafe fn zif_bcmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4704,7 +4704,7 @@ pub unsafe extern "C" fn zif_bcmod(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcdivmod(
+pub unsafe fn zif_bcdivmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4937,7 +4937,7 @@ pub unsafe extern "C" fn zif_bcdivmod(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcpowmod(
+pub unsafe fn zif_bcpowmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5218,7 +5218,7 @@ pub unsafe extern "C" fn zif_bcpowmod(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcpow(
+pub unsafe fn zif_bcpow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5431,7 +5431,7 @@ pub unsafe extern "C" fn zif_bcpow(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcsqrt(
+pub unsafe fn zif_bcsqrt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5579,7 +5579,7 @@ pub unsafe extern "C" fn zif_bcsqrt(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bccomp(
+pub unsafe fn zif_bccomp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5870,19 +5870,19 @@ unsafe fn bcfloor_or_bcceil(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcfloor(
+pub unsafe fn zif_bcfloor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcfloor_or_bcceil(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zif_bcceil(
+pub unsafe fn zif_bcceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcfloor_or_bcceil(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zif_bcround(
+pub unsafe fn zif_bcround(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -6081,7 +6081,7 @@ pub unsafe extern "C" fn zif_bcround(
     bcmath_globals.arena = ::core::ptr::null_mut::<::core::ffi::c_char>();
     bcmath_globals.arena_offset = 0 as size_t;
 }
-pub unsafe extern "C" fn zif_bcscale(
+pub unsafe fn zif_bcscale(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7133,7 +7133,7 @@ unsafe fn bc_num_from_obj_or_str_or_long_with_err(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_BcMath_Number___construct(
+pub unsafe fn zim_BcMath_Number___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7498,43 +7498,43 @@ unsafe fn bcmath_number_calc_method(
         _bc_free_num_ex(&raw mut num, false);
     }
 }
-pub unsafe extern "C" fn zim_BcMath_Number_add(
+pub unsafe fn zim_BcMath_Number_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_calc_method(execute_data, return_value, ZEND_ADD as uint8_t);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_sub(
+pub unsafe fn zim_BcMath_Number_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_calc_method(execute_data, return_value, ZEND_SUB as uint8_t);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_mul(
+pub unsafe fn zim_BcMath_Number_mul(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_calc_method(execute_data, return_value, ZEND_MUL as uint8_t);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_div(
+pub unsafe fn zim_BcMath_Number_div(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_calc_method(execute_data, return_value, ZEND_DIV as uint8_t);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_mod(
+pub unsafe fn zim_BcMath_Number_mod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_calc_method(execute_data, return_value, ZEND_MOD as uint8_t);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_pow(
+pub unsafe fn zim_BcMath_Number_pow(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_calc_method(execute_data, return_value, ZEND_POW as uint8_t);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_divmod(
+pub unsafe fn zim_BcMath_Number_divmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -7750,7 +7750,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_divmod(
         _bc_free_num_ex(&raw mut num, false);
     }
 }
-pub unsafe extern "C" fn zim_BcMath_Number_powmod(
+pub unsafe fn zim_BcMath_Number_powmod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8036,7 +8036,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_powmod(
         _bc_free_num_ex(&raw mut modulus_num, false);
     }
 }
-pub unsafe extern "C" fn zim_BcMath_Number_sqrt(
+pub unsafe fn zim_BcMath_Number_sqrt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8162,7 +8162,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_sqrt(
     (*__z_0).value.obj = &raw mut (*new_intern).std as *mut zend_object;
     (*__z_0).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_BcMath_Number_compare(
+pub unsafe fn zim_BcMath_Number_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8353,19 +8353,19 @@ unsafe fn bcmath_number_floor_or_ceil(
     (*__z).value.obj = &raw mut (*new_intern).std as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_BcMath_Number_floor(
+pub unsafe fn zim_BcMath_Number_floor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_floor_or_ceil(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_ceil(
+pub unsafe fn zim_BcMath_Number_ceil(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     bcmath_number_floor_or_ceil(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_BcMath_Number_round(
+pub unsafe fn zim_BcMath_Number_round(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8520,7 +8520,7 @@ pub unsafe extern "C" fn zim_BcMath_Number_round(
     (*__z_1).value.obj = &raw mut (*new_intern).std as *mut zend_object;
     (*__z_1).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_BcMath_Number___toString(
+pub unsafe fn zim_BcMath_Number___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8543,7 +8543,7 @@ pub unsafe extern "C" fn zim_BcMath_Number___toString(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-pub unsafe extern "C" fn zim_BcMath_Number___serialize(
+pub unsafe fn zim_BcMath_Number___serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -8589,7 +8589,7 @@ pub unsafe extern "C" fn zim_BcMath_Number___serialize(
         &raw mut zv,
     );
 }
-pub unsafe extern "C" fn zim_BcMath_Number___unserialize(
+pub unsafe fn zim_BcMath_Number___unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

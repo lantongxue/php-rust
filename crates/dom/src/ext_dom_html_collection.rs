@@ -488,7 +488,7 @@ unsafe fn dom_html_collection_named_item_into_zval(
         return;
     };
 }
-pub unsafe extern "C" fn zim_Dom_HTMLCollection_namedItem(
+pub unsafe fn zim_Dom_HTMLCollection_namedItem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

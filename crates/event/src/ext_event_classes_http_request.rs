@@ -544,7 +544,7 @@ unsafe extern "C" fn _req_handler(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn zim_EventHttpRequest___sleep(
+pub unsafe fn zim_EventHttpRequest___sleep(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -555,7 +555,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest___sleep(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventHttpRequest___wakeup(
+pub unsafe fn zim_EventHttpRequest___wakeup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -566,7 +566,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest___wakeup(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn zim_EventHttpRequest___construct(
+pub unsafe fn zim_EventHttpRequest___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -629,7 +629,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest___construct(
     }
     php_event_copy_callback(&raw mut (*http_req).cb, zcb);
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_free(
+pub unsafe fn zim_EventHttpRequest_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -670,7 +670,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_free(
         (*http_req).self_0.u1.type_info = IS_UNDEF as uint32_t;
     }
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getCommand(
+pub unsafe fn zim_EventHttpRequest_getCommand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -724,7 +724,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getCommand(
     (*__z).value.lval = evhttp_request_get_command((*http_req).ptr) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getHost(
+pub unsafe fn zim_EventHttpRequest_getHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -790,7 +790,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getHost(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getUri(
+pub unsafe fn zim_EventHttpRequest_getUri(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -856,7 +856,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getUri(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getResponseCode(
+pub unsafe fn zim_EventHttpRequest_getResponseCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -910,7 +910,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getResponseCode(
     (*__z).value.lval = evhttp_request_get_response_code((*http_req).ptr) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getInputHeaders(
+pub unsafe fn zim_EventHttpRequest_getInputHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -981,7 +981,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getInputHeaders(
         header = (*header).next.tqe_next;
     }
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getOutputHeaders(
+pub unsafe fn zim_EventHttpRequest_getOutputHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1052,7 +1052,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getOutputHeaders(
         header = (*header).next.tqe_next;
     }
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getInputBuffer(
+pub unsafe fn zim_EventHttpRequest_getInputBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1112,7 +1112,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getInputBuffer(
     (*b).buf = evhttp_request_get_input_buffer((*http_req).ptr);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getOutputBuffer(
+pub unsafe fn zim_EventHttpRequest_getOutputBuffer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1172,7 +1172,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getOutputBuffer(
     (*b).buf = evhttp_request_get_output_buffer((*http_req).ptr);
     (*b).internal = 1 as ::core::ffi::c_int != 0;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getBufferEvent(
+pub unsafe fn zim_EventHttpRequest_getBufferEvent(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1249,7 +1249,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getBufferEvent(
     (*bev).output.u1.type_info = IS_UNDEF as uint32_t;
     (*bev)._internal = 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_getConnection(
+pub unsafe fn zim_EventHttpRequest_getConnection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1327,7 +1327,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_getConnection(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_closeConnection(
+pub unsafe fn zim_EventHttpRequest_closeConnection(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1384,7 +1384,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_closeConnection(
     }
     evhttp_connection_free(conn);
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_sendError(
+pub unsafe fn zim_EventHttpRequest_sendError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1440,7 +1440,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendError(
     }
     evhttp_send_error((*http_req).ptr, error as ::core::ffi::c_int, reason);
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_sendReply(
+pub unsafe fn zim_EventHttpRequest_sendReply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1512,7 +1512,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReply(
         if !zbuf.is_null() { (*b).buf } else { ::core::ptr::null_mut::<evbuffer>() },
     );
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyChunk(
+pub unsafe fn zim_EventHttpRequest_sendReplyChunk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1571,7 +1571,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyChunk(
         evhttp_send_reply_chunk((*http_req).ptr, (*b).buf);
     }
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyEnd(
+pub unsafe fn zim_EventHttpRequest_sendReplyEnd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1623,7 +1623,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyEnd(
     }
     evhttp_send_reply_end((*http_req).ptr);
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyStart(
+pub unsafe fn zim_EventHttpRequest_sendReplyStart(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1679,7 +1679,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_sendReplyStart(
     }
     evhttp_send_reply_start((*http_req).ptr, code as ::core::ffi::c_int, reason);
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_cancel(
+pub unsafe fn zim_EventHttpRequest_cancel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1731,7 +1731,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_cancel(
     }
     evhttp_cancel_request((*http_req).ptr);
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_addHeader(
+pub unsafe fn zim_EventHttpRequest_addHeader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1799,7 +1799,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_addHeader(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_clearHeaders(
+pub unsafe fn zim_EventHttpRequest_clearHeaders(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1853,7 +1853,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_clearHeaders(
     out_headers = evhttp_request_get_output_headers((*http_req).ptr);
     evhttp_clear_headers(out_headers);
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_removeHeader(
+pub unsafe fn zim_EventHttpRequest_removeHeader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1915,7 +1915,7 @@ pub unsafe extern "C" fn zim_EventHttpRequest_removeHeader(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventHttpRequest_findHeader(
+pub unsafe fn zim_EventHttpRequest_findHeader(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

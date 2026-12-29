@@ -1717,7 +1717,7 @@ unsafe fn php_filter_get_storage(mut arg: zend_long) -> *mut zval {
     }
     return array_ptr;
 }
-pub unsafe extern "C" fn zif_filter_has_var(
+pub unsafe fn zif_filter_has_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2094,7 +2094,7 @@ unsafe fn php_filter_array_handler(
         }
     };
 }
-pub unsafe extern "C" fn zif_filter_input(
+pub unsafe fn zif_filter_input(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2406,7 +2406,7 @@ pub unsafe extern "C" fn zif_filter_input(
         4 as uint32_t,
     );
 }
-pub unsafe extern "C" fn zif_filter_var(
+pub unsafe fn zif_filter_var(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2584,7 +2584,7 @@ pub unsafe extern "C" fn zif_filter_var(
         3 as uint32_t,
     );
 }
-pub unsafe extern "C" fn zif_filter_input_array(
+pub unsafe fn zif_filter_input_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2759,7 +2759,7 @@ pub unsafe extern "C" fn zif_filter_input_array(
     }
     php_filter_array_handler(array_input, op_ht, op_long, return_value, add_empty);
 }
-pub unsafe extern "C" fn zif_filter_var_array(
+pub unsafe fn zif_filter_var_array(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2924,7 +2924,7 @@ pub unsafe extern "C" fn zif_filter_var_array(
     }
     php_filter_array_handler(array_input, op_ht, op_long, return_value, add_empty);
 }
-pub unsafe extern "C" fn zif_filter_list(
+pub unsafe fn zif_filter_list(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2964,7 +2964,7 @@ pub unsafe extern "C" fn zif_filter_list(
         i += 1;
     }
 }
-pub unsafe extern "C" fn zif_filter_id(
+pub unsafe fn zif_filter_id(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

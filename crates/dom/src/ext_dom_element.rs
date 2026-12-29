@@ -783,7 +783,7 @@ use php_dom_helpers::php_dom_follow_spec_doc_ref;
 
 use php_dom_helpers::php_dom_follow_spec_intern;
 
-pub unsafe extern "C" fn zim_DOMElement___construct(
+pub unsafe fn zim_DOMElement___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1129,7 +1129,7 @@ unsafe fn dom_get_attribute_or_nsdecl(
         return php_dom_get_attribute_node(elem, name, name_len) as xmlNodePtr
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_getAttribute(
+pub unsafe fn zim_DOMElement_getAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1273,7 +1273,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttribute(
         }
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_getAttributeNames(
+pub unsafe fn zim_DOMElement_getAttributeNames(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1395,7 +1395,7 @@ unsafe fn dom_check_register_attribute_id(
         (*attr).atype = XML_ATTRIBUTE_ID;
     }
 }
-pub unsafe extern "C" fn zim_DOMElement_setAttribute(
+pub unsafe fn zim_DOMElement_setAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1882,7 +1882,7 @@ unsafe fn dom_remove_attribute(
     php_libxml_invalidate_node_list_cache(document);
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zim_DOMElement_removeAttribute(
+pub unsafe fn zim_DOMElement_removeAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1928,7 +1928,7 @@ pub unsafe extern "C" fn zim_DOMElement_removeAttribute(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zim_Dom_Element_removeAttribute(
+pub unsafe fn zim_Dom_Element_removeAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1963,7 +1963,7 @@ pub unsafe extern "C" fn zim_Dom_Element_removeAttribute(
         dom_remove_attribute(nodep, attrp, (*intern).document);
     }
 }
-pub unsafe extern "C" fn zim_DOMElement_getAttributeNode(
+pub unsafe fn zim_DOMElement_getAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2180,7 +2180,7 @@ unsafe fn dom_element_set_attribute_node_common(
         return;
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_setAttributeNode(
+pub unsafe fn zim_DOMElement_setAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2309,13 +2309,13 @@ unsafe fn dom_element_remove_attribute_node(
     xmlUnlinkNode(attrp as xmlNodePtr);
     php_dom_create_object(attrp as xmlNodePtr, return_value, intern);
 }
-pub unsafe extern "C" fn zim_DOMElement_removeAttributeNode(
+pub unsafe fn zim_DOMElement_removeAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_element_remove_attribute_node(execute_data, return_value, dom_attr_class_entry);
 }
-pub unsafe extern "C" fn zim_Dom_Element_removeAttributeNode(
+pub unsafe fn zim_Dom_Element_removeAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2369,7 +2369,7 @@ unsafe fn dom_element_get_elements_by_tag_name(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn zim_DOMElement_getElementsByTagName(
+pub unsafe fn zim_DOMElement_getElementsByTagName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2379,7 +2379,7 @@ pub unsafe extern "C" fn zim_DOMElement_getElementsByTagName(
         dom_nodelist_class_entry,
     );
 }
-pub unsafe extern "C" fn zim_Dom_Element_getElementsByTagName(
+pub unsafe fn zim_Dom_Element_getElementsByTagName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2389,7 +2389,7 @@ pub unsafe extern "C" fn zim_Dom_Element_getElementsByTagName(
         dom_html_collection_class_entry,
     );
 }
-pub unsafe extern "C" fn zim_Dom_Element_getElementsByClassName(
+pub unsafe fn zim_Dom_Element_getElementsByClassName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2639,7 +2639,7 @@ unsafe fn dom_get_attribute_ns(
         return ::core::ptr::null::<xmlChar>()
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_getAttributeNS(
+pub unsafe fn zim_DOMElement_getAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -2917,7 +2917,7 @@ unsafe fn dom_set_attribute_ns_modern(
     xmlFree.expect("non-null function pointer")(localname as *mut ::core::ffi::c_void);
     xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zim_DOMElement_setAttributeNS(
+pub unsafe fn zim_DOMElement_setAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3039,7 +3039,7 @@ unsafe fn dom_eliminate_ns(mut nodep: xmlNodePtr, mut nsptr: xmlNsPtr) {
     php_libxml_set_old_ns((*nodep).doc as xmlDocPtr, nsptr);
     dom_remove_eliminated_ns(nodep, nsptr);
 }
-pub unsafe extern "C" fn zim_DOMElement_removeAttributeNS(
+pub unsafe fn zim_DOMElement_removeAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3109,7 +3109,7 @@ pub unsafe extern "C" fn zim_DOMElement_removeAttributeNS(
         php_libxml_invalidate_node_list_cache((*intern).document);
     }
 }
-pub unsafe extern "C" fn zim_DOMElement_getAttributeNodeNS(
+pub unsafe fn zim_DOMElement_getAttributeNodeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3180,7 +3180,7 @@ pub unsafe extern "C" fn zim_DOMElement_getAttributeNodeNS(
         php_dom_create_object(attrp as xmlNodePtr, return_value, intern);
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_setAttributeNodeNS(
+pub unsafe fn zim_DOMElement_setAttributeNodeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3191,7 +3191,7 @@ pub unsafe extern "C" fn zim_DOMElement_setAttributeNodeNS(
         false_0 != 0,
     );
 }
-pub unsafe extern "C" fn zim_Dom_Element_setAttributeNodeNS(
+pub unsafe fn zim_Dom_Element_setAttributeNodeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3258,7 +3258,7 @@ unsafe fn dom_element_get_elements_by_tag_name_ns(
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn zim_DOMElement_getElementsByTagNameNS(
+pub unsafe fn zim_DOMElement_getElementsByTagNameNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3268,7 +3268,7 @@ pub unsafe extern "C" fn zim_DOMElement_getElementsByTagNameNS(
         dom_nodelist_class_entry,
     );
 }
-pub unsafe extern "C" fn zim_Dom_Element_getElementsByTagNameNS(
+pub unsafe fn zim_Dom_Element_getElementsByTagNameNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3278,7 +3278,7 @@ pub unsafe extern "C" fn zim_Dom_Element_getElementsByTagNameNS(
         dom_html_collection_class_entry,
     );
 }
-pub unsafe extern "C" fn zim_DOMElement_hasAttribute(
+pub unsafe fn zim_DOMElement_hasAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3324,7 +3324,7 @@ pub unsafe extern "C" fn zim_DOMElement_hasAttribute(
         return;
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_hasAttributeNS(
+pub unsafe fn zim_DOMElement_hasAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3403,7 +3403,7 @@ unsafe fn php_set_attribute_id(
     }
     dom_mark_ids_modified(document);
 }
-pub unsafe extern "C" fn zim_DOMElement_setIdAttribute(
+pub unsafe fn zim_DOMElement_setIdAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3509,13 +3509,13 @@ unsafe fn dom_element_set_id_attribute_ns(
         php_set_attribute_id(attrp, is_id, (*intern).document);
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_setIdAttributeNS(
+pub unsafe fn zim_DOMElement_setIdAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_element_set_id_attribute_ns(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_Element_setIdAttributeNS(
+pub unsafe fn zim_Dom_Element_setIdAttributeNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3570,13 +3570,13 @@ unsafe fn dom_element_set_id_attribute_node(
         php_set_attribute_id(attrp, is_id, (*intern).document);
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_setIdAttributeNode(
+pub unsafe fn zim_DOMElement_setIdAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_element_set_id_attribute_node(execute_data, return_value, dom_attr_class_entry);
 }
-pub unsafe extern "C" fn zim_Dom_Element_setIdAttributeNode(
+pub unsafe fn zim_Dom_Element_setIdAttributeNode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3586,7 +3586,7 @@ pub unsafe extern "C" fn zim_Dom_Element_setIdAttributeNode(
         dom_modern_attr_class_entry,
     );
 }
-pub unsafe extern "C" fn zim_DOMElement_remove(
+pub unsafe fn zim_DOMElement_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3613,7 +3613,7 @@ pub unsafe extern "C" fn zim_DOMElement_remove(
     }
     dom_child_node_remove(intern);
 }
-pub unsafe extern "C" fn zim_DOMElement_after(
+pub unsafe fn zim_DOMElement_after(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3685,7 +3685,7 @@ pub unsafe extern "C" fn zim_DOMElement_after(
     }
     dom_parent_node_after(intern, args, argc);
 }
-pub unsafe extern "C" fn zim_DOMElement_before(
+pub unsafe fn zim_DOMElement_before(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3757,7 +3757,7 @@ pub unsafe extern "C" fn zim_DOMElement_before(
     }
     dom_parent_node_before(intern, args, argc);
 }
-pub unsafe extern "C" fn zim_DOMElement_append(
+pub unsafe fn zim_DOMElement_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3829,7 +3829,7 @@ pub unsafe extern "C" fn zim_DOMElement_append(
     }
     dom_parent_node_append(intern, args, argc);
 }
-pub unsafe extern "C" fn zim_DOMElement_prepend(
+pub unsafe fn zim_DOMElement_prepend(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3901,7 +3901,7 @@ pub unsafe extern "C" fn zim_DOMElement_prepend(
     }
     dom_parent_node_prepend(intern, args, argc);
 }
-pub unsafe extern "C" fn zim_DOMElement_replaceWith(
+pub unsafe fn zim_DOMElement_replaceWith(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -3973,7 +3973,7 @@ pub unsafe extern "C" fn zim_DOMElement_replaceWith(
     }
     dom_child_replace_with(intern, args, argc);
 }
-pub unsafe extern "C" fn zim_DOMElement_replaceChildren(
+pub unsafe fn zim_DOMElement_replaceChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4250,7 +4250,7 @@ unsafe fn dom_element_insert_adjacent_element(
         return
     };
 }
-pub unsafe extern "C" fn zim_DOMElement_insertAdjacentElement(
+pub unsafe fn zim_DOMElement_insertAdjacentElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4273,7 +4273,7 @@ pub unsafe extern "C" fn zim_DOMElement_insertAdjacentElement(
         element_zval,
     );
 }
-pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentElement(
+pub unsafe fn zim_Dom_Element_insertAdjacentElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4454,7 +4454,7 @@ unsafe fn dom_element_insert_adjacent_text(
         xmlFreeNode(otherp);
     }
 }
-pub unsafe extern "C" fn zim_DOMElement_insertAdjacentText(
+pub unsafe fn zim_DOMElement_insertAdjacentText(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4471,7 +4471,7 @@ pub unsafe extern "C" fn zim_DOMElement_insertAdjacentText(
     }
     dom_element_insert_adjacent_text(execute_data, return_value, where_0, data);
 }
-pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
+pub unsafe fn zim_Dom_Element_insertAdjacentText(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4593,7 +4593,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentText(
         .str_0;
     dom_element_insert_adjacent_text(execute_data, return_value, where_0, data);
 }
-pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
+pub unsafe fn zim_Dom_Element_insertAdjacentHTML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -4837,7 +4837,7 @@ pub unsafe extern "C" fn zim_Dom_Element_insertAdjacentHTML(
         xmlFreeNode(context);
     }
 }
-pub unsafe extern "C" fn zim_DOMElement_toggleAttribute(
+pub unsafe fn zim_DOMElement_toggleAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5054,19 +5054,19 @@ unsafe fn php_dom_dispatch_query_selector(
         dom_parent_node_query_selector(thisp, intern, return_value, selectors_str);
     };
 }
-pub unsafe extern "C" fn zim_Dom_Element_querySelector(
+pub unsafe fn zim_Dom_Element_querySelector(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_dom_dispatch_query_selector(execute_data, return_value, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_Element_querySelectorAll(
+pub unsafe fn zim_Dom_Element_querySelectorAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_dom_dispatch_query_selector(execute_data, return_value, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_Element_matches(
+pub unsafe fn zim_Dom_Element_matches(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5155,7 +5155,7 @@ pub unsafe extern "C" fn zim_Dom_Element_matches(
     thisp = (*((*intern).ptr as *mut php_libxml_node_ptr)).node;
     dom_element_matches(thisp, intern, return_value, selectors_str);
 }
-pub unsafe extern "C" fn zim_Dom_Element_closest(
+pub unsafe fn zim_Dom_Element_closest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5467,7 +5467,7 @@ unsafe fn dom_element_get_in_scope_namespace_info(
     }
     zend_hash_destroy(&raw mut prefix_to_ns_table);
 }
-pub unsafe extern "C" fn zim_Dom_Element_getInScopeNamespaces(
+pub unsafe fn zim_Dom_Element_getInScopeNamespaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5512,7 +5512,7 @@ pub unsafe extern "C" fn zim_Dom_Element_getInScopeNamespaces(
         intern,
     );
 }
-pub unsafe extern "C" fn zim_Dom_Element_getDescendantNamespaces(
+pub unsafe fn zim_Dom_Element_getDescendantNamespaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5566,7 +5566,7 @@ pub unsafe extern "C" fn zim_Dom_Element_getDescendantNamespaces(
         cur = php_dom_next_in_tree_order(cur as *const xmlNode, nodep);
     }
 }
-pub unsafe extern "C" fn zim_Dom_Element_rename(
+pub unsafe fn zim_Dom_Element_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -1120,13 +1120,13 @@ unsafe fn dom_xpath_construct(
         docp,
     );
 }
-pub unsafe extern "C" fn zim_DOMXPath___construct(
+pub unsafe fn zim_DOMXPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     dom_xpath_construct(execute_data, return_value, dom_document_class_entry);
 }
-pub unsafe extern "C" fn zim_Dom_XPath___construct(
+pub unsafe fn zim_Dom_XPath___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1179,7 +1179,7 @@ pub unsafe extern "C" fn dom_xpath_register_node_ns_write(
     (*php_xpath_obj_from_dom_obj(obj)).register_node_ns = zend_is_true(newval);
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_DOMXPath_registerNamespace(
+pub unsafe fn zim_DOMXPath_registerNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1537,31 +1537,31 @@ unsafe fn php_xpath_eval(
     }
     xmlXPathFreeObject(xpathobjp);
 }
-pub unsafe extern "C" fn zim_DOMXPath_query(
+pub unsafe fn zim_DOMXPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_XPath_query(
+pub unsafe fn zim_Dom_XPath_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_QUERY, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_DOMXPath_evaluate(
+pub unsafe fn zim_DOMXPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, false_0 != 0);
 }
-pub unsafe extern "C" fn zim_Dom_XPath_evaluate(
+pub unsafe fn zim_Dom_XPath_evaluate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_xpath_eval(execute_data, return_value, PHP_DOM_XPATH_EVALUATE, true_0 != 0);
 }
-pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctions(
+pub unsafe fn zim_DOMXPath_registerPhpFunctions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1665,7 +1665,7 @@ unsafe extern "C" fn dom_xpath_register_func_in_ctx(
         ),
     );
 }
-pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctionNS(
+pub unsafe fn zim_DOMXPath_registerPhpFunctionNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1869,7 +1869,7 @@ pub unsafe extern "C" fn zim_DOMXPath_registerPhpFunctionNS(
         zend_release_fcall_info_cache(&raw mut fcc);
     }
 }
-pub unsafe extern "C" fn zim_DOMXPath_quote(
+pub unsafe fn zim_DOMXPath_quote(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

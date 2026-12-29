@@ -21455,7 +21455,7 @@ pub type NominalOp = ZendOp<*const core::ffi::c_void, ZnodeOp>;
 pub type NominalExecuteData =
     ZendExecuteData<NominalOp, NominalZval, NominalFunction, NominalArray>;
 pub type NominalZifHandler =
-    OptExternFn2<*mut NominalExecuteData, *mut NominalZval, ()>;
+    Option<unsafe fn(*mut NominalExecuteData, *mut NominalZval)>;
 pub type NominalDtorFunc = OptExternFn1<*mut NominalZval, ()>;
 pub type NominalFunctionCommon = ZendFunctionCommon<
     ZendString, NominalClassEntry, NominalFunction, NominalArgInfo,
@@ -22152,7 +22152,7 @@ pub type PhpDomXpathCallbacksProxyFactory<XmlNodePtr, Zval, DomObject, XmlXPathP
 pub type PhpDomXpathCallbacksRegisterFuncCtx<ZendString> = OptExternFn3<*mut core::ffi::c_void, *const ZendString, *const ZendString, ()>;
 pub type PhpOutputHandlerConflictCheckT = OptExternFn2<*const core::ffi::c_char, usize, core::ffi::c_int>;
 pub type ZendStringInitExistingInternedFuncT<ZendString> = OptExternFn3<*const core::ffi::c_char, usize, bool, *mut ZendString>;
-pub type ZifHandler<ZendExecuteData, Zval> = OptExternFn2<*mut ZendExecuteData, *mut Zval, ()>;
+pub type ZifHandler<ZendExecuteData, Zval> = Option<unsafe fn(*mut ZendExecuteData, *mut Zval)>;
 pub type LxbDomNodeSimpleWalkerF<LxbDomNodeT, LexborActionT> = OptExternFn2<*mut LxbDomNodeT, *mut core::ffi::c_void, LexborActionT>;
 
 /// Fn-typedef nominal cluster (round 109): duplicated

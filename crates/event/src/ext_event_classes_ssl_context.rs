@@ -908,7 +908,7 @@ unsafe fn get_ssl_method(mut in_method: zend_long) -> *mut SSL_METHOD {
     }
     return method;
 }
-pub unsafe extern "C" fn zim_EventSslContext___construct(
+pub unsafe fn zim_EventSslContext___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1065,7 +1065,7 @@ pub unsafe extern "C" fn zim_EventSslContext___construct(
         ::core::mem::size_of::<*mut SSL_CTX>() as ::core::ffi::c_uint,
     );
 }
-pub unsafe extern "C" fn zim_EventSslContext_setMinProtoVersion(
+pub unsafe fn zim_EventSslContext_setMinProtoVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1115,7 +1115,7 @@ pub unsafe extern "C" fn zim_EventSslContext_setMinProtoVersion(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_EventSslContext_setMaxProtoVersion(
+pub unsafe fn zim_EventSslContext_setMaxProtoVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

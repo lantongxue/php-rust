@@ -650,7 +650,7 @@ unsafe extern "C" fn signal_cb(
             as *mut zval,
     );
 }
-pub unsafe extern "C" fn zim_Event___construct(
+pub unsafe fn zim_Event___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -776,7 +776,7 @@ pub unsafe extern "C" fn zim_Event___construct(
         (*e).stream_res = ::core::ptr::null_mut::<zend_resource>();
     };
 }
-pub unsafe extern "C" fn zim_Event_free(
+pub unsafe fn zim_Event_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -810,7 +810,7 @@ pub unsafe extern "C" fn zim_Event_free(
     }
     php_event_unbind_base_obj(&raw mut (*e).base_obj);
 }
-pub unsafe extern "C" fn zim_Event_set(
+pub unsafe fn zim_Event_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1008,7 +1008,7 @@ pub unsafe extern "C" fn zim_Event_set(
     php_event_bind_base_obj(&raw mut (*e).base_obj, zbase);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Event_getSupportedMethods(
+pub unsafe fn zim_Event_getSupportedMethods(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1050,7 +1050,7 @@ pub unsafe extern "C" fn zim_Event_getSupportedMethods(
         i += 1;
     }
 }
-pub unsafe extern "C" fn zim_Event_add(
+pub unsafe fn zim_Event_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1108,7 +1108,7 @@ pub unsafe extern "C" fn zim_Event_add(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Event_del(
+pub unsafe fn zim_Event_del(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1147,7 +1147,7 @@ pub unsafe extern "C" fn zim_Event_del(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Event_removeTimer(
+pub unsafe fn zim_Event_removeTimer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1194,7 +1194,7 @@ pub unsafe extern "C" fn zim_Event_removeTimer(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Event_setPriority(
+pub unsafe fn zim_Event_setPriority(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1241,7 +1241,7 @@ pub unsafe extern "C" fn zim_Event_setPriority(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Event_pending(
+pub unsafe fn zim_Event_pending(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1286,7 +1286,7 @@ pub unsafe extern "C" fn zim_Event_pending(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Event_timer(
+pub unsafe fn zim_Event_timer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1358,7 +1358,7 @@ pub unsafe extern "C" fn zim_Event_timer(
     php_event_copy_callback(&raw mut (*e).cb, zcb);
     (*e).stream_res = ::core::ptr::null_mut::<zend_resource>();
 }
-pub unsafe extern "C" fn zim_Event_setTimer(
+pub unsafe fn zim_Event_setTimer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1489,7 +1489,7 @@ pub unsafe extern "C" fn zim_Event_setTimer(
     php_event_bind_base_obj(&raw mut (*e).base_obj, zbase);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zim_Event_signal(
+pub unsafe fn zim_Event_signal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

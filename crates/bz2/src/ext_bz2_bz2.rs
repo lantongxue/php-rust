@@ -1246,7 +1246,7 @@ unsafe extern "C" fn zm_info_bz2(mut zend_module: *mut zend_module_entry) {
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn zif_bzread(
+pub unsafe fn zif_bzread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1382,7 +1382,7 @@ pub unsafe extern "C" fn zif_bzread(
         IS_STRING_EX
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_bzopen(
+pub unsafe fn zif_bzopen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1555,25 +1555,25 @@ pub unsafe extern "C" fn zif_bzopen(
         return;
     };
 }
-pub unsafe extern "C" fn zif_bzerrno(
+pub unsafe fn zif_bzerrno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRNO);
 }
-pub unsafe extern "C" fn zif_bzerrstr(
+pub unsafe fn zif_bzerrstr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRSTR);
 }
-pub unsafe extern "C" fn zif_bzerror(
+pub unsafe fn zif_bzerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_bz2_error(execute_data, return_value, PHP_BZ_ERRBOTH);
 }
-pub unsafe extern "C" fn zif_bzcompress(
+pub unsafe fn zif_bzcompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1684,7 +1684,7 @@ pub unsafe extern "C" fn zif_bzcompress(
         return;
     };
 }
-pub unsafe extern "C" fn zif_bzdecompress(
+pub unsafe fn zif_bzdecompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -375,7 +375,7 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 use php_dom_helpers::php_dom_obj_from_obj;
 
-pub unsafe extern "C" fn zim_DOMDocumentFragment___construct(
+pub unsafe fn zim_DOMDocumentFragment___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -409,7 +409,7 @@ pub unsafe extern "C" fn zim_DOMDocumentFragment___construct(
         intern as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zim_DOMDocumentFragment_appendXML(
+pub unsafe fn zim_DOMDocumentFragment_appendXML(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

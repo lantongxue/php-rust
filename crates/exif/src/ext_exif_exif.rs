@@ -6735,7 +6735,7 @@ unsafe fn exif_process_SOFn(
     (*result).num_components = *Data.offset(7 as ::core::ffi::c_int as isize)
         as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn zif_exif_tagname(
+pub unsafe fn zif_exif_tagname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10192,7 +10192,7 @@ unsafe fn exif_read_from_file(
     _php_stream_free(stream, PHP_STREAM_FREE_CLOSE);
     return ret;
 }
-pub unsafe extern "C" fn zif_exif_read_data(
+pub unsafe fn zif_exif_read_data(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -10890,7 +10890,7 @@ pub unsafe extern "C" fn zif_exif_read_data(
         return;
     };
 }
-pub unsafe extern "C" fn zif_exif_thumbnail(
+pub unsafe fn zif_exif_thumbnail(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -11253,7 +11253,7 @@ pub unsafe extern "C" fn zif_exif_thumbnail(
     }
     exif_discard_imageinfo(&raw mut ImageInfo);
 }
-pub unsafe extern "C" fn zif_exif_imagetype(
+pub unsafe fn zif_exif_imagetype(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

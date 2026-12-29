@@ -378,7 +378,7 @@ pub unsafe extern "C" fn dom_namednodemap_length_read(
     (*__z).u1.type_info = IS_LONG as uint32_t;
     return SUCCESS;
 }
-pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItem(
+pub unsafe fn zim_DOMNamedNodeMap_getNamedItem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -402,7 +402,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItem(
         return_value,
     );
 }
-pub unsafe extern "C" fn zim_DOMNamedNodeMap_item(
+pub unsafe fn zim_DOMNamedNodeMap_item(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -497,7 +497,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_item(
             "non-null function pointer",
         )(objmap as *mut dom_nnodemap_object, index, return_value);
 }
-pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItemNS(
+pub unsafe fn zim_DOMNamedNodeMap_getNamedItemNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -531,7 +531,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_getNamedItemNS(
         php_dom_obj_map_get_ns_named_item_into_zval(objmap, named, uri, return_value);
     }
 }
-pub unsafe extern "C" fn zim_DOMNamedNodeMap_count(
+pub unsafe fn zim_DOMNamedNodeMap_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -548,7 +548,7 @@ pub unsafe extern "C" fn zim_DOMNamedNodeMap_count(
     (*__z).value.lval = php_dom_get_namednodemap_length(intern);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-pub unsafe extern "C" fn zim_DOMNamedNodeMap_getIterator(
+pub unsafe fn zim_DOMNamedNodeMap_getIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

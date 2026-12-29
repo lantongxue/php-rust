@@ -960,7 +960,7 @@ pub unsafe extern "C" fn zm_info_enchant(mut zend_module: *mut zend_module_entry
     php_info_print_table_end();
     enchant_broker_free(pbroker);
 }
-pub unsafe extern "C" fn zif_enchant_broker_init(
+pub unsafe fn zif_enchant_broker_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -988,7 +988,7 @@ pub unsafe extern "C" fn zif_enchant_broker_init(
         return;
     };
 }
-pub unsafe extern "C" fn zif_enchant_broker_free(
+pub unsafe fn zif_enchant_broker_free(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1025,7 +1025,7 @@ pub unsafe extern "C" fn zif_enchant_broker_free(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_broker_get_error(
+pub unsafe fn zif_enchant_broker_get_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1064,7 +1064,7 @@ pub unsafe extern "C" fn zif_enchant_broker_get_error(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_broker_set_dict_path(
+pub unsafe fn zif_enchant_broker_set_dict_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1088,7 +1088,7 @@ pub unsafe extern "C" fn zif_enchant_broker_set_dict_path(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_broker_get_dict_path(
+pub unsafe fn zif_enchant_broker_get_dict_path(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1106,7 +1106,7 @@ pub unsafe extern "C" fn zif_enchant_broker_get_dict_path(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_broker_list_dicts(
+pub unsafe fn zif_enchant_broker_list_dicts(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1150,7 +1150,7 @@ pub unsafe extern "C" fn zif_enchant_broker_list_dicts(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zif_enchant_broker_request_dict(
+pub unsafe fn zif_enchant_broker_request_dict(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1205,7 +1205,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_dict(
         return;
     };
 }
-pub unsafe extern "C" fn zif_enchant_broker_request_pwl_dict(
+pub unsafe fn zif_enchant_broker_request_pwl_dict(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1258,7 +1258,7 @@ pub unsafe extern "C" fn zif_enchant_broker_request_pwl_dict(
         return;
     };
 }
-pub unsafe extern "C" fn zif_enchant_broker_free_dict(
+pub unsafe fn zif_enchant_broker_free_dict(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1294,7 +1294,7 @@ pub unsafe extern "C" fn zif_enchant_broker_free_dict(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_broker_dict_exists(
+pub unsafe fn zif_enchant_broker_dict_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1337,7 +1337,7 @@ pub unsafe extern "C" fn zif_enchant_broker_dict_exists(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_broker_set_ordering(
+pub unsafe fn zif_enchant_broker_set_ordering(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1383,7 +1383,7 @@ pub unsafe extern "C" fn zif_enchant_broker_set_ordering(
     enchant_broker_set_ordering((*pbroker).pbroker, ptag, pordering);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_broker_describe(
+pub unsafe fn zif_enchant_broker_describe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1428,7 +1428,7 @@ pub unsafe extern "C" fn zif_enchant_broker_describe(
         return_value as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zif_enchant_dict_quick_check(
+pub unsafe fn zif_enchant_dict_quick_check(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1496,7 +1496,7 @@ pub unsafe extern "C" fn zif_enchant_dict_quick_check(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_dict_check(
+pub unsafe fn zif_enchant_dict_check(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1536,7 +1536,7 @@ pub unsafe extern "C" fn zif_enchant_dict_check(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_dict_suggest(
+pub unsafe fn zif_enchant_dict_suggest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1597,7 +1597,7 @@ pub unsafe extern "C" fn zif_enchant_dict_suggest(
         enchant_dict_free_string_list((*pdict).pdict, suggs);
     }
 }
-pub unsafe extern "C" fn zif_enchant_dict_add(
+pub unsafe fn zif_enchant_dict_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1628,7 +1628,7 @@ pub unsafe extern "C" fn zif_enchant_dict_add(
     }
     enchant_dict_add((*pdict).pdict, word, wordlen as ssize_t);
 }
-pub unsafe extern "C" fn zif_enchant_dict_remove(
+pub unsafe fn zif_enchant_dict_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1659,7 +1659,7 @@ pub unsafe extern "C" fn zif_enchant_dict_remove(
     }
     enchant_dict_remove((*pdict).pdict, word, wordlen as ssize_t);
 }
-pub unsafe extern "C" fn zif_enchant_dict_add_to_session(
+pub unsafe fn zif_enchant_dict_add_to_session(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1690,7 +1690,7 @@ pub unsafe extern "C" fn zif_enchant_dict_add_to_session(
     }
     enchant_dict_add_to_session((*pdict).pdict, word, wordlen as ssize_t);
 }
-pub unsafe extern "C" fn zif_enchant_dict_remove_from_session(
+pub unsafe fn zif_enchant_dict_remove_from_session(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1721,7 +1721,7 @@ pub unsafe extern "C" fn zif_enchant_dict_remove_from_session(
     }
     enchant_dict_remove_from_session((*pdict).pdict, word, wordlen as ssize_t);
 }
-pub unsafe extern "C" fn zif_enchant_dict_is_added(
+pub unsafe fn zif_enchant_dict_is_added(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1761,7 +1761,7 @@ pub unsafe extern "C" fn zif_enchant_dict_is_added(
         IS_FALSE
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_dict_store_replacement(
+pub unsafe fn zif_enchant_dict_store_replacement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1804,7 +1804,7 @@ pub unsafe extern "C" fn zif_enchant_dict_store_replacement(
         corlen as ssize_t,
     );
 }
-pub unsafe extern "C" fn zif_enchant_dict_get_error(
+pub unsafe fn zif_enchant_dict_get_error(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1843,7 +1843,7 @@ pub unsafe extern "C" fn zif_enchant_dict_get_error(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_enchant_dict_describe(
+pub unsafe fn zif_enchant_dict_describe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

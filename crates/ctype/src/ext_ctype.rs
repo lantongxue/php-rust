@@ -359,7 +359,7 @@ unsafe fn ctype_fallback(
         crate::ctype_core::Fallback::False => IS_FALSE,
     }) as uint32_t;
 }
-pub unsafe extern "C" fn zif_ctype_alnum(
+pub unsafe fn zif_ctype_alnum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -447,7 +447,7 @@ pub unsafe extern "C" fn zif_ctype_alnum(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_alpha(
+pub unsafe fn zif_ctype_alpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -535,7 +535,7 @@ pub unsafe extern "C" fn zif_ctype_alpha(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_cntrl(
+pub unsafe fn zif_ctype_cntrl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -623,7 +623,7 @@ pub unsafe extern "C" fn zif_ctype_cntrl(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_digit(
+pub unsafe fn zif_ctype_digit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -711,7 +711,7 @@ pub unsafe extern "C" fn zif_ctype_digit(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_lower(
+pub unsafe fn zif_ctype_lower(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -799,7 +799,7 @@ pub unsafe extern "C" fn zif_ctype_lower(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_graph(
+pub unsafe fn zif_ctype_graph(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -887,7 +887,7 @@ pub unsafe extern "C" fn zif_ctype_graph(
         true,
     );
 }
-pub unsafe extern "C" fn zif_ctype_print(
+pub unsafe fn zif_ctype_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -975,7 +975,7 @@ pub unsafe extern "C" fn zif_ctype_print(
         true,
     );
 }
-pub unsafe extern "C" fn zif_ctype_punct(
+pub unsafe fn zif_ctype_punct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1063,7 +1063,7 @@ pub unsafe extern "C" fn zif_ctype_punct(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_space(
+pub unsafe fn zif_ctype_space(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1151,7 +1151,7 @@ pub unsafe extern "C" fn zif_ctype_space(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_upper(
+pub unsafe fn zif_ctype_upper(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -1239,7 +1239,7 @@ pub unsafe extern "C" fn zif_ctype_upper(
         false,
     );
 }
-pub unsafe extern "C" fn zif_ctype_xdigit(
+pub unsafe fn zif_ctype_xdigit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

@@ -5303,7 +5303,7 @@ unsafe extern "C" fn zm_info_cgi(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-pub unsafe extern "C" fn zif_fastcgi_finish_request(
+pub unsafe fn zif_fastcgi_finish_request(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5330,7 +5330,7 @@ pub unsafe extern "C" fn zif_fastcgi_finish_request(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-pub unsafe extern "C" fn zif_apache_request_headers(
+pub unsafe fn zif_apache_request_headers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
@@ -5370,7 +5370,7 @@ pub unsafe extern "C" fn zif_apache_request_headers(
         );
     }
 }
-pub unsafe extern "C" fn zif_fpm_get_status(
+pub unsafe fn zif_fpm_get_status(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
