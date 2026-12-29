@@ -2576,7 +2576,7 @@ pub unsafe extern "C" fn convert_to_array(mut op: *mut zval) {
                             obj_ht,
                             (*(*obj).ce).default_properties_count != 0
                                 || (*obj).handlers
-                                    != &raw const std_object_handlers
+                                    != &raw const std_object_handlers as *const _
                                 || crate::zend_type_core::flags_any_set(zval_gc_flags((*obj_ht).gc.u.type_info), GC_PROTECTED as uint32_t),
                         );
                         zval_ptr_dtor(op as *mut zval);

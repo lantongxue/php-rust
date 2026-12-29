@@ -865,17 +865,17 @@ pub unsafe extern "C" fn uriFixEmptyTrailSegmentA(
     }
 }
 #[no_mangle]
-pub static mut uriSafeToPointToW: *const wchar_t = {
+pub static uriSafeToPointToW: php_zend_helpers::SyncStatic<*const wchar_t> = php_zend_helpers::SyncStatic({
     (b"X\0\0\0\0\0\0\0" as *const u8 as *const [u8; 8]) as *const wchar_t
-};
+});
 #[no_mangle]
-pub static mut uriConstPwdW: *const wchar_t = {
+pub static uriConstPwdW: php_zend_helpers::SyncStatic<*const wchar_t> = php_zend_helpers::SyncStatic({
     (b".\0\0\0\0\0\0\0" as *const u8 as *const [u8; 8]) as *const wchar_t
-};
+});
 #[no_mangle]
-pub static mut uriConstParentW: *const wchar_t = {
+pub static uriConstParentW: php_zend_helpers::SyncStatic<*const wchar_t> = php_zend_helpers::SyncStatic({
     (b".\0\0\0.\0\0\0\0\0\0\0" as *const u8 as *const [u8; 12]) as *const wchar_t
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn uriResetUriW(mut uri: *mut UriUriW) {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
@@ -988,8 +988,8 @@ pub unsafe extern "C" fn uriCopyRangeAsNeededW(
         (*destRange).first = ::core::ptr::null::<wchar_t>();
         (*destRange).afterLast = ::core::ptr::null::<wchar_t>();
     } else if (*sourceRange).first == (*sourceRange).afterLast {
-        (*destRange).first = uriSafeToPointToW;
-        (*destRange).afterLast = uriSafeToPointToW;
+        (*destRange).first = *uriSafeToPointToW;
+        (*destRange).afterLast = *uriSafeToPointToW;
     } else {
         return uriCopyRangeW(destRange, sourceRange, memory)
     }
@@ -1086,8 +1086,8 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsExW(
                             }
                             if php_zend_type_core::ptr_is_absent(prev.is_null()) {
                                 if uriHasHostW(uri) != 0 {
-                                    (*walker).text.first = uriSafeToPointToW;
-                                    (*walker).text.afterLast = uriSafeToPointToW;
+                                    (*walker).text.first = *uriSafeToPointToW;
+                                    (*walker).text.afterLast = *uriSafeToPointToW;
                                 } else {
                                     (*memory)
                                         .free
@@ -1105,8 +1105,8 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsExW(
                                     >();
                                 }
                             } else {
-                                (*walker).text.first = uriSafeToPointToW;
-                                (*walker).text.afterLast = uriSafeToPointToW;
+                                (*walker).text.first = *uriSafeToPointToW;
+                                (*walker).text.afterLast = *uriSafeToPointToW;
                             }
                         }
                         walker = nextBackup;
@@ -1208,8 +1208,8 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsExW(
                                         );
                                         return URI_FALSE;
                                     }
-                                    (*segment).text.first = uriSafeToPointToW;
-                                    (*segment).text.afterLast = uriSafeToPointToW;
+                                    (*segment).text.first = *uriSafeToPointToW;
+                                    (*segment).text.afterLast = *uriSafeToPointToW;
                                     (*prevPrev).next = segment as *mut UriPathSegmentStructW;
                                     (*uri).pathTail = segment;
                                 }
@@ -1296,8 +1296,8 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsExW(
                                                 as *mut ::core::ffi::c_void,
                                         );
                                     }
-                                    (*segment_0).text.first = uriSafeToPointToW;
-                                    (*segment_0).text.afterLast = uriSafeToPointToW;
+                                    (*segment_0).text.first = *uriSafeToPointToW;
+                                    (*segment_0).text.afterLast = *uriSafeToPointToW;
                                     (*uri).pathHead = segment_0;
                                     (*uri).pathTail = segment_0;
                                 }
@@ -1352,8 +1352,8 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsExW(
                                             as *mut ::core::ffi::c_void,
                                     );
                                 }
-                                (*walker).text.first = uriSafeToPointToW;
-                                (*walker).text.afterLast = uriSafeToPointToW;
+                                (*walker).text.first = *uriSafeToPointToW;
+                                (*walker).text.afterLast = *uriSafeToPointToW;
                                 freeWalker = URI_FALSE;
                             }
                             if php_zend_type_core::value_is_nonzero(freeWalker) {
@@ -1582,7 +1582,7 @@ pub unsafe extern "C" fn uriFixAmbiguityW(
         return URI_FALSE;
     }
     (*segment).next = (*uri).pathHead as *mut UriPathSegmentStructW;
-    (*segment).text.first = uriConstPwdW;
+    (*segment).text.first = *uriConstPwdW;
     (*segment).text.afterLast = uriConstPwdW.offset(1 as ::core::ffi::c_int as isize);
     (*uri).pathHead = segment;
     return URI_TRUE;
@@ -1607,7 +1607,7 @@ unsafe fn uriPrependNewDotSegmentW(
         first: ::core::ptr::null::<wchar_t>(),
         afterLast: ::core::ptr::null::<wchar_t>(),
     };
-    dotRange.first = uriConstPwdW;
+    dotRange.first = *uriConstPwdW;
     dotRange.afterLast = uriConstPwdW.offset(1 as ::core::ffi::c_int as isize);
     if (*uri).owner == URI_TRUE {
         if uriCopyRangeW(&raw mut (*segment).text, &raw mut dotRange, memory)

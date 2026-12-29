@@ -7529,7 +7529,7 @@ pub unsafe extern "C" fn zm_startup_zip(
     );
     php_register_url_stream_wrapper(
         b"zip\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_zip_wrapper,
+        &raw const php_stream_zip_wrapper as *const _,
     );
     register_php_zip_symbols(module_number);
     le_zip_dir = zend_register_list_destructors_ex(
@@ -15612,7 +15612,7 @@ unsafe fn register_class_ZipArchive(
         strlen(b"ZipArchive\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZipArchive_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(

@@ -506,7 +506,7 @@ extern "C" fn php_stream_output_close(
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-static mut php_stream_output_ops: php_stream_ops = {
+static php_stream_output_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_stream_output_write
@@ -527,7 +527,7 @@ static mut php_stream_output_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 extern "C" fn php_stream_input_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
@@ -590,7 +590,7 @@ unsafe extern "C" fn php_stream_input_seek(
     }
     return -(1 as ::core::ffi::c_int);
 }
-static mut php_stream_input_ops: php_stream_ops = {
+static php_stream_input_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_stream_input_write
@@ -616,7 +616,7 @@ static mut php_stream_input_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 unsafe fn php_stream_apply_filter_list(
     mut stream: *mut php_stream,
     mut filterlist: *mut ::core::ffi::c_char,
@@ -736,7 +736,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
     }
     if strcasecmp(path, b"output\0" as *const u8 as *const ::core::ffi::c_char) == 0 {
         return _php_stream_alloc(
-            &raw const php_stream_output_ops,
+            &raw const php_stream_output_ops as *const _,
             ::core::ptr::null_mut::<::core::ffi::c_void>(),
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"wb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -771,7 +771,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             sapi_globals.request_info.request_body = (*input).body as *mut _php_stream;
         }
         return _php_stream_alloc(
-            &raw const php_stream_input_ops,
+            &raw const php_stream_input_ops as *const _,
             input as *mut ::core::ffi::c_void,
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"rb\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1057,7 +1057,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
             ::core::ptr::null::<::core::ffi::c_char>(),
         );
         if php_zend_type_core::ptr_is_present(stream.is_null()) {
-            (*stream).ops = &raw const php_stream_socket_ops;
+            (*stream).ops = &raw const php_stream_socket_ops as *const _;
             return stream;
         }
     }
@@ -1076,7 +1076,7 @@ unsafe extern "C" fn php_stream_url_wrap_php(
     }
     return stream;
 }
-static mut php_stdio_wops: php_stream_wrapper_ops = {
+static php_stdio_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_php
@@ -1093,15 +1093,15 @@ static mut php_stdio_wops: php_stream_wrapper_ops = {
         stream_rmdir: None,
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_php_wrapper: php_stream_wrapper = {
+pub static php_stream_php_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const php_stdio_wops,
+        wops: &raw const php_stdio_wops as *const _,
         abstract_0: NULL,
         is_url: 0 as ::core::ffi::c_int,
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;

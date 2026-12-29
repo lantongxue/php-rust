@@ -837,7 +837,7 @@ unsafe fn register_class_DoOperationNoCast() -> *mut zend_class_entry {
         strlen(b"DoOperationNoCast\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DoOperationNoCast_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -1021,7 +1021,7 @@ unsafe fn register_class_LongCastableNoOperations() -> *mut zend_class_entry {
         strlen(b"LongCastableNoOperations\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_LongCastableNoOperations_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -1207,7 +1207,7 @@ unsafe fn register_class_FloatCastableNoOperations() -> *mut zend_class_entry {
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_FloatCastableNoOperations_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -1393,7 +1393,7 @@ unsafe fn register_class_NumericCastableNoOperations() -> *mut zend_class_entry 
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_NumericCastableNoOperations_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -1578,7 +1578,7 @@ unsafe fn register_class_VmInterruptComparable() -> *mut zend_class_entry {
         strlen(b"VmInterruptComparable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_VmInterruptComparable_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -1765,7 +1765,7 @@ unsafe fn register_class_DimensionHandlersNoArrayAccess() -> *mut zend_class_ent
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

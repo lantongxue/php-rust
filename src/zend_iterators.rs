@@ -320,7 +320,7 @@ static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {
         },
     },
 };
-static mut iterator_object_handlers: zend_object_handlers = {
+static iterator_object_handlers: php_zend_helpers::SyncStatic<zend_object_handlers> = php_zend_helpers::SyncStatic({
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
         free_obj: Some(iter_wrapper_free),
@@ -352,7 +352,7 @@ static mut iterator_object_handlers: zend_object_handlers = {
         compare: None,
         get_properties_for: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn zend_register_iterator_wrapper() {
     memset(
@@ -365,10 +365,10 @@ pub unsafe extern "C" fn zend_register_iterator_wrapper() {
         strlen(b"__iterator_wrapper\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    zend_iterator_class_entry.default_object_handlers = &raw const std_object_handlers;
+    zend_iterator_class_entry.default_object_handlers = &raw const std_object_handlers as *const _;
     zend_iterator_class_entry.info.internal.builtin_functions =
         ::core::ptr::null::<_zend_function_entry>();
-    zend_iterator_class_entry.default_object_handlers = &raw const iterator_object_handlers;
+    zend_iterator_class_entry.default_object_handlers = &raw const iterator_object_handlers as *const _;
 }
 unsafe extern "C" fn iter_wrapper_free(mut object: *mut zend_object) {
     let mut iter: *mut zend_object_iterator = object as *mut zend_object_iterator;
@@ -407,7 +407,7 @@ pub unsafe extern "C" fn zend_iterator_dtor(mut iter: *mut zend_object_iterator)
 pub unsafe extern "C" fn zend_iterator_unwrap(
     mut array_ptr: *mut zval,
 ) -> *mut zend_object_iterator {
-    if (*(*array_ptr).value.obj).handlers == &raw const iterator_object_handlers {
+    if (*(*array_ptr).value.obj).handlers == &raw const iterator_object_handlers as *const _ {
         return (*array_ptr).value.obj as *mut zend_object_iterator;
     }
     return ::core::ptr::null_mut::<zend_object_iterator>();

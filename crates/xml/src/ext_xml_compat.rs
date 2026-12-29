@@ -919,7 +919,7 @@ unsafe extern "C" fn get_entity(
     }
     return ret;
 }
-static mut php_xml_compat_handlers: xmlSAXHandler = {
+static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = php_zend_helpers::SyncStatic({
     _xmlSAXHandler {
         internalSubset: None,
         isStandalone: None,
@@ -987,7 +987,7 @@ static mut php_xml_compat_handlers: xmlSAXHandler = {
         ),
         serror: None,
     }
-};
+});
 pub unsafe extern "C" fn php_XML_ParserCreate(
     mut encoding: *const XML_Char,
 ) -> XML_Parser {

@@ -875,7 +875,7 @@ pub unsafe extern "C" fn zend_user_it_get_gc(
     }
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut zend_interface_iterator_funcs_iterator: zend_object_iterator_funcs = {
+static zend_interface_iterator_funcs_iterator: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(zend_user_it_dtor),
         valid: Some(
@@ -902,7 +902,7 @@ static mut zend_interface_iterator_funcs_iterator: zend_object_iterator_funcs = 
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn zend_user_it_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -992,7 +992,7 @@ unsafe extern "C" fn zend_user_it_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).it.funcs = &raw const zend_interface_iterator_funcs_iterator;
+    (*iterator).it.funcs = &raw const zend_interface_iterator_funcs_iterator as *const _;
     (*iterator).ce = (*(*object).value.obj).ce as *mut zend_class_entry;
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return iterator as *mut zend_object_iterator;
@@ -3172,7 +3172,7 @@ unsafe fn register_class_Traversable() -> *mut zend_class_entry {
         strlen(b"Traversable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
@@ -3324,7 +3324,7 @@ unsafe fn register_class_IteratorAggregate(
         strlen(b"IteratorAggregate\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_IteratorAggregate_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3483,7 +3483,7 @@ unsafe fn register_class_Iterator(
         strlen(b"Iterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Iterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3640,7 +3640,7 @@ unsafe fn register_class_ArrayAccess() -> *mut zend_class_entry {
         strlen(b"ArrayAccess\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ArrayAccess_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3792,7 +3792,7 @@ unsafe fn register_class_Serializable() -> *mut zend_class_entry {
         strlen(b"Serializable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Serializable_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3944,7 +3944,7 @@ unsafe fn register_class_Countable() -> *mut zend_class_entry {
         strlen(b"Countable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Countable_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4096,7 +4096,7 @@ unsafe fn register_class_Stringable() -> *mut zend_class_entry {
         strlen(b"Stringable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Stringable_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4250,7 +4250,7 @@ unsafe fn register_class_InternalIterator(
         strlen(b"InternalIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_InternalIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

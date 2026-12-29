@@ -1082,7 +1082,7 @@ pub unsafe extern "C" fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mu
         return ::core::ptr::null_mut::<zend_object>();
     }
     _zend_object_std_init(object, ce);
-    (*object).handlers = &raw const std_object_handlers;
+    (*object).handlers = &raw const std_object_handlers as *const _;
     return object;
 }
 #[no_mangle]
@@ -1118,7 +1118,7 @@ pub unsafe extern "C" fn zend_objects_clone_members(
             }
         }
     } else if crate::zend_type_core::ptr_is_present((*old_object).properties.is_null()) && !has_clone_method {
-        if ((*old_object).handlers == &raw const std_object_handlers) as ::core::ffi::c_int
+        if ((*old_object).handlers == &raw const std_object_handlers as *const _) as ::core::ffi::c_int
             as ::core::ffi::c_long
             != 0
         {

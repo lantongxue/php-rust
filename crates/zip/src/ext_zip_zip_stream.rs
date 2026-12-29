@@ -650,7 +650,7 @@ unsafe extern "C" fn php_zip_ops_stat(
     );
     return 0 as ::core::ffi::c_int;
 }
-pub static mut php_stream_zipio_ops: php_stream_ops = {
+pub static php_stream_zipio_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_zip_ops_write
@@ -677,7 +677,7 @@ pub static mut php_stream_zipio_ops: php_stream_ops = {
         ),
         set_option: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn php_stream_zip_open(
     mut obj: *mut ze_zip_object,
@@ -843,7 +843,7 @@ pub unsafe extern "C" fn php_stream_zip_open(
             (*self_0).archive = (*obj).archive;
             php_zip_archive_addref((*self_0).archive);
             stream = _php_stream_alloc(
-                &raw const php_stream_zipio_ops,
+                &raw const php_stream_zipio_ops as *const _,
                 self_0 as *mut ::core::ffi::c_void,
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 mode,
@@ -1089,7 +1089,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
             (*self_0).cursor = 0 as size_t;
             (*self_0).archive = ::core::ptr::null_mut::<php_zip_archive>();
             stream = _php_stream_alloc(
-                &raw const php_stream_zipio_ops,
+                &raw const php_stream_zipio_ops as *const _,
                 self_0 as *mut ::core::ffi::c_void,
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 mode,
@@ -1115,7 +1115,7 @@ pub unsafe extern "C" fn php_stream_zip_opener(
         return stream
     };
 }
-static mut zip_stream_wops: php_stream_wrapper_ops = {
+static zip_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_zip_opener
@@ -1132,15 +1132,15 @@ static mut zip_stream_wops: php_stream_wrapper_ops = {
         stream_rmdir: None,
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_zip_wrapper: php_stream_wrapper = {
+pub static php_stream_zip_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const zip_stream_wops,
+        wops: &raw const zip_stream_wops as *const _,
         abstract_0: NULL,
         is_url: 0 as ::core::ffi::c_int,
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

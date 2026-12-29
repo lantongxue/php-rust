@@ -6054,7 +6054,7 @@ pub unsafe extern "C" fn zend_get_properties_for(
     return zend_std_get_properties_for(zobj, purpose);
 }
 #[no_mangle]
-pub static mut std_object_handlers: zend_object_handlers = {
+pub static std_object_handlers: php_zend_helpers::SyncStatic<zend_object_handlers> = php_zend_helpers::SyncStatic({
     _zend_object_handlers {
         offset: 0 as ::core::ffi::c_int,
         free_obj: Some(zend_object_std_dtor),
@@ -6139,7 +6139,7 @@ pub static mut std_object_handlers: zend_object_handlers = {
         ),
         get_properties_for: None,
     }
-};
+});
 use php_zend_helpers::instanceof_function;
 
 use php_zend_helpers::i_zend_is_true;

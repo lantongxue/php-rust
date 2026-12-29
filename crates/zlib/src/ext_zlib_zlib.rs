@@ -3987,7 +3987,7 @@ unsafe fn register_class_InflateContext() -> *mut zend_class_entry {
         strlen(b"InflateContext\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -4147,7 +4147,7 @@ unsafe fn register_class_DeflateContext() -> *mut zend_class_entry {
         strlen(b"DeflateContext\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -15141,7 +15141,7 @@ pub unsafe extern "C" fn zm_startup_zlib(
     }
     php_register_url_stream_wrapper(
         b"compress.zlib\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_gzip_wrapper,
+        &raw const php_stream_gzip_wrapper as *const _,
     );
     php_stream_filter_register_factory(
         b"zlib.*\0" as *const u8 as *const ::core::ffi::c_char,

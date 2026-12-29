@@ -4549,7 +4549,7 @@ unsafe fn register_class_PhpToken(
         strlen(b"PhpToken\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_PhpToken_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(

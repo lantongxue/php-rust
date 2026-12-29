@@ -1335,7 +1335,7 @@ unsafe extern "C" fn zho_it_get_gc(
     zend_get_gc_buffer_use(gc_buffer, table as *mut *mut zval, n);
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut zend_hooked_object_it_funcs: zend_object_iterator_funcs = {
+static zend_hooked_object_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(zho_it_dtor),
         valid: Some(zho_it_valid),
@@ -1356,7 +1356,7 @@ static mut zend_hooked_object_it_funcs: zend_object_iterator_funcs = {
                ,
         ),
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn zend_hooked_object_get_iterator(
     mut ce: *mut zend_class_entry,
@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn zend_hooked_object_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).it.funcs = &raw const zend_hooked_object_it_funcs;
+    (*iterator).it.funcs = &raw const zend_hooked_object_it_funcs as *const _;
     (*iterator).by_ref = crate::zend_type_core::value_is_nonzero(by_ref);
     let mut properties: *mut zend_array =
         zho_build_properties_ex(zobj, true_0 != 0, true_0 != 0, false_0 != 0);

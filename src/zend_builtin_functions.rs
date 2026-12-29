@@ -3807,7 +3807,7 @@ pub unsafe extern "C" fn zif_get_object_vars(
         zval_gc_flags((*properties).gc.u.type_info),
     ) {
         let mut always_duplicate: bool = crate::zend_type_core::object_vars_always_duplicate(
-            (*zobj).handlers == &raw const std_object_handlers,
+            (*zobj).handlers == &raw const std_object_handlers as *const _,
         );
         let mut __arr_0: *mut zend_array =
             zend_proptable_to_symtable(properties, always_duplicate) as *mut zend_array;
@@ -4115,7 +4115,7 @@ pub unsafe extern "C" fn zif_get_mangled_object_vars(
         properties,
         crate::zend_type_core::mangled_vars_duplicate(
             (*(*obj).ce).default_properties_count,
-            (*obj).handlers == &raw const std_object_handlers,
+            (*obj).handlers == &raw const std_object_handlers as *const _,
             zval_gc_flags((*properties).gc.u.type_info),
         ),
     );
@@ -12847,7 +12847,7 @@ pub unsafe extern "C" fn register_class_stdClass() -> *mut zend_class_entry {
         strlen(b"stdClass\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

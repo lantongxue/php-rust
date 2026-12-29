@@ -1199,7 +1199,7 @@ unsafe extern "C" fn userfilter_filter(
     (*stream).flags |= orig_no_fclose;
     return ret as php_stream_filter_status_t;
 }
-static mut userfilter_ops: php_stream_filter_ops = {
+static userfilter_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(
             userfilter_filter
@@ -1208,7 +1208,7 @@ static mut userfilter_ops: php_stream_filter_ops = {
         dtor: Some(userfilter_dtor),
         label: b"user-filter\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe extern "C" fn user_filter_factory_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
@@ -1292,7 +1292,7 @@ unsafe extern "C" fn user_filter_factory_create(
         return ::core::ptr::null_mut::<php_stream_filter>();
     }
     filter = _php_stream_filter_alloc(
-        &raw const userfilter_ops,
+        &raw const userfilter_ops as *const _,
         ::core::ptr::null_mut::<::core::ffi::c_void>(),
         0 as uint8_t,
     );
@@ -1341,14 +1341,14 @@ unsafe extern "C" fn user_filter_factory_create(
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
     return filter;
 }
-static mut user_filter_factory: php_stream_filter_factory = {
+static user_filter_factory: php_zend_helpers::SyncStatic<php_stream_filter_factory> = php_zend_helpers::SyncStatic({
     _php_stream_filter_factory {
         create_filter: Some(
             user_filter_factory_create
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn filter_item_dtor(mut zv: *mut zval) {
     let mut fdat: *mut php_user_filter_data = (*zv).value.ptr as *mut php_user_filter_data;
     zend_string_release_ex(
@@ -2212,7 +2212,7 @@ pub unsafe extern "C" fn zif_stream_filter_register(
     )
     .is_null()
     {
-        if php_stream_filter_register_factory_volatile(filtername, &raw const user_filter_factory)
+        if php_stream_filter_register_factory_volatile(filtername, &raw const user_filter_factory as *const _)
             as ::core::ffi::c_int
             == SUCCESS as ::core::ffi::c_int
         {
@@ -2669,7 +2669,7 @@ unsafe fn register_class_php_user_filter() -> *mut zend_class_entry {
         strlen(b"php_user_filter\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_php_user_filter_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -2909,7 +2909,7 @@ unsafe fn register_class_StreamBucket() -> *mut zend_class_entry {
         strlen(b"StreamBucket\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

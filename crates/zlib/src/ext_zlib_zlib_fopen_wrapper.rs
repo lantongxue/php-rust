@@ -525,7 +525,7 @@ unsafe extern "C" fn php_gziop_set_option(
     }
     return PHP_STREAM_OPTION_RETURN_NOTIMPL;
 }
-pub static mut php_stream_gzio_ops: php_stream_ops = {
+pub static php_stream_gzio_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_gziop_write
@@ -555,7 +555,7 @@ pub static mut php_stream_gzio_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 #[cfg(unix)]
 struct RustGzipStream {
     reader: crate::gzip_reader::Reader,
@@ -957,7 +957,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
                     );
                 }
                 stream = _php_stream_alloc(
-                    &raw const php_stream_gzio_ops,
+                    &raw const php_stream_gzio_ops as *const _,
                     self_0 as *mut ::core::ffi::c_void,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     mode,
@@ -983,7 +983,7 @@ pub unsafe extern "C" fn php_stream_gzopen(
     }
     return ::core::ptr::null_mut::<php_stream>();
 }
-static mut gzip_stream_wops: php_stream_wrapper_ops = {
+static gzip_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_gzopen
@@ -1000,15 +1000,15 @@ static mut gzip_stream_wops: php_stream_wrapper_ops = {
         stream_rmdir: None,
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_gzip_wrapper: php_stream_wrapper = {
+pub static php_stream_gzip_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const gzip_stream_wops,
+        wops: &raw const gzip_stream_wops as *const _,
         abstract_0: NULL,
         is_url: 0 as ::core::ffi::c_int,
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

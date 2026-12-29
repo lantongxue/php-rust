@@ -5160,7 +5160,7 @@ unsafe extern "C" fn zif_zend_test_zend_call_stack_get(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-pub static mut zend_call_stack_use_all_fun: php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, zend_long> = None;
+pub static zend_call_stack_use_all_fun: php_zend_helpers::SyncStatic<php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, zend_long>> = php_zend_helpers::SyncStatic(None);
 unsafe extern "C" fn zend_call_stack_use_all(
     mut limit: *mut ::core::ffi::c_void,
 ) -> zend_long {
@@ -5188,7 +5188,7 @@ unsafe extern "C" fn zif_zend_test_zend_call_stack_use_all(
         return;
     }
     ::core::ptr::write_volatile(
-        &mut zend_call_stack_use_all_fun
+        &mut *zend_call_stack_use_all_fun
             as *mut php_zend_layout::OptExternFn1<*mut ::core::ffi::c_void, zend_long>,
         Some(
             zend_call_stack_use_all
@@ -14873,7 +14873,7 @@ unsafe fn register_class__ZendTestInterface() -> *mut zend_class_entry {
         strlen(b"_ZendTestInterface\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_interface(&raw mut ce);
     let mut const_DUMMY_value: zval = _zval_struct {
@@ -15064,7 +15064,7 @@ unsafe fn register_class__ZendTestClass(
         strlen(b"_ZendTestClass\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class__ZendTestClass_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -15721,7 +15721,7 @@ unsafe fn register_class__ZendTestMagicCall() -> *mut zend_class_entry {
         strlen(b"_ZendTestMagicCall\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class__ZendTestMagicCall_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -15883,7 +15883,7 @@ unsafe fn register_class__ZendTestMagicCallForward() -> *mut zend_class_entry {
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class__ZendTestMagicCallForward_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -16045,7 +16045,7 @@ unsafe fn register_class__ZendTestChildClass(
         strlen(b"_ZendTestChildClass\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class__ZendTestChildClass_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -16209,7 +16209,7 @@ unsafe fn register_class_ZendTestGenStubFlagCompatibilityTest() -> *mut zend_cla
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -16368,7 +16368,7 @@ unsafe fn register_class_ZendAttributeTest() -> *mut zend_class_entry {
         strlen(b"ZendAttributeTest\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendAttributeTest_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -16689,7 +16689,7 @@ unsafe fn register_class__ZendTestTrait() -> *mut zend_class_entry {
         strlen(b"_ZendTestTrait\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class__ZendTestTrait_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -16939,7 +16939,7 @@ unsafe fn register_class_ZendTestAttribute() -> *mut zend_class_entry {
         strlen(b"ZendTestAttribute\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -17125,7 +17125,7 @@ unsafe fn register_class_ZendTestAttributeWithArguments() -> *mut zend_class_ent
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestAttributeWithArguments_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -17344,7 +17344,7 @@ unsafe fn register_class_ZendTestRepeatableAttribute() -> *mut zend_class_entry 
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -17530,7 +17530,7 @@ unsafe fn register_class_ZendTestParameterAttribute() -> *mut zend_class_entry {
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestParameterAttribute_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -17740,7 +17740,7 @@ unsafe fn register_class_ZendTestPropertyAttribute() -> *mut zend_class_entry {
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestPropertyAttribute_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -17970,7 +17970,7 @@ unsafe fn register_class_ZendTestClassWithMethodWithParameterAttribute() -> *mut
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestClassWithMethodWithParameterAttribute_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -18218,7 +18218,7 @@ unsafe fn register_class_ZendTestChildClassWithMethodWithParameterAttribute(
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestChildClassWithMethodWithParameterAttribute_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -18423,7 +18423,7 @@ unsafe fn register_class_ZendTestClassWithPropertyAttribute() -> *mut zend_class
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -18626,7 +18626,7 @@ unsafe fn register_class_ZendTestForbidDynamicCall() -> *mut zend_class_entry {
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestForbidDynamicCall_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -18980,7 +18980,7 @@ unsafe fn register_class_ZendTestNS_Foo() -> *mut zend_class_entry {
         strlen(b"ZendTestNS\\Foo\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestNS_Foo_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -19140,7 +19140,7 @@ unsafe fn register_class_ZendTestNS_Bar() -> *mut zend_class_entry {
         strlen(b"ZendTestNS\\Bar\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_interface(&raw mut ce);
     return class_entry;
@@ -19298,7 +19298,7 @@ unsafe fn register_class_ZendTestNS_UnlikelyCompileError() -> *mut zend_class_en
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestNS_UnlikelyCompileError_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -19462,7 +19462,7 @@ unsafe fn register_class_ZendTestNS_NotUnlikelyCompileError() -> *mut zend_class
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestNS_NotUnlikelyCompileError_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -19622,7 +19622,7 @@ unsafe fn register_class_ZendTestNS2_Foo() -> *mut zend_class_entry {
         strlen(b"ZendTestNS2\\Foo\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestNS2_Foo_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -19954,7 +19954,7 @@ unsafe fn register_class_ZendTestNS2_ZendSubNS_Foo() -> *mut zend_class_entry {
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTestNS2_ZendSubNS_Foo_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(

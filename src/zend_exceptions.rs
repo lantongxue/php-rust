@@ -2649,7 +2649,7 @@ pub unsafe extern "C" fn zend_register_default_exception() {
         strlen(crate::zend_type_core::unwind_exit_name().as_ptr() as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    zend_ce_unwind_exit.default_object_handlers = &raw const std_object_handlers;
+    zend_ce_unwind_exit.default_object_handlers = &raw const std_object_handlers as *const _;
     zend_ce_unwind_exit.info.internal.builtin_functions =
         ::core::ptr::null::<_zend_function_entry>();
     memset(
@@ -2662,7 +2662,7 @@ pub unsafe extern "C" fn zend_register_default_exception() {
         strlen(crate::zend_type_core::graceful_exit_name().as_ptr() as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    zend_ce_graceful_exit.default_object_handlers = &raw const std_object_handlers;
+    zend_ce_graceful_exit.default_object_handlers = &raw const std_object_handlers as *const _;
     zend_ce_graceful_exit.info.internal.builtin_functions =
         ::core::ptr::null::<_zend_function_entry>();
 }
@@ -3997,7 +3997,7 @@ unsafe fn register_class_Throwable(
         strlen(b"Throwable\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Throwable_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4158,7 +4158,7 @@ unsafe fn register_class_Exception(
         strlen(b"Exception\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Exception_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4475,7 +4475,7 @@ unsafe fn register_class_ErrorException(
         strlen(b"ErrorException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ErrorException_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4656,7 +4656,7 @@ unsafe fn register_class_Error(
         strlen(b"Error\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions =
         &raw const class_Error_methods as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -4970,7 +4970,7 @@ unsafe fn register_class_CompileError(
         strlen(b"CompileError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
@@ -5129,7 +5129,7 @@ unsafe fn register_class_ParseError(
         strlen(b"ParseError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -5291,7 +5291,7 @@ unsafe fn register_class_TypeError(
         strlen(b"TypeError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
@@ -5450,7 +5450,7 @@ unsafe fn register_class_ArgumentCountError(
         strlen(b"ArgumentCountError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_TypeError, 0 as uint32_t);
@@ -5609,7 +5609,7 @@ unsafe fn register_class_ValueError(
         strlen(b"ValueError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
@@ -5768,7 +5768,7 @@ unsafe fn register_class_ArithmeticError(
         strlen(b"ArithmeticError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
@@ -5927,7 +5927,7 @@ unsafe fn register_class_DivisionByZeroError(
         strlen(b"DivisionByZeroError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -6089,7 +6089,7 @@ unsafe fn register_class_UnhandledMatchError(
         strlen(b"UnhandledMatchError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);
@@ -6248,7 +6248,7 @@ unsafe fn register_class_RequestParseBodyException(
         strlen(b"RequestParseBodyException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Exception, 0 as uint32_t);

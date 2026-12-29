@@ -7385,7 +7385,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
             let mut __arr_1: *mut zend_array = zend_proptable_to_symtable(
                 obj_ht,
                 (*(*(*expr).value.obj).ce).default_properties_count != 0
-                    || (*(*expr).value.obj).handlers != &raw const std_object_handlers
+                    || (*(*expr).value.obj).handlers != &raw const std_object_handlers as *const _
                     || zval_gc_flags((*obj_ht).gc.u.type_info)
                         & ((1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int) as uint32_t
                         != 0,

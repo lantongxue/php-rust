@@ -628,7 +628,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_memory_manager_destroy(
 ) {
     _efree(ptr);
 }
-static mut php_uri_parser_rfc3986_memory_manager: UriMemoryManager = {
+static php_uri_parser_rfc3986_memory_manager: php_zend_helpers::SyncStatic<UriMemoryManager> = php_zend_helpers::SyncStatic({
     UriMemoryManagerStruct {
         malloc: Some(
             php_uri_parser_rfc3986_memory_manager_malloc
@@ -652,7 +652,7 @@ static mut php_uri_parser_rfc3986_memory_manager: UriMemoryManager = {
         ),
         userData: NULL_0,
     }
-};
+});
 static mm: php_zend_helpers::SyncStatic<*mut UriMemoryManager> = php_zend_helpers::SyncStatic({ &raw const php_uri_parser_rfc3986_memory_manager as *mut UriMemoryManager });
 unsafe fn handle_pending_oom() -> bool {
     if (executor_globals.delayed_oom.state as ::core::ffi::c_uint
@@ -1748,7 +1748,7 @@ unsafe extern "C" fn php_uri_parser_rfc3986_destroy(mut uri: *mut ::core::ffi::c
     _efree(uriparser_uris as *mut ::core::ffi::c_void);
 }
 #[no_mangle]
-pub static mut php_uri_parser_rfc3986: php_uri_parser = {
+pub static php_uri_parser_rfc3986: php_zend_helpers::SyncStatic<php_uri_parser> = php_zend_helpers::SyncStatic({
     php_uri_parser {
         name: PHP_URI_PARSER_RFC3986.as_ptr(),
         parse: Some(
@@ -1843,7 +1843,7 @@ pub static mut php_uri_parser_rfc3986: php_uri_parser = {
             },
         },
     }
-};
+});
 pub const URI_SUCCESS: ::core::ffi::c_int = 0;
 pub const URI_ERROR_SYNTAX: ::core::ffi::c_int = 1;
 pub const URI_ERROR_ADDBASE_REL_BASE: ::core::ffi::c_int = 5;

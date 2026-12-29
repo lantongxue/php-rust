@@ -5366,7 +5366,7 @@ pub unsafe extern "C" fn zend_initialize_class_data(
     (*ce).doc_comment = ::core::ptr::null_mut::<zend_string>();
     (*ce).static_members_table__ptr = ::core::ptr::null_mut::<zval>();
     (*ce).mutable_data__ptr = ::core::ptr::null_mut::<zend_class_mutable_data>();
-    (*ce).default_object_handlers = &raw const std_object_handlers;
+    (*ce).default_object_handlers = &raw const std_object_handlers as *const _;
     (*ce).default_properties_count = 0 as ::core::ffi::c_int;
     (*ce).default_static_members_count = 0 as ::core::ffi::c_int;
     (*ce).properties_info_table = ::core::ptr::null_mut::<*mut _zend_property_info>();

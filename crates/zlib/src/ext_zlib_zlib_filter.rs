@@ -610,7 +610,7 @@ unsafe extern "C" fn php_zlib_inflate_dtor(mut thisfilter: *mut php_stream_filte
         };
     }
 }
-static mut php_zlib_inflate_ops: php_stream_filter_ops = {
+static php_zlib_inflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(
             php_zlib_inflate_filter
@@ -621,7 +621,7 @@ static mut php_zlib_inflate_ops: php_stream_filter_ops = {
         ),
         label: b"zlib.inflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe extern "C" fn php_zlib_deflate_filter(
     mut stream: *mut php_stream,
     mut thisfilter: *mut php_stream_filter,
@@ -755,7 +755,7 @@ unsafe extern "C" fn php_zlib_deflate_dtor(mut thisfilter: *mut php_stream_filte
         };
     }
 }
-static mut php_zlib_deflate_ops: php_stream_filter_ops = {
+static php_zlib_deflate_ops: php_zend_helpers::SyncStatic<php_stream_filter_ops> = php_zend_helpers::SyncStatic({
     _php_stream_filter_ops {
         filter: Some(
             php_zlib_deflate_filter
@@ -766,7 +766,7 @@ static mut php_zlib_deflate_ops: php_stream_filter_ops = {
         ),
         label: b"zlib.deflate\0" as *const u8 as *const ::core::ffi::c_char,
     }
-};
+});
 unsafe extern "C" fn php_zlib_filter_create(
     mut filtername: *const ::core::ffi::c_char,
     mut filterparams: *mut zval,
@@ -1054,7 +1054,7 @@ unsafe extern "C" fn php_zlib_filter_create(
         status = zlib_rs::inflate::init(decoder, zlib_rs::InflateConfig {
             window_bits: windowBits,
         }) as ::core::ffi::c_int;
-        fops = &raw const php_zlib_inflate_ops;
+        fops = &raw const php_zlib_inflate_ops as *const _;
     } else if strcasecmp(
         filtername,
         b"zlib.deflate\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1184,7 +1184,7 @@ unsafe extern "C" fn php_zlib_filter_create(
             ::core::mem::size_of::<z_stream>() as ::core::ffi::c_int,
         );
         (*data).finished = true;
-        fops = &raw const php_zlib_deflate_ops;
+        fops = &raw const php_zlib_deflate_ops as *const _;
     } else {
         status = Z_DATA_ERROR;
     }

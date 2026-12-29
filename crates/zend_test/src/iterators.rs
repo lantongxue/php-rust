@@ -471,7 +471,7 @@ unsafe fn register_class_ZendTest_Iterators_TraversableTest(
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ZendTest_Iterators_TraversableTest_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -577,7 +577,7 @@ unsafe extern "C" fn test_traversable_it_current(
     let mut iterator: *mut test_traversable_it = test_traversable_it_fetch(iter);
     return &raw mut (*iterator).current;
 }
-static mut test_traversable_it_vtable: zend_object_iterator_funcs = {
+static test_traversable_it_vtable: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             test_traversable_it_dtor
@@ -606,7 +606,7 @@ static mut test_traversable_it_vtable: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn test_traversable_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -720,7 +720,7 @@ unsafe extern "C" fn test_traversable_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const test_traversable_it_vtable;
+    (*iterator).intern.funcs = &raw const test_traversable_it_vtable as *const _;
     let mut __z_0: *mut zval = &raw mut (*iterator).current;
     (*__z_0).value.lval = 0 as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;

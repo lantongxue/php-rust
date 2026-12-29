@@ -2209,7 +2209,7 @@ unsafe extern "C" fn zend_weakmap_iterator_rewind(mut obj_iter: *mut zend_object
     let mut pos: *mut HashPosition = zend_weakmap_iterator_get_pos_ptr(iter);
     zend_hash_internal_pointer_reset_ex(&raw mut (*wm).ht, pos);
 }
-static mut zend_weakmap_iterator_funcs: zend_object_iterator_funcs = {
+static zend_weakmap_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             zend_weakmap_iterator_dtor,
@@ -2236,7 +2236,7 @@ static mut zend_weakmap_iterator_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn zend_weakmap_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -2316,7 +2316,7 @@ unsafe extern "C" fn zend_weakmap_get_iterator(
         _emalloc(::core::mem::size_of::<zend_weakmap_iterator>() as size_t)
     }) as *mut zend_weakmap_iterator;
     zend_iterator_init(&raw mut (*iter).it);
-    (*iter).it.funcs = &raw const zend_weakmap_iterator_funcs;
+    (*iter).it.funcs = &raw const zend_weakmap_iterator_funcs as *const _;
     let mut _z1: *mut zval = &raw mut (*iter).it.data;
     let mut _z2: *const zval = object;
     let mut _gc: *mut zend_refcounted = (*_z2).value.counted;
@@ -3247,7 +3247,7 @@ unsafe fn register_class_WeakReference() -> *mut zend_class_entry {
         strlen(b"WeakReference\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_WeakReference_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3407,7 +3407,7 @@ unsafe fn register_class_WeakMap(
         strlen(b"WeakMap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_WeakMap_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

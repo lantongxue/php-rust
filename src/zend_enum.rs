@@ -1215,7 +1215,7 @@ unsafe fn register_class_UnitEnum() -> *mut zend_class_entry {
         strlen(b"UnitEnum\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_UnitEnum_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -1369,7 +1369,7 @@ unsafe fn register_class_BackedEnum(
         strlen(b"BackedEnum\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_BackedEnum_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -2687,7 +2687,7 @@ pub unsafe extern "C" fn zend_register_internal_enum(
         strlen(name),
         true,
     ) as *mut zend_string;
-    tmp_ce.default_object_handlers = &raw const std_object_handlers;
+    tmp_ce.default_object_handlers = &raw const std_object_handlers as *const _;
     tmp_ce.info.internal.builtin_functions = functions as *const _zend_function_entry;
     let mut ce: *mut zend_class_entry = zend_register_internal_class(&raw mut tmp_ce);
     (*ce).ce_flags |= ZEND_ACC_ENUM as uint32_t;

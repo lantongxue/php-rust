@@ -2584,7 +2584,7 @@ unsafe extern "C" fn zend_generator_iterator_get_gc(
     *n = 1 as ::core::ffi::c_int;
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut zend_generator_iterator_functions: zend_object_iterator_funcs = {
+static zend_generator_iterator_functions: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             zend_generator_iterator_dtor,
@@ -2614,7 +2614,7 @@ static mut zend_generator_iterator_functions: zend_object_iterator_funcs = {
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn zend_generator_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -2713,7 +2713,7 @@ unsafe extern "C" fn zend_generator_get_iterator(
         _emalloc(::core::mem::size_of::<zend_object_iterator>() as size_t)
     }) as *mut zend_object_iterator;
     zend_iterator_init(iterator as *mut zend_object_iterator);
-    (*iterator).funcs = &raw const zend_generator_iterator_functions;
+    (*iterator).funcs = &raw const zend_generator_iterator_functions as *const _;
     let mut __z: *mut zval = &raw mut (*iterator).data;
     let mut __o: *mut zend_object = (*object).value.obj as *mut zend_object;
     zend_gc_addref(&mut (*__o).gc);
@@ -3287,7 +3287,7 @@ unsafe fn register_class_Generator(
         strlen(b"Generator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Generator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3446,7 +3446,7 @@ unsafe fn register_class_ClosedGeneratorException(
         strlen(b"ClosedGeneratorException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Exception, 0 as uint32_t);

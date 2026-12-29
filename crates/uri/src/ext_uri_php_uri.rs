@@ -3705,14 +3705,14 @@ unsafe extern "C" fn php_uri_object_create_rfc3986(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_uri_object_create
-       )(ce, &raw const php_uri_parser_rfc3986))
+       )(ce, &raw const php_uri_parser_rfc3986 as *const _))
     .std;
 }
 unsafe extern "C" fn php_uri_object_create_whatwg(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
     return &raw mut (*(php_uri_object_create
-       )(ce, &raw const php_uri_parser_whatwg))
+       )(ce, &raw const php_uri_parser_whatwg as *const _))
     .std;
 }
 pub unsafe extern "C" fn php_uri_object_handler_free(mut object: *mut zend_object) {
@@ -3822,17 +3822,17 @@ pub unsafe extern "C" fn zm_startup_uri(
         None,
         true,
     );
-    if php_uri_parser_register(&raw const php_uri_parser_rfc3986) as ::core::ffi::c_int
+    if php_uri_parser_register(&raw const php_uri_parser_rfc3986 as *const _) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
         return FAILURE;
     }
-    if php_uri_parser_register(&raw const php_uri_parser_whatwg) as ::core::ffi::c_int
+    if php_uri_parser_register(&raw const php_uri_parser_whatwg as *const _) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
         return FAILURE;
     }
-    if php_uri_parser_register(&raw const php_uri_parser_php_parse_url) as ::core::ffi::c_int
+    if php_uri_parser_register(&raw const php_uri_parser_php_parse_url as *const _) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
         return FAILURE;
@@ -6528,7 +6528,7 @@ unsafe fn register_class_Uri_UriException(
         strlen(b"Uri\\UriException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -6684,7 +6684,7 @@ unsafe fn register_class_Uri_UriError(
         strlen(b"Uri\\UriError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -6840,7 +6840,7 @@ unsafe fn register_class_Uri_InvalidUriException(
         strlen(b"Uri\\InvalidUriException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -7012,7 +7012,7 @@ unsafe fn register_class_Uri_Rfc3986_Uri() -> *mut zend_class_entry {
         strlen(b"Uri\\Rfc3986\\Uri\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Uri_Rfc3986_Uri_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -7182,7 +7182,7 @@ unsafe fn register_class_Uri_WhatWg_InvalidUrlException(
         strlen(b"Uri\\WhatWg\\InvalidUrlException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Uri_WhatWg_InvalidUrlException_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -7514,7 +7514,7 @@ unsafe fn register_class_Uri_WhatWg_UrlValidationError() -> *mut zend_class_entr
         strlen(b"Uri\\WhatWg\\UrlValidationError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Uri_WhatWg_UrlValidationError_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -7749,7 +7749,7 @@ unsafe fn register_class_Uri_WhatWg_Url() -> *mut zend_class_entry {
         strlen(b"Uri\\WhatWg\\Url\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Uri_WhatWg_Url_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

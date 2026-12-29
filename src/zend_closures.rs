@@ -3036,7 +3036,7 @@ unsafe fn register_class_Closure() -> *mut zend_class_entry {
         strlen(b"Closure\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Closure_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

@@ -474,7 +474,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_destroy(mut uri: *mut ::core::ffi:
     php_url_free(parse_url_uri);
 }
 #[no_mangle]
-pub static mut php_uri_parser_php_parse_url: php_uri_parser = {
+pub static php_uri_parser_php_parse_url: php_zend_helpers::SyncStatic<php_uri_parser> = php_zend_helpers::SyncStatic({
     php_uri_parser {
         name: PHP_URI_PARSER_PHP_PARSE_URL.as_ptr(),
         parse: Some(
@@ -546,7 +546,7 @@ pub static mut php_uri_parser_php_parse_url: php_uri_parser = {
             },
         },
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const ZEND_MM_CHUNK_SIZE: size_t =

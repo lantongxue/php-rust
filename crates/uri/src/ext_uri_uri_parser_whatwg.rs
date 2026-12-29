@@ -1801,7 +1801,7 @@ unsafe extern "C" fn php_uri_parser_whatwg_destroy(mut uri: *mut ::core::ffi::c_
     lxb_url_destroy(lexbor_uri);
 }
 #[no_mangle]
-pub static mut php_uri_parser_whatwg: php_uri_parser = {
+pub static php_uri_parser_whatwg: php_zend_helpers::SyncStatic<php_uri_parser> = php_zend_helpers::SyncStatic({
     php_uri_parser {
         name: PHP_URI_PARSER_WHATWG.as_ptr(),
         parse: Some(
@@ -1902,7 +1902,7 @@ pub static mut php_uri_parser_whatwg: php_uri_parser = {
             },
         },
     }
-};
+});
 use php_zend_helpers::smart_str_falloc;
 
 use php_zend_helpers::smart_str_alloc;

@@ -2015,7 +2015,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
                         .default_properties_count
                         != 0,
                     (*(*expr).value.obj).handlers
-                        != &raw const std_object_handlers,
+                        != &raw const std_object_handlers as *const _,
                     zval_gc_flags((*obj_ht).gc.u.type_info),
                 ),
             ) as *mut zend_array;

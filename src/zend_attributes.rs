@@ -3309,7 +3309,7 @@ unsafe fn register_class_Attribute() -> *mut zend_class_entry {
         strlen(b"Attribute\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Attribute_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3742,7 +3742,7 @@ unsafe fn register_class_ReturnTypeWillChange() -> *mut zend_class_entry {
         strlen(b"ReturnTypeWillChange\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReturnTypeWillChange_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3919,7 +3919,7 @@ unsafe fn register_class_AllowDynamicProperties() -> *mut zend_class_entry {
         strlen(b"AllowDynamicProperties\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_AllowDynamicProperties_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4098,7 +4098,7 @@ unsafe fn register_class_SensitiveParameter() -> *mut zend_class_entry {
         strlen(b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SensitiveParameter_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4275,7 +4275,7 @@ unsafe fn register_class_SensitiveParameterValue() -> *mut zend_class_entry {
         strlen(b"SensitiveParameterValue\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SensitiveParameterValue_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4458,7 +4458,7 @@ unsafe fn register_class_Override() -> *mut zend_class_entry {
         strlen(b"Override\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Override_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4634,7 +4634,7 @@ unsafe fn register_class_Deprecated() -> *mut zend_class_entry {
         strlen(b"Deprecated\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Deprecated_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4854,7 +4854,7 @@ unsafe fn register_class_NoDiscard() -> *mut zend_class_entry {
         strlen(b"NoDiscard\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_NoDiscard_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -5051,7 +5051,7 @@ unsafe fn register_class_DelayedTargetValidation() -> *mut zend_class_entry {
         strlen(b"DelayedTargetValidation\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
