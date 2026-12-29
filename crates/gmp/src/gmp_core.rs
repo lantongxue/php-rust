@@ -86,6 +86,23 @@ pub fn round_mode_valid(round: i64) -> bool {
     matches!(round, 0..=2)
 }
 
+
+/// mpz_sgn from the _mp_size limb count sign: -1/0/1.
+pub fn mpz_sign(mp_size: i32) -> i32 {
+    mp_size.signum()
+}
+
+/// Non-negative long argument guard (gmp_binomial $k,
+/// gmp_pow $exponent).
+pub fn nonnegative_arg_valid(v: i64) -> bool {
+    v >= 0
+}
+
+/// gmp_import/gmp_export word size guard: at least 1.
+pub fn word_size_valid(size: i64) -> bool {
+    size >= 1
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -135,5 +152,12 @@ mod tests {
         assert!(round_mode_valid(2));
         assert!(!round_mode_valid(3));
         assert!(!round_mode_valid(-1));
+        assert_eq!(mpz_sign(-3), -1);
+        assert_eq!(mpz_sign(0), 0);
+        assert_eq!(mpz_sign(5), 1);
+        assert!(nonnegative_arg_valid(0));
+        assert!(!nonnegative_arg_valid(-1));
+        assert!(word_size_valid(1));
+        assert!(!word_size_valid(0));
     }
 }

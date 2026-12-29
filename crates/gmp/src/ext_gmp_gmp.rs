@@ -1190,11 +1190,7 @@ unsafe fn binop_operator_helper(
             __gmpz_tdiv_q,
         )
         && (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-            (if (*gmp_op2)._mp_size < 0 as ::core::ffi::c_int {
-                -(1 as ::core::ffi::c_int)
-            } else {
-                ((*gmp_op2)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-            })
+            crate::gmp_core::mpz_sign((*gmp_op2)._mp_size)
         } else {
             __gmpz_cmp_ui(gmp_op2 as mpz_srcptr, 0 as ::core::ffi::c_ulong)
         }) == 0 as ::core::ffi::c_int
@@ -1211,11 +1207,7 @@ unsafe fn binop_operator_helper(
             __gmpz_mod,
         )
         && (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-            (if (*gmp_op2)._mp_size < 0 as ::core::ffi::c_int {
-                -(1 as ::core::ffi::c_int)
-            } else {
-                ((*gmp_op2)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-            })
+            crate::gmp_core::mpz_sign((*gmp_op2)._mp_size)
         } else {
             __gmpz_cmp_ui(gmp_op2 as mpz_srcptr, 0 as ::core::ffi::c_ulong)
         }) == 0 as ::core::ffi::c_int
@@ -1855,11 +1847,7 @@ unsafe extern "C" fn gmp_strval(
     let mut num_len: size_t = 0;
     let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     num_len = __gmpz_sizeinbase(gmpnum as mpz_srcptr, abs(base));
-    if (if (*gmpnum)._mp_size < 0 as ::core::ffi::c_int {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        ((*gmpnum)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-    }) < 0 as ::core::ffi::c_int
+    if crate::gmp_core::mpz_sign((*gmpnum)._mp_size) < 0 as ::core::ffi::c_int
     {
         num_len = num_len.wrapping_add(1);
     }
@@ -2045,7 +2033,7 @@ unsafe fn gmp_import_export_validate(
     mut order: *mut ::core::ffi::c_int,
     mut endian: *mut ::core::ffi::c_int,
 ) -> bool {
-    if size < 1 as zend_long {
+    if !crate::gmp_core::word_size_valid(size) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 1\0" as *const u8
@@ -2277,11 +2265,7 @@ pub unsafe extern "C" fn zif_gmp_export(
     if !gmp_import_export_validate(size, options, &raw mut order, &raw mut endian) {
         return;
     }
-    if (if (*gmpnumber)._mp_size < 0 as ::core::ffi::c_int {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        ((*gmpnumber)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-    }) == 0 as ::core::ffi::c_int
+    if crate::gmp_core::mpz_sign((*gmpnumber)._mp_size) == 0 as ::core::ffi::c_int
     {
         let mut __z_2: *mut zval = return_value;
         let mut __s: *mut zend_string = zend_empty_string as *mut zend_string;
@@ -2671,11 +2655,7 @@ pub unsafe extern "C" fn zif_gmp_div_qr(
         return;
     }
     if (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        (if (*gmpnum_b)._mp_size < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            ((*gmpnum_b)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        })
+        crate::gmp_core::mpz_sign((*gmpnum_b)._mp_size)
     } else {
         __gmpz_cmp_ui(gmpnum_b as mpz_srcptr, 0 as ::core::ffi::c_ulong)
     }) == 0 as ::core::ffi::c_int
@@ -2887,11 +2867,7 @@ pub unsafe extern "C" fn zif_gmp_div_r(
         return;
     }
     if (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        (if (*gmpnum_b)._mp_size < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            ((*gmpnum_b)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        })
+        crate::gmp_core::mpz_sign((*gmpnum_b)._mp_size)
     } else {
         __gmpz_cmp_ui(gmpnum_b as mpz_srcptr, 0 as ::core::ffi::c_ulong)
     }) == 0 as ::core::ffi::c_int
@@ -3072,11 +3048,7 @@ pub unsafe extern "C" fn zif_gmp_div_q(
         return;
     }
     if (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        (if (*gmpnum_b)._mp_size < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            ((*gmpnum_b)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        })
+        crate::gmp_core::mpz_sign((*gmpnum_b)._mp_size)
     } else {
         __gmpz_cmp_ui(gmpnum_b as mpz_srcptr, 0 as ::core::ffi::c_ulong)
     }) == 0 as ::core::ffi::c_int
@@ -3220,11 +3192,7 @@ pub unsafe extern "C" fn zif_gmp_mod(
         return;
     }
     if (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        (if (*gmpnum_b)._mp_size < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            ((*gmpnum_b)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        })
+        crate::gmp_core::mpz_sign((*gmpnum_b)._mp_size)
     } else {
         __gmpz_cmp_ui(gmpnum_b as mpz_srcptr, 0 as ::core::ffi::c_ulong)
     }) == 0 as ::core::ffi::c_int
@@ -3345,11 +3313,7 @@ pub unsafe extern "C" fn zif_gmp_divexact(
         return;
     }
     if (if false && 0 as ::core::ffi::c_int == 0 as ::core::ffi::c_int {
-        (if (*gmpnum_b)._mp_size < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            ((*gmpnum_b)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        })
+        crate::gmp_core::mpz_sign((*gmpnum_b)._mp_size)
     } else {
         __gmpz_cmp_ui(gmpnum_b as mpz_srcptr, 0 as ::core::ffi::c_ulong)
     }) == 0 as ::core::ffi::c_int
@@ -4605,11 +4569,7 @@ pub unsafe extern "C" fn zif_gmp_fact(
         }
         return;
     }
-    if (if (*gmpnum)._mp_size < 0 as ::core::ffi::c_int {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        ((*gmpnum)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-    }) < 0 as ::core::ffi::c_int
+    if crate::gmp_core::mpz_sign((*gmpnum)._mp_size) < 0 as ::core::ffi::c_int
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -4729,7 +4689,7 @@ pub unsafe extern "C" fn zif_gmp_binomial(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(k) {
+    if !crate::gmp_core::nonnegative_arg_valid(k) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -4848,7 +4808,7 @@ pub unsafe extern "C" fn zif_gmp_pow(
         }
         return;
     }
-    if php_zend_type_core::value_is_negative(exp) {
+    if !crate::gmp_core::nonnegative_arg_valid(exp) {
         zend_argument_value_error(
             2 as uint32_t,
             b"must be greater than or equal to 0\0" as *const u8
@@ -5005,11 +4965,7 @@ pub unsafe extern "C" fn zif_gmp_powm(
         }
         return;
     }
-    if (if (*gmpnum_exp)._mp_size < 0 as ::core::ffi::c_int {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        ((*gmpnum_exp)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-    }) < 0 as ::core::ffi::c_int
+    if crate::gmp_core::mpz_sign((*gmpnum_exp)._mp_size) < 0 as ::core::ffi::c_int
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -5116,11 +5072,7 @@ pub unsafe extern "C" fn zif_gmp_sqrt(
         }
         return;
     }
-    if (if (*gmpnum_a)._mp_size < 0 as ::core::ffi::c_int {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        ((*gmpnum_a)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-    }) < 0 as ::core::ffi::c_int
+    if crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0 as ::core::ffi::c_int
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -5216,11 +5168,7 @@ pub unsafe extern "C" fn zif_gmp_sqrtrem(
         }
         return;
     }
-    if (if (*gmpnum_a)._mp_size < 0 as ::core::ffi::c_int {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        ((*gmpnum_a)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-    }) < 0 as ::core::ffi::c_int
+    if crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0 as ::core::ffi::c_int
     {
         zend_argument_value_error(
             1 as uint32_t,
@@ -5354,11 +5302,7 @@ pub unsafe extern "C" fn zif_gmp_root(
         return;
     }
     if nth % 2 as zend_long == 0 as zend_long
-        && (if (*gmpnum_a)._mp_size < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            ((*gmpnum_a)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        }) < 0 as ::core::ffi::c_int
+        && crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0 as ::core::ffi::c_int
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -5498,11 +5442,7 @@ pub unsafe extern "C" fn zif_gmp_rootrem(
         return;
     }
     if nth % 2 as zend_long == 0 as zend_long
-        && (if (*gmpnum_a)._mp_size < 0 as ::core::ffi::c_int {
-            -(1 as ::core::ffi::c_int)
-        } else {
-            ((*gmpnum_a)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-        }) < 0 as ::core::ffi::c_int
+        && crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) < 0 as ::core::ffi::c_int
     {
         zend_argument_value_error(
             2 as uint32_t,
@@ -6609,11 +6549,7 @@ pub unsafe extern "C" fn zif_gmp_sign(
         return;
     }
     let mut __z_0: *mut zval = return_value;
-    (*__z_0).value.lval = (if (*gmpnum_a)._mp_size < 0 as ::core::ffi::c_int {
-        -(1 as ::core::ffi::c_int)
-    } else {
-        ((*gmpnum_a)._mp_size > 0 as ::core::ffi::c_int) as ::core::ffi::c_int
-    }) as zend_long;
+    (*__z_0).value.lval = crate::gmp_core::mpz_sign((*gmpnum_a)._mp_size) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
 unsafe fn gmp_init_random() {
