@@ -54,7 +54,6 @@ extern "C" {
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }

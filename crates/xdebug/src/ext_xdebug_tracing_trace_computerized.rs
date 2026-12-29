@@ -27,7 +27,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_memory_usage(real_usage: bool) -> size_t;
 }
 pub type size_t = usize;

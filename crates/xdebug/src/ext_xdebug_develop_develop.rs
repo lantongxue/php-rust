@@ -19,11 +19,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     fn zend_register_long_constant(

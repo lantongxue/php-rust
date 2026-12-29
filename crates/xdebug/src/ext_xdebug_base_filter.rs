@@ -9,7 +9,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strncasecmp(
@@ -23,8 +22,6 @@ extern "C" {
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> zend_result;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_register_long_constant(
         name: *const ::core::ffi::c_char,
         name_len: size_t,

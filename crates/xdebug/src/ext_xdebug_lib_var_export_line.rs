@@ -25,8 +25,6 @@ extern "C" {
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn zend_array_destroy(ht: *mut HashTable);
     fn zend_rsrc_list_get_rsrc_type(
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;

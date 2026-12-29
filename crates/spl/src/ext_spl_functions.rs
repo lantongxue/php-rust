@@ -15,7 +15,6 @@ pub struct _zend_unserialize_data { _private: [u8; 0] }
 pub struct _zend_serialize_data { _private: [u8; 0] }
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn zend_mangle_property_name(
         src1: *const ::core::ffi::c_char,
         src1_length: size_t,
@@ -23,7 +22,6 @@ extern "C" {
         src2_length: size_t,
         internal: bool,
     ) -> *mut zend_string;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_add(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;

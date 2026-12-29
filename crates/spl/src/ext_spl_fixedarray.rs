@@ -62,15 +62,6 @@ extern "C" {
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn object_properties_init(object: *mut zend_object, class_type: *mut zend_class_entry);
     fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn zend_call_known_instance_method_with_2_params(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -123,8 +114,6 @@ extern "C" {
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_femalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_ferealloc(
         ptr: *mut ::core::ffi::c_void,
@@ -141,26 +130,10 @@ extern "C" {
     fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn _zend_handle_numeric_str_ex(
-        key: *const ::core::ffi::c_char,
-        length: size_t,
-        idx: *mut zend_ulong,
-    ) -> bool;
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
-    fn zend_oob_double_to_long_error(d: ::core::ffi::c_double);
-    fn zend_dval_to_lval_slow(d: ::core::ffi::c_double) -> zend_long;
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zend_is_true(op: *const zval) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn zend_use_resource_as_offset(dim: *const zval);
@@ -182,14 +155,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
-    ) -> *mut zend_attribute;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

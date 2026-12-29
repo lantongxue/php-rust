@@ -110,11 +110,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -126,11 +121,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn memchr(
         __s: *const ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -292,19 +282,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
-    fn zend_try_assign_typed_ref_arr(
-        ref_0: *mut zend_reference,
-        arr: *mut zend_array,
-    ) -> zend_result;
     fn zend_wrong_parameters_none_error();
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
@@ -325,32 +302,6 @@ extern "C" {
         ...
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn zend_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_parse_arg_str_or_long_slow(
-        arg: *mut zval,
-        dest_str: *mut *mut zend_string,
-        dest_long: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_bool_slow(
-        arg: *const zval,
-        dest: *mut bool,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(
         nmemb: size_t,
@@ -427,8 +378,6 @@ extern "C" {
     fn _efree_2048(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_femalloc(
         nmemb: size_t,
         size: size_t,
@@ -450,12 +399,6 @@ extern "C" {
         key: *mut zend_string,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_str_add(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
     fn zend_hash_index_add(
         ht: *mut HashTable,
         h: zend_ulong,
@@ -474,7 +417,6 @@ extern "C" {
         ht: *const HashTable,
         pos: *const HashPosition,
     ) -> *mut zval;
-    fn zend_hash_internal_pointer_reset_ex(ht: *const HashTable, pos: *mut HashPosition);
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
@@ -489,19 +431,8 @@ extern "C" {
         key: *mut zend_string,
     ) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     fn _convert_to_string(op: *mut zval);
     fn convert_to_null(op: *mut zval);
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn zend_string_tolower_ex(
-        str: *mut zend_string,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,
@@ -551,8 +482,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,
@@ -621,30 +550,11 @@ extern "C" {
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
-    ) -> *mut zend_attribute;
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
     fn zend_throw_exception_object(exception: *mut zval);
     fn zend_clear_exception();
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
-    fn zend_call_method(
-        object: *mut zend_object,
-        obj_ce: *mut zend_class_entry,
-        fn_proxy: *mut *mut zend_function,
-        function_name: *const ::core::ffi::c_char,
-        function_name_len: size_t,
-        retval: *mut zval,
-        param_count: uint32_t,
-        arg1: *mut zval,
-        arg2: *mut zval,
-    ) -> *mut zval;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1881,8 +1791,7 @@ pub static mut soap_globals: zend_soap_globals = _zend_soap_globals {
     decode_depth: 0,
 };
 static mut old_error_handler: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()> = None;
-extern "C" {
-}
+
 static mut soap_deps: [zend_module_dep; 4] = [
     _zend_module_dep {
         name: b"date\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2313,8 +2222,7 @@ pub unsafe fn zm_startup_soap(
     // GINIT + REGISTER_INI_ENTRIES stripped for the harness
     // (harness INI_INIT registers this table Once instead);
     // without it the ini surface was 174 vs oracle 292.
-    extern "C" {
-    }
+    
     if PHP_C2RUST_REAL_STARTUP {
         php_soap_init_globals(&raw mut soap_globals);
         zend_register_ini_entries_ex(

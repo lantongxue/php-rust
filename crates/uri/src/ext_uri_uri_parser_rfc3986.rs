@@ -98,17 +98,7 @@ extern "C" {
     fn uriMakeOwnerMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int;
     fn uriFreeUriMembersMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager)
         -> ::core::ffi::c_int;
-    fn strtoull(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulonglong;
     fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn memset(
         __s: *mut ::core::ffi::c_void,
         __c: ::core::ffi::c_int,
@@ -119,26 +109,10 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn memrchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn mempcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
         size: size_t,
@@ -176,7 +150,6 @@ extern "C" {
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _fecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_ferealloc(
@@ -190,8 +163,6 @@ extern "C" {
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,
         message: *const ::core::ffi::c_char,

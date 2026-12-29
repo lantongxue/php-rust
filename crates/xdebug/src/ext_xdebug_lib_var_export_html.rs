@@ -31,11 +31,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn instanceof_function_slow(
-        instance_ce: *const zend_class_entry,
-        ce: *const zend_class_entry,
-    ) -> bool;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;

@@ -20,7 +20,6 @@ pub struct _zend_fiber { _private: [u8; 0] }
 pub struct _zend_fiber_context { _private: [u8; 0] }
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -34,13 +33,11 @@ extern "C" {
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
-    fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -66,12 +63,6 @@ extern "C" {
     ) -> *mut zend_class_constant;
     fn object_properties_init(object: *mut zend_object, class_type: *mut zend_class_entry);
     fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
     fn add_assoc_zval_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
@@ -132,9 +123,7 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,
@@ -151,7 +140,6 @@ extern "C" {
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_add_ref(p: *mut zval);
-    fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zend_compare(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
@@ -159,17 +147,6 @@ extern "C" {
     fn zend_object_std_dtor(object: *mut zend_object);
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
-    fn zend_call_method(
-        object: *mut zend_object,
-        obj_ce: *mut zend_class_entry,
-        fn_proxy: *mut *mut zend_function,
-        function_name: *const ::core::ffi::c_char,
-        function_name_len: size_t,
-        retval: *mut zval,
-        param_count: uint32_t,
-        arg1: *mut zval,
-        arg2: *mut zval,
-    ) -> *mut zval;
     fn zend_user_it_invalidate_current(_iter: *mut zend_object_iterator);
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,

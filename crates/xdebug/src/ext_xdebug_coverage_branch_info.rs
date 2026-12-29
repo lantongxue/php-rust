@@ -42,8 +42,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
