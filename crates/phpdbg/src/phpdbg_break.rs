@@ -54,14 +54,12 @@ pub static mut phpdbg_break_commands: [phpdbg_command_t; 3] = [_phpdbg_command_t
     parent: ::core::ptr::null::<phpdbg_command_t>(),
     flags: false,
 }; 3];
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_break_at(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     phpdbg_set_breakpoint_at(param);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_break_del(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {

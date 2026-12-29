@@ -761,7 +761,6 @@ static mut elements: [phpdbg_element_t; 4] = [_phpdbg_element_t {
     name_length: 0,
     id: 0,
 }; 4];
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_numeric(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -781,7 +780,6 @@ pub unsafe extern "C" fn phpdbg_is_numeric(
         0 as ::core::ffi::c_int
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_empty(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -794,14 +792,12 @@ pub unsafe extern "C" fn phpdbg_is_empty(
             & _ISspace as ::core::ffi::c_int != 0
     }) as ::core::ffi::c_int
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_addr(
     mut str: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let bytes = ::core::slice::from_raw_parts(str as *const u8, strlen(str));
     crate::phpdbg_core::is_addr(bytes) as ::core::ffi::c_int
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_is_class_method(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -902,7 +898,6 @@ pub unsafe extern "C" fn phpdbg_get_function(
     zend_string_release(lfname as *mut zend_string);
     return func;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_trim(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -988,7 +983,6 @@ pub unsafe extern "C" fn phpdbg_set_color_ex(
             as *const phpdbg_color_t;
     };
 }
-#[no_mangle]
 pub extern "C" fn phpdbg_get_colors() -> *const phpdbg_color_t {
     return &raw const colors as *const phpdbg_color_t;
 }
@@ -1144,7 +1138,6 @@ pub unsafe extern "C" fn phpdbg_get_terminal_height() -> uint32_t {
     }) as uint32_t;
     return lines;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_set_async_io(mut fd: ::core::ffi::c_int) {
     let mut flags: ::core::ffi::c_int = 0;
     fcntl(STDIN_FILENO, F_SETOWN, getpid());

@@ -878,7 +878,6 @@ pub unsafe extern "C" fn php_do_setsockopt_ipv6_mcast(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mcast_join(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -895,7 +894,6 @@ pub unsafe extern "C" fn php_mcast_join(
         1 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mcast_leave(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -912,7 +910,6 @@ pub unsafe extern "C" fn php_mcast_leave(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mcast_join_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -933,7 +930,6 @@ pub unsafe extern "C" fn php_mcast_join_source(
         JOIN_SOURCE,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mcast_leave_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -954,7 +950,6 @@ pub unsafe extern "C" fn php_mcast_leave_source(
         LEAVE_SOURCE,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mcast_block_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -975,7 +970,6 @@ pub unsafe extern "C" fn php_mcast_block_source(
         BLOCK_SOURCE,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mcast_unblock_source(
     mut sock: *mut php_socket,
     mut level: ::core::ffi::c_int,
@@ -1080,7 +1074,6 @@ extern "C" fn _php_source_op_to_rfc3678_op(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_if_index_to_addr4(
     mut if_index: ::core::ffi::c_uint,
     mut php_sock: *mut php_socket,

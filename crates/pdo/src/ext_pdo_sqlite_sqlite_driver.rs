@@ -2022,7 +2022,6 @@ pub unsafe extern "C" fn pdo_sqlite_create_function_internal(
     zend_release_fcall_info_cache(&raw mut fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2284,7 +2283,6 @@ pub unsafe extern "C" fn pdo_sqlite_create_aggregate_internal(
     zend_release_fcall_info_cache(&raw mut fini_fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateAggregate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2450,7 +2448,6 @@ pub unsafe extern "C" fn pdo_sqlite_create_collation_internal(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

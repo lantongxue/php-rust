@@ -776,7 +776,6 @@ unsafe fn ra_load_hosts(
     }
     return ra;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ra_init_function_table(mut ra: *mut RedisArray) {
     (*ra).pure_cmds = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {

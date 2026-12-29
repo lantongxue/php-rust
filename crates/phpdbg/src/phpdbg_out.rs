@@ -611,7 +611,6 @@ pub unsafe extern "C" fn phpdbg_print(
     len = phpdbg_vprint(type_0, fd, strfmt, args_0.as_va_list());
     return len;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_log_internal(
     mut fd: ::core::ffi::c_int,
     mut fmt: *const ::core::ffi::c_char,

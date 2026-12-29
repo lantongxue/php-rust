@@ -8453,7 +8453,6 @@ pub unsafe extern "C" fn redis_key_str_arr_cmd(
         false,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn gen_vararg_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -14369,7 +14368,6 @@ pub unsafe extern "C" fn redis_slowlog_cmd(
     }
     return cmd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_get_restore_options(
     mut dst: *mut redisRestoreOptions,
     mut ht: *mut HashTable,
@@ -20607,7 +20605,6 @@ pub unsafe extern "C" fn redis_geodist_cmd(
     }
     return cmd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_georadius_store_type(
     mut key: *const zend_string,
 ) -> geoStoreType {
@@ -22982,7 +22979,6 @@ pub unsafe extern "C" fn redis_hgetex_cmd(
     );
     return cmd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn get_hsetex_expiry_options(
     mut dst: *mut redisHSetExOptions,
     mut src: *mut HashTable,

@@ -1769,7 +1769,6 @@ pub unsafe extern "C" fn phpdbg_clean(mut full: bool, mut resubmit: bool) {
             | PHPDBG_IS_CLEANING) as uint64_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_exec(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -2170,7 +2169,6 @@ pub unsafe extern "C" fn phpdbg_compile() -> ::core::ffi::c_int {
     zend_destroy_file_handle(&raw mut fh);
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_step(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -2180,7 +2178,6 @@ pub unsafe extern "C" fn phpdbg_do_step(
     }
     return PHPDBG_NEXT;
 }
-#[no_mangle]
 pub extern "C" fn phpdbg_do_continue(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -2219,7 +2216,6 @@ pub unsafe extern "C" fn phpdbg_skip_line_helper() -> ::core::ffi::c_int {
     }
     return PHPDBG_UNTIL;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_until(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -2233,7 +2229,6 @@ pub unsafe extern "C" fn phpdbg_do_until(
     }
     return phpdbg_skip_line_helper();
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_next(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -2279,7 +2274,6 @@ unsafe fn phpdbg_seek_to_end() {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_finish(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -2306,7 +2300,6 @@ pub unsafe extern "C" fn phpdbg_do_finish(
     }
     return PHPDBG_FINISH;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_leave(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -2340,7 +2333,6 @@ pub unsafe extern "C" fn phpdbg_do_leave(
         return PHPDBG_LEAVE;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_frame(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -3162,7 +3154,6 @@ pub unsafe extern "C" fn phpdbg_do_run(
     phpdbg_globals.frame.num = 0 as ::core::ffi::c_int;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_output_ev_variable(
     mut name: *mut ::core::ffi::c_char,
     mut len: size_t,
@@ -3326,7 +3317,6 @@ pub unsafe extern "C" fn phpdbg_do_ev(
     *output_globals_ptr = original_output_globals;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_back(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -3345,7 +3335,6 @@ pub unsafe extern "C" fn phpdbg_do_back(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_generator(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -3448,7 +3437,6 @@ pub unsafe extern "C" fn phpdbg_do_generator(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_print(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -3473,7 +3461,6 @@ pub unsafe extern "C" fn phpdbg_do_print(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -3588,7 +3575,6 @@ pub unsafe extern "C" fn phpdbg_do_info(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -3599,7 +3585,6 @@ pub unsafe extern "C" fn phpdbg_do_set(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_break(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -3730,7 +3715,6 @@ unsafe extern "C" fn add_zendext_info(mut ext: *mut zend_extension) {
         (*ext).name,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_load_module_or_extension(
     mut path: *mut *mut ::core::ffi::c_char,
     mut name: *mut *const ::core::ffi::c_char,
@@ -3994,7 +3978,6 @@ pub unsafe extern "C" fn phpdbg_load_module_or_extension(
     dlclose(handle);
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_dl(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4087,7 +4070,6 @@ pub unsafe extern "C" fn phpdbg_do_dl(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_source(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4121,7 +4103,6 @@ pub unsafe extern "C" fn phpdbg_do_source(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_export(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4143,7 +4124,6 @@ pub unsafe extern "C" fn phpdbg_do_export(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_register(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4193,7 +4173,6 @@ pub unsafe extern "C" fn phpdbg_do_register(
     _efree(lcname as *mut ::core::ffi::c_void);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_quit(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4203,7 +4182,6 @@ pub unsafe extern "C" fn phpdbg_do_quit(
         & !PHPDBG_IS_CLEANING) as uint64_t;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_clean(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4247,7 +4225,6 @@ pub unsafe extern "C" fn phpdbg_do_clean(
     phpdbg_clean(true, false);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_clear(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4314,7 +4291,6 @@ pub unsafe extern "C" fn phpdbg_do_clear(
     phpdbg_clear_breakpoints();
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_list(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -4341,7 +4317,6 @@ pub unsafe extern "C" fn phpdbg_do_list(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_watch(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {

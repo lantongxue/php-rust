@@ -1260,7 +1260,6 @@ pub unsafe extern "C" fn zm_startup_sodium(
     register_libsodium_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_sodium(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1268,7 +1267,6 @@ pub unsafe extern "C" fn zm_shutdown_sodium(
     randombytes_close();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_sodium(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(
@@ -1288,7 +1286,6 @@ pub unsafe extern "C" fn zm_info_sodium(mut zend_module: *mut zend_module_entry)
     );
     php_info_print_table_end();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_memzero(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1327,7 +1324,6 @@ pub unsafe extern "C" fn zif_sodium_memzero(
     }
     convert_to_null(buf_zv as *mut zval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_increment(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1364,7 +1360,6 @@ pub unsafe extern "C" fn zif_sodium_increment(
     val_len = (*(*val_zv).value.str_0).len;
     sodium_increment(val, val_len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1416,7 +1411,6 @@ pub unsafe extern "C" fn zif_sodium_add(
     }
     sodium_add(val, addv, val_len);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_memcmp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1458,7 +1452,6 @@ pub unsafe extern "C" fn zif_sodium_memcmp(
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_shorthash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1519,7 +1512,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_shorthash(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretbox(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1606,7 +1598,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretbox(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretbox_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1687,7 +1678,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretbox_open(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_generichash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1762,7 +1752,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_generichash_init(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1852,7 +1841,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_init(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_generichash_update(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1938,7 +1926,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_update(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_generichash_final(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2036,7 +2023,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_final(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2080,7 +2066,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_keypair(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_seed_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2137,7 +2122,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_seed_keypair(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_keypair_from_secretkey_and_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2209,7 +2193,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_keypair_from_secretkey_and_public
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2262,7 +2245,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_secretkey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2365,7 +2347,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_publickey_from_secretkey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2463,7 +2444,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2555,7 +2535,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_open(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_seal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2626,7 +2605,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_seal(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_box_seal_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2702,7 +2680,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_box_seal_open(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2746,7 +2723,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_keypair(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_seed_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2803,7 +2779,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_seed_keypair(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2875,7 +2850,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_keypair_from_secretkey_and_publi
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_publickey_from_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2934,7 +2908,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_publickey_from_secretkey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2987,7 +2960,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_secretkey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3041,7 +3013,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_publickey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3125,7 +3096,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_open(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3203,7 +3173,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_open(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_detached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3285,7 +3254,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_detached(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_verify_detached(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3346,7 +3314,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_verify_detached(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_stream(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3427,7 +3394,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_stream_xor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3505,7 +3471,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_xor(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3586,7 +3551,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20_xor(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3663,7 +3627,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20_xor(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20_xor_ic(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3743,7 +3706,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20_xor_ic(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3911,7 +3873,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4017,7 +3978,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str_needs_rehash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4050,7 +4010,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str_needs_rehash(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4100,7 +4059,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_str_verify(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4221,7 +4179,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4318,7 +4275,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4372,7 +4328,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_pwhash_scryptsalsa208sha256_str_verif
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_is_available(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4394,7 +4349,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_is_available(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4520,7 +4474,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_encrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4642,7 +4595,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_decrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4754,7 +4706,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_encrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4861,7 +4812,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_decrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4987,7 +4937,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_ietf_encrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5110,7 +5059,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_ietf_decrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5223,7 +5171,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_encrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5347,7 +5294,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_decrypt(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_bin2hex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5396,7 +5342,6 @@ pub unsafe extern "C" fn zif_sodium_bin2hex(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_hex2bin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5464,7 +5409,6 @@ pub unsafe extern "C" fn zif_sodium_hex2bin(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_bin2base64(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5528,7 +5472,6 @@ pub unsafe extern "C" fn zif_sodium_bin2base64(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_base642bin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5610,7 +5553,6 @@ pub unsafe extern "C" fn zif_sodium_base642bin(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_scalarmult(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5679,7 +5621,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_scalarmult(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_scalarmult_ristretto255(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5749,7 +5690,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_scalarmult_ristretto255(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_scalarmult_ristretto255_base(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5804,7 +5744,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_scalarmult_ristretto255_base(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kx_seed_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5876,7 +5815,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_seed_keypair(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kx_keypair(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5929,7 +5867,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_keypair(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kx_secretkey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5980,7 +5917,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_secretkey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kx_publickey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6031,7 +5967,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_publickey(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kx_client_session_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6158,7 +6093,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_client_session_keys(
         crypto_kx_SESSIONKEYBYTES as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kx_server_session_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6285,7 +6219,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kx_server_session_keys(
         crypto_kx_SESSIONKEYBYTES as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_auth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6349,7 +6282,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_auth(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_auth_verify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6410,7 +6342,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_auth_verify(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6468,7 +6399,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_ed25519_sk_to_curve25519(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6526,7 +6456,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_sign_ed25519_pk_to_curve25519(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_compare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6570,7 +6499,6 @@ pub unsafe extern "C" fn zif_sodium_compare(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6600,7 +6528,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_aes256gcm_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6630,7 +6557,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6660,7 +6586,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_chacha20poly1305_ietf_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6690,7 +6615,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_aead_xchacha20poly1305_ietf_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_auth_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6720,7 +6644,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_auth_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_generichash_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6750,7 +6673,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_generichash_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kdf_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6780,7 +6702,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretbox_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6810,7 +6731,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretbox_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_shorthash_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6840,7 +6760,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_shorthash_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_stream_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6870,7 +6789,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6900,7 +6818,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_stream_xchacha20_keygen(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_kdf_derive_from_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7009,7 +6926,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_kdf_derive_from_key(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_pad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7126,7 +7042,6 @@ pub unsafe extern "C" fn zif_sodium_pad(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_unpad(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7204,7 +7119,6 @@ pub unsafe extern "C" fn zif_sodium_unpad(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_keygen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7234,7 +7148,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_keygen
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7304,7 +7217,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_p
         ::core::mem::size_of::<[::core::ffi::c_uchar; 24]>() as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7466,7 +7378,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_push(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_pull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7536,7 +7447,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_init_p
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7649,7 +7559,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_pull(
     add_next_index_str(return_value, msg);
     add_next_index_long(return_value, tag as zend_long);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7700,7 +7609,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_secretstream_xchacha20poly1305_rekey(
             as *mut crypto_secretstream_xchacha20poly1305_state,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7769,7 +7677,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_add(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_from_hash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7823,7 +7730,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_from_hash(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_is_valid_point(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7857,7 +7763,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_is_valid_point(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_random(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7888,7 +7793,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_random(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_add(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7949,7 +7853,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_add(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_complement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7994,7 +7897,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_complement(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_invert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8048,7 +7950,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_invert(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_mul(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8109,7 +8010,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_mul(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_negate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8154,7 +8054,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_negate(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_random(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8186,7 +8085,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_random(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_reduce(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8231,7 +8129,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_reduce(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8292,7 +8189,6 @@ pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_scalar_sub(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_sodium_crypto_core_ristretto255_sub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -500,7 +500,6 @@ pub static php_random_algo_pcgoneseq128xslrr64: php_random_algo = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_random_pcgoneseq128xslrr64_advance(
     mut state: *mut php_random_status_state_pcgoneseq128xslrr64,
     mut advance: uint64_t,

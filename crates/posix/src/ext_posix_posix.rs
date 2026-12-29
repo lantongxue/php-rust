@@ -981,7 +981,6 @@ pub static mut posix_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_kill(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1109,7 +1108,6 @@ pub unsafe extern "C" fn zif_posix_kill(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getpid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1124,7 +1122,6 @@ pub unsafe extern "C" fn zif_posix_getpid(
     (*__z).value.lval = getpid() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getppid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1139,7 +1136,6 @@ pub unsafe extern "C" fn zif_posix_getppid(
     (*__z).value.lval = getppid() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1154,7 +1150,6 @@ pub unsafe extern "C" fn zif_posix_getuid(
     (*__z).value.lval = getuid() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getgid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1169,7 +1164,6 @@ pub unsafe extern "C" fn zif_posix_getgid(
     (*__z).value.lval = getgid() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_geteuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1184,7 +1178,6 @@ pub unsafe extern "C" fn zif_posix_geteuid(
     (*__z).value.lval = geteuid() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getegid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1199,7 +1192,6 @@ pub unsafe extern "C" fn zif_posix_getegid(
     (*__z).value.lval = getegid() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_setuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1281,7 +1273,6 @@ pub unsafe extern "C" fn zif_posix_setuid(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_setgid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1363,7 +1354,6 @@ pub unsafe extern "C" fn zif_posix_setgid(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_seteuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1445,7 +1435,6 @@ pub unsafe extern "C" fn zif_posix_seteuid(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_setegid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1527,7 +1516,6 @@ pub unsafe extern "C" fn zif_posix_setegid(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getgroups(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1717,7 +1705,6 @@ pub unsafe extern "C" fn zif_posix_getgroups(
     }
     _efree(gidlist as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getlogin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1745,7 +1732,6 @@ pub unsafe extern "C" fn zif_posix_getlogin(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getpgrp(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1760,7 +1746,6 @@ pub unsafe extern "C" fn zif_posix_getpgrp(
     (*__z).value.lval = getpgrp() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_setsid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1775,7 +1760,6 @@ pub unsafe extern "C" fn zif_posix_setsid(
     (*__z).value.lval = setsid() as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_setpgid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1910,7 +1894,6 @@ pub unsafe extern "C" fn zif_posix_setpgid(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getpgid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1995,7 +1978,6 @@ pub unsafe extern "C" fn zif_posix_getpgid(
     (*__z_0).value.lval = val;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getsid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2089,7 +2071,6 @@ pub unsafe extern "C" fn zif_posix_getsid(
     (*__z_0).value.lval = val;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_uname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2156,7 +2137,6 @@ pub unsafe extern "C" fn zif_posix_uname(
         &raw mut u.domainname as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_times(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2218,7 +2198,6 @@ pub unsafe extern "C" fn zif_posix_times(
         t.tms_cstime as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_ctermid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2299,7 +2278,6 @@ unsafe fn php_posix_stream_get_fd(
     *ret = fd as zend_long;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_ttyname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2419,7 +2397,6 @@ pub unsafe extern "C" fn zif_posix_ttyname(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_isatty(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2530,7 +2507,6 @@ pub unsafe extern "C" fn zif_posix_isatty(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getcwd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2559,7 +2535,6 @@ pub unsafe extern "C" fn zif_posix_getcwd(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_mkfifo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2685,7 +2660,6 @@ pub unsafe extern "C" fn zif_posix_mkfifo(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_mknod(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2988,7 +2962,6 @@ unsafe fn php_posix_group_to_array(
         (*g).gr_gid as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_access(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3131,7 +3104,6 @@ pub unsafe extern "C" fn zif_posix_access(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_eaccess(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3269,7 +3241,6 @@ pub unsafe extern "C" fn zif_posix_eaccess(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getgrnam(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3368,7 +3339,6 @@ pub unsafe extern "C" fn zif_posix_getgrnam(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     php_posix_group_to_array(g, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getgrgid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3539,7 +3509,6 @@ unsafe fn php_posix_passwd_to_array(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getpwnam(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3638,7 +3607,6 @@ pub unsafe extern "C" fn zif_posix_getpwnam(
     (*__z_0).u1.type_info = IS_ARRAY_EX as uint32_t;
     php_posix_passwd_to_array(pw, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getpwuid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3843,7 +3811,6 @@ static mut limits: [limitlist; 12] = [
         name: ::core::ptr::null::<::core::ffi::c_char>(),
     },
 ];
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_getrlimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3991,7 +3958,6 @@ pub unsafe extern "C" fn zif_posix_getrlimit(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_setrlimit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4187,7 +4153,6 @@ pub unsafe extern "C" fn zif_posix_get_last_error(
     (*__z).value.lval = posix_globals.last_error as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_strerror(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4272,7 +4237,6 @@ pub unsafe extern "C" fn zif_posix_strerror(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_initgroups(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4399,7 +4363,6 @@ pub unsafe extern "C" fn zif_posix_initgroups(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_sysconf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4478,7 +4441,6 @@ pub unsafe extern "C" fn zif_posix_sysconf(
     (*__z_0).value.lval = sysconf(conf_id as ::core::ffi::c_int) as zend_long;
     (*__z_0).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_pathconf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4615,7 +4577,6 @@ pub unsafe extern "C" fn zif_posix_pathconf(
     (*__z_1).value.lval = ret;
     (*__z_1).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_posix_fpathconf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

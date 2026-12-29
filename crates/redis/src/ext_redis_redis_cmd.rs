@@ -1064,7 +1064,6 @@ pub unsafe extern "C" fn redis_cmd_cat_long(
         .offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
     redis_cmd_cat_str(cmd, res, len as size_t);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_cmd_cat_ulong(
     mut cmd: *mut RedisCmd,
     mut lval: zend_ulong,

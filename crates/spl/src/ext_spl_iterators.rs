@@ -2145,7 +2145,6 @@ unsafe fn spl_recursive_it_it_construct(
         spl_RecursiveIteratorIterator_free_iterators(intern);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2158,7 +2157,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator___construct(
         RIT_RecursiveIteratorIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2174,7 +2172,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_rewind(
     }
     spl_recursive_it_rewind_ex(object, &raw mut (*execute_data).This);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2197,7 +2194,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_valid(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2233,7 +2229,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_key(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2286,7 +2281,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_current(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2302,7 +2296,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_next(
     }
     spl_recursive_it_move_forward_ex(object, &raw mut (*execute_data).This);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2320,7 +2313,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getDepth(
     (*__z).value.lval = (*object).level as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getSubIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2376,7 +2368,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getSubIterator(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getInnerIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2421,7 +2412,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getInnerIterator(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_beginIteration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2434,7 +2424,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_beginIteration(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_endIteration(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2447,7 +2436,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_endIteration(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_callHasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2494,7 +2482,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_callHasChildren(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_callGetChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2537,7 +2524,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_callGetChildren(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_beginChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2550,7 +2536,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_beginChildren(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_endChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2563,7 +2548,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_endChildren(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_nextElement(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2576,7 +2560,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_nextElement(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_setMaxDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2604,7 +2587,6 @@ pub unsafe extern "C" fn zim_RecursiveIteratorIterator_setMaxDepth(
     }
     (*object).max_depth = max_depth as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveIteratorIterator_getMaxDepth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2862,7 +2844,6 @@ unsafe fn spl_recursive_tree_iterator_get_postfix(
     return zend_string_copy((*object).postfix[0 as ::core::ffi::c_int as usize])
         as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2875,7 +2856,6 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator___construct(
         RIT_RecursiveTreeIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator_setPrefixPart(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2906,7 +2886,6 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_setPrefixPart(
     (*object).prefix[part as usize] =
         zend_string_copy(prefix as *mut zend_string) as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator_getPrefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2938,7 +2917,6 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_getPrefix(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator_setPostfix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2959,7 +2937,6 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_setPostfix(
     (*object).postfix[0 as ::core::ffi::c_int as usize] =
         zend_string_copy(postfix as *mut zend_string) as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator_getEntry(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2996,7 +2973,6 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_getEntry(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator_getPostfix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3028,7 +3004,6 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_getPostfix(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3118,7 +3093,6 @@ pub unsafe extern "C" fn zim_RecursiveTreeIterator_current(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveTreeIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3511,7 +3485,6 @@ unsafe fn spl_dual_it_construct(
     ) as *mut zend_object_iterator;
     return intern;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3524,7 +3497,6 @@ pub unsafe extern "C" fn zim_FilterIterator___construct(
         DIT_FilterIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CallbackFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3537,7 +3509,6 @@ pub unsafe extern "C" fn zim_CallbackFilterIterator___construct(
         DIT_CallbackFilterIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IteratorIterator_getInnerIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3723,7 +3694,6 @@ unsafe fn spl_dual_it_next(
     );
     (*intern).current.pos += 1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IteratorIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3750,7 +3720,6 @@ pub unsafe extern "C" fn zim_IteratorIterator_rewind(
     spl_dual_it_rewind(intern);
     spl_dual_it_fetch(intern, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IteratorIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3783,7 +3752,6 @@ pub unsafe extern "C" fn zim_IteratorIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IteratorIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3834,7 +3802,6 @@ pub unsafe extern "C" fn zim_IteratorIterator_key(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IteratorIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3885,7 +3852,6 @@ pub unsafe extern "C" fn zim_IteratorIterator_current(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IteratorIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3963,7 +3929,6 @@ unsafe fn spl_filter_it_next(mut zthis: *mut zval, mut intern: *mut spl_dual_it_
     spl_dual_it_next(intern, 1 as ::core::ffi::c_int);
     spl_filter_it_fetch(zthis, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilterIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3989,7 +3954,6 @@ pub unsafe extern "C" fn zim_FilterIterator_rewind(
     intern = it;
     spl_filter_it_rewind(&raw mut (*execute_data).This, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilterIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4015,7 +3979,6 @@ pub unsafe extern "C" fn zim_FilterIterator_next(
     intern = it;
     spl_filter_it_next(&raw mut (*execute_data).This, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveCallbackFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4028,7 +3991,6 @@ pub unsafe extern "C" fn zim_RecursiveCallbackFilterIterator___construct(
         DIT_RecursiveCallbackFilterIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveFilterIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4073,7 +4035,6 @@ pub unsafe extern "C" fn zim_RecursiveFilterIterator_hasChildren(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveFilterIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4124,7 +4085,6 @@ pub unsafe extern "C" fn zim_RecursiveFilterIterator_getChildren(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveCallbackFilterIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4186,7 +4146,6 @@ pub unsafe extern "C" fn zim_RecursiveCallbackFilterIterator_getChildren(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_ParentIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4199,7 +4158,6 @@ pub unsafe extern "C" fn zim_ParentIterator___construct(
         DIT_ParentIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4212,7 +4170,6 @@ pub unsafe extern "C" fn zim_RegexIterator___construct(
         DIT_RegexIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CallbackFilterIterator_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4283,7 +4240,6 @@ pub unsafe extern "C" fn zim_CallbackFilterIterator_accept(
         zend_unwrap_reference(return_value as *mut zval);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4468,7 +4424,6 @@ pub unsafe extern "C" fn zim_RegexIterator_accept(
     }
     zend_string_release_ex(subject as *mut zend_string, false_0 != 0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_getRegex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4502,7 +4457,6 @@ pub unsafe extern "C" fn zim_RegexIterator_getRegex(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_getMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4530,7 +4484,6 @@ pub unsafe extern "C" fn zim_RegexIterator_getMode(
     (*__z).value.lval = (*intern).u.regex.mode as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_setMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4567,7 +4520,6 @@ pub unsafe extern "C" fn zim_RegexIterator_setMode(
     intern = it;
     (*intern).u.regex.mode = mode as regex_mode;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4595,7 +4547,6 @@ pub unsafe extern "C" fn zim_RegexIterator_getFlags(
     (*__z).value.lval = (*intern).u.regex.flags;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4624,7 +4575,6 @@ pub unsafe extern "C" fn zim_RegexIterator_setFlags(
     intern = it;
     (*intern).u.regex.flags = flags;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_getPregFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4652,7 +4602,6 @@ pub unsafe extern "C" fn zim_RegexIterator_getPregFlags(
     (*__z).value.lval = (*intern).u.regex.preg_flags;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RegexIterator_setPregFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4681,7 +4630,6 @@ pub unsafe extern "C" fn zim_RegexIterator_setPregFlags(
     intern = it;
     (*intern).u.regex.preg_flags = preg_flags;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveRegexIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4694,7 +4642,6 @@ pub unsafe extern "C" fn zim_RecursiveRegexIterator___construct(
         DIT_RecursiveRegexIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveRegexIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4785,7 +4732,6 @@ pub unsafe extern "C" fn zim_RecursiveRegexIterator_getChildren(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveRegexIterator_accept(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5007,7 +4953,6 @@ unsafe fn spl_limit_it_seek(mut intern: *mut spl_dual_it_object, mut pos: zend_l
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_LimitIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5020,7 +4965,6 @@ pub unsafe extern "C" fn zim_LimitIterator___construct(
         DIT_LimitIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_LimitIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5047,7 +4991,6 @@ pub unsafe extern "C" fn zim_LimitIterator_rewind(
     spl_dual_it_rewind(intern);
     spl_limit_it_seek(intern, (*intern).u.limit.offset);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_LimitIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5082,7 +5025,6 @@ pub unsafe extern "C" fn zim_LimitIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_LimitIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5113,7 +5055,6 @@ pub unsafe extern "C" fn zim_LimitIterator_next(
         spl_dual_it_fetch(intern, 1 as ::core::ffi::c_int);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_LimitIterator_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5145,7 +5086,6 @@ pub unsafe extern "C" fn zim_LimitIterator_seek(
     (*__z).value.lval = (*intern).current.pos;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_LimitIterator_getPosition(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5310,7 +5250,6 @@ unsafe fn spl_caching_it_rewind(mut intern: *mut spl_dual_it_object) {
     zend_hash_clean((*intern).u.caching.zcache.value.arr as *mut HashTable);
     spl_caching_it_next(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5323,7 +5262,6 @@ pub unsafe extern "C" fn zim_CachingIterator___construct(
         DIT_CachingIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5349,7 +5287,6 @@ pub unsafe extern "C" fn zim_CachingIterator_rewind(
     intern = it;
     spl_caching_it_rewind(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5380,7 +5317,6 @@ pub unsafe extern "C" fn zim_CachingIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5406,7 +5342,6 @@ pub unsafe extern "C" fn zim_CachingIterator_next(
     intern = it;
     spl_caching_it_next(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_hasNext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5437,7 +5372,6 @@ pub unsafe extern "C" fn zim_CachingIterator_hasNext(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5529,7 +5463,6 @@ pub unsafe extern "C" fn zim_CachingIterator___toString(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_offsetSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5579,7 +5512,6 @@ pub unsafe extern "C" fn zim_CachingIterator_offsetSet(
         value as *mut zval,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_offsetGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5651,7 +5583,6 @@ pub unsafe extern "C" fn zim_CachingIterator_offsetGet(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_offsetUnset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5694,7 +5625,6 @@ pub unsafe extern "C" fn zim_CachingIterator_offsetUnset(
         key as *mut zend_string,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_offsetExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5743,7 +5673,6 @@ pub unsafe extern "C" fn zim_CachingIterator_offsetExists(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_getCache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5788,7 +5717,6 @@ pub unsafe extern "C" fn zim_CachingIterator_getCache(
         zend_gc_addref(&mut (*_gc).gc);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5816,7 +5744,6 @@ pub unsafe extern "C" fn zim_CachingIterator_getFlags(
     (*__z).value.lval = (*intern).u.caching.flags;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5885,7 +5812,6 @@ pub unsafe extern "C" fn zim_CachingIterator_setFlags(
         & !(CIT_PUBLIC as ::core::ffi::c_int) as zend_long
         | flags & CIT_PUBLIC as ::core::ffi::c_int as zend_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_CachingIterator_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5924,7 +5850,6 @@ pub unsafe extern "C" fn zim_CachingIterator_count(
     (*__z).value.lval = zend_hash_num_elements(&*((*intern).u.caching.zcache.value.arr)) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveCachingIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5937,7 +5862,6 @@ pub unsafe extern "C" fn zim_RecursiveCachingIterator___construct(
         DIT_RecursiveCachingIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveCachingIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5970,7 +5894,6 @@ pub unsafe extern "C" fn zim_RecursiveCachingIterator_hasChildren(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveCachingIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6022,7 +5945,6 @@ pub unsafe extern "C" fn zim_RecursiveCachingIterator_getChildren(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_IteratorIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6035,7 +5957,6 @@ pub unsafe extern "C" fn zim_IteratorIterator___construct(
         DIT_IteratorIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_NoRewindIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6048,7 +5969,6 @@ pub unsafe extern "C" fn zim_NoRewindIterator___construct(
         DIT_NoRewindIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_NoRewindIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6061,7 +5981,6 @@ pub unsafe extern "C" fn zim_NoRewindIterator_rewind(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_NoRewindIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6097,7 +6016,6 @@ pub unsafe extern "C" fn zim_NoRewindIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_NoRewindIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6136,7 +6054,6 @@ pub unsafe extern "C" fn zim_NoRewindIterator_key(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_NoRewindIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6190,7 +6107,6 @@ pub unsafe extern "C" fn zim_NoRewindIterator_current(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_NoRewindIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6220,7 +6136,6 @@ pub unsafe extern "C" fn zim_NoRewindIterator_next(
         (*intern).inner.iterator as *mut zend_object_iterator
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InfiniteIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6233,7 +6148,6 @@ pub unsafe extern "C" fn zim_InfiniteIterator___construct(
         DIT_InfiniteIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_InfiniteIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6267,7 +6181,6 @@ pub unsafe extern "C" fn zim_InfiniteIterator_next(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EmptyIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6280,7 +6193,6 @@ pub unsafe extern "C" fn zim_EmptyIterator_rewind(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EmptyIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6294,7 +6206,6 @@ pub unsafe extern "C" fn zim_EmptyIterator_valid(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EmptyIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6312,7 +6223,6 @@ pub unsafe extern "C" fn zim_EmptyIterator_key(
         0 as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EmptyIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6330,7 +6240,6 @@ pub unsafe extern "C" fn zim_EmptyIterator_current(
         0 as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_EmptyIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6413,7 +6322,6 @@ unsafe fn spl_append_it_next(mut intern: *mut spl_dual_it_object) {
     }
     spl_append_it_fetch(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6426,7 +6334,6 @@ pub unsafe extern "C" fn zim_AppendIterator___construct(
         DIT_AppendIterator,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6496,7 +6403,6 @@ pub unsafe extern "C" fn zim_AppendIterator_append(
         spl_append_it_fetch(intern);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6548,7 +6454,6 @@ pub unsafe extern "C" fn zim_AppendIterator_current(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6581,7 +6486,6 @@ pub unsafe extern "C" fn zim_AppendIterator_rewind(
         spl_append_it_fetch(intern);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6614,7 +6518,6 @@ pub unsafe extern "C" fn zim_AppendIterator_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6640,7 +6543,6 @@ pub unsafe extern "C" fn zim_AppendIterator_next(
     intern = it;
     spl_append_it_next(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator_getIteratorIndex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6677,7 +6579,6 @@ pub unsafe extern "C" fn zim_AppendIterator_getIteratorIndex(
     }
     spl_array_iterator_key(&raw mut (*intern).u.append.zarrayit, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_AppendIterator_getArrayIterator(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

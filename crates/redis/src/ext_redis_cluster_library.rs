@@ -1655,7 +1655,6 @@ pub unsafe extern "C" fn cluster_send_exec(
     }) as ::core::ffi::c_schar;
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_send_discard(
     mut c: *mut redisCluster,
     mut slot: ::core::ffi::c_short,
@@ -2237,7 +2236,6 @@ unsafe fn fyshuffle(mut array: *mut ::core::ffi::c_int, mut len: size_t) {
         *array.offset(r as isize) = temp;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_get_slots(
     mut redis_sock: *mut RedisSock,
 ) -> *mut clusterReply {
@@ -3113,7 +3111,6 @@ pub unsafe extern "C" fn cluster_free(
         _efree(c as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn cluster_cache_create(
     mut hash: *mut zend_string,
     mut nodes: *mut HashTable,

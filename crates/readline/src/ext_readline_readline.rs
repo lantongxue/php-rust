@@ -486,7 +486,6 @@ pub unsafe extern "C" fn zm_startup_readline(
     register_readline_symbols(module_number);
     return zm_startup_cli_readline(type_0, module_number);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_readline(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -507,11 +506,9 @@ pub unsafe extern "C" fn zm_deactivate_readline(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_readline(mut zend_module: *mut zend_module_entry) {
     zm_info_cli_readline(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -550,7 +547,6 @@ pub unsafe extern "C" fn zif_readline(
         free(result as *mut ::core::ffi::c_void);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -997,7 +993,6 @@ pub unsafe extern "C" fn zif_readline_info(
         (*__z_12).u1.type_info = IS_LONG as uint32_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_add_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1018,7 +1013,6 @@ pub unsafe extern "C" fn zif_readline_add_history(
     add_history(arg);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_clear_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1037,7 +1031,6 @@ pub unsafe extern "C" fn zif_readline_clear_history(
     clear_history();
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_list_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1076,7 +1069,6 @@ pub unsafe extern "C" fn zif_readline_list_history(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_read_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1106,7 +1098,6 @@ pub unsafe extern "C" fn zif_readline_read_history(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_write_history(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1260,7 +1251,6 @@ pub unsafe extern "C" fn php_readline_completion_cb(
     zval_ptr_dtor(&raw mut _readline_array);
     return matches;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_completion_function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1346,7 +1336,6 @@ unsafe extern "C" fn php_rl_callback_handler(mut the_line: *mut ::core::ffi::c_c
     );
     zval_ptr_dtor(&raw mut dummy);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_callback_handler_install(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1409,7 +1398,6 @@ pub unsafe extern "C" fn zif_readline_callback_handler_install(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_callback_read_char(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1429,7 +1417,6 @@ pub unsafe extern "C" fn zif_readline_callback_read_char(
         rl_callback_read_char();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_callback_handler_remove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1454,7 +1441,6 @@ pub unsafe extern "C" fn zif_readline_callback_handler_remove(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_redisplay(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1472,7 +1458,6 @@ pub unsafe extern "C" fn zif_readline_redisplay(
     }
     rl_redisplay();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_readline_on_new_line(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

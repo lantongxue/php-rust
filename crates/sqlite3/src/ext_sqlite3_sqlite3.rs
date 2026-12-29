@@ -1363,7 +1363,6 @@ pub unsafe extern "C" fn zim_SQLite3_open(
         _efree(fullpath as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1411,7 +1410,6 @@ pub unsafe extern "C" fn zim_SQLite3_close(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1459,7 +1457,6 @@ pub unsafe extern "C" fn zim_SQLite3_exec(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_version(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1499,7 +1496,6 @@ pub unsafe extern "C" fn zim_SQLite3_version(
         sqlite3_libversion_number() as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_lastInsertRowID(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1531,7 +1527,6 @@ pub unsafe extern "C" fn zim_SQLite3_lastInsertRowID(
     (*__z).value.lval = sqlite3_last_insert_rowid((*db_obj).db) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_lastErrorCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1571,7 +1566,6 @@ pub unsafe extern "C" fn zim_SQLite3_lastErrorCode(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_lastExtendedErrorCode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1611,7 +1605,6 @@ pub unsafe extern "C" fn zim_SQLite3_lastExtendedErrorCode(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_enableExtendedResultCodes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1654,7 +1647,6 @@ pub unsafe extern "C" fn zim_SQLite3_enableExtendedResultCodes(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_lastErrorMsg(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1699,7 +1691,6 @@ pub unsafe extern "C" fn zim_SQLite3_lastErrorMsg(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_busyTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1731,7 +1722,6 @@ pub unsafe extern "C" fn zim_SQLite3_busyTimeout(
     });
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_loadExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1850,7 +1840,6 @@ pub unsafe extern "C" fn zim_SQLite3_loadExtension(
     sqlite3_enable_load_extension((*db_obj).db, 0 as ::core::ffi::c_int);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_changes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1882,7 +1871,6 @@ pub unsafe extern "C" fn zim_SQLite3_changes(
     (*__z).value.lval = sqlite3_changes((*db_obj).db) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_escapeString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1920,7 +1908,6 @@ pub unsafe extern "C" fn zim_SQLite3_escapeString(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_prepare(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1980,7 +1967,6 @@ pub unsafe extern "C" fn zim_SQLite3_prepare(
         &raw mut stmt_obj as *const ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_query(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2174,7 +2160,6 @@ unsafe fn sqlite_value_to_zval(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_querySingle(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2668,7 +2653,6 @@ unsafe extern "C" fn php_sqlite3_callback_compare(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_createFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2741,7 +2725,6 @@ pub unsafe extern "C" fn zim_SQLite3_createFunction(
     zend_release_fcall_info_cache(&raw mut fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_createAggregate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2813,7 +2796,6 @@ pub unsafe extern "C" fn zim_SQLite3_createAggregate(
     zend_release_fcall_info_cache(&raw mut fini_fcc);
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_createCollation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3084,7 +3066,6 @@ static mut php_stream_sqlite3_ops: php_stream_ops = {
         set_option: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_openBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3249,7 +3230,6 @@ pub unsafe extern "C" fn zim_SQLite3_openBlob(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_enableExceptions(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3282,7 +3262,6 @@ pub unsafe extern "C" fn zim_SQLite3_enableExceptions(
     }
     (*db_obj).exception = enableExceptions;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_setAuthorizer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3380,7 +3359,6 @@ pub unsafe extern "C" fn zim_SQLite3_setAuthorizer(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3_backup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3476,7 +3454,6 @@ pub unsafe extern "C" fn zim_SQLite3_backup(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_paramCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3511,7 +3488,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_paramCount(
     (*__z).value.lval = sqlite3_bind_parameter_count((*stmt_obj).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3547,7 +3523,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_close(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3590,7 +3565,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_reset(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_clear(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3712,7 +3686,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_clear(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_readOnly(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3749,7 +3722,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_readOnly(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_busy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3786,7 +3758,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_busy(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_explain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3821,7 +3792,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_explain(
     (*__z).value.lval = sqlite3_stmt_isexplain((*stmt_obj).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_setExplain(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4141,7 +4111,6 @@ unsafe fn php_sqlite3_bind_params(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_getSQL(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4592,21 +4561,18 @@ unsafe fn sqlite3stmt_bind(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_bindParam(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     sqlite3stmt_bind(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_bindValue(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     sqlite3stmt_bind(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt_execute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4671,7 +4637,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt_execute(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Stmt___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4733,7 +4698,6 @@ pub unsafe extern "C" fn zim_SQLite3Stmt___construct(
         &raw mut stmt_obj as *const ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result_numColumns(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4760,7 +4724,6 @@ pub unsafe extern "C" fn zim_SQLite3Result_numColumns(
     (*__z).value.lval = sqlite3_column_count((*(*result_obj).stmt_obj).stmt) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result_columnName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4854,7 +4817,6 @@ pub unsafe extern "C" fn zim_SQLite3Result_columnName(
     (*__z_0).value.str_0 = __s as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result_columnType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4963,7 +4925,6 @@ unsafe fn sqlite3result_fill_column_names_cache(
         i += 1;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result_fetchArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5111,7 +5072,6 @@ unsafe fn sqlite3result_clear_column_names_cache(mut result: *mut php_sqlite3_re
     (*result).column_names = ::core::ptr::null_mut::<*mut zend_string>();
     (*result).column_count = -(1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5260,7 +5220,6 @@ pub unsafe extern "C" fn zim_SQLite3Result_fetchAll(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5290,7 +5249,6 @@ pub unsafe extern "C" fn zim_SQLite3Result_reset(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result_finalize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5331,7 +5289,6 @@ pub unsafe extern "C" fn zim_SQLite3Result_finalize(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SQLite3Result___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5922,7 +5879,6 @@ pub unsafe extern "C" fn zm_startup_sqlite3(
     register_sqlite3_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_sqlite3(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -5930,7 +5886,6 @@ pub unsafe extern "C" fn zm_shutdown_sqlite3(
     zend_unregister_ini_entries_ex(module_number, type_0);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_sqlite3(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

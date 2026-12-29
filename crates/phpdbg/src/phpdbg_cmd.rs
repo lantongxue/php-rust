@@ -654,7 +654,6 @@ pub unsafe extern "C" fn phpdbg_copy_param(
         9 | 0 | _ => {}
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_hash_param(
     mut param: *const phpdbg_param_t,
 ) -> zend_ulong {
@@ -710,7 +709,6 @@ pub unsafe extern "C" fn phpdbg_hash_param(
     }
     return hash;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_match_param(
     mut l: *const phpdbg_param_t,
     mut r: *const phpdbg_param_t,
@@ -1000,7 +998,6 @@ pub unsafe extern "C" fn phpdbg_stack_separate(mut param: *mut phpdbg_param_t) {
     (*param).next = stack;
     (*stack).top = (*param).top;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_stack_verify(
     mut command: *const phpdbg_command_t,
     mut stack: *mut *mut phpdbg_param_t,

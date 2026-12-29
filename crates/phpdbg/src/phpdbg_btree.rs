@@ -671,7 +671,6 @@ pub unsafe extern "C" fn phpdbg_btree_branch_dump(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_btree_dump(mut tree: *mut phpdbg_btree) {
     phpdbg_btree_branch_dump((*tree).branch, (*tree).depth);
 }

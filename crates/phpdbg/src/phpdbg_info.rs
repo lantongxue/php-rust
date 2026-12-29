@@ -521,7 +521,6 @@ pub static mut phpdbg_info_commands: [phpdbg_command_t; 11] = [_phpdbg_command_t
     parent: ::core::ptr::null::<phpdbg_command_t>(),
     flags: false,
 }; 11];
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_break(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -536,7 +535,6 @@ pub unsafe extern "C" fn phpdbg_do_info_break(
     phpdbg_print_breakpoints(PHPDBG_BREAK_OPCODE as zend_ulong);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_files(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -618,7 +616,6 @@ pub unsafe extern "C" fn phpdbg_do_info_files(
     phpdbg_globals.sigsegv_bailout = __orig_bailout_0;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_error(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -661,7 +658,6 @@ pub unsafe extern "C" fn phpdbg_do_info_error(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_constants(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -1540,19 +1536,16 @@ unsafe fn phpdbg_print_symbols(mut show_globals: bool) -> ::core::ffi::c_int {
     zend_hash_destroy(&raw mut vars);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_vars(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     return phpdbg_print_symbols(false);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_globals(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     return phpdbg_print_symbols(true);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_literal(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -1639,7 +1632,6 @@ pub unsafe extern "C" fn phpdbg_do_info_literal(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_memory(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -1747,7 +1739,6 @@ unsafe fn phpdbg_print_class_name(mut ce: *mut zend_class_entry) {
         zend_hash_num_elements(&(*ce).function_table),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_classes(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -1899,7 +1890,6 @@ pub unsafe extern "C" fn phpdbg_do_info_classes(
     zend_hash_destroy(&raw mut classes);
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_info_funcs(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {

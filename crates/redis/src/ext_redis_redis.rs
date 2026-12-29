@@ -2397,7 +2397,6 @@ unsafe extern "C" fn cluster_cache_dtor(mut rsrc: *mut zend_resource) {
         cluster_cache_free((*rsrc).ptr as *mut redisCachedCluster);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn free_redis_object(mut object: *mut zend_object) {
     let mut redis: *mut redis_object = (object as *mut ::core::ffi::c_char)
         .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut redis_object;
@@ -2411,7 +2410,6 @@ pub unsafe extern "C" fn free_redis_object(mut object: *mut zend_object) {
         redis_free_socket((*redis).sock);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn create_redis_object(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -3076,7 +3074,6 @@ pub unsafe extern "C" fn redis_bless_scan_init(
         }) as uint32_t;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RedisBlessScanIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3139,7 +3136,6 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_current(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RedisBlessScanIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3166,7 +3162,6 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_key(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RedisBlessScanIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3192,7 +3187,6 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_next(
     zend_hash_move_forward_ex((*scan).page.value.arr, &raw mut (*scan).pos);
     (*scan).index += 1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RedisBlessScanIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3237,7 +3231,6 @@ pub unsafe extern "C" fn zim_RedisBlessScanIterator_rewind(
     (*scan).index = 0 as zend_long;
     (*scan).more = true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RedisBlessScanIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3335,7 +3328,6 @@ pub unsafe extern "C" fn zm_startup_redis(
 extern "C" fn get_available_serializers() -> *const ::core::ffi::c_char {
     return b"php, json, igbinary, msgpack\0" as *const u8 as *const ::core::ffi::c_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_redis(mut zend_module: *mut zend_module_entry) {
     let mut names: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
@@ -3398,7 +3390,6 @@ pub unsafe extern "C" fn zm_info_redis(mut zend_module: *mut zend_module_entry) 
     php_info_print_table_end();
     display_ini_entries(zend_module);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3501,7 +3492,6 @@ pub unsafe extern "C" fn zim_Redis___construct(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis___destruct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4282,7 +4272,6 @@ pub unsafe extern "C" fn redis_process_kw_cmd(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4306,7 +4295,6 @@ pub unsafe extern "C" fn zim_Redis_close(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_reconnect(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4358,7 +4346,6 @@ pub unsafe extern "C" fn zim_Redis_reconnect(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_reset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4478,11 +4465,9 @@ pub unsafe extern "C" fn zim_Redis_reset(
     (*redis_sock).watching = false;
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_set_watch(mut redis_sock: *mut RedisSock) {
     (*redis_sock).watching = true;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_watch_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4499,11 +4484,9 @@ pub unsafe extern "C" fn redis_watch_response(
         Some(redis_set_watch),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_clear_watch(mut redis_sock: *mut RedisSock) {
     (*redis_sock).watching = false;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_unwatch_response(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4520,7 +4503,6 @@ pub unsafe extern "C" fn redis_unwatch_response(
         Some(redis_clear_watch),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4913,7 +4895,6 @@ unsafe fn generic_sort_cmd(
     }
     return cmd;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zPopMax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4954,7 +4935,6 @@ pub unsafe extern "C" fn zim_Redis_zPopMax(
         zend_wrong_param_count();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zPopMin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4995,7 +4975,6 @@ pub unsafe extern "C" fn zim_Redis_zPopMin(
         zend_wrong_param_count();
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_multi(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5204,7 +5183,6 @@ pub unsafe extern "C" fn zim_Redis_multi(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_discard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5254,7 +5232,6 @@ pub unsafe extern "C" fn zim_Redis_discard(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_read_multibulk_multi_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5305,7 +5282,6 @@ pub unsafe extern "C" fn redis_sock_read_multibulk_multi_reply(
         z_tab,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_exec(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5661,7 +5637,6 @@ pub unsafe extern "C" fn redis_sock_read_multibulk_multi_reply_loop(
     redis_free_fold_items(items, count);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pipeline(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5744,7 +5719,6 @@ pub unsafe extern "C" fn zim_Redis_pipeline(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5771,7 +5745,6 @@ pub unsafe extern "C" fn zim_Redis_getOption(
         ::core::ptr::null::<redisCluster>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_setOption(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5798,7 +5771,6 @@ pub unsafe extern "C" fn zim_Redis_setOption(
         ::core::ptr::null_mut::<redisCluster>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__prefix(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5820,7 +5792,6 @@ pub unsafe extern "C" fn zim_Redis__prefix(
     }
     redis_prefix_handler(execute_data, return_value, redis_sock);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__serialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5842,7 +5813,6 @@ pub unsafe extern "C" fn zim_Redis__serialize(
     }
     redis_serialize_handler(execute_data, return_value, redis_sock);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__unserialize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5869,7 +5839,6 @@ pub unsafe extern "C" fn zim_Redis__unserialize(
         redis_exception_ce,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__compress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5891,7 +5860,6 @@ pub unsafe extern "C" fn zim_Redis__compress(
     }
     redis_compress_handler(execute_data, return_value, redis_sock);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__uncompress(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5913,7 +5881,6 @@ pub unsafe extern "C" fn zim_Redis__uncompress(
     }
     redis_uncompress_handler(execute_data, return_value, redis_sock, redis_exception_ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__pack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5935,7 +5902,6 @@ pub unsafe extern "C" fn zim_Redis__pack(
     }
     redis_pack_handler(execute_data, return_value, redis_sock);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5957,7 +5923,6 @@ pub unsafe extern "C" fn zim_Redis__digest(
     }
     redis_digest_handler(execute_data, return_value, redis_sock, redis_exception_ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis__unpack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5979,7 +5944,6 @@ pub unsafe extern "C" fn zim_Redis__unpack(
     }
     redis_unpack_handler(execute_data, return_value, redis_sock);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getLastError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6018,7 +5982,6 @@ pub unsafe extern "C" fn zim_Redis_getLastError(
     }
     (*return_value).u1.type_info = IS_NULL as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_clearLastError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6047,7 +6010,6 @@ pub unsafe extern "C" fn zim_Redis_clearLastError(
     redis_sock_clear_err(redis_sock);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getMode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6087,7 +6049,6 @@ pub unsafe extern "C" fn zim_Redis_getMode(
         (*__z_1).u1.type_info = IS_LONG as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_isConnected(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6127,7 +6088,6 @@ pub unsafe extern "C" fn zim_Redis_isConnected(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getHost(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6155,7 +6115,6 @@ pub unsafe extern "C" fn zim_Redis_getHost(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getPort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6178,7 +6137,6 @@ pub unsafe extern "C" fn zim_Redis_getPort(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_serverName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6234,7 +6192,6 @@ pub unsafe extern "C" fn zim_Redis_serverName(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_serverVersion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6290,7 +6247,6 @@ pub unsafe extern "C" fn zim_Redis_serverVersion(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getDBNum(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6313,7 +6269,6 @@ pub unsafe extern "C" fn zim_Redis_getDBNum(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getTransferredBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6347,7 +6302,6 @@ pub unsafe extern "C" fn zim_Redis_getTransferredBytes(
     add_next_index_long(return_value, (*redis_sock).txBytes as zend_long);
     add_next_index_long(return_value, (*redis_sock).rxBytes as zend_long);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_clearTransferredBytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6369,7 +6323,6 @@ pub unsafe extern "C" fn zim_Redis_clearTransferredBytes(
     (*redis_sock).txBytes = 0 as size_t;
     (*redis_sock).rxBytes = 0 as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6392,7 +6345,6 @@ pub unsafe extern "C" fn zim_Redis_getTimeout(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getReadTimeout(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6415,7 +6367,6 @@ pub unsafe extern "C" fn zim_Redis_getReadTimeout(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getPersistentID(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6444,7 +6395,6 @@ pub unsafe extern "C" fn zim_Redis_getPersistentID(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getAuth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6979,35 +6929,30 @@ pub unsafe extern "C" fn generic_scan_cmd(
     }
     redisSetScanCursor(z_cursor, cursor);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_scan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     generic_scan_cmd(execute_data, return_value, TYPE_SCAN);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     generic_scan_cmd(execute_data, return_value, TYPE_HSCAN);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     generic_scan_cmd(execute_data, return_value, TYPE_SSCAN);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zscan(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     generic_scan_cmd(execute_data, return_value, TYPE_ZSCAN);
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sort_asc_numeric_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7021,7 +6966,6 @@ pub unsafe extern "C" fn redis_sort_asc_numeric_cmd(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sort_asc_alpha_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7035,7 +6979,6 @@ pub unsafe extern "C" fn redis_sort_asc_alpha_cmd(
         1 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sort_desc_numeric_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7049,7 +6992,6 @@ pub unsafe extern "C" fn redis_sort_desc_numeric_cmd(
         0 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sort_desc_alpha_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7063,7 +7005,6 @@ pub unsafe extern "C" fn redis_sort_desc_alpha_cmd(
         1 as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_acl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7081,7 +7022,6 @@ pub unsafe extern "C" fn zim_Redis_acl(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_auth(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7099,7 +7039,6 @@ pub unsafe extern "C" fn zim_Redis_auth(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bitcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7117,7 +7056,6 @@ pub unsafe extern "C" fn zim_Redis_bitcount(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bitop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7135,7 +7073,6 @@ pub unsafe extern "C" fn zim_Redis_bitop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bitpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7153,7 +7090,6 @@ pub unsafe extern "C" fn zim_Redis_bitpos(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bitrangeintarray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7171,7 +7107,6 @@ pub unsafe extern "C" fn zim_Redis_bitrangeintarray(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bless(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7260,7 +7195,6 @@ pub unsafe extern "C" fn zim_Redis_bless(
         ::core::ptr::null_mut::<zval>(),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_brpoplpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7278,7 +7212,6 @@ pub unsafe extern "C" fn zim_Redis_brpoplpush(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_client(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7296,7 +7229,6 @@ pub unsafe extern "C" fn zim_Redis_client(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_command(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7314,7 +7246,6 @@ pub unsafe extern "C" fn zim_Redis_command(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_config(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7332,7 +7263,6 @@ pub unsafe extern "C" fn zim_Redis_config(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_copy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7350,7 +7280,6 @@ pub unsafe extern "C" fn zim_Redis_copy(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_decr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7368,7 +7297,6 @@ pub unsafe extern "C" fn zim_Redis_decr(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_delex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7386,7 +7314,6 @@ pub unsafe extern "C" fn zim_Redis_delex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_expiremember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7404,7 +7331,6 @@ pub unsafe extern "C" fn zim_Redis_expiremember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_expirememberat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7422,7 +7348,6 @@ pub unsafe extern "C" fn zim_Redis_expirememberat(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_failover(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7440,7 +7365,6 @@ pub unsafe extern "C" fn zim_Redis_failover(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_function(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7458,7 +7382,6 @@ pub unsafe extern "C" fn zim_Redis_function(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_gcra(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7476,7 +7399,6 @@ pub unsafe extern "C" fn zim_Redis_gcra(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_geoadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7494,7 +7416,6 @@ pub unsafe extern "C" fn zim_Redis_geoadd(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_geodist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7512,7 +7433,6 @@ pub unsafe extern "C" fn zim_Redis_geodist(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_geosearch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7530,7 +7450,6 @@ pub unsafe extern "C" fn zim_Redis_geosearch(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_geosearchstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7548,7 +7467,6 @@ pub unsafe extern "C" fn zim_Redis_geosearchstore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getEx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7566,7 +7484,6 @@ pub unsafe extern "C" fn zim_Redis_getEx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hDel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7584,7 +7501,6 @@ pub unsafe extern "C" fn zim_Redis_hDel(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hIncrBy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7602,7 +7518,6 @@ pub unsafe extern "C" fn zim_Redis_hIncrBy(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hIncrByFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7620,7 +7535,6 @@ pub unsafe extern "C" fn zim_Redis_hIncrByFloat(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hMget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7638,7 +7552,6 @@ pub unsafe extern "C" fn zim_Redis_hMget(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hMset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7656,7 +7569,6 @@ pub unsafe extern "C" fn zim_Redis_hMset(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hRandField(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7674,7 +7586,6 @@ pub unsafe extern "C" fn zim_Redis_hRandField(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7692,7 +7603,6 @@ pub unsafe extern "C" fn zim_Redis_hSet(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hSetNx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7710,7 +7620,6 @@ pub unsafe extern "C" fn zim_Redis_hSetNx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hStrLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7728,7 +7637,6 @@ pub unsafe extern "C" fn zim_Redis_hStrLen(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hgetdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7746,7 +7654,6 @@ pub unsafe extern "C" fn zim_Redis_hgetdel(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_himport(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7764,7 +7671,6 @@ pub unsafe extern "C" fn zim_Redis_himport(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hgetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7782,7 +7688,6 @@ pub unsafe extern "C" fn zim_Redis_hgetex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hsetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7800,7 +7705,6 @@ pub unsafe extern "C" fn zim_Redis_hsetex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_incr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7818,7 +7722,6 @@ pub unsafe extern "C" fn zim_Redis_incr(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_incrEx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7836,7 +7739,6 @@ pub unsafe extern "C" fn zim_Redis_incrEx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_info(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7854,7 +7756,6 @@ pub unsafe extern "C" fn zim_Redis_info(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lInsert(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7872,7 +7773,6 @@ pub unsafe extern "C" fn zim_Redis_lInsert(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lPos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7890,7 +7790,6 @@ pub unsafe extern "C" fn zim_Redis_lPos(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lcs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7908,7 +7807,6 @@ pub unsafe extern "C" fn zim_Redis_lcs(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7926,7 +7824,6 @@ pub unsafe extern "C" fn zim_Redis_lrem(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_mget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7944,7 +7841,6 @@ pub unsafe extern "C" fn zim_Redis_mget(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_migrate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7962,7 +7858,6 @@ pub unsafe extern "C" fn zim_Redis_migrate(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_msetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7980,7 +7875,6 @@ pub unsafe extern "C" fn zim_Redis_msetex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_object(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7998,7 +7892,6 @@ pub unsafe extern "C" fn zim_Redis_object(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pfadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8016,7 +7909,6 @@ pub unsafe extern "C" fn zim_Redis_pfadd(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pfcount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8034,7 +7926,6 @@ pub unsafe extern "C" fn zim_Redis_pfcount(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pfmerge(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8052,7 +7943,6 @@ pub unsafe extern "C" fn zim_Redis_pfmerge(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pubsub(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8070,7 +7960,6 @@ pub unsafe extern "C" fn zim_Redis_pubsub(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_rawcommand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8088,7 +7977,6 @@ pub unsafe extern "C" fn zim_Redis_rawcommand(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_restore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8106,7 +7994,6 @@ pub unsafe extern "C" fn zim_Redis_restore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sMove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8124,7 +8011,6 @@ pub unsafe extern "C" fn zim_Redis_sMove(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_script(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8142,7 +8028,6 @@ pub unsafe extern "C" fn zim_Redis_script(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_select(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8160,7 +8045,6 @@ pub unsafe extern "C" fn zim_Redis_select(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8178,7 +8062,6 @@ pub unsafe extern "C" fn zim_Redis_set(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_setBit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8196,7 +8079,6 @@ pub unsafe extern "C" fn zim_Redis_setBit(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_slowlog(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8214,7 +8096,6 @@ pub unsafe extern "C" fn zim_Redis_slowlog(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sortAsc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8232,7 +8113,6 @@ pub unsafe extern "C" fn zim_Redis_sortAsc(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sortAscAlpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8250,7 +8130,6 @@ pub unsafe extern "C" fn zim_Redis_sortAscAlpha(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sortDesc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8268,7 +8147,6 @@ pub unsafe extern "C" fn zim_Redis_sortDesc(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sortDescAlpha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8286,7 +8164,6 @@ pub unsafe extern "C" fn zim_Redis_sortDescAlpha(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sunioncard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8304,7 +8181,6 @@ pub unsafe extern "C" fn zim_Redis_sunioncard(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sdiffcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8322,7 +8198,6 @@ pub unsafe extern "C" fn zim_Redis_sdiffcard(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8340,7 +8215,6 @@ pub unsafe extern "C" fn zim_Redis_vadd(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vemb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8358,7 +8232,6 @@ pub unsafe extern "C" fn zim_Redis_vemb(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vgetattr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8376,7 +8249,6 @@ pub unsafe extern "C" fn zim_Redis_vgetattr(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vlinks(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8394,7 +8266,6 @@ pub unsafe extern "C" fn zim_Redis_vlinks(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vsetattr(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8412,7 +8283,6 @@ pub unsafe extern "C" fn zim_Redis_vsetattr(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vsim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8430,7 +8300,6 @@ pub unsafe extern "C" fn zim_Redis_vsim(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_waitaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8448,7 +8317,6 @@ pub unsafe extern "C" fn zim_Redis_waitaof(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xack(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8466,7 +8334,6 @@ pub unsafe extern "C" fn zim_Redis_xack(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xackdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8484,7 +8351,6 @@ pub unsafe extern "C" fn zim_Redis_xackdel(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xadd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8502,7 +8368,6 @@ pub unsafe extern "C" fn zim_Redis_xadd(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xautoclaim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8520,7 +8385,6 @@ pub unsafe extern "C" fn zim_Redis_xautoclaim(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xclaim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8538,7 +8402,6 @@ pub unsafe extern "C" fn zim_Redis_xclaim(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xdelex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8556,7 +8419,6 @@ pub unsafe extern "C" fn zim_Redis_xdelex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xgroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8574,7 +8436,6 @@ pub unsafe extern "C" fn zim_Redis_xgroup(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8592,7 +8453,6 @@ pub unsafe extern "C" fn zim_Redis_xinfo(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xpending(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8610,7 +8470,6 @@ pub unsafe extern "C" fn zim_Redis_xpending(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8628,7 +8487,6 @@ pub unsafe extern "C" fn zim_Redis_xread(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xreadgroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8646,7 +8504,6 @@ pub unsafe extern "C" fn zim_Redis_xreadgroup(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xtrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8664,7 +8521,6 @@ pub unsafe extern "C" fn zim_Redis_xtrim(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zAdd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8682,7 +8538,6 @@ pub unsafe extern "C" fn zim_Redis_zAdd(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zIncrBy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8700,7 +8555,6 @@ pub unsafe extern "C" fn zim_Redis_zIncrBy(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRandMember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8718,7 +8572,6 @@ pub unsafe extern "C" fn zim_Redis_zRandMember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zdiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8736,7 +8589,6 @@ pub unsafe extern "C" fn zim_Redis_zdiff(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zdiffstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8754,7 +8606,6 @@ pub unsafe extern "C" fn zim_Redis_zdiffstore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_append(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8775,7 +8626,6 @@ pub unsafe extern "C" fn zim_Redis_append(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bgSave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8796,7 +8646,6 @@ pub unsafe extern "C" fn zim_Redis_bgSave(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bgrewriteaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8817,7 +8666,6 @@ pub unsafe extern "C" fn zim_Redis_bgrewriteaof(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_blPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8838,7 +8686,6 @@ pub unsafe extern "C" fn zim_Redis_blPop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_blmove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8859,7 +8706,6 @@ pub unsafe extern "C" fn zim_Redis_blmove(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_blmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8880,7 +8726,6 @@ pub unsafe extern "C" fn zim_Redis_blmovem(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_blmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8901,7 +8746,6 @@ pub unsafe extern "C" fn zim_Redis_blmpop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_brPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8922,7 +8766,6 @@ pub unsafe extern "C" fn zim_Redis_brPop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bzPopMax(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8943,7 +8786,6 @@ pub unsafe extern "C" fn zim_Redis_bzPopMax(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bzPopMin(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8964,7 +8806,6 @@ pub unsafe extern "C" fn zim_Redis_bzPopMin(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_bzmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -8985,7 +8826,6 @@ pub unsafe extern "C" fn zim_Redis_bzmpop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_dbSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9006,7 +8846,6 @@ pub unsafe extern "C" fn zim_Redis_dbSize(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_debug(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9027,7 +8866,6 @@ pub unsafe extern "C" fn zim_Redis_debug(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_decrBy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9069,7 +8907,6 @@ pub unsafe extern "C" fn zim_Redis_del(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_delifeq(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9090,7 +8927,6 @@ pub unsafe extern "C" fn zim_Redis_delifeq(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_digest(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9111,7 +8947,6 @@ pub unsafe extern "C" fn zim_Redis_digest(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_dump(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9132,7 +8967,6 @@ pub unsafe extern "C" fn zim_Redis_dump(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_echo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9153,7 +8987,6 @@ pub unsafe extern "C" fn zim_Redis_echo(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_eval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9174,7 +9007,6 @@ pub unsafe extern "C" fn zim_Redis_eval(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_eval_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9195,7 +9027,6 @@ pub unsafe extern "C" fn zim_Redis_eval_ro(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_evalsha(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9216,7 +9047,6 @@ pub unsafe extern "C" fn zim_Redis_evalsha(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_evalsha_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9237,7 +9067,6 @@ pub unsafe extern "C" fn zim_Redis_evalsha_ro(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_exists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9258,7 +9087,6 @@ pub unsafe extern "C" fn zim_Redis_exists(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_expire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9279,7 +9107,6 @@ pub unsafe extern "C" fn zim_Redis_expire(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_expireAt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9300,7 +9127,6 @@ pub unsafe extern "C" fn zim_Redis_expireAt(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_expiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9321,7 +9147,6 @@ pub unsafe extern "C" fn zim_Redis_expiretime(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_fcall(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9342,7 +9167,6 @@ pub unsafe extern "C" fn zim_Redis_fcall(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_fcall_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9363,7 +9187,6 @@ pub unsafe extern "C" fn zim_Redis_fcall_ro(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_flushAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9384,7 +9207,6 @@ pub unsafe extern "C" fn zim_Redis_flushAll(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_flushDB(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9405,7 +9227,6 @@ pub unsafe extern "C" fn zim_Redis_flushDB(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_geohash(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9426,7 +9247,6 @@ pub unsafe extern "C" fn zim_Redis_geohash(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_geopos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9447,7 +9267,6 @@ pub unsafe extern "C" fn zim_Redis_geopos(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_georadius(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9468,7 +9287,6 @@ pub unsafe extern "C" fn zim_Redis_georadius(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_georadius_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9489,7 +9307,6 @@ pub unsafe extern "C" fn zim_Redis_georadius_ro(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_georadiusbymember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9510,7 +9327,6 @@ pub unsafe extern "C" fn zim_Redis_georadiusbymember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_georadiusbymember_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9531,7 +9347,6 @@ pub unsafe extern "C" fn zim_Redis_georadiusbymember_ro(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9552,7 +9367,6 @@ pub unsafe extern "C" fn zim_Redis_get(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getBit(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9573,7 +9387,6 @@ pub unsafe extern "C" fn zim_Redis_getBit(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getDel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9594,7 +9407,6 @@ pub unsafe extern "C" fn zim_Redis_getDel(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9615,7 +9427,6 @@ pub unsafe extern "C" fn zim_Redis_getRange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9636,7 +9447,6 @@ pub unsafe extern "C" fn zim_Redis_getWithMeta(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_getset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9657,7 +9467,6 @@ pub unsafe extern "C" fn zim_Redis_getset(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hExists(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9678,7 +9487,6 @@ pub unsafe extern "C" fn zim_Redis_hExists(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hGet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9699,7 +9507,6 @@ pub unsafe extern "C" fn zim_Redis_hGet(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hGetAll(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9720,7 +9527,6 @@ pub unsafe extern "C" fn zim_Redis_hGetAll(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hGetWithMeta(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9741,7 +9547,6 @@ pub unsafe extern "C" fn zim_Redis_hGetWithMeta(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hKeys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9762,7 +9567,6 @@ pub unsafe extern "C" fn zim_Redis_hKeys(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9783,7 +9587,6 @@ pub unsafe extern "C" fn zim_Redis_hLen(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hVals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9804,7 +9607,6 @@ pub unsafe extern "C" fn zim_Redis_hVals(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9825,7 +9627,6 @@ pub unsafe extern "C" fn zim_Redis_hexpire(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9846,7 +9647,6 @@ pub unsafe extern "C" fn zim_Redis_hexpireat(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9867,7 +9667,6 @@ pub unsafe extern "C" fn zim_Redis_hexpiretime(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hpersist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9888,7 +9687,6 @@ pub unsafe extern "C" fn zim_Redis_hpersist(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hpexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9909,7 +9707,6 @@ pub unsafe extern "C" fn zim_Redis_hpexpire(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hpexpireat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9930,7 +9727,6 @@ pub unsafe extern "C" fn zim_Redis_hpexpireat(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hpexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9951,7 +9747,6 @@ pub unsafe extern "C" fn zim_Redis_hpexpiretime(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_hpttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9972,7 +9767,6 @@ pub unsafe extern "C" fn zim_Redis_hpttl(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_httl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9993,7 +9787,6 @@ pub unsafe extern "C" fn zim_Redis_httl(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_incrBy(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10014,7 +9807,6 @@ pub unsafe extern "C" fn zim_Redis_incrBy(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_incrByFloat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10035,7 +9827,6 @@ pub unsafe extern "C" fn zim_Redis_incrByFloat(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_keys(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10056,7 +9847,6 @@ pub unsafe extern "C" fn zim_Redis_keys(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10077,7 +9867,6 @@ pub unsafe extern "C" fn zim_Redis_lLen(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lMove(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10098,7 +9887,6 @@ pub unsafe extern "C" fn zim_Redis_lMove(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lmovem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10119,7 +9907,6 @@ pub unsafe extern "C" fn zim_Redis_lmovem(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10140,7 +9927,6 @@ pub unsafe extern "C" fn zim_Redis_lPop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lPush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10161,7 +9947,6 @@ pub unsafe extern "C" fn zim_Redis_lPush(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lPushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10182,7 +9967,6 @@ pub unsafe extern "C" fn zim_Redis_lPushx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lSet(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10203,7 +9987,6 @@ pub unsafe extern "C" fn zim_Redis_lSet(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lastSave(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10224,7 +10007,6 @@ pub unsafe extern "C" fn zim_Redis_lastSave(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lindex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10245,7 +10027,6 @@ pub unsafe extern "C" fn zim_Redis_lindex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10266,7 +10047,6 @@ pub unsafe extern "C" fn zim_Redis_lmpop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_lrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10287,7 +10067,6 @@ pub unsafe extern "C" fn zim_Redis_lrange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_ltrim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10308,7 +10087,6 @@ pub unsafe extern "C" fn zim_Redis_ltrim(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_move(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10329,7 +10107,6 @@ pub unsafe extern "C" fn zim_Redis_move(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_mset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10350,7 +10127,6 @@ pub unsafe extern "C" fn zim_Redis_mset(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_msetnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10371,7 +10147,6 @@ pub unsafe extern "C" fn zim_Redis_msetnx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_persist(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10392,7 +10167,6 @@ pub unsafe extern "C" fn zim_Redis_persist(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pexpire(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10413,7 +10187,6 @@ pub unsafe extern "C" fn zim_Redis_pexpire(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pexpireAt(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10434,7 +10207,6 @@ pub unsafe extern "C" fn zim_Redis_pexpireAt(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pexpiretime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10455,7 +10227,6 @@ pub unsafe extern "C" fn zim_Redis_pexpiretime(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_ping(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10476,7 +10247,6 @@ pub unsafe extern "C" fn zim_Redis_ping(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_psetex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10497,7 +10267,6 @@ pub unsafe extern "C" fn zim_Redis_psetex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_psubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10518,7 +10287,6 @@ pub unsafe extern "C" fn zim_Redis_psubscribe(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_pttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10539,7 +10307,6 @@ pub unsafe extern "C" fn zim_Redis_pttl(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_publish(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10560,7 +10327,6 @@ pub unsafe extern "C" fn zim_Redis_publish(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_punsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10581,7 +10347,6 @@ pub unsafe extern "C" fn zim_Redis_punsubscribe(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_rPop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10602,7 +10367,6 @@ pub unsafe extern "C" fn zim_Redis_rPop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_rPush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10623,7 +10387,6 @@ pub unsafe extern "C" fn zim_Redis_rPush(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_rPushx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10644,7 +10407,6 @@ pub unsafe extern "C" fn zim_Redis_rPushx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_randomKey(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10665,7 +10427,6 @@ pub unsafe extern "C" fn zim_Redis_randomKey(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_rename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10686,7 +10447,6 @@ pub unsafe extern "C" fn zim_Redis_rename(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_renameNx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10707,7 +10467,6 @@ pub unsafe extern "C" fn zim_Redis_renameNx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_replicaof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10728,7 +10487,6 @@ pub unsafe extern "C" fn zim_Redis_replicaof(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_role(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10749,7 +10507,6 @@ pub unsafe extern "C" fn zim_Redis_role(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_rpoplpush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10770,7 +10527,6 @@ pub unsafe extern "C" fn zim_Redis_rpoplpush(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sAdd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10791,7 +10547,6 @@ pub unsafe extern "C" fn zim_Redis_sAdd(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sAddArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10812,7 +10567,6 @@ pub unsafe extern "C" fn zim_Redis_sAddArray(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sDiff(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10833,7 +10587,6 @@ pub unsafe extern "C" fn zim_Redis_sDiff(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sDiffStore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10854,7 +10607,6 @@ pub unsafe extern "C" fn zim_Redis_sDiffStore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sInter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10875,7 +10627,6 @@ pub unsafe extern "C" fn zim_Redis_sInter(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sInterStore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10896,7 +10647,6 @@ pub unsafe extern "C" fn zim_Redis_sInterStore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sMembers(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10917,7 +10667,6 @@ pub unsafe extern "C" fn zim_Redis_sMembers(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sMisMember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10938,7 +10687,6 @@ pub unsafe extern "C" fn zim_Redis_sMisMember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sRandMember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10959,7 +10707,6 @@ pub unsafe extern "C" fn zim_Redis_sRandMember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sUnion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -10980,7 +10727,6 @@ pub unsafe extern "C" fn zim_Redis_sUnion(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sUnionStore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11001,7 +10747,6 @@ pub unsafe extern "C" fn zim_Redis_sUnionStore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_save(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11022,7 +10767,6 @@ pub unsafe extern "C" fn zim_Redis_save(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_scard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11043,7 +10787,6 @@ pub unsafe extern "C" fn zim_Redis_scard(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_setRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11064,7 +10807,6 @@ pub unsafe extern "C" fn zim_Redis_setRange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_setex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11085,7 +10827,6 @@ pub unsafe extern "C" fn zim_Redis_setex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_setnx(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11106,7 +10847,6 @@ pub unsafe extern "C" fn zim_Redis_setnx(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11127,7 +10867,6 @@ pub unsafe extern "C" fn zim_Redis_sintercard(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11148,7 +10887,6 @@ pub unsafe extern "C" fn zim_Redis_sismember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_slaveof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11169,7 +10907,6 @@ pub unsafe extern "C" fn zim_Redis_slaveof(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sort(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11190,7 +10927,6 @@ pub unsafe extern "C" fn zim_Redis_sort(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sort_ro(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11211,7 +10947,6 @@ pub unsafe extern "C" fn zim_Redis_sort_ro(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_srem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11232,7 +10967,6 @@ pub unsafe extern "C" fn zim_Redis_srem(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_ssubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11253,7 +10987,6 @@ pub unsafe extern "C" fn zim_Redis_ssubscribe(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_strlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11274,7 +11007,6 @@ pub unsafe extern "C" fn zim_Redis_strlen(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_subscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11295,7 +11027,6 @@ pub unsafe extern "C" fn zim_Redis_subscribe(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_sunsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11316,7 +11047,6 @@ pub unsafe extern "C" fn zim_Redis_sunsubscribe(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_swapdb(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11337,7 +11067,6 @@ pub unsafe extern "C" fn zim_Redis_swapdb(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_time(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11358,7 +11087,6 @@ pub unsafe extern "C" fn zim_Redis_time(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_touch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11379,7 +11107,6 @@ pub unsafe extern "C" fn zim_Redis_touch(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_ttl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11400,7 +11127,6 @@ pub unsafe extern "C" fn zim_Redis_ttl(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_type(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11421,7 +11147,6 @@ pub unsafe extern "C" fn zim_Redis_type(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_unlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11442,7 +11167,6 @@ pub unsafe extern "C" fn zim_Redis_unlink(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_unsubscribe(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11463,7 +11187,6 @@ pub unsafe extern "C" fn zim_Redis_unsubscribe(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_unwatch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11484,7 +11207,6 @@ pub unsafe extern "C" fn zim_Redis_unwatch(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vcard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11505,7 +11227,6 @@ pub unsafe extern "C" fn zim_Redis_vcard(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vdim(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11526,7 +11247,6 @@ pub unsafe extern "C" fn zim_Redis_vdim(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vinfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11547,7 +11267,6 @@ pub unsafe extern "C" fn zim_Redis_vinfo(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vismember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11568,7 +11287,6 @@ pub unsafe extern "C" fn zim_Redis_vismember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vrandmember(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11589,7 +11307,6 @@ pub unsafe extern "C" fn zim_Redis_vrandmember(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11610,7 +11327,6 @@ pub unsafe extern "C" fn zim_Redis_vrange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_vrem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11631,7 +11347,6 @@ pub unsafe extern "C" fn zim_Redis_vrem(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_wait(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11652,7 +11367,6 @@ pub unsafe extern "C" fn zim_Redis_wait(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_watch(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11673,7 +11387,6 @@ pub unsafe extern "C" fn zim_Redis_watch(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xdel(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11694,7 +11407,6 @@ pub unsafe extern "C" fn zim_Redis_xdel(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xlen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11715,7 +11427,6 @@ pub unsafe extern "C" fn zim_Redis_xlen(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11736,7 +11447,6 @@ pub unsafe extern "C" fn zim_Redis_xrange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_xrevrange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11757,7 +11467,6 @@ pub unsafe extern "C" fn zim_Redis_xrevrange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zCard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11778,7 +11487,6 @@ pub unsafe extern "C" fn zim_Redis_zCard(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11799,7 +11507,6 @@ pub unsafe extern "C" fn zim_Redis_zCount(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zLexCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11820,7 +11527,6 @@ pub unsafe extern "C" fn zim_Redis_zLexCount(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zMscore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11841,7 +11547,6 @@ pub unsafe extern "C" fn zim_Redis_zMscore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11862,7 +11567,6 @@ pub unsafe extern "C" fn zim_Redis_zRange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRangeByLex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11883,7 +11587,6 @@ pub unsafe extern "C" fn zim_Redis_zRangeByLex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRangeByScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11904,7 +11607,6 @@ pub unsafe extern "C" fn zim_Redis_zRangeByScore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11925,7 +11627,6 @@ pub unsafe extern "C" fn zim_Redis_zRank(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRem(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11946,7 +11647,6 @@ pub unsafe extern "C" fn zim_Redis_zRem(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRemRangeByLex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11967,7 +11667,6 @@ pub unsafe extern "C" fn zim_Redis_zRemRangeByLex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRemRangeByRank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -11988,7 +11687,6 @@ pub unsafe extern "C" fn zim_Redis_zRemRangeByRank(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRemRangeByScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12009,7 +11707,6 @@ pub unsafe extern "C" fn zim_Redis_zRemRangeByScore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRevRange(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12030,7 +11727,6 @@ pub unsafe extern "C" fn zim_Redis_zRevRange(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRevRangeByLex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12051,7 +11747,6 @@ pub unsafe extern "C" fn zim_Redis_zRevRangeByLex(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRevRangeByScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12072,7 +11767,6 @@ pub unsafe extern "C" fn zim_Redis_zRevRangeByScore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zRevRank(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12093,7 +11787,6 @@ pub unsafe extern "C" fn zim_Redis_zRevRank(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zScore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12114,7 +11807,6 @@ pub unsafe extern "C" fn zim_Redis_zScore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zinter(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12135,7 +11827,6 @@ pub unsafe extern "C" fn zim_Redis_zinter(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zintercard(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12156,7 +11847,6 @@ pub unsafe extern "C" fn zim_Redis_zintercard(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zinterstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12177,7 +11867,6 @@ pub unsafe extern "C" fn zim_Redis_zinterstore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zmpop(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12198,7 +11887,6 @@ pub unsafe extern "C" fn zim_Redis_zmpop(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zrangestore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12219,7 +11907,6 @@ pub unsafe extern "C" fn zim_Redis_zrangestore(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zunion(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -12240,7 +11927,6 @@ pub unsafe extern "C" fn zim_Redis_zunion(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Redis_zunionstore(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -838,7 +838,6 @@ pub unsafe extern "C" fn phpdbg_do_help(
     }
     return FAILURE as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_help_aliases(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -925,7 +924,6 @@ pub unsafe extern "C" fn phpdbg_do_help_aliases(
     pretty_print(get_help(b"aliases!\0" as *const u8 as *const ::core::ffi::c_char));
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub static mut phpdbg_help_text: [phpdbg_help_text_t; 32] = [
     _phpdbg_help_text_t {
         key: b"overview!\0" as *const u8 as *const ::core::ffi::c_char

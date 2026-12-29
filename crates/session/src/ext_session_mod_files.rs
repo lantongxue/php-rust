@@ -617,7 +617,6 @@ unsafe fn ps_files_key_exists(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_open_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
@@ -719,7 +718,6 @@ pub unsafe extern "C" fn ps_close_files(
     *mod_data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_read_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -790,7 +788,6 @@ pub unsafe extern "C" fn ps_read_files(
         as i32 as ::core::ffi::c_char;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_write_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -800,7 +797,6 @@ pub unsafe extern "C" fn ps_write_files(
     let mut data: *mut ps_files = *mod_data as *mut ps_files;
     return ps_files_write(data, key, val);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_update_timestamp_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -829,7 +825,6 @@ pub unsafe extern "C" fn ps_update_timestamp_files(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_delete_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -859,7 +854,6 @@ pub unsafe extern "C" fn ps_delete_files(
     }
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_gc_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
@@ -873,7 +867,6 @@ pub unsafe extern "C" fn ps_gc_files(
     }
     return *nrdels;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_create_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
@@ -907,7 +900,6 @@ pub unsafe extern "C" fn ps_create_sid_files(
     }
     return sid;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_validate_sid_files(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,

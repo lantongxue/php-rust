@@ -398,7 +398,6 @@ pub static mut phpdbg_set_commands: [phpdbg_command_t; 11] = [_phpdbg_command_t 
     parent: ::core::ptr::null::<phpdbg_command_t>(),
     flags: false,
 }; 11];
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_prompt(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -417,7 +416,6 @@ pub unsafe extern "C" fn phpdbg_do_set_prompt(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_pagination(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -460,7 +458,6 @@ pub unsafe extern "C" fn phpdbg_do_set_pagination(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_lines(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -491,7 +488,6 @@ pub unsafe extern "C" fn phpdbg_do_set_lines(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_break(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -542,7 +538,6 @@ pub unsafe extern "C" fn phpdbg_do_set_break(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_breaks(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -582,7 +577,6 @@ pub unsafe extern "C" fn phpdbg_do_set_breaks(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_color(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -655,7 +649,6 @@ pub unsafe extern "C" fn phpdbg_do_set_color(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_colors(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -697,7 +690,6 @@ pub unsafe extern "C" fn phpdbg_do_set_colors(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_quiet(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -739,7 +731,6 @@ pub unsafe extern "C" fn phpdbg_do_set_quiet(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_stepping(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -807,7 +798,6 @@ pub unsafe extern "C" fn phpdbg_do_set_stepping(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_set_refcount(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {

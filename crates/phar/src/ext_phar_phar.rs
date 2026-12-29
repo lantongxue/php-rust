@@ -1383,7 +1383,6 @@ unsafe fn phar_split_cache_list() {
     );
     _efree(tmp as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phar_ini_cache_list(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
@@ -8284,7 +8283,6 @@ pub unsafe extern "C" fn zm_globals_ctor_phar(
     );
     phar_restore_orig_functions();
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_globals_dtor_phar(
     mut phar_globals_0: *mut zend_phar_globals,
 ) {
@@ -8345,7 +8343,6 @@ pub unsafe extern "C" fn zm_startup_phar(
         &raw const php_stream_phar_wrapper,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_phar(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -8506,7 +8503,6 @@ pub unsafe extern "C" fn zm_deactivate_phar(
     phar_globals.request_done = true;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_phar(mut zend_module: *mut zend_module_entry) {
     phar_request_initialize();
     php_info_print_table_start();

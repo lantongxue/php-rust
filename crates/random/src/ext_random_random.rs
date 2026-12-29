@@ -967,7 +967,6 @@ static mut random_randomizer_object_handlers: zend_object_handlers = _zend_objec
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_random_range32(
     mut engine: php_random_algo_with_state,
     mut umax: uint32_t,
@@ -1153,7 +1152,6 @@ pub unsafe extern "C" fn php_random_status_alloc(
         NULL_0
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_status_copy(
     mut algo: *const php_random_algo,
     mut old_status: *mut ::core::ffi::c_void,
@@ -1391,7 +1389,6 @@ pub unsafe extern "C" fn php_combined_lcg() -> ::core::ffi::c_double {
     }
     return z as uint64_t as ::core::ffi::c_double * 4.656613e-10f64;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_mt_srand(mut seed: uint32_t) {
     php_random_mt19937_seed32(
         php_random_default_status() as *mut php_random_status_state_mt19937,
@@ -1431,7 +1428,6 @@ pub unsafe extern "C" fn php_mt_rand_common(mut min: zend_long, mut max: zend_lo
         as zend_ulong;
     return offset.wrapping_add(min as zend_ulong) as zend_long;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_lcg_value(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1576,7 +1572,6 @@ pub unsafe extern "C" fn zif_mt_srand(
     }
     random_globals.mt19937_seeded = true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_mt_rand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1717,7 +1712,6 @@ pub unsafe extern "C" fn zif_mt_getrandmax(
     (*__z).value.lval = 0x7fffffff as ::core::ffi::c_int as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_rand(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1840,7 +1834,6 @@ pub unsafe extern "C" fn zif_rand(
     (*__z_3).value.lval = php_mt_rand_common(min, max);
     (*__z_3).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_random_bytes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1939,7 +1932,6 @@ pub unsafe extern "C" fn zif_random_bytes(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_random_int(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2332,7 +2324,6 @@ pub unsafe extern "C" fn zm_startup_random(
     // runs Once).
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_random(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

@@ -471,7 +471,6 @@ pub unsafe extern "C" fn phpdbg_clear_sigsafe_mem() {
     zend_mm_set_heap(phpdbg_original_heap_sigsafe_mem());
     phpdbg_globals.sigsafe_mem.mem = ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_active_sigsafe_mem() -> bool {
     return php_zend_type_core::ptr_is_present(phpdbg_globals.sigsafe_mem.mem.is_null());
 }

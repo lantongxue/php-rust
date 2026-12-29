@@ -2986,7 +2986,6 @@ pub unsafe extern "C" fn pgsqlCopyFromArray_internal(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyFromArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3275,7 +3274,6 @@ pub unsafe extern "C" fn pgsqlCopyFromFile_internal(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3538,7 +3536,6 @@ pub unsafe extern "C" fn pgsqlCopyToFile_internal(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyToFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3746,7 +3743,6 @@ pub unsafe extern "C" fn pgsqlCopyToArray_internal(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlCopyToArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3826,7 +3822,6 @@ pub unsafe extern "C" fn pgsqlLOBCreate_internal(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBCreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3932,7 +3927,6 @@ pub unsafe extern "C" fn pgsqlLOBOpen_internal(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBOpen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4016,7 +4010,6 @@ pub unsafe extern "C" fn pgsqlLOBUnlink_internal(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlLOBUnlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4194,7 +4187,6 @@ pub unsafe extern "C" fn pgsqlGetNotify_internal(
     }
     PQfreemem(pgsql_notify as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlGetNotify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4229,14 +4221,12 @@ pub unsafe extern "C" fn pgsqlGetPid_internal(
     (*__z).value.lval = PQbackendPID((*H).server) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlGetPid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlGetPid_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_PDO_PGSql_Ext_pgsqlSetNoticeCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

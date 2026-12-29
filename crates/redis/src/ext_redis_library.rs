@@ -1479,7 +1479,6 @@ pub unsafe extern "C" fn redis_sock_free_context(mut redis_sock: *mut RedisSock)
     redis_array_release((*redis_sock).context);
     (*redis_sock).context = ::core::ptr::null_mut::<HashTable>();
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_auth_cmd(
     mut redis_sock: *const RedisSock,
 ) -> *mut zend_string {
@@ -2910,7 +2909,6 @@ unsafe fn append_auth_hash(
         zend_string_release(s as *mut zend_string);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_pool_spprintf(
     mut redis_sock: *const RedisSock,
     mut fmt: *const ::core::ffi::c_char,
@@ -3417,7 +3415,6 @@ unsafe fn redis_parse_client_info(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_client_info_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3458,7 +3455,6 @@ pub unsafe extern "C" fn redis_client_info_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_client_list_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5986,7 +5982,6 @@ pub unsafe extern "C" fn redis_geosearch_response(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_client_trackinginfo_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6294,7 +6289,6 @@ pub unsafe extern "C" fn redis_hello_version_response(
         hello_ctx,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_function_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6380,7 +6374,6 @@ pub unsafe extern "C" fn redis_function_response(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_command_info_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7788,7 +7781,6 @@ pub unsafe extern "C" fn redis_acl_custom_reply(
     }
     return res;
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_acl_getuser_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7808,7 +7800,6 @@ pub unsafe extern "C" fn redis_acl_getuser_reply(
         ),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_acl_log_reply(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -7845,7 +7836,6 @@ pub unsafe extern "C" fn redis_mbulk_reply_zipped_raw(
         SCORE_DECODE_NONE,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_mbulk_reply_zipped_keys_int(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -9791,7 +9781,6 @@ pub unsafe extern "C" fn redis_sock_set_context_zval(
         FAILURE as ::core::ffi::c_int
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn redis_sock_set_backoff(
     mut redis_sock: *mut RedisSock,
     mut options: *const zval,

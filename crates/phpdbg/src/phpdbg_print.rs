@@ -549,7 +549,6 @@ pub static mut phpdbg_print_commands: [phpdbg_command_t; 7] = [_phpdbg_command_t
     parent: ::core::ptr::null::<phpdbg_command_t>(),
     flags: false,
 }; 7];
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_print_opline(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -627,7 +626,6 @@ unsafe fn phpdbg_print_function_helper(mut method: *mut zend_function) {
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_print_exec(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -717,7 +715,6 @@ pub unsafe extern "C" fn phpdbg_do_print_stack(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_print_class(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -1011,7 +1008,6 @@ unsafe fn phpdbg_print_opcodes_method_ce(
     }
     phpdbg_print_function_helper(func);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_opcodes_method(
     mut class: *const ::core::ffi::c_char,
     mut function: *const ::core::ffi::c_char,
@@ -1129,7 +1125,6 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         _p_0 = _p_0.offset(1);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_opcodes_class(
     mut class: *const ::core::ffi::c_char,
 ) {

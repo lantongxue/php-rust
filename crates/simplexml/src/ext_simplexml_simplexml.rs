@@ -889,7 +889,6 @@ use php_zend_helpers::zend_object_properties_size;
 
 use php_zend_helpers::zend_object_alloc;
 
-#[no_mangle]
 pub static mut ce_SimpleXMLIterator: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
@@ -897,7 +896,6 @@ pub static mut ce_SimpleXMLIterator: *mut zend_class_entry = ::core::ptr::null::
 pub static mut ce_SimpleXMLElement: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-#[no_mangle]
 pub unsafe extern "C" fn sxe_get_element_class_entry() -> *mut zend_class_entry {
     return ce_SimpleXMLElement;
 }
@@ -3134,7 +3132,6 @@ unsafe extern "C" fn sxe_get_gc(
 unsafe extern "C" fn sxe_get_properties(mut object: *mut zend_object) -> *mut HashTable {
     return sxe_get_prop_hash(object, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3194,7 +3191,6 @@ extern "C" fn sxe_get_object_type_name(
         _ => return b"undefined\0" as *const u8 as *const ::core::ffi::c_char,
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_xpath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3394,7 +3390,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_xpath(
     }
     xmlXPathFreeObject(retval);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_registerXPathNamespace(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3653,7 +3648,6 @@ unsafe fn sxe_object_free_iterxpath(mut sxe: *mut php_sxe_object) {
         (*sxe).xpath = ::core::ptr::null_mut::<xmlXPathContext>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_getNamespaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3775,7 +3769,6 @@ unsafe fn sxe_add_registered_namespaces(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_getDocNamespaces(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3842,7 +3835,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_getDocNamespaces(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_children(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3890,7 +3882,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_children(
         isprefix as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_getName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3949,7 +3940,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_getName(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_attributes(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3997,7 +3987,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_attributes(
         isprefix as ::core::ffi::c_int,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_addChild(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4120,7 +4109,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_addChild(
         xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_addAttribute(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4361,7 +4349,6 @@ unsafe extern "C" fn sxe_object_cast(
     }
     return sxe_object_cast_ex(readobj, writeobj, type_0);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4438,7 +4425,6 @@ unsafe extern "C" fn sxe_count_elements(
     *count = php_sxe_count_elements_helper(intern);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4461,7 +4447,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_count(
     (*__z).value.lval = php_sxe_count_elements_helper(sxe);
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4481,7 +4466,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_rewind(
         php_sxe_fetch_object((*execute_data).This.value.obj as *mut zend_object),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4508,7 +4492,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_valid(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4554,7 +4537,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_current(
     (*_z1).value.counted = _gc;
     (*_z1).u1.type_info = _t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4599,7 +4581,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_key(
         xmlStrlen((*curnode).name) as size_t,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4619,7 +4600,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_next(
         php_sxe_fetch_object((*execute_data).This.value.obj as *mut zend_object),
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4678,7 +4658,6 @@ pub unsafe extern "C" fn zim_SimpleXMLElement_hasChildren(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4833,7 +4812,6 @@ unsafe fn php_sxe_object_new(
     object_properties_init(&raw mut (*intern).zo, ce);
     return intern;
 }
-#[no_mangle]
 pub unsafe extern "C" fn sxe_object_new(
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_object {
@@ -4841,7 +4819,6 @@ pub unsafe extern "C" fn sxe_object_new(
     intern = php_sxe_object_new(ce, php_sxe_find_fptr_count(ce));
     return &raw mut (*intern).zo;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_simplexml_load_file(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4943,7 +4920,6 @@ pub unsafe extern "C" fn zif_simplexml_load_file(
     (*__z).value.obj = &raw mut (*sxe).zo as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_simplexml_load_string(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5065,7 +5041,6 @@ pub unsafe extern "C" fn zif_simplexml_load_string(
     (*__z).value.obj = &raw mut (*sxe).zo as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SimpleXMLElement___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5337,7 +5312,6 @@ unsafe fn php_sxe_reset_iterator(mut sxe: *mut php_sxe_object) -> xmlNodePtr {
     }
     return php_sxe_reset_iterator_no_clear_iter_data(sxe, 1 as ::core::ffi::c_int);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_sxe_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -5522,7 +5496,6 @@ unsafe extern "C" fn php_sxe_iterator_move_forward(mut iter: *mut zend_object_it
     let mut iterator: *mut php_sxe_iterator = iter as *mut php_sxe_iterator;
     php_sxe_move_forward_iterator((*iterator).sxe);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_sxe_rewind_iterator(mut sxe: *mut php_sxe_object) {
     php_sxe_reset_iterator(sxe);
 }
@@ -5532,7 +5505,6 @@ unsafe extern "C" fn php_sxe_iterator_rewind(mut iter: *mut zend_object_iterator
     sxe = (*iterator).sxe;
     php_sxe_reset_iterator(sxe);
 }
-#[no_mangle]
 pub unsafe extern "C" fn simplexml_export_node(
     mut object: *mut zval,
 ) -> *mut ::core::ffi::c_void {
@@ -5551,7 +5523,6 @@ pub unsafe extern "C" fn simplexml_export_node(
     }
     return php_sxe_get_first_node_non_destructive(sxe, node) as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_simplexml_import_dom(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5789,7 +5760,6 @@ pub unsafe extern "C" fn zm_startup_simplexml(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_simplexml(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -5797,7 +5767,6 @@ pub unsafe extern "C" fn zm_shutdown_simplexml(
     ce_SimpleXMLElement = ::core::ptr::null_mut::<zend_class_entry>();
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_simplexml(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

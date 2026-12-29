@@ -5799,21 +5799,18 @@ unsafe fn php_snmp(
         );
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmpget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmpgetnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmpwalk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5832,14 +5829,12 @@ pub unsafe extern "C" fn zif_snmprealwalk(
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmpset(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_1);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp_get_quick_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5865,7 +5860,6 @@ pub unsafe extern "C" fn zif_snmp_get_quick_print(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp_set_quick_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5886,7 +5880,6 @@ pub unsafe extern "C" fn zif_snmp_set_quick_print(
     );
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp_set_enum_print(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5941,21 +5934,18 @@ pub unsafe extern "C" fn zif_snmp_set_oid_output_format(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp2_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_2c);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp2_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_2c);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp2_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5967,35 +5957,30 @@ pub unsafe extern "C" fn zif_snmp2_walk(
         SNMP_VERSION_2c,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp2_real_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_2c);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp2_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_2c);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp3_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, SNMP_VERSION_3);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp3_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, SNMP_VERSION_3);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp3_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6007,21 +5992,18 @@ pub unsafe extern "C" fn zif_snmp3_walk(
         SNMP_VERSION_3,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp3_real_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, SNMP_VERSION_3);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp3_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, SNMP_VERSION_3);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp_set_valueretrieval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6051,7 +6033,6 @@ pub unsafe extern "C" fn zif_snmp_set_valueretrieval(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp_get_valueretrieval(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6071,7 +6052,6 @@ pub unsafe extern "C" fn zif_snmp_get_valueretrieval(
     (*__z).value.lval = snmp_globals.valueretrieval as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_snmp_read_mib(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6104,7 +6084,6 @@ pub unsafe extern "C" fn zif_snmp_read_mib(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6174,7 +6153,6 @@ pub unsafe extern "C" fn zim_SNMP___construct(
     (*snmp_object).oid_increasing_check = true_0;
     (*snmp_object).exceptions_enabled = 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6198,35 +6176,30 @@ pub unsafe extern "C" fn zim_SNMP_close(
     snmp_session_free(&raw mut (*snmp_object).session);
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_get(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GET, -(1 as ::core::ffi::c_int));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_getnext(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_GETNEXT, -(1 as ::core::ffi::c_int));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_walk(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_WALK, -(1 as ::core::ffi::c_int));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_set(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     php_snmp(execute_data, return_value, SNMP_CMD_SET, -(1 as ::core::ffi::c_int));
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_setSecurity(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6281,7 +6254,6 @@ pub unsafe extern "C" fn zim_SNMP_setSecurity(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_getErrno(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6306,7 +6278,6 @@ pub unsafe extern "C" fn zim_SNMP_getErrno(
     (*__z).value.lval = (*snmp_object).snmp_errno as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SNMP_getError(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6338,7 +6309,6 @@ pub unsafe extern "C" fn zim_SNMP_getError(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_snmp_add_property(
     mut h: *mut HashTable,
     mut name: *const ::core::ffi::c_char,
@@ -6404,7 +6374,6 @@ pub unsafe extern "C" fn php_snmp_read_property(
     }
     return retval;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_snmp_write_property(
     mut object: *mut zend_object,
     mut name: *mut zend_string,
@@ -7088,7 +7057,6 @@ pub unsafe extern "C" fn zm_startup_snmp(
     register_snmp_symbols(module_number);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_snmp(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -7097,7 +7065,6 @@ pub unsafe extern "C" fn zm_shutdown_snmp(
     zend_hash_destroy(&raw mut php_snmp_properties);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_snmp(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

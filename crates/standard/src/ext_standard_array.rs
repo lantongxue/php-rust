@@ -15071,7 +15071,6 @@ pub unsafe extern "C" fn php_array_merge_recursive(
     }
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_array_merge(
     mut dest: *mut HashTable,
     mut src: *mut HashTable,
@@ -21323,7 +21322,6 @@ pub unsafe extern "C" fn zif_array_udiff_uassoc(
 pub const MULTISORT_ORDER: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MULTISORT_TYPE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MULTISORT_LAST: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-#[no_mangle]
 pub unsafe extern "C" fn php_multisort_compare(
     mut a: *const ::core::ffi::c_void,
     mut b: *const ::core::ffi::c_void,

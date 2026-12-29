@@ -430,13 +430,11 @@ pub static php_random_algo_xoshiro256starstar: php_random_algo = {
         ),
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn php_random_xoshiro256starstar_jump(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {
     xoshiro256starstar::jump(&mut (*state).state);
 }
-#[no_mangle]
 pub unsafe extern "C" fn php_random_xoshiro256starstar_jump_long(
     mut state: *mut php_random_status_state_xoshiro256starstar,
 ) {

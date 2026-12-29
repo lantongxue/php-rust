@@ -1007,7 +1007,6 @@ pub static mut pdo_pgsql_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_escapeIdentifier(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1092,70 +1091,60 @@ pub unsafe extern "C" fn zim_Pdo_Pgsql_escapeIdentifier(
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     PQfreemem(tmp as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_copyFromArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlCopyFromArray_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_copyFromFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlCopyFromFile_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_copyToFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlCopyToFile_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_copyToArray(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlCopyToArray_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_lobCreate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlLOBCreate_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_lobOpen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlLOBOpen_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_lobUnlink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlLOBUnlink_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_getNotify(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlGetNotify_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_getPid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pgsqlGetPid_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Pgsql_setNoticeCallback(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1391,7 +1380,6 @@ pub unsafe extern "C" fn zm_startup_pdo_pgsql(
     }
     return php_pdo_register_driver_specific_ce(&raw const pdo_pgsql_driver, PdoPgsql_ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_pdo_pgsql(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1399,7 +1387,6 @@ pub unsafe extern "C" fn zm_shutdown_pdo_pgsql(
     php_pdo_unregister_driver(&raw const pdo_pgsql_driver);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_pdo_pgsql(mut zend_module: *mut zend_module_entry) {
     let mut buf: [::core::ffi::c_char; 16] = [0; 16];
     php_info_print_table_start();

@@ -472,7 +472,6 @@ unsafe fn verify_bool_return_type_userland_calls(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_open_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut save_path: *const ::core::ffi::c_char,
@@ -543,7 +542,6 @@ pub unsafe extern "C" fn ps_open_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_close_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> zend_result {
@@ -593,7 +591,6 @@ pub unsafe extern "C" fn ps_close_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_read_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -637,7 +634,6 @@ pub unsafe extern "C" fn ps_read_user(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_write_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -685,7 +681,6 @@ pub unsafe extern "C" fn ps_write_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_delete_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -721,7 +716,6 @@ pub unsafe extern "C" fn ps_delete_user(
     zval_ptr_dtor(&raw mut retval);
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_gc_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut maxlifetime: zend_long,
@@ -757,7 +751,6 @@ pub unsafe extern "C" fn ps_gc_user(
     zval_ptr_dtor(&raw mut retval);
     return *nrdels;
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_create_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
 ) -> *mut zend_string {
@@ -806,7 +799,6 @@ pub unsafe extern "C" fn ps_create_sid_user(
     }
     return php_session_create_id(mod_data);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_validate_sid_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,
@@ -847,7 +839,6 @@ pub unsafe extern "C" fn ps_validate_sid_user(
     }
     return php_session_validate_sid(mod_data, key);
 }
-#[no_mangle]
 pub unsafe extern "C" fn ps_update_timestamp_user(
     mut mod_data: *mut *mut ::core::ffi::c_void,
     mut key: *mut zend_string,

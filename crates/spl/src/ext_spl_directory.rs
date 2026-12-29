@@ -2202,14 +2202,12 @@ unsafe fn spl_filesystem_object_construct(
     }
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     spl_filesystem_object_construct(execute_data, return_value, 0 as zend_long);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2239,7 +2237,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_rewind(
     _php_stream_seek((*intern).u.dir.dirp, 0 as zend_off_t, SEEK_SET);
     spl_filesystem_dir_read(intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2269,7 +2266,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_key(
     (*__z).value.lval = (*intern).u.dir.index as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2304,7 +2300,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_current(
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2352,7 +2347,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_next(
         (*intern).file_name = ::core::ptr::null_mut::<zend_string>();
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2419,7 +2413,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_seek(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2454,7 +2447,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_valid(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2494,7 +2486,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPath(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getFilename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2582,7 +2573,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getFilename(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2664,7 +2654,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getExtension(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_getExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2727,7 +2716,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_getExtension(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getBasename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2781,7 +2769,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getBasename(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_getBasename(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2864,7 +2851,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathname(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilesystemIterator_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2910,7 +2896,6 @@ pub unsafe extern "C" fn zim_FilesystemIterator_key(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilesystemIterator_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2967,7 +2952,6 @@ pub unsafe extern "C" fn zim_FilesystemIterator_current(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_DirectoryIterator_isDot(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3003,7 +2987,6 @@ pub unsafe extern "C" fn zim_DirectoryIterator_isDot(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3022,7 +3005,6 @@ pub unsafe extern "C" fn zim_SplFileInfo___construct(
     intern = spl_filesystem_from_obj(&mut *((*execute_data).This.value.obj as *mut zend_object));
     spl_filesystem_info_set_filename(intern, path);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getPerms(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3058,7 +3040,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPerms(
     php_stat((*intern).file_name, 0 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getInode(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3094,7 +3075,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getInode(
     php_stat((*intern).file_name, 1 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getSize(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3130,7 +3110,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getSize(
     php_stat((*intern).file_name, 2 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getOwner(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3166,7 +3145,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getOwner(
     php_stat((*intern).file_name, 3 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getGroup(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3202,7 +3180,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getGroup(
     php_stat((*intern).file_name, 4 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getATime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3238,7 +3215,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getATime(
     php_stat((*intern).file_name, 5 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getMTime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3274,7 +3250,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getMTime(
     php_stat((*intern).file_name, 6 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getCTime(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3310,7 +3285,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getCTime(
     php_stat((*intern).file_name, 7 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getType(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3346,7 +3320,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getType(
     php_stat((*intern).file_name, 8 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_isWritable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3382,7 +3355,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_isWritable(
     php_stat((*intern).file_name, 9 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_isReadable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3418,7 +3390,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_isReadable(
     php_stat((*intern).file_name, 10 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_isExecutable(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3454,7 +3425,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_isExecutable(
     php_stat((*intern).file_name, 11 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_isFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3490,7 +3460,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_isFile(
     php_stat((*intern).file_name, 12 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_isDir(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3526,7 +3495,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_isDir(
     php_stat((*intern).file_name, 13 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_isLink(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3562,7 +3530,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_isLink(
     php_stat((*intern).file_name, 14 as ::core::ffi::c_int, return_value);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getLinkTarget(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3651,7 +3618,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getLinkTarget(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getRealPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3707,7 +3673,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getRealPath(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_openFile(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3722,7 +3687,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_openFile(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_setFileClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3741,7 +3705,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_setFileClass(
     }
     (*intern).file_class = ce;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_setInfoClass(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3760,7 +3723,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_setInfoClass(
     }
     (*intern).info_class = ce;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getFileInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3785,7 +3747,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getFileInfo(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo_getPathInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3830,7 +3791,6 @@ pub unsafe extern "C" fn zim_SplFileInfo_getPathInfo(
         zend_string_release(dpath as *mut zend_string);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo___debugInfo(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3854,7 +3814,6 @@ pub unsafe extern "C" fn zim_SplFileInfo___debugInfo(
     (*__z).value.arr = __arr as *mut zend_array;
     (*__z).u1.type_info = IS_ARRAY_EX as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileInfo__bad_state_ex(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3877,7 +3836,6 @@ pub unsafe extern "C" fn zim_SplFileInfo__bad_state_ex(
             as *const ::core::ffi::c_char,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilesystemIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3888,7 +3846,6 @@ pub unsafe extern "C" fn zim_FilesystemIterator___construct(
         (DIT_CTOR_FLAGS | SPL_FILE_DIR_SKIPDOTS) as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilesystemIterator_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3928,7 +3885,6 @@ pub unsafe extern "C" fn zim_FilesystemIterator_rewind(
         }
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilesystemIterator_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3953,7 +3909,6 @@ pub unsafe extern "C" fn zim_FilesystemIterator_getFlags(
             as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_FilesystemIterator_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3978,7 +3933,6 @@ pub unsafe extern "C" fn zim_FilesystemIterator_setFlags(
         | SPL_FILE_DIR_OTHERS_MASK) as zend_long
         & flags;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4089,7 +4043,6 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_hasChildren(
         }
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4204,7 +4157,6 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getChildren(
         (*subdir).oth = (*intern).oth;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPath(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4242,7 +4194,6 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPath(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPathname(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4294,14 +4245,12 @@ pub unsafe extern "C" fn zim_RecursiveDirectoryIterator_getSubPathname(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_RecursiveDirectoryIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     spl_filesystem_object_construct(execute_data, return_value, DIT_CTOR_FLAGS as zend_long);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_GlobIterator___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4312,7 +4261,6 @@ pub unsafe extern "C" fn zim_GlobIterator___construct(
         (DIT_CTOR_FLAGS | DIT_CTOR_GLOB) as zend_long,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_GlobIterator_count(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -4946,7 +4894,6 @@ unsafe fn spl_filesystem_file_rewind(
         spl_filesystem_file_read_line(this_ptr, intern, true_0 != 0);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5021,7 +4968,6 @@ pub unsafe extern "C" fn zim_SplFileObject___construct(
         false,
     ) as *mut zend_string;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplTempFileObject___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5088,7 +5034,6 @@ pub unsafe extern "C" fn zim_SplTempFileObject___construct(
     zend_string_release(file_name as *mut zend_string);
     zend_restore_error_handling(&raw mut error_handling);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_rewind(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5109,7 +5054,6 @@ pub unsafe extern "C" fn zim_SplFileObject_rewind(
     }
     spl_filesystem_file_rewind(&raw mut (*execute_data).This, intern);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_eof(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5142,7 +5086,6 @@ pub unsafe extern "C" fn zim_SplFileObject_eof(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_valid(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5229,7 +5172,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fgets(
         (*__z).u1.type_info = IS_STRING_EX as uint32_t;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_current(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5295,7 +5237,6 @@ pub unsafe extern "C" fn zim_SplFileObject_current(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_key(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5318,7 +5259,6 @@ pub unsafe extern "C" fn zim_SplFileObject_key(
     (*__z).value.lval = (*intern).u.file.current_line_num;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_next(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5355,7 +5295,6 @@ pub unsafe extern "C" fn zim_SplFileObject_next(
     }
     (*intern).u.file.current_line_num += 1;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_setFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5372,7 +5311,6 @@ pub unsafe extern "C" fn zim_SplFileObject_setFlags(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_getFlags(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5395,7 +5333,6 @@ pub unsafe extern "C" fn zim_SplFileObject_getFlags(
     (*__z).value.lval = (*intern).flags & 0xf as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_setMaxLineLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5421,7 +5358,6 @@ pub unsafe extern "C" fn zim_SplFileObject_setMaxLineLen(
     }
     (*intern).u.file.max_line_len = max_len as size_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_getMaxLineLen(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5444,7 +5380,6 @@ pub unsafe extern "C" fn zim_SplFileObject_getMaxLineLen(
     (*__z).value.lval = (*intern).u.file.max_line_len as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_hasChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5463,7 +5398,6 @@ pub unsafe extern "C" fn zim_SplFileObject_hasChildren(
     }
     (*return_value).u1.type_info = IS_FALSE as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_getChildren(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5504,7 +5438,6 @@ unsafe fn spl_csv_enclosure_param_handling(
         return php_csv_handle_escape_argument(escape_str, arg_num);
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5577,7 +5510,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetcsv(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5657,7 +5589,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fputcsv(
     (*__z).value.lval = ret;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5716,7 +5647,6 @@ pub unsafe extern "C" fn zim_SplFileObject_setCsvControl(
     (*intern).u.file.enclosure = enclosure;
     (*intern).u.file.escape = escape_char;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_getCsvControl(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5765,7 +5695,6 @@ pub unsafe extern "C" fn zim_SplFileObject_getCsvControl(
     add_next_index_string(return_value, &raw mut enclosure as *mut ::core::ffi::c_char);
     add_next_index_string(return_value, &raw mut escape as *mut ::core::ffi::c_char);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_flock(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5799,7 +5728,6 @@ pub unsafe extern "C" fn zim_SplFileObject_flock(
         return_value,
     );
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fflush(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5832,7 +5760,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fflush(
             IS_FALSE
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_ftell(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5870,7 +5797,6 @@ pub unsafe extern "C" fn zim_SplFileObject_ftell(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fseek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5905,7 +5831,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fseek(
     ) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fgetc(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5950,7 +5875,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fgetc(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fpassthru(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -5980,7 +5904,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fpassthru(
     (*__z).value.lval = _php_stream_passthru((*intern).u.file.stream) as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fscanf(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6026,7 +5949,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fscanf(
         return;
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fwrite(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6171,7 +6093,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fwrite(
     (*__z_2).value.lval = written as zend_long;
     (*__z_2).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fread(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6218,7 +6139,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fread(
             IS_STRING_EX
         }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_fstat(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6246,7 +6166,6 @@ pub unsafe extern "C" fn zim_SplFileObject_fstat(
     }
     php_fstat((*intern).u.file.stream, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_ftruncate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6305,7 +6224,6 @@ pub unsafe extern "C" fn zim_SplFileObject_ftruncate(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject_seek(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -6359,7 +6277,6 @@ pub unsafe extern "C" fn zim_SplFileObject_seek(
         spl_filesystem_file_free_line(intern);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_SplFileObject___toString(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

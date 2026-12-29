@@ -1095,14 +1095,12 @@ pub static mut pdo_sqlite_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Sqlite_createFunction(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pdo_sqlite_create_function_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Sqlite_loadExtension(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1388,7 +1386,6 @@ static mut php_stream_pdosqlite3_ops: php_stream_ops = {
         set_option: None,
     }
 };
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Sqlite_openBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1557,7 +1554,6 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_openBlob(
         return;
     };
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Sqlite_setAuthorizer(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1752,14 +1748,12 @@ unsafe extern "C" fn php_sqlite_collation_callback(
     }
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Sqlite_createAggregate(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {
     pdo_sqlite_create_aggregate_internal(execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zim_Pdo_Sqlite_createCollation(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1847,7 +1841,6 @@ pub unsafe extern "C" fn zm_startup_pdo_sqlite(
     }
     return php_pdo_register_driver_specific_ce(&raw const pdo_sqlite_driver, pdosqlite_ce);
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_shutdown_pdo_sqlite(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
@@ -1855,7 +1848,6 @@ pub unsafe extern "C" fn zm_shutdown_pdo_sqlite(
     php_pdo_unregister_driver(&raw const pdo_sqlite_driver);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zm_info_pdo_sqlite(mut zend_module: *mut zend_module_entry) {
     php_info_print_table_start();
     php_info_print_table_row(

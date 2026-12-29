@@ -618,7 +618,6 @@ pub unsafe extern "C" fn phpdbg_do_list_lines(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_list_func(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -668,7 +667,6 @@ pub unsafe extern "C" fn phpdbg_do_list_method(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_do_list_class(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -896,7 +894,6 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
     phpdbg_globals.sigsegv_bailout = __orig_bailout;
     _efree(func_name as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_compile_file(
     mut file: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
@@ -1266,7 +1263,6 @@ pub unsafe extern "C" fn phpdbg_compile_file(
     );
     return ret;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_init_compile_file(
     mut file: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
@@ -1316,7 +1312,6 @@ pub unsafe extern "C" fn phpdbg_init_compile_file(
     }
     return op_array;
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_compile_string(
     mut source_string: *mut zend_string,
     mut filename: *const ::core::ffi::c_char,

@@ -4871,7 +4871,6 @@ pub unsafe extern "C" fn phpdbg_hit_breakpoint(
         phpdbg_print_breakpoint(brake);
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn phpdbg_print_breakpoint(mut brake: *mut phpdbg_breakbase_t) {
     let mut current_block: u64;
     if php_zend_type_core::ptr_is_absent(brake.is_null()) {
