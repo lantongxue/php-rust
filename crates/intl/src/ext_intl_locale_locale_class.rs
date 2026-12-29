@@ -18,6 +18,28 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
 extern "C" {
+    fn zif_locale_set_default(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_minimize_subtags(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_lookup(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_is_right_to_left(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_script(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_region(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_primary_language(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_keywords(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_display_variant(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_display_script(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_display_region(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_display_name(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_display_language(execute_data: *mut zend_execute_data, return_value: *mut zval);
+
+    fn zif_locale_get_default(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_get_all_variants(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_filter_matches(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_compose(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_canonicalize(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_add_likely_subtags(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_accept_from_http(execute_data: *mut zend_execute_data, return_value: *mut zval);
     static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
@@ -33,28 +55,6 @@ extern "C" {
         type_0: zend_type,
     );
     static std_object_handlers: ::core::ffi::c_void;
-
-    fn zif_locale_get_default(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_set_default(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_primary_language(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_script(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_region(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_keywords(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_script(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_region(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_name(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_language(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_display_variant(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_compose(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_all_variants(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_filter_matches(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_lookup(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_canonicalize(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_accept_from_http(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_is_right_to_left(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_add_likely_subtags(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_minimize_subtags(execute_data: *mut zend_execute_data, return_value: *mut zval);
 }
 
 const MAY_BE_NULL: u32 = 1 << 1;
@@ -458,7 +458,6 @@ unsafe fn register_class_locale() -> *mut zend_class_entry {
 }
 
 /// locale_register_Locale_class()
-#[no_mangle]
 pub unsafe extern "C" fn locale_register_Locale_class() {
     Locale_ce_ptr = register_class_locale();
     (*Locale_ce_ptr).create_object = None;

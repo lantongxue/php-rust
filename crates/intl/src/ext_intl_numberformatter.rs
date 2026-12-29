@@ -8,6 +8,8 @@
 // compiled/linked as-is. NumberFormatter_object layout is the
 // stage-3 intl_object_layout (err@0, unum@16, zo@24, 80 bytes).
 
+use crate::ext_intl_intl_convert::intl_convert_utf8_offset_to_utf16;
+use crate::ext_intl_intl_convert::intl_convert_utf16_offset_to_utf8;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 use crate::ext_intl_stage4_common::*;
@@ -174,13 +176,6 @@ extern "C" {
         status: *mut UErrorCode,
     ) -> *const ::core::ffi::c_char;
     fn setlocale(category: i32, locale: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn intl_convert_utf8_offset_to_utf16(
-        src: *const ::core::ffi::c_char,
-        src_len: usize,
-        offset: *mut i32,
-        status: *mut UErrorCode,
-    ) -> bool;
-    fn intl_convert_utf16_offset_to_utf8(src: *const u16, src_len: i32, offset: i32) -> i32;
 }
 
 pub static mut NumberFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
@@ -335,8 +330,8 @@ unsafe fn numfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
     }
     SUCCESS
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -362,8 +357,8 @@ pub unsafe extern "C" fn zim_NumberFormatter___construct(
     *globals.add(56) = old_use_exception;
     *(globals.add(48) as *mut i64) = old_error_level;
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -383,8 +378,8 @@ pub unsafe extern "C" fn zif_numfmt_get_error_code(
     let nfo = fetch_intl_object(object);
     retval_long(&mut *(return_value), err_code(nfo) as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -407,8 +402,8 @@ pub unsafe extern "C" fn zif_numfmt_get_error_message(
 }
 
 // ---- formatter_format.c ----
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -518,8 +513,8 @@ pub unsafe extern "C" fn zif_numfmt_format(
     }
     retval_utf8(nfo, formatted, formatted_len, formatted != format_buf.as_mut_ptr(), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_format_currency(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -577,8 +572,8 @@ pub unsafe extern "C" fn zif_numfmt_format_currency(
 }
 
 // ---- formatter_parse.c ----
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -677,8 +672,8 @@ pub unsafe extern "C" fn zif_numfmt_parse(
         check_status(nfo, b"Number parsing failed\0", return_value);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_parse_currency(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -755,8 +750,8 @@ pub unsafe extern "C" fn zif_numfmt_parse_currency(
 fn is_int_attribute(attribute: i64) -> bool {
     matches!(attribute, 0..=11 | 13..=19)
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_get_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -790,8 +785,8 @@ pub unsafe extern "C" fn zif_numfmt_get_attribute(
     }
     check_status(nfo, b"Error getting attribute value\0", return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_set_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -850,8 +845,8 @@ unsafe fn get_utf16_value<F: FnMut(*mut u16, i32, *mut UErrorCode) -> i32>(
     }
     retval_utf8(nfo, value, length, value != value_buf.as_mut_ptr(), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_get_text_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -868,8 +863,8 @@ pub unsafe extern "C" fn zif_numfmt_get_text_attribute(
     }
     get_utf16_value(nfo, 64, |buf, size, status| unum_getTextAttribute(unum_of(&mut *(nfo)), attribute as i32, buf, size, status), b"Error getting attribute value\0", return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_set_text_attribute(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -901,8 +896,8 @@ pub unsafe extern "C" fn zif_numfmt_set_text_attribute(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_get_symbol(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -924,8 +919,8 @@ pub unsafe extern "C" fn zif_numfmt_get_symbol(
     }
     get_utf16_value(nfo, 4, |buf, size, status| unum_getSymbol(unum_of(&mut *(nfo)), symbol as i32, buf, size, status), b"Error getting symbol value\0", return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_set_symbol(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -962,8 +957,8 @@ pub unsafe extern "C" fn zif_numfmt_set_symbol(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -979,8 +974,8 @@ pub unsafe extern "C" fn zif_numfmt_get_pattern(
     }
     get_utf16_value(nfo, 64, |buf, size, status| unum_toPattern(unum_of(&mut *(nfo)), false, buf, size, status), b"Error getting formatter pattern\0", return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1017,8 +1012,8 @@ pub unsafe extern "C" fn zif_numfmt_set_pattern(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_numfmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1064,7 +1059,6 @@ static mut CLASS_NUMBERFORMATTER_METHODS: [zend_function_entry; 18] = [
 ];
 
 /// formatter_register_class()
-#[no_mangle]
 pub unsafe extern "C" fn formatter_register_class() {
     let ce = register_internal_class(
         b"NumberFormatter\0",

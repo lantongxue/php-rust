@@ -935,7 +935,6 @@ char_method!(zim_IntlChar_totitle, u_totitle);
 char_method!(zim_IntlChar_getBidiPairedBracket, u_getBidiPairedBracket);
 
 /// php_uchar_minit: register_class_IntlChar()
-#[no_mangle]
 pub unsafe extern "C" fn php_uchar_minit(
     _type: ::core::ffi::c_int,
     _module_number: ::core::ffi::c_int,

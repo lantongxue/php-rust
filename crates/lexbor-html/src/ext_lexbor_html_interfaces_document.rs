@@ -6,20 +6,45 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_interfaces_title_element::lxb_html_title_element_text;
+use crate::ext_lexbor_html_interfaces_title_element::lxb_html_title_element_strict_text;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 extern "C" {
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
+    fn lxb_html_parser_unref(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;
+    fn lxb_html_parser_init(parser: *mut lxb_html_parser_t) -> lxb_status_t;
+    fn lxb_html_parser_destroy(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;
+    fn lxb_html_parser_create() -> *mut lxb_html_parser_t;
+    fn lxb_html_parser_clean(parser: *mut lxb_html_parser_t);
+    fn lxb_html_parse_fragment_chunk_process(
+        parser: *mut lxb_html_parser_t,
+        html: *const lxb_char_t,
         size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
+    ) -> lxb_status_t;
+    fn lxb_html_parse_fragment_chunk_end(
+        parser: *mut lxb_html_parser_t,
+    ) -> *mut lxb_dom_node_t;
+    fn lxb_html_parse_fragment_chunk_begin(
+        parser: *mut lxb_html_parser_t,
+        document: *mut lxb_html_document_t,
+        tag_id: lxb_tag_id_t,
+        ns: lxb_ns_id_t,
+    ) -> lxb_status_t;
+    fn lxb_html_parse_chunk_process(
+        parser: *mut lxb_html_parser_t,
+        html: *const lxb_char_t,
+        size: size_t,
+    ) -> lxb_status_t;
+    fn lxb_html_parse_chunk_prepare(
+        parser: *mut lxb_html_parser_t,
+        document: *mut lxb_html_document_t,
+    ) -> lxb_status_t;
+    fn lxb_html_parse_chunk_end(parser: *mut lxb_html_parser_t) -> lxb_status_t;
+    fn lxb_html_interface_destroy(
+        intrfc: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
     fn lxb_html_interface_create(
         document: *mut lxb_html_document_t,
@@ -30,8 +55,14 @@ extern "C" {
         document: *mut lxb_dom_document_t,
         intrfc: *const ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_interface_destroy(
-        intrfc: *mut ::core::ffi::c_void,
+    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_calloc(
+        mraw: *mut lexbor_mraw_t,
+        size: size_t,
+    ) -> *mut ::core::ffi::c_void;
+    fn lexbor_mraw_free(
+        mraw: *mut lexbor_mraw_t,
+        data: *mut ::core::ffi::c_void,
     ) -> *mut ::core::ffi::c_void;
     fn lxb_dom_node_insert_child(to: *mut lxb_dom_node_t, node: *mut lxb_dom_node_t);
     fn lxb_dom_node_simple_walk(
@@ -71,43 +102,6 @@ extern "C" {
         node: *mut lxb_dom_node_t,
         deep: bool,
     ) -> *mut lxb_dom_node_t;
-    fn lxb_html_title_element_text(
-        title: *mut lxb_html_title_element_t,
-        len: *mut size_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_title_element_strict_text(
-        title: *mut lxb_html_title_element_t,
-        len: *mut size_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_parser_create() -> *mut lxb_html_parser_t;
-    fn lxb_html_parser_init(parser: *mut lxb_html_parser_t) -> lxb_status_t;
-    fn lxb_html_parser_clean(parser: *mut lxb_html_parser_t);
-    fn lxb_html_parser_destroy(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;
-    fn lxb_html_parser_unref(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;
-    fn lxb_html_parse_chunk_process(
-        parser: *mut lxb_html_parser_t,
-        html: *const lxb_char_t,
-        size: size_t,
-    ) -> lxb_status_t;
-    fn lxb_html_parse_chunk_end(parser: *mut lxb_html_parser_t) -> lxb_status_t;
-    fn lxb_html_parse_fragment_chunk_begin(
-        parser: *mut lxb_html_parser_t,
-        document: *mut lxb_html_document_t,
-        tag_id: lxb_tag_id_t,
-        ns: lxb_ns_id_t,
-    ) -> lxb_status_t;
-    fn lxb_html_parse_fragment_chunk_process(
-        parser: *mut lxb_html_parser_t,
-        html: *const lxb_char_t,
-        size: size_t,
-    ) -> lxb_status_t;
-    fn lxb_html_parse_fragment_chunk_end(
-        parser: *mut lxb_html_parser_t,
-    ) -> *mut lxb_dom_node_t;
-    fn lxb_html_parse_chunk_prepare(
-        parser: *mut lxb_html_parser_t,
-        document: *mut lxb_html_document_t,
-    ) -> lxb_status_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

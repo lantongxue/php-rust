@@ -14,6 +14,7 @@ pub const ZEND_ACC_NO_DYNAMIC_PROPERTIES: u32 = 1 << 13;
 
 extern "C" {
     pub fn intl_errors_reset(err: *mut intl_error_layout);
+    pub fn canonicalize_locale_string(locale: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     pub fn zval_get_long_func(op: *mut zval, is_strict: bool) -> i64;
     pub fn zval_try_get_long(op: *mut zval, failed: *mut bool) -> i64;
     pub fn zval_get_double_func(op: *mut zval) -> f64;
@@ -30,7 +31,6 @@ extern "C" {
     ) -> *mut zval;
     #[link_name = "uloc_getISO3Language_74"]
     pub fn uloc_getISO3Language(locale: *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
-    pub fn canonicalize_locale_string(locale: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
 }
 
 /// INTL_METHOD_CHECK_STATUS: true = failed (RETURN_FALSE set).

@@ -35,6 +35,24 @@ const IS_OBJECT: u32 = 8;
 const FAILURE: ::core::ffi::c_int = -1;
 
 extern "C" {
+    fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
+    fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
+    fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
+    // ext_intl_intl_error.rs (c2rust of intl_error.c)
+    fn intl_error_reset(err: *mut intl_error);
+    // ext_intl_intl_convert.rs (c2rust of intl_convert.c)
+    fn intl_convert_utf8_to_utf16(
+        target: *mut *mut u16,
+        target_len: *mut i32,
+        src: *const ::core::ffi::c_char,
+        src_len: usize,
+        status: *mut UErrorCode,
+    );
+    fn intl_convert_utf16_to_utf8(
+        src: *const u16,
+        src_len: i32,
+        status: *mut UErrorCode,
+    ) -> *mut zend_string;
     fn zend_parse_method_parameters(
         num_args: u32,
         this_ptr: *mut zval,
@@ -57,24 +75,6 @@ extern "C" {
         size: usize,
         offset: usize,
     ) -> *mut ::core::ffi::c_void;
-    // ext_intl_intl_convert.rs (c2rust of intl_convert.c)
-    fn intl_convert_utf8_to_utf16(
-        target: *mut *mut u16,
-        target_len: *mut i32,
-        src: *const ::core::ffi::c_char,
-        src_len: usize,
-        status: *mut UErrorCode,
-    );
-    fn intl_convert_utf16_to_utf8(
-        src: *const u16,
-        src_len: i32,
-        status: *mut UErrorCode,
-    ) -> *mut zend_string;
-    // ext_intl_intl_error.rs (c2rust of intl_error.c)
-    fn intl_error_reset(err: *mut intl_error);
-    fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
-    fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
-    fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
     // ICU C API (libicuuc, versioned symbols)
     #[link_name = "unorm2_getNFCInstance_74"]
     fn unorm2_getNFCInstance(err: *mut UErrorCode) -> *const UNormalizer2;

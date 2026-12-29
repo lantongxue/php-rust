@@ -10,12 +10,678 @@
 // round 521 stage 4 adds NumberFormatter + MessageFormatter +
 // IntlListFormatter (87 functions, 8/22 classes); absent
 // 14 classes / 100 functions listed in NOTES R521.
+use crate::ext_intl_collator_collator_class::collator_register_Collator_symbols;
+use crate::ext_intl_common_common_enum::intl_register_common_symbols;
+use crate::ext_intl_common_common_error::zif_intl_get_error_code;
+use crate::ext_intl_common_common_error::zif_intl_get_error_message;
+use crate::ext_intl_common_common_error::zif_intl_is_failure;
+use crate::ext_intl_common_common_error::zif_intl_error_name;
+use crate::ext_intl_grapheme_grapheme_util::grapheme_close_global_iterator;
+use crate::ext_intl_listformatter::listformatter_register_class;
+use crate::ext_intl_locale_locale_class::locale_register_Locale_class;
+use crate::ext_intl_messageformatter::msgformat_register_class;
+use crate::ext_intl_normalizer_normalizer_class::normalizer_register_Normalizer_class;
+use crate::ext_intl_numberformatter::formatter_register_class;
+use crate::ext_intl_stage5_calendar::calendar_register_IntlCalendar_class;
+use crate::ext_intl_stage5_dateformatter::dateformat_register_IntlDateFormatter_class;
+use crate::ext_intl_stage5_handlers::timezone_register_IntlTimeZone_class;
+use crate::ext_intl_stage5_handlers::intl_register_intliterator_class;
+use crate::ext_intl_stage6_breakiterator::breakiterator_register_BreakIterator_class;
+use crate::ext_intl_stage6_breakiterator::breakiterator_register_IntlPartsIterator_class;
+use crate::ext_intl_stage6_converter::php_converter_minit;
+use crate::ext_intl_stage6_handlers::zif_resourcebundle_create;
+use crate::ext_intl_stage6_handlers::zif_resourcebundle_get;
+use crate::ext_intl_stage6_handlers::zif_resourcebundle_count;
+use crate::ext_intl_stage6_handlers::zif_resourcebundle_get_error_code;
+use crate::ext_intl_stage6_handlers::resourcebundle_register_class;
+use crate::ext_intl_stage6_handlers::dateformat_register_IntlDatePatternGenerator_class;
+use crate::ext_intl_stage6_handlers::spoofchecker_register_Spoofchecker_class;
+use crate::ext_intl_stage6_uchar::php_uchar_minit;
+use crate::ext_intl_transliterator::transliterator_register_Transliterator_class;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
+    fn zif_transliterator_transliterate(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_transliterator_list_ids(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_transliterator_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_transliterator_get_error_code(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_transliterator_create_inverse(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_transliterator_create_from_rules(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_transliterator_create(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_resourcebundle_locales(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_resourcebundle_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_set_text_attribute(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_set_symbol(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_set_pattern(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_set_attribute(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_parse_currency(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_numfmt_get_text_attribute(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_get_symbol(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_get_pattern(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_get_locale(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_get_error_code(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_get_attribute(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_format_currency(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_numfmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_numfmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_normalizer_normalize(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_normalizer_is_normalized(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_normalizer_get_raw_decomposition(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_set_pattern(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_parse_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_msgfmt_get_pattern(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_get_locale(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_get_error_code(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_format_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_msgfmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_msgfmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_set_default(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_minimize_subtags(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_lookup(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_is_right_to_left(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_script(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_region(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_primary_language(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_keywords(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_display_variant(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_display_script(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_display_region(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_display_name(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_display_language(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_default(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_get_all_variants(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_filter_matches(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_compose(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_locale_canonicalize(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_add_likely_subtags(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_locale_accept_from_http(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_use_daylight_time(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_to_date_time_zone(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_has_same_rules(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_windows_id(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_unknown(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_tz_data_version(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_region(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_raw_offset(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_offset(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_id_for_windows_id(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_id(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intltz_get_iana_id(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_gmt(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intltz_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_error_code(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_equivalent_id(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_dst_savings(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_display_name(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_get_canonical_id(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_from_date_time_zone(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_create_time_zone_id_enumeration(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_create_time_zone(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_create_enumeration(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_create_default(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intltz_count_equivalent_ids(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlgregcal_set_gregorian_change(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlgregcal_is_leap_year(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlgregcal_get_gregorian_change(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlgregcal_create_instance(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_to_date_time(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set_time_zone(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set_time(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set_skipped_wall_time_option(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set_repeated_wall_time_option(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set_minimal_days_in_first_week(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set_lenient(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set_first_day_of_week(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_roll(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_is_weekend(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_is_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_is_lenient(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_is_equivalent_to(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_in_daylight_time(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_weekend_transition(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_type(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_time_zone(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_time(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_skipped_wall_time_option(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_repeated_wall_time_option(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_now(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_minimum(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_minimal_days_in_first_week(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_maximum(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_locale(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_least_maximum(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_keyword_values_for_locale(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_greatest_minimum(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_first_day_of_week(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_error_code(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_day_of_week_type(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_available_locales(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_actual_minimum(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get_actual_maximum(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_get(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_from_date_time(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_field_difference(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_equals(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_create_instance(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_intlcal_clear(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_before(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_after(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_intlcal_add(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_idn_to_utf8(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_idn_to_ascii(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_grapheme_substr(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_strstr(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_strrpos(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_strripos(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_strpos(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_strlen(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_stristr(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_stripos(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_str_split(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_levenshtein(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_grapheme_extract(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_set_timezone(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_set_pattern(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_set_lenient(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_set_calendar(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_datefmt_localtime(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_is_lenient(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_timezone_id(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_timezone(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_timetype(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_pattern(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_locale(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_error_code(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_datetype(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_calendar_object(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_get_calendar(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_format_object(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_datefmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_datefmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_collator_sort_with_sort_keys(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_sort(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn zif_collator_set_strength(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_set_attribute(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_get_strength(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_get_sort_key(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_get_locale(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_get_error_message(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_get_error_code(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_get_attribute(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_create(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_compare(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_collator_asort(execute_data: *mut zend_execute_data, return_value: *mut zval);
+    fn intl_error_reset(err: *mut intl_error);
+    fn intl_error_init(err: *mut intl_error);
+    static mut IntlException_ce_ptr: *mut zend_class_entry;
     fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -139,37 +805,8 @@ extern "C" {
         nameCapacity: int32_t,
         err: *mut UErrorCode,
     ) -> int32_t;
-    fn intl_error_init(err: *mut intl_error);
-    fn intl_error_reset(err: *mut intl_error);
     static mut zend_ce_exception: *mut zend_class_entry;
-    static mut IntlException_ce_ptr: *mut zend_class_entry;
-    fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int);
-    fn php_converter_minit(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn formatter_register_class();
-    fn grapheme_close_global_iterator();
-    fn msgformat_register_class();
-    fn normalizer_register_Normalizer_class();
-    fn locale_register_Locale_class();
-    fn listformatter_register_class();
     fn ucal_getTZDataVersion_74(status: *mut UErrorCode) -> *const ::core::ffi::c_char;
-    fn dateformat_register_IntlDateFormatter_class();
-    fn dateformat_register_IntlDatePatternGenerator_class();
-    fn resourcebundle_register_class();
-    fn transliterator_register_Transliterator_class();
-    fn timezone_register_IntlTimeZone_class();
-    fn calendar_register_IntlCalendar_class();
-    fn breakiterator_register_BreakIterator_class();
-    fn breakiterator_register_IntlPartsIterator_class();
-    fn php_uchar_minit(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn spoofchecker_register_Spoofchecker_class();
-    fn intl_register_common_symbols(module_number: ::core::ffi::c_int);
-    fn intl_register_intliterator_class();
     fn u_cleanup_74();
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
@@ -182,673 +819,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    fn zif_intlcal_create_instance(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_keyword_values_for_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_now(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_available_locales(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_get_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_add(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_set_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_after(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_before(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_roll(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_clear(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_field_difference(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_actual_maximum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_actual_minimum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_day_of_week_type(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_first_day_of_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_least_maximum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_greatest_minimum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_maximum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_minimal_days_in_first_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_minimal_days_in_first_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_minimum(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_type(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_weekend_transition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_in_daylight_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_is_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_is_set(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_is_equivalent_to(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_is_weekend(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_first_day_of_week(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_repeated_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_equals(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intlcal_get_skipped_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_repeated_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_set_skipped_wall_time_option(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_from_date_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_to_date_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlcal_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_create_instance(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_set_gregorian_change(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_get_gregorian_change(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intlgregcal_is_leap_year(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_create(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_compare(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_set_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_strength(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_set_strength(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_sort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_collator_sort_with_sort_keys(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_asort(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_collator_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_collator_get_sort_key(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intl_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intl_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intl_is_failure(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intl_error_name(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_datefmt_get_datetype(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_timetype(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_calendar(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_calendar(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_timezone_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_calendar_object(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_timezone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_timezone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_set_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_is_lenient(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_datefmt_format_object(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_datefmt_localtime(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_datefmt_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_numfmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_numfmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_numfmt_format_currency(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_parse_currency(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_text_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_text_attribute(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_symbol(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_symbol(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_set_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_numfmt_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strlen(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strpos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_stripos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strrpos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strripos(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_substr(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_strstr(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_stristr(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_str_split(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_levenshtein(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_grapheme_extract(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_idn_to_ascii(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_idn_to_utf8(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_set_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_primary_language(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_script(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_region(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_keywords(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_script(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_region(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_name(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_language(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_get_display_variant(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_compose(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_get_all_variants(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_filter_matches(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_canonicalize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_lookup(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_locale_accept_from_http(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_is_right_to_left(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_add_likely_subtags(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_locale_minimize_subtags(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_create(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_msgfmt_format(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_msgfmt_format_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_parse(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_msgfmt_parse_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_set_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_get_pattern(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_get_locale(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_msgfmt_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_normalize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_is_normalized(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_get_raw_decomposition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_create(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_get(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_count(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_locales(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_resourcebundle_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_count_equivalent_ids(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_default(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_enumeration(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_create_time_zone_id_enumeration(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_from_date_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_canonical_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_display_name(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_dst_savings(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_equivalent_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_gmt(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intltz_get_id(execute_data: *mut zend_execute_data, return_value: *mut zval);
-    fn zif_intltz_get_offset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_raw_offset(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_region(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_tz_data_version(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_unknown(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_windows_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_id_for_windows_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_has_same_rules(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_to_date_time_zone(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_use_daylight_time(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_intltz_get_iana_id(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_create(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_create_from_rules(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_list_ids(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_create_inverse(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_transliterate(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_get_error_code(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_transliterator_get_error_message(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

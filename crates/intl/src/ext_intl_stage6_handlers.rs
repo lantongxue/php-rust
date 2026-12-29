@@ -20,13 +20,13 @@ use crate::ext_intl_stage5_handlers::{zend_object_iterator_funcs_layout, zend_ob
 use crate::ext_intl_stage6_consts::SPOOF_CONSTS;
 
 extern "C" {
+    static mut IntlException_ce_ptr: *mut zend_class_entry;
     fn zend_throw_exception_ex(
         ce: *mut zend_class_entry,
         code: i64,
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut ::core::ffi::c_void;
-    static mut IntlException_ce_ptr: *mut zend_class_entry;
 }
 
 // ================= ResourceBundle =================
@@ -269,7 +269,6 @@ pub unsafe extern "C" fn zim_ResourceBundle___construct(
     ctor_exceptions_restore(old);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_resourcebundle_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -438,7 +437,6 @@ unsafe extern "C" fn rb_count_elements(
     SUCCESS
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_resourcebundle_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -536,7 +534,6 @@ unsafe fn rb_method_fetch(
     rb
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_resourcebundle_count(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -547,8 +544,8 @@ pub unsafe extern "C" fn zif_resourcebundle_count(
     }
     retval_long(&mut *(return_value), ures_getSize((*rb).me) as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_resourcebundle_locales(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -609,7 +606,6 @@ pub unsafe extern "C" fn zif_resourcebundle_locales(
     uenum_close(icuenum);
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_resourcebundle_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -620,8 +616,8 @@ pub unsafe extern "C" fn zif_resourcebundle_get_error_code(
     }
     retval_long(&mut *(return_value), (*rb).err.code as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_resourcebundle_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -790,7 +786,6 @@ unsafe extern "C" fn rb_get_iterator(
 }
 
 /// resourcebundle_register_class
-#[no_mangle]
 pub unsafe extern "C" fn resourcebundle_register_class() {
     let ce = register_internal_class(
         b"ResourceBundle\0",
@@ -1031,7 +1026,6 @@ pub unsafe extern "C" fn zim_IntlDatePatternGenerator_getBestPattern(
 }
 
 /// dateformat_register_IntlDatePatternGenerator_class
-#[no_mangle]
 pub unsafe extern "C" fn dateformat_register_IntlDatePatternGenerator_class() {
     let ce = register_internal_class(
         b"IntlDatePatternGenerator\0",
@@ -1143,7 +1137,6 @@ unsafe extern "C" fn spoof_clone_obj(
 }
 
 /// spoofchecker_register_Spoofchecker_class
-#[no_mangle]
 pub unsafe extern "C" fn spoofchecker_register_Spoofchecker_class() {
     let ce = register_internal_class(
         b"Spoofchecker\0",

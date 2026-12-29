@@ -221,7 +221,6 @@ unsafe extern "C" fn timezone_get_debug_info(
 }
 
 /// timezone_register_IntlTimeZone_class()
-#[no_mangle]
 pub unsafe extern "C" fn timezone_register_IntlTimeZone_class() {
     let ce = register_internal_class(
         b"IntlTimeZone\0",
@@ -291,8 +290,8 @@ unsafe fn parse_string_arg(
 unsafe fn bytes_of(s: *const ::core::ffi::c_char, len: usize) -> Vec<u8> {
     ::core::slice::from_raw_parts(s as *const u8, len).to_vec()
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_create_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -317,8 +316,8 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone(
     let id = tz_create_id(&String::from_utf8_lossy(&bytes));
     timezone_object_construct(id, return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_from_date_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -349,8 +348,8 @@ pub unsafe extern "C" fn zif_intltz_from_date_time_zone(
         None => retval_null(&mut *(return_value)),
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_create_default(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -372,8 +371,8 @@ pub unsafe extern "C" fn zif_intltz_create_default(
     );
     timezone_object_construct(utf16_to_string(&out), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_gmt(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -388,8 +387,8 @@ pub unsafe extern "C" fn zif_intltz_get_gmt(
     }
     timezone_object_construct("GMT".to_string(), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_unknown(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -404,8 +403,8 @@ pub unsafe extern "C" fn zif_intltz_get_unknown(
     }
     timezone_object_construct("Etc/Unknown".to_string(), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_create_enumeration(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -471,8 +470,8 @@ pub unsafe extern "C" fn zif_intltz_create_enumeration(
     };
     intl_iterator_from_strings(ids, return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_count_equivalent_ids(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -497,8 +496,8 @@ pub unsafe extern "C" fn zif_intltz_count_equivalent_ids(
     let n = tz_equivalent_ids(&String::from_utf8_lossy(&bytes)).len();
     retval_long(&mut *(return_value), n as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -561,8 +560,8 @@ pub unsafe extern "C" fn zif_intltz_create_time_zone_id_enumeration(
     }
     intl_iterator_from_strings(enum_to_vec(en), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_canonical_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -606,8 +605,8 @@ pub unsafe extern "C" fn zif_intltz_get_canonical_id(
         try_assign_ref_bool(is_systemid, is_system);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -645,8 +644,8 @@ pub unsafe extern "C" fn zif_intltz_get_region(
         }
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_tz_data_version(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -666,8 +665,8 @@ pub unsafe extern "C" fn zif_intltz_get_tz_data_version(
     }
     retval_stringl(return_value, res, libc_strlen(res));
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_equivalent_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -718,8 +717,8 @@ pub unsafe extern "C" fn zif_intltz_get_equivalent_id(
         result.len(),
     );
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_iana_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -751,9 +750,9 @@ pub unsafe extern "C" fn zif_intltz_get_iana_id(
     let s = utf16_to_string(&out);
     retval_stringl(return_value, s.as_ptr() as *const ::core::ffi::c_char, s.len());
 }
-
-
 #[no_mangle]
+
+
 pub unsafe extern "C" fn zif_intltz_get_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -777,8 +776,8 @@ pub unsafe extern "C" fn zif_intltz_get_id(
     let id = tz_id(to);
     retval_stringl(return_value, id.as_ptr() as *const ::core::ffi::c_char, id.len());
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_use_daylight_time(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -801,8 +800,8 @@ pub unsafe extern "C" fn zif_intltz_use_daylight_time(
     }
     retval_bool(&mut *(return_value), tz_use_daylight(&tz_id(to)));
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_offset(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -840,8 +839,8 @@ pub unsafe extern "C" fn zif_intltz_get_offset(
     try_assign_ref_long(dst_arg, dst as i64);
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_raw_offset(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -864,8 +863,8 @@ pub unsafe extern "C" fn zif_intltz_get_raw_offset(
     }
     retval_long(&mut *(return_value), tz_raw_offset(&tz_id(to)) as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_has_same_rules(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -912,8 +911,8 @@ pub unsafe extern "C" fn zif_intltz_has_same_rules(
     };
     retval_bool(&mut *(return_value), same);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_display_name(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1078,8 +1077,8 @@ pub fn format_gmt_id(offset_ms: i32) -> String {
         )
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_dst_savings(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1102,8 +1101,8 @@ pub unsafe extern "C" fn zif_intltz_get_dst_savings(
     }
     retval_long(&mut *(return_value), tz_dst_savings(&tz_id(to)) as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_to_date_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1128,8 +1127,8 @@ pub unsafe extern "C" fn zif_intltz_to_date_time_zone(
         retval_bool(&mut *(return_value), false);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1149,8 +1148,8 @@ pub unsafe extern "C" fn zif_intltz_get_error_code(
     let to = tz_fetch_no_reset(object);
     retval_long(&mut *(return_value), (*to).err.code as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1171,8 +1170,8 @@ pub unsafe extern "C" fn zif_intltz_get_error_message(
     let message = intl_error_get_message(&raw mut (*to).err);
     retval_str(return_value, message);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_windows_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1216,8 +1215,8 @@ pub unsafe extern "C" fn zif_intltz_get_windows_id(
     let s = utf16_to_string(&out);
     retval_stringl(return_value, s.as_ptr() as *const ::core::ffi::c_char, s.len());
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intltz_get_id_for_windows_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1511,7 +1510,6 @@ unsafe extern "C" fn intliterator_get_iterator(
 
 /// intl_register_common_symbols (IntlIterator part; constants
 /// already registered in stage 1).
-#[no_mangle]
 pub unsafe extern "C" fn intl_register_intliterator_class() {
     // register_class_IntlIterator(zend_ce_iterator)
     let mut ce: zend_class_entry = ::core::mem::zeroed();

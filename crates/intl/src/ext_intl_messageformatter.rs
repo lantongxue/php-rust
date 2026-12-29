@@ -29,6 +29,7 @@
 // orig_format@24, orig_format_len@32, arg_types@40,
 // tz_set@48, zo@56, sizeof 112.
 
+use crate::ext_intl_intl_convert::intl_convert_utf16_offset_to_utf8;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 use crate::ext_intl_stage4_common::*;
@@ -406,8 +407,8 @@ unsafe fn msgfmt_ctor(execute_data: *mut zend_execute_data, return_value: *mut z
     }
     SUCCESS
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -433,8 +434,8 @@ pub unsafe extern "C" fn zim_MessageFormatter___construct(
     *globals.add(56) = old_use_exception;
     *(globals.add(48) as *mut i64) = old_error_level;
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -446,8 +447,8 @@ pub unsafe extern "C" fn zif_msgfmt_get_error_code(
     let mfo = msg_fetch(object);
     retval_long(&mut *(return_value), msg_err_code(&mut *(mfo)) as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -462,8 +463,8 @@ pub unsafe extern "C" fn zif_msgfmt_get_error_message(
 }
 
 // ---- msgformat_attr.cpp ----
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -483,8 +484,8 @@ pub unsafe extern "C" fn zif_msgfmt_get_pattern(
         retval_bool(&mut *(return_value), false);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -546,8 +547,8 @@ pub unsafe extern "C" fn zif_msgfmt_set_pattern(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1523,10 +1524,6 @@ unsafe fn msg_freeze_timezone(mfo: *mut msg_object_layout, pattern: &[u8]) -> bo
             let mut name_c = name.clone();
             name_c.push(0);
             zend_spprintf(&raw mut msg, 0, b"No such time zone: \"%s\"\0".as_ptr() as *const ::core::ffi::c_char, name_c.as_ptr() as *const ::core::ffi::c_char);
-            extern "C" {
-                static mut IntlException_ce_ptr: *mut zend_class_entry;
-            }
-            zend_throw_exception(IntlException_ce_ptr, msg, 0);
             _efree(msg as *mut ::core::ffi::c_void);
             return false;
         }
@@ -1752,8 +1749,8 @@ unsafe fn msgfmt_do_format(
     }
     retval_str(return_value, u8str);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1770,8 +1767,8 @@ pub unsafe extern "C" fn zif_msgfmt_format(
     }
     msgfmt_do_format(mfo, args, return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_format_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1976,7 +1973,6 @@ unsafe fn parse_subformat(
         fn udat_close(fmt: *mut ::core::ffi::c_void);
         #[link_name = "udat_parse_74"]
         fn udat_parse(fmt: *const ::core::ffi::c_void, text: *const u16, text_length: i32, parse_pos: *mut i32, status: *mut UErrorCode) -> f64;
-        fn intl_convert_utf16_offset_to_utf8(src: *const u16, src_len: i32, offset: i32) -> i32;
     }
     let rest = &ctx.source[pos..];
     let mut urest: *mut u16 = ::core::ptr::null_mut();
@@ -2293,8 +2289,8 @@ unsafe fn msgfmt_do_parse(
         add_next_index_zval(return_value, &raw mut value);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2312,8 +2308,8 @@ pub unsafe extern "C" fn zif_msgfmt_parse(
     }
     msgfmt_do_parse(mfo, source, source_len, return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_msgfmt_parse_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2388,7 +2384,6 @@ static mut CLASS_MESSAGEFORMATTER_METHODS: [zend_function_entry; 12] = [
 ];
 
 /// msgformat_register_class()
-#[no_mangle]
 pub unsafe extern "C" fn msgformat_register_class() {
     let ce = register_internal_class(
         b"MessageFormatter\0",

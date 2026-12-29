@@ -134,7 +134,6 @@ unsafe extern "C" fn dateformatter_clone_obj(
     new_obj
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn dateformat_register_IntlDateFormatter_class() {
     let ce = register_internal_class(
         b"IntlDateFormatter\0",
@@ -593,8 +592,8 @@ unsafe fn datefmt_ctor(
     }
     intl_error_get_code(::core::ptr::null_mut()) <= 0
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -640,8 +639,8 @@ unsafe fn noarg_fetch(
     }
     dfo_fetch_constructed(object)
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_datetype(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -659,8 +658,8 @@ pub unsafe extern "C" fn zif_datefmt_get_datetype(
     }
     retval_long(&mut *(return_value), (*dfo).date_type as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_timetype(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -678,8 +677,8 @@ pub unsafe extern "C" fn zif_datefmt_get_timetype(
     }
     retval_long(&mut *(return_value), (*dfo).time_type as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -715,8 +714,8 @@ pub unsafe extern "C" fn zif_datefmt_get_pattern(
         return;
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_set_pattern(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -760,8 +759,8 @@ pub unsafe extern "C" fn zif_datefmt_set_pattern(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -796,8 +795,8 @@ pub unsafe extern "C" fn zif_datefmt_get_locale(
     }
     retval_stringl(return_value, loc, libc_strlen(loc));
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_is_lenient(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -808,8 +807,8 @@ pub unsafe extern "C" fn zif_datefmt_is_lenient(
     }
     retval_bool(&mut *(return_value), udat_isLenient((*dfo).udatf) != 0);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_set_lenient(
     execute_data: *mut zend_execute_data,
     _return_value: *mut zval,
@@ -834,8 +833,8 @@ pub unsafe extern "C" fn zif_datefmt_set_lenient(
     }
     udat_setLenient((*dfo).udatf, is_lenient as i8);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_timezone_id(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -867,8 +866,8 @@ pub unsafe extern "C" fn zif_datefmt_get_timezone_id(
     }
     retval_utf16(return_value, &u, &raw mut (*dfo).err);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_timezone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -910,8 +909,8 @@ unsafe fn set_timezone_impl(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_set_timezone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -964,8 +963,8 @@ pub unsafe extern "C" fn zim_IntlDateFormatter_setTimeZone(
     };
     set_timezone_impl(dfo, tz_obj, tz_str, return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_calendar(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -980,8 +979,8 @@ pub unsafe extern "C" fn zif_datefmt_get_calendar(
     }
     retval_long(&mut *(return_value), (*dfo).calendar as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_calendar_object(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1008,8 +1007,8 @@ pub unsafe extern "C" fn zif_datefmt_get_calendar_object(
     }
     calendar_object_create(return_value, clone);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_set_calendar(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1165,8 +1164,8 @@ unsafe fn arr_ele(
     }
     v as i32
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_format(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1246,8 +1245,8 @@ pub unsafe extern "C" fn zif_datefmt_format(
 fn valid_format_style(v: i64) -> bool {
     matches!(v, -1 | 0 | 1 | 2 | 3 | 128 | 129 | 130 | 131)
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_format_object(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1726,8 +1725,8 @@ unsafe fn parse_common(
         try_assign_ref_long(z_parse_pos, parse_pos as i64);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1867,8 +1866,8 @@ unsafe fn internal_parse_to_localtime(
         (php_zend_type_core::value_is_one(is_dst)) as i64,
     );
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_localtime(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1877,8 +1876,8 @@ pub unsafe extern "C" fn zif_datefmt_localtime(
 }
 
 // ---- error code/message (no constructed check) ----
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1898,8 +1897,8 @@ pub unsafe extern "C" fn zif_datefmt_get_error_code(
     let dfo = dfo_fetch_no_reset(object);
     retval_long(&mut *(return_value), (*dfo).err.code as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_datefmt_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

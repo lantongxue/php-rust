@@ -74,7 +74,6 @@ unsafe fn register_long(
     )
 }
 
-#[no_mangle]
 pub unsafe extern "C" fn intl_register_common_symbols(module_number: ::core::ffi::c_int) {
     // ABSENT stage 1: IntlIterator class registration.
     register_long(b"U_USING_FALLBACK_WARNING\0", -128, CONST_PERSISTENT, module_number);

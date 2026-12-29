@@ -4,6 +4,9 @@
 // ext/intl C/C++ as-is). Structure and error paths mirror
 // upstream.
 
+use crate::ext_intl_grapheme_grapheme_util::grapheme_split_string;
+use crate::ext_intl_grapheme_grapheme_util::grapheme_strrpos_ascii;
+use crate::ext_intl_grapheme_grapheme_util::grapheme_strpos_utf16;
 use crate::ext_intl_stage2_common::*;
 
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
@@ -17,8 +20,6 @@ const UBRK_DONE: i32 = -1;
 const UCOL_EQUAL: i32 = 0;
 
 extern "C" {
-    // ext_intl_grapheme_grapheme_util.rs
-    fn grapheme_ascii_check(day: *const u8, len: usize) -> i64;
     fn grapheme_substr_ascii(
         str_: *mut ::core::ffi::c_char,
         str_len: usize,
@@ -27,34 +28,12 @@ extern "C" {
         sub_str: *mut *mut ::core::ffi::c_char,
         sub_str_len: *mut i32,
     );
-    fn grapheme_strrpos_ascii(
-        haystack: *mut ::core::ffi::c_char,
-        haystack_len: usize,
-        needle: *mut ::core::ffi::c_char,
-        needle_len: usize,
-        offset: i32,
-    ) -> i64;
-    fn grapheme_strpos_utf16(
-        haystack: *mut ::core::ffi::c_char,
-        haystack_len: usize,
-        needle: *mut ::core::ffi::c_char,
-        needle_len: usize,
-        offset: i32,
-        puchar_pos: *mut i32,
-        f_ignore_case: i32,
-        last: i32,
-        locale: *const ::core::ffi::c_char,
-    ) -> i32;
-    fn grapheme_split_string(
-        text: *const u16,
-        text_length: i32,
-        boundary_array: *mut i32,
-        boundary_array_len: i32,
-    ) -> i32;
     fn grapheme_get_break_iterator(
         stack_buffer: *mut ::core::ffi::c_void,
         status: *mut UErrorCode,
     ) -> *mut UBreakIterator;
+    // ext_intl_grapheme_grapheme_util.rs
+    fn grapheme_ascii_check(day: *const u8, len: usize) -> i64;
     // ICU C API
     #[link_name = "ubrk_close_74"]
     fn ubrk_close(bi: *mut UBreakIterator);

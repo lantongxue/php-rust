@@ -41,8 +41,11 @@ const UCOL_SECONDARY: i32 = 1;
 const UCOL_OFF: i32 = 16;
 
 extern "C" {
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn zend_argument_value_error(arg_num: u32, format: *const ::core::ffi::c_char, ...);
+    // access it through the exported intl_globals symbol.
+    static mut intl_globals: [usize; 8];
+    fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
+    // ext_intl_intl_error.rs (c2rust of intl_error.c)
+    fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
     // ext_intl_intl_convert.rs (c2rust of intl_convert.c)
     fn intl_convert_utf8_to_utf16(
         target: *mut *mut u16,
@@ -51,14 +54,11 @@ extern "C" {
         src_len: usize,
         status: *mut UErrorCode,
     );
-    // ext_intl_intl_error.rs (c2rust of intl_error.c)
-    fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
-    fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
+    fn _efree(ptr: *mut ::core::ffi::c_void);
+    fn zend_argument_value_error(arg_num: u32, format: *const ::core::ffi::c_char, ...);
     // ext_intl_php_intl.rs: INTL_G(grapheme_iterator) lives at a
     // fixed offset in zend_intl_globals { current_collator,
     // default_locale, compare_func, grapheme_iterator, ... };
-    // access it through the exported intl_globals symbol.
-    static mut intl_globals: [usize; 8];
     // ICU C API (libicuuc/libicui18n, versioned symbols)
     #[link_name = "ubrk_open_74"]
     fn ubrk_open(
@@ -137,7 +137,6 @@ unsafe fn grapheme_iterator_slot() -> *mut *mut UBreakIterator {
 }
 
 /// grapheme_close_global_iterator - clean up
-#[no_mangle]
 pub unsafe extern "C" fn grapheme_close_global_iterator() {
     let slot = grapheme_iterator_slot();
     if php_zend_type_core::ptr_is_present((*slot).is_null()) {
@@ -222,7 +221,6 @@ pub unsafe extern "C" fn grapheme_ascii_check(day: *const u8, mut len: usize) ->
 }
 
 /// grapheme_split_string
-#[no_mangle]
 pub unsafe extern "C" fn grapheme_split_string(
     text: *const u16,
     text_length: i32,
@@ -306,7 +304,6 @@ pub unsafe extern "C" fn grapheme_get_haystack_offset(
 }
 
 /// grapheme_strrpos_ascii: borrowed from ext/standard/string.c
-#[no_mangle]
 pub unsafe extern "C" fn grapheme_strrpos_ascii(
     haystack: *mut ::core::ffi::c_char,
     haystack_len: usize,
@@ -368,7 +365,6 @@ unsafe fn grapheme_usearch_next_from(
 }
 
 /// grapheme_strpos_utf16
-#[no_mangle]
 pub unsafe extern "C" fn grapheme_strpos_utf16(
     haystack: *mut ::core::ffi::c_char,
     haystack_len: usize,

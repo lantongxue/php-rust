@@ -231,7 +231,6 @@ unsafe fn register_class_collator() -> *mut zend_class_entry {
 }
 
 /// collator_register_Collator_symbols()
-#[no_mangle]
 pub unsafe extern "C" fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int) {
     // register_collator_symbols(module_number)
     extern "C" {

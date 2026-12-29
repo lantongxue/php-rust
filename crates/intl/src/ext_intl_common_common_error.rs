@@ -1,6 +1,8 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
+    fn intl_error_get_message(err: *mut intl_error) -> *mut zend_string;
+    fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
         __src: *const ::core::ffi::c_void,
@@ -63,8 +65,6 @@ extern "C" {
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn u_errorName_74(code: UErrorCode) -> *const ::core::ffi::c_char;
-    fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
-    fn intl_error_get_message(err: *mut intl_error) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -489,7 +489,6 @@ use php_zend_helpers::zend_string_alloc;
 
 use php_zend_helpers::zend_string_init;
 
-#[no_mangle]
 pub unsafe extern "C" fn zif_intl_get_error_code(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -505,7 +504,6 @@ pub unsafe extern "C" fn zif_intl_get_error_code(
         as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_intl_get_error_message(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -528,7 +526,6 @@ pub unsafe extern "C" fn zif_intl_get_error_message(
         IS_STRING_EX
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_intl_is_failure(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -611,7 +608,6 @@ pub unsafe extern "C" fn zif_intl_is_failure(
         IS_FALSE
     }) as uint32_t;
 }
-#[no_mangle]
 pub unsafe extern "C" fn zif_intl_error_name(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

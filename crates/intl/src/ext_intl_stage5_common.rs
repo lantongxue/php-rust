@@ -55,6 +55,7 @@ pub struct UDateFormat {
 pub type UEnumeration = php_zend_layout::Uenumeration;
 
 extern "C" {
+    pub static mut IntlException_ce_ptr: *mut zend_class_entry;
     #[link_name = "ucal_open_74"]
     pub fn ucal_open(
         zone_id: *const u16,
@@ -407,7 +408,6 @@ extern "C" {
     pub fn zval_add_ref(zv: *mut zval);
     pub fn zend_iterator_init(iter: *mut ::core::ffi::c_void);
     pub static mut zend_ce_iterator: *mut zend_class_entry;
-    pub static mut IntlException_ce_ptr: *mut zend_class_entry;
 }
 
 // ---- UTF-16 helpers ----

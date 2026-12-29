@@ -3,6 +3,12 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
+    static mut intl_globals: zend_intl_globals;
+    fn intl_convert_utf16_to_utf8(
+        src: *const UChar,
+        src_len: int32_t,
+        status: *mut UErrorCode,
+    ) -> *mut zend_string;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -73,12 +79,6 @@ extern "C" {
     fn u_errorName_74(code: UErrorCode) -> *const ::core::ffi::c_char;
     fn smart_str_ferealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
     fn smart_str_frealloc(str: *mut smart_str, len: size_t, fallible: bool) -> bool;
-    static mut intl_globals: zend_intl_globals;
-    fn intl_convert_utf16_to_utf8(
-        src: *const UChar,
-        src_len: int32_t,
-        status: *mut UErrorCode,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -479,8 +479,8 @@ use php_zend_helpers::smart_str_append_long;
 use php_zend_helpers::smart_str_appends;
 
 use php_zend_helpers::smart_str_append;
-
 #[no_mangle]
+
 pub static mut IntlException_ce_ptr: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;

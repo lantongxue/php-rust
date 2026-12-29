@@ -9,6 +9,8 @@
 // stages); the functions are translated now so those stages bind
 // to them unchanged.
 
+use crate::ext_intl_stage2_common::zend_string_alloc;
+use crate::ext_intl_stage2_common::zend_string_free;
 pub type zend_string = php_zend_layout::ZendStringV2;
 
 type UErrorCode = i32;
@@ -18,6 +20,11 @@ const SUCCESS: ::core::ffi::c_int = 0;
 const FAILURE: ::core::ffi::c_int = -1;
 
 extern "C" {
+    fn zend_string_truncate(
+        s: *mut zend_string,
+        len: usize,
+        persistent: bool,
+    ) -> *mut zend_string;
     #[link_name = "u_strFromUTF8WithSub_74"]
     fn u_strFromUTF8WithSub(
         dest: *mut u16,
@@ -40,13 +47,6 @@ extern "C" {
         p_num_substitutions: *mut i32,
         p_error_code: *mut UErrorCode,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_string_alloc(len: usize, persistent: bool) -> *mut zend_string;
-    fn zend_string_truncate(
-        s: *mut zend_string,
-        len: usize,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn zend_string_free(s: *mut zend_string);
     fn zend_string_init(
         str_0: *const ::core::ffi::c_char,
         len: usize,

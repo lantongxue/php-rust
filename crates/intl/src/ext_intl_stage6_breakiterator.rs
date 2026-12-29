@@ -34,13 +34,13 @@ use crate::ext_intl_stage6_common::*;
 use crate::ext_intl_stage6_consts::{BREAKITER_CONSTS, PARTS_CONSTS};
 
 extern "C" {
+    static mut IntlException_ce_ptr: *mut zend_class_entry;
     fn zend_throw_exception_ex(
         ce: *mut zend_class_entry,
         code: i64,
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut ::core::ffi::c_void;
-    static mut IntlException_ce_ptr: *mut zend_class_entry;
 }
 
 // BreakIterator_object { intl_error err; BreakIterator *biter;
@@ -496,7 +496,6 @@ unsafe fn bi_is_boundary(bio: *mut breakiter_layout, offset: i32) -> bool {
 // ---- registration ----
 
 /// breakiterator_register_BreakIterator_class
-#[no_mangle]
 pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
     let ce = register_internal_class(
         b"IntlBreakIterator\0",
@@ -545,7 +544,6 @@ pub unsafe extern "C" fn breakiterator_register_BreakIterator_class() {
 }
 
 /// breakiterator_register_IntlPartsIterator_class
-#[no_mangle]
 pub unsafe extern "C" fn breakiterator_register_IntlPartsIterator_class() {
     let ce = register_subclass(
         b"IntlPartsIterator\0",

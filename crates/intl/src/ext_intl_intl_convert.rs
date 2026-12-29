@@ -268,8 +268,8 @@ use php_zend_helpers::zend_string_safe_falloc;
 use php_zend_helpers::zend_string_safe_alloc;
 
 use php_zend_helpers::zend_string_efree;
-
 #[no_mangle]
+
 pub unsafe extern "C" fn intl_convert_utf8_to_utf16(
     mut target: *mut *mut UChar,
     mut target_len: *mut int32_t,
@@ -422,7 +422,6 @@ pub unsafe extern "C" fn intl_convert_utf16_to_utf8(
         as ::core::ffi::c_char;
     return dst;
 }
-#[no_mangle]
 pub unsafe extern "C" fn intl_convert_utf8_offset_to_utf16(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
@@ -453,7 +452,6 @@ pub unsafe extern "C" fn intl_convert_utf8_offset_to_utf16(
     *position = utf16_position;
     return true_0 != 0;
 }
-#[no_mangle]
 pub unsafe extern "C" fn intl_convert_utf16_offset_to_utf8(
     mut str: *const UChar,
     mut str_len: int32_t,

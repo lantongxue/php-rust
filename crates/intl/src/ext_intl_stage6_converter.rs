@@ -1275,7 +1275,6 @@ unsafe extern "C" fn conv_clone_obj(
 }
 
 /// php_converter_minit
-#[no_mangle]
 pub unsafe extern "C" fn php_converter_minit(
     _type: ::core::ffi::c_int,
     _module_number: ::core::ffi::c_int,

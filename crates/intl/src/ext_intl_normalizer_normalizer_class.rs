@@ -21,6 +21,19 @@ pub type zend_function_entry = php_zend_layout::ZendFunctionEntryV2<zif_handler,
 pub type zend_class_entry = php_zend_layout::ZendClassEntryV2<zend_string, zend_function_entry>;
 
 extern "C" {
+    // ext_intl_normalizer_normalizer_normalize.rs
+    fn zif_normalizer_normalize(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_normalizer_is_normalized(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
+    fn zif_normalizer_get_raw_decomposition(
+        execute_data: *mut zend_execute_data,
+        return_value: *mut zval,
+    );
     // zend_string_init_interned is a function-pointer variable
     // in Zend (zend_string.h), not a function.
     static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
@@ -38,19 +51,6 @@ extern "C" {
         type_0: zend_type,
     );
     static std_object_handlers: ::core::ffi::c_void;
-    // ext_intl_normalizer_normalizer_normalize.rs
-    fn zif_normalizer_normalize(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_is_normalized(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
-    fn zif_normalizer_get_raw_decomposition(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 
 const MAY_BE_FALSE: u32 = 1 << 2;
@@ -232,7 +232,6 @@ unsafe fn register_class_normalizer() -> *mut zend_class_entry {
 }
 
 /// normalizer_register_Normalizer_class()
-#[no_mangle]
 pub unsafe extern "C" fn normalizer_register_Normalizer_class() {
     Normalizer_ce_ptr = register_class_normalizer();
     (*Normalizer_ce_ptr).create_object = None;

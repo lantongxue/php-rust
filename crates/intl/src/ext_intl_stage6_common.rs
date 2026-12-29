@@ -62,6 +62,7 @@ macro_rules! icu {
 }
 
 extern "C" {
+    pub fn intl_errors_set_code(err: *mut intl_error_layout, code: UErrorCode);
     icu!(u_errorName, "u_errorName_74", (code: UErrorCode) -> *const ::core::ffi::c_char);
 
     // ures_*
@@ -281,7 +282,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> i32;
-    pub fn intl_errors_set_code(err: *mut intl_error_layout, code: UErrorCode);
     pub fn zend_error_noreturn(type_: i32, format: *const ::core::ffi::c_char, ...);
 }
 

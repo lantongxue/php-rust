@@ -160,6 +160,28 @@ pub struct UParseError {
 }
 
 extern "C" {
+    pub fn intl_parse_error_to_string(pe: *mut UParseError) -> smart_str;
+    // ext_intl_php_intl.rs globals (current_collator@0,
+    // compare_func@16, error_level@48, use_exceptions@56)
+    pub static mut intl_globals: [u8; 64];
+    pub fn intl_errors_set_custom_msg(
+        err: *mut intl_error_layout,
+        msg: *const ::core::ffi::c_char,
+    );
+    pub fn intl_errors_set(
+        err: *mut intl_error_layout,
+        code: UErrorCode,
+        msg: *const ::core::ffi::c_char,
+    );
+
+    // ext_intl_intl_error.rs / ext_intl_intl_convert.rs
+    pub fn intl_error_init(err: *mut intl_error_layout);
+    pub fn intl_error_get_message(err: *mut intl_error_layout) -> *mut zend_string;
+    pub fn intl_convert_utf8_to_utf16_zstr(
+        src: *const ::core::ffi::c_char,
+        src_len: usize,
+        status: *mut UErrorCode,
+    ) -> *mut zend_string;
     pub static mut zend_string_init_interned: php_zend_layout::OptExternFn3<*const ::core::ffi::c_char, usize, bool, *mut zend_string>;
     pub fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
@@ -264,28 +286,6 @@ extern "C" {
         str_: *const ::core::ffi::c_char,
         endptr: *mut *mut ::core::ffi::c_char,
     ) -> f64;
-
-    // ext_intl_intl_error.rs / ext_intl_intl_convert.rs
-    pub fn intl_error_init(err: *mut intl_error_layout);
-    pub fn intl_error_get_message(err: *mut intl_error_layout) -> *mut zend_string;
-    pub fn intl_errors_set(
-        err: *mut intl_error_layout,
-        code: UErrorCode,
-        msg: *const ::core::ffi::c_char,
-    );
-    pub fn intl_errors_set_custom_msg(
-        err: *mut intl_error_layout,
-        msg: *const ::core::ffi::c_char,
-    );
-    pub fn intl_parse_error_to_string(pe: *mut UParseError) -> smart_str;
-    pub fn intl_convert_utf8_to_utf16_zstr(
-        src: *const ::core::ffi::c_char,
-        src_len: usize,
-        status: *mut UErrorCode,
-    ) -> *mut zend_string;
-    // ext_intl_php_intl.rs globals (current_collator@0,
-    // compare_func@16, error_level@48, use_exceptions@56)
-    pub static mut intl_globals: [u8; 64];
 }
 
 pub unsafe fn interned(name: &[u8]) -> *mut zend_string {

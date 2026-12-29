@@ -17,6 +17,7 @@ pub struct UListFormatter {
     _private: [u8; 0],
 }
 extern "C" {
+    static mut IntlException_ce_ptr: *mut zend_class_entry;
     #[link_name = "ulistfmt_openForType_74"]
     fn ulistfmt_openForType(
         locale: *const ::core::ffi::c_char,
@@ -36,7 +37,6 @@ extern "C" {
         result_capacity: i32,
         status: *mut UErrorCode,
     ) -> i32;
-    static mut IntlException_ce_ptr: *mut zend_class_entry;
 }
 
 pub static mut ListFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
@@ -351,7 +351,6 @@ static mut CLASS_INTLLISTFORMATTER_METHODS: [zend_function_entry; 5] = [
 ];
 
 /// listformatter_register_class()
-#[no_mangle]
 pub unsafe extern "C" fn listformatter_register_class() {
     let ce = register_internal_class(
         b"IntlListFormatter\0",

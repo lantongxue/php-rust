@@ -48,6 +48,27 @@ pub const FAILURE: i32 = -1;
 pub const SUCCESS: i32 = 0;
 
 extern "C" {
+    // ext_intl_php_intl.rs
+    pub fn intl_locale_get_default() -> *const ::core::ffi::c_char;
+    pub fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
+    pub fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
+    pub fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
+    // ext_intl_intl_error.rs
+    pub fn intl_error_reset(err: *mut intl_error);
+    pub fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
+    // ext_intl_intl_convert.rs
+    pub fn intl_convert_utf8_to_utf16(
+        target: *mut *mut u16,
+        target_len: *mut i32,
+        src: *const ::core::ffi::c_char,
+        src_len: usize,
+        status: *mut UErrorCode,
+    );
+    pub fn intl_convert_utf16_to_utf8(
+        src: *const u16,
+        src_len: i32,
+        status: *mut UErrorCode,
+    ) -> *mut zend_string;
     pub fn zend_parse_parameters(
         num_args: u32,
         type_spec: *const ::core::ffi::c_char,
@@ -125,27 +146,6 @@ extern "C" {
         stage: i32,
     ) -> i32;
     pub fn zend_str_tolower(s: *mut ::core::ffi::c_char, len: usize) -> *mut ::core::ffi::c_char;
-    // ext_intl_intl_convert.rs
-    pub fn intl_convert_utf8_to_utf16(
-        target: *mut *mut u16,
-        target_len: *mut i32,
-        src: *const ::core::ffi::c_char,
-        src_len: usize,
-        status: *mut UErrorCode,
-    );
-    pub fn intl_convert_utf16_to_utf8(
-        src: *const u16,
-        src_len: i32,
-        status: *mut UErrorCode,
-    ) -> *mut zend_string;
-    // ext_intl_intl_error.rs
-    pub fn intl_error_reset(err: *mut intl_error);
-    pub fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
-    pub fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
-    pub fn intl_error_set(err: *mut intl_error, code: UErrorCode, msg: *const ::core::ffi::c_char);
-    pub fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
-    // ext_intl_php_intl.rs
-    pub fn intl_locale_get_default() -> *const ::core::ffi::c_char;
     static mut executor_globals: [u8; 4096];
 }
 
@@ -182,7 +182,6 @@ pub unsafe fn zstr_set_len(mut s: *mut zend_string, len: usize) {
 }
 
 /// zend_string_alloc(len, persistent=false)
-#[no_mangle]
 pub unsafe extern "C" fn zend_string_alloc(len: usize, _persistent: bool) -> *mut zend_string {
     let size = (24 + len + 1 + 7) & !7usize;
     let ret = _emalloc(size) as *mut zend_string;
@@ -488,7 +487,6 @@ pub unsafe fn intl_check_locale_len(locale_len: usize) -> bool {
 /// zend_string_free (Zend/zend_string.h inline; needed as a real
 /// symbol once --export-dynamic stops dead-stripping the
 /// intl_convertcpp translation that references it, R519 H6).
-#[no_mangle]
 pub unsafe extern "C" fn zend_string_free(s: *mut zend_string) {
     let type_info = *((s as *const u8).add(4) as *const u32);
     if type_info & (1 << 6) == 0 {

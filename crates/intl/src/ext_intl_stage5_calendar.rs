@@ -300,7 +300,6 @@ unsafe extern "C" fn calendar_get_debug_info(
 }
 
 /// calendar_register_IntlCalendar_class()
-#[no_mangle]
 pub unsafe extern "C" fn calendar_register_IntlCalendar_class() {
     let ce = register_internal_class(
         b"IntlCalendar\0",
@@ -430,8 +429,8 @@ pub unsafe extern "C" fn zim_IntlCalendar___construct(
         0,
     );
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_create_instance(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -475,8 +474,8 @@ pub unsafe extern "C" fn zif_intlcal_create_instance(
     }
     calendar_object_create(return_value, cal);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_keyword_values_for_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -512,8 +511,8 @@ pub unsafe extern "C" fn zif_intlcal_get_keyword_values_for_locale(
     }
     intl_iterator_from_strings(enum_to_vec(en), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_now(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -528,8 +527,8 @@ pub unsafe extern "C" fn zif_intlcal_get_now(
     }
     retval_double(&mut *(return_value), ucal_getNow());
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_available_locales(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -593,8 +592,8 @@ unsafe fn field_limit_method(
     }
     retval_long(&mut *(return_value), result as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -661,8 +660,8 @@ unsafe fn cal_noarg_fetch(
     }
     cal_fetch_constructed(object)
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_time(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -677,8 +676,8 @@ pub unsafe extern "C" fn zif_intlcal_get_time(
     }
     retval_double(&mut *(return_value), result);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_set_time(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -716,8 +715,8 @@ pub unsafe extern "C" fn zif_intlcal_set_time(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_add(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -781,8 +780,8 @@ unsafe fn set_time_zone_impl(
     ucal_setTimeZone(cal_handle(co), u.as_ptr(), u.len() as i32, &raw mut status);
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_set_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -879,8 +878,8 @@ unsafe fn before_after(
     }
     retval_bool(&mut *(return_value), if after { t1 > t2 } else { t1 < t2 });
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_after(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -915,8 +914,8 @@ unsafe fn cal_set_fields(cal: *mut UCalendar, a: &[i32]) {
         ucal_clearField(cal, 14);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_set(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1111,8 +1110,8 @@ pub unsafe extern "C" fn zim_IntlCalendar_setDateTime(
         );
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_roll(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1167,8 +1166,8 @@ pub unsafe extern "C" fn zif_intlcal_roll(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_clear(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1203,8 +1202,8 @@ pub unsafe extern "C" fn zif_intlcal_clear(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_field_difference(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1243,8 +1242,8 @@ pub unsafe extern "C" fn zif_intlcal_field_difference(
     }
     retval_long(&mut *(return_value), result as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_day_of_week_type(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1276,8 +1275,8 @@ pub unsafe extern "C" fn zif_intlcal_get_day_of_week_type(
     }
     retval_long(&mut *(return_value), result as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_first_day_of_week(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1292,8 +1291,8 @@ pub unsafe extern "C" fn zif_intlcal_get_first_day_of_week(
     }
     retval_long(&mut *(return_value), result as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_locale(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1335,8 +1334,8 @@ pub unsafe extern "C" fn zif_intlcal_get_locale(
     }
     retval_stringl(return_value, locale, libc_strlen(locale));
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_minimal_days_in_first_week(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1351,8 +1350,8 @@ pub unsafe extern "C" fn zif_intlcal_get_minimal_days_in_first_week(
     }
     retval_long(&mut *(return_value), result as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_time_zone(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1363,8 +1362,8 @@ pub unsafe extern "C" fn zif_intlcal_get_time_zone(
     }
     timezone_object_construct(cal_zone_id(cal_handle(co)), return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_type(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1380,8 +1379,8 @@ pub unsafe extern "C" fn zif_intlcal_get_type(
         type_.len(),
     );
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_weekend_transition(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1413,8 +1412,8 @@ pub unsafe extern "C" fn zif_intlcal_get_weekend_transition(
     }
     retval_long(&mut *(return_value), res as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_in_daylight_time(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1429,8 +1428,8 @@ pub unsafe extern "C" fn zif_intlcal_in_daylight_time(
     }
     retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_is_equivalent_to(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1465,8 +1464,8 @@ pub unsafe extern "C" fn zif_intlcal_is_equivalent_to(
     }
     retval_bool(&mut *(return_value), ucal_equivalentTo(cal_handle(co), cal_handle(other_co)) != 0);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_is_lenient(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1477,8 +1476,8 @@ pub unsafe extern "C" fn zif_intlcal_is_lenient(
     }
     retval_bool(&mut *(return_value), ucal_getAttribute(cal_handle(co), 0) != 0);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_is_set(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1506,8 +1505,8 @@ pub unsafe extern "C" fn zif_intlcal_is_set(
     }
     retval_bool(&mut *(return_value), ucal_isSet(cal_handle(co), field as i32) != 0);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_is_weekend(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1548,8 +1547,8 @@ pub unsafe extern "C" fn zif_intlcal_is_weekend(
         retval_bool(&mut *(return_value), php_zend_type_core::value_is_nonzero(ret));
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_set_first_day_of_week(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1578,8 +1577,8 @@ pub unsafe extern "C" fn zif_intlcal_set_first_day_of_week(
     ucal_setAttribute(cal_handle(co), 1, dow as i32);
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_set_lenient(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1605,8 +1604,8 @@ pub unsafe extern "C" fn zif_intlcal_set_lenient(
     ucal_setAttribute(cal_handle(co), 0, is_lenient as i32);
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_set_minimal_days_in_first_week(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1639,8 +1638,8 @@ pub unsafe extern "C" fn zif_intlcal_set_minimal_days_in_first_week(
     ucal_setAttribute(cal_handle(co), 2, num_days as i32);
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_equals(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1683,8 +1682,8 @@ pub unsafe extern "C" fn zif_intlcal_equals(
     let t2 = ucal_getMillis(cal_handle(other_co), &raw mut st2);
     retval_bool(&mut *(return_value), t1 == t2);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_repeated_wall_time_option(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1774,8 +1773,8 @@ pub unsafe extern "C" fn zif_intlcal_set_skipped_wall_time_option(
     ucal_setAttribute(cal_handle(co), 4, option as i32);
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_from_date_time(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1942,8 +1941,8 @@ pub unsafe extern "C" fn zif_intlcal_from_date_time(
         zval_ptr_dtor(&raw mut zv_tmp);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_to_date_time(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2039,8 +2038,8 @@ pub unsafe extern "C" fn zif_intlcal_to_date_time(
         zval_ptr_dtor(&raw mut retval);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlcal_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2114,8 +2113,8 @@ unsafe fn greg_fetch(
     }
     cal_fetch_constructed(*object)
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlgregcal_set_gregorian_change(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2144,8 +2143,8 @@ pub unsafe extern "C" fn zif_intlgregcal_set_gregorian_change(
     }
     retval_bool(&mut *(return_value), true);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlgregcal_get_gregorian_change(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2158,8 +2157,8 @@ pub unsafe extern "C" fn zif_intlgregcal_get_gregorian_change(
     let mut status: UErrorCode = U_ZERO_ERROR;
     retval_double(&mut *(return_value), ucal_getGregorianChange(cal_handle(co), &raw mut status));
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlgregcal_is_leap_year(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2438,8 +2437,8 @@ unsafe fn greg_constructor_body(
         zval_ptr_dtor(&raw mut tmp);
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_intlgregcal_create_instance(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

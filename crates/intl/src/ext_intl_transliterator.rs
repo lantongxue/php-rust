@@ -285,8 +285,8 @@ unsafe fn check_status_or_null(
     }
     false
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_transliterator_create(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -310,8 +310,8 @@ pub unsafe extern "C" fn zif_transliterator_create(
         retval_null(&mut *(return_value));
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_transliterator_create_from_rules(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -402,8 +402,8 @@ pub unsafe extern "C" fn zif_transliterator_create_from_rules(
     transliterator_object_construct(return_value, utrans, err_code_ptr(&mut *(to)));
     check_status_or_null(to, b"internal constructor call failed\0", return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_transliterator_create_inverse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -440,8 +440,8 @@ pub unsafe extern "C" fn zif_transliterator_create_inverse(
     transliterator_object_construct(return_value, utrans, err_code_ptr(&mut *(to)));
     check_status_or_null(to, b"internal constructor call failed\0", return_value);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_transliterator_list_ids(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -492,8 +492,8 @@ pub unsafe extern "C" fn zif_transliterator_list_ids(
         );
     }
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_transliterator_transliterate(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -815,8 +815,8 @@ pub unsafe extern "C" fn zim_Transliterator___construct(
         0,
     );
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_transliterator_get_error_code(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -836,8 +836,8 @@ pub unsafe extern "C" fn zif_transliterator_get_error_code(
     let to = fetch_intl_object(object);
     retval_long(&mut *(return_value), err_code(to) as i64);
 }
-
 #[no_mangle]
+
 pub unsafe extern "C" fn zif_transliterator_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1118,7 +1118,6 @@ unsafe fn register_class_transliterator() -> *mut zend_class_entry {
 }
 
 /// transliterator_register_Transliterator_class()
-#[no_mangle]
 pub unsafe extern "C" fn transliterator_register_Transliterator_class() {
     Transliterator_ce_ptr = register_class_transliterator();
     (*Transliterator_ce_ptr).create_object = Some(transliterator_object_create);
