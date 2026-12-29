@@ -500,6 +500,15 @@ pub struct entity_table_opt {
     pub ms_table: *const entity_stage1_row,
     pub table: *const entity_stage3_row,
 }
+// SAFETY: entity/enc tables below are read-only after initialization
+// (no assignments, no &raw mut references in this TU); sharing them
+// across threads only shares reads. Quarantined here so the tables
+// can be plain `static` instead of `static mut` (round 148).
+unsafe impl Sync for entity_cp_map {}
+unsafe impl Sync for entity_ht {}
+unsafe impl Sync for enc_to_uni {}
+unsafe impl Sync for entity_stage3_row {}
+unsafe impl Sync for entity_multicodepoint_row {}
 pub type entity_stage1_row = *const *const entity_stage3_row;
 pub type entity_stage2_row = *const entity_stage3_row;
 #[derive(Copy, Clone)]
@@ -3817,7 +3826,7 @@ static enc_to_uni_s2_iso88591_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xff as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_iso88591: enc_to_uni = {
+static enc_to_uni_iso88591: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -3963,7 +3972,7 @@ static enc_to_uni_s2_iso88595_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x45f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_iso88595: enc_to_uni = {
+static enc_to_uni_iso88595: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4041,7 +4050,7 @@ static enc_to_uni_s2_iso885915_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xbf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_iso885915: enc_to_uni = {
+static enc_to_uni_iso885915: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4119,7 +4128,7 @@ static enc_to_uni_s2_win1252_80: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xbf as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_win1252: enc_to_uni = {
+static enc_to_uni_win1252: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4265,7 +4274,7 @@ static enc_to_uni_s2_win1251_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x44f as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_win1251: enc_to_uni = {
+static enc_to_uni_win1251: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4411,7 +4420,7 @@ static enc_to_uni_s2_koi8r_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x42a as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_koi8r: enc_to_uni = {
+static enc_to_uni_koi8r: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4557,7 +4566,7 @@ static enc_to_uni_s2_cp866_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0xa0 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_cp866: enc_to_uni = {
+static enc_to_uni_cp866: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_iso88591_00,
@@ -4839,7 +4848,7 @@ static enc_to_uni_s2_macroman_C0: enc_to_uni_stage2 = enc_to_uni_stage2 {
         0x2c7 as ::core::ffi::c_int as ::core::ffi::c_ushort,
     ],
 };
-static mut enc_to_uni_macroman: enc_to_uni = {
+static enc_to_uni_macroman: enc_to_uni = {
     enc_to_uni {
         inner: [
             &raw const enc_to_uni_s2_macroman_00,
@@ -4849,7 +4858,7 @@ static mut enc_to_uni_macroman: enc_to_uni = {
         ],
     }
 };
-static mut enc_to_uni_index: [*const enc_to_uni; 14] = {
+static enc_to_uni_index: php_zend_helpers::SyncStatic<[*const enc_to_uni; 14]> = php_zend_helpers::SyncStatic({
     [
         ::core::ptr::null::<enc_to_uni>(),
         &raw const enc_to_uni_iso88591,
@@ -4866,7 +4875,7 @@ static mut enc_to_uni_index: [*const enc_to_uni; 14] = {
         ::core::ptr::null::<enc_to_uni>(),
         ::core::ptr::null::<enc_to_uni>(),
     ]
-};
+});
 static unimap_iso885915: [uni_to_enc; 27] = [
     uni_to_enc {
         un_code_point: 0xa5 as ::core::ffi::c_ushort,
@@ -7139,7 +7148,7 @@ static unimap_macroman: [uni_to_enc; 128] = [
         cs_code: 0xdf as ::core::ffi::c_uchar,
     },
 ];
-static mut multi_cp_html5_0003C: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0003C: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"lt\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7155,7 +7164,7 @@ static mut multi_cp_html5_0003C: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0003D: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0003D: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7171,7 +7180,7 @@ static mut multi_cp_html5_0003D: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0003E: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0003E: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"gt\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7187,7 +7196,7 @@ static mut multi_cp_html5_0003E: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_00066: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_00066: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -7203,7 +7212,7 @@ static mut multi_cp_html5_00066: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0205F: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0205F: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"MediumSpace\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7219,7 +7228,7 @@ static mut multi_cp_html5_0205F: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0219D: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0219D: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"rarrw\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7235,7 +7244,7 @@ static mut multi_cp_html5_0219D: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02202: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02202: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"part\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7251,7 +7260,7 @@ static mut multi_cp_html5_02202: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02220: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02220: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"angle\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7267,7 +7276,7 @@ static mut multi_cp_html5_02220: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02229: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02229: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"cap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7283,7 +7292,7 @@ static mut multi_cp_html5_02229: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0222A: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0222A: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"cup\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7299,7 +7308,7 @@ static mut multi_cp_html5_0222A: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0223C: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0223C: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"sim\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7315,7 +7324,7 @@ static mut multi_cp_html5_0223C: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0223D: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0223D: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"bsim\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7331,7 +7340,7 @@ static mut multi_cp_html5_0223D: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0223E: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0223E: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"ac\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7347,7 +7356,7 @@ static mut multi_cp_html5_0223E: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02242: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02242: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"esim\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7363,7 +7372,7 @@ static mut multi_cp_html5_02242: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0224B: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0224B: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"apid\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7379,7 +7388,7 @@ static mut multi_cp_html5_0224B: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0224D: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0224D: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"CupCap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7395,7 +7404,7 @@ static mut multi_cp_html5_0224D: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0224E: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0224E: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"bump\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7411,7 +7420,7 @@ static mut multi_cp_html5_0224E: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0224F: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0224F: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"HumpEqual\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7427,7 +7436,7 @@ static mut multi_cp_html5_0224F: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02250: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02250: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"esdot\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7443,7 +7452,7 @@ static mut multi_cp_html5_02250: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02261: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02261: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"Congruent\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7459,7 +7468,7 @@ static mut multi_cp_html5_02261: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02264: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02264: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"leq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7475,7 +7484,7 @@ static mut multi_cp_html5_02264: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02265: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02265: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"ge\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7491,7 +7500,7 @@ static mut multi_cp_html5_02265: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02266: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02266: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"lE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7507,7 +7516,7 @@ static mut multi_cp_html5_02266: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02267: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02267: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"geqq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7523,7 +7532,7 @@ static mut multi_cp_html5_02267: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02268: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02268: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"lneqq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7539,7 +7548,7 @@ static mut multi_cp_html5_02268: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02269: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02269: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"gneqq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7555,7 +7564,7 @@ static mut multi_cp_html5_02269: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0226A: [entity_multicodepoint_row; 3] = [
+static multi_cp_html5_0226A: [entity_multicodepoint_row; 3] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"ll\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7578,7 +7587,7 @@ static mut multi_cp_html5_0226A: [entity_multicodepoint_row; 3] = [
         },
     },
 ];
-static mut multi_cp_html5_0226B: [entity_multicodepoint_row; 3] = [
+static multi_cp_html5_0226B: [entity_multicodepoint_row; 3] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"gg\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7601,7 +7610,7 @@ static mut multi_cp_html5_0226B: [entity_multicodepoint_row; 3] = [
         },
     },
 ];
-static mut multi_cp_html5_0227F: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0227F: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"SucceedsTilde\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7617,7 +7626,7 @@ static mut multi_cp_html5_0227F: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02282: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02282: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"sub\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7633,7 +7642,7 @@ static mut multi_cp_html5_02282: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02283: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02283: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"sup\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7649,7 +7658,7 @@ static mut multi_cp_html5_02283: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0228A: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0228A: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"subsetneq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7665,7 +7674,7 @@ static mut multi_cp_html5_0228A: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0228B: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0228B: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"supsetneq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7681,7 +7690,7 @@ static mut multi_cp_html5_0228B: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_0228F: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_0228F: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"sqsub\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7697,7 +7706,7 @@ static mut multi_cp_html5_0228F: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02290: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02290: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"sqsupset\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7713,7 +7722,7 @@ static mut multi_cp_html5_02290: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02293: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02293: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"sqcap\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7729,7 +7738,7 @@ static mut multi_cp_html5_02293: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02294: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02294: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"sqcup\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7745,7 +7754,7 @@ static mut multi_cp_html5_02294: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022B4: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022B4: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"LeftTriangleEqual\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7761,7 +7770,7 @@ static mut multi_cp_html5_022B4: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022B5: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022B5: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"RightTriangleEqual\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7777,7 +7786,7 @@ static mut multi_cp_html5_022B5: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022D8: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022D8: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"Ll\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7793,7 +7802,7 @@ static mut multi_cp_html5_022D8: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022D9: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022D9: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"Gg\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7809,7 +7818,7 @@ static mut multi_cp_html5_022D9: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022DA: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022DA: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"lesseqgtr\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7825,7 +7834,7 @@ static mut multi_cp_html5_022DA: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022DB: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022DB: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"gtreqless\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7841,7 +7850,7 @@ static mut multi_cp_html5_022DB: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022F5: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022F5: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"isindot\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7857,7 +7866,7 @@ static mut multi_cp_html5_022F5: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_022F9: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_022F9: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"isinE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7873,7 +7882,7 @@ static mut multi_cp_html5_022F9: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02933: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02933: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"rarrc\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7889,7 +7898,7 @@ static mut multi_cp_html5_02933: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_029CF: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_029CF: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"LeftTriangleBar\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7905,7 +7914,7 @@ static mut multi_cp_html5_029CF: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_029D0: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_029D0: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"RightTriangleBar\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7921,7 +7930,7 @@ static mut multi_cp_html5_029D0: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02A6D: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02A6D: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"congdot\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7937,7 +7946,7 @@ static mut multi_cp_html5_02A6D: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02A70: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02A70: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"apE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7953,7 +7962,7 @@ static mut multi_cp_html5_02A70: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02A7D: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02A7D: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"les\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7969,7 +7978,7 @@ static mut multi_cp_html5_02A7D: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02A7E: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02A7E: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"ges\0" as *const u8 as *const ::core::ffi::c_char,
@@ -7985,7 +7994,7 @@ static mut multi_cp_html5_02A7E: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AA1: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AA1: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"LessLess\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8001,7 +8010,7 @@ static mut multi_cp_html5_02AA1: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AA2: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AA2: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"GreaterGreater\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8017,7 +8026,7 @@ static mut multi_cp_html5_02AA2: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AAC: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AAC: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"smte\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8033,7 +8042,7 @@ static mut multi_cp_html5_02AAC: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AAD: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AAD: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"late\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8049,7 +8058,7 @@ static mut multi_cp_html5_02AAD: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AAF: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AAF: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"preceq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8065,7 +8074,7 @@ static mut multi_cp_html5_02AAF: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AB0: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AB0: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"SucceedsEqual\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8081,7 +8090,7 @@ static mut multi_cp_html5_02AB0: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AC5: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AC5: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"subE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8097,7 +8106,7 @@ static mut multi_cp_html5_02AC5: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AC6: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AC6: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"supseteqq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8113,7 +8122,7 @@ static mut multi_cp_html5_02AC6: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02ACB: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02ACB: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"subsetneqq\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8129,7 +8138,7 @@ static mut multi_cp_html5_02ACB: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02ACC: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02ACC: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"supnE\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8145,7 +8154,7 @@ static mut multi_cp_html5_02ACC: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut multi_cp_html5_02AFD: [entity_multicodepoint_row; 2] = [
+static multi_cp_html5_02AFD: [entity_multicodepoint_row; 2] = [
     entity_multicodepoint_row {
         leading_entry: C2RustUnnamed_20 {
             default_entity: b"parsl\0" as *const u8 as *const ::core::ffi::c_char,
@@ -8161,7 +8170,7 @@ static mut multi_cp_html5_02AFD: [entity_multicodepoint_row; 2] = [
         },
     },
 ];
-static mut empty_stage3_table: [entity_stage3_row; 64] = [
+static empty_stage3_table: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -8739,7 +8748,7 @@ static mut empty_stage3_table: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00000: [entity_stage3_row; 64] = {
+static stage3_table_html5_00000: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -9325,7 +9334,7 @@ static mut stage3_table_html5_00000: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_00040: [entity_stage3_row; 64] = {
+static stage3_table_html5_00040: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -9907,7 +9916,7 @@ static mut stage3_table_html5_00040: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_00080: [entity_stage3_row; 64] = [
+static stage3_table_html5_00080: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -10485,7 +10494,7 @@ static mut stage3_table_html5_00080: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_000C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_000C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -11063,7 +11072,7 @@ static mut stage3_table_html5_000C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00100: [entity_stage3_row; 64] = [
+static stage3_table_html5_00100: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -11641,7 +11650,7 @@ static mut stage3_table_html5_00100: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00140: [entity_stage3_row; 64] = [
+static stage3_table_html5_00140: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -12219,7 +12228,7 @@ static mut stage3_table_html5_00140: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00180: [entity_stage3_row; 64] = [
+static stage3_table_html5_00180: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -12797,7 +12806,7 @@ static mut stage3_table_html5_00180: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_001C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_001C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -13375,7 +13384,7 @@ static mut stage3_table_html5_001C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00200: [entity_stage3_row; 64] = [
+static stage3_table_html5_00200: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -13953,7 +13962,7 @@ static mut stage3_table_html5_00200: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_002C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_002C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -14531,7 +14540,7 @@ static mut stage3_table_html5_002C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00300: [entity_stage3_row; 64] = [
+static stage3_table_html5_00300: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -15109,7 +15118,7 @@ static mut stage3_table_html5_00300: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00380: [entity_stage3_row; 64] = [
+static stage3_table_html5_00380: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -15687,7 +15696,7 @@ static mut stage3_table_html5_00380: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_003C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_003C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -16265,7 +16274,7 @@ static mut stage3_table_html5_003C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00400: [entity_stage3_row; 64] = [
+static stage3_table_html5_00400: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -16843,7 +16852,7 @@ static mut stage3_table_html5_00400: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_00440: [entity_stage3_row; 64] = [
+static stage3_table_html5_00440: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -17421,7 +17430,7 @@ static mut stage3_table_html5_00440: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02000: [entity_stage3_row; 64] = [
+static stage3_table_html5_02000: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -17999,7 +18008,7 @@ static mut stage3_table_html5_02000: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02040: [entity_stage3_row; 64] = {
+static stage3_table_html5_02040: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -18581,7 +18590,7 @@ static mut stage3_table_html5_02040: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02080: [entity_stage3_row; 64] = [
+static stage3_table_html5_02080: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -19159,7 +19168,7 @@ static mut stage3_table_html5_02080: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_020C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_020C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -19737,7 +19746,7 @@ static mut stage3_table_html5_020C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02100: [entity_stage3_row; 64] = [
+static stage3_table_html5_02100: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -20315,7 +20324,7 @@ static mut stage3_table_html5_02100: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02140: [entity_stage3_row; 64] = [
+static stage3_table_html5_02140: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -20893,7 +20902,7 @@ static mut stage3_table_html5_02140: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02180: [entity_stage3_row; 64] = {
+static stage3_table_html5_02180: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -21475,7 +21484,7 @@ static mut stage3_table_html5_02180: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_021C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_021C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -22053,7 +22062,7 @@ static mut stage3_table_html5_021C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02200: [entity_stage3_row; 64] = {
+static stage3_table_html5_02200: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -22647,7 +22656,7 @@ static mut stage3_table_html5_02200: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02240: [entity_stage3_row; 64] = {
+static stage3_table_html5_02240: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -23259,7 +23268,7 @@ static mut stage3_table_html5_02240: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02280: [entity_stage3_row; 64] = {
+static stage3_table_html5_02280: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -23859,7 +23868,7 @@ static mut stage3_table_html5_02280: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_022C0: [entity_stage3_row; 64] = {
+static stage3_table_html5_022C0: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -24451,7 +24460,7 @@ static mut stage3_table_html5_022C0: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02300: [entity_stage3_row; 64] = [
+static stage3_table_html5_02300: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -25029,7 +25038,7 @@ static mut stage3_table_html5_02300: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02340: [entity_stage3_row; 64] = [
+static stage3_table_html5_02340: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -25607,7 +25616,7 @@ static mut stage3_table_html5_02340: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02380: [entity_stage3_row; 64] = [
+static stage3_table_html5_02380: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -26185,7 +26194,7 @@ static mut stage3_table_html5_02380: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_023C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_023C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -26763,7 +26772,7 @@ static mut stage3_table_html5_023C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02400: [entity_stage3_row; 64] = [
+static stage3_table_html5_02400: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -27341,7 +27350,7 @@ static mut stage3_table_html5_02400: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_024C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_024C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -27919,7 +27928,7 @@ static mut stage3_table_html5_024C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02500: [entity_stage3_row; 64] = [
+static stage3_table_html5_02500: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -28497,7 +28506,7 @@ static mut stage3_table_html5_02500: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02540: [entity_stage3_row; 64] = [
+static stage3_table_html5_02540: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -29075,7 +29084,7 @@ static mut stage3_table_html5_02540: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02580: [entity_stage3_row; 64] = [
+static stage3_table_html5_02580: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -29653,7 +29662,7 @@ static mut stage3_table_html5_02580: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_025C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_025C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -30231,7 +30240,7 @@ static mut stage3_table_html5_025C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02600: [entity_stage3_row; 64] = [
+static stage3_table_html5_02600: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -30809,7 +30818,7 @@ static mut stage3_table_html5_02600: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02640: [entity_stage3_row; 64] = [
+static stage3_table_html5_02640: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -31387,7 +31396,7 @@ static mut stage3_table_html5_02640: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02700: [entity_stage3_row; 64] = [
+static stage3_table_html5_02700: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -31965,7 +31974,7 @@ static mut stage3_table_html5_02700: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02740: [entity_stage3_row; 64] = [
+static stage3_table_html5_02740: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -32543,7 +32552,7 @@ static mut stage3_table_html5_02740: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_027C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_027C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -33121,7 +33130,7 @@ static mut stage3_table_html5_027C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02900: [entity_stage3_row; 64] = {
+static stage3_table_html5_02900: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -33703,7 +33712,7 @@ static mut stage3_table_html5_02900: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02940: [entity_stage3_row; 64] = [
+static stage3_table_html5_02940: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -34281,7 +34290,7 @@ static mut stage3_table_html5_02940: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02980: [entity_stage3_row; 64] = [
+static stage3_table_html5_02980: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -34859,7 +34868,7 @@ static mut stage3_table_html5_02980: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_029C0: [entity_stage3_row; 64] = {
+static stage3_table_html5_029C0: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -35443,7 +35452,7 @@ static mut stage3_table_html5_029C0: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02A00: [entity_stage3_row; 64] = [
+static stage3_table_html5_02A00: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -36021,7 +36030,7 @@ static mut stage3_table_html5_02A00: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_02A40: [entity_stage3_row; 64] = {
+static stage3_table_html5_02A40: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -36609,7 +36618,7 @@ static mut stage3_table_html5_02A40: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02A80: [entity_stage3_row; 64] = {
+static stage3_table_html5_02A80: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -37201,7 +37210,7 @@ static mut stage3_table_html5_02A80: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_02AC0: [entity_stage3_row; 64] = {
+static stage3_table_html5_02AC0: [entity_stage3_row; 64] = {
     [
         entity_stage3_row {
             ambiguous: 0 as ::core::ffi::c_char,
@@ -37791,7 +37800,7 @@ static mut stage3_table_html5_02AC0: [entity_stage3_row; 64] = {
         },
     ]
 };
-static mut stage3_table_html5_0FB00: [entity_stage3_row; 64] = [
+static stage3_table_html5_0FB00: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -38369,7 +38378,7 @@ static mut stage3_table_html5_0FB00: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_1D480: [entity_stage3_row; 64] = [
+static stage3_table_html5_1D480: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -38947,7 +38956,7 @@ static mut stage3_table_html5_1D480: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_1D4C0: [entity_stage3_row; 64] = [
+static stage3_table_html5_1D4C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -39525,7 +39534,7 @@ static mut stage3_table_html5_1D4C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_1D500: [entity_stage3_row; 64] = [
+static stage3_table_html5_1D500: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -40103,7 +40112,7 @@ static mut stage3_table_html5_1D500: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html5_1D540: [entity_stage3_row; 64] = [
+static stage3_table_html5_1D540: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -40681,7 +40690,7 @@ static mut stage3_table_html5_1D540: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut empty_stage2_table: [entity_stage2_row; 64] = {
+static empty_stage2_table: php_zend_helpers::SyncStatic<[entity_stage2_row; 64]> = php_zend_helpers::SyncStatic({
     [
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -40748,8 +40757,8 @@ static mut empty_stage2_table: [entity_stage2_row; 64] = {
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
-};
-static mut stage2_table_html5_00000: [entity_stage2_row; 64] = {
+});
+static stage2_table_html5_00000: php_zend_helpers::SyncStatic<[entity_stage2_row; 64]> = php_zend_helpers::SyncStatic({
     [
         &raw const stage3_table_html5_00000 as *const entity_stage3_row,
         &raw const stage3_table_html5_00040 as *const entity_stage3_row,
@@ -40816,8 +40825,8 @@ static mut stage2_table_html5_00000: [entity_stage2_row; 64] = {
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
-};
-static mut stage2_table_html5_02000: [entity_stage2_row; 64] = {
+});
+static stage2_table_html5_02000: php_zend_helpers::SyncStatic<[entity_stage2_row; 64]> = php_zend_helpers::SyncStatic({
     [
         &raw const stage3_table_html5_02000 as *const entity_stage3_row,
         &raw const stage3_table_html5_02040 as *const entity_stage3_row,
@@ -40884,8 +40893,8 @@ static mut stage2_table_html5_02000: [entity_stage2_row; 64] = {
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
-};
-static mut stage2_table_html5_0F000: [entity_stage2_row; 64] = {
+});
+static stage2_table_html5_0F000: php_zend_helpers::SyncStatic<[entity_stage2_row; 64]> = php_zend_helpers::SyncStatic({
     [
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -40952,8 +40961,8 @@ static mut stage2_table_html5_0F000: [entity_stage2_row; 64] = {
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
-};
-static mut stage2_table_html5_1D000: [entity_stage2_row; 64] = {
+});
+static stage2_table_html5_1D000: php_zend_helpers::SyncStatic<[entity_stage2_row; 64]> = php_zend_helpers::SyncStatic({
     [
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -41020,8 +41029,8 @@ static mut stage2_table_html5_1D000: [entity_stage2_row; 64] = {
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
-};
-static mut entity_ms_table_html5: [entity_stage1_row; 30] = {
+});
+static entity_ms_table_html5: php_zend_helpers::SyncStatic<[entity_stage1_row; 30]> = php_zend_helpers::SyncStatic({
     [
         &raw const stage2_table_html5_00000 as *const entity_stage2_row,
         &raw const empty_stage2_table as *const entity_stage2_row,
@@ -41054,14 +41063,14 @@ static mut entity_ms_table_html5: [entity_stage1_row; 30] = {
         &raw const empty_stage2_table as *const entity_stage2_row,
         &raw const stage2_table_html5_1D000 as *const entity_stage2_row,
     ]
-};
-static mut ht_bucket_empty: [entity_cp_map; 1] = [entity_cp_map {
+});
+static ht_bucket_empty: [entity_cp_map; 1] = [entity_cp_map {
     entity: ::core::ptr::null::<::core::ffi::c_char>(),
     entity_len: 0 as ::core::ffi::c_ushort,
     codepoint1: 0 as ::core::ffi::c_uint,
     codepoint2: 0 as ::core::ffi::c_uint,
 }];
-static mut ht_bucket_html5_000: [entity_cp_map; 3] = [
+static ht_bucket_html5_000: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"realpart\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -41081,7 +41090,7 @@ static mut ht_bucket_html5_000: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_001: [entity_cp_map; 3] = [
+static ht_bucket_html5_001: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"angrt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41101,7 +41110,7 @@ static mut ht_bucket_html5_001: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_003: [entity_cp_map; 2] = [
+static ht_bucket_html5_003: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lessdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -41115,7 +41124,7 @@ static mut ht_bucket_html5_003: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_005: [entity_cp_map; 2] = [
+static ht_bucket_html5_005: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"simrarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -41129,7 +41138,7 @@ static mut ht_bucket_html5_005: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_007: [entity_cp_map; 3] = [
+static ht_bucket_html5_007: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Zscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41149,7 +41158,7 @@ static mut ht_bucket_html5_007: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_00D: [entity_cp_map; 2] = [
+static ht_bucket_html5_00D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"copf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41163,7 +41172,7 @@ static mut ht_bucket_html5_00D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_00F: [entity_cp_map; 2] = [
+static ht_bucket_html5_00F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"female\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41177,7 +41186,7 @@ static mut ht_bucket_html5_00F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_017: [entity_cp_map; 2] = [
+static ht_bucket_html5_017: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NegativeThickSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -41191,7 +41200,7 @@ static mut ht_bucket_html5_017: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_020: [entity_cp_map; 2] = [
+static ht_bucket_html5_020: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"copy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41205,7 +41214,7 @@ static mut ht_bucket_html5_020: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_022: [entity_cp_map; 3] = [
+static ht_bucket_html5_022: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"angst\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41225,7 +41234,7 @@ static mut ht_bucket_html5_022: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_024: [entity_cp_map; 2] = [
+static ht_bucket_html5_024: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqcups\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41239,7 +41248,7 @@ static mut ht_bucket_html5_024: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_027: [entity_cp_map; 4] = [
+static ht_bucket_html5_027: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Acirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41265,7 +41274,7 @@ static mut ht_bucket_html5_027: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_028: [entity_cp_map; 2] = [
+static ht_bucket_html5_028: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UpTee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41279,7 +41288,7 @@ static mut ht_bucket_html5_028: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_029: [entity_cp_map; 2] = [
+static ht_bucket_html5_029: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"TildeTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -41293,7 +41302,7 @@ static mut ht_bucket_html5_029: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_02A: [entity_cp_map; 2] = [
+static ht_bucket_html5_02A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -41307,7 +41316,7 @@ static mut ht_bucket_html5_02A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_02B: [entity_cp_map; 3] = [
+static ht_bucket_html5_02B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RightVectorBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -41327,7 +41336,7 @@ static mut ht_bucket_html5_02B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_02C: [entity_cp_map; 2] = [
+static ht_bucket_html5_02C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Uarrocir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -41341,7 +41350,7 @@ static mut ht_bucket_html5_02C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_02E: [entity_cp_map; 2] = [
+static ht_bucket_html5_02E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightTriangleBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -41355,7 +41364,7 @@ static mut ht_bucket_html5_02E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_030: [entity_cp_map; 3] = [
+static ht_bucket_html5_030: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ocy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -41375,7 +41384,7 @@ static mut ht_bucket_html5_030: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_034: [entity_cp_map; 2] = [
+static ht_bucket_html5_034: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"preccurlyeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -41389,7 +41398,7 @@ static mut ht_bucket_html5_034: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_038: [entity_cp_map; 2] = [
+static ht_bucket_html5_038: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sccue\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41403,7 +41412,7 @@ static mut ht_bucket_html5_038: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_040: [entity_cp_map; 3] = [
+static ht_bucket_html5_040: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DoubleContourIntegral\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 21 as ::core::ffi::c_ushort,
@@ -41423,7 +41432,7 @@ static mut ht_bucket_html5_040: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_047: [entity_cp_map; 2] = [
+static ht_bucket_html5_047: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"acirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41437,7 +41446,7 @@ static mut ht_bucket_html5_047: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_04C: [entity_cp_map; 2] = [
+static ht_bucket_html5_04C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"setmn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41451,7 +41460,7 @@ static mut ht_bucket_html5_04C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_04E: [entity_cp_map; 3] = [
+static ht_bucket_html5_04E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Dopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41471,7 +41480,7 @@ static mut ht_bucket_html5_04E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_051: [entity_cp_map; 2] = [
+static ht_bucket_html5_051: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SquareSuperset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -41485,7 +41494,7 @@ static mut ht_bucket_html5_051: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_059: [entity_cp_map; 2] = [
+static ht_bucket_html5_059: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"udhar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41499,7 +41508,7 @@ static mut ht_bucket_html5_059: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_05D: [entity_cp_map; 4] = [
+static ht_bucket_html5_05D: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Equal\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41525,7 +41534,7 @@ static mut ht_bucket_html5_05D: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_05F: [entity_cp_map; 2] = [
+static ht_bucket_html5_05F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"approx\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41539,7 +41548,7 @@ static mut ht_bucket_html5_05F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_060: [entity_cp_map; 2] = [
+static ht_bucket_html5_060: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"HARDcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41553,7 +41562,7 @@ static mut ht_bucket_html5_060: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_061: [entity_cp_map; 2] = [
+static ht_bucket_html5_061: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nGg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -41567,7 +41576,7 @@ static mut ht_bucket_html5_061: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_063: [entity_cp_map; 2] = [
+static ht_bucket_html5_063: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"yopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41581,7 +41590,7 @@ static mut ht_bucket_html5_063: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_064: [entity_cp_map; 2] = [
+static ht_bucket_html5_064: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prcue\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41595,7 +41604,7 @@ static mut ht_bucket_html5_064: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_065: [entity_cp_map; 2] = [
+static ht_bucket_html5_065: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"loarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41609,7 +41618,7 @@ static mut ht_bucket_html5_065: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_069: [entity_cp_map; 2] = [
+static ht_bucket_html5_069: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mho\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -41623,7 +41632,7 @@ static mut ht_bucket_html5_069: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_06A: [entity_cp_map; 2] = [
+static ht_bucket_html5_06A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"otimesas\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -41637,7 +41646,7 @@ static mut ht_bucket_html5_06A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_06D: [entity_cp_map; 2] = [
+static ht_bucket_html5_06D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"capcap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41651,7 +41660,7 @@ static mut ht_bucket_html5_06D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_06E: [entity_cp_map; 3] = [
+static ht_bucket_html5_06E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"eplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41671,7 +41680,7 @@ static mut ht_bucket_html5_06E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_06F: [entity_cp_map; 2] = [
+static ht_bucket_html5_06F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Bumpeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41685,7 +41694,7 @@ static mut ht_bucket_html5_06F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_071: [entity_cp_map; 2] = [
+static ht_bucket_html5_071: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"submult\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -41699,7 +41708,7 @@ static mut ht_bucket_html5_071: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_073: [entity_cp_map; 2] = [
+static ht_bucket_html5_073: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -41713,7 +41722,7 @@ static mut ht_bucket_html5_073: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_074: [entity_cp_map; 2] = [
+static ht_bucket_html5_074: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"auml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41727,7 +41736,7 @@ static mut ht_bucket_html5_074: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_07A: [entity_cp_map; 2] = [
+static ht_bucket_html5_07A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightDoubleBracket\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -41741,7 +41750,7 @@ static mut ht_bucket_html5_07A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_07B: [entity_cp_map; 2] = [
+static ht_bucket_html5_07B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varkappa\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -41755,7 +41764,7 @@ static mut ht_bucket_html5_07B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_07C: [entity_cp_map; 2] = [
+static ht_bucket_html5_07C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plusdo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41769,7 +41778,7 @@ static mut ht_bucket_html5_07C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_07F: [entity_cp_map; 2] = [
+static ht_bucket_html5_07F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -41783,7 +41792,7 @@ static mut ht_bucket_html5_07F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_082: [entity_cp_map; 2] = [
+static ht_bucket_html5_082: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plusdu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41797,7 +41806,7 @@ static mut ht_bucket_html5_082: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_084: [entity_cp_map; 2] = [
+static ht_bucket_html5_084: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notniva\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -41811,7 +41820,7 @@ static mut ht_bucket_html5_084: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_085: [entity_cp_map; 2] = [
+static ht_bucket_html5_085: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notnivb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -41825,7 +41834,7 @@ static mut ht_bucket_html5_085: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_086: [entity_cp_map; 2] = [
+static ht_bucket_html5_086: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notnivc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -41839,7 +41848,7 @@ static mut ht_bucket_html5_086: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_088: [entity_cp_map; 2] = [
+static ht_bucket_html5_088: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varepsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -41853,7 +41862,7 @@ static mut ht_bucket_html5_088: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_089: [entity_cp_map; 2] = [
+static ht_bucket_html5_089: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nspar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41867,7 +41876,7 @@ static mut ht_bucket_html5_089: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_08C: [entity_cp_map; 2] = [
+static ht_bucket_html5_08C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ofr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -41881,7 +41890,7 @@ static mut ht_bucket_html5_08C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_08E: [entity_cp_map; 2] = [
+static ht_bucket_html5_08E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Omega\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -41895,7 +41904,7 @@ static mut ht_bucket_html5_08E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_090: [entity_cp_map; 3] = [
+static ht_bucket_html5_090: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -41915,7 +41924,7 @@ static mut ht_bucket_html5_090: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_094: [entity_cp_map; 3] = [
+static ht_bucket_html5_094: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Succeeds\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -41935,7 +41944,7 @@ static mut ht_bucket_html5_094: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_097: [entity_cp_map; 2] = [
+static ht_bucket_html5_097: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lsqb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41949,7 +41958,7 @@ static mut ht_bucket_html5_097: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_09E: [entity_cp_map; 3] = [
+static ht_bucket_html5_09E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Qscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41969,7 +41978,7 @@ static mut ht_bucket_html5_09E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0A4: [entity_cp_map; 2] = [
+static ht_bucket_html5_0A4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Zopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -41983,7 +41992,7 @@ static mut ht_bucket_html5_0A4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0A6: [entity_cp_map; 2] = [
+static ht_bucket_html5_0A6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"triangleleft\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -41997,7 +42006,7 @@ static mut ht_bucket_html5_0A6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0AB: [entity_cp_map; 2] = [
+static ht_bucket_html5_0AB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supdsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -42011,7 +42020,7 @@ static mut ht_bucket_html5_0AB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0AC: [entity_cp_map; 2] = [
+static ht_bucket_html5_0AC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"chcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42025,7 +42034,7 @@ static mut ht_bucket_html5_0AC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0AD: [entity_cp_map; 2] = [
+static ht_bucket_html5_0AD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqsupset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -42039,7 +42048,7 @@ static mut ht_bucket_html5_0AD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0AE: [entity_cp_map; 2] = [
+static ht_bucket_html5_0AE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"omega\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42053,7 +42062,7 @@ static mut ht_bucket_html5_0AE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0AF: [entity_cp_map; 2] = [
+static ht_bucket_html5_0AF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rthree\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42067,7 +42076,7 @@ static mut ht_bucket_html5_0AF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0B0: [entity_cp_map; 4] = [
+static ht_bucket_html5_0B0: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"THORN\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42093,7 +42102,7 @@ static mut ht_bucket_html5_0B0: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0B2: [entity_cp_map; 2] = [
+static ht_bucket_html5_0B2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ocir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42107,7 +42116,7 @@ static mut ht_bucket_html5_0B2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0B8: [entity_cp_map; 3] = [
+static ht_bucket_html5_0B8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ShortDownArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -42127,7 +42136,7 @@ static mut ht_bucket_html5_0B8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0B9: [entity_cp_map; 3] = [
+static ht_bucket_html5_0B9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DownLeftTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -42147,7 +42156,7 @@ static mut ht_bucket_html5_0B9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0BA: [entity_cp_map; 3] = [
+static ht_bucket_html5_0BA: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"GreaterFullEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -42167,7 +42176,7 @@ static mut ht_bucket_html5_0BA: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0C0: [entity_cp_map; 2] = [
+static ht_bucket_html5_0C0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lozf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42181,7 +42190,7 @@ static mut ht_bucket_html5_0C0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0C4: [entity_cp_map; 2] = [
+static ht_bucket_html5_0C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ThinSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -42195,7 +42204,7 @@ static mut ht_bucket_html5_0C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0CE: [entity_cp_map; 3] = [
+static ht_bucket_html5_0CE: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"fnof\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42215,7 +42224,7 @@ static mut ht_bucket_html5_0CE: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0D1: [entity_cp_map; 2] = [
+static ht_bucket_html5_0D1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Zacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42229,7 +42238,7 @@ static mut ht_bucket_html5_0D1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0D2: [entity_cp_map; 2] = [
+static ht_bucket_html5_0D2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mdash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42243,7 +42252,7 @@ static mut ht_bucket_html5_0D2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0D3: [entity_cp_map; 2] = [
+static ht_bucket_html5_0D3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"minusb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42257,7 +42266,7 @@ static mut ht_bucket_html5_0D3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0D5: [entity_cp_map; 2] = [
+static ht_bucket_html5_0D5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"minusd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42271,7 +42280,7 @@ static mut ht_bucket_html5_0D5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0DF: [entity_cp_map; 2] = [
+static ht_bucket_html5_0DF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varsigma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -42285,7 +42294,7 @@ static mut ht_bucket_html5_0DF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0E5: [entity_cp_map; 2] = [
+static ht_bucket_html5_0E5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ntilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42299,7 +42308,7 @@ static mut ht_bucket_html5_0E5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0E6: [entity_cp_map; 3] = [
+static ht_bucket_html5_0E6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Lambda\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42319,7 +42328,7 @@ static mut ht_bucket_html5_0E6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0E8: [entity_cp_map; 2] = [
+static ht_bucket_html5_0E8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gesles\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42333,7 +42342,7 @@ static mut ht_bucket_html5_0E8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0EC: [entity_cp_map; 2] = [
+static ht_bucket_html5_0EC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSubset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -42347,7 +42356,7 @@ static mut ht_bucket_html5_0EC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0EF: [entity_cp_map; 2] = [
+static ht_bucket_html5_0EF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotLeftTriangleEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -42361,7 +42370,7 @@ static mut ht_bucket_html5_0EF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0F3: [entity_cp_map; 2] = [
+static ht_bucket_html5_0F3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LessLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -42375,7 +42384,7 @@ static mut ht_bucket_html5_0F3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0F4: [entity_cp_map; 2] = [
+static ht_bucket_html5_0F4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42389,7 +42398,7 @@ static mut ht_bucket_html5_0F4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0FA: [entity_cp_map; 2] = [
+static ht_bucket_html5_0FA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"popf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42403,7 +42412,7 @@ static mut ht_bucket_html5_0FA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0FB: [entity_cp_map; 2] = [
+static ht_bucket_html5_0FB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Agrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42417,7 +42426,7 @@ static mut ht_bucket_html5_0FB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0FD: [entity_cp_map; 2] = [
+static ht_bucket_html5_0FD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvinfin\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -42431,7 +42440,7 @@ static mut ht_bucket_html5_0FD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_0FE: [entity_cp_map; 2] = [
+static ht_bucket_html5_0FE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42445,7 +42454,7 @@ static mut ht_bucket_html5_0FE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_100: [entity_cp_map; 2] = [
+static ht_bucket_html5_100: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"diam\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42459,7 +42468,7 @@ static mut ht_bucket_html5_100: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_101: [entity_cp_map; 2] = [
+static ht_bucket_html5_101: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nesim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42473,7 +42482,7 @@ static mut ht_bucket_html5_101: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_103: [entity_cp_map; 3] = [
+static ht_bucket_html5_103: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"YIcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42493,7 +42502,7 @@ static mut ht_bucket_html5_103: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_105: [entity_cp_map; 2] = [
+static ht_bucket_html5_105: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Exists\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42507,7 +42516,7 @@ static mut ht_bucket_html5_105: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_106: [entity_cp_map; 2] = [
+static ht_bucket_html5_106: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vert\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42521,7 +42530,7 @@ static mut ht_bucket_html5_106: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_109: [entity_cp_map; 2] = [
+static ht_bucket_html5_109: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ropar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42535,7 +42544,7 @@ static mut ht_bucket_html5_109: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_10A: [entity_cp_map; 2] = [
+static ht_bucket_html5_10A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"topfork\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -42549,7 +42558,7 @@ static mut ht_bucket_html5_10A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_10B: [entity_cp_map; 2] = [
+static ht_bucket_html5_10B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nLl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -42563,7 +42572,7 @@ static mut ht_bucket_html5_10B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_10D: [entity_cp_map; 2] = [
+static ht_bucket_html5_10D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notin\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42577,7 +42586,7 @@ static mut ht_bucket_html5_10D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_10E: [entity_cp_map; 3] = [
+static ht_bucket_html5_10E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"SucceedsSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -42597,7 +42606,7 @@ static mut ht_bucket_html5_10E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_10F: [entity_cp_map; 4] = [
+static ht_bucket_html5_10F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"ImaginaryI\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -42623,7 +42632,7 @@ static mut ht_bucket_html5_10F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_110: [entity_cp_map; 3] = [
+static ht_bucket_html5_110: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LeftArrowBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -42643,7 +42652,7 @@ static mut ht_bucket_html5_110: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_111: [entity_cp_map; 2] = [
+static ht_bucket_html5_111: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownBreve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -42657,7 +42666,7 @@ static mut ht_bucket_html5_111: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_113: [entity_cp_map; 2] = [
+static ht_bucket_html5_113: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nLt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -42671,7 +42680,7 @@ static mut ht_bucket_html5_113: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_116: [entity_cp_map; 2] = [
+static ht_bucket_html5_116: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vltri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42685,7 +42694,7 @@ static mut ht_bucket_html5_116: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_11B: [entity_cp_map; 2] = [
+static ht_bucket_html5_11B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"VDash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42699,7 +42708,7 @@ static mut ht_bucket_html5_11B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_11C: [entity_cp_map; 3] = [
+static ht_bucket_html5_11C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Dstrok\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42719,7 +42728,7 @@ static mut ht_bucket_html5_11C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_11E: [entity_cp_map; 2] = [
+static ht_bucket_html5_11E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lrhar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42733,7 +42742,7 @@ static mut ht_bucket_html5_11E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_121: [entity_cp_map; 2] = [
+static ht_bucket_html5_121: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightTee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -42747,7 +42756,7 @@ static mut ht_bucket_html5_121: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_124: [entity_cp_map; 2] = [
+static ht_bucket_html5_124: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightArrowLeftArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -42761,7 +42770,7 @@ static mut ht_bucket_html5_124: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_129: [entity_cp_map; 2] = [
+static ht_bucket_html5_129: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ccirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42775,7 +42784,7 @@ static mut ht_bucket_html5_129: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_12A: [entity_cp_map; 2] = [
+static ht_bucket_html5_12A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ntrianglelefteq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -42789,7 +42798,7 @@ static mut ht_bucket_html5_12A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_12C: [entity_cp_map; 3] = [
+static ht_bucket_html5_12C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"leftharpoonup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -42809,7 +42818,7 @@ static mut ht_bucket_html5_12C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_12E: [entity_cp_map; 3] = [
+static ht_bucket_html5_12E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"darr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42829,7 +42838,7 @@ static mut ht_bucket_html5_12E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_12F: [entity_cp_map; 2] = [
+static ht_bucket_html5_12F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42843,7 +42852,7 @@ static mut ht_bucket_html5_12F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_130: [entity_cp_map; 2] = [
+static ht_bucket_html5_130: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supseteqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -42857,7 +42866,7 @@ static mut ht_bucket_html5_130: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_134: [entity_cp_map; 2] = [
+static ht_bucket_html5_134: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Scy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -42871,7 +42880,7 @@ static mut ht_bucket_html5_134: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_135: [entity_cp_map; 2] = [
+static ht_bucket_html5_135: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Hscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42885,7 +42894,7 @@ static mut ht_bucket_html5_135: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_137: [entity_cp_map; 2] = [
+static ht_bucket_html5_137: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LowerRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -42899,7 +42908,7 @@ static mut ht_bucket_html5_137: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_13A: [entity_cp_map; 3] = [
+static ht_bucket_html5_13A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"divide\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -42919,7 +42928,7 @@ static mut ht_bucket_html5_13A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_13B: [entity_cp_map; 4] = [
+static ht_bucket_html5_13B: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"LeftArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -42945,7 +42954,7 @@ static mut ht_bucket_html5_13B: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_145: [entity_cp_map; 2] = [
+static ht_bucket_html5_145: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42959,7 +42968,7 @@ static mut ht_bucket_html5_145: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_147: [entity_cp_map; 2] = [
+static ht_bucket_html5_147: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oror\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -42973,7 +42982,7 @@ static mut ht_bucket_html5_147: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_149: [entity_cp_map; 2] = [
+static ht_bucket_html5_149: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ccirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -42987,7 +42996,7 @@ static mut ht_bucket_html5_149: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_14B: [entity_cp_map; 2] = [
+static ht_bucket_html5_14B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LongLeftArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -43001,7 +43010,7 @@ static mut ht_bucket_html5_14B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_14C: [entity_cp_map; 2] = [
+static ht_bucket_html5_14C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"straightphi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -43015,7 +43024,7 @@ static mut ht_bucket_html5_14C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_14E: [entity_cp_map; 2] = [
+static ht_bucket_html5_14E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xlarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43029,7 +43038,7 @@ static mut ht_bucket_html5_14E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_14F: [entity_cp_map; 2] = [
+static ht_bucket_html5_14F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DJcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43043,7 +43052,7 @@ static mut ht_bucket_html5_14F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_158: [entity_cp_map; 3] = [
+static ht_bucket_html5_158: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nbsp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43063,7 +43072,7 @@ static mut ht_bucket_html5_158: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_159: [entity_cp_map; 2] = [
+static ht_bucket_html5_159: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"njcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43077,7 +43086,7 @@ static mut ht_bucket_html5_159: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_15B: [entity_cp_map; 2] = [
+static ht_bucket_html5_15B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Leftarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -43091,7 +43100,7 @@ static mut ht_bucket_html5_15B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_15E: [entity_cp_map; 2] = [
+static ht_bucket_html5_15E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dtrif\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43105,7 +43114,7 @@ static mut ht_bucket_html5_15E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_15F: [entity_cp_map; 2] = [
+static ht_bucket_html5_15F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -43119,7 +43128,7 @@ static mut ht_bucket_html5_15F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_161: [entity_cp_map; 2] = [
+static ht_bucket_html5_161: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"GreaterTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -43133,7 +43142,7 @@ static mut ht_bucket_html5_161: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_164: [entity_cp_map; 2] = [
+static ht_bucket_html5_164: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hamilt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -43147,7 +43156,7 @@ static mut ht_bucket_html5_164: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_165: [entity_cp_map; 2] = [
+static ht_bucket_html5_165: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Dcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -43161,7 +43170,7 @@ static mut ht_bucket_html5_165: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_168: [entity_cp_map; 2] = [
+static ht_bucket_html5_168: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftUpVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -43175,7 +43184,7 @@ static mut ht_bucket_html5_168: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_16A: [entity_cp_map; 2] = [
+static ht_bucket_html5_16A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigoplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -43189,7 +43198,7 @@ static mut ht_bucket_html5_16A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_170: [entity_cp_map; 2] = [
+static ht_bucket_html5_170: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nwarhk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -43203,7 +43212,7 @@ static mut ht_bucket_html5_170: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_173: [entity_cp_map; 3] = [
+static ht_bucket_html5_173: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"diams\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43223,7 +43232,7 @@ static mut ht_bucket_html5_173: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_17A: [entity_cp_map; 2] = [
+static ht_bucket_html5_17A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxminus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -43237,7 +43246,7 @@ static mut ht_bucket_html5_17A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_17B: [entity_cp_map; 2] = [
+static ht_bucket_html5_17B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"leftarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -43251,7 +43260,7 @@ static mut ht_bucket_html5_17B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_17C: [entity_cp_map; 2] = [
+static ht_bucket_html5_17C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"andd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43265,7 +43274,7 @@ static mut ht_bucket_html5_17C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_17F: [entity_cp_map; 2] = [
+static ht_bucket_html5_17F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NonBreakingSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -43279,7 +43288,7 @@ static mut ht_bucket_html5_17F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_181: [entity_cp_map; 2] = [
+static ht_bucket_html5_181: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xutri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43293,7 +43302,7 @@ static mut ht_bucket_html5_181: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_189: [entity_cp_map; 2] = [
+static ht_bucket_html5_189: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Longleftrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -43307,7 +43316,7 @@ static mut ht_bucket_html5_189: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_18B: [entity_cp_map; 2] = [
+static ht_bucket_html5_18B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Longleftarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -43321,7 +43330,7 @@ static mut ht_bucket_html5_18B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_18C: [entity_cp_map; 3] = [
+static ht_bucket_html5_18C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"gtrapprox\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -43341,7 +43350,7 @@ static mut ht_bucket_html5_18C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_18E: [entity_cp_map; 2] = [
+static ht_bucket_html5_18E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"andv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43355,7 +43364,7 @@ static mut ht_bucket_html5_18E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_18F: [entity_cp_map; 2] = [
+static ht_bucket_html5_18F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"equiv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43369,7 +43378,7 @@ static mut ht_bucket_html5_18F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_190: [entity_cp_map; 2] = [
+static ht_bucket_html5_190: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -43383,7 +43392,7 @@ static mut ht_bucket_html5_190: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_191: [entity_cp_map; 2] = [
+static ht_bucket_html5_191: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43397,7 +43406,7 @@ static mut ht_bucket_html5_191: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_193: [entity_cp_map; 2] = [
+static ht_bucket_html5_193: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43411,7 +43420,7 @@ static mut ht_bucket_html5_193: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_195: [entity_cp_map; 2] = [
+static ht_bucket_html5_195: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"approxeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -43425,7 +43434,7 @@ static mut ht_bucket_html5_195: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_19A: [entity_cp_map; 2] = [
+static ht_bucket_html5_19A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Del\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -43439,7 +43448,7 @@ static mut ht_bucket_html5_19A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_19C: [entity_cp_map; 2] = [
+static ht_bucket_html5_19C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -43453,7 +43462,7 @@ static mut ht_bucket_html5_19C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_19F: [entity_cp_map; 3] = [
+static ht_bucket_html5_19F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"SquareUnion\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -43473,7 +43482,7 @@ static mut ht_bucket_html5_19F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1A0: [entity_cp_map; 2] = [
+static ht_bucket_html5_1A0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Itilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -43487,7 +43496,7 @@ static mut ht_bucket_html5_1A0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1A1: [entity_cp_map; 2] = [
+static ht_bucket_html5_1A1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqsup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43501,7 +43510,7 @@ static mut ht_bucket_html5_1A1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1A2: [entity_cp_map; 3] = [
+static ht_bucket_html5_1A2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ouml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43521,7 +43530,7 @@ static mut ht_bucket_html5_1A2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1A3: [entity_cp_map; 2] = [
+static ht_bucket_html5_1A3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"AMP\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -43535,7 +43544,7 @@ static mut ht_bucket_html5_1A3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1A4: [entity_cp_map; 2] = [
+static ht_bucket_html5_1A4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plusmn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -43549,7 +43558,7 @@ static mut ht_bucket_html5_1A4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1A5: [entity_cp_map; 2] = [
+static ht_bucket_html5_1A5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43563,7 +43572,7 @@ static mut ht_bucket_html5_1A5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1A8: [entity_cp_map; 2] = [
+static ht_bucket_html5_1A8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"radic\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43577,7 +43586,7 @@ static mut ht_bucket_html5_1A8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1AB: [entity_cp_map; 2] = [
+static ht_bucket_html5_1AB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"longleftarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -43591,7 +43600,7 @@ static mut ht_bucket_html5_1AB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1AC: [entity_cp_map; 2] = [
+static ht_bucket_html5_1AC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lrcorner\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -43605,7 +43614,7 @@ static mut ht_bucket_html5_1AC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1AD: [entity_cp_map; 3] = [
+static ht_bucket_html5_1AD: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"notni\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43625,7 +43634,7 @@ static mut ht_bucket_html5_1AD: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1AE: [entity_cp_map; 2] = [
+static ht_bucket_html5_1AE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"szlig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43639,7 +43648,7 @@ static mut ht_bucket_html5_1AE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1AF: [entity_cp_map; 2] = [
+static ht_bucket_html5_1AF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ugrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -43653,7 +43662,7 @@ static mut ht_bucket_html5_1AF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1B0: [entity_cp_map; 2] = [
+static ht_bucket_html5_1B0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"imof\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43667,7 +43676,7 @@ static mut ht_bucket_html5_1B0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1B2: [entity_cp_map; 2] = [
+static ht_bucket_html5_1B2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"csub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43681,7 +43690,7 @@ static mut ht_bucket_html5_1B2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1B5: [entity_cp_map; 2] = [
+static ht_bucket_html5_1B5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43695,7 +43704,7 @@ static mut ht_bucket_html5_1B5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1B9: [entity_cp_map; 2] = [
+static ht_bucket_html5_1B9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"leftleftarrows\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -43709,7 +43718,7 @@ static mut ht_bucket_html5_1B9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1BD: [entity_cp_map; 2] = [
+static ht_bucket_html5_1BD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"backcong\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -43723,7 +43732,7 @@ static mut ht_bucket_html5_1BD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1BE: [entity_cp_map; 2] = [
+static ht_bucket_html5_1BE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"clubs\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43737,7 +43746,7 @@ static mut ht_bucket_html5_1BE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1C0: [entity_cp_map; 2] = [
+static ht_bucket_html5_1C0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"csup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43751,7 +43760,7 @@ static mut ht_bucket_html5_1C0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1C1: [entity_cp_map; 2] = [
+static ht_bucket_html5_1C1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Dfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -43765,7 +43774,7 @@ static mut ht_bucket_html5_1C1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1C4: [entity_cp_map; 2] = [
+static ht_bucket_html5_1C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"profline\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -43779,7 +43788,7 @@ static mut ht_bucket_html5_1C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1C6: [entity_cp_map; 2] = [
+static ht_bucket_html5_1C6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Zdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43793,7 +43802,7 @@ static mut ht_bucket_html5_1C6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1C9: [entity_cp_map; 2] = [
+static ht_bucket_html5_1C9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ClockwiseContourIntegral\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 24 as ::core::ffi::c_ushort,
@@ -43807,7 +43816,7 @@ static mut ht_bucket_html5_1C9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1CA: [entity_cp_map; 2] = [
+static ht_bucket_html5_1CA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"roplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -43821,7 +43830,7 @@ static mut ht_bucket_html5_1CA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1CD: [entity_cp_map; 2] = [
+static ht_bucket_html5_1CD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Rang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43835,7 +43844,7 @@ static mut ht_bucket_html5_1CD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1CE: [entity_cp_map; 2] = [
+static ht_bucket_html5_1CE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bcong\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43849,7 +43858,7 @@ static mut ht_bucket_html5_1CE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D0: [entity_cp_map; 2] = [
+static ht_bucket_html5_1D0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tshcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43863,7 +43872,7 @@ static mut ht_bucket_html5_1D0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D1: [entity_cp_map; 2] = [
+static ht_bucket_html5_1D1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43877,7 +43886,7 @@ static mut ht_bucket_html5_1D1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D2: [entity_cp_map; 2] = [
+static ht_bucket_html5_1D2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Hopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43891,7 +43900,7 @@ static mut ht_bucket_html5_1D2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D4: [entity_cp_map; 3] = [
+static ht_bucket_html5_1D4: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lpar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -43911,7 +43920,7 @@ static mut ht_bucket_html5_1D4: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D5: [entity_cp_map; 2] = [
+static ht_bucket_html5_1D5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"capbrcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -43925,7 +43934,7 @@ static mut ht_bucket_html5_1D5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D6: [entity_cp_map; 2] = [
+static ht_bucket_html5_1D6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ucy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -43939,7 +43948,7 @@ static mut ht_bucket_html5_1D6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D8: [entity_cp_map; 2] = [
+static ht_bucket_html5_1D8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ofcir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43953,7 +43962,7 @@ static mut ht_bucket_html5_1D8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1D9: [entity_cp_map; 2] = [
+static ht_bucket_html5_1D9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Breve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -43967,7 +43976,7 @@ static mut ht_bucket_html5_1D9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1DA: [entity_cp_map; 2] = [
+static ht_bucket_html5_1DA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"barvee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -43981,7 +43990,7 @@ static mut ht_bucket_html5_1DA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1DF: [entity_cp_map; 2] = [
+static ht_bucket_html5_1DF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"backsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -43995,7 +44004,7 @@ static mut ht_bucket_html5_1DF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1E0: [entity_cp_map; 3] = [
+static ht_bucket_html5_1E0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ange\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -44015,7 +44024,7 @@ static mut ht_bucket_html5_1E0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1E1: [entity_cp_map; 2] = [
+static ht_bucket_html5_1E1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -44029,7 +44038,7 @@ static mut ht_bucket_html5_1E1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1E5: [entity_cp_map; 2] = [
+static ht_bucket_html5_1E5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"realine\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -44043,7 +44052,7 @@ static mut ht_bucket_html5_1E5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1E6: [entity_cp_map; 2] = [
+static ht_bucket_html5_1E6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Oacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44057,7 +44066,7 @@ static mut ht_bucket_html5_1E6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1E7: [entity_cp_map; 3] = [
+static ht_bucket_html5_1E7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dfisht\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44077,7 +44086,7 @@ static mut ht_bucket_html5_1E7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1E8: [entity_cp_map; 2] = [
+static ht_bucket_html5_1E8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tscy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -44091,7 +44100,7 @@ static mut ht_bucket_html5_1E8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1EB: [entity_cp_map; 2] = [
+static ht_bucket_html5_1EB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lsquor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44105,7 +44114,7 @@ static mut ht_bucket_html5_1EB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1EF: [entity_cp_map; 3] = [
+static ht_bucket_html5_1EF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"naturals\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -44125,7 +44134,7 @@ static mut ht_bucket_html5_1EF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1F0: [entity_cp_map; 3] = [
+static ht_bucket_html5_1F0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DiacriticalTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -44145,7 +44154,7 @@ static mut ht_bucket_html5_1F0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1F2: [entity_cp_map; 2] = [
+static ht_bucket_html5_1F2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rHar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -44159,7 +44168,7 @@ static mut ht_bucket_html5_1F2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1F4: [entity_cp_map; 2] = [
+static ht_bucket_html5_1F4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"curlyeqprec\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -44173,7 +44182,7 @@ static mut ht_bucket_html5_1F4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1F8: [entity_cp_map; 3] = [
+static ht_bucket_html5_1F8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dtri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -44193,7 +44202,7 @@ static mut ht_bucket_html5_1F8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1F9: [entity_cp_map; 2] = [
+static ht_bucket_html5_1F9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"breve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44207,7 +44216,7 @@ static mut ht_bucket_html5_1F9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1FA: [entity_cp_map; 3] = [
+static ht_bucket_html5_1FA: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Barwed\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44227,7 +44236,7 @@ static mut ht_bucket_html5_1FA: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1FC: [entity_cp_map; 3] = [
+static ht_bucket_html5_1FC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dcaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44247,7 +44256,7 @@ static mut ht_bucket_html5_1FC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1FE: [entity_cp_map; 2] = [
+static ht_bucket_html5_1FE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsupseteqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -44261,7 +44270,7 @@ static mut ht_bucket_html5_1FE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_1FF: [entity_cp_map; 2] = [
+static ht_bucket_html5_1FF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nedot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44275,7 +44284,7 @@ static mut ht_bucket_html5_1FF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_205: [entity_cp_map; 2] = [
+static ht_bucket_html5_205: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigtriangledown\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -44289,7 +44298,7 @@ static mut ht_bucket_html5_205: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_207: [entity_cp_map; 3] = [
+static ht_bucket_html5_207: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"fcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -44309,7 +44318,7 @@ static mut ht_bucket_html5_207: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_20E: [entity_cp_map; 2] = [
+static ht_bucket_html5_20E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Union\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44323,7 +44332,7 @@ static mut ht_bucket_html5_20E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_212: [entity_cp_map; 2] = [
+static ht_bucket_html5_212: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varpropto\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -44337,7 +44346,7 @@ static mut ht_bucket_html5_212: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_213: [entity_cp_map; 2] = [
+static ht_bucket_html5_213: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CloseCurlyDoubleQuote\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 21 as ::core::ffi::c_ushort,
@@ -44351,7 +44360,7 @@ static mut ht_bucket_html5_213: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_219: [entity_cp_map; 3] = [
+static ht_bucket_html5_219: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DoubleLongRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -44371,7 +44380,7 @@ static mut ht_bucket_html5_219: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_21D: [entity_cp_map; 2] = [
+static ht_bucket_html5_21D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Umacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44385,7 +44394,7 @@ static mut ht_bucket_html5_21D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_220: [entity_cp_map; 2] = [
+static ht_bucket_html5_220: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Colon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44399,7 +44408,7 @@ static mut ht_bucket_html5_220: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_222: [entity_cp_map; 3] = [
+static ht_bucket_html5_222: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Hat\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -44419,7 +44428,7 @@ static mut ht_bucket_html5_222: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_227: [entity_cp_map; 2] = [
+static ht_bucket_html5_227: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SHCHcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44433,7 +44442,7 @@ static mut ht_bucket_html5_227: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_229: [entity_cp_map; 2] = [
+static ht_bucket_html5_229: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nLeftarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -44447,7 +44456,7 @@ static mut ht_bucket_html5_229: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_22B: [entity_cp_map; 3] = [
+static ht_bucket_html5_22B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ecirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44467,7 +44476,7 @@ static mut ht_bucket_html5_22B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_22C: [entity_cp_map; 2] = [
+static ht_bucket_html5_22C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nbumpe\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44481,7 +44490,7 @@ static mut ht_bucket_html5_22C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_22D: [entity_cp_map; 2] = [
+static ht_bucket_html5_22D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -44495,7 +44504,7 @@ static mut ht_bucket_html5_22D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_22F: [entity_cp_map; 3] = [
+static ht_bucket_html5_22F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"gtlPar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44515,7 +44524,7 @@ static mut ht_bucket_html5_22F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_230: [entity_cp_map; 2] = [
+static ht_bucket_html5_230: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gtreqqless\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -44529,7 +44538,7 @@ static mut ht_bucket_html5_230: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_232: [entity_cp_map; 2] = [
+static ht_bucket_html5_232: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ufr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -44543,7 +44552,7 @@ static mut ht_bucket_html5_232: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_234: [entity_cp_map; 2] = [
+static ht_bucket_html5_234: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cirscir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -44557,7 +44566,7 @@ static mut ht_bucket_html5_234: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_239: [entity_cp_map; 4] = [
+static ht_bucket_html5_239: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"LeftDownTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -44583,7 +44592,7 @@ static mut ht_bucket_html5_239: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_23C: [entity_cp_map; 2] = [
+static ht_bucket_html5_23C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"llhard\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44597,7 +44606,7 @@ static mut ht_bucket_html5_23C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_23D: [entity_cp_map; 2] = [
+static ht_bucket_html5_23D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"umacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44611,7 +44620,7 @@ static mut ht_bucket_html5_23D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_23E: [entity_cp_map; 2] = [
+static ht_bucket_html5_23E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lates\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44625,7 +44634,7 @@ static mut ht_bucket_html5_23E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_240: [entity_cp_map; 3] = [
+static ht_bucket_html5_240: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"colon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44645,7 +44654,7 @@ static mut ht_bucket_html5_240: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_241: [entity_cp_map; 2] = [
+static ht_bucket_html5_241: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotPrecedes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -44659,7 +44668,7 @@ static mut ht_bucket_html5_241: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_242: [entity_cp_map; 2] = [
+static ht_bucket_html5_242: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cirfnint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -44673,7 +44682,7 @@ static mut ht_bucket_html5_242: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_246: [entity_cp_map; 2] = [
+static ht_bucket_html5_246: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"barwedge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -44687,7 +44696,7 @@ static mut ht_bucket_html5_246: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_249: [entity_cp_map; 2] = [
+static ht_bucket_html5_249: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nleftarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -44701,7 +44710,7 @@ static mut ht_bucket_html5_249: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_24A: [entity_cp_map; 3] = [
+static ht_bucket_html5_24A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ubrcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44721,7 +44730,7 @@ static mut ht_bucket_html5_24A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_24B: [entity_cp_map; 5] = [
+static ht_bucket_html5_24B: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"andand\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44753,7 +44762,7 @@ static mut ht_bucket_html5_24B: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_24D: [entity_cp_map; 2] = [
+static ht_bucket_html5_24D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lharul\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44767,7 +44776,7 @@ static mut ht_bucket_html5_24D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_251: [entity_cp_map; 2] = [
+static ht_bucket_html5_251: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"smtes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44781,7 +44790,7 @@ static mut ht_bucket_html5_251: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_252: [entity_cp_map; 2] = [
+static ht_bucket_html5_252: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UnionPlus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -44795,7 +44804,7 @@ static mut ht_bucket_html5_252: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_257: [entity_cp_map; 2] = [
+static ht_bucket_html5_257: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotLeftTriangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -44809,7 +44818,7 @@ static mut ht_bucket_html5_257: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_25A: [entity_cp_map; 2] = [
+static ht_bucket_html5_25A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bne\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -44823,7 +44832,7 @@ static mut ht_bucket_html5_25A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_25B: [entity_cp_map; 2] = [
+static ht_bucket_html5_25B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gtrsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44837,7 +44846,7 @@ static mut ht_bucket_html5_25B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_25C: [entity_cp_map; 4] = [
+static ht_bucket_html5_25C: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Rarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -44863,7 +44872,7 @@ static mut ht_bucket_html5_25C: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_25D: [entity_cp_map; 4] = [
+static ht_bucket_html5_25D: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"because\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -44889,7 +44898,7 @@ static mut ht_bucket_html5_25D: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_263: [entity_cp_map; 2] = [
+static ht_bucket_html5_263: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ffr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -44903,7 +44912,7 @@ static mut ht_bucket_html5_263: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_26A: [entity_cp_map; 2] = [
+static ht_bucket_html5_26A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ubrcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44917,7 +44926,7 @@ static mut ht_bucket_html5_26A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_26B: [entity_cp_map; 3] = [
+static ht_bucket_html5_26B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"elinters\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -44937,7 +44946,7 @@ static mut ht_bucket_html5_26B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_26E: [entity_cp_map; 2] = [
+static ht_bucket_html5_26E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pluse\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -44951,7 +44960,7 @@ static mut ht_bucket_html5_26E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_274: [entity_cp_map; 2] = [
+static ht_bucket_html5_274: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CapitalDifferentialD\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -44965,7 +44974,7 @@ static mut ht_bucket_html5_274: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_277: [entity_cp_map; 2] = [
+static ht_bucket_html5_277: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"daleth\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -44979,7 +44988,7 @@ static mut ht_bucket_html5_277: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_278: [entity_cp_map; 3] = [
+static ht_bucket_html5_278: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"kscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -44999,7 +45008,7 @@ static mut ht_bucket_html5_278: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_27C: [entity_cp_map; 3] = [
+static ht_bucket_html5_27C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"SHcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45019,7 +45028,7 @@ static mut ht_bucket_html5_27C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_27E: [entity_cp_map; 3] = [
+static ht_bucket_html5_27E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"rbarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45039,7 +45048,7 @@ static mut ht_bucket_html5_27E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_283: [entity_cp_map; 2] = [
+static ht_bucket_html5_283: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tritime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -45053,7 +45062,7 @@ static mut ht_bucket_html5_283: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_28A: [entity_cp_map; 2] = [
+static ht_bucket_html5_28A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45067,7 +45076,7 @@ static mut ht_bucket_html5_28A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_294: [entity_cp_map; 2] = [
+static ht_bucket_html5_294: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Wfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45081,7 +45090,7 @@ static mut ht_bucket_html5_294: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_297: [entity_cp_map; 2] = [
+static ht_bucket_html5_297: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"HumpEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -45095,7 +45104,7 @@ static mut ht_bucket_html5_297: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_298: [entity_cp_map; 2] = [
+static ht_bucket_html5_298: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rightleftharpoons\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -45109,7 +45118,7 @@ static mut ht_bucket_html5_298: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_29D: [entity_cp_map; 2] = [
+static ht_bucket_html5_29D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frasl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45123,7 +45132,7 @@ static mut ht_bucket_html5_29D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_29F: [entity_cp_map; 4] = [
+static ht_bucket_html5_29F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"UnderBracket\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -45149,7 +45158,7 @@ static mut ht_bucket_html5_29F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2A0: [entity_cp_map; 3] = [
+static ht_bucket_html5_2A0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"euro\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45169,7 +45178,7 @@ static mut ht_bucket_html5_2A0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2A9: [entity_cp_map; 2] = [
+static ht_bucket_html5_2A9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSupersetEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -45183,7 +45192,7 @@ static mut ht_bucket_html5_2A9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2AE: [entity_cp_map; 3] = [
+static ht_bucket_html5_2AE: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cularr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45203,7 +45212,7 @@ static mut ht_bucket_html5_2AE: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2B1: [entity_cp_map; 2] = [
+static ht_bucket_html5_2B1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"napid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45217,7 +45226,7 @@ static mut ht_bucket_html5_2B1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2B2: [entity_cp_map; 2] = [
+static ht_bucket_html5_2B2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"harr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45231,7 +45240,7 @@ static mut ht_bucket_html5_2B2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2B3: [entity_cp_map; 2] = [
+static ht_bucket_html5_2B3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45245,7 +45254,7 @@ static mut ht_bucket_html5_2B3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2B9: [entity_cp_map; 3] = [
+static ht_bucket_html5_2B9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Lscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45265,7 +45274,7 @@ static mut ht_bucket_html5_2B9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2BF: [entity_cp_map; 3] = [
+static ht_bucket_html5_2BF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ENG\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45285,7 +45294,7 @@ static mut ht_bucket_html5_2BF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2C4: [entity_cp_map; 3] = [
+static ht_bucket_html5_2C4: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"esdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45305,7 +45314,7 @@ static mut ht_bucket_html5_2C4: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2C5: [entity_cp_map; 2] = [
+static ht_bucket_html5_2C5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Hfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45319,7 +45328,7 @@ static mut ht_bucket_html5_2C5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2CE: [entity_cp_map; 2] = [
+static ht_bucket_html5_2CE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -45333,7 +45342,7 @@ static mut ht_bucket_html5_2CE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2CF: [entity_cp_map; 2] = [
+static ht_bucket_html5_2CF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sqrt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45347,7 +45356,7 @@ static mut ht_bucket_html5_2CF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2D3: [entity_cp_map; 2] = [
+static ht_bucket_html5_2D3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xodot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45361,7 +45370,7 @@ static mut ht_bucket_html5_2D3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2DA: [entity_cp_map; 2] = [
+static ht_bucket_html5_2DA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ycy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45375,7 +45384,7 @@ static mut ht_bucket_html5_2DA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2DB: [entity_cp_map; 3] = [
+static ht_bucket_html5_2DB: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"hkswarow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -45395,7 +45404,7 @@ static mut ht_bucket_html5_2DB: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2DC: [entity_cp_map; 3] = [
+static ht_bucket_html5_2DC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"roang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45415,7 +45424,7 @@ static mut ht_bucket_html5_2DC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2E3: [entity_cp_map; 2] = [
+static ht_bucket_html5_2E3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CircleMinus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -45429,7 +45438,7 @@ static mut ht_bucket_html5_2E3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2E4: [entity_cp_map; 2] = [
+static ht_bucket_html5_2E4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Lcaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45443,7 +45452,7 @@ static mut ht_bucket_html5_2E4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2EB: [entity_cp_map; 2] = [
+static ht_bucket_html5_2EB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ShortLeftArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -45457,7 +45466,7 @@ static mut ht_bucket_html5_2EB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2EC: [entity_cp_map; 2] = [
+static ht_bucket_html5_2EC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Dot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45471,7 +45480,7 @@ static mut ht_bucket_html5_2EC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2EE: [entity_cp_map; 2] = [
+static ht_bucket_html5_2EE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Rightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -45485,7 +45494,7 @@ static mut ht_bucket_html5_2EE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2F0: [entity_cp_map; 2] = [
+static ht_bucket_html5_2F0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45499,7 +45508,7 @@ static mut ht_bucket_html5_2F0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2F2: [entity_cp_map; 2] = [
+static ht_bucket_html5_2F2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notinE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45513,7 +45522,7 @@ static mut ht_bucket_html5_2F2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_2F8: [entity_cp_map; 2] = [
+static ht_bucket_html5_2F8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"becaus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45527,7 +45536,7 @@ static mut ht_bucket_html5_2F8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_300: [entity_cp_map; 3] = [
+static ht_bucket_html5_300: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotEqualTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -45547,7 +45556,7 @@ static mut ht_bucket_html5_300: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_301: [entity_cp_map; 2] = [
+static ht_bucket_html5_301: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"capcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45561,7 +45570,7 @@ static mut ht_bucket_html5_301: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_304: [entity_cp_map; 2] = [
+static ht_bucket_html5_304: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"simeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45575,7 +45584,7 @@ static mut ht_bucket_html5_304: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_305: [entity_cp_map; 3] = [
+static ht_bucket_html5_305: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"forall\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45595,7 +45604,7 @@ static mut ht_bucket_html5_305: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_308: [entity_cp_map; 2] = [
+static ht_bucket_html5_308: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ruluhar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -45609,7 +45618,7 @@ static mut ht_bucket_html5_308: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_30B: [entity_cp_map; 3] = [
+static ht_bucket_html5_30B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"jcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45629,7 +45638,7 @@ static mut ht_bucket_html5_30B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_30F: [entity_cp_map; 2] = [
+static ht_bucket_html5_30F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45643,7 +45652,7 @@ static mut ht_bucket_html5_30F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_311: [entity_cp_map; 4] = [
+static ht_bucket_html5_311: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"ExponentialE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -45669,7 +45678,7 @@ static mut ht_bucket_html5_311: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_313: [entity_cp_map; 3] = [
+static ht_bucket_html5_313: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"blacksquare\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -45689,7 +45698,7 @@ static mut ht_bucket_html5_313: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_315: [entity_cp_map; 3] = [
+static ht_bucket_html5_315: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"backsimeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -45709,7 +45718,7 @@ static mut ht_bucket_html5_315: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_319: [entity_cp_map; 2] = [
+static ht_bucket_html5_319: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotPrecedesEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -45723,7 +45732,7 @@ static mut ht_bucket_html5_319: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_31A: [entity_cp_map; 2] = [
+static ht_bucket_html5_31A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"simgE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45737,7 +45746,7 @@ static mut ht_bucket_html5_31A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_31B: [entity_cp_map; 2] = [
+static ht_bucket_html5_31B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tridot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45751,7 +45760,7 @@ static mut ht_bucket_html5_31B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_326: [entity_cp_map; 2] = [
+static ht_bucket_html5_326: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleLongLeftArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -45765,7 +45774,7 @@ static mut ht_bucket_html5_326: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_329: [entity_cp_map; 2] = [
+static ht_bucket_html5_329: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"models\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45779,7 +45788,7 @@ static mut ht_bucket_html5_329: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_32A: [entity_cp_map; 3] = [
+static ht_bucket_html5_32A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"emptyv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45799,7 +45808,7 @@ static mut ht_bucket_html5_32A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_32D: [entity_cp_map; 2] = [
+static ht_bucket_html5_32D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45813,7 +45822,7 @@ static mut ht_bucket_html5_32D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_330: [entity_cp_map; 2] = [
+static ht_bucket_html5_330: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bernou\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -45827,7 +45836,7 @@ static mut ht_bucket_html5_330: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_331: [entity_cp_map; 2] = [
+static ht_bucket_html5_331: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"HumpDownHump\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -45841,7 +45850,7 @@ static mut ht_bucket_html5_331: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_336: [entity_cp_map; 2] = [
+static ht_bucket_html5_336: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"yfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -45855,7 +45864,7 @@ static mut ht_bucket_html5_336: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_338: [entity_cp_map; 2] = [
+static ht_bucket_html5_338: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"blacktriangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -45869,7 +45878,7 @@ static mut ht_bucket_html5_338: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_33B: [entity_cp_map; 2] = [
+static ht_bucket_html5_33B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"yacy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45883,7 +45892,7 @@ static mut ht_bucket_html5_33B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_33F: [entity_cp_map; 2] = [
+static ht_bucket_html5_33F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lsime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45897,7 +45906,7 @@ static mut ht_bucket_html5_33F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_340: [entity_cp_map; 2] = [
+static ht_bucket_html5_340: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotTildeEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -45911,7 +45920,7 @@ static mut ht_bucket_html5_340: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_341: [entity_cp_map; 2] = [
+static ht_bucket_html5_341: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lsimg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -45925,7 +45934,7 @@ static mut ht_bucket_html5_341: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_347: [entity_cp_map; 2] = [
+static ht_bucket_html5_347: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ncap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45939,7 +45948,7 @@ static mut ht_bucket_html5_347: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_34D: [entity_cp_map; 3] = [
+static ht_bucket_html5_34D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DD\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -45959,7 +45968,7 @@ static mut ht_bucket_html5_34D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_350: [entity_cp_map; 2] = [
+static ht_bucket_html5_350: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Cscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45973,7 +45982,7 @@ static mut ht_bucket_html5_350: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_356: [entity_cp_map; 2] = [
+static ht_bucket_html5_356: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Lopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -45987,7 +45996,7 @@ static mut ht_bucket_html5_356: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_358: [entity_cp_map; 2] = [
+static ht_bucket_html5_358: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lBarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46001,7 +46010,7 @@ static mut ht_bucket_html5_358: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_359: [entity_cp_map; 3] = [
+static ht_bucket_html5_359: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Leftrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -46021,7 +46030,7 @@ static mut ht_bucket_html5_359: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_35D: [entity_cp_map; 2] = [
+static ht_bucket_html5_35D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSquareSubset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -46035,7 +46044,7 @@ static mut ht_bucket_html5_35D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_35F: [entity_cp_map; 3] = [
+static ht_bucket_html5_35F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"sqsubset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -46055,7 +46064,7 @@ static mut ht_bucket_html5_35F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_361: [entity_cp_map; 2] = [
+static ht_bucket_html5_361: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"doublebarwedge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -46069,7 +46078,7 @@ static mut ht_bucket_html5_361: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_363: [entity_cp_map; 3] = [
+static ht_bucket_html5_363: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"blacktriangleleft\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -46089,7 +46098,7 @@ static mut ht_bucket_html5_363: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_365: [entity_cp_map; 2] = [
+static ht_bucket_html5_365: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46103,7 +46112,7 @@ static mut ht_bucket_html5_365: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_367: [entity_cp_map; 3] = [
+static ht_bucket_html5_367: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LessFullEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -46123,7 +46132,7 @@ static mut ht_bucket_html5_367: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_369: [entity_cp_map; 2] = [
+static ht_bucket_html5_369: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"GreaterSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -46137,7 +46146,7 @@ static mut ht_bucket_html5_369: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_36A: [entity_cp_map; 3] = [
+static ht_bucket_html5_36A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Uring\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46157,7 +46166,7 @@ static mut ht_bucket_html5_36A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_36B: [entity_cp_map; 3] = [
+static ht_bucket_html5_36B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"roarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46177,7 +46186,7 @@ static mut ht_bucket_html5_36B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_36D: [entity_cp_map; 2] = [
+static ht_bucket_html5_36D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Lcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -46191,7 +46200,7 @@ static mut ht_bucket_html5_36D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_36E: [entity_cp_map; 2] = [
+static ht_bucket_html5_36E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightDownVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -46205,7 +46214,7 @@ static mut ht_bucket_html5_36E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_36F: [entity_cp_map; 3] = [
+static ht_bucket_html5_36F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Sub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -46225,7 +46234,7 @@ static mut ht_bucket_html5_36F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_372: [entity_cp_map; 2] = [
+static ht_bucket_html5_372: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46239,7 +46248,7 @@ static mut ht_bucket_html5_372: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_374: [entity_cp_map; 2] = [
+static ht_bucket_html5_374: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xrArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46253,7 +46262,7 @@ static mut ht_bucket_html5_374: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_378: [entity_cp_map; 3] = [
+static ht_bucket_html5_378: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"CloseCurlyQuote\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -46273,7 +46282,7 @@ static mut ht_bucket_html5_378: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_37A: [entity_cp_map; 2] = [
+static ht_bucket_html5_37A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sum\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -46287,7 +46296,7 @@ static mut ht_bucket_html5_37A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_37C: [entity_cp_map; 2] = [
+static ht_bucket_html5_37C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46301,7 +46310,7 @@ static mut ht_bucket_html5_37C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_37D: [entity_cp_map; 2] = [
+static ht_bucket_html5_37D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -46315,7 +46324,7 @@ static mut ht_bucket_html5_37D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_37E: [entity_cp_map; 2] = [
+static ht_bucket_html5_37E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"planck\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46329,7 +46338,7 @@ static mut ht_bucket_html5_37E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_37F: [entity_cp_map; 2] = [
+static ht_bucket_html5_37F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Egrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46343,7 +46352,7 @@ static mut ht_bucket_html5_37F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_380: [entity_cp_map; 2] = [
+static ht_bucket_html5_380: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"curlywedge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -46357,7 +46366,7 @@ static mut ht_bucket_html5_380: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_382: [entity_cp_map; 2] = [
+static ht_bucket_html5_382: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"TildeFullEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -46371,7 +46380,7 @@ static mut ht_bucket_html5_382: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_383: [entity_cp_map; 2] = [
+static ht_bucket_html5_383: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"searhk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46385,7 +46394,7 @@ static mut ht_bucket_html5_383: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_386: [entity_cp_map; 4] = [
+static ht_bucket_html5_386: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"ETH\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -46411,7 +46420,7 @@ static mut ht_bucket_html5_386: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_387: [entity_cp_map; 2] = [
+static ht_bucket_html5_387: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"twoheadleftarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -46425,7 +46434,7 @@ static mut ht_bucket_html5_387: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_38A: [entity_cp_map; 3] = [
+static ht_bucket_html5_38A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Assign\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46445,7 +46454,7 @@ static mut ht_bucket_html5_38A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_38D: [entity_cp_map; 2] = [
+static ht_bucket_html5_38D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SquareIntersection\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -46459,7 +46468,7 @@ static mut ht_bucket_html5_38D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_38E: [entity_cp_map; 2] = [
+static ht_bucket_html5_38E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lmidot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46473,7 +46482,7 @@ static mut ht_bucket_html5_38E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_391: [entity_cp_map; 2] = [
+static ht_bucket_html5_391: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"kcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46487,7 +46496,7 @@ static mut ht_bucket_html5_391: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_394: [entity_cp_map; 2] = [
+static ht_bucket_html5_394: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"curren\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46501,7 +46510,7 @@ static mut ht_bucket_html5_394: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_397: [entity_cp_map; 2] = [
+static ht_bucket_html5_397: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"acute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46515,7 +46524,7 @@ static mut ht_bucket_html5_397: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_398: [entity_cp_map; 2] = [
+static ht_bucket_html5_398: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"curlyeqsucc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -46529,7 +46538,7 @@ static mut ht_bucket_html5_398: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_39C: [entity_cp_map; 2] = [
+static ht_bucket_html5_39C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Omicron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -46543,7 +46552,7 @@ static mut ht_bucket_html5_39C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_39F: [entity_cp_map; 2] = [
+static ht_bucket_html5_39F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46557,7 +46566,7 @@ static mut ht_bucket_html5_39F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3A0: [entity_cp_map; 4] = [
+static ht_bucket_html5_3A0: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Hstrok\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46583,7 +46592,7 @@ static mut ht_bucket_html5_3A0: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3A1: [entity_cp_map; 2] = [
+static ht_bucket_html5_3A1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"qint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46597,7 +46606,7 @@ static mut ht_bucket_html5_3A1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3A4: [entity_cp_map; 2] = [
+static ht_bucket_html5_3A4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sfrown\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46611,7 +46620,7 @@ static mut ht_bucket_html5_3A4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3A5: [entity_cp_map; 2] = [
+static ht_bucket_html5_3A5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"trpezium\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -46625,7 +46634,7 @@ static mut ht_bucket_html5_3A5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3A6: [entity_cp_map; 4] = [
+static ht_bucket_html5_3A6: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Yscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46651,7 +46660,7 @@ static mut ht_bucket_html5_3A6: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3A7: [entity_cp_map; 2] = [
+static ht_bucket_html5_3A7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46665,7 +46674,7 @@ static mut ht_bucket_html5_3A7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3AC: [entity_cp_map; 2] = [
+static ht_bucket_html5_3AC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46679,7 +46688,7 @@ static mut ht_bucket_html5_3AC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3B2: [entity_cp_map; 2] = [
+static ht_bucket_html5_3B2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lbbrk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46693,7 +46702,7 @@ static mut ht_bucket_html5_3B2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3B4: [entity_cp_map; 2] = [
+static ht_bucket_html5_3B4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"khcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46707,7 +46716,7 @@ static mut ht_bucket_html5_3B4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3BF: [entity_cp_map; 3] = [
+static ht_bucket_html5_3BF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Epsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -46727,7 +46736,7 @@ static mut ht_bucket_html5_3BF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3C0: [entity_cp_map; 2] = [
+static ht_bucket_html5_3C0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"GT\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -46741,7 +46750,7 @@ static mut ht_bucket_html5_3C0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3C4: [entity_cp_map; 2] = [
+static ht_bucket_html5_3C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -46755,7 +46764,7 @@ static mut ht_bucket_html5_3C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3C9: [entity_cp_map; 2] = [
+static ht_bucket_html5_3C9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Lfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -46769,7 +46778,7 @@ static mut ht_bucket_html5_3C9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3CD: [entity_cp_map; 2] = [
+static ht_bucket_html5_3CD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"succapprox\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -46783,7 +46792,7 @@ static mut ht_bucket_html5_3CD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3D0: [entity_cp_map; 2] = [
+static ht_bucket_html5_3D0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46797,7 +46806,7 @@ static mut ht_bucket_html5_3D0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3D3: [entity_cp_map; 2] = [
+static ht_bucket_html5_3D3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -46811,7 +46820,7 @@ static mut ht_bucket_html5_3D3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3D9: [entity_cp_map; 2] = [
+static ht_bucket_html5_3D9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angrtvb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -46825,7 +46834,7 @@ static mut ht_bucket_html5_3D9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3DE: [entity_cp_map; 2] = [
+static ht_bucket_html5_3DE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -46839,7 +46848,7 @@ static mut ht_bucket_html5_3DE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3E0: [entity_cp_map; 2] = [
+static ht_bucket_html5_3E0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -46853,7 +46862,7 @@ static mut ht_bucket_html5_3E0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3E1: [entity_cp_map; 2] = [
+static ht_bucket_html5_3E1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftRightVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -46867,7 +46876,7 @@ static mut ht_bucket_html5_3E1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3E3: [entity_cp_map; 2] = [
+static ht_bucket_html5_3E3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"circledast\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -46881,7 +46890,7 @@ static mut ht_bucket_html5_3E3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3E4: [entity_cp_map; 2] = [
+static ht_bucket_html5_3E4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"telrec\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -46895,7 +46904,7 @@ static mut ht_bucket_html5_3E4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3E6: [entity_cp_map; 2] = [
+static ht_bucket_html5_3E6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SucceedsTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -46909,7 +46918,7 @@ static mut ht_bucket_html5_3E6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3E9: [entity_cp_map; 2] = [
+static ht_bucket_html5_3E9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nLtv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46923,7 +46932,7 @@ static mut ht_bucket_html5_3E9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3ED: [entity_cp_map; 4] = [
+static ht_bucket_html5_3ED: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Copf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -46949,7 +46958,7 @@ static mut ht_bucket_html5_3ED: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3F1: [entity_cp_map; 2] = [
+static ht_bucket_html5_3F1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"VerticalTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -46963,7 +46972,7 @@ static mut ht_bucket_html5_3F1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3F2: [entity_cp_map; 2] = [
+static ht_bucket_html5_3F2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"parallel\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -46977,7 +46986,7 @@ static mut ht_bucket_html5_3F2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3F7: [entity_cp_map; 2] = [
+static ht_bucket_html5_3F7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"precnapprox\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -46991,7 +47000,7 @@ static mut ht_bucket_html5_3F7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3FC: [entity_cp_map; 2] = [
+static ht_bucket_html5_3FC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47005,7 +47014,7 @@ static mut ht_bucket_html5_3FC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_3FE: [entity_cp_map; 2] = [
+static ht_bucket_html5_3FE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supsetneqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -47019,7 +47028,7 @@ static mut ht_bucket_html5_3FE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_402: [entity_cp_map; 2] = [
+static ht_bucket_html5_402: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47033,7 +47042,7 @@ static mut ht_bucket_html5_402: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_405: [entity_cp_map; 2] = [
+static ht_bucket_html5_405: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mumap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47047,7 +47056,7 @@ static mut ht_bucket_html5_405: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_407: [entity_cp_map; 2] = [
+static ht_bucket_html5_407: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varsupsetneqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -47061,7 +47070,7 @@ static mut ht_bucket_html5_407: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_409: [entity_cp_map; 2] = [
+static ht_bucket_html5_409: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ReverseEquilibrium\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -47075,7 +47084,7 @@ static mut ht_bucket_html5_409: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_40E: [entity_cp_map; 2] = [
+static ht_bucket_html5_40E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ubreve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47089,7 +47098,7 @@ static mut ht_bucket_html5_40E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_40F: [entity_cp_map; 3] = [
+static ht_bucket_html5_40F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"YUcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47109,7 +47118,7 @@ static mut ht_bucket_html5_40F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_413: [entity_cp_map; 2] = [
+static ht_bucket_html5_413: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ltimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47123,7 +47132,7 @@ static mut ht_bucket_html5_413: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_41A: [entity_cp_map; 3] = [
+static ht_bucket_html5_41A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"UpperRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -47143,7 +47152,7 @@ static mut ht_bucket_html5_41A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_41B: [entity_cp_map; 2] = [
+static ht_bucket_html5_41B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Im\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -47157,7 +47166,7 @@ static mut ht_bucket_html5_41B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_421: [entity_cp_map; 2] = [
+static ht_bucket_html5_421: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"simne\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47171,7 +47180,7 @@ static mut ht_bucket_html5_421: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_423: [entity_cp_map; 2] = [
+static ht_bucket_html5_423: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ccups\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47185,7 +47194,7 @@ static mut ht_bucket_html5_423: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_424: [entity_cp_map; 2] = [
+static ht_bucket_html5_424: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nlArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47199,7 +47208,7 @@ static mut ht_bucket_html5_424: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_425: [entity_cp_map; 2] = [
+static ht_bucket_html5_425: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarrsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -47213,7 +47222,7 @@ static mut ht_bucket_html5_425: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_426: [entity_cp_map; 3] = [
+static ht_bucket_html5_426: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ncaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47233,7 +47242,7 @@ static mut ht_bucket_html5_426: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_429: [entity_cp_map; 2] = [
+static ht_bucket_html5_429: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"succeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47247,7 +47256,7 @@ static mut ht_bucket_html5_429: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_42C: [entity_cp_map; 2] = [
+static ht_bucket_html5_42C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gammad\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47261,7 +47270,7 @@ static mut ht_bucket_html5_42C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_42F: [entity_cp_map; 2] = [
+static ht_bucket_html5_42F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Icirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47275,7 +47284,7 @@ static mut ht_bucket_html5_42F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_430: [entity_cp_map; 2] = [
+static ht_bucket_html5_430: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"backepsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -47289,7 +47298,7 @@ static mut ht_bucket_html5_430: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_432: [entity_cp_map; 2] = [
+static ht_bucket_html5_432: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ddarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47303,7 +47312,7 @@ static mut ht_bucket_html5_432: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_436: [entity_cp_map; 2] = [
+static ht_bucket_html5_436: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47317,7 +47326,7 @@ static mut ht_bucket_html5_436: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_439: [entity_cp_map; 2] = [
+static ht_bucket_html5_439: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"divideontimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -47331,7 +47340,7 @@ static mut ht_bucket_html5_439: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_43C: [entity_cp_map; 2] = [
+static ht_bucket_html5_43C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"succsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -47345,7 +47354,7 @@ static mut ht_bucket_html5_43C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_43D: [entity_cp_map; 2] = [
+static ht_bucket_html5_43D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Pscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47359,7 +47368,7 @@ static mut ht_bucket_html5_43D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_43E: [entity_cp_map; 2] = [
+static ht_bucket_html5_43E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"puncsp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47373,7 +47382,7 @@ static mut ht_bucket_html5_43E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_43F: [entity_cp_map; 2] = [
+static ht_bucket_html5_43F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gtreqless\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -47387,7 +47396,7 @@ static mut ht_bucket_html5_43F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_440: [entity_cp_map; 2] = [
+static ht_bucket_html5_440: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"intcal\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47401,7 +47410,7 @@ static mut ht_bucket_html5_440: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_441: [entity_cp_map; 2] = [
+static ht_bucket_html5_441: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47415,7 +47424,7 @@ static mut ht_bucket_html5_441: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_443: [entity_cp_map; 2] = [
+static ht_bucket_html5_443: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Yopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47429,7 +47438,7 @@ static mut ht_bucket_html5_443: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_446: [entity_cp_map; 3] = [
+static ht_bucket_html5_446: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"angsph\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47449,7 +47458,7 @@ static mut ht_bucket_html5_446: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_447: [entity_cp_map; 2] = [
+static ht_bucket_html5_447: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotNestedLessLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -47463,7 +47472,7 @@ static mut ht_bucket_html5_447: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_44A: [entity_cp_map; 2] = [
+static ht_bucket_html5_44A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"PrecedesSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -47477,7 +47486,7 @@ static mut ht_bucket_html5_44A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_44F: [entity_cp_map; 2] = [
+static ht_bucket_html5_44F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"icirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47491,7 +47500,7 @@ static mut ht_bucket_html5_44F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_450: [entity_cp_map; 2] = [
+static ht_bucket_html5_450: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownLeftVectorBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -47505,7 +47514,7 @@ static mut ht_bucket_html5_450: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_454: [entity_cp_map; 2] = [
+static ht_bucket_html5_454: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Auml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47519,7 +47528,7 @@ static mut ht_bucket_html5_454: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_457: [entity_cp_map; 2] = [
+static ht_bucket_html5_457: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LJcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47533,7 +47542,7 @@ static mut ht_bucket_html5_457: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_458: [entity_cp_map; 2] = [
+static ht_bucket_html5_458: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqsube\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47547,7 +47556,7 @@ static mut ht_bucket_html5_458: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_45D: [entity_cp_map; 2] = [
+static ht_bucket_html5_45D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nprec\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47561,7 +47570,7 @@ static mut ht_bucket_html5_45D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_45F: [entity_cp_map; 3] = [
+static ht_bucket_html5_45F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ngE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -47581,7 +47590,7 @@ static mut ht_bucket_html5_45F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_465: [entity_cp_map; 2] = [
+static ht_bucket_html5_465: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LT\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -47595,7 +47604,7 @@ static mut ht_bucket_html5_465: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_466: [entity_cp_map; 2] = [
+static ht_bucket_html5_466: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ldrdhar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -47609,7 +47618,7 @@ static mut ht_bucket_html5_466: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_469: [entity_cp_map; 2] = [
+static ht_bucket_html5_469: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"utri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47623,7 +47632,7 @@ static mut ht_bucket_html5_469: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_46A: [entity_cp_map; 2] = [
+static ht_bucket_html5_46A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47637,7 +47646,7 @@ static mut ht_bucket_html5_46A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_46B: [entity_cp_map; 3] = [
+static ht_bucket_html5_46B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"late\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47657,7 +47666,7 @@ static mut ht_bucket_html5_46B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_46D: [entity_cp_map; 2] = [
+static ht_bucket_html5_46D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotNestedGreaterGreater\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 23 as ::core::ffi::c_ushort,
@@ -47671,7 +47680,7 @@ static mut ht_bucket_html5_46D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_46F: [entity_cp_map; 2] = [
+static ht_bucket_html5_46F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nwarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47685,7 +47694,7 @@ static mut ht_bucket_html5_46F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_470: [entity_cp_map; 2] = [
+static ht_bucket_html5_470: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"biguplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -47699,7 +47708,7 @@ static mut ht_bucket_html5_470: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_471: [entity_cp_map; 2] = [
+static ht_bucket_html5_471: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Pcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -47713,7 +47722,7 @@ static mut ht_bucket_html5_471: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_472: [entity_cp_map; 3] = [
+static ht_bucket_html5_472: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"bigtriangleup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -47733,7 +47742,7 @@ static mut ht_bucket_html5_472: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_473: [entity_cp_map; 2] = [
+static ht_bucket_html5_473: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"congdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -47747,7 +47756,7 @@ static mut ht_bucket_html5_473: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_475: [entity_cp_map; 2] = [
+static ht_bucket_html5_475: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"PlusMinus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -47761,7 +47770,7 @@ static mut ht_bucket_html5_475: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_479: [entity_cp_map; 3] = [
+static ht_bucket_html5_479: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"IOcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47781,7 +47790,7 @@ static mut ht_bucket_html5_479: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_47C: [entity_cp_map; 2] = [
+static ht_bucket_html5_47C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eqcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47795,7 +47804,7 @@ static mut ht_bucket_html5_47C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_47D: [entity_cp_map; 2] = [
+static ht_bucket_html5_47D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ll\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -47809,7 +47818,7 @@ static mut ht_bucket_html5_47D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_47F: [entity_cp_map; 3] = [
+static ht_bucket_html5_47F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Cayleys\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -47829,7 +47838,7 @@ static mut ht_bucket_html5_47F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_480: [entity_cp_map; 2] = [
+static ht_bucket_html5_480: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotGreater\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -47843,7 +47852,7 @@ static mut ht_bucket_html5_480: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_485: [entity_cp_map; 2] = [
+static ht_bucket_html5_485: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Lt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -47857,7 +47866,7 @@ static mut ht_bucket_html5_485: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_488: [entity_cp_map; 2] = [
+static ht_bucket_html5_488: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rotimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -47871,7 +47880,7 @@ static mut ht_bucket_html5_488: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_48C: [entity_cp_map; 2] = [
+static ht_bucket_html5_48C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"caps\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47885,7 +47894,7 @@ static mut ht_bucket_html5_48C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_48E: [entity_cp_map; 2] = [
+static ht_bucket_html5_48E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ngt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -47899,7 +47908,7 @@ static mut ht_bucket_html5_48E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_48F: [entity_cp_map; 3] = [
+static ht_bucket_html5_48F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Cross\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -47919,7 +47928,7 @@ static mut ht_bucket_html5_48F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_490: [entity_cp_map; 2] = [
+static ht_bucket_html5_490: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"VerticalSeparator\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -47933,7 +47942,7 @@ static mut ht_bucket_html5_490: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_491: [entity_cp_map; 2] = [
+static ht_bucket_html5_491: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plankv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -47947,7 +47956,7 @@ static mut ht_bucket_html5_491: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_493: [entity_cp_map; 2] = [
+static ht_bucket_html5_493: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"fscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47961,7 +47970,7 @@ static mut ht_bucket_html5_493: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_495: [entity_cp_map; 3] = [
+static ht_bucket_html5_495: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"bsol\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47981,7 +47990,7 @@ static mut ht_bucket_html5_495: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_496: [entity_cp_map; 2] = [
+static ht_bucket_html5_496: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxH\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -47995,7 +48004,7 @@ static mut ht_bucket_html5_496: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_498: [entity_cp_map; 3] = [
+static ht_bucket_html5_498: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"rightarrowtail\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -48015,7 +48024,7 @@ static mut ht_bucket_html5_498: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_499: [entity_cp_map; 2] = [
+static ht_bucket_html5_499: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48029,7 +48038,7 @@ static mut ht_bucket_html5_499: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_49F: [entity_cp_map; 2] = [
+static ht_bucket_html5_49F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lobrk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -48043,7 +48052,7 @@ static mut ht_bucket_html5_49F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4A2: [entity_cp_map; 2] = [
+static ht_bucket_html5_4A2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Acy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48057,7 +48066,7 @@ static mut ht_bucket_html5_4A2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4A4: [entity_cp_map; 4] = [
+static ht_bucket_html5_4A4: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"NotSubsetEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -48083,7 +48092,7 @@ static mut ht_bucket_html5_4A4: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4A6: [entity_cp_map; 2] = [
+static ht_bucket_html5_4A6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"precnsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -48097,7 +48106,7 @@ static mut ht_bucket_html5_4A6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4A7: [entity_cp_map; 3] = [
+static ht_bucket_html5_4A7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Mu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -48117,7 +48126,7 @@ static mut ht_bucket_html5_4A7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4AA: [entity_cp_map; 2] = [
+static ht_bucket_html5_4AA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gescc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -48131,7 +48140,7 @@ static mut ht_bucket_html5_4AA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4AB: [entity_cp_map; 2] = [
+static ht_bucket_html5_4AB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"origof\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -48145,7 +48154,7 @@ static mut ht_bucket_html5_4AB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4AE: [entity_cp_map; 2] = [
+static ht_bucket_html5_4AE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"upsih\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -48159,7 +48168,7 @@ static mut ht_bucket_html5_4AE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4AF: [entity_cp_map; 2] = [
+static ht_bucket_html5_4AF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cross\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -48173,7 +48182,7 @@ static mut ht_bucket_html5_4AF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4B2: [entity_cp_map; 2] = [
+static ht_bucket_html5_4B2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftFloor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -48187,7 +48196,7 @@ static mut ht_bucket_html5_4B2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4B6: [entity_cp_map; 2] = [
+static ht_bucket_html5_4B6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxh\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48201,7 +48210,7 @@ static mut ht_bucket_html5_4B6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4B8: [entity_cp_map; 2] = [
+static ht_bucket_html5_4B8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotGreaterEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -48215,7 +48224,7 @@ static mut ht_bucket_html5_4B8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4BC: [entity_cp_map; 2] = [
+static ht_bucket_html5_4BC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"profalar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -48229,7 +48238,7 @@ static mut ht_bucket_html5_4BC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4C0: [entity_cp_map; 2] = [
+static ht_bucket_html5_4C0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsmid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -48243,7 +48252,7 @@ static mut ht_bucket_html5_4C0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4C2: [entity_cp_map; 2] = [
+static ht_bucket_html5_4C2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48257,7 +48266,7 @@ static mut ht_bucket_html5_4C2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4C3: [entity_cp_map; 2] = [
+static ht_bucket_html5_4C3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"udarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -48271,7 +48280,7 @@ static mut ht_bucket_html5_4C3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4C4: [entity_cp_map; 2] = [
+static ht_bucket_html5_4C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48285,7 +48294,7 @@ static mut ht_bucket_html5_4C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4C5: [entity_cp_map; 2] = [
+static ht_bucket_html5_4C5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"olarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -48299,7 +48308,7 @@ static mut ht_bucket_html5_4C5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4C8: [entity_cp_map; 2] = [
+static ht_bucket_html5_4C8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Nu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -48313,7 +48322,7 @@ static mut ht_bucket_html5_4C8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4CB: [entity_cp_map; 3] = [
+static ht_bucket_html5_4CB: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotCongruent\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -48333,7 +48342,7 @@ static mut ht_bucket_html5_4CB: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4CD: [entity_cp_map; 3] = [
+static ht_bucket_html5_4CD: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Pfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48353,7 +48362,7 @@ static mut ht_bucket_html5_4CD: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4CF: [entity_cp_map; 3] = [
+static ht_bucket_html5_4CF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nis\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48373,7 +48382,7 @@ static mut ht_bucket_html5_4CF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4D0: [entity_cp_map; 2] = [
+static ht_bucket_html5_4D0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ngeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48387,7 +48396,7 @@ static mut ht_bucket_html5_4D0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4D2: [entity_cp_map; 4] = [
+static ht_bucket_html5_4D2: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"cudarrl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -48413,7 +48422,7 @@ static mut ht_bucket_html5_4D2: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4D3: [entity_cp_map; 2] = [
+static ht_bucket_html5_4D3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SubsetEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -48427,7 +48436,7 @@ static mut ht_bucket_html5_4D3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4D4: [entity_cp_map; 2] = [
+static ht_bucket_html5_4D4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48441,7 +48450,7 @@ static mut ht_bucket_html5_4D4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4D5: [entity_cp_map; 4] = [
+static ht_bucket_html5_4D5: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"complexes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -48467,7 +48476,7 @@ static mut ht_bucket_html5_4D5: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4D8: [entity_cp_map; 2] = [
+static ht_bucket_html5_4D8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cudarrr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -48481,7 +48490,7 @@ static mut ht_bucket_html5_4D8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4DA: [entity_cp_map; 2] = [
+static ht_bucket_html5_4DA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Popf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48495,7 +48504,7 @@ static mut ht_bucket_html5_4DA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4DE: [entity_cp_map; 2] = [
+static ht_bucket_html5_4DE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LongRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -48509,7 +48518,7 @@ static mut ht_bucket_html5_4DE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4DF: [entity_cp_map; 2] = [
+static ht_bucket_html5_4DF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supseteq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -48523,7 +48532,7 @@ static mut ht_bucket_html5_4DF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4E3: [entity_cp_map; 3] = [
+static ht_bucket_html5_4E3: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dollar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -48543,7 +48552,7 @@ static mut ht_bucket_html5_4E3: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4E4: [entity_cp_map; 2] = [
+static ht_bucket_html5_4E4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvgt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48557,7 +48566,7 @@ static mut ht_bucket_html5_4E4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4E6: [entity_cp_map; 4] = [
+static ht_bucket_html5_4E6: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Or\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -48583,7 +48592,7 @@ static mut ht_bucket_html5_4E6: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4E7: [entity_cp_map; 4] = [
+static ht_bucket_html5_4E7: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"nLeftrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -48609,7 +48618,7 @@ static mut ht_bucket_html5_4E7: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4E8: [entity_cp_map; 2] = [
+static ht_bucket_html5_4E8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ecir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48623,7 +48632,7 @@ static mut ht_bucket_html5_4E8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4E9: [entity_cp_map; 3] = [
+static ht_bucket_html5_4E9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"npolint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -48643,7 +48652,7 @@ static mut ht_bucket_html5_4E9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4ED: [entity_cp_map; 2] = [
+static ht_bucket_html5_4ED: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"centerdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -48657,7 +48666,7 @@ static mut ht_bucket_html5_4ED: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4F1: [entity_cp_map; 2] = [
+static ht_bucket_html5_4F1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -48671,7 +48680,7 @@ static mut ht_bucket_html5_4F1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4F7: [entity_cp_map; 2] = [
+static ht_bucket_html5_4F7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"odiv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48685,7 +48694,7 @@ static mut ht_bucket_html5_4F7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4F9: [entity_cp_map; 2] = [
+static ht_bucket_html5_4F9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48699,7 +48708,7 @@ static mut ht_bucket_html5_4F9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4FB: [entity_cp_map; 2] = [
+static ht_bucket_html5_4FB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ensp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48713,7 +48722,7 @@ static mut ht_bucket_html5_4FB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_4FE: [entity_cp_map; 3] = [
+static ht_bucket_html5_4FE: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Afr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48733,7 +48742,7 @@ static mut ht_bucket_html5_4FE: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_500: [entity_cp_map; 3] = [
+static ht_bucket_html5_500: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"iquest\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -48753,7 +48762,7 @@ static mut ht_bucket_html5_500: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_504: [entity_cp_map; 2] = [
+static ht_bucket_html5_504: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nlE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48767,7 +48776,7 @@ static mut ht_bucket_html5_504: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_506: [entity_cp_map; 3] = [
+static ht_bucket_html5_506: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Phi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48787,7 +48796,7 @@ static mut ht_bucket_html5_506: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_507: [entity_cp_map; 3] = [
+static ht_bucket_html5_507: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Pr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -48807,7 +48816,7 @@ static mut ht_bucket_html5_507: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_509: [entity_cp_map; 3] = [
+static ht_bucket_html5_509: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"SuchThat\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -48827,7 +48836,7 @@ static mut ht_bucket_html5_509: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_50E: [entity_cp_map; 2] = [
+static ht_bucket_html5_50E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Darr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48841,7 +48850,7 @@ static mut ht_bucket_html5_50E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_50F: [entity_cp_map; 2] = [
+static ht_bucket_html5_50F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Cdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48855,7 +48864,7 @@ static mut ht_bucket_html5_50F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_513: [entity_cp_map; 2] = [
+static ht_bucket_html5_513: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48869,7 +48878,7 @@ static mut ht_bucket_html5_513: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_516: [entity_cp_map; 2] = [
+static ht_bucket_html5_516: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"orderof\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -48883,7 +48892,7 @@ static mut ht_bucket_html5_516: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_518: [entity_cp_map; 3] = [
+static ht_bucket_html5_518: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"leqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48903,7 +48912,7 @@ static mut ht_bucket_html5_518: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_519: [entity_cp_map; 2] = [
+static ht_bucket_html5_519: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightTriangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -48917,7 +48926,7 @@ static mut ht_bucket_html5_519: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_51B: [entity_cp_map; 3] = [
+static ht_bucket_html5_51B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"agrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -48937,7 +48946,7 @@ static mut ht_bucket_html5_51B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_51C: [entity_cp_map; 2] = [
+static ht_bucket_html5_51C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Tab\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48951,7 +48960,7 @@ static mut ht_bucket_html5_51C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_524: [entity_cp_map; 2] = [
+static ht_bucket_html5_524: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -48965,7 +48974,7 @@ static mut ht_bucket_html5_524: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_525: [entity_cp_map; 2] = [
+static ht_bucket_html5_525: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"spades\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -48979,7 +48988,7 @@ static mut ht_bucket_html5_525: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_526: [entity_cp_map; 3] = [
+static ht_bucket_html5_526: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"gtcc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -48999,7 +49008,7 @@ static mut ht_bucket_html5_526: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_52F: [entity_cp_map; 3] = [
+static ht_bucket_html5_52F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Oslash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49019,7 +49028,7 @@ static mut ht_bucket_html5_52F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_530: [entity_cp_map; 2] = [
+static ht_bucket_html5_530: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"fopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49033,7 +49042,7 @@ static mut ht_bucket_html5_530: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_532: [entity_cp_map; 2] = [
+static ht_bucket_html5_532: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Mellintrf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -49047,7 +49056,7 @@ static mut ht_bucket_html5_532: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_533: [entity_cp_map; 2] = [
+static ht_bucket_html5_533: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nlt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49061,7 +49070,7 @@ static mut ht_bucket_html5_533: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_534: [entity_cp_map; 2] = [
+static ht_bucket_html5_534: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lparlt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49075,7 +49084,7 @@ static mut ht_bucket_html5_534: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_53B: [entity_cp_map; 2] = [
+static ht_bucket_html5_53B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ccaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49089,7 +49098,7 @@ static mut ht_bucket_html5_53B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_53C: [entity_cp_map; 3] = [
+static ht_bucket_html5_53C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Re\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -49109,7 +49118,7 @@ static mut ht_bucket_html5_53C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_53F: [entity_cp_map; 3] = [
+static ht_bucket_html5_53F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"leftharpoondown\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -49129,7 +49138,7 @@ static mut ht_bucket_html5_53F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_542: [entity_cp_map; 2] = [
+static ht_bucket_html5_542: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lrhard\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49143,7 +49152,7 @@ static mut ht_bucket_html5_542: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_543: [entity_cp_map; 4] = [
+static ht_bucket_html5_543: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"reg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49169,7 +49178,7 @@ static mut ht_bucket_html5_543: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_545: [entity_cp_map; 2] = [
+static ht_bucket_html5_545: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ShortUpArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -49183,7 +49192,7 @@ static mut ht_bucket_html5_545: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_548: [entity_cp_map; 2] = [
+static ht_bucket_html5_548: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plusacir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -49197,7 +49206,7 @@ static mut ht_bucket_html5_548: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_54F: [entity_cp_map; 4] = [
+static ht_bucket_html5_54F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"cent\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49223,7 +49232,7 @@ static mut ht_bucket_html5_54F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_550: [entity_cp_map; 3] = [
+static ht_bucket_html5_550: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lesg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49243,7 +49252,7 @@ static mut ht_bucket_html5_550: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_551: [entity_cp_map; 2] = [
+static ht_bucket_html5_551: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ohbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49257,7 +49266,7 @@ static mut ht_bucket_html5_551: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_557: [entity_cp_map; 3] = [
+static ht_bucket_html5_557: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotLessGreater\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -49277,7 +49286,7 @@ static mut ht_bucket_html5_557: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_55B: [entity_cp_map; 2] = [
+static ht_bucket_html5_55B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -49291,7 +49300,7 @@ static mut ht_bucket_html5_55B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_55D: [entity_cp_map; 2] = [
+static ht_bucket_html5_55D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSucceedsEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -49305,7 +49314,7 @@ static mut ht_bucket_html5_55D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_55F: [entity_cp_map; 2] = [
+static ht_bucket_html5_55F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DZcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49319,7 +49328,7 @@ static mut ht_bucket_html5_55F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_564: [entity_cp_map; 2] = [
+static ht_bucket_html5_564: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vartheta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -49333,7 +49342,7 @@ static mut ht_bucket_html5_564: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_565: [entity_cp_map; 2] = [
+static ht_bucket_html5_565: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ltrie\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49347,7 +49356,7 @@ static mut ht_bucket_html5_565: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_566: [entity_cp_map; 3] = [
+static ht_bucket_html5_566: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Otilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49367,7 +49376,7 @@ static mut ht_bucket_html5_566: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_56C: [entity_cp_map; 3] = [
+static ht_bucket_html5_56C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Lsh\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49387,7 +49396,7 @@ static mut ht_bucket_html5_56C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_56F: [entity_cp_map; 2] = [
+static ht_bucket_html5_56F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49401,7 +49410,7 @@ static mut ht_bucket_html5_56F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_570: [entity_cp_map; 2] = [
+static ht_bucket_html5_570: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supne\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49415,7 +49424,7 @@ static mut ht_bucket_html5_570: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_571: [entity_cp_map; 2] = [
+static ht_bucket_html5_571: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49429,7 +49438,7 @@ static mut ht_bucket_html5_571: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_572: [entity_cp_map; 2] = [
+static ht_bucket_html5_572: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UpEquilibrium\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -49443,7 +49452,7 @@ static mut ht_bucket_html5_572: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_575: [entity_cp_map; 2] = [
+static ht_bucket_html5_575: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Tcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49457,7 +49466,7 @@ static mut ht_bucket_html5_575: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_576: [entity_cp_map; 2] = [
+static ht_bucket_html5_576: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ffilig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49471,7 +49480,7 @@ static mut ht_bucket_html5_576: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_577: [entity_cp_map; 2] = [
+static ht_bucket_html5_577: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"fork\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49485,7 +49494,7 @@ static mut ht_bucket_html5_577: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_578: [entity_cp_map; 2] = [
+static ht_bucket_html5_578: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49499,7 +49508,7 @@ static mut ht_bucket_html5_578: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_57A: [entity_cp_map; 2] = [
+static ht_bucket_html5_57A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49513,7 +49522,7 @@ static mut ht_bucket_html5_57A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_57B: [entity_cp_map; 3] = [
+static ht_bucket_html5_57B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"HilbertSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -49533,7 +49542,7 @@ static mut ht_bucket_html5_57B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_57C: [entity_cp_map; 2] = [
+static ht_bucket_html5_57C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"TripleDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -49547,7 +49556,7 @@ static mut ht_bucket_html5_57C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_580: [entity_cp_map; 2] = [
+static ht_bucket_html5_580: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49561,7 +49570,7 @@ static mut ht_bucket_html5_580: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_582: [entity_cp_map; 2] = [
+static ht_bucket_html5_582: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"osol\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49575,7 +49584,7 @@ static mut ht_bucket_html5_582: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_583: [entity_cp_map; 2] = [
+static ht_bucket_html5_583: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plustwo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -49589,7 +49598,7 @@ static mut ht_bucket_html5_583: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_586: [entity_cp_map; 2] = [
+static ht_bucket_html5_586: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LessGreater\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -49603,7 +49612,7 @@ static mut ht_bucket_html5_586: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_588: [entity_cp_map; 2] = [
+static ht_bucket_html5_588: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lrarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49617,7 +49626,7 @@ static mut ht_bucket_html5_588: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_589: [entity_cp_map; 2] = [
+static ht_bucket_html5_589: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvlt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49631,7 +49640,7 @@ static mut ht_bucket_html5_589: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_58D: [entity_cp_map; 2] = [
+static ht_bucket_html5_58D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"questeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -49645,7 +49654,7 @@ static mut ht_bucket_html5_58D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_58E: [entity_cp_map; 2] = [
+static ht_bucket_html5_58E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LessTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -49659,7 +49668,7 @@ static mut ht_bucket_html5_58E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_58F: [entity_cp_map; 2] = [
+static ht_bucket_html5_58F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"djcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49673,7 +49682,7 @@ static mut ht_bucket_html5_58F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_590: [entity_cp_map; 2] = [
+static ht_bucket_html5_590: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xoplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49687,7 +49696,7 @@ static mut ht_bucket_html5_590: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_595: [entity_cp_map; 3] = [
+static ht_bucket_html5_595: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"primes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49707,7 +49716,7 @@ static mut ht_bucket_html5_595: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_596: [entity_cp_map; 2] = [
+static ht_bucket_html5_596: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"not\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49721,7 +49730,7 @@ static mut ht_bucket_html5_596: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_59A: [entity_cp_map; 2] = [
+static ht_bucket_html5_59A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angzarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -49735,7 +49744,7 @@ static mut ht_bucket_html5_59A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_59D: [entity_cp_map; 2] = [
+static ht_bucket_html5_59D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nearr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49749,7 +49758,7 @@ static mut ht_bucket_html5_59D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_59F: [entity_cp_map; 2] = [
+static ht_bucket_html5_59F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lowast\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49763,7 +49772,7 @@ static mut ht_bucket_html5_59F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5A0: [entity_cp_map; 2] = [
+static ht_bucket_html5_5A0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49777,7 +49786,7 @@ static mut ht_bucket_html5_5A0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5A3: [entity_cp_map; 2] = [
+static ht_bucket_html5_5A3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ltcir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49791,7 +49800,7 @@ static mut ht_bucket_html5_5A3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5A6: [entity_cp_map; 3] = [
+static ht_bucket_html5_5A6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ecy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49811,7 +49820,7 @@ static mut ht_bucket_html5_5A6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5A9: [entity_cp_map; 3] = [
+static ht_bucket_html5_5A9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"longleftrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -49831,7 +49840,7 @@ static mut ht_bucket_html5_5A9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5AC: [entity_cp_map; 2] = [
+static ht_bucket_html5_5AC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Uacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49845,7 +49854,7 @@ static mut ht_bucket_html5_5AC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5AD: [entity_cp_map; 2] = [
+static ht_bucket_html5_5AD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"blank\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49859,7 +49868,7 @@ static mut ht_bucket_html5_5AD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5AE: [entity_cp_map; 2] = [
+static ht_bucket_html5_5AE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rho\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -49873,7 +49882,7 @@ static mut ht_bucket_html5_5AE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5B0: [entity_cp_map; 2] = [
+static ht_bucket_html5_5B0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dharl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49887,7 +49896,7 @@ static mut ht_bucket_html5_5B0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5B1: [entity_cp_map; 2] = [
+static ht_bucket_html5_5B1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rsquor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -49901,7 +49910,7 @@ static mut ht_bucket_html5_5B1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5B5: [entity_cp_map; 3] = [
+static ht_bucket_html5_5B5: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotSquareSubsetEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -49921,7 +49930,7 @@ static mut ht_bucket_html5_5B5: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5B6: [entity_cp_map; 2] = [
+static ht_bucket_html5_5B6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dharr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49935,7 +49944,7 @@ static mut ht_bucket_html5_5B6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5B7: [entity_cp_map; 2] = [
+static ht_bucket_html5_5B7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NewLine\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -49949,7 +49958,7 @@ static mut ht_bucket_html5_5B7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5BB: [entity_cp_map; 2] = [
+static ht_bucket_html5_5BB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"odot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49963,7 +49972,7 @@ static mut ht_bucket_html5_5BB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5BC: [entity_cp_map; 2] = [
+static ht_bucket_html5_5BC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"part\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -49977,7 +49986,7 @@ static mut ht_bucket_html5_5BC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5BD: [entity_cp_map; 2] = [
+static ht_bucket_html5_5BD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cuvee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -49991,7 +50000,7 @@ static mut ht_bucket_html5_5BD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5BF: [entity_cp_map; 2] = [
+static ht_bucket_html5_5BF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lesdoto\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -50005,7 +50014,7 @@ static mut ht_bucket_html5_5BF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5C0: [entity_cp_map; 2] = [
+static ht_bucket_html5_5C0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"itilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50019,7 +50028,7 @@ static mut ht_bucket_html5_5C0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5C1: [entity_cp_map; 2] = [
+static ht_bucket_html5_5C1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Tscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -50033,7 +50042,7 @@ static mut ht_bucket_html5_5C1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5C2: [entity_cp_map; 2] = [
+static ht_bucket_html5_5C2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsubE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50047,7 +50056,7 @@ static mut ht_bucket_html5_5C2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5C4: [entity_cp_map; 2] = [
+static ht_bucket_html5_5C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ratio\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50061,7 +50070,7 @@ static mut ht_bucket_html5_5C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5D0: [entity_cp_map; 3] = [
+static ht_bucket_html5_5D0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Conint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50081,7 +50090,7 @@ static mut ht_bucket_html5_5D0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5D1: [entity_cp_map; 2] = [
+static ht_bucket_html5_5D1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Tfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50095,7 +50104,7 @@ static mut ht_bucket_html5_5D1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5D3: [entity_cp_map; 2] = [
+static ht_bucket_html5_5D3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"fllig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50109,7 +50118,7 @@ static mut ht_bucket_html5_5D3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5D5: [entity_cp_map; 2] = [
+static ht_bucket_html5_5D5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"thksim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50123,7 +50132,7 @@ static mut ht_bucket_html5_5D5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5D8: [entity_cp_map; 2] = [
+static ht_bucket_html5_5D8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Euml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -50137,7 +50146,7 @@ static mut ht_bucket_html5_5D8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5D9: [entity_cp_map; 2] = [
+static ht_bucket_html5_5D9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"chi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50151,7 +50160,7 @@ static mut ht_bucket_html5_5D9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5DB: [entity_cp_map; 2] = [
+static ht_bucket_html5_5DB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ncup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -50165,7 +50174,7 @@ static mut ht_bucket_html5_5DB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5DD: [entity_cp_map; 2] = [
+static ht_bucket_html5_5DD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SOFTcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50179,7 +50188,7 @@ static mut ht_bucket_html5_5DD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5DF: [entity_cp_map; 2] = [
+static ht_bucket_html5_5DF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bnequiv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -50193,7 +50202,7 @@ static mut ht_bucket_html5_5DF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5E2: [entity_cp_map; 2] = [
+static ht_bucket_html5_5E2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsube\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50207,7 +50216,7 @@ static mut ht_bucket_html5_5E2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5E4: [entity_cp_map; 2] = [
+static ht_bucket_html5_5E4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mapstoleft\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -50221,7 +50230,7 @@ static mut ht_bucket_html5_5E4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5E7: [entity_cp_map; 2] = [
+static ht_bucket_html5_5E7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotLessSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -50235,7 +50244,7 @@ static mut ht_bucket_html5_5E7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5EA: [entity_cp_map; 2] = [
+static ht_bucket_html5_5EA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ldrushar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -50249,7 +50258,7 @@ static mut ht_bucket_html5_5EA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5ED: [entity_cp_map; 4] = [
+static ht_bucket_html5_5ED: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Equilibrium\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -50275,7 +50284,7 @@ static mut ht_bucket_html5_5ED: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5F0: [entity_cp_map; 2] = [
+static ht_bucket_html5_5F0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Vbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -50289,7 +50298,7 @@ static mut ht_bucket_html5_5F0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5F3: [entity_cp_map; 2] = [
+static ht_bucket_html5_5F3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vnsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50303,7 +50312,7 @@ static mut ht_bucket_html5_5F3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5F6: [entity_cp_map; 3] = [
+static ht_bucket_html5_5F6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Square\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50323,7 +50332,7 @@ static mut ht_bucket_html5_5F6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5F8: [entity_cp_map; 2] = [
+static ht_bucket_html5_5F8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"And\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50337,7 +50346,7 @@ static mut ht_bucket_html5_5F8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5FA: [entity_cp_map; 2] = [
+static ht_bucket_html5_5FA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gesdoto\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -50351,7 +50360,7 @@ static mut ht_bucket_html5_5FA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_5FD: [entity_cp_map; 2] = [
+static ht_bucket_html5_5FD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50365,7 +50374,7 @@ static mut ht_bucket_html5_5FD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_601: [entity_cp_map; 4] = [
+static ht_bucket_html5_601: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"nsucc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50391,7 +50400,7 @@ static mut ht_bucket_html5_601: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_602: [entity_cp_map; 2] = [
+static ht_bucket_html5_602: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Efr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50405,7 +50414,7 @@ static mut ht_bucket_html5_602: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_603: [entity_cp_map; 3] = [
+static ht_bucket_html5_603: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Igrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50425,7 +50434,7 @@ static mut ht_bucket_html5_603: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_606: [entity_cp_map; 3] = [
+static ht_bucket_html5_606: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Xi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -50445,7 +50454,7 @@ static mut ht_bucket_html5_606: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_609: [entity_cp_map; 2] = [
+static ht_bucket_html5_609: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50459,7 +50468,7 @@ static mut ht_bucket_html5_609: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_60D: [entity_cp_map; 2] = [
+static ht_bucket_html5_60D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uogon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50473,7 +50482,7 @@ static mut ht_bucket_html5_60D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_613: [entity_cp_map; 2] = [
+static ht_bucket_html5_613: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rharul\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50487,7 +50496,7 @@ static mut ht_bucket_html5_613: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_615: [entity_cp_map; 3] = [
+static ht_bucket_html5_615: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RuleDelayed\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -50507,7 +50516,7 @@ static mut ht_bucket_html5_615: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_617: [entity_cp_map; 3] = [
+static ht_bucket_html5_617: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"jscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -50527,7 +50536,7 @@ static mut ht_bucket_html5_617: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_61A: [entity_cp_map; 2] = [
+static ht_bucket_html5_61A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"barwed\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50541,7 +50550,7 @@ static mut ht_bucket_html5_61A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_61D: [entity_cp_map; 3] = [
+static ht_bucket_html5_61D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"sopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -50561,7 +50570,7 @@ static mut ht_bucket_html5_61D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_61F: [entity_cp_map; 2] = [
+static ht_bucket_html5_61F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lesseqgtr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -50575,7 +50584,7 @@ static mut ht_bucket_html5_61F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_622: [entity_cp_map; 2] = [
+static ht_bucket_html5_622: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rdquor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50589,7 +50598,7 @@ static mut ht_bucket_html5_622: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_624: [entity_cp_map; 2] = [
+static ht_bucket_html5_624: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Lstrok\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50603,7 +50612,7 @@ static mut ht_bucket_html5_624: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_626: [entity_cp_map; 3] = [
+static ht_bucket_html5_626: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Product\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -50623,7 +50632,7 @@ static mut ht_bucket_html5_626: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_628: [entity_cp_map; 2] = [
+static ht_bucket_html5_628: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"awconint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -50637,7 +50646,7 @@ static mut ht_bucket_html5_628: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_62C: [entity_cp_map; 2] = [
+static ht_bucket_html5_62C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hearts\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50651,7 +50660,7 @@ static mut ht_bucket_html5_62C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_630: [entity_cp_map; 2] = [
+static ht_bucket_html5_630: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rlm\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50665,7 +50674,7 @@ static mut ht_bucket_html5_630: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_632: [entity_cp_map; 2] = [
+static ht_bucket_html5_632: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"comma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50679,7 +50688,7 @@ static mut ht_bucket_html5_632: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_636: [entity_cp_map; 2] = [
+static ht_bucket_html5_636: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"PartialD\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -50693,7 +50702,7 @@ static mut ht_bucket_html5_636: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_63A: [entity_cp_map; 2] = [
+static ht_bucket_html5_63A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"wedbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50707,7 +50716,7 @@ static mut ht_bucket_html5_63A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_63C: [entity_cp_map; 2] = [
+static ht_bucket_html5_63C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oline\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50721,7 +50730,7 @@ static mut ht_bucket_html5_63C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_63D: [entity_cp_map; 2] = [
+static ht_bucket_html5_63D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"OverBracket\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -50735,7 +50744,7 @@ static mut ht_bucket_html5_63D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_63E: [entity_cp_map; 2] = [
+static ht_bucket_html5_63E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RBarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50749,7 +50758,7 @@ static mut ht_bucket_html5_63E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_641: [entity_cp_map; 2] = [
+static ht_bucket_html5_641: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uharl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50763,7 +50772,7 @@ static mut ht_bucket_html5_641: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_642: [entity_cp_map; 2] = [
+static ht_bucket_html5_642: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"leftrightsquigarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -50777,7 +50786,7 @@ static mut ht_bucket_html5_642: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_645: [entity_cp_map; 4] = [
+static ht_bucket_html5_645: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"RightFloor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -50803,7 +50812,7 @@ static mut ht_bucket_html5_645: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_646: [entity_cp_map; 2] = [
+static ht_bucket_html5_646: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zigrarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -50817,7 +50826,7 @@ static mut ht_bucket_html5_646: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_647: [entity_cp_map; 2] = [
+static ht_bucket_html5_647: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uharr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50831,7 +50840,7 @@ static mut ht_bucket_html5_647: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_648: [entity_cp_map; 3] = [
+static ht_bucket_html5_648: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"gcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50851,7 +50860,7 @@ static mut ht_bucket_html5_648: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_649: [entity_cp_map; 2] = [
+static ht_bucket_html5_649: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"leqslant\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -50865,7 +50874,7 @@ static mut ht_bucket_html5_649: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_64A: [entity_cp_map; 2] = [
+static ht_bucket_html5_64A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Odblac\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -50879,7 +50888,7 @@ static mut ht_bucket_html5_64A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_651: [entity_cp_map; 3] = [
+static ht_bucket_html5_651: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"minus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50899,7 +50908,7 @@ static mut ht_bucket_html5_651: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_652: [entity_cp_map; 2] = [
+static ht_bucket_html5_652: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lrtri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50913,7 +50922,7 @@ static mut ht_bucket_html5_652: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_653: [entity_cp_map; 2] = [
+static ht_bucket_html5_653: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DiacriticalGrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -50927,7 +50936,7 @@ static mut ht_bucket_html5_653: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_655: [entity_cp_map; 2] = [
+static ht_bucket_html5_655: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"num\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -50941,7 +50950,7 @@ static mut ht_bucket_html5_655: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_657: [entity_cp_map; 2] = [
+static ht_bucket_html5_657: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"quest\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50955,7 +50964,7 @@ static mut ht_bucket_html5_657: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_658: [entity_cp_map; 3] = [
+static ht_bucket_html5_658: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Kscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -50975,7 +50984,7 @@ static mut ht_bucket_html5_658: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_659: [entity_cp_map; 2] = [
+static ht_bucket_html5_659: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lsquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -50989,7 +50998,7 @@ static mut ht_bucket_html5_659: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_65C: [entity_cp_map; 2] = [
+static ht_bucket_html5_65C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51003,7 +51012,7 @@ static mut ht_bucket_html5_65C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_65E: [entity_cp_map; 4] = [
+static ht_bucket_html5_65E: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Topf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51029,7 +51038,7 @@ static mut ht_bucket_html5_65E: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_660: [entity_cp_map; 2] = [
+static ht_bucket_html5_660: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"emptyset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -51043,7 +51052,7 @@ static mut ht_bucket_html5_660: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_669: [entity_cp_map; 2] = [
+static ht_bucket_html5_669: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UnderParenthesis\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -51057,7 +51066,7 @@ static mut ht_bucket_html5_669: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_670: [entity_cp_map; 2] = [
+static ht_bucket_html5_670: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dotplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -51071,7 +51080,7 @@ static mut ht_bucket_html5_670: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_671: [entity_cp_map; 2] = [
+static ht_bucket_html5_671: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Psi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -51085,7 +51094,7 @@ static mut ht_bucket_html5_671: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_672: [entity_cp_map; 4] = [
+static ht_bucket_html5_672: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"GJcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51111,7 +51120,7 @@ static mut ht_bucket_html5_672: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_673: [entity_cp_map; 2] = [
+static ht_bucket_html5_673: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -51125,7 +51134,7 @@ static mut ht_bucket_html5_673: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_676: [entity_cp_map; 2] = [
+static ht_bucket_html5_676: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tprime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51139,7 +51148,7 @@ static mut ht_bucket_html5_676: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_678: [entity_cp_map; 2] = [
+static ht_bucket_html5_678: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"leftrightharpoons\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -51153,7 +51162,7 @@ static mut ht_bucket_html5_678: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_679: [entity_cp_map; 2] = [
+static ht_bucket_html5_679: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rbrksld\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -51167,7 +51176,7 @@ static mut ht_bucket_html5_679: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_67D: [entity_cp_map; 3] = [
+static ht_bucket_html5_67D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ecaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51187,7 +51196,7 @@ static mut ht_bucket_html5_67D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_680: [entity_cp_map; 2] = [
+static ht_bucket_html5_680: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"capdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51201,7 +51210,7 @@ static mut ht_bucket_html5_680: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_682: [entity_cp_map; 2] = [
+static ht_bucket_html5_682: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"geq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -51215,7 +51224,7 @@ static mut ht_bucket_html5_682: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_684: [entity_cp_map; 3] = [
+static ht_bucket_html5_684: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LowerLeftArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -51235,7 +51244,7 @@ static mut ht_bucket_html5_684: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_685: [entity_cp_map; 3] = [
+static ht_bucket_html5_685: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Colone\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51255,7 +51264,7 @@ static mut ht_bucket_html5_685: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_68A: [entity_cp_map; 3] = [
+static ht_bucket_html5_68A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nrarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51275,7 +51284,7 @@ static mut ht_bucket_html5_68A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_68C: [entity_cp_map; 2] = [
+static ht_bucket_html5_68C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"flat\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51289,7 +51298,7 @@ static mut ht_bucket_html5_68C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_691: [entity_cp_map; 2] = [
+static ht_bucket_html5_691: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"there4\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51303,7 +51312,7 @@ static mut ht_bucket_html5_691: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_693: [entity_cp_map; 2] = [
+static ht_bucket_html5_693: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51317,7 +51326,7 @@ static mut ht_bucket_html5_693: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_694: [entity_cp_map; 2] = [
+static ht_bucket_html5_694: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ijlig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51331,7 +51340,7 @@ static mut ht_bucket_html5_694: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_696: [entity_cp_map; 2] = [
+static ht_bucket_html5_696: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"blacklozenge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -51345,7 +51354,7 @@ static mut ht_bucket_html5_696: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_699: [entity_cp_map; 2] = [
+static ht_bucket_html5_699: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Zeta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51359,7 +51368,7 @@ static mut ht_bucket_html5_699: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6A3: [entity_cp_map; 2] = [
+static ht_bucket_html5_6A3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"duarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51373,7 +51382,7 @@ static mut ht_bucket_html5_6A3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6A4: [entity_cp_map; 4] = [
+static ht_bucket_html5_6A4: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"DotEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -51399,7 +51408,7 @@ static mut ht_bucket_html5_6A4: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6A8: [entity_cp_map; 3] = [
+static ht_bucket_html5_6A8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cirE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51419,7 +51428,7 @@ static mut ht_bucket_html5_6A8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6A9: [entity_cp_map; 2] = [
+static ht_bucket_html5_6A9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lmoust\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51433,7 +51442,7 @@ static mut ht_bucket_html5_6A9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6AA: [entity_cp_map; 3] = [
+static ht_bucket_html5_6AA: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Icy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -51453,7 +51462,7 @@ static mut ht_bucket_html5_6AA: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6AB: [entity_cp_map; 2] = [
+static ht_bucket_html5_6AB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftCeiling\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -51467,7 +51476,7 @@ static mut ht_bucket_html5_6AB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6AE: [entity_cp_map; 2] = [
+static ht_bucket_html5_6AE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ascr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51481,7 +51490,7 @@ static mut ht_bucket_html5_6AE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6B0: [entity_cp_map; 2] = [
+static ht_bucket_html5_6B0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxtimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -51495,7 +51504,7 @@ static mut ht_bucket_html5_6B0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6B4: [entity_cp_map; 3] = [
+static ht_bucket_html5_6B4: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"jopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51515,7 +51524,7 @@ static mut ht_bucket_html5_6B4: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6B6: [entity_cp_map; 2] = [
+static ht_bucket_html5_6B6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eqcolon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -51529,7 +51538,7 @@ static mut ht_bucket_html5_6B6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6B8: [entity_cp_map; 2] = [
+static ht_bucket_html5_6B8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rbbrk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51543,7 +51552,7 @@ static mut ht_bucket_html5_6B8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6B9: [entity_cp_map; 2] = [
+static ht_bucket_html5_6B9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"homtht\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51557,7 +51566,7 @@ static mut ht_bucket_html5_6B9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6BA: [entity_cp_map; 3] = [
+static ht_bucket_html5_6BA: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ggg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -51577,7 +51586,7 @@ static mut ht_bucket_html5_6BA: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6BC: [entity_cp_map; 3] = [
+static ht_bucket_html5_6BC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"perp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51597,7 +51606,7 @@ static mut ht_bucket_html5_6BC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6BF: [entity_cp_map; 2] = [
+static ht_bucket_html5_6BF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"phone\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51611,7 +51620,7 @@ static mut ht_bucket_html5_6BF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6C0: [entity_cp_map; 3] = [
+static ht_bucket_html5_6C0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotDoubleVerticalBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -51631,7 +51640,7 @@ static mut ht_bucket_html5_6C0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6C4: [entity_cp_map; 2] = [
+static ht_bucket_html5_6C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ThickSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -51645,7 +51654,7 @@ static mut ht_bucket_html5_6C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6C5: [entity_cp_map; 2] = [
+static ht_bucket_html5_6C5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ForAll\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51659,7 +51668,7 @@ static mut ht_bucket_html5_6C5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6C6: [entity_cp_map; 2] = [
+static ht_bucket_html5_6C6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"circ\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51673,7 +51682,7 @@ static mut ht_bucket_html5_6C6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6C7: [entity_cp_map; 2] = [
+static ht_bucket_html5_6C7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Verbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51687,7 +51696,7 @@ static mut ht_bucket_html5_6C7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6C8: [entity_cp_map; 3] = [
+static ht_bucket_html5_6C8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cire\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51707,7 +51716,7 @@ static mut ht_bucket_html5_6C8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6C9: [entity_cp_map; 2] = [
+static ht_bucket_html5_6C9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"slarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51721,7 +51730,7 @@ static mut ht_bucket_html5_6C9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6CC: [entity_cp_map; 3] = [
+static ht_bucket_html5_6CC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RightDownTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -51741,7 +51750,7 @@ static mut ht_bucket_html5_6CC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6CE: [entity_cp_map; 4] = [
+static ht_bucket_html5_6CE: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"checkmark\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -51767,7 +51776,7 @@ static mut ht_bucket_html5_6CE: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6D1: [entity_cp_map; 2] = [
+static ht_bucket_html5_6D1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Backslash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -51781,7 +51790,7 @@ static mut ht_bucket_html5_6D1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6D2: [entity_cp_map; 2] = [
+static ht_bucket_html5_6D2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"fallingdotseq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -51795,7 +51804,7 @@ static mut ht_bucket_html5_6D2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6D4: [entity_cp_map; 2] = [
+static ht_bucket_html5_6D4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"swArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51809,7 +51818,7 @@ static mut ht_bucket_html5_6D4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6D5: [entity_cp_map; 3] = [
+static ht_bucket_html5_6D5: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Xfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -51829,7 +51838,7 @@ static mut ht_bucket_html5_6D5: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6D9: [entity_cp_map; 2] = [
+static ht_bucket_html5_6D9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"jmath\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51843,7 +51852,7 @@ static mut ht_bucket_html5_6D9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6DA: [entity_cp_map; 2] = [
+static ht_bucket_html5_6DA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lmoustache\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -51857,7 +51866,7 @@ static mut ht_bucket_html5_6DA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6DB: [entity_cp_map; 2] = [
+static ht_bucket_html5_6DB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownTee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -51871,7 +51880,7 @@ static mut ht_bucket_html5_6DB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6DC: [entity_cp_map; 2] = [
+static ht_bucket_html5_6DC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"reals\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51885,7 +51894,7 @@ static mut ht_bucket_html5_6DC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6DE: [entity_cp_map; 2] = [
+static ht_bucket_html5_6DE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"quaternions\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -51899,7 +51908,7 @@ static mut ht_bucket_html5_6DE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6E7: [entity_cp_map; 2] = [
+static ht_bucket_html5_6E7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vzigzag\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -51913,7 +51922,7 @@ static mut ht_bucket_html5_6E7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6EB: [entity_cp_map; 2] = [
+static ht_bucket_html5_6EB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pound\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -51927,7 +51936,7 @@ static mut ht_bucket_html5_6EB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6EE: [entity_cp_map; 2] = [
+static ht_bucket_html5_6EE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"permil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -51941,7 +51950,7 @@ static mut ht_bucket_html5_6EE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6EF: [entity_cp_map; 4] = [
+static ht_bucket_html5_6EF: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Bscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51967,7 +51976,7 @@ static mut ht_bucket_html5_6EF: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6F5: [entity_cp_map; 2] = [
+static ht_bucket_html5_6F5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Kopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -51981,7 +51990,7 @@ static mut ht_bucket_html5_6F5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6F7: [entity_cp_map; 5] = [
+static ht_bucket_html5_6F7: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"Tilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52013,7 +52022,7 @@ static mut ht_bucket_html5_6F7: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_6FB: [entity_cp_map; 2] = [
+static ht_bucket_html5_6FB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"triangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -52027,7 +52036,7 @@ static mut ht_bucket_html5_6FB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_704: [entity_cp_map; 3] = [
+static ht_bucket_html5_704: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lcaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52047,7 +52056,7 @@ static mut ht_bucket_html5_704: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_705: [entity_cp_map; 2] = [
+static ht_bucket_html5_705: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"asympeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -52061,7 +52070,7 @@ static mut ht_bucket_html5_705: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_706: [entity_cp_map; 2] = [
+static ht_bucket_html5_706: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ifr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52075,7 +52084,7 @@ static mut ht_bucket_html5_706: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_707: [entity_cp_map; 2] = [
+static ht_bucket_html5_707: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -52089,7 +52098,7 @@ static mut ht_bucket_html5_707: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_709: [entity_cp_map; 2] = [
+static ht_bucket_html5_709: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nVdash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52103,7 +52112,7 @@ static mut ht_bucket_html5_709: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_70C: [entity_cp_map; 3] = [
+static ht_bucket_html5_70C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"hairsp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52123,7 +52132,7 @@ static mut ht_bucket_html5_70C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_70E: [entity_cp_map; 3] = [
+static ht_bucket_html5_70E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lbrace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52143,7 +52152,7 @@ static mut ht_bucket_html5_70E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_70F: [entity_cp_map; 2] = [
+static ht_bucket_html5_70F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Dagger\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52157,7 +52166,7 @@ static mut ht_bucket_html5_70F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_712: [entity_cp_map; 2] = [
+static ht_bucket_html5_712: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rsh\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52171,7 +52180,7 @@ static mut ht_bucket_html5_712: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_714: [entity_cp_map; 4] = [
+static ht_bucket_html5_714: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"eqslantless\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -52197,7 +52206,7 @@ static mut ht_bucket_html5_714: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_715: [entity_cp_map; 2] = [
+static ht_bucket_html5_715: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uHar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52211,7 +52220,7 @@ static mut ht_bucket_html5_715: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_717: [entity_cp_map; 2] = [
+static ht_bucket_html5_717: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52225,7 +52234,7 @@ static mut ht_bucket_html5_717: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_719: [entity_cp_map; 2] = [
+static ht_bucket_html5_719: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"complement\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -52239,7 +52248,7 @@ static mut ht_bucket_html5_719: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_71B: [entity_cp_map; 2] = [
+static ht_bucket_html5_71B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52253,7 +52262,7 @@ static mut ht_bucket_html5_71B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_71E: [entity_cp_map; 2] = [
+static ht_bucket_html5_71E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxDL\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52267,7 +52276,7 @@ static mut ht_bucket_html5_71E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_71F: [entity_cp_map; 2] = [
+static ht_bucket_html5_71F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"micro\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52281,7 +52290,7 @@ static mut ht_bucket_html5_71F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_723: [entity_cp_map; 2] = [
+static ht_bucket_html5_723: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"horbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52295,7 +52304,7 @@ static mut ht_bucket_html5_723: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_724: [entity_cp_map; 2] = [
+static ht_bucket_html5_724: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxDR\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52309,7 +52318,7 @@ static mut ht_bucket_html5_724: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_727: [entity_cp_map; 2] = [
+static ht_bucket_html5_727: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bsolhsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -52323,7 +52332,7 @@ static mut ht_bucket_html5_727: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_729: [entity_cp_map; 4] = [
+static ht_bucket_html5_729: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"ac\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -52349,7 +52358,7 @@ static mut ht_bucket_html5_729: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_72C: [entity_cp_map; 2] = [
+static ht_bucket_html5_72C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"af\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -52363,7 +52372,7 @@ static mut ht_bucket_html5_72C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_72D: [entity_cp_map; 2] = [
+static ht_bucket_html5_72D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bullet\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52377,7 +52386,7 @@ static mut ht_bucket_html5_72D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_72E: [entity_cp_map; 2] = [
+static ht_bucket_html5_72E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"demptyv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -52391,7 +52400,7 @@ static mut ht_bucket_html5_72E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_733: [entity_cp_map; 2] = [
+static ht_bucket_html5_733: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"geqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52405,7 +52414,7 @@ static mut ht_bucket_html5_733: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_734: [entity_cp_map; 2] = [
+static ht_bucket_html5_734: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uuarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52419,7 +52428,7 @@ static mut ht_bucket_html5_734: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_735: [entity_cp_map; 3] = [
+static ht_bucket_html5_735: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ocirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52439,7 +52448,7 @@ static mut ht_bucket_html5_735: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_736: [entity_cp_map; 2] = [
+static ht_bucket_html5_736: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -52453,7 +52462,7 @@ static mut ht_bucket_html5_736: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_738: [entity_cp_map; 2] = [
+static ht_bucket_html5_738: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bNot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52467,7 +52476,7 @@ static mut ht_bucket_html5_738: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_73B: [entity_cp_map; 2] = [
+static ht_bucket_html5_73B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CirclePlus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -52481,7 +52490,7 @@ static mut ht_bucket_html5_73B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_73D: [entity_cp_map; 4] = [
+static ht_bucket_html5_73D: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"glE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52507,7 +52516,7 @@ static mut ht_bucket_html5_73D: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_73E: [entity_cp_map; 2] = [
+static ht_bucket_html5_73E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxDl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52521,7 +52530,7 @@ static mut ht_bucket_html5_73E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_73F: [entity_cp_map; 2] = [
+static ht_bucket_html5_73F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52535,7 +52544,7 @@ static mut ht_bucket_html5_73F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_744: [entity_cp_map; 2] = [
+static ht_bucket_html5_744: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxDr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52549,7 +52558,7 @@ static mut ht_bucket_html5_744: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_745: [entity_cp_map; 2] = [
+static ht_bucket_html5_745: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Xscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52563,7 +52572,7 @@ static mut ht_bucket_html5_745: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_749: [entity_cp_map; 3] = [
+static ht_bucket_html5_749: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dlcrop\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52583,7 +52592,7 @@ static mut ht_bucket_html5_749: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_74B: [entity_cp_map; 3] = [
+static ht_bucket_html5_74B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"aopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52603,7 +52612,7 @@ static mut ht_bucket_html5_74B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_74C: [entity_cp_map; 2] = [
+static ht_bucket_html5_74C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"kcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52617,7 +52626,7 @@ static mut ht_bucket_html5_74C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_74F: [entity_cp_map; 2] = [
+static ht_bucket_html5_74F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larrfs\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52631,7 +52640,7 @@ static mut ht_bucket_html5_74F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_751: [entity_cp_map; 2] = [
+static ht_bucket_html5_751: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rcub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52645,7 +52654,7 @@ static mut ht_bucket_html5_751: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_754: [entity_cp_map; 2] = [
+static ht_bucket_html5_754: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nrtri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52659,7 +52668,7 @@ static mut ht_bucket_html5_754: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_755: [entity_cp_map; 3] = [
+static ht_bucket_html5_755: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nparsl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52679,7 +52688,7 @@ static mut ht_bucket_html5_755: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_759: [entity_cp_map; 2] = [
+static ht_bucket_html5_759: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gla\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52693,7 +52702,7 @@ static mut ht_bucket_html5_759: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_75C: [entity_cp_map; 2] = [
+static ht_bucket_html5_75C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Iuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52707,7 +52716,7 @@ static mut ht_bucket_html5_75C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_75F: [entity_cp_map; 2] = [
+static ht_bucket_html5_75F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mcomma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52721,7 +52730,7 @@ static mut ht_bucket_html5_75F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_762: [entity_cp_map; 2] = [
+static ht_bucket_html5_762: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"glj\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52735,7 +52744,7 @@ static mut ht_bucket_html5_762: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_763: [entity_cp_map; 2] = [
+static ht_bucket_html5_763: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Map\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52749,7 +52758,7 @@ static mut ht_bucket_html5_763: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_765: [entity_cp_map; 2] = [
+static ht_bucket_html5_765: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"copysr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52763,7 +52772,7 @@ static mut ht_bucket_html5_765: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_766: [entity_cp_map; 3] = [
+static ht_bucket_html5_766: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DownTeeArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -52783,7 +52792,7 @@ static mut ht_bucket_html5_766: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_768: [entity_cp_map; 2] = [
+static ht_bucket_html5_768: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"awint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52797,7 +52806,7 @@ static mut ht_bucket_html5_768: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_76E: [entity_cp_map; 3] = [
+static ht_bucket_html5_76E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DownRightVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -52817,7 +52826,7 @@ static mut ht_bucket_html5_76E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_770: [entity_cp_map; 2] = [
+static ht_bucket_html5_770: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gesl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52831,7 +52840,7 @@ static mut ht_bucket_html5_770: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_772: [entity_cp_map; 2] = [
+static ht_bucket_html5_772: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotCupCap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -52845,7 +52854,7 @@ static mut ht_bucket_html5_772: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_776: [entity_cp_map; 2] = [
+static ht_bucket_html5_776: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"blacktriangleright\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -52859,7 +52868,7 @@ static mut ht_bucket_html5_776: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_777: [entity_cp_map; 2] = [
+static ht_bucket_html5_777: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -52873,7 +52882,7 @@ static mut ht_bucket_html5_777: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_779: [entity_cp_map; 2] = [
+static ht_bucket_html5_779: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"leftrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -52887,7 +52896,7 @@ static mut ht_bucket_html5_779: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_77A: [entity_cp_map; 2] = [
+static ht_bucket_html5_77A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Abreve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52901,7 +52910,7 @@ static mut ht_bucket_html5_77A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_77F: [entity_cp_map; 4] = [
+static ht_bucket_html5_77F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Uarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52927,7 +52936,7 @@ static mut ht_bucket_html5_77F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_781: [entity_cp_map; 2] = [
+static ht_bucket_html5_781: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -52941,7 +52950,7 @@ static mut ht_bucket_html5_781: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_783: [entity_cp_map; 2] = [
+static ht_bucket_html5_783: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nabla\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -52955,7 +52964,7 @@ static mut ht_bucket_html5_783: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_787: [entity_cp_map; 3] = [
+static ht_bucket_html5_787: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Lang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -52975,7 +52984,7 @@ static mut ht_bucket_html5_787: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_789: [entity_cp_map; 2] = [
+static ht_bucket_html5_789: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larrhk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -52989,7 +52998,7 @@ static mut ht_bucket_html5_789: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_78C: [entity_cp_map; 3] = [
+static ht_bucket_html5_78C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Bopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53009,7 +53018,7 @@ static mut ht_bucket_html5_78C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_78D: [entity_cp_map; 3] = [
+static ht_bucket_html5_78D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -53029,7 +53038,7 @@ static mut ht_bucket_html5_78D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_78E: [entity_cp_map; 2] = [
+static ht_bucket_html5_78E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsce\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53043,7 +53052,7 @@ static mut ht_bucket_html5_78E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_790: [entity_cp_map; 3] = [
+static ht_bucket_html5_790: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nshortparallel\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -53063,7 +53072,7 @@ static mut ht_bucket_html5_790: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_794: [entity_cp_map; 2] = [
+static ht_bucket_html5_794: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"OpenCurlyQuote\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -53077,7 +53086,7 @@ static mut ht_bucket_html5_794: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_797: [entity_cp_map; 2] = [
+static ht_bucket_html5_797: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bsolb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53091,7 +53100,7 @@ static mut ht_bucket_html5_797: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_798: [entity_cp_map; 2] = [
+static ht_bucket_html5_798: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DScy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53105,7 +53114,7 @@ static mut ht_bucket_html5_798: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_79A: [entity_cp_map; 3] = [
+static ht_bucket_html5_79A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"boxHD\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53125,7 +53134,7 @@ static mut ht_bucket_html5_79A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_79B: [entity_cp_map; 2] = [
+static ht_bucket_html5_79B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53139,7 +53148,7 @@ static mut ht_bucket_html5_79B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_79D: [entity_cp_map; 2] = [
+static ht_bucket_html5_79D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lEg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -53153,7 +53162,7 @@ static mut ht_bucket_html5_79D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_79F: [entity_cp_map; 4] = [
+static ht_bucket_html5_79F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"egrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53179,7 +53188,7 @@ static mut ht_bucket_html5_79F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7A0: [entity_cp_map; 3] = [
+static ht_bucket_html5_7A0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"COPY\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53199,7 +53208,7 @@ static mut ht_bucket_html5_7A0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7A1: [entity_cp_map; 2] = [
+static ht_bucket_html5_7A1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"wopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53213,7 +53222,7 @@ static mut ht_bucket_html5_7A1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7A2: [entity_cp_map; 2] = [
+static ht_bucket_html5_7A2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotRightTriangleEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 21 as ::core::ffi::c_ushort,
@@ -53227,7 +53236,7 @@ static mut ht_bucket_html5_7A2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7A5: [entity_cp_map; 2] = [
+static ht_bucket_html5_7A5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"robrk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53241,7 +53250,7 @@ static mut ht_bucket_html5_7A5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7A8: [entity_cp_map; 3] = [
+static ht_bucket_html5_7A8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"kfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -53261,7 +53270,7 @@ static mut ht_bucket_html5_7A8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7AA: [entity_cp_map; 2] = [
+static ht_bucket_html5_7AA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xhArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53275,7 +53284,7 @@ static mut ht_bucket_html5_7AA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7AB: [entity_cp_map; 2] = [
+static ht_bucket_html5_7AB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxHU\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53289,7 +53298,7 @@ static mut ht_bucket_html5_7AB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7AC: [entity_cp_map; 2] = [
+static ht_bucket_html5_7AC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lHar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53303,7 +53312,7 @@ static mut ht_bucket_html5_7AC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7AE: [entity_cp_map; 2] = [
+static ht_bucket_html5_7AE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Mcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -53317,7 +53326,7 @@ static mut ht_bucket_html5_7AE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7AF: [entity_cp_map; 2] = [
+static ht_bucket_html5_7AF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -53331,7 +53340,7 @@ static mut ht_bucket_html5_7AF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7B0: [entity_cp_map; 2] = [
+static ht_bucket_html5_7B0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsupe\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53345,7 +53354,7 @@ static mut ht_bucket_html5_7B0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7B1: [entity_cp_map; 2] = [
+static ht_bucket_html5_7B1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -53359,7 +53368,7 @@ static mut ht_bucket_html5_7B1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7B5: [entity_cp_map; 2] = [
+static ht_bucket_html5_7B5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"trade\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53373,7 +53382,7 @@ static mut ht_bucket_html5_7B5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7B6: [entity_cp_map; 2] = [
+static ht_bucket_html5_7B6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"el\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -53387,7 +53396,7 @@ static mut ht_bucket_html5_7B6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7B7: [entity_cp_map; 2] = [
+static ht_bucket_html5_7B7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsucceq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53401,7 +53410,7 @@ static mut ht_bucket_html5_7B7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7B8: [entity_cp_map; 2] = [
+static ht_bucket_html5_7B8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"langle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53415,7 +53424,7 @@ static mut ht_bucket_html5_7B8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7BA: [entity_cp_map; 2] = [
+static ht_bucket_html5_7BA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxHd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53429,7 +53438,7 @@ static mut ht_bucket_html5_7BA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7BB: [entity_cp_map; 2] = [
+static ht_bucket_html5_7BB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Subset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53443,7 +53452,7 @@ static mut ht_bucket_html5_7BB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7BD: [entity_cp_map; 3] = [
+static ht_bucket_html5_7BD: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DownArrowBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -53463,7 +53472,7 @@ static mut ht_bucket_html5_7BD: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7BE: [entity_cp_map; 2] = [
+static ht_bucket_html5_7BE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"OverBrace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -53477,7 +53486,7 @@ static mut ht_bucket_html5_7BE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7BF: [entity_cp_map; 2] = [
+static ht_bucket_html5_7BF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Eta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -53491,7 +53500,7 @@ static mut ht_bucket_html5_7BF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7C0: [entity_cp_map; 2] = [
+static ht_bucket_html5_7C0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hstrok\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53505,7 +53514,7 @@ static mut ht_bucket_html5_7C0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7C1: [entity_cp_map; 5] = [
+static ht_bucket_html5_7C1: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"Hacek\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53537,7 +53546,7 @@ static mut ht_bucket_html5_7C1: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7C9: [entity_cp_map; 2] = [
+static ht_bucket_html5_7C9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvltrie\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53551,7 +53560,7 @@ static mut ht_bucket_html5_7C9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7CB: [entity_cp_map; 2] = [
+static ht_bucket_html5_7CB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxHu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53565,7 +53574,7 @@ static mut ht_bucket_html5_7CB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7CD: [entity_cp_map; 2] = [
+static ht_bucket_html5_7CD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"fpartint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -53579,7 +53588,7 @@ static mut ht_bucket_html5_7CD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7CE: [entity_cp_map; 2] = [
+static ht_bucket_html5_7CE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Proportional\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -53593,7 +53602,7 @@ static mut ht_bucket_html5_7CE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7D1: [entity_cp_map; 3] = [
+static ht_bucket_html5_7D1: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotSuperset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -53613,7 +53622,7 @@ static mut ht_bucket_html5_7D1: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7D2: [entity_cp_map; 2] = [
+static ht_bucket_html5_7D2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"scnsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53627,7 +53636,7 @@ static mut ht_bucket_html5_7D2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7D5: [entity_cp_map; 2] = [
+static ht_bucket_html5_7D5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uparrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53641,7 +53650,7 @@ static mut ht_bucket_html5_7D5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7D6: [entity_cp_map; 2] = [
+static ht_bucket_html5_7D6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ltlarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53655,7 +53664,7 @@ static mut ht_bucket_html5_7D6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7D9: [entity_cp_map; 2] = [
+static ht_bucket_html5_7D9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rtimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53669,7 +53678,7 @@ static mut ht_bucket_html5_7D9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7DA: [entity_cp_map; 2] = [
+static ht_bucket_html5_7DA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ncong\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53683,7 +53692,7 @@ static mut ht_bucket_html5_7DA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7DC: [entity_cp_map; 2] = [
+static ht_bucket_html5_7DC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Oscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53697,7 +53706,7 @@ static mut ht_bucket_html5_7DC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7E0: [entity_cp_map; 2] = [
+static ht_bucket_html5_7E0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53711,7 +53720,7 @@ static mut ht_bucket_html5_7E0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7E2: [entity_cp_map; 2] = [
+static ht_bucket_html5_7E2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Xopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53725,7 +53734,7 @@ static mut ht_bucket_html5_7E2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7E4: [entity_cp_map; 2] = [
+static ht_bucket_html5_7E4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notinva\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53739,7 +53748,7 @@ static mut ht_bucket_html5_7E4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7E5: [entity_cp_map; 2] = [
+static ht_bucket_html5_7E5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notinvb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53753,7 +53762,7 @@ static mut ht_bucket_html5_7E5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7E6: [entity_cp_map; 3] = [
+static ht_bucket_html5_7E6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"notinvc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53773,7 +53782,7 @@ static mut ht_bucket_html5_7E6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7EC: [entity_cp_map; 2] = [
+static ht_bucket_html5_7EC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Tcaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53787,7 +53796,7 @@ static mut ht_bucket_html5_7EC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7EF: [entity_cp_map; 2] = [
+static ht_bucket_html5_7EF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"upsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53801,7 +53810,7 @@ static mut ht_bucket_html5_7EF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7F1: [entity_cp_map; 2] = [
+static ht_bucket_html5_7F1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -53815,7 +53824,7 @@ static mut ht_bucket_html5_7F1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7F3: [entity_cp_map; 2] = [
+static ht_bucket_html5_7F3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -53829,7 +53838,7 @@ static mut ht_bucket_html5_7F3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7F6: [entity_cp_map; 2] = [
+static ht_bucket_html5_7F6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"KJcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53843,7 +53852,7 @@ static mut ht_bucket_html5_7F6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7F8: [entity_cp_map; 2] = [
+static ht_bucket_html5_7F8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -53857,7 +53866,7 @@ static mut ht_bucket_html5_7F8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7FB: [entity_cp_map; 2] = [
+static ht_bucket_html5_7FB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dblac\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53871,7 +53880,7 @@ static mut ht_bucket_html5_7FB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_7FC: [entity_cp_map; 2] = [
+static ht_bucket_html5_7FC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lAtail\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53885,7 +53894,7 @@ static mut ht_bucket_html5_7FC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_800: [entity_cp_map; 2] = [
+static ht_bucket_html5_800: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -53899,7 +53908,7 @@ static mut ht_bucket_html5_800: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_802: [entity_cp_map; 3] = [
+static ht_bucket_html5_802: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lotimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -53919,7 +53928,7 @@ static mut ht_bucket_html5_802: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_803: [entity_cp_map; 3] = [
+static ht_bucket_html5_803: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Lacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -53939,7 +53948,7 @@ static mut ht_bucket_html5_803: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_808: [entity_cp_map; 2] = [
+static ht_bucket_html5_808: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -53953,7 +53962,7 @@ static mut ht_bucket_html5_808: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_809: [entity_cp_map; 2] = [
+static ht_bucket_html5_809: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Amacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -53967,7 +53976,7 @@ static mut ht_bucket_html5_809: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_80A: [entity_cp_map; 2] = [
+static ht_bucket_html5_80A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Mfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -53981,7 +53990,7 @@ static mut ht_bucket_html5_80A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_810: [entity_cp_map; 2] = [
+static ht_bucket_html5_810: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Int\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -53995,7 +54004,7 @@ static mut ht_bucket_html5_810: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_811: [entity_cp_map; 2] = [
+static ht_bucket_html5_811: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Vvdash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54009,7 +54018,7 @@ static mut ht_bucket_html5_811: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_812: [entity_cp_map; 3] = [
+static ht_bucket_html5_812: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Lcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54029,7 +54038,7 @@ static mut ht_bucket_html5_812: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_816: [entity_cp_map; 2] = [
+static ht_bucket_html5_816: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Larr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54043,7 +54052,7 @@ static mut ht_bucket_html5_816: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_819: [entity_cp_map; 2] = [
+static ht_bucket_html5_819: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CircleTimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -54057,7 +54066,7 @@ static mut ht_bucket_html5_819: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_81C: [entity_cp_map; 3] = [
+static ht_bucket_html5_81C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotReverseElement\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -54077,7 +54086,7 @@ static mut ht_bucket_html5_81C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_81D: [entity_cp_map; 2] = [
+static ht_bucket_html5_81D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ntrianglerighteq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -54091,7 +54100,7 @@ static mut ht_bucket_html5_81D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_821: [entity_cp_map; 2] = [
+static ht_bucket_html5_821: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"blk12\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54105,7 +54114,7 @@ static mut ht_bucket_html5_821: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_822: [entity_cp_map; 2] = [
+static ht_bucket_html5_822: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"intlarhk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -54119,7 +54128,7 @@ static mut ht_bucket_html5_822: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_823: [entity_cp_map; 3] = [
+static ht_bucket_html5_823: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"blk14\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54139,7 +54148,7 @@ static mut ht_bucket_html5_823: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_824: [entity_cp_map; 2] = [
+static ht_bucket_html5_824: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hercon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54153,7 +54162,7 @@ static mut ht_bucket_html5_824: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_828: [entity_cp_map; 2] = [
+static ht_bucket_html5_828: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigotimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -54167,7 +54176,7 @@ static mut ht_bucket_html5_828: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_829: [entity_cp_map; 2] = [
+static ht_bucket_html5_829: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"amacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54181,7 +54190,7 @@ static mut ht_bucket_html5_829: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_82D: [entity_cp_map; 2] = [
+static ht_bucket_html5_82D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nrarrc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54195,7 +54204,7 @@ static mut ht_bucket_html5_82D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_82E: [entity_cp_map; 2] = [
+static ht_bucket_html5_82E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ubreve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54209,7 +54218,7 @@ static mut ht_bucket_html5_82E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_830: [entity_cp_map; 2] = [
+static ht_bucket_html5_830: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Yacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54223,7 +54232,7 @@ static mut ht_bucket_html5_830: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_831: [entity_cp_map; 2] = [
+static ht_bucket_html5_831: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ic\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54237,7 +54246,7 @@ static mut ht_bucket_html5_831: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_832: [entity_cp_map; 2] = [
+static ht_bucket_html5_832: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"escr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54251,7 +54260,7 @@ static mut ht_bucket_html5_832: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_837: [entity_cp_map; 2] = [
+static ht_bucket_html5_837: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ii\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54265,7 +54274,7 @@ static mut ht_bucket_html5_837: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_838: [entity_cp_map; 3] = [
+static ht_bucket_html5_838: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DownArrowUpArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -54285,7 +54294,7 @@ static mut ht_bucket_html5_838: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_83C: [entity_cp_map; 2] = [
+static ht_bucket_html5_83C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"in\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54299,7 +54308,7 @@ static mut ht_bucket_html5_83C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_83E: [entity_cp_map; 2] = [
+static ht_bucket_html5_83E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bumpE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54313,7 +54322,7 @@ static mut ht_bucket_html5_83E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_83F: [entity_cp_map; 2] = [
+static ht_bucket_html5_83F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rightharpoonup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -54327,7 +54336,7 @@ static mut ht_bucket_html5_83F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_841: [entity_cp_map; 2] = [
+static ht_bucket_html5_841: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nrarrw\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54341,7 +54350,7 @@ static mut ht_bucket_html5_841: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_842: [entity_cp_map; 2] = [
+static ht_bucket_html5_842: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"it\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54355,7 +54364,7 @@ static mut ht_bucket_html5_842: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_846: [entity_cp_map; 2] = [
+static ht_bucket_html5_846: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ncaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54369,7 +54378,7 @@ static mut ht_bucket_html5_846: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_84A: [entity_cp_map; 2] = [
+static ht_bucket_html5_84A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"succnsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -54383,7 +54392,7 @@ static mut ht_bucket_html5_84A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_84C: [entity_cp_map; 2] = [
+static ht_bucket_html5_84C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gammad\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54397,7 +54406,7 @@ static mut ht_bucket_html5_84C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_84F: [entity_cp_map; 2] = [
+static ht_bucket_html5_84F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"yucy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54411,7 +54420,7 @@ static mut ht_bucket_html5_84F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_850: [entity_cp_map; 2] = [
+static ht_bucket_html5_850: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ocy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -54425,7 +54434,7 @@ static mut ht_bucket_html5_850: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_855: [entity_cp_map; 3] = [
+static ht_bucket_html5_855: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"hybull\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54445,7 +54454,7 @@ static mut ht_bucket_html5_855: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_857: [entity_cp_map; 2] = [
+static ht_bucket_html5_857: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"csube\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54459,7 +54468,7 @@ static mut ht_bucket_html5_857: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_85B: [entity_cp_map; 2] = [
+static ht_bucket_html5_85B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iiota\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54473,7 +54482,7 @@ static mut ht_bucket_html5_85B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_85C: [entity_cp_map; 2] = [
+static ht_bucket_html5_85C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54487,7 +54496,7 @@ static mut ht_bucket_html5_85C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_85E: [entity_cp_map; 5] = [
+static ht_bucket_html5_85E: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"LeftTriangleEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -54519,7 +54528,7 @@ static mut ht_bucket_html5_85E: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_861: [entity_cp_map; 2] = [
+static ht_bucket_html5_861: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"risingdotseq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -54533,7 +54542,7 @@ static mut ht_bucket_html5_861: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_865: [entity_cp_map; 2] = [
+static ht_bucket_html5_865: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"blk34\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54547,7 +54556,7 @@ static mut ht_bucket_html5_865: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_866: [entity_cp_map; 3] = [
+static ht_bucket_html5_866: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LeftTriangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -54567,7 +54576,7 @@ static mut ht_bucket_html5_866: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_867: [entity_cp_map; 2] = [
+static ht_bucket_html5_867: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"AElig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54581,7 +54590,7 @@ static mut ht_bucket_html5_867: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_868: [entity_cp_map; 2] = [
+static ht_bucket_html5_868: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleUpDownArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -54595,7 +54604,7 @@ static mut ht_bucket_html5_868: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_86A: [entity_cp_map; 2] = [
+static ht_bucket_html5_86A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cwint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54609,7 +54618,7 @@ static mut ht_bucket_html5_86A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_86B: [entity_cp_map; 2] = [
+static ht_bucket_html5_86B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rtrie\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54623,7 +54632,7 @@ static mut ht_bucket_html5_86B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_86C: [entity_cp_map; 2] = [
+static ht_bucket_html5_86C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rtrif\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54637,7 +54646,7 @@ static mut ht_bucket_html5_86C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_873: [entity_cp_map; 2] = [
+static ht_bucket_html5_873: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Fscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54651,7 +54660,7 @@ static mut ht_bucket_html5_873: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_876: [entity_cp_map; 2] = [
+static ht_bucket_html5_876: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54665,7 +54674,7 @@ static mut ht_bucket_html5_876: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_879: [entity_cp_map; 2] = [
+static ht_bucket_html5_879: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Oopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54679,7 +54688,7 @@ static mut ht_bucket_html5_879: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_87B: [entity_cp_map; 2] = [
+static ht_bucket_html5_87B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"spar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54693,7 +54702,7 @@ static mut ht_bucket_html5_87B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_87E: [entity_cp_map; 2] = [
+static ht_bucket_html5_87E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54707,7 +54716,7 @@ static mut ht_bucket_html5_87E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_88A: [entity_cp_map; 2] = [
+static ht_bucket_html5_88A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54721,7 +54730,7 @@ static mut ht_bucket_html5_88A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_88C: [entity_cp_map; 2] = [
+static ht_bucket_html5_88C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"fltns\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54735,7 +54744,7 @@ static mut ht_bucket_html5_88C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_88E: [entity_cp_map; 2] = [
+static ht_bucket_html5_88E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rrarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54749,7 +54758,7 @@ static mut ht_bucket_html5_88E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_892: [entity_cp_map; 2] = [
+static ht_bucket_html5_892: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larrpl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54763,7 +54772,7 @@ static mut ht_bucket_html5_892: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_895: [entity_cp_map; 2] = [
+static ht_bucket_html5_895: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ultri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54777,7 +54786,7 @@ static mut ht_bucket_html5_895: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_896: [entity_cp_map; 3] = [
+static ht_bucket_html5_896: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"le\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54797,7 +54806,7 @@ static mut ht_bucket_html5_896: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_897: [entity_cp_map; 2] = [
+static ht_bucket_html5_897: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ljcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54811,7 +54820,7 @@ static mut ht_bucket_html5_897: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_898: [entity_cp_map; 3] = [
+static ht_bucket_html5_898: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54831,7 +54840,7 @@ static mut ht_bucket_html5_898: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_899: [entity_cp_map; 2] = [
+static ht_bucket_html5_899: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"scedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54845,7 +54854,7 @@ static mut ht_bucket_html5_899: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_89D: [entity_cp_map; 2] = [
+static ht_bucket_html5_89D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ll\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54859,7 +54868,7 @@ static mut ht_bucket_html5_89D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8A5: [entity_cp_map; 2] = [
+static ht_bucket_html5_8A5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -54873,7 +54882,7 @@ static mut ht_bucket_html5_8A5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8AC: [entity_cp_map; 2] = [
+static ht_bucket_html5_8AC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ofr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -54887,7 +54896,7 @@ static mut ht_bucket_html5_8AC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8B3: [entity_cp_map; 2] = [
+static ht_bucket_html5_8B3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nexists\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -54901,7 +54910,7 @@ static mut ht_bucket_html5_8B3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8B6: [entity_cp_map; 2] = [
+static ht_bucket_html5_8B6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"smallsetminus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -54915,7 +54924,7 @@ static mut ht_bucket_html5_8B6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8B7: [entity_cp_map; 2] = [
+static ht_bucket_html5_8B7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"InvisibleComma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -54929,7 +54938,7 @@ static mut ht_bucket_html5_8B7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8B8: [entity_cp_map; 3] = [
+static ht_bucket_html5_8B8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dotminus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -54949,7 +54958,7 @@ static mut ht_bucket_html5_8B8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8B9: [entity_cp_map; 2] = [
+static ht_bucket_html5_8B9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iocy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -54963,7 +54972,7 @@ static mut ht_bucket_html5_8B9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8BA: [entity_cp_map; 2] = [
+static ht_bucket_html5_8BA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gsime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -54977,7 +54986,7 @@ static mut ht_bucket_html5_8BA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8BC: [entity_cp_map; 2] = [
+static ht_bucket_html5_8BC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Rarrtl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -54991,7 +55000,7 @@ static mut ht_bucket_html5_8BC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8BD: [entity_cp_map; 2] = [
+static ht_bucket_html5_8BD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cirmid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55005,7 +55014,7 @@ static mut ht_bucket_html5_8BD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8C0: [entity_cp_map; 2] = [
+static ht_bucket_html5_8C0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ominus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55019,7 +55028,7 @@ static mut ht_bucket_html5_8C0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8C1: [entity_cp_map; 2] = [
+static ht_bucket_html5_8C1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gsiml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55033,7 +55042,7 @@ static mut ht_bucket_html5_8C1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8C2: [entity_cp_map; 3] = [
+static ht_bucket_html5_8C2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Prime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55053,7 +55062,7 @@ static mut ht_bucket_html5_8C2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8C4: [entity_cp_map; 2] = [
+static ht_bucket_html5_8C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -55067,7 +55076,7 @@ static mut ht_bucket_html5_8C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8C7: [entity_cp_map; 2] = [
+static ht_bucket_html5_8C7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55081,7 +55090,7 @@ static mut ht_bucket_html5_8C7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8CF: [entity_cp_map; 4] = [
+static ht_bucket_html5_8CF: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"dbkarow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -55107,7 +55116,7 @@ static mut ht_bucket_html5_8CF: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8D0: [entity_cp_map; 2] = [
+static ht_bucket_html5_8D0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Precedes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -55121,7 +55130,7 @@ static mut ht_bucket_html5_8D0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8D3: [entity_cp_map; 2] = [
+static ht_bucket_html5_8D3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UpTeeArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -55135,7 +55144,7 @@ static mut ht_bucket_html5_8D3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8D6: [entity_cp_map; 2] = [
+static ht_bucket_html5_8D6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varsupsetneq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -55149,7 +55158,7 @@ static mut ht_bucket_html5_8D6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8D8: [entity_cp_map; 2] = [
+static ht_bucket_html5_8D8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ne\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55163,7 +55172,7 @@ static mut ht_bucket_html5_8D8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8DC: [entity_cp_map; 2] = [
+static ht_bucket_html5_8DC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ni\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55177,7 +55186,7 @@ static mut ht_bucket_html5_8DC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8DD: [entity_cp_map; 2] = [
+static ht_bucket_html5_8DD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mDDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55191,7 +55200,7 @@ static mut ht_bucket_html5_8DD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8DE: [entity_cp_map; 2] = [
+static ht_bucket_html5_8DE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cularrp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -55205,7 +55214,7 @@ static mut ht_bucket_html5_8DE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8DF: [entity_cp_map; 2] = [
+static ht_bucket_html5_8DF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rnmid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55219,7 +55228,7 @@ static mut ht_bucket_html5_8DF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8E0: [entity_cp_map; 2] = [
+static ht_bucket_html5_8E0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hardcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55233,7 +55242,7 @@ static mut ht_bucket_html5_8E0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8E2: [entity_cp_map; 2] = [
+static ht_bucket_html5_8E2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55247,7 +55256,7 @@ static mut ht_bucket_html5_8E2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8E3: [entity_cp_map; 3] = [
+static ht_bucket_html5_8E3: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Bcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -55267,7 +55276,7 @@ static mut ht_bucket_html5_8E3: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8E7: [entity_cp_map; 2] = [
+static ht_bucket_html5_8E7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oS\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55281,7 +55290,7 @@ static mut ht_bucket_html5_8E7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8E8: [entity_cp_map; 2] = [
+static ht_bucket_html5_8E8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55295,7 +55304,7 @@ static mut ht_bucket_html5_8E8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8E9: [entity_cp_map; 2] = [
+static ht_bucket_html5_8E9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ohm\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -55309,7 +55318,7 @@ static mut ht_bucket_html5_8E9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8EB: [entity_cp_map; 2] = [
+static ht_bucket_html5_8EB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"langd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55323,7 +55332,7 @@ static mut ht_bucket_html5_8EB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8F3: [entity_cp_map; 3] = [
+static ht_bucket_html5_8F3: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"backprime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -55343,7 +55352,7 @@ static mut ht_bucket_html5_8F3: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8FB: [entity_cp_map; 2] = [
+static ht_bucket_html5_8FB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"veeeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55357,7 +55366,7 @@ static mut ht_bucket_html5_8FB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8FE: [entity_cp_map; 2] = [
+static ht_bucket_html5_8FE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightCeiling\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -55371,7 +55380,7 @@ static mut ht_bucket_html5_8FE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_8FF: [entity_cp_map; 2] = [
+static ht_bucket_html5_8FF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"crarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55385,7 +55394,7 @@ static mut ht_bucket_html5_8FF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_904: [entity_cp_map; 2] = [
+static ht_bucket_html5_904: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eqsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55399,7 +55408,7 @@ static mut ht_bucket_html5_904: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_906: [entity_cp_map; 2] = [
+static ht_bucket_html5_906: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"or\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55413,7 +55422,7 @@ static mut ht_bucket_html5_906: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_907: [entity_cp_map; 4] = [
+static ht_bucket_html5_907: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"OverParenthesis\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -55439,7 +55448,7 @@ static mut ht_bucket_html5_907: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_909: [entity_cp_map; 2] = [
+static ht_bucket_html5_909: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"expectation\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -55453,7 +55462,7 @@ static mut ht_bucket_html5_909: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_90C: [entity_cp_map; 2] = [
+static ht_bucket_html5_90C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"coprod\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55467,7 +55476,7 @@ static mut ht_bucket_html5_90C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_90E: [entity_cp_map; 3] = [
+static ht_bucket_html5_90E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Qfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -55487,7 +55496,7 @@ static mut ht_bucket_html5_90E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_910: [entity_cp_map; 2] = [
+static ht_bucket_html5_910: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Fopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -55501,7 +55510,7 @@ static mut ht_bucket_html5_910: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_913: [entity_cp_map; 2] = [
+static ht_bucket_html5_913: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Cconint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -55515,7 +55524,7 @@ static mut ht_bucket_html5_913: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_916: [entity_cp_map; 2] = [
+static ht_bucket_html5_916: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larrtl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55529,7 +55538,7 @@ static mut ht_bucket_html5_916: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_918: [entity_cp_map; 2] = [
+static ht_bucket_html5_918: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Aacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55543,7 +55552,7 @@ static mut ht_bucket_html5_918: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_919: [entity_cp_map; 2] = [
+static ht_bucket_html5_919: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownLeftRightVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -55557,7 +55566,7 @@ static mut ht_bucket_html5_919: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_91B: [entity_cp_map; 3] = [
+static ht_bucket_html5_91B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"circleddash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -55577,7 +55586,7 @@ static mut ht_bucket_html5_91B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_91E: [entity_cp_map; 3] = [
+static ht_bucket_html5_91E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Longrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -55597,7 +55606,7 @@ static mut ht_bucket_html5_91E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_91F: [entity_cp_map; 3] = [
+static ht_bucket_html5_91F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"hookrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -55617,7 +55626,7 @@ static mut ht_bucket_html5_91F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_920: [entity_cp_map; 2] = [
+static ht_bucket_html5_920: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"scE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -55631,7 +55640,7 @@ static mut ht_bucket_html5_920: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_922: [entity_cp_map; 2] = [
+static ht_bucket_html5_922: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pm\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55645,7 +55654,7 @@ static mut ht_bucket_html5_922: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_923: [entity_cp_map; 2] = [
+static ht_bucket_html5_923: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ZHcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -55659,7 +55668,7 @@ static mut ht_bucket_html5_923: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_927: [entity_cp_map; 2] = [
+static ht_bucket_html5_927: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -55673,7 +55682,7 @@ static mut ht_bucket_html5_927: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_929: [entity_cp_map; 3] = [
+static ht_bucket_html5_929: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LongLeftRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -55693,7 +55702,7 @@ static mut ht_bucket_html5_929: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_92A: [entity_cp_map; 2] = [
+static ht_bucket_html5_92A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UpArrowBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -55707,7 +55716,7 @@ static mut ht_bucket_html5_92A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_92C: [entity_cp_map; 2] = [
+static ht_bucket_html5_92C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Utilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55721,7 +55730,7 @@ static mut ht_bucket_html5_92C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_92E: [entity_cp_map; 2] = [
+static ht_bucket_html5_92E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xlArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55735,7 +55744,7 @@ static mut ht_bucket_html5_92E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_930: [entity_cp_map; 2] = [
+static ht_bucket_html5_930: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleUpArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -55749,7 +55758,7 @@ static mut ht_bucket_html5_930: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_936: [entity_cp_map; 2] = [
+static ht_bucket_html5_936: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"alefsym\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -55763,7 +55772,7 @@ static mut ht_bucket_html5_936: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_939: [entity_cp_map; 2] = [
+static ht_bucket_html5_939: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Scirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55777,7 +55786,7 @@ static mut ht_bucket_html5_939: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_93B: [entity_cp_map; 2] = [
+static ht_bucket_html5_93B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xotime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55791,7 +55800,7 @@ static mut ht_bucket_html5_93B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_93F: [entity_cp_map; 3] = [
+static ht_bucket_html5_93F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Bfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -55811,7 +55820,7 @@ static mut ht_bucket_html5_93F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_940: [entity_cp_map; 2] = [
+static ht_bucket_html5_940: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sce\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -55825,7 +55834,7 @@ static mut ht_bucket_html5_940: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_945: [entity_cp_map; 2] = [
+static ht_bucket_html5_945: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Nacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55839,7 +55848,7 @@ static mut ht_bucket_html5_945: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_947: [entity_cp_map; 2] = [
+static ht_bucket_html5_947: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"amalg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55853,7 +55862,7 @@ static mut ht_bucket_html5_947: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_94D: [entity_cp_map; 2] = [
+static ht_bucket_html5_94D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UpDownArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -55867,7 +55876,7 @@ static mut ht_bucket_html5_94D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_94F: [entity_cp_map; 4] = [
+static ht_bucket_html5_94F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"EqualTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -55893,7 +55902,7 @@ static mut ht_bucket_html5_94F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_950: [entity_cp_map; 3] = [
+static ht_bucket_html5_950: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lnap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -55913,7 +55922,7 @@ static mut ht_bucket_html5_950: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_952: [entity_cp_map; 2] = [
+static ht_bucket_html5_952: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ssmile\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55927,7 +55936,7 @@ static mut ht_bucket_html5_952: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_953: [entity_cp_map; 2] = [
+static ht_bucket_html5_953: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ndash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55941,7 +55950,7 @@ static mut ht_bucket_html5_953: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_954: [entity_cp_map; 3] = [
+static ht_bucket_html5_954: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ncedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -55961,7 +55970,7 @@ static mut ht_bucket_html5_954: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_955: [entity_cp_map; 2] = [
+static ht_bucket_html5_955: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxUR\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55975,7 +55984,7 @@ static mut ht_bucket_html5_955: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_956: [entity_cp_map; 2] = [
+static ht_bucket_html5_956: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Aring\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -55989,7 +55998,7 @@ static mut ht_bucket_html5_956: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_959: [entity_cp_map; 2] = [
+static ht_bucket_html5_959: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"scirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56003,7 +56012,7 @@ static mut ht_bucket_html5_959: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_95B: [entity_cp_map; 2] = [
+static ht_bucket_html5_95B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ccaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56017,7 +56026,7 @@ static mut ht_bucket_html5_95B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_95D: [entity_cp_map; 3] = [
+static ht_bucket_html5_95D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dotsquare\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -56037,7 +56046,7 @@ static mut ht_bucket_html5_95D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_95F: [entity_cp_map; 2] = [
+static ht_bucket_html5_95F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rsquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56051,7 +56060,7 @@ static mut ht_bucket_html5_95F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_960: [entity_cp_map; 2] = [
+static ht_bucket_html5_960: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56065,7 +56074,7 @@ static mut ht_bucket_html5_960: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_963: [entity_cp_map; 2] = [
+static ht_bucket_html5_963: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigwedge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -56079,7 +56088,7 @@ static mut ht_bucket_html5_963: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_964: [entity_cp_map; 2] = [
+static ht_bucket_html5_964: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Bernoullis\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -56093,7 +56102,7 @@ static mut ht_bucket_html5_964: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_969: [entity_cp_map; 2] = [
+static ht_bucket_html5_969: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"harrw\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56107,7 +56116,7 @@ static mut ht_bucket_html5_969: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_96C: [entity_cp_map; 3] = [
+static ht_bucket_html5_96C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"SquareSubset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -56127,7 +56136,7 @@ static mut ht_bucket_html5_96C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_96F: [entity_cp_map; 3] = [
+static ht_bucket_html5_96F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"boxUl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56147,7 +56156,7 @@ static mut ht_bucket_html5_96F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_970: [entity_cp_map; 2] = [
+static ht_bucket_html5_970: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxVL\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56161,7 +56170,7 @@ static mut ht_bucket_html5_970: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_974: [entity_cp_map; 2] = [
+static ht_bucket_html5_974: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"olt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -56175,7 +56184,7 @@ static mut ht_bucket_html5_974: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_975: [entity_cp_map; 2] = [
+static ht_bucket_html5_975: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxUr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56189,7 +56198,7 @@ static mut ht_bucket_html5_975: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_976: [entity_cp_map; 3] = [
+static ht_bucket_html5_976: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"aring\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56209,7 +56218,7 @@ static mut ht_bucket_html5_976: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_97B: [entity_cp_map; 2] = [
+static ht_bucket_html5_97B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -56223,7 +56232,7 @@ static mut ht_bucket_html5_97B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_97C: [entity_cp_map; 3] = [
+static ht_bucket_html5_97C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NestedGreaterGreater\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -56243,7 +56252,7 @@ static mut ht_bucket_html5_97C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_97F: [entity_cp_map; 2] = [
+static ht_bucket_html5_97F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"star\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56257,7 +56266,7 @@ static mut ht_bucket_html5_97F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_981: [entity_cp_map; 2] = [
+static ht_bucket_html5_981: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -56271,7 +56280,7 @@ static mut ht_bucket_html5_981: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_983: [entity_cp_map; 2] = [
+static ht_bucket_html5_983: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigsqcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -56285,7 +56294,7 @@ static mut ht_bucket_html5_983: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_985: [entity_cp_map; 3] = [
+static ht_bucket_html5_985: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -56305,7 +56314,7 @@ static mut ht_bucket_html5_985: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_986: [entity_cp_map; 2] = [
+static ht_bucket_html5_986: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"otilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56319,7 +56328,7 @@ static mut ht_bucket_html5_986: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_988: [entity_cp_map; 2] = [
+static ht_bucket_html5_988: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"luruhar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -56333,7 +56342,7 @@ static mut ht_bucket_html5_988: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_98C: [entity_cp_map; 4] = [
+static ht_bucket_html5_98C: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"boxVh\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56359,7 +56368,7 @@ static mut ht_bucket_html5_98C: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_98D: [entity_cp_map; 2] = [
+static ht_bucket_html5_98D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Updownarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -56373,7 +56382,7 @@ static mut ht_bucket_html5_98D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_98F: [entity_cp_map; 2] = [
+static ht_bucket_html5_98F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"TildeEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -56387,7 +56396,7 @@ static mut ht_bucket_html5_98F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_990: [entity_cp_map; 2] = [
+static ht_bucket_html5_990: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxVl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56401,7 +56410,7 @@ static mut ht_bucket_html5_990: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_996: [entity_cp_map; 2] = [
+static ht_bucket_html5_996: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxVr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56415,7 +56424,7 @@ static mut ht_bucket_html5_996: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_997: [entity_cp_map; 2] = [
+static ht_bucket_html5_997: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"HorizontalLine\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -56429,7 +56438,7 @@ static mut ht_bucket_html5_997: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_99B: [entity_cp_map; 2] = [
+static ht_bucket_html5_99B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xmap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56443,7 +56452,7 @@ static mut ht_bucket_html5_99B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_99C: [entity_cp_map; 2] = [
+static ht_bucket_html5_99C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sigmaf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56457,7 +56466,7 @@ static mut ht_bucket_html5_99C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_99E: [entity_cp_map; 2] = [
+static ht_bucket_html5_99E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"EmptySmallSquare\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -56471,7 +56480,7 @@ static mut ht_bucket_html5_99E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_99F: [entity_cp_map; 2] = [
+static ht_bucket_html5_99F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dzcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56485,7 +56494,7 @@ static mut ht_bucket_html5_99F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9A0: [entity_cp_map; 3] = [
+static ht_bucket_html5_9A0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cups\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56505,7 +56514,7 @@ static mut ht_bucket_html5_9A0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9A1: [entity_cp_map; 2] = [
+static ht_bucket_html5_9A1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"beta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56519,7 +56528,7 @@ static mut ht_bucket_html5_9A1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9A6: [entity_cp_map; 2] = [
+static ht_bucket_html5_9A6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56533,7 +56542,7 @@ static mut ht_bucket_html5_9A6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9A8: [entity_cp_map; 2] = [
+static ht_bucket_html5_9A8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"beth\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56547,7 +56556,7 @@ static mut ht_bucket_html5_9A8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9AA: [entity_cp_map; 2] = [
+static ht_bucket_html5_9AA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Iukcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56561,7 +56570,7 @@ static mut ht_bucket_html5_9AA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9AC: [entity_cp_map; 3] = [
+static ht_bucket_html5_9AC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"eparsl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56581,7 +56590,7 @@ static mut ht_bucket_html5_9AC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9B0: [entity_cp_map; 3] = [
+static ht_bucket_html5_9B0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lhard\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56601,7 +56610,7 @@ static mut ht_bucket_html5_9B0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9B4: [entity_cp_map; 2] = [
+static ht_bucket_html5_9B4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsqsupe\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -56615,7 +56624,7 @@ static mut ht_bucket_html5_9B4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9B5: [entity_cp_map; 3] = [
+static ht_bucket_html5_9B5: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Jsercy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56635,7 +56644,7 @@ static mut ht_bucket_html5_9B5: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9B6: [entity_cp_map; 3] = [
+static ht_bucket_html5_9B6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ucy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -56655,7 +56664,7 @@ static mut ht_bucket_html5_9B6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9B7: [entity_cp_map; 2] = [
+static ht_bucket_html5_9B7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"efDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56669,7 +56678,7 @@ static mut ht_bucket_html5_9B7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9BB: [entity_cp_map; 2] = [
+static ht_bucket_html5_9BB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uhblk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56683,7 +56692,7 @@ static mut ht_bucket_html5_9BB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9BC: [entity_cp_map; 3] = [
+static ht_bucket_html5_9BC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ropf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56703,7 +56712,7 @@ static mut ht_bucket_html5_9BC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9BD: [entity_cp_map; 3] = [
+static ht_bucket_html5_9BD: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"isinE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56723,7 +56732,7 @@ static mut ht_bucket_html5_9BD: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9C1: [entity_cp_map; 3] = [
+static ht_bucket_html5_9C1: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lharu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56743,7 +56752,7 @@ static mut ht_bucket_html5_9C1: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9C2: [entity_cp_map; 2] = [
+static ht_bucket_html5_9C2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subnE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56757,7 +56766,7 @@ static mut ht_bucket_html5_9C2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9C3: [entity_cp_map; 2] = [
+static ht_bucket_html5_9C3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ngsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56771,7 +56780,7 @@ static mut ht_bucket_html5_9C3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9C5: [entity_cp_map; 2] = [
+static ht_bucket_html5_9C5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"starf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56785,7 +56794,7 @@ static mut ht_bucket_html5_9C5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9C9: [entity_cp_map; 3] = [
+static ht_bucket_html5_9C9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ograve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56805,7 +56814,7 @@ static mut ht_bucket_html5_9C9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9CA: [entity_cp_map; 2] = [
+static ht_bucket_html5_9CA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iukcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56819,7 +56828,7 @@ static mut ht_bucket_html5_9CA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9CC: [entity_cp_map; 2] = [
+static ht_bucket_html5_9CC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56833,7 +56842,7 @@ static mut ht_bucket_html5_9CC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9CF: [entity_cp_map; 2] = [
+static ht_bucket_html5_9CF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"asymp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56847,7 +56856,7 @@ static mut ht_bucket_html5_9CF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9D5: [entity_cp_map; 2] = [
+static ht_bucket_html5_9D5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lneq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56861,7 +56870,7 @@ static mut ht_bucket_html5_9D5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9D6: [entity_cp_map; 2] = [
+static ht_bucket_html5_9D6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Otimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -56875,7 +56884,7 @@ static mut ht_bucket_html5_9D6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9DA: [entity_cp_map; 2] = [
+static ht_bucket_html5_9DA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotTildeTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -56889,7 +56898,7 @@ static mut ht_bucket_html5_9DA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9DB: [entity_cp_map; 3] = [
+static ht_bucket_html5_9DB: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Integral\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -56909,7 +56918,7 @@ static mut ht_bucket_html5_9DB: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9DD: [entity_cp_map; 2] = [
+static ht_bucket_html5_9DD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -56923,7 +56932,7 @@ static mut ht_bucket_html5_9DD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9DE: [entity_cp_map; 2] = [
+static ht_bucket_html5_9DE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rlhar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56937,7 +56946,7 @@ static mut ht_bucket_html5_9DE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9E1: [entity_cp_map; 2] = [
+static ht_bucket_html5_9E1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -56951,7 +56960,7 @@ static mut ht_bucket_html5_9E1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9E2: [entity_cp_map; 2] = [
+static ht_bucket_html5_9E2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subne\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -56965,7 +56974,7 @@ static mut ht_bucket_html5_9E2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9E5: [entity_cp_map; 2] = [
+static ht_bucket_html5_9E5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varnothing\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -56979,7 +56988,7 @@ static mut ht_bucket_html5_9E5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9E7: [entity_cp_map; 2] = [
+static ht_bucket_html5_9E7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Fcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -56993,7 +57002,7 @@ static mut ht_bucket_html5_9E7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9E9: [entity_cp_map; 2] = [
+static ht_bucket_html5_9E9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleLeftTee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -57007,7 +57016,7 @@ static mut ht_bucket_html5_9E9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9EB: [entity_cp_map; 3] = [
+static ht_bucket_html5_9EB: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"isins\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57027,7 +57036,7 @@ static mut ht_bucket_html5_9EB: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9ED: [entity_cp_map; 2] = [
+static ht_bucket_html5_9ED: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"circlearrowleft\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -57041,7 +57050,7 @@ static mut ht_bucket_html5_9ED: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9EE: [entity_cp_map; 2] = [
+static ht_bucket_html5_9EE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"isinv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57055,7 +57064,7 @@ static mut ht_bucket_html5_9EE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9EF: [entity_cp_map; 2] = [
+static ht_bucket_html5_9EF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"IEcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57069,7 +57078,7 @@ static mut ht_bucket_html5_9EF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F0: [entity_cp_map; 3] = [
+static ht_bucket_html5_9F0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"conint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57089,7 +57098,7 @@ static mut ht_bucket_html5_9F0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F1: [entity_cp_map; 2] = [
+static ht_bucket_html5_9F1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"edot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57103,7 +57112,7 @@ static mut ht_bucket_html5_9F1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F2: [entity_cp_map; 3] = [
+static ht_bucket_html5_9F2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Kappa\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57123,7 +57132,7 @@ static mut ht_bucket_html5_9F2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F3: [entity_cp_map; 2] = [
+static ht_bucket_html5_9F3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lbrksld\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -57137,7 +57146,7 @@ static mut ht_bucket_html5_9F3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F4: [entity_cp_map; 2] = [
+static ht_bucket_html5_9F4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sect\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57151,7 +57160,7 @@ static mut ht_bucket_html5_9F4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F5: [entity_cp_map; 2] = [
+static ht_bucket_html5_9F5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nldr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57165,7 +57174,7 @@ static mut ht_bucket_html5_9F5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F7: [entity_cp_map; 2] = [
+static ht_bucket_html5_9F7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Jscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57179,7 +57188,7 @@ static mut ht_bucket_html5_9F7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9F9: [entity_cp_map; 2] = [
+static ht_bucket_html5_9F9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"shy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -57193,7 +57202,7 @@ static mut ht_bucket_html5_9F9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9FA: [entity_cp_map; 3] = [
+static ht_bucket_html5_9FA: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ulcrop\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57213,7 +57222,7 @@ static mut ht_bucket_html5_9FA: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_9FD: [entity_cp_map; 4] = [
+static ht_bucket_html5_9FD: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Sopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57239,7 +57248,7 @@ static mut ht_bucket_html5_9FD: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A01: [entity_cp_map; 2] = [
+static ht_bucket_html5_A01: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"erarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57253,7 +57262,7 @@ static mut ht_bucket_html5_A01: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A04: [entity_cp_map; 2] = [
+static ht_bucket_html5_A04: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lbrkslu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -57267,7 +57276,7 @@ static mut ht_bucket_html5_A04: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A05: [entity_cp_map; 2] = [
+static ht_bucket_html5_A05: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSucceeds\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -57281,7 +57290,7 @@ static mut ht_bucket_html5_A05: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A06: [entity_cp_map; 3] = [
+static ht_bucket_html5_A06: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nsccue\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57301,7 +57310,7 @@ static mut ht_bucket_html5_A06: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A08: [entity_cp_map; 2] = [
+static ht_bucket_html5_A08: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"looparrowright\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -57315,7 +57324,7 @@ static mut ht_bucket_html5_A08: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A0C: [entity_cp_map; 2] = [
+static ht_bucket_html5_A0C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"wp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -57329,7 +57338,7 @@ static mut ht_bucket_html5_A0C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A0D: [entity_cp_map; 2] = [
+static ht_bucket_html5_A0D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Emacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57343,7 +57352,7 @@ static mut ht_bucket_html5_A0D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A0E: [entity_cp_map; 3] = [
+static ht_bucket_html5_A0E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"sim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -57363,7 +57372,7 @@ static mut ht_bucket_html5_A0E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A10: [entity_cp_map; 2] = [
+static ht_bucket_html5_A10: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Udblac\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57377,7 +57386,7 @@ static mut ht_bucket_html5_A10: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A12: [entity_cp_map; 3] = [
+static ht_bucket_html5_A12: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ufr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -57397,7 +57406,7 @@ static mut ht_bucket_html5_A12: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A14: [entity_cp_map; 2] = [
+static ht_bucket_html5_A14: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notindot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -57411,7 +57420,7 @@ static mut ht_bucket_html5_A14: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A15: [entity_cp_map; 2] = [
+static ht_bucket_html5_A15: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nleq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57425,7 +57434,7 @@ static mut ht_bucket_html5_A15: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A16: [entity_cp_map; 3] = [
+static ht_bucket_html5_A16: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NestedLessLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -57445,7 +57454,7 @@ static mut ht_bucket_html5_A16: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A17: [entity_cp_map; 3] = [
+static ht_bucket_html5_A17: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nles\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57465,7 +57474,7 @@ static mut ht_bucket_html5_A17: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A21: [entity_cp_map; 2] = [
+static ht_bucket_html5_A21: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"order\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57479,7 +57488,7 @@ static mut ht_bucket_html5_A21: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A23: [entity_cp_map; 2] = [
+static ht_bucket_html5_A23: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"igrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57493,7 +57502,7 @@ static mut ht_bucket_html5_A23: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A24: [entity_cp_map; 2] = [
+static ht_bucket_html5_A24: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"precneqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -57507,7 +57516,7 @@ static mut ht_bucket_html5_A24: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A25: [entity_cp_map; 2] = [
+static ht_bucket_html5_A25: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"csupe\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57521,7 +57530,7 @@ static mut ht_bucket_html5_A25: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A26: [entity_cp_map; 2] = [
+static ht_bucket_html5_A26: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -57535,7 +57544,7 @@ static mut ht_bucket_html5_A26: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A28: [entity_cp_map; 2] = [
+static ht_bucket_html5_A28: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotHumpEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -57549,7 +57558,7 @@ static mut ht_bucket_html5_A28: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A2A: [entity_cp_map; 2] = [
+static ht_bucket_html5_A2A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ord\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -57563,7 +57572,7 @@ static mut ht_bucket_html5_A2A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A2D: [entity_cp_map; 2] = [
+static ht_bucket_html5_A2D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"emacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57577,7 +57586,7 @@ static mut ht_bucket_html5_A2D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A30: [entity_cp_map; 2] = [
+static ht_bucket_html5_A30: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nwnear\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57591,7 +57600,7 @@ static mut ht_bucket_html5_A30: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A32: [entity_cp_map; 2] = [
+static ht_bucket_html5_A32: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nprcue\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57605,7 +57614,7 @@ static mut ht_bucket_html5_A32: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A36: [entity_cp_map; 2] = [
+static ht_bucket_html5_A36: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotExists\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -57619,7 +57628,7 @@ static mut ht_bucket_html5_A36: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A37: [entity_cp_map; 2] = [
+static ht_bucket_html5_A37: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"die\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -57633,7 +57642,7 @@ static mut ht_bucket_html5_A37: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A39: [entity_cp_map; 2] = [
+static ht_bucket_html5_A39: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ddotseq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -57647,7 +57656,7 @@ static mut ht_bucket_html5_A39: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A3B: [entity_cp_map; 3] = [
+static ht_bucket_html5_A3B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Dashv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57667,7 +57676,7 @@ static mut ht_bucket_html5_A3B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A3C: [entity_cp_map; 2] = [
+static ht_bucket_html5_A3C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"orv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -57681,7 +57690,7 @@ static mut ht_bucket_html5_A3C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A3D: [entity_cp_map; 2] = [
+static ht_bucket_html5_A3D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Because\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -57695,7 +57704,7 @@ static mut ht_bucket_html5_A3D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A41: [entity_cp_map; 2] = [
+static ht_bucket_html5_A41: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"kgreen\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57709,7 +57718,7 @@ static mut ht_bucket_html5_A41: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A43: [entity_cp_map; 3] = [
+static ht_bucket_html5_A43: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ffr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -57729,7 +57738,7 @@ static mut ht_bucket_html5_A43: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A44: [entity_cp_map; 2] = [
+static ht_bucket_html5_A44: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lstrok\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57743,7 +57752,7 @@ static mut ht_bucket_html5_A44: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A45: [entity_cp_map; 2] = [
+static ht_bucket_html5_A45: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"twixt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57757,7 +57766,7 @@ static mut ht_bucket_html5_A45: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A48: [entity_cp_map; 3] = [
+static ht_bucket_html5_A48: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"compfn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57777,7 +57786,7 @@ static mut ht_bucket_html5_A48: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A4F: [entity_cp_map; 3] = [
+static ht_bucket_html5_A4F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"drcrop\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57797,7 +57806,7 @@ static mut ht_bucket_html5_A4F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A53: [entity_cp_map; 3] = [
+static ht_bucket_html5_A53: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"iopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -57817,7 +57826,7 @@ static mut ht_bucket_html5_A53: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A54: [entity_cp_map; 3] = [
+static ht_bucket_html5_A54: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"IJlig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57837,7 +57846,7 @@ static mut ht_bucket_html5_A54: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A56: [entity_cp_map; 2] = [
+static ht_bucket_html5_A56: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sigma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57851,7 +57860,7 @@ static mut ht_bucket_html5_A56: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A57: [entity_cp_map; 2] = [
+static ht_bucket_html5_A57: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"equivDD\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -57865,7 +57874,7 @@ static mut ht_bucket_html5_A57: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A5A: [entity_cp_map; 2] = [
+static ht_bucket_html5_A5A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Cacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57879,7 +57888,7 @@ static mut ht_bucket_html5_A5A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A5B: [entity_cp_map; 3] = [
+static ht_bucket_html5_A5B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dashv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57899,7 +57908,7 @@ static mut ht_bucket_html5_A5B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A61: [entity_cp_map; 2] = [
+static ht_bucket_html5_A61: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gneqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -57913,7 +57922,7 @@ static mut ht_bucket_html5_A61: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A62: [entity_cp_map; 2] = [
+static ht_bucket_html5_A62: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gvertneqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -57927,7 +57936,7 @@ static mut ht_bucket_html5_A62: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A63: [entity_cp_map; 2] = [
+static ht_bucket_html5_A63: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightDownVectorBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -57941,7 +57950,7 @@ static mut ht_bucket_html5_A63: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A64: [entity_cp_map; 2] = [
+static ht_bucket_html5_A64: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotLessLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -57955,7 +57964,7 @@ static mut ht_bucket_html5_A64: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A69: [entity_cp_map; 2] = [
+static ht_bucket_html5_A69: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ccedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57969,7 +57978,7 @@ static mut ht_bucket_html5_A69: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A6A: [entity_cp_map; 2] = [
+static ht_bucket_html5_A6A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"odblac\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57983,7 +57992,7 @@ static mut ht_bucket_html5_A6A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A6B: [entity_cp_map; 2] = [
+static ht_bucket_html5_A6B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mstpos\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -57997,7 +58006,7 @@ static mut ht_bucket_html5_A6B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A6D: [entity_cp_map; 3] = [
+static ht_bucket_html5_A6D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cemptyv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -58017,7 +58026,7 @@ static mut ht_bucket_html5_A6D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A6F: [entity_cp_map; 2] = [
+static ht_bucket_html5_A6F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rmoust\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58031,7 +58040,7 @@ static mut ht_bucket_html5_A6F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A70: [entity_cp_map; 2] = [
+static ht_bucket_html5_A70: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"elsdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58045,7 +58054,7 @@ static mut ht_bucket_html5_A70: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A76: [entity_cp_map; 2] = [
+static ht_bucket_html5_A76: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sigma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -58059,7 +58068,7 @@ static mut ht_bucket_html5_A76: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A78: [entity_cp_map; 3] = [
+static ht_bucket_html5_A78: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Implies\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -58079,7 +58088,7 @@ static mut ht_bucket_html5_A78: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A7A: [entity_cp_map; 2] = [
+static ht_bucket_html5_A7A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bottom\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58093,7 +58102,7 @@ static mut ht_bucket_html5_A7A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A7E: [entity_cp_map; 2] = [
+static ht_bucket_html5_A7E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ShortRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -58107,7 +58116,7 @@ static mut ht_bucket_html5_A7E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A81: [entity_cp_map; 2] = [
+static ht_bucket_html5_A81: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cupcap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58121,7 +58130,7 @@ static mut ht_bucket_html5_A81: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A82: [entity_cp_map; 2] = [
+static ht_bucket_html5_A82: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSquareSuperset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -58135,7 +58144,7 @@ static mut ht_bucket_html5_A82: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A84: [entity_cp_map; 2] = [
+static ht_bucket_html5_A84: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftArrowRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -58149,7 +58158,7 @@ static mut ht_bucket_html5_A84: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A85: [entity_cp_map; 2] = [
+static ht_bucket_html5_A85: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"FilledVerySmallSquare\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 21 as ::core::ffi::c_ushort,
@@ -58163,7 +58172,7 @@ static mut ht_bucket_html5_A85: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A86: [entity_cp_map; 2] = [
+static ht_bucket_html5_A86: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftUpTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -58177,7 +58186,7 @@ static mut ht_bucket_html5_A86: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A89: [entity_cp_map; 2] = [
+static ht_bucket_html5_A89: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -58191,7 +58200,7 @@ static mut ht_bucket_html5_A89: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A8D: [entity_cp_map; 2] = [
+static ht_bucket_html5_A8D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"raquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -58205,7 +58214,7 @@ static mut ht_bucket_html5_A8D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A8E: [entity_cp_map; 3] = [
+static ht_bucket_html5_A8E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ascr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58225,7 +58234,7 @@ static mut ht_bucket_html5_A8E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A92: [entity_cp_map; 2] = [
+static ht_bucket_html5_A92: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58239,7 +58248,7 @@ static mut ht_bucket_html5_A92: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A94: [entity_cp_map; 2] = [
+static ht_bucket_html5_A94: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Jopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58253,7 +58262,7 @@ static mut ht_bucket_html5_A94: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A96: [entity_cp_map; 2] = [
+static ht_bucket_html5_A96: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"npar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58267,7 +58276,7 @@ static mut ht_bucket_html5_A96: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A98: [entity_cp_map; 2] = [
+static ht_bucket_html5_A98: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SupersetEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -58281,7 +58290,7 @@ static mut ht_bucket_html5_A98: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A99: [entity_cp_map; 3] = [
+static ht_bucket_html5_A99: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ffllig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58301,7 +58310,7 @@ static mut ht_bucket_html5_A99: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A9A: [entity_cp_map; 2] = [
+static ht_bucket_html5_A9A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"twoheadrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -58315,7 +58324,7 @@ static mut ht_bucket_html5_A9A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A9D: [entity_cp_map; 2] = [
+static ht_bucket_html5_A9D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ecaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58329,7 +58338,7 @@ static mut ht_bucket_html5_A9D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_A9F: [entity_cp_map; 2] = [
+static ht_bucket_html5_A9F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotRightTriangleBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -58343,7 +58352,7 @@ static mut ht_bucket_html5_A9F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AA3: [entity_cp_map; 3] = [
+static ht_bucket_html5_AA3: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"apid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58363,7 +58372,7 @@ static mut ht_bucket_html5_AA3: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AA4: [entity_cp_map; 2] = [
+static ht_bucket_html5_AA4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58377,7 +58386,7 @@ static mut ht_bucket_html5_AA4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AA5: [entity_cp_map; 2] = [
+static ht_bucket_html5_AA5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"colone\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58391,7 +58400,7 @@ static mut ht_bucket_html5_AA5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AA7: [entity_cp_map; 3] = [
+static ht_bucket_html5_AA7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dwangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -58411,7 +58420,7 @@ static mut ht_bucket_html5_AA7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AAC: [entity_cp_map; 2] = [
+static ht_bucket_html5_AAC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ltdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -58425,7 +58434,7 @@ static mut ht_bucket_html5_AAC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AB2: [entity_cp_map; 3] = [
+static ht_bucket_html5_AB2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"downharpoonright\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -58445,7 +58454,7 @@ static mut ht_bucket_html5_AB2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AB4: [entity_cp_map; 2] = [
+static ht_bucket_html5_AB4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"wfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -58459,7 +58468,7 @@ static mut ht_bucket_html5_AB4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AB5: [entity_cp_map; 2] = [
+static ht_bucket_html5_AB5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rfisht\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58473,7 +58482,7 @@ static mut ht_bucket_html5_AB5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ABA: [entity_cp_map; 3] = [
+static ht_bucket_html5_ABA: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ycy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -58493,7 +58502,7 @@ static mut ht_bucket_html5_ABA: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AC0: [entity_cp_map; 2] = [
+static ht_bucket_html5_AC0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nharr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -58507,7 +58516,7 @@ static mut ht_bucket_html5_AC0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AC4: [entity_cp_map; 2] = [
+static ht_bucket_html5_AC4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac12\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58521,7 +58530,7 @@ static mut ht_bucket_html5_AC4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AC5: [entity_cp_map; 2] = [
+static ht_bucket_html5_AC5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac13\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58535,7 +58544,7 @@ static mut ht_bucket_html5_AC5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AC6: [entity_cp_map; 2] = [
+static ht_bucket_html5_AC6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac14\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58549,7 +58558,7 @@ static mut ht_bucket_html5_AC6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AC7: [entity_cp_map; 3] = [
+static ht_bucket_html5_AC7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"GreaterEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -58569,7 +58578,7 @@ static mut ht_bucket_html5_AC7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AC8: [entity_cp_map; 3] = [
+static ht_bucket_html5_AC8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Gamma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -58589,7 +58598,7 @@ static mut ht_bucket_html5_AC8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ACA: [entity_cp_map; 4] = [
+static ht_bucket_html5_ACA: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"dzigrarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -58615,7 +58624,7 @@ static mut ht_bucket_html5_ACA: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ACC: [entity_cp_map; 2] = [
+static ht_bucket_html5_ACC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownRightTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -58629,7 +58638,7 @@ static mut ht_bucket_html5_ACC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ACF: [entity_cp_map; 2] = [
+static ht_bucket_html5_ACF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvrtrie\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -58643,7 +58652,7 @@ static mut ht_bucket_html5_ACF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AD2: [entity_cp_map; 2] = [
+static ht_bucket_html5_AD2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iota\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58657,7 +58666,7 @@ static mut ht_bucket_html5_AD2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AD3: [entity_cp_map; 2] = [
+static ht_bucket_html5_AD3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sol\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -58671,7 +58680,7 @@ static mut ht_bucket_html5_AD3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AD4: [entity_cp_map; 2] = [
+static ht_bucket_html5_AD4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rbrace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58685,7 +58694,7 @@ static mut ht_bucket_html5_AD4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ADA: [entity_cp_map; 2] = [
+static ht_bucket_html5_ADA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rbrack\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58699,7 +58708,7 @@ static mut ht_bucket_html5_ADA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ADD: [entity_cp_map; 2] = [
+static ht_bucket_html5_ADD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rsqb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58713,7 +58722,7 @@ static mut ht_bucket_html5_ADD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ADF: [entity_cp_map; 2] = [
+static ht_bucket_html5_ADF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58727,7 +58736,7 @@ static mut ht_bucket_html5_ADF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AE4: [entity_cp_map; 2] = [
+static ht_bucket_html5_AE4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Wscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -58741,7 +58750,7 @@ static mut ht_bucket_html5_AE4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AE5: [entity_cp_map; 2] = [
+static ht_bucket_html5_AE5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -58755,7 +58764,7 @@ static mut ht_bucket_html5_AE5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AE6: [entity_cp_map; 2] = [
+static ht_bucket_html5_AE6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac23\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58769,7 +58778,7 @@ static mut ht_bucket_html5_AE6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AE7: [entity_cp_map; 3] = [
+static ht_bucket_html5_AE7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dlcorn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58789,7 +58798,7 @@ static mut ht_bucket_html5_AE7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AE8: [entity_cp_map; 3] = [
+static ht_bucket_html5_AE8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"frac25\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58809,7 +58818,7 @@ static mut ht_bucket_html5_AE8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AE9: [entity_cp_map; 2] = [
+static ht_bucket_html5_AE9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nVDash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58823,7 +58832,7 @@ static mut ht_bucket_html5_AE9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AEB: [entity_cp_map; 2] = [
+static ht_bucket_html5_AEB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Jcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -58837,7 +58846,7 @@ static mut ht_bucket_html5_AEB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AF5: [entity_cp_map; 2] = [
+static ht_bucket_html5_AF5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nwarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -58851,7 +58860,7 @@ static mut ht_bucket_html5_AF5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AF6: [entity_cp_map; 2] = [
+static ht_bucket_html5_AF6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"OverBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -58865,7 +58874,7 @@ static mut ht_bucket_html5_AF6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AF7: [entity_cp_map; 2] = [
+static ht_bucket_html5_AF7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rightsquigarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -58879,7 +58888,7 @@ static mut ht_bucket_html5_AF7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AFA: [entity_cp_map; 2] = [
+static ht_bucket_html5_AFA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iexcl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -58893,7 +58902,7 @@ static mut ht_bucket_html5_AFA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AFD: [entity_cp_map; 2] = [
+static ht_bucket_html5_AFD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqcap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -58907,7 +58916,7 @@ static mut ht_bucket_html5_AFD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_AFE: [entity_cp_map; 2] = [
+static ht_bucket_html5_AFE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pertenk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -58921,7 +58930,7 @@ static mut ht_bucket_html5_AFE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B08: [entity_cp_map; 3] = [
+static ht_bucket_html5_B08: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"PrecedesEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -58941,7 +58950,7 @@ static mut ht_bucket_html5_B08: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B09: [entity_cp_map; 4] = [
+static ht_bucket_html5_B09: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Therefore\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -58967,7 +58976,7 @@ static mut ht_bucket_html5_B09: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B0A: [entity_cp_map; 2] = [
+static ht_bucket_html5_B0A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"odsold\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -58981,7 +58990,7 @@ static mut ht_bucket_html5_B0A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B0C: [entity_cp_map; 3] = [
+static ht_bucket_html5_B0C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -59001,7 +59010,7 @@ static mut ht_bucket_html5_B0C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B10: [entity_cp_map; 2] = [
+static ht_bucket_html5_B10: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqcaps\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59015,7 +59024,7 @@ static mut ht_bucket_html5_B10: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B11: [entity_cp_map; 2] = [
+static ht_bucket_html5_B11: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ZeroWidthSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -59029,7 +59038,7 @@ static mut ht_bucket_html5_B11: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B15: [entity_cp_map; 2] = [
+static ht_bucket_html5_B15: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarrfs\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59043,7 +59052,7 @@ static mut ht_bucket_html5_B15: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B16: [entity_cp_map; 2] = [
+static ht_bucket_html5_B16: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Yfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -59057,7 +59066,7 @@ static mut ht_bucket_html5_B16: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B1E: [entity_cp_map; 4] = [
+static ht_bucket_html5_B1E: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"CircleDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -59083,7 +59092,7 @@ static mut ht_bucket_html5_B1E: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B1F: [entity_cp_map; 3] = [
+static ht_bucket_html5_B1F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"angmsd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59103,7 +59112,7 @@ static mut ht_bucket_html5_B1F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B23: [entity_cp_map; 2] = [
+static ht_bucket_html5_B23: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iprod\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59117,7 +59126,7 @@ static mut ht_bucket_html5_B23: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B24: [entity_cp_map; 2] = [
+static ht_bucket_html5_B24: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bprime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59131,7 +59140,7 @@ static mut ht_bucket_html5_B24: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B27: [entity_cp_map; 2] = [
+static ht_bucket_html5_B27: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59145,7 +59154,7 @@ static mut ht_bucket_html5_B27: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B29: [entity_cp_map; 3] = [
+static ht_bucket_html5_B29: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"SquareSupersetEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -59165,7 +59174,7 @@ static mut ht_bucket_html5_B29: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B2A: [entity_cp_map; 2] = [
+static ht_bucket_html5_B2A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac45\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59179,7 +59188,7 @@ static mut ht_bucket_html5_B2A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B2B: [entity_cp_map; 3] = [
+static ht_bucket_html5_B2B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Aopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59199,7 +59208,7 @@ static mut ht_bucket_html5_B2B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B2C: [entity_cp_map; 3] = [
+static ht_bucket_html5_B2C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Tstrok\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59219,7 +59228,7 @@ static mut ht_bucket_html5_B2C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B2D: [entity_cp_map; 3] = [
+static ht_bucket_html5_B2D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Fouriertrf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -59239,7 +59248,7 @@ static mut ht_bucket_html5_B2D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B2E: [entity_cp_map; 2] = [
+static ht_bucket_html5_B2E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"omid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59253,7 +59262,7 @@ static mut ht_bucket_html5_B2E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B2F: [entity_cp_map; 3] = [
+static ht_bucket_html5_B2F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"OpenCurlyDoubleQuote\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -59273,7 +59282,7 @@ static mut ht_bucket_html5_B2F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B33: [entity_cp_map; 2] = [
+static ht_bucket_html5_B33: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"semi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59287,7 +59296,7 @@ static mut ht_bucket_html5_B33: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B35: [entity_cp_map; 3] = [
+static ht_bucket_html5_B35: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"supsup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59307,7 +59316,7 @@ static mut ht_bucket_html5_B35: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B36: [entity_cp_map; 3] = [
+static ht_bucket_html5_B36: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DifferentialD\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -59327,7 +59336,7 @@ static mut ht_bucket_html5_B36: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B3A: [entity_cp_map; 2] = [
+static ht_bucket_html5_B3A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59341,7 +59350,7 @@ static mut ht_bucket_html5_B3A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B3D: [entity_cp_map; 2] = [
+static ht_bucket_html5_B3D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Wcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59355,7 +59364,7 @@ static mut ht_bucket_html5_B3D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B3E: [entity_cp_map; 2] = [
+static ht_bucket_html5_B3E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxdL\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59369,7 +59378,7 @@ static mut ht_bucket_html5_B3E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B40: [entity_cp_map; 3] = [
+static ht_bucket_html5_B40: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Gbreve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59389,7 +59398,7 @@ static mut ht_bucket_html5_B40: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B42: [entity_cp_map; 3] = [
+static ht_bucket_html5_B42: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -59409,7 +59418,7 @@ static mut ht_bucket_html5_B42: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B44: [entity_cp_map; 2] = [
+static ht_bucket_html5_B44: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxdR\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59423,7 +59432,7 @@ static mut ht_bucket_html5_B44: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B46: [entity_cp_map; 3] = [
+static ht_bucket_html5_B46: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RightAngleBracket\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -59443,7 +59452,7 @@ static mut ht_bucket_html5_B46: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B47: [entity_cp_map; 2] = [
+static ht_bucket_html5_B47: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Jfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -59457,7 +59466,7 @@ static mut ht_bucket_html5_B47: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B4C: [entity_cp_map; 2] = [
+static ht_bucket_html5_B4C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac56\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59471,7 +59480,7 @@ static mut ht_bucket_html5_B4C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B4E: [entity_cp_map; 2] = [
+static ht_bucket_html5_B4E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac58\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59485,7 +59494,7 @@ static mut ht_bucket_html5_B4E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B4F: [entity_cp_map; 2] = [
+static ht_bucket_html5_B4F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarrhk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59499,7 +59508,7 @@ static mut ht_bucket_html5_B4F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B50: [entity_cp_map; 2] = [
+static ht_bucket_html5_B50: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lesdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59513,7 +59522,7 @@ static mut ht_bucket_html5_B50: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B51: [entity_cp_map; 2] = [
+static ht_bucket_html5_B51: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ApplyFunction\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -59527,7 +59536,7 @@ static mut ht_bucket_html5_B51: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B52: [entity_cp_map; 2] = [
+static ht_bucket_html5_B52: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotGreaterTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -59541,7 +59550,7 @@ static mut ht_bucket_html5_B52: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B53: [entity_cp_map; 3] = [
+static ht_bucket_html5_B53: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Cedilla\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -59561,7 +59570,7 @@ static mut ht_bucket_html5_B53: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B56: [entity_cp_map; 2] = [
+static ht_bucket_html5_B56: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rdsh\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59575,7 +59584,7 @@ static mut ht_bucket_html5_B56: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B58: [entity_cp_map; 2] = [
+static ht_bucket_html5_B58: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larrb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59589,7 +59598,7 @@ static mut ht_bucket_html5_B58: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B5C: [entity_cp_map; 2] = [
+static ht_bucket_html5_B5C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vrtri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59603,7 +59612,7 @@ static mut ht_bucket_html5_B5C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B5D: [entity_cp_map; 3] = [
+static ht_bucket_html5_B5D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nequiv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59623,7 +59632,7 @@ static mut ht_bucket_html5_B5D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B5E: [entity_cp_map; 2] = [
+static ht_bucket_html5_B5E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxdl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59637,7 +59646,7 @@ static mut ht_bucket_html5_B5E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B63: [entity_cp_map; 2] = [
+static ht_bucket_html5_B63: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleDownArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -59651,7 +59660,7 @@ static mut ht_bucket_html5_B63: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B64: [entity_cp_map; 2] = [
+static ht_bucket_html5_B64: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxdr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59665,7 +59674,7 @@ static mut ht_bucket_html5_B64: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B67: [entity_cp_map; 2] = [
+static ht_bucket_html5_B67: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pluscir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -59679,7 +59688,7 @@ static mut ht_bucket_html5_B67: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B69: [entity_cp_map; 2] = [
+static ht_bucket_html5_B69: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"longmapsto\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -59693,7 +59702,7 @@ static mut ht_bucket_html5_B69: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B6B: [entity_cp_map; 2] = [
+static ht_bucket_html5_B6B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gnap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59707,7 +59716,7 @@ static mut ht_bucket_html5_B6B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B6D: [entity_cp_map; 2] = [
+static ht_bucket_html5_B6D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigodot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -59721,7 +59730,7 @@ static mut ht_bucket_html5_B6D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B72: [entity_cp_map; 2] = [
+static ht_bucket_html5_B72: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"thickapprox\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -59735,7 +59744,7 @@ static mut ht_bucket_html5_B72: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B73: [entity_cp_map; 2] = [
+static ht_bucket_html5_B73: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DotDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59749,7 +59758,7 @@ static mut ht_bucket_html5_B73: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B77: [entity_cp_map; 3] = [
+static ht_bucket_html5_B77: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"incare\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59769,7 +59778,7 @@ static mut ht_bucket_html5_B77: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B78: [entity_cp_map; 3] = [
+static ht_bucket_html5_B78: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"apos\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59789,7 +59798,7 @@ static mut ht_bucket_html5_B78: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B7A: [entity_cp_map; 2] = [
+static ht_bucket_html5_B7A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"grave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59803,7 +59812,7 @@ static mut ht_bucket_html5_B7A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B7B: [entity_cp_map; 2] = [
+static ht_bucket_html5_B7B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Nscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59817,7 +59826,7 @@ static mut ht_bucket_html5_B7B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B7E: [entity_cp_map; 2] = [
+static ht_bucket_html5_B7E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59831,7 +59840,7 @@ static mut ht_bucket_html5_B7E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B7F: [entity_cp_map; 2] = [
+static ht_bucket_html5_B7F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59845,7 +59854,7 @@ static mut ht_bucket_html5_B7F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B81: [entity_cp_map; 2] = [
+static ht_bucket_html5_B81: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Wopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -59859,7 +59868,7 @@ static mut ht_bucket_html5_B81: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B82: [entity_cp_map; 2] = [
+static ht_bucket_html5_B82: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"doteq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59873,7 +59882,7 @@ static mut ht_bucket_html5_B82: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B87: [entity_cp_map; 2] = [
+static ht_bucket_html5_B87: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"times\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59887,7 +59896,7 @@ static mut ht_bucket_html5_B87: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B8D: [entity_cp_map; 3] = [
+static ht_bucket_html5_B8D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"fflig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59907,7 +59916,7 @@ static mut ht_bucket_html5_B8D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B8F: [entity_cp_map; 2] = [
+static ht_bucket_html5_B8F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -59921,7 +59930,7 @@ static mut ht_bucket_html5_B8F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B90: [entity_cp_map; 2] = [
+static ht_bucket_html5_B90: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac78\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -59935,7 +59944,7 @@ static mut ht_bucket_html5_B90: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B94: [entity_cp_map; 2] = [
+static ht_bucket_html5_B94: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xrarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -59949,7 +59958,7 @@ static mut ht_bucket_html5_B94: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B98: [entity_cp_map; 2] = [
+static ht_bucket_html5_B98: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UpArrowDownArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -59963,7 +59972,7 @@ static mut ht_bucket_html5_B98: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B99: [entity_cp_map; 2] = [
+static ht_bucket_html5_B99: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bbrktbrk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -59977,7 +59986,7 @@ static mut ht_bucket_html5_B99: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B9A: [entity_cp_map; 4] = [
+static ht_bucket_html5_B9A: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"abreve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60003,7 +60012,7 @@ static mut ht_bucket_html5_B9A: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B9C: [entity_cp_map; 2] = [
+static ht_bucket_html5_B9C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Eacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60017,7 +60026,7 @@ static mut ht_bucket_html5_B9C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_B9D: [entity_cp_map; 2] = [
+static ht_bucket_html5_B9D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -60031,7 +60040,7 @@ static mut ht_bucket_html5_B9D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BA5: [entity_cp_map; 3] = [
+static ht_bucket_html5_BA5: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ContourIntegral\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -60051,7 +60060,7 @@ static mut ht_bucket_html5_BA5: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BA9: [entity_cp_map; 2] = [
+static ht_bucket_html5_BA9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"trisb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60065,7 +60074,7 @@ static mut ht_bucket_html5_BA9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BAE: [entity_cp_map; 3] = [
+static ht_bucket_html5_BAE: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Hcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60085,7 +60094,7 @@ static mut ht_bucket_html5_BAE: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BB2: [entity_cp_map; 2] = [
+static ht_bucket_html5_BB2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Zcaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60099,7 +60108,7 @@ static mut ht_bucket_html5_BB2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BB5: [entity_cp_map; 3] = [
+static ht_bucket_html5_BB5: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"looparrowleft\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -60119,7 +60128,7 @@ static mut ht_bucket_html5_BB5: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BB6: [entity_cp_map; 2] = [
+static ht_bucket_html5_BB6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LessSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -60133,7 +60142,7 @@ static mut ht_bucket_html5_BB6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BB7: [entity_cp_map; 2] = [
+static ht_bucket_html5_BB7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NegativeThinSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -60147,7 +60156,7 @@ static mut ht_bucket_html5_BB7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BBA: [entity_cp_map; 2] = [
+static ht_bucket_html5_BBA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxhD\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60161,7 +60170,7 @@ static mut ht_bucket_html5_BBA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BBC: [entity_cp_map; 2] = [
+static ht_bucket_html5_BBC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"omicron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -60175,7 +60184,7 @@ static mut ht_bucket_html5_BBC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BBD: [entity_cp_map; 3] = [
+static ht_bucket_html5_BBD: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"leg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -60195,7 +60204,7 @@ static mut ht_bucket_html5_BBD: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BBF: [entity_cp_map; 2] = [
+static ht_bucket_html5_BBF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSucceedsSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 21 as ::core::ffi::c_ushort,
@@ -60209,7 +60218,7 @@ static mut ht_bucket_html5_BBF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC1: [entity_cp_map; 2] = [
+static ht_bucket_html5_BC1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angmsdaa\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60223,7 +60232,7 @@ static mut ht_bucket_html5_BC1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC2: [entity_cp_map; 3] = [
+static ht_bucket_html5_BC2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"angmsdab\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60243,7 +60252,7 @@ static mut ht_bucket_html5_BC2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC3: [entity_cp_map; 2] = [
+static ht_bucket_html5_BC3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angmsdac\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60257,7 +60266,7 @@ static mut ht_bucket_html5_BC3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC4: [entity_cp_map; 2] = [
+static ht_bucket_html5_BC4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angmsdad\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60271,7 +60280,7 @@ static mut ht_bucket_html5_BC4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC5: [entity_cp_map; 2] = [
+static ht_bucket_html5_BC5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angmsdae\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60285,7 +60294,7 @@ static mut ht_bucket_html5_BC5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC6: [entity_cp_map; 2] = [
+static ht_bucket_html5_BC6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angmsdaf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60299,7 +60308,7 @@ static mut ht_bucket_html5_BC6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC7: [entity_cp_map; 3] = [
+static ht_bucket_html5_BC7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"angmsdag\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60319,7 +60328,7 @@ static mut ht_bucket_html5_BC7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC8: [entity_cp_map; 3] = [
+static ht_bucket_html5_BC8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"angmsdah\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60339,7 +60348,7 @@ static mut ht_bucket_html5_BC8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BC9: [entity_cp_map; 3] = [
+static ht_bucket_html5_BC9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Racute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60359,7 +60368,7 @@ static mut ht_bucket_html5_BC9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BCB: [entity_cp_map; 2] = [
+static ht_bucket_html5_BCB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxhU\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60373,7 +60382,7 @@ static mut ht_bucket_html5_BCB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BCE: [entity_cp_map; 2] = [
+static ht_bucket_html5_BCE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60387,7 +60396,7 @@ static mut ht_bucket_html5_BCE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BD1: [entity_cp_map; 3] = [
+static ht_bucket_html5_BD1: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"dscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60407,7 +60416,7 @@ static mut ht_bucket_html5_BD1: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BD7: [entity_cp_map; 2] = [
+static ht_bucket_html5_BD7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60421,7 +60430,7 @@ static mut ht_bucket_html5_BD7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BD8: [entity_cp_map; 5] = [
+static ht_bucket_html5_BD8: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"Rcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60453,7 +60462,7 @@ static mut ht_bucket_html5_BD8: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BD9: [entity_cp_map; 2] = [
+static ht_bucket_html5_BD9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Aogon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60467,7 +60476,7 @@ static mut ht_bucket_html5_BD9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BDA: [entity_cp_map; 2] = [
+static ht_bucket_html5_BDA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxhd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60481,7 +60490,7 @@ static mut ht_bucket_html5_BDA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BDB: [entity_cp_map; 2] = [
+static ht_bucket_html5_BDB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60495,7 +60504,7 @@ static mut ht_bucket_html5_BDB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BDD: [entity_cp_map; 2] = [
+static ht_bucket_html5_BDD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lgE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -60509,7 +60518,7 @@ static mut ht_bucket_html5_BDD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BDF: [entity_cp_map; 2] = [
+static ht_bucket_html5_BDF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"epsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -60523,7 +60532,7 @@ static mut ht_bucket_html5_BDF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BE1: [entity_cp_map; 2] = [
+static ht_bucket_html5_BE1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"curarrm\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -60537,7 +60546,7 @@ static mut ht_bucket_html5_BE1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BE2: [entity_cp_map; 2] = [
+static ht_bucket_html5_BE2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ratail\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60551,7 +60560,7 @@ static mut ht_bucket_html5_BE2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BE4: [entity_cp_map; 3] = [
+static ht_bucket_html5_BE4: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DoubleLongLeftRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 24 as ::core::ffi::c_ushort,
@@ -60571,7 +60580,7 @@ static mut ht_bucket_html5_BE4: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BE7: [entity_cp_map; 3] = [
+static ht_bucket_html5_BE7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LeftDoubleBracket\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -60591,7 +60600,7 @@ static mut ht_bucket_html5_BE7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BE8: [entity_cp_map; 2] = [
+static ht_bucket_html5_BE8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Uuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60605,7 +60614,7 @@ static mut ht_bucket_html5_BE8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BE9: [entity_cp_map; 2] = [
+static ht_bucket_html5_BE9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -60619,7 +60628,7 @@ static mut ht_bucket_html5_BE9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BEA: [entity_cp_map; 2] = [
+static ht_bucket_html5_BEA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"minusdu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -60633,7 +60642,7 @@ static mut ht_bucket_html5_BEA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BEB: [entity_cp_map; 2] = [
+static ht_bucket_html5_BEB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxhu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60647,7 +60656,7 @@ static mut ht_bucket_html5_BEB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BEF: [entity_cp_map; 2] = [
+static ht_bucket_html5_BEF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ncy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -60661,7 +60670,7 @@ static mut ht_bucket_html5_BEF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BF0: [entity_cp_map; 2] = [
+static ht_bucket_html5_BF0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gneq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60675,7 +60684,7 @@ static mut ht_bucket_html5_BF0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BF1: [entity_cp_map; 2] = [
+static ht_bucket_html5_BF1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rangd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60689,7 +60698,7 @@ static mut ht_bucket_html5_BF1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BF2: [entity_cp_map; 2] = [
+static ht_bucket_html5_BF2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"range\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60703,7 +60712,7 @@ static mut ht_bucket_html5_BF2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BF3: [entity_cp_map; 2] = [
+static ht_bucket_html5_BF3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lfloor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60717,7 +60726,7 @@ static mut ht_bucket_html5_BF3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BF7: [entity_cp_map; 2] = [
+static ht_bucket_html5_BF7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotSucceedsTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -60731,7 +60740,7 @@ static mut ht_bucket_html5_BF7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BF9: [entity_cp_map; 2] = [
+static ht_bucket_html5_BF9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"aogon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60745,7 +60754,7 @@ static mut ht_bucket_html5_BF9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BFA: [entity_cp_map; 3] = [
+static ht_bucket_html5_BFA: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotGreaterSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -60765,7 +60774,7 @@ static mut ht_bucket_html5_BFA: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_BFC: [entity_cp_map; 2] = [
+static ht_bucket_html5_BFC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"profsurf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -60779,7 +60788,7 @@ static mut ht_bucket_html5_BFC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C02: [entity_cp_map; 2] = [
+static ht_bucket_html5_C02: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"wedgeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60793,7 +60802,7 @@ static mut ht_bucket_html5_C02: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C0B: [entity_cp_map; 3] = [
+static ht_bucket_html5_C0B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Alpha\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60813,7 +60822,7 @@ static mut ht_bucket_html5_C0B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C0C: [entity_cp_map; 3] = [
+static ht_bucket_html5_C0C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lltri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60833,7 +60842,7 @@ static mut ht_bucket_html5_C0C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C11: [entity_cp_map; 3] = [
+static ht_bucket_html5_C11: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Imacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60853,7 +60862,7 @@ static mut ht_bucket_html5_C11: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C12: [entity_cp_map; 2] = [
+static ht_bucket_html5_C12: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Escr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60867,7 +60876,7 @@ static mut ht_bucket_html5_C12: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C16: [entity_cp_map; 2] = [
+static ht_bucket_html5_C16: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60881,7 +60890,7 @@ static mut ht_bucket_html5_C16: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C18: [entity_cp_map; 2] = [
+static ht_bucket_html5_C18: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Nopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60895,7 +60904,7 @@ static mut ht_bucket_html5_C18: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C1A: [entity_cp_map; 2] = [
+static ht_bucket_html5_C1A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rpar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60909,7 +60918,7 @@ static mut ht_bucket_html5_C1A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C1D: [entity_cp_map; 2] = [
+static ht_bucket_html5_C1D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"divonx\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60923,7 +60932,7 @@ static mut ht_bucket_html5_C1D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C1E: [entity_cp_map; 2] = [
+static ht_bucket_html5_C1E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"olcir\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60937,7 +60946,7 @@ static mut ht_bucket_html5_C1E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C23: [entity_cp_map; 2] = [
+static ht_bucket_html5_C23: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -60951,7 +60960,7 @@ static mut ht_bucket_html5_C23: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C27: [entity_cp_map; 2] = [
+static ht_bucket_html5_C27: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -60965,7 +60974,7 @@ static mut ht_bucket_html5_C27: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C2B: [entity_cp_map; 2] = [
+static ht_bucket_html5_C2B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"alpha\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60979,7 +60988,7 @@ static mut ht_bucket_html5_C2B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C31: [entity_cp_map; 3] = [
+static ht_bucket_html5_C31: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"imacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -60999,7 +61008,7 @@ static mut ht_bucket_html5_C31: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C32: [entity_cp_map; 2] = [
+static ht_bucket_html5_C32: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61013,7 +61022,7 @@ static mut ht_bucket_html5_C32: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C33: [entity_cp_map; 2] = [
+static ht_bucket_html5_C33: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61027,7 +61036,7 @@ static mut ht_bucket_html5_C33: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C34: [entity_cp_map; 3] = [
+static ht_bucket_html5_C34: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"empty\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61047,7 +61056,7 @@ static mut ht_bucket_html5_C34: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C35: [entity_cp_map; 2] = [
+static ht_bucket_html5_C35: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"simg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61061,7 +61070,7 @@ static mut ht_bucket_html5_C35: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C36: [entity_cp_map; 2] = [
+static ht_bucket_html5_C36: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"kjcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61075,7 +61084,7 @@ static mut ht_bucket_html5_C36: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C3A: [entity_cp_map; 2] = [
+static ht_bucket_html5_C3A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"siml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61089,7 +61098,7 @@ static mut ht_bucket_html5_C3A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C3E: [entity_cp_map; 2] = [
+static ht_bucket_html5_C3E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LessEqualGreater\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -61103,7 +61112,7 @@ static mut ht_bucket_html5_C3E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C3F: [entity_cp_map; 2] = [
+static ht_bucket_html5_C3F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ycirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61117,7 +61126,7 @@ static mut ht_bucket_html5_C3F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C40: [entity_cp_map; 3] = [
+static ht_bucket_html5_C40: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RoundImplies\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -61137,7 +61146,7 @@ static mut ht_bucket_html5_C40: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C43: [entity_cp_map; 2] = [
+static ht_bucket_html5_C43: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"check\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61151,7 +61160,7 @@ static mut ht_bucket_html5_C43: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C44: [entity_cp_map; 2] = [
+static ht_bucket_html5_C44: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nlarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61165,7 +61174,7 @@ static mut ht_bucket_html5_C44: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C46: [entity_cp_map; 2] = [
+static ht_bucket_html5_C46: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"middot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61179,7 +61188,7 @@ static mut ht_bucket_html5_C46: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C48: [entity_cp_map; 2] = [
+static ht_bucket_html5_C48: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"par\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -61193,7 +61202,7 @@ static mut ht_bucket_html5_C48: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C4A: [entity_cp_map; 2] = [
+static ht_bucket_html5_C4A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotGreaterGreater\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -61207,7 +61216,7 @@ static mut ht_bucket_html5_C4A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C4B: [entity_cp_map; 2] = [
+static ht_bucket_html5_C4B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Nfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -61221,7 +61230,7 @@ static mut ht_bucket_html5_C4B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C4F: [entity_cp_map; 3] = [
+static ht_bucket_html5_C4F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nwArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61241,7 +61250,7 @@ static mut ht_bucket_html5_C4F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C50: [entity_cp_map; 3] = [
+static ht_bucket_html5_C50: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Barv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61261,7 +61270,7 @@ static mut ht_bucket_html5_C50: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C54: [entity_cp_map; 2] = [
+static ht_bucket_html5_C54: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleLeftRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -61275,7 +61284,7 @@ static mut ht_bucket_html5_C54: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C58: [entity_cp_map; 4] = [
+static ht_bucket_html5_C58: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Coproduct\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -61301,7 +61310,7 @@ static mut ht_bucket_html5_C58: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C5A: [entity_cp_map; 2] = [
+static ht_bucket_html5_C5A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ntgl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61315,7 +61324,7 @@ static mut ht_bucket_html5_C5A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C5B: [entity_cp_map; 2] = [
+static ht_bucket_html5_C5B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftTriangleBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -61329,7 +61338,7 @@ static mut ht_bucket_html5_C5B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C5F: [entity_cp_map; 2] = [
+static ht_bucket_html5_C5F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ycirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61343,7 +61352,7 @@ static mut ht_bucket_html5_C5F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C69: [entity_cp_map; 3] = [
+static ht_bucket_html5_C69: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"doteqdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -61363,7 +61372,7 @@ static mut ht_bucket_html5_C69: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C6B: [entity_cp_map; 2] = [
+static ht_bucket_html5_C6B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigcap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61377,7 +61386,7 @@ static mut ht_bucket_html5_C6B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C6C: [entity_cp_map; 2] = [
+static ht_bucket_html5_C6C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CHcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61391,7 +61400,7 @@ static mut ht_bucket_html5_C6C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C6E: [entity_cp_map; 2] = [
+static ht_bucket_html5_C6E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61405,7 +61414,7 @@ static mut ht_bucket_html5_C6E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C72: [entity_cp_map; 2] = [
+static ht_bucket_html5_C72: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"inodot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61419,7 +61428,7 @@ static mut ht_bucket_html5_C72: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C76: [entity_cp_map; 2] = [
+static ht_bucket_html5_C76: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nvHarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61433,7 +61442,7 @@ static mut ht_bucket_html5_C76: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C77: [entity_cp_map; 2] = [
+static ht_bucket_html5_C77: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"laemptyv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -61447,7 +61456,7 @@ static mut ht_bucket_html5_C77: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C78: [entity_cp_map; 2] = [
+static ht_bucket_html5_C78: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -61461,7 +61470,7 @@ static mut ht_bucket_html5_C78: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C7A: [entity_cp_map; 2] = [
+static ht_bucket_html5_C7A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"scnap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61475,7 +61484,7 @@ static mut ht_bucket_html5_C7A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C7B: [entity_cp_map; 2] = [
+static ht_bucket_html5_C7B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownLeftVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -61489,7 +61498,7 @@ static mut ht_bucket_html5_C7B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C80: [entity_cp_map; 2] = [
+static ht_bucket_html5_C80: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"race\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61503,7 +61512,7 @@ static mut ht_bucket_html5_C80: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C82: [entity_cp_map; 2] = [
+static ht_bucket_html5_C82: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vartriangleright\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -61517,7 +61526,7 @@ static mut ht_bucket_html5_C82: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C89: [entity_cp_map; 3] = [
+static ht_bucket_html5_C89: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"napE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61537,7 +61546,7 @@ static mut ht_bucket_html5_C89: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C8E: [entity_cp_map; 2] = [
+static ht_bucket_html5_C8E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"acE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -61551,7 +61560,7 @@ static mut ht_bucket_html5_C8E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C91: [entity_cp_map; 2] = [
+static ht_bucket_html5_C91: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -61565,7 +61574,7 @@ static mut ht_bucket_html5_C91: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C93: [entity_cp_map; 2] = [
+static ht_bucket_html5_C93: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"qprime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61579,7 +61588,7 @@ static mut ht_bucket_html5_C93: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C94: [entity_cp_map; 3] = [
+static ht_bucket_html5_C94: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RightTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -61599,7 +61608,7 @@ static mut ht_bucket_html5_C94: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C95: [entity_cp_map; 2] = [
+static ht_bucket_html5_C95: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"swarhk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61613,7 +61622,7 @@ static mut ht_bucket_html5_C95: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_C98: [entity_cp_map; 2] = [
+static ht_bucket_html5_C98: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Atilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61627,7 +61636,7 @@ static mut ht_bucket_html5_C98: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CA6: [entity_cp_map; 3] = [
+static ht_bucket_html5_CA6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"bbrk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61647,7 +61656,7 @@ static mut ht_bucket_html5_CA6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CA8: [entity_cp_map; 2] = [
+static ht_bucket_html5_CA8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"image\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61661,7 +61670,7 @@ static mut ht_bucket_html5_CA8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CA9: [entity_cp_map; 2] = [
+static ht_bucket_html5_CA9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sext\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61675,7 +61684,7 @@ static mut ht_bucket_html5_CA9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CAA: [entity_cp_map; 2] = [
+static ht_bucket_html5_CAA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ldquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61689,7 +61698,7 @@ static mut ht_bucket_html5_CAA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CAC: [entity_cp_map; 3] = [
+static ht_bucket_html5_CAC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NotLeftTriangleBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -61709,7 +61718,7 @@ static mut ht_bucket_html5_CAC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CAD: [entity_cp_map; 4] = [
+static ht_bucket_html5_CAD: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"CenterDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -61735,7 +61744,7 @@ static mut ht_bucket_html5_CAD: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CAF: [entity_cp_map; 2] = [
+static ht_bucket_html5_CAF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Eopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61749,7 +61758,7 @@ static mut ht_bucket_html5_CAF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CB0: [entity_cp_map; 2] = [
+static ht_bucket_html5_CB0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Jcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61763,7 +61772,7 @@ static mut ht_bucket_html5_CB0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CB2: [entity_cp_map; 2] = [
+static ht_bucket_html5_CB2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"smid\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61777,7 +61786,7 @@ static mut ht_bucket_html5_CB2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CB4: [entity_cp_map; 2] = [
+static ht_bucket_html5_CB4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bull\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61791,7 +61800,7 @@ static mut ht_bucket_html5_CB4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CB6: [entity_cp_map; 2] = [
+static ht_bucket_html5_CB6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rhard\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61805,7 +61814,7 @@ static mut ht_bucket_html5_CB6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CB7: [entity_cp_map; 2] = [
+static ht_bucket_html5_CB7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsupset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -61819,7 +61828,7 @@ static mut ht_bucket_html5_CB7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CBA: [entity_cp_map; 2] = [
+static ht_bucket_html5_CBA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"npre\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61833,7 +61842,7 @@ static mut ht_bucket_html5_CBA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CBE: [entity_cp_map; 2] = [
+static ht_bucket_html5_CBE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"qscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61847,7 +61856,7 @@ static mut ht_bucket_html5_CBE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CC2: [entity_cp_map; 2] = [
+static ht_bucket_html5_CC2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"acy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -61861,7 +61870,7 @@ static mut ht_bucket_html5_CC2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CC4: [entity_cp_map; 3] = [
+static ht_bucket_html5_CC4: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lnE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -61881,7 +61890,7 @@ static mut ht_bucket_html5_CC4: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CC5: [entity_cp_map; 2] = [
+static ht_bucket_html5_CC5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ntilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61895,7 +61904,7 @@ static mut ht_bucket_html5_CC5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CC7: [entity_cp_map; 2] = [
+static ht_bucket_html5_CC7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rharu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61909,7 +61918,7 @@ static mut ht_bucket_html5_CC7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CC8: [entity_cp_map; 2] = [
+static ht_bucket_html5_CC8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"kappav\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61923,7 +61932,7 @@ static mut ht_bucket_html5_CC8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CC9: [entity_cp_map; 2] = [
+static ht_bucket_html5_CC9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"timesb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61937,7 +61946,7 @@ static mut ht_bucket_html5_CC9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CCB: [entity_cp_map; 3] = [
+static ht_bucket_html5_CCB: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"iiiint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61957,7 +61966,7 @@ static mut ht_bucket_html5_CCB: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CD0: [entity_cp_map; 2] = [
+static ht_bucket_html5_CD0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"jcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -61971,7 +61980,7 @@ static mut ht_bucket_html5_CD0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CD2: [entity_cp_map; 2] = [
+static ht_bucket_html5_CD2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsimeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -61985,7 +61994,7 @@ static mut ht_bucket_html5_CD2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CD3: [entity_cp_map; 2] = [
+static ht_bucket_html5_CD3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Esim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -61999,7 +62008,7 @@ static mut ht_bucket_html5_CD3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CD9: [entity_cp_map; 3] = [
+static ht_bucket_html5_CD9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Cap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -62019,7 +62028,7 @@ static mut ht_bucket_html5_CD9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CDA: [entity_cp_map; 2] = [
+static ht_bucket_html5_CDA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lvnE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62033,7 +62042,7 @@ static mut ht_bucket_html5_CDA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CDC: [entity_cp_map; 2] = [
+static ht_bucket_html5_CDC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarrtl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62047,7 +62056,7 @@ static mut ht_bucket_html5_CDC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CE4: [entity_cp_map; 2] = [
+static ht_bucket_html5_CE4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lne\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -62061,7 +62070,7 @@ static mut ht_bucket_html5_CE4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CE6: [entity_cp_map; 2] = [
+static ht_bucket_html5_CE6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"commat\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62075,7 +62084,7 @@ static mut ht_bucket_html5_CE6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CE8: [entity_cp_map; 2] = [
+static ht_bucket_html5_CE8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hslash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62089,7 +62098,7 @@ static mut ht_bucket_html5_CE8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CE9: [entity_cp_map; 2] = [
+static ht_bucket_html5_CE9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lthree\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62103,7 +62112,7 @@ static mut ht_bucket_html5_CE9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CED: [entity_cp_map; 3] = [
+static ht_bucket_html5_CED: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Gcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62123,7 +62132,7 @@ static mut ht_bucket_html5_CED: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CF1: [entity_cp_map; 2] = [
+static ht_bucket_html5_CF1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightTriangleEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -62137,7 +62146,7 @@ static mut ht_bucket_html5_CF1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CF2: [entity_cp_map; 2] = [
+static ht_bucket_html5_CF2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ngeqslant\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -62151,7 +62160,7 @@ static mut ht_bucket_html5_CF2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CF3: [entity_cp_map; 3] = [
+static ht_bucket_html5_CF3: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Rcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -62171,7 +62180,7 @@ static mut ht_bucket_html5_CF3: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CF4: [entity_cp_map; 2] = [
+static ht_bucket_html5_CF4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"curarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62185,7 +62194,7 @@ static mut ht_bucket_html5_CF4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CFA: [entity_cp_map; 2] = [
+static ht_bucket_html5_CFA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ntlg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62199,7 +62208,7 @@ static mut ht_bucket_html5_CFA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_CFF: [entity_cp_map; 2] = [
+static ht_bucket_html5_CFF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Rscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62213,7 +62222,7 @@ static mut ht_bucket_html5_CFF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D00: [entity_cp_map; 2] = [
+static ht_bucket_html5_D00: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"urcrop\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62227,7 +62236,7 @@ static mut ht_bucket_html5_D00: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D06: [entity_cp_map; 2] = [
+static ht_bucket_html5_D06: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Poincareplane\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -62241,7 +62250,7 @@ static mut ht_bucket_html5_D06: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D07: [entity_cp_map; 2] = [
+static ht_bucket_html5_D07: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NoBreak\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -62255,7 +62264,7 @@ static mut ht_bucket_html5_D07: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D0B: [entity_cp_map; 2] = [
+static ht_bucket_html5_D0B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lcub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62269,7 +62278,7 @@ static mut ht_bucket_html5_D0B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D0E: [entity_cp_map; 2] = [
+static ht_bucket_html5_D0E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nltri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62283,7 +62292,7 @@ static mut ht_bucket_html5_D0E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D10: [entity_cp_map; 2] = [
+static ht_bucket_html5_D10: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"blacktriangledown\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -62297,7 +62306,7 @@ static mut ht_bucket_html5_D10: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D11: [entity_cp_map; 3] = [
+static ht_bucket_html5_D11: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"fjlig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62317,7 +62326,7 @@ static mut ht_bucket_html5_D11: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D12: [entity_cp_map; 2] = [
+static ht_bucket_html5_D12: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rightharpoondown\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -62331,7 +62340,7 @@ static mut ht_bucket_html5_D12: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D13: [entity_cp_map; 3] = [
+static ht_bucket_html5_D13: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LeftAngleBracket\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -62351,7 +62360,7 @@ static mut ht_bucket_html5_D13: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D15: [entity_cp_map; 2] = [
+static ht_bucket_html5_D15: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cupcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62365,7 +62374,7 @@ static mut ht_bucket_html5_D15: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D18: [entity_cp_map; 2] = [
+static ht_bucket_html5_D18: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftVectorBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -62379,7 +62388,7 @@ static mut ht_bucket_html5_D18: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D19: [entity_cp_map; 3] = [
+static ht_bucket_html5_D19: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"NJcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62399,7 +62408,7 @@ static mut ht_bucket_html5_D19: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D1A: [entity_cp_map; 3] = [
+static ht_bucket_html5_D1A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Tcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62419,7 +62428,7 @@ static mut ht_bucket_html5_D1A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D1E: [entity_cp_map; 2] = [
+static ht_bucket_html5_D1E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"afr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -62433,7 +62442,7 @@ static mut ht_bucket_html5_D1E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D1F: [entity_cp_map; 2] = [
+static ht_bucket_html5_D1F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotLessTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -62447,7 +62456,7 @@ static mut ht_bucket_html5_D1F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D20: [entity_cp_map; 2] = [
+static ht_bucket_html5_D20: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotElement\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -62461,7 +62470,7 @@ static mut ht_bucket_html5_D20: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D22: [entity_cp_map; 2] = [
+static ht_bucket_html5_D22: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotHumpDownHump\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -62475,7 +62484,7 @@ static mut ht_bucket_html5_D22: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D24: [entity_cp_map; 2] = [
+static ht_bucket_html5_D24: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"SquareSubsetEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -62489,7 +62498,7 @@ static mut ht_bucket_html5_D24: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D26: [entity_cp_map; 3] = [
+static ht_bucket_html5_D26: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"nleqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62509,7 +62518,7 @@ static mut ht_bucket_html5_D26: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D2A: [entity_cp_map; 2] = [
+static ht_bucket_html5_D2A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotRightTriangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -62523,7 +62532,7 @@ static mut ht_bucket_html5_D2A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D32: [entity_cp_map; 2] = [
+static ht_bucket_html5_D32: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lhblk\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62537,7 +62546,7 @@ static mut ht_bucket_html5_D32: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D34: [entity_cp_map; 2] = [
+static ht_bucket_html5_D34: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"caret\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62551,7 +62560,7 @@ static mut ht_bucket_html5_D34: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D35: [entity_cp_map; 2] = [
+static ht_bucket_html5_D35: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bsemi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62565,7 +62574,7 @@ static mut ht_bucket_html5_D35: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D38: [entity_cp_map; 2] = [
+static ht_bucket_html5_D38: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"aacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62579,7 +62588,7 @@ static mut ht_bucket_html5_D38: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D39: [entity_cp_map; 2] = [
+static ht_bucket_html5_D39: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mapsto\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62593,7 +62602,7 @@ static mut ht_bucket_html5_D39: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D3A: [entity_cp_map; 2] = [
+static ht_bucket_html5_D3A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Congruent\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -62607,7 +62616,7 @@ static mut ht_bucket_html5_D3A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D3B: [entity_cp_map; 2] = [
+static ht_bucket_html5_D3B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Vdash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62621,7 +62630,7 @@ static mut ht_bucket_html5_D3B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D3E: [entity_cp_map; 2] = [
+static ht_bucket_html5_D3E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"longrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -62635,7 +62644,7 @@ static mut ht_bucket_html5_D3E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D42: [entity_cp_map; 2] = [
+static ht_bucket_html5_D42: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iinfin\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62649,7 +62658,7 @@ static mut ht_bucket_html5_D42: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D44: [entity_cp_map; 2] = [
+static ht_bucket_html5_D44: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"EmptyVerySmallSquare\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 20 as ::core::ffi::c_ushort,
@@ -62663,7 +62672,7 @@ static mut ht_bucket_html5_D44: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D49: [entity_cp_map; 2] = [
+static ht_bucket_html5_D49: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"real\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62677,7 +62686,7 @@ static mut ht_bucket_html5_D49: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D4C: [entity_cp_map; 3] = [
+static ht_bucket_html5_D4C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"SucceedsEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -62697,7 +62706,7 @@ static mut ht_bucket_html5_D4C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D4F: [entity_cp_map; 3] = [
+static ht_bucket_html5_D4F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Rfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -62717,7 +62726,7 @@ static mut ht_bucket_html5_D4F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D51: [entity_cp_map; 2] = [
+static ht_bucket_html5_D51: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Wedge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62731,7 +62740,7 @@ static mut ht_bucket_html5_D51: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D54: [entity_cp_map; 2] = [
+static ht_bucket_html5_D54: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"piv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -62745,7 +62754,7 @@ static mut ht_bucket_html5_D54: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D55: [entity_cp_map; 2] = [
+static ht_bucket_html5_D55: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62759,7 +62768,7 @@ static mut ht_bucket_html5_D55: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D56: [entity_cp_map; 2] = [
+static ht_bucket_html5_D56: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62773,7 +62782,7 @@ static mut ht_bucket_html5_D56: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D57: [entity_cp_map; 2] = [
+static ht_bucket_html5_D57: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dsol\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62787,7 +62796,7 @@ static mut ht_bucket_html5_D57: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D5A: [entity_cp_map; 2] = [
+static ht_bucket_html5_D5A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prnE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62801,7 +62810,7 @@ static mut ht_bucket_html5_D5A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D5B: [entity_cp_map; 3] = [
+static ht_bucket_html5_D5B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"qopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62821,7 +62830,7 @@ static mut ht_bucket_html5_D5B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D5F: [entity_cp_map; 2] = [
+static ht_bucket_html5_D5F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Star\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -62835,7 +62844,7 @@ static mut ht_bucket_html5_D5F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D63: [entity_cp_map; 3] = [
+static ht_bucket_html5_D63: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"sqsupseteq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -62855,7 +62864,7 @@ static mut ht_bucket_html5_D63: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D65: [entity_cp_map; 2] = [
+static ht_bucket_html5_D65: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -62869,7 +62878,7 @@ static mut ht_bucket_html5_D65: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D69: [entity_cp_map; 2] = [
+static ht_bucket_html5_D69: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lessgtr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -62883,7 +62892,7 @@ static mut ht_bucket_html5_D69: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D6A: [entity_cp_map; 2] = [
+static ht_bucket_html5_D6A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nless\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62897,7 +62906,7 @@ static mut ht_bucket_html5_D6A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D6C: [entity_cp_map; 5] = [
+static ht_bucket_html5_D6C: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"RightTeeArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -62929,7 +62938,7 @@ static mut ht_bucket_html5_D6C: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D6F: [entity_cp_map; 3] = [
+static ht_bucket_html5_D6F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"between\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -62949,7 +62958,7 @@ static mut ht_bucket_html5_D6F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D70: [entity_cp_map; 3] = [
+static ht_bucket_html5_D70: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"TSHcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -62969,7 +62978,7 @@ static mut ht_bucket_html5_D70: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D71: [entity_cp_map; 5] = [
+static ht_bucket_html5_D71: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"excl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63001,7 +63010,7 @@ static mut ht_bucket_html5_D71: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D74: [entity_cp_map; 2] = [
+static ht_bucket_html5_D74: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ncedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63015,7 +63024,7 @@ static mut ht_bucket_html5_D74: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D75: [entity_cp_map; 2] = [
+static ht_bucket_html5_D75: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxuR\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63029,7 +63038,7 @@ static mut ht_bucket_html5_D75: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D76: [entity_cp_map; 3] = [
+static ht_bucket_html5_D76: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Not\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -63049,7 +63058,7 @@ static mut ht_bucket_html5_D76: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D7C: [entity_cp_map; 3] = [
+static ht_bucket_html5_D7C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"disin\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63069,7 +63078,7 @@ static mut ht_bucket_html5_D7C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D7D: [entity_cp_map; 3] = [
+static ht_bucket_html5_D7D: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cylcty\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63089,7 +63098,7 @@ static mut ht_bucket_html5_D7D: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D7E: [entity_cp_map; 2] = [
+static ht_bucket_html5_D7E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prnsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63103,7 +63112,7 @@ static mut ht_bucket_html5_D7E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D80: [entity_cp_map; 2] = [
+static ht_bucket_html5_D80: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Cfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -63117,7 +63126,7 @@ static mut ht_bucket_html5_D80: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D81: [entity_cp_map; 2] = [
+static ht_bucket_html5_D81: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Beta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63131,7 +63140,7 @@ static mut ht_bucket_html5_D81: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D85: [entity_cp_map; 2] = [
+static ht_bucket_html5_D85: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"leftarrowtail\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -63145,7 +63154,7 @@ static mut ht_bucket_html5_D85: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D87: [entity_cp_map; 2] = [
+static ht_bucket_html5_D87: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"parsl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63159,7 +63168,7 @@ static mut ht_bucket_html5_D87: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D89: [entity_cp_map; 2] = [
+static ht_bucket_html5_D89: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xwedge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63173,7 +63182,7 @@ static mut ht_bucket_html5_D89: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D8A: [entity_cp_map; 2] = [
+static ht_bucket_html5_D8A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"olcross\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -63187,7 +63196,7 @@ static mut ht_bucket_html5_D8A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D8C: [entity_cp_map; 3] = [
+static ht_bucket_html5_D8C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"boxvH\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63207,7 +63216,7 @@ static mut ht_bucket_html5_D8C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D8D: [entity_cp_map; 2] = [
+static ht_bucket_html5_D8D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"circledR\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -63221,7 +63230,7 @@ static mut ht_bucket_html5_D8D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D8E: [entity_cp_map; 4] = [
+static ht_bucket_html5_D8E: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Rho\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -63247,7 +63256,7 @@ static mut ht_bucket_html5_D8E: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D8F: [entity_cp_map; 3] = [
+static ht_bucket_html5_D8F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ugrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63267,7 +63276,7 @@ static mut ht_bucket_html5_D8F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D90: [entity_cp_map; 2] = [
+static ht_bucket_html5_D90: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxvL\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63281,7 +63290,7 @@ static mut ht_bucket_html5_D90: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D91: [entity_cp_map; 2] = [
+static ht_bucket_html5_D91: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sqcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63295,7 +63304,7 @@ static mut ht_bucket_html5_D91: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D93: [entity_cp_map; 2] = [
+static ht_bucket_html5_D93: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rect\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63309,7 +63318,7 @@ static mut ht_bucket_html5_D93: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D94: [entity_cp_map; 2] = [
+static ht_bucket_html5_D94: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mldr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63323,7 +63332,7 @@ static mut ht_bucket_html5_D94: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D95: [entity_cp_map; 5] = [
+static ht_bucket_html5_D95: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"boxur\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63355,7 +63364,7 @@ static mut ht_bucket_html5_D95: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D96: [entity_cp_map; 4] = [
+static ht_bucket_html5_D96: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"DoubleLeftArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -63381,7 +63390,7 @@ static mut ht_bucket_html5_D96: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D98: [entity_cp_map; 2] = [
+static ht_bucket_html5_D98: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ulcorn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63395,7 +63404,7 @@ static mut ht_bucket_html5_D98: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D9A: [entity_cp_map; 2] = [
+static ht_bucket_html5_D9A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prod\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63409,7 +63418,7 @@ static mut ht_bucket_html5_D9A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_D9C: [entity_cp_map; 2] = [
+static ht_bucket_html5_D9C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ropf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63423,7 +63432,7 @@ static mut ht_bucket_html5_D9C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DA0: [entity_cp_map; 2] = [
+static ht_bucket_html5_DA0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rmoustache\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -63437,7 +63446,7 @@ static mut ht_bucket_html5_DA0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DA5: [entity_cp_map; 2] = [
+static ht_bucket_html5_DA5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NegativeMediumSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 19 as ::core::ffi::c_ushort,
@@ -63451,7 +63460,7 @@ static mut ht_bucket_html5_DA5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DA6: [entity_cp_map; 2] = [
+static ht_bucket_html5_DA6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prop\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63465,7 +63474,7 @@ static mut ht_bucket_html5_DA6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DA8: [entity_cp_map; 2] = [
+static ht_bucket_html5_DA8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"TScy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63479,7 +63488,7 @@ static mut ht_bucket_html5_DA8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DA9: [entity_cp_map; 2] = [
+static ht_bucket_html5_DA9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xsqcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63493,7 +63502,7 @@ static mut ht_bucket_html5_DA9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DAC: [entity_cp_map; 3] = [
+static ht_bucket_html5_DAC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"bemptyv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -63513,7 +63522,7 @@ static mut ht_bucket_html5_DAC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DB0: [entity_cp_map; 2] = [
+static ht_bucket_html5_DB0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxvl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63527,7 +63536,7 @@ static mut ht_bucket_html5_DB0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DB3: [entity_cp_map; 2] = [
+static ht_bucket_html5_DB3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotTildeFullEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -63541,7 +63550,7 @@ static mut ht_bucket_html5_DB3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DB4: [entity_cp_map; 2] = [
+static ht_bucket_html5_DB4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63555,7 +63564,7 @@ static mut ht_bucket_html5_DB4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DB6: [entity_cp_map; 2] = [
+static ht_bucket_html5_DB6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxvr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63569,7 +63578,7 @@ static mut ht_bucket_html5_DB6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DB7: [entity_cp_map; 2] = [
+static ht_bucket_html5_DB7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigvee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63583,7 +63592,7 @@ static mut ht_bucket_html5_DB7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DB9: [entity_cp_map; 2] = [
+static ht_bucket_html5_DB9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Chi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -63597,7 +63606,7 @@ static mut ht_bucket_html5_DB9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DBC: [entity_cp_map; 2] = [
+static ht_bucket_html5_DBC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"circeq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63611,7 +63620,7 @@ static mut ht_bucket_html5_DBC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DBE: [entity_cp_map; 2] = [
+static ht_bucket_html5_DBE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"emsp13\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63625,7 +63634,7 @@ static mut ht_bucket_html5_DBE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DBF: [entity_cp_map; 2] = [
+static ht_bucket_html5_DBF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"emsp14\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63639,7 +63648,7 @@ static mut ht_bucket_html5_DBF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DC2: [entity_cp_map; 2] = [
+static ht_bucket_html5_DC2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ouml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63653,7 +63662,7 @@ static mut ht_bucket_html5_DC2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DC3: [entity_cp_map; 2] = [
+static ht_bucket_html5_DC3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightArrowBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -63667,7 +63676,7 @@ static mut ht_bucket_html5_DC3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DC6: [entity_cp_map; 2] = [
+static ht_bucket_html5_DC6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ecy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -63681,7 +63690,7 @@ static mut ht_bucket_html5_DC6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DC8: [entity_cp_map; 2] = [
+static ht_bucket_html5_DC8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"succneqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -63695,7 +63704,7 @@ static mut ht_bucket_html5_DC8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DCA: [entity_cp_map; 2] = [
+static ht_bucket_html5_DCA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"npart\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63709,7 +63718,7 @@ static mut ht_bucket_html5_DCA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DCF: [entity_cp_map; 2] = [
+static ht_bucket_html5_DCF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Element\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -63723,7 +63732,7 @@ static mut ht_bucket_html5_DCF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DD1: [entity_cp_map; 2] = [
+static ht_bucket_html5_DD1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Edot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63737,7 +63746,7 @@ static mut ht_bucket_html5_DD1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DD3: [entity_cp_map; 2] = [
+static ht_bucket_html5_DD3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightUpDownVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -63751,7 +63760,7 @@ static mut ht_bucket_html5_DD3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DD4: [entity_cp_map; 2] = [
+static ht_bucket_html5_DD4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sube\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63765,7 +63774,7 @@ static mut ht_bucket_html5_DD4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DD5: [entity_cp_map; 2] = [
+static ht_bucket_html5_DD5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"jsercy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63779,7 +63788,7 @@ static mut ht_bucket_html5_DD5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DD7: [entity_cp_map; 2] = [
+static ht_bucket_html5_DD7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"varrho\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63793,7 +63802,7 @@ static mut ht_bucket_html5_DD7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DD9: [entity_cp_map; 2] = [
+static ht_bucket_html5_DD9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63807,7 +63816,7 @@ static mut ht_bucket_html5_DD9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DDC: [entity_cp_map; 2] = [
+static ht_bucket_html5_DDC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Dcaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63821,7 +63830,7 @@ static mut ht_bucket_html5_DDC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DDD: [entity_cp_map; 2] = [
+static ht_bucket_html5_DDD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Eogon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -63835,7 +63844,7 @@ static mut ht_bucket_html5_DDD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DE4: [entity_cp_map; 2] = [
+static ht_bucket_html5_DE4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"geqslant\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -63849,7 +63858,7 @@ static mut ht_bucket_html5_DE4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DE6: [entity_cp_map; 3] = [
+static ht_bucket_html5_DE6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"rdldhar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -63869,7 +63878,7 @@ static mut ht_bucket_html5_DE6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DE7: [entity_cp_map; 2] = [
+static ht_bucket_html5_DE7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subsup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63883,7 +63892,7 @@ static mut ht_bucket_html5_DE7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DE9: [entity_cp_map; 2] = [
+static ht_bucket_html5_DE9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ograve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63897,7 +63906,7 @@ static mut ht_bucket_html5_DE9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DEB: [entity_cp_map; 2] = [
+static ht_bucket_html5_DEB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ReverseElement\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -63911,7 +63920,7 @@ static mut ht_bucket_html5_DEB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DED: [entity_cp_map; 3] = [
+static ht_bucket_html5_DED: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"drcorn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63931,7 +63940,7 @@ static mut ht_bucket_html5_DED: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DF1: [entity_cp_map; 2] = [
+static ht_bucket_html5_DF1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -63945,7 +63954,7 @@ static mut ht_bucket_html5_DF1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DF2: [entity_cp_map; 2] = [
+static ht_bucket_html5_DF2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63959,7 +63968,7 @@ static mut ht_bucket_html5_DF2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DF3: [entity_cp_map; 2] = [
+static ht_bucket_html5_DF3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"succ\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -63973,7 +63982,7 @@ static mut ht_bucket_html5_DF3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DF6: [entity_cp_map; 2] = [
+static ht_bucket_html5_DF6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"otimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -63987,7 +63996,7 @@ static mut ht_bucket_html5_DF6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DF7: [entity_cp_map; 3] = [
+static ht_bucket_html5_DF7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Vcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64007,7 +64016,7 @@ static mut ht_bucket_html5_DF7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DF9: [entity_cp_map; 2] = [
+static ht_bucket_html5_DF9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lozenge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -64021,7 +64030,7 @@ static mut ht_bucket_html5_DF9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DFB: [entity_cp_map; 2] = [
+static ht_bucket_html5_DFB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftDownVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -64035,7 +64044,7 @@ static mut ht_bucket_html5_DFB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_DFD: [entity_cp_map; 2] = [
+static ht_bucket_html5_DFD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eogon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64049,7 +64058,7 @@ static mut ht_bucket_html5_DFD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E03: [entity_cp_map; 3] = [
+static ht_bucket_html5_E03: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"amp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64069,7 +64078,7 @@ static mut ht_bucket_html5_E03: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E04: [entity_cp_map; 2] = [
+static ht_bucket_html5_E04: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"loplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64083,7 +64092,7 @@ static mut ht_bucket_html5_E04: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E08: [entity_cp_map; 2] = [
+static ht_bucket_html5_E08: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotTilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -64097,7 +64106,7 @@ static mut ht_bucket_html5_E08: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E09: [entity_cp_map; 2] = [
+static ht_bucket_html5_E09: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CounterClockwiseContourIntegral\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 31 as ::core::ffi::c_ushort,
@@ -64111,7 +64120,7 @@ static mut ht_bucket_html5_E09: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E0C: [entity_cp_map; 2] = [
+static ht_bucket_html5_E0C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"InvisibleTimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -64125,7 +64134,7 @@ static mut ht_bucket_html5_E0C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E11: [entity_cp_map; 2] = [
+static ht_bucket_html5_E11: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lesdotor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -64139,7 +64148,7 @@ static mut ht_bucket_html5_E11: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E18: [entity_cp_map; 2] = [
+static ht_bucket_html5_E18: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"and\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64153,7 +64162,7 @@ static mut ht_bucket_html5_E18: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E1B: [entity_cp_map; 3] = [
+static ht_bucket_html5_E1B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RightUpVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -64173,7 +64182,7 @@ static mut ht_bucket_html5_E1B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E1C: [entity_cp_map; 2] = [
+static ht_bucket_html5_E1C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DoubleRightTee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -64187,7 +64196,7 @@ static mut ht_bucket_html5_E1C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E1D: [entity_cp_map; 2] = [
+static ht_bucket_html5_E1D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftUpVectorBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -64201,7 +64210,7 @@ static mut ht_bucket_html5_E1D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E1E: [entity_cp_map; 2] = [
+static ht_bucket_html5_E1E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"smte\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -64215,7 +64224,7 @@ static mut ht_bucket_html5_E1E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E20: [entity_cp_map; 3] = [
+static ht_bucket_html5_E20: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Iacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64235,7 +64244,7 @@ static mut ht_bucket_html5_E20: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E22: [entity_cp_map; 3] = [
+static ht_bucket_html5_E22: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"efr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64255,7 +64264,7 @@ static mut ht_bucket_html5_E22: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E23: [entity_cp_map; 2] = [
+static ht_bucket_html5_E23: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ctdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64269,7 +64278,7 @@ static mut ht_bucket_html5_E23: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E24: [entity_cp_map; 2] = [
+static ht_bucket_html5_E24: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mnplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64283,7 +64292,7 @@ static mut ht_bucket_html5_E24: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E25: [entity_cp_map; 2] = [
+static ht_bucket_html5_E25: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Vee\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64297,7 +64306,7 @@ static mut ht_bucket_html5_E25: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E28: [entity_cp_map; 2] = [
+static ht_bucket_html5_E28: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64311,7 +64320,7 @@ static mut ht_bucket_html5_E28: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E2A: [entity_cp_map; 2] = [
+static ht_bucket_html5_E2A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lurdshar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -64325,7 +64334,7 @@ static mut ht_bucket_html5_E2A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E2C: [entity_cp_map; 2] = [
+static ht_bucket_html5_E2C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"smeparsl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -64339,7 +64348,7 @@ static mut ht_bucket_html5_E2C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E2F: [entity_cp_map; 3] = [
+static ht_bucket_html5_E2F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DoubleVerticalBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -64359,7 +64368,7 @@ static mut ht_bucket_html5_E2F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E30: [entity_cp_map; 2] = [
+static ht_bucket_html5_E30: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"udblac\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64373,7 +64382,7 @@ static mut ht_bucket_html5_E30: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E32: [entity_cp_map; 2] = [
+static ht_bucket_html5_E32: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gtquest\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -64387,7 +64396,7 @@ static mut ht_bucket_html5_E32: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E33: [entity_cp_map; 2] = [
+static ht_bucket_html5_E33: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Iopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -64401,7 +64410,7 @@ static mut ht_bucket_html5_E33: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E35: [entity_cp_map; 2] = [
+static ht_bucket_html5_E35: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bsime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64415,7 +64424,7 @@ static mut ht_bucket_html5_E35: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E36: [entity_cp_map; 2] = [
+static ht_bucket_html5_E36: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"RightVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -64429,7 +64438,7 @@ static mut ht_bucket_html5_E36: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E37: [entity_cp_map; 2] = [
+static ht_bucket_html5_E37: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotGreaterLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -64443,7 +64452,7 @@ static mut ht_bucket_html5_E37: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E3B: [entity_cp_map; 2] = [
+static ht_bucket_html5_E3B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"apE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64457,7 +64466,7 @@ static mut ht_bucket_html5_E3B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E41: [entity_cp_map; 2] = [
+static ht_bucket_html5_E41: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"CupCap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64471,7 +64480,7 @@ static mut ht_bucket_html5_E41: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E42: [entity_cp_map; 2] = [
+static ht_bucket_html5_E42: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -64485,7 +64494,7 @@ static mut ht_bucket_html5_E42: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E43: [entity_cp_map; 2] = [
+static ht_bucket_html5_E43: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"erDot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64499,7 +64508,7 @@ static mut ht_bucket_html5_E43: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E44: [entity_cp_map; 2] = [
+static ht_bucket_html5_E44: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"egs\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64513,7 +64522,7 @@ static mut ht_bucket_html5_E44: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E48: [entity_cp_map; 2] = [
+static ht_bucket_html5_E48: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rlarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64527,7 +64536,7 @@ static mut ht_bucket_html5_E48: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E4C: [entity_cp_map; 2] = [
+static ht_bucket_html5_E4C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64541,7 +64550,7 @@ static mut ht_bucket_html5_E4C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E4E: [entity_cp_map; 2] = [
+static ht_bucket_html5_E4E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"QUOT\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -64555,7 +64564,7 @@ static mut ht_bucket_html5_E4E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E53: [entity_cp_map; 2] = [
+static ht_bucket_html5_E53: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Vfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64569,7 +64578,7 @@ static mut ht_bucket_html5_E53: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E55: [entity_cp_map; 2] = [
+static ht_bucket_html5_E55: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cupbrcap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -64583,7 +64592,7 @@ static mut ht_bucket_html5_E55: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E57: [entity_cp_map; 2] = [
+static ht_bucket_html5_E57: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"intercal\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -64597,7 +64606,7 @@ static mut ht_bucket_html5_E57: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E58: [entity_cp_map; 2] = [
+static ht_bucket_html5_E58: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"imath\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64611,7 +64620,7 @@ static mut ht_bucket_html5_E58: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E59: [entity_cp_map; 3] = [
+static ht_bucket_html5_E59: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"RightUpTeeVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -64631,7 +64640,7 @@ static mut ht_bucket_html5_E59: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E5B: [entity_cp_map; 2] = [
+static ht_bucket_html5_E5B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ape\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64645,7 +64654,7 @@ static mut ht_bucket_html5_E5B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E5D: [entity_cp_map; 2] = [
+static ht_bucket_html5_E5D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"softcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64659,7 +64668,7 @@ static mut ht_bucket_html5_E5D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E5E: [entity_cp_map; 2] = [
+static ht_bucket_html5_E5E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarrb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64673,7 +64682,7 @@ static mut ht_bucket_html5_E5E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E5F: [entity_cp_map; 3] = [
+static ht_bucket_html5_E5F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"FilledSmallSquare\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 17 as ::core::ffi::c_ushort,
@@ -64693,7 +64702,7 @@ static mut ht_bucket_html5_E5F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E60: [entity_cp_map; 2] = [
+static ht_bucket_html5_E60: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Superset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -64707,7 +64716,7 @@ static mut ht_bucket_html5_E60: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E61: [entity_cp_map; 2] = [
+static ht_bucket_html5_E61: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hoarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64721,7 +64730,7 @@ static mut ht_bucket_html5_E61: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E63: [entity_cp_map; 2] = [
+static ht_bucket_html5_E63: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownRightVectorBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 18 as ::core::ffi::c_ushort,
@@ -64735,7 +64744,7 @@ static mut ht_bucket_html5_E63: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E64: [entity_cp_map; 2] = [
+static ht_bucket_html5_E64: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"brvbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64749,7 +64758,7 @@ static mut ht_bucket_html5_E64: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E65: [entity_cp_map; 2] = [
+static ht_bucket_html5_E65: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ecolon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64763,7 +64772,7 @@ static mut ht_bucket_html5_E65: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E66: [entity_cp_map; 2] = [
+static ht_bucket_html5_E66: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"GreaterLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -64777,7 +64786,7 @@ static mut ht_bucket_html5_E66: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E6A: [entity_cp_map; 2] = [
+static ht_bucket_html5_E6A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nrArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64791,7 +64800,7 @@ static mut ht_bucket_html5_E6A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E6C: [entity_cp_map; 2] = [
+static ht_bucket_html5_E6C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pre\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64805,7 +64814,7 @@ static mut ht_bucket_html5_E6C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E6F: [entity_cp_map; 2] = [
+static ht_bucket_html5_E6F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"aleph\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64819,7 +64828,7 @@ static mut ht_bucket_html5_E6F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E70: [entity_cp_map; 3] = [
+static ht_bucket_html5_E70: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"DiacriticalAcute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -64839,7 +64848,7 @@ static mut ht_bucket_html5_E70: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E71: [entity_cp_map; 2] = [
+static ht_bucket_html5_E71: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"parsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64853,7 +64862,7 @@ static mut ht_bucket_html5_E71: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E73: [entity_cp_map; 2] = [
+static ht_bucket_html5_E73: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarrw\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64867,7 +64876,7 @@ static mut ht_bucket_html5_E73: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E78: [entity_cp_map; 2] = [
+static ht_bucket_html5_E78: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"caron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -64881,7 +64890,7 @@ static mut ht_bucket_html5_E78: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E7A: [entity_cp_map; 3] = [
+static ht_bucket_html5_E7A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64901,7 +64910,7 @@ static mut ht_bucket_html5_E7A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E7C: [entity_cp_map; 2] = [
+static ht_bucket_html5_E7C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -64915,7 +64924,7 @@ static mut ht_bucket_html5_E7C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E80: [entity_cp_map; 2] = [
+static ht_bucket_html5_E80: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Rrightarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -64929,7 +64938,7 @@ static mut ht_bucket_html5_E80: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E83: [entity_cp_map; 2] = [
+static ht_bucket_html5_E83: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Vscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -64943,7 +64952,7 @@ static mut ht_bucket_html5_E83: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E84: [entity_cp_map; 2] = [
+static ht_bucket_html5_E84: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Gfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -64957,7 +64966,7 @@ static mut ht_bucket_html5_E84: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E89: [entity_cp_map; 3] = [
+static ht_bucket_html5_E89: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ccedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -64977,7 +64986,7 @@ static mut ht_bucket_html5_E89: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E8E: [entity_cp_map; 2] = [
+static ht_bucket_html5_E8E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zwnj\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -64991,7 +65000,7 @@ static mut ht_bucket_html5_E8E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E91: [entity_cp_map; 2] = [
+static ht_bucket_html5_E91: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"psi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65005,7 +65014,7 @@ static mut ht_bucket_html5_E91: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E99: [entity_cp_map; 2] = [
+static ht_bucket_html5_E99: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"infin\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65019,7 +65028,7 @@ static mut ht_bucket_html5_E99: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_E9C: [entity_cp_map; 2] = [
+static ht_bucket_html5_E9C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"circledcirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -65033,7 +65042,7 @@ static mut ht_bucket_html5_E9C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EA1: [entity_cp_map; 2] = [
+static ht_bucket_html5_EA1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Proportion\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -65047,7 +65056,7 @@ static mut ht_bucket_html5_EA1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EA2: [entity_cp_map; 2] = [
+static ht_bucket_html5_EA2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"subseteqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -65061,7 +65070,7 @@ static mut ht_bucket_html5_EA2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EA4: [entity_cp_map; 2] = [
+static ht_bucket_html5_EA4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nGtv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65075,7 +65084,7 @@ static mut ht_bucket_html5_EA4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EA8: [entity_cp_map; 2] = [
+static ht_bucket_html5_EA8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"macr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65089,7 +65098,7 @@ static mut ht_bucket_html5_EA8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EA9: [entity_cp_map; 2] = [
+static ht_bucket_html5_EA9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"orslope\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -65103,7 +65112,7 @@ static mut ht_bucket_html5_EA9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EB1: [entity_cp_map; 2] = [
+static ht_bucket_html5_EB1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frown\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65117,7 +65126,7 @@ static mut ht_bucket_html5_EB1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EB2: [entity_cp_map; 2] = [
+static ht_bucket_html5_EB2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Iota\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65131,7 +65140,7 @@ static mut ht_bucket_html5_EB2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EB4: [entity_cp_map; 2] = [
+static ht_bucket_html5_EB4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rceil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65145,7 +65154,7 @@ static mut ht_bucket_html5_EB4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EB7: [entity_cp_map; 2] = [
+static ht_bucket_html5_EB7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"spadesuit\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -65159,7 +65168,7 @@ static mut ht_bucket_html5_EB7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EB8: [entity_cp_map; 2] = [
+static ht_bucket_html5_EB8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sstarf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -65173,7 +65182,7 @@ static mut ht_bucket_html5_EB8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ECA: [entity_cp_map; 2] = [
+static ht_bucket_html5_ECA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"icy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65187,7 +65196,7 @@ static mut ht_bucket_html5_ECA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ECD: [entity_cp_map; 3] = [
+static ht_bucket_html5_ECD: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ast\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65207,7 +65216,7 @@ static mut ht_bucket_html5_ECD: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ECF: [entity_cp_map; 2] = [
+static ht_bucket_html5_ECF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bowtie\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -65221,7 +65230,7 @@ static mut ht_bucket_html5_ECF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ED1: [entity_cp_map; 2] = [
+static ht_bucket_html5_ED1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"thetav\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -65235,7 +65244,7 @@ static mut ht_bucket_html5_ED1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ED7: [entity_cp_map; 2] = [
+static ht_bucket_html5_ED7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"vangrt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -65249,7 +65258,7 @@ static mut ht_bucket_html5_ED7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ED8: [entity_cp_map; 3] = [
+static ht_bucket_html5_ED8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"numsp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65269,7 +65278,7 @@ static mut ht_bucket_html5_ED8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_ED9: [entity_cp_map; 2] = [
+static ht_bucket_html5_ED9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65283,7 +65292,7 @@ static mut ht_bucket_html5_ED9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EDA: [entity_cp_map; 2] = [
+static ht_bucket_html5_EDA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pointint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -65297,7 +65306,7 @@ static mut ht_bucket_html5_EDA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EDB: [entity_cp_map; 2] = [
+static ht_bucket_html5_EDB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Theta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65311,7 +65320,7 @@ static mut ht_bucket_html5_EDB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EDF: [entity_cp_map; 3] = [
+static ht_bucket_html5_EDF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"rightrightarrows\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -65331,7 +65340,7 @@ static mut ht_bucket_html5_EDF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EE2: [entity_cp_map; 2] = [
+static ht_bucket_html5_EE2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ell\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65345,7 +65354,7 @@ static mut ht_bucket_html5_EE2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EE4: [entity_cp_map; 2] = [
+static ht_bucket_html5_EE4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cuepr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65359,7 +65368,7 @@ static mut ht_bucket_html5_EE4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EE5: [entity_cp_map; 2] = [
+static ht_bucket_html5_EE5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NotVerticalBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -65373,7 +65382,7 @@ static mut ht_bucket_html5_EE5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EE7: [entity_cp_map; 2] = [
+static ht_bucket_html5_EE7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xnis\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65387,7 +65396,7 @@ static mut ht_bucket_html5_EE7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EE9: [entity_cp_map; 2] = [
+static ht_bucket_html5_EE9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"els\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65401,7 +65410,7 @@ static mut ht_bucket_html5_EE9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EEF: [entity_cp_map; 2] = [
+static ht_bucket_html5_EEF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DDotrahd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -65415,7 +65424,7 @@ static mut ht_bucket_html5_EEF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EF1: [entity_cp_map; 2] = [
+static ht_bucket_html5_EF1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larrbfs\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -65429,7 +65438,7 @@ static mut ht_bucket_html5_EF1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EF2: [entity_cp_map; 3] = [
+static ht_bucket_html5_EF2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Rsh\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65449,7 +65458,7 @@ static mut ht_bucket_html5_EF2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EF4: [entity_cp_map; 2] = [
+static ht_bucket_html5_EF4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"swarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65463,7 +65472,7 @@ static mut ht_bucket_html5_EF4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EF5: [entity_cp_map; 3] = [
+static ht_bucket_html5_EF5: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"gvnE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65483,7 +65492,7 @@ static mut ht_bucket_html5_EF5: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EF9: [entity_cp_map; 2] = [
+static ht_bucket_html5_EF9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ldca\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65497,7 +65506,7 @@ static mut ht_bucket_html5_EF9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EFB: [entity_cp_map; 7] = [
+static ht_bucket_html5_EFB: [entity_cp_map; 7] = [
     entity_cp_map {
         entity: b"NotPrecedesSlantEqual\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 21 as ::core::ffi::c_ushort,
@@ -65541,7 +65550,7 @@ static mut ht_bucket_html5_EFB: [entity_cp_map; 7] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EFE: [entity_cp_map; 2] = [
+static ht_bucket_html5_EFE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mapstoup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -65555,7 +65564,7 @@ static mut ht_bucket_html5_EFE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_EFF: [entity_cp_map; 2] = [
+static ht_bucket_html5_EFF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigcup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -65569,7 +65578,7 @@ static mut ht_bucket_html5_EFF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F03: [entity_cp_map; 2] = [
+static ht_bucket_html5_F03: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nesear\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -65583,7 +65592,7 @@ static mut ht_bucket_html5_F03: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F05: [entity_cp_map; 2] = [
+static ht_bucket_html5_F05: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lesssim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -65597,7 +65606,7 @@ static mut ht_bucket_html5_F05: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F08: [entity_cp_map; 2] = [
+static ht_bucket_html5_F08: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"DownArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -65611,7 +65620,7 @@ static mut ht_bucket_html5_F08: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F0B: [entity_cp_map; 2] = [
+static ht_bucket_html5_F0B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"orarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65625,7 +65634,7 @@ static mut ht_bucket_html5_F0B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F0F: [entity_cp_map; 2] = [
+static ht_bucket_html5_F0F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ccaps\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65639,7 +65648,7 @@ static mut ht_bucket_html5_F0F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F10: [entity_cp_map; 2] = [
+static ht_bucket_html5_F10: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xdtri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65653,7 +65662,7 @@ static mut ht_bucket_html5_F10: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F11: [entity_cp_map; 2] = [
+static ht_bucket_html5_F11: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xcap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65667,7 +65676,7 @@ static mut ht_bucket_html5_F11: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F13: [entity_cp_map; 3] = [
+static ht_bucket_html5_F13: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"downdownarrows\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -65687,7 +65696,7 @@ static mut ht_bucket_html5_F13: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F14: [entity_cp_map; 2] = [
+static ht_bucket_html5_F14: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"VerticalBar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -65701,7 +65710,7 @@ static mut ht_bucket_html5_F14: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F15: [entity_cp_map; 2] = [
+static ht_bucket_html5_F15: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"TRADE\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65715,7 +65724,7 @@ static mut ht_bucket_html5_F15: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F17: [entity_cp_map; 2] = [
+static ht_bucket_html5_F17: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Omacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65729,7 +65738,7 @@ static mut ht_bucket_html5_F17: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F18: [entity_cp_map; 2] = [
+static ht_bucket_html5_F18: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"top\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65743,7 +65752,7 @@ static mut ht_bucket_html5_F18: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F19: [entity_cp_map; 2] = [
+static ht_bucket_html5_F19: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"LeftRightArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -65757,7 +65766,7 @@ static mut ht_bucket_html5_F19: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F1A: [entity_cp_map; 3] = [
+static ht_bucket_html5_F1A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Mscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65777,7 +65786,7 @@ static mut ht_bucket_html5_F1A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F1F: [entity_cp_map; 3] = [
+static ht_bucket_html5_F1F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"downharpoonleft\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 15 as ::core::ffi::c_ushort,
@@ -65797,7 +65806,7 @@ static mut ht_bucket_html5_F1F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F20: [entity_cp_map; 2] = [
+static ht_bucket_html5_F20: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Vopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65811,7 +65820,7 @@ static mut ht_bucket_html5_F20: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F26: [entity_cp_map; 2] = [
+static ht_bucket_html5_F26: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ifr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65825,7 +65834,7 @@ static mut ht_bucket_html5_F26: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F28: [entity_cp_map; 2] = [
+static ht_bucket_html5_F28: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Downarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -65839,7 +65848,7 @@ static mut ht_bucket_html5_F28: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F2C: [entity_cp_map; 3] = [
+static ht_bucket_html5_F2C: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Kcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -65859,7 +65868,7 @@ static mut ht_bucket_html5_F2C: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F2F: [entity_cp_map; 2] = [
+static ht_bucket_html5_F2F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lescc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65873,7 +65882,7 @@ static mut ht_bucket_html5_F2F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F30: [entity_cp_map; 2] = [
+static ht_bucket_html5_F30: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lesseqqgtr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -65887,7 +65896,7 @@ static mut ht_bucket_html5_F30: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F31: [entity_cp_map; 2] = [
+static ht_bucket_html5_F31: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bigstar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -65901,7 +65910,7 @@ static mut ht_bucket_html5_F31: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F33: [entity_cp_map; 3] = [
+static ht_bucket_html5_F33: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ddagger\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -65921,7 +65930,7 @@ static mut ht_bucket_html5_F33: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F37: [entity_cp_map; 2] = [
+static ht_bucket_html5_F37: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"omacr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65935,7 +65944,7 @@ static mut ht_bucket_html5_F37: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F38: [entity_cp_map; 2] = [
+static ht_bucket_html5_F38: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cuesc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65949,7 +65958,7 @@ static mut ht_bucket_html5_F38: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F40: [entity_cp_map; 2] = [
+static ht_bucket_html5_F40: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"circlearrowright\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -65963,7 +65972,7 @@ static mut ht_bucket_html5_F40: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F41: [entity_cp_map; 2] = [
+static ht_bucket_html5_F41: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ngeqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -65977,7 +65986,7 @@ static mut ht_bucket_html5_F41: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F44: [entity_cp_map; 2] = [
+static ht_bucket_html5_F44: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"squf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -65991,7 +66000,7 @@ static mut ht_bucket_html5_F44: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F46: [entity_cp_map; 2] = [
+static ht_bucket_html5_F46: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rtri\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66005,7 +66014,7 @@ static mut ht_bucket_html5_F46: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F47: [entity_cp_map; 2] = [
+static ht_bucket_html5_F47: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"VerticalLine\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -66019,7 +66028,7 @@ static mut ht_bucket_html5_F47: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F48: [entity_cp_map; 2] = [
+static ht_bucket_html5_F48: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"downarrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -66033,7 +66042,7 @@ static mut ht_bucket_html5_F48: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F4B: [entity_cp_map; 2] = [
+static ht_bucket_html5_F4B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Scaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66047,7 +66056,7 @@ static mut ht_bucket_html5_F4B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F4C: [entity_cp_map; 2] = [
+static ht_bucket_html5_F4C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tstrok\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66061,7 +66070,7 @@ static mut ht_bucket_html5_F4C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F50: [entity_cp_map; 2] = [
+static ht_bucket_html5_F50: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"wreath\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66075,7 +66084,7 @@ static mut ht_bucket_html5_F50: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F51: [entity_cp_map; 2] = [
+static ht_bucket_html5_F51: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"exponentiale\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 12 as ::core::ffi::c_ushort,
@@ -66089,7 +66098,7 @@ static mut ht_bucket_html5_F51: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F55: [entity_cp_map; 2] = [
+static ht_bucket_html5_F55: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Idot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66103,7 +66112,7 @@ static mut ht_bucket_html5_F55: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F57: [entity_cp_map; 2] = [
+static ht_bucket_html5_F57: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Zfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -66117,7 +66126,7 @@ static mut ht_bucket_html5_F57: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F58: [entity_cp_map; 2] = [
+static ht_bucket_html5_F58: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"bnot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66131,7 +66140,7 @@ static mut ht_bucket_html5_F58: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F5B: [entity_cp_map; 2] = [
+static ht_bucket_html5_F5B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"infintie\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -66145,7 +66154,7 @@ static mut ht_bucket_html5_F5B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F5D: [entity_cp_map; 2] = [
+static ht_bucket_html5_F5D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"angrtvbd\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -66159,7 +66168,7 @@ static mut ht_bucket_html5_F5D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F5F: [entity_cp_map; 2] = [
+static ht_bucket_html5_F5F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prurel\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66173,7 +66182,7 @@ static mut ht_bucket_html5_F5F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F60: [entity_cp_map; 3] = [
+static ht_bucket_html5_F60: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"gbreve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66193,7 +66202,7 @@ static mut ht_bucket_html5_F60: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F62: [entity_cp_map; 2] = [
+static ht_bucket_html5_F62: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sung\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66207,7 +66216,7 @@ static mut ht_bucket_html5_F62: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F67: [entity_cp_map; 2] = [
+static ht_bucket_html5_F67: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lvertneqq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -66221,7 +66230,7 @@ static mut ht_bucket_html5_F67: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F68: [entity_cp_map; 3] = [
+static ht_bucket_html5_F68: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"lnsim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66241,7 +66250,7 @@ static mut ht_bucket_html5_F68: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F69: [entity_cp_map; 2] = [
+static ht_bucket_html5_F69: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsubset\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66255,7 +66264,7 @@ static mut ht_bucket_html5_F69: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F6D: [entity_cp_map; 2] = [
+static ht_bucket_html5_F6D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Cup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -66269,7 +66278,7 @@ static mut ht_bucket_html5_F6D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F6E: [entity_cp_map; 3] = [
+static ht_bucket_html5_F6E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Lmidot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66289,7 +66298,7 @@ static mut ht_bucket_html5_F6E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F6F: [entity_cp_map; 4] = [
+static ht_bucket_html5_F6F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Delta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66315,7 +66324,7 @@ static mut ht_bucket_html5_F6F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F70: [entity_cp_map; 4] = [
+static ht_bucket_html5_F70: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"cscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66341,7 +66350,7 @@ static mut ht_bucket_html5_F70: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F71: [entity_cp_map; 2] = [
+static ht_bucket_html5_F71: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Kcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66355,7 +66364,7 @@ static mut ht_bucket_html5_F71: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F72: [entity_cp_map; 2] = [
+static ht_bucket_html5_F72: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plussim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66369,7 +66378,7 @@ static mut ht_bucket_html5_F72: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F74: [entity_cp_map; 2] = [
+static ht_bucket_html5_F74: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"KHcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66383,7 +66392,7 @@ static mut ht_bucket_html5_F74: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F75: [entity_cp_map; 3] = [
+static ht_bucket_html5_F75: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"OElig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66403,7 +66412,7 @@ static mut ht_bucket_html5_F75: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F76: [entity_cp_map; 2] = [
+static ht_bucket_html5_F76: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66417,7 +66426,7 @@ static mut ht_bucket_html5_F76: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F77: [entity_cp_map; 2] = [
+static ht_bucket_html5_F77: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"boxbox\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66431,7 +66440,7 @@ static mut ht_bucket_html5_F77: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F78: [entity_cp_map; 3] = [
+static ht_bucket_html5_F78: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"bepsi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66451,7 +66460,7 @@ static mut ht_bucket_html5_F78: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F79: [entity_cp_map; 2] = [
+static ht_bucket_html5_F79: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lnapprox\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -66465,7 +66474,7 @@ static mut ht_bucket_html5_F79: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F81: [entity_cp_map; 2] = [
+static ht_bucket_html5_F81: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sdotb\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66479,7 +66488,7 @@ static mut ht_bucket_html5_F81: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F82: [entity_cp_map; 3] = [
+static ht_bucket_html5_F82: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"measuredangle\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -66499,7 +66508,7 @@ static mut ht_bucket_html5_F82: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F83: [entity_cp_map; 2] = [
+static ht_bucket_html5_F83: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"map\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -66513,7 +66522,7 @@ static mut ht_bucket_html5_F83: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F84: [entity_cp_map; 2] = [
+static ht_bucket_html5_F84: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sdote\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66527,7 +66536,7 @@ static mut ht_bucket_html5_F84: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F86: [entity_cp_map; 2] = [
+static ht_bucket_html5_F86: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"diamondsuit\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 11 as ::core::ffi::c_ushort,
@@ -66541,7 +66550,7 @@ static mut ht_bucket_html5_F86: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F88: [entity_cp_map; 2] = [
+static ht_bucket_html5_F88: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Kfr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -66555,7 +66564,7 @@ static mut ht_bucket_html5_F88: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F8B: [entity_cp_map; 2] = [
+static ht_bucket_html5_F8B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"imagline\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -66569,7 +66578,7 @@ static mut ht_bucket_html5_F8B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F8F: [entity_cp_map; 2] = [
+static ht_bucket_html5_F8F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"delta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66583,7 +66592,7 @@ static mut ht_bucket_html5_F8F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F91: [entity_cp_map; 2] = [
+static ht_bucket_html5_F91: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mapstodown\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 10 as ::core::ffi::c_ushort,
@@ -66597,7 +66606,7 @@ static mut ht_bucket_html5_F91: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F93: [entity_cp_map; 2] = [
+static ht_bucket_html5_F93: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eqvparsl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -66611,7 +66620,7 @@ static mut ht_bucket_html5_F93: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F95: [entity_cp_map; 2] = [
+static ht_bucket_html5_F95: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"UpArrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66625,7 +66634,7 @@ static mut ht_bucket_html5_F95: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F9A: [entity_cp_map; 3] = [
+static ht_bucket_html5_F9A: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"imagpart\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -66645,7 +66654,7 @@ static mut ht_bucket_html5_F9A: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F9C: [entity_cp_map; 2] = [
+static ht_bucket_html5_F9C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"trianglelefteq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 14 as ::core::ffi::c_ushort,
@@ -66659,7 +66668,7 @@ static mut ht_bucket_html5_F9C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_F9F: [entity_cp_map; 2] = [
+static ht_bucket_html5_F9F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"isindot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66673,7 +66682,7 @@ static mut ht_bucket_html5_F9F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FA0: [entity_cp_map; 3] = [
+static ht_bucket_html5_FA0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"LeftUpDownVector\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -66693,7 +66702,7 @@ static mut ht_bucket_html5_FA0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FA1: [entity_cp_map; 2] = [
+static ht_bucket_html5_FA1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Diamond\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66707,7 +66716,7 @@ static mut ht_bucket_html5_FA1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FA2: [entity_cp_map; 2] = [
+static ht_bucket_html5_FA2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"supe\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66721,7 +66730,7 @@ static mut ht_bucket_html5_FA2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FA3: [entity_cp_map; 2] = [
+static ht_bucket_html5_FA3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nearrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66735,7 +66744,7 @@ static mut ht_bucket_html5_FA3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FA9: [entity_cp_map; 2] = [
+static ht_bucket_html5_FA9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"easter\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66749,7 +66758,7 @@ static mut ht_bucket_html5_FA9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FB0: [entity_cp_map; 3] = [
+static ht_bucket_html5_FB0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"rdquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66769,7 +66778,7 @@ static mut ht_bucket_html5_FB0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FB1: [entity_cp_map; 2] = [
+static ht_bucket_html5_FB1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Dscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66783,7 +66792,7 @@ static mut ht_bucket_html5_FB1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FB4: [entity_cp_map; 2] = [
+static ht_bucket_html5_FB4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"comp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66797,7 +66806,7 @@ static mut ht_bucket_html5_FB4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FB5: [entity_cp_map; 2] = [
+static ht_bucket_html5_FB5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Uparrow\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66811,7 +66820,7 @@ static mut ht_bucket_html5_FB5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FB6: [entity_cp_map; 2] = [
+static ht_bucket_html5_FB6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"coloneq\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66825,7 +66834,7 @@ static mut ht_bucket_html5_FB6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FB7: [entity_cp_map; 2] = [
+static ht_bucket_html5_FB7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Mopf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66839,7 +66848,7 @@ static mut ht_bucket_html5_FB7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FB9: [entity_cp_map; 3] = [
+static ht_bucket_html5_FB9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"rfloor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66859,7 +66868,7 @@ static mut ht_bucket_html5_FB9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FBC: [entity_cp_map; 2] = [
+static ht_bucket_html5_FBC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -66873,7 +66882,7 @@ static mut ht_bucket_html5_FBC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FC2: [entity_cp_map; 2] = [
+static ht_bucket_html5_FC2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"shortparallel\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 13 as ::core::ffi::c_ushort,
@@ -66887,7 +66896,7 @@ static mut ht_bucket_html5_FC2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FC4: [entity_cp_map; 2] = [
+static ht_bucket_html5_FC4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"male\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66901,7 +66910,7 @@ static mut ht_bucket_html5_FC4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FC6: [entity_cp_map; 2] = [
+static ht_bucket_html5_FC6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"yscr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66915,7 +66924,7 @@ static mut ht_bucket_html5_FC6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FCA: [entity_cp_map; 2] = [
+static ht_bucket_html5_FCA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xharr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66929,7 +66938,7 @@ static mut ht_bucket_html5_FCA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FCC: [entity_cp_map; 2] = [
+static ht_bucket_html5_FCC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cong\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -66943,7 +66952,7 @@ static mut ht_bucket_html5_FCC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FCE: [entity_cp_map; 2] = [
+static ht_bucket_html5_FCE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mcy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -66957,7 +66966,7 @@ static mut ht_bucket_html5_FCE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FCF: [entity_cp_map; 2] = [
+static ht_bucket_html5_FCF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Upsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -66971,7 +66980,7 @@ static mut ht_bucket_html5_FCF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FD0: [entity_cp_map; 4] = [
+static ht_bucket_html5_FD0: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"block\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -66997,7 +67006,7 @@ static mut ht_bucket_html5_FD0: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FD2: [entity_cp_map; 2] = [
+static ht_bucket_html5_FD2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zcaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -67011,7 +67020,7 @@ static mut ht_bucket_html5_FD2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FD3: [entity_cp_map; 2] = [
+static ht_bucket_html5_FD3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"malt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -67025,7 +67034,7 @@ static mut ht_bucket_html5_FD3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FD6: [entity_cp_map; 2] = [
+static ht_bucket_html5_FD6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"loang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -67039,7 +67048,7 @@ static mut ht_bucket_html5_FD6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FD7: [entity_cp_map; 2] = [
+static ht_bucket_html5_FD7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ordm\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -67053,7 +67062,7 @@ static mut ht_bucket_html5_FD7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FDD: [entity_cp_map; 2] = [
+static ht_bucket_html5_FDD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"NegativeVeryThinSpace\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 21 as ::core::ffi::c_ushort,
@@ -67067,7 +67076,7 @@ static mut ht_bucket_html5_FDD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FDF: [entity_cp_map; 2] = [
+static ht_bucket_html5_FDF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -67081,7 +67090,7 @@ static mut ht_bucket_html5_FDF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FE1: [entity_cp_map; 3] = [
+static ht_bucket_html5_FE1: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Iogon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -67101,7 +67110,7 @@ static mut ht_bucket_html5_FE1: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FE6: [entity_cp_map; 2] = [
+static ht_bucket_html5_FE6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"eth\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -67115,7 +67124,7 @@ static mut ht_bucket_html5_FE6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FE9: [entity_cp_map; 2] = [
+static ht_bucket_html5_FE9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"racute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -67129,7 +67138,7 @@ static mut ht_bucket_html5_FE9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FEA: [entity_cp_map; 2] = [
+static ht_bucket_html5_FEA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cwconint\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -67143,7 +67152,7 @@ static mut ht_bucket_html5_FEA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FEB: [entity_cp_map; 2] = [
+static ht_bucket_html5_FEB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"egsdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -67157,7 +67166,7 @@ static mut ht_bucket_html5_FEB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FF5: [entity_cp_map; 3] = [
+static ht_bucket_html5_FF5: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"MinusPlus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 9 as ::core::ffi::c_ushort,
@@ -67177,7 +67186,7 @@ static mut ht_bucket_html5_FF5: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FF8: [entity_cp_map; 2] = [
+static ht_bucket_html5_FF8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rcedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -67191,7 +67200,7 @@ static mut ht_bucket_html5_FF8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FFC: [entity_cp_map; 2] = [
+static ht_bucket_html5_FFC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"timesbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 8 as ::core::ffi::c_ushort,
@@ -67205,7 +67214,7 @@ static mut ht_bucket_html5_FFC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html5_FFE: [entity_cp_map; 2] = [
+static ht_bucket_html5_FFE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"GreaterEqualLess\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 16 as ::core::ffi::c_ushort,
@@ -67219,7 +67228,7 @@ static mut ht_bucket_html5_FFE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_html5: [*const entity_cp_map; 4096] = {
+static ht_buckets_html5: php_zend_helpers::SyncStatic<[*const entity_cp_map; 4096]> = php_zend_helpers::SyncStatic({
     [
         &raw const ht_bucket_html5_000 as *const entity_cp_map,
         &raw const ht_bucket_html5_001 as *const entity_cp_map,
@@ -71318,14 +71327,14 @@ static mut ht_buckets_html5: [*const entity_cp_map; 4096] = {
         &raw const ht_bucket_html5_FFE as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
-};
-static mut ent_ht_html5: entity_ht = {
+});
+static ent_ht_html5: entity_ht = {
     entity_ht {
         num_elems: 0x1000 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_html5 as *const entity_ht_bucket,
     }
 };
-static mut stage3_table_html4_00000: [entity_stage3_row; 64] = [
+static stage3_table_html4_00000: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -71903,7 +71912,7 @@ static mut stage3_table_html4_00000: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_00080: [entity_stage3_row; 64] = [
+static stage3_table_html4_00080: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -72481,7 +72490,7 @@ static mut stage3_table_html4_00080: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_000C0: [entity_stage3_row; 64] = [
+static stage3_table_html4_000C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -73059,7 +73068,7 @@ static mut stage3_table_html4_000C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_00140: [entity_stage3_row; 64] = [
+static stage3_table_html4_00140: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -73637,7 +73646,7 @@ static mut stage3_table_html4_00140: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_00180: [entity_stage3_row; 64] = [
+static stage3_table_html4_00180: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -74215,7 +74224,7 @@ static mut stage3_table_html4_00180: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_002C0: [entity_stage3_row; 64] = [
+static stage3_table_html4_002C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -74793,7 +74802,7 @@ static mut stage3_table_html4_002C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_00380: [entity_stage3_row; 64] = [
+static stage3_table_html4_00380: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -75371,7 +75380,7 @@ static mut stage3_table_html4_00380: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_003C0: [entity_stage3_row; 64] = [
+static stage3_table_html4_003C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -75949,7 +75958,7 @@ static mut stage3_table_html4_003C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02000: [entity_stage3_row; 64] = [
+static stage3_table_html4_02000: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -76527,7 +76536,7 @@ static mut stage3_table_html4_02000: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02040: [entity_stage3_row; 64] = [
+static stage3_table_html4_02040: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -77105,7 +77114,7 @@ static mut stage3_table_html4_02040: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02080: [entity_stage3_row; 64] = [
+static stage3_table_html4_02080: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -77683,7 +77692,7 @@ static mut stage3_table_html4_02080: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02100: [entity_stage3_row; 64] = [
+static stage3_table_html4_02100: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -78261,7 +78270,7 @@ static mut stage3_table_html4_02100: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02180: [entity_stage3_row; 64] = [
+static stage3_table_html4_02180: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -78839,7 +78848,7 @@ static mut stage3_table_html4_02180: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_021C0: [entity_stage3_row; 64] = [
+static stage3_table_html4_021C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -79417,7 +79426,7 @@ static mut stage3_table_html4_021C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02200: [entity_stage3_row; 64] = [
+static stage3_table_html4_02200: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -79995,7 +80004,7 @@ static mut stage3_table_html4_02200: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02240: [entity_stage3_row; 64] = [
+static stage3_table_html4_02240: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -80573,7 +80582,7 @@ static mut stage3_table_html4_02240: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02280: [entity_stage3_row; 64] = [
+static stage3_table_html4_02280: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -81151,7 +81160,7 @@ static mut stage3_table_html4_02280: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_022C0: [entity_stage3_row; 64] = [
+static stage3_table_html4_022C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -81729,7 +81738,7 @@ static mut stage3_table_html4_022C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02300: [entity_stage3_row; 64] = [
+static stage3_table_html4_02300: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -82307,7 +82316,7 @@ static mut stage3_table_html4_02300: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_025C0: [entity_stage3_row; 64] = [
+static stage3_table_html4_025C0: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -82885,7 +82894,7 @@ static mut stage3_table_html4_025C0: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage3_table_html4_02640: [entity_stage3_row; 64] = [
+static stage3_table_html4_02640: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -83463,7 +83472,7 @@ static mut stage3_table_html4_02640: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut stage2_table_html4_00000: [entity_stage2_row; 64] = {
+static stage2_table_html4_00000: php_zend_helpers::SyncStatic<[entity_stage2_row; 64]> = php_zend_helpers::SyncStatic({
     [
         &raw const stage3_table_html4_00000 as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
@@ -83530,8 +83539,8 @@ static mut stage2_table_html4_00000: [entity_stage2_row; 64] = {
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
-};
-static mut stage2_table_html4_02000: [entity_stage2_row; 64] = {
+});
+static stage2_table_html4_02000: php_zend_helpers::SyncStatic<[entity_stage2_row; 64]> = php_zend_helpers::SyncStatic({
     [
         &raw const stage3_table_html4_02000 as *const entity_stage3_row,
         &raw const stage3_table_html4_02040 as *const entity_stage3_row,
@@ -83598,8 +83607,8 @@ static mut stage2_table_html4_02000: [entity_stage2_row; 64] = {
         &raw const empty_stage3_table as *const entity_stage3_row,
         &raw const empty_stage3_table as *const entity_stage3_row,
     ]
-};
-static mut entity_ms_table_html4: [entity_stage1_row; 30] = {
+});
+static entity_ms_table_html4: php_zend_helpers::SyncStatic<[entity_stage1_row; 30]> = php_zend_helpers::SyncStatic({
     [
         &raw const stage2_table_html4_00000 as *const entity_stage2_row,
         &raw const empty_stage2_table as *const entity_stage2_row,
@@ -83632,8 +83641,8 @@ static mut entity_ms_table_html4: [entity_stage1_row; 30] = {
         &raw const empty_stage2_table as *const entity_stage2_row,
         &raw const empty_stage2_table as *const entity_stage2_row,
     ]
-};
-static mut ht_bucket_html4_000: [entity_cp_map; 2] = [
+});
+static ht_bucket_html4_000: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -83647,7 +83656,7 @@ static mut ht_bucket_html4_000: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_003: [entity_cp_map; 3] = [
+static ht_bucket_html4_003: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Igrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -83667,7 +83676,7 @@ static mut ht_bucket_html4_003: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_006: [entity_cp_map; 3] = [
+static ht_bucket_html4_006: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"oacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -83687,7 +83696,7 @@ static mut ht_bucket_html4_006: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_008: [entity_cp_map; 2] = [
+static ht_bucket_html4_008: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -83701,7 +83710,7 @@ static mut ht_bucket_html4_008: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_00B: [entity_cp_map; 2] = [
+static ht_bucket_html4_00B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Alpha\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83715,7 +83724,7 @@ static mut ht_bucket_html4_00B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_00E: [entity_cp_map; 2] = [
+static ht_bucket_html4_00E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sim\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -83729,7 +83738,7 @@ static mut ht_bucket_html4_00E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_012: [entity_cp_map; 2] = [
+static ht_bucket_html4_012: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"kappa\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83743,7 +83752,7 @@ static mut ht_bucket_html4_012: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_016: [entity_cp_map; 2] = [
+static ht_bucket_html4_016: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -83757,7 +83766,7 @@ static mut ht_bucket_html4_016: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_018: [entity_cp_map; 2] = [
+static ht_bucket_html4_018: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"and\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -83771,7 +83780,7 @@ static mut ht_bucket_html4_018: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_01B: [entity_cp_map; 2] = [
+static ht_bucket_html4_01B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -83785,7 +83794,7 @@ static mut ht_bucket_html4_01B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_020: [entity_cp_map; 3] = [
+static ht_bucket_html4_020: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"copy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -83805,7 +83814,7 @@ static mut ht_bucket_html4_020: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_023: [entity_cp_map; 2] = [
+static ht_bucket_html4_023: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"igrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -83819,7 +83828,7 @@ static mut ht_bucket_html4_023: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_026: [entity_cp_map; 2] = [
+static ht_bucket_html4_026: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"xi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -83833,7 +83842,7 @@ static mut ht_bucket_html4_026: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_027: [entity_cp_map; 2] = [
+static ht_bucket_html4_027: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Acirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83847,7 +83856,7 @@ static mut ht_bucket_html4_027: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_02B: [entity_cp_map; 3] = [
+static ht_bucket_html4_02B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ecirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83867,7 +83876,7 @@ static mut ht_bucket_html4_02B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_02C: [entity_cp_map; 2] = [
+static ht_bucket_html4_02C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hearts\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -83881,7 +83890,7 @@ static mut ht_bucket_html4_02C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_02F: [entity_cp_map; 2] = [
+static ht_bucket_html4_02F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Icirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83895,7 +83904,7 @@ static mut ht_bucket_html4_02F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_030: [entity_cp_map; 4] = [
+static ht_bucket_html4_030: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Yacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -83921,7 +83930,7 @@ static mut ht_bucket_html4_030: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_034: [entity_cp_map; 2] = [
+static ht_bucket_html4_034: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"empty\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83935,7 +83944,7 @@ static mut ht_bucket_html4_034: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_036: [entity_cp_map; 2] = [
+static ht_bucket_html4_036: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"larr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -83949,7 +83958,7 @@ static mut ht_bucket_html4_036: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_03B: [entity_cp_map; 2] = [
+static ht_bucket_html4_03B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ucirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83963,7 +83972,7 @@ static mut ht_bucket_html4_03B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_03C: [entity_cp_map; 2] = [
+static ht_bucket_html4_03C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oline\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -83977,7 +83986,7 @@ static mut ht_bucket_html4_03C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_040: [entity_cp_map; 2] = [
+static ht_bucket_html4_040: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -83991,7 +84000,7 @@ static mut ht_bucket_html4_040: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_046: [entity_cp_map; 2] = [
+static ht_bucket_html4_046: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"middot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84005,7 +84014,7 @@ static mut ht_bucket_html4_046: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_047: [entity_cp_map; 2] = [
+static ht_bucket_html4_047: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"acirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84019,7 +84028,7 @@ static mut ht_bucket_html4_047: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_04B: [entity_cp_map; 2] = [
+static ht_bucket_html4_04B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ecirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84033,7 +84042,7 @@ static mut ht_bucket_html4_04B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_04F: [entity_cp_map; 2] = [
+static ht_bucket_html4_04F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"icirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84047,7 +84056,7 @@ static mut ht_bucket_html4_04F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_050: [entity_cp_map; 2] = [
+static ht_bucket_html4_050: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"yacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84061,7 +84070,7 @@ static mut ht_bucket_html4_050: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_051: [entity_cp_map; 2] = [
+static ht_bucket_html4_051: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"minus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84075,7 +84084,7 @@ static mut ht_bucket_html4_051: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_054: [entity_cp_map; 3] = [
+static ht_bucket_html4_054: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Auml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84095,7 +84104,7 @@ static mut ht_bucket_html4_054: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_056: [entity_cp_map; 2] = [
+static ht_bucket_html4_056: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Sigma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84109,7 +84118,7 @@ static mut ht_bucket_html4_056: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_059: [entity_cp_map; 2] = [
+static ht_bucket_html4_059: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lsquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84123,7 +84132,7 @@ static mut ht_bucket_html4_059: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_05B: [entity_cp_map; 2] = [
+static ht_bucket_html4_05B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ucirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84137,7 +84146,7 @@ static mut ht_bucket_html4_05B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_05C: [entity_cp_map; 2] = [
+static ht_bucket_html4_05C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84151,7 +84160,7 @@ static mut ht_bucket_html4_05C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_064: [entity_cp_map; 2] = [
+static ht_bucket_html4_064: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"brvbar\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84165,7 +84174,7 @@ static mut ht_bucket_html4_064: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_067: [entity_cp_map; 2] = [
+static ht_bucket_html4_067: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"AElig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84179,7 +84188,7 @@ static mut ht_bucket_html4_067: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_069: [entity_cp_map; 2] = [
+static ht_bucket_html4_069: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ccedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84193,7 +84202,7 @@ static mut ht_bucket_html4_069: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_071: [entity_cp_map; 2] = [
+static ht_bucket_html4_071: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Psi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -84207,7 +84216,7 @@ static mut ht_bucket_html4_071: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_072: [entity_cp_map; 2] = [
+static ht_bucket_html4_072: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"exist\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84221,7 +84230,7 @@ static mut ht_bucket_html4_072: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_074: [entity_cp_map; 2] = [
+static ht_bucket_html4_074: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"auml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84235,7 +84244,7 @@ static mut ht_bucket_html4_074: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_076: [entity_cp_map; 2] = [
+static ht_bucket_html4_076: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sigma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84249,7 +84258,7 @@ static mut ht_bucket_html4_076: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_078: [entity_cp_map; 2] = [
+static ht_bucket_html4_078: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"isin\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84263,7 +84272,7 @@ static mut ht_bucket_html4_078: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_07C: [entity_cp_map; 2] = [
+static ht_bucket_html4_07C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84277,7 +84286,7 @@ static mut ht_bucket_html4_07C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_089: [entity_cp_map; 2] = [
+static ht_bucket_html4_089: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ccedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84291,7 +84300,7 @@ static mut ht_bucket_html4_089: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_08D: [entity_cp_map; 2] = [
+static ht_bucket_html4_08D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"raquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84305,7 +84314,7 @@ static mut ht_bucket_html4_08D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_08E: [entity_cp_map; 3] = [
+static ht_bucket_html4_08E: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Omega\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84325,7 +84334,7 @@ static mut ht_bucket_html4_08E: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_091: [entity_cp_map; 3] = [
+static ht_bucket_html4_091: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"psi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -84345,7 +84354,7 @@ static mut ht_bucket_html4_091: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_092: [entity_cp_map; 2] = [
+static ht_bucket_html4_092: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84359,7 +84368,7 @@ static mut ht_bucket_html4_092: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_096: [entity_cp_map; 2] = [
+static ht_bucket_html4_096: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"le\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -84373,7 +84382,7 @@ static mut ht_bucket_html4_096: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_098: [entity_cp_map; 2] = [
+static ht_bucket_html4_098: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Atilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84387,7 +84396,7 @@ static mut ht_bucket_html4_098: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_099: [entity_cp_map; 3] = [
+static ht_bucket_html4_099: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Zeta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84407,7 +84416,7 @@ static mut ht_bucket_html4_099: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_09D: [entity_cp_map; 2] = [
+static ht_bucket_html4_09D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frasl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84421,7 +84430,7 @@ static mut ht_bucket_html4_09D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0A0: [entity_cp_map; 2] = [
+static ht_bucket_html4_0A0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"euro\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84435,7 +84444,7 @@ static mut ht_bucket_html4_0A0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0A5: [entity_cp_map; 2] = [
+static ht_bucket_html4_0A5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -84449,7 +84458,7 @@ static mut ht_bucket_html4_0A5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0A7: [entity_cp_map; 3] = [
+static ht_bucket_html4_0A7: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"aelig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84469,7 +84478,7 @@ static mut ht_bucket_html4_0A7: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0A8: [entity_cp_map; 3] = [
+static ht_bucket_html4_0A8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"macr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84489,7 +84498,7 @@ static mut ht_bucket_html4_0A8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0AA: [entity_cp_map; 2] = [
+static ht_bucket_html4_0AA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ldquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84503,7 +84512,7 @@ static mut ht_bucket_html4_0AA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0AE: [entity_cp_map; 3] = [
+static ht_bucket_html4_0AE: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"omega\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84523,7 +84532,7 @@ static mut ht_bucket_html4_0AE: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0B0: [entity_cp_map; 2] = [
+static ht_bucket_html4_0B0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"THORN\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84537,7 +84546,7 @@ static mut ht_bucket_html4_0B0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0B2: [entity_cp_map; 3] = [
+static ht_bucket_html4_0B2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Iota\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84557,7 +84566,7 @@ static mut ht_bucket_html4_0B2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0B4: [entity_cp_map; 3] = [
+static ht_bucket_html4_0B4: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"bull\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84577,7 +84586,7 @@ static mut ht_bucket_html4_0B4: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0B8: [entity_cp_map; 2] = [
+static ht_bucket_html4_0B8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"atilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84591,7 +84600,7 @@ static mut ht_bucket_html4_0B8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0B9: [entity_cp_map; 2] = [
+static ht_bucket_html4_0B9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"zeta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84605,7 +84614,7 @@ static mut ht_bucket_html4_0B9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0BA: [entity_cp_map; 2] = [
+static ht_bucket_html4_0BA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"emsp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84619,7 +84628,7 @@ static mut ht_bucket_html4_0BA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0BC: [entity_cp_map; 2] = [
+static ht_bucket_html4_0BC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"perp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84633,7 +84642,7 @@ static mut ht_bucket_html4_0BC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0C2: [entity_cp_map; 2] = [
+static ht_bucket_html4_0C2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Prime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84647,7 +84656,7 @@ static mut ht_bucket_html4_0C2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0C4: [entity_cp_map; 2] = [
+static ht_bucket_html4_0C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac12\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84661,7 +84670,7 @@ static mut ht_bucket_html4_0C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0C5: [entity_cp_map; 2] = [
+static ht_bucket_html4_0C5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ntilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84675,7 +84684,7 @@ static mut ht_bucket_html4_0C5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0C6: [entity_cp_map; 3] = [
+static ht_bucket_html4_0C6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"frac14\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84695,7 +84704,7 @@ static mut ht_bucket_html4_0C6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0C7: [entity_cp_map; 2] = [
+static ht_bucket_html4_0C7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"mu\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -84709,7 +84718,7 @@ static mut ht_bucket_html4_0C7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0C8: [entity_cp_map; 3] = [
+static ht_bucket_html4_0C8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Gamma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84729,7 +84738,7 @@ static mut ht_bucket_html4_0C8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0CE: [entity_cp_map; 3] = [
+static ht_bucket_html4_0CE: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"fnof\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84749,7 +84758,7 @@ static mut ht_bucket_html4_0CE: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0D2: [entity_cp_map; 3] = [
+static ht_bucket_html4_0D2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"iota\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -84769,7 +84778,7 @@ static mut ht_bucket_html4_0D2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0D8: [entity_cp_map; 2] = [
+static ht_bucket_html4_0D8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ne\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -84783,7 +84792,7 @@ static mut ht_bucket_html4_0D8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0DB: [entity_cp_map; 2] = [
+static ht_bucket_html4_0DB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Theta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84797,7 +84806,7 @@ static mut ht_bucket_html4_0DB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0DC: [entity_cp_map; 2] = [
+static ht_bucket_html4_0DC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ni\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -84811,7 +84820,7 @@ static mut ht_bucket_html4_0DC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0E2: [entity_cp_map; 2] = [
+static ht_bucket_html4_0E2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"prime\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84825,7 +84834,7 @@ static mut ht_bucket_html4_0E2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0E5: [entity_cp_map; 2] = [
+static ht_bucket_html4_0E5: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ntilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84839,7 +84848,7 @@ static mut ht_bucket_html4_0E5: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0E6: [entity_cp_map; 2] = [
+static ht_bucket_html4_0E6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Lambda\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84853,7 +84862,7 @@ static mut ht_bucket_html4_0E6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0E8: [entity_cp_map; 3] = [
+static ht_bucket_html4_0E8: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"gamma\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84873,7 +84882,7 @@ static mut ht_bucket_html4_0E8: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0EB: [entity_cp_map; 2] = [
+static ht_bucket_html4_0EB: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pound\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84887,7 +84896,7 @@ static mut ht_bucket_html4_0EB: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0EE: [entity_cp_map; 2] = [
+static ht_bucket_html4_0EE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"permil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84901,7 +84910,7 @@ static mut ht_bucket_html4_0EE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0F9: [entity_cp_map; 2] = [
+static ht_bucket_html4_0F9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cap\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -84915,7 +84924,7 @@ static mut ht_bucket_html4_0F9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0FA: [entity_cp_map; 2] = [
+static ht_bucket_html4_0FA: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iexcl\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84929,7 +84938,7 @@ static mut ht_bucket_html4_0FA: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0FB: [entity_cp_map; 4] = [
+static ht_bucket_html4_0FB: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Agrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84955,7 +84964,7 @@ static mut ht_bucket_html4_0FB: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0FE: [entity_cp_map; 2] = [
+static ht_bucket_html4_0FE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Pi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -84969,7 +84978,7 @@ static mut ht_bucket_html4_0FE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_0FF: [entity_cp_map; 2] = [
+static ht_bucket_html4_0FF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"crarr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -84983,7 +84992,7 @@ static mut ht_bucket_html4_0FF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_100: [entity_cp_map; 2] = [
+static ht_bucket_html4_100: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iquest\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -84997,7 +85006,7 @@ static mut ht_bucket_html4_100: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_105: [entity_cp_map; 2] = [
+static ht_bucket_html4_105: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"forall\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85011,7 +85020,7 @@ static mut ht_bucket_html4_105: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_106: [entity_cp_map; 4] = [
+static ht_bucket_html4_106: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Phi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85037,7 +85046,7 @@ static mut ht_bucket_html4_106: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_108: [entity_cp_map; 2] = [
+static ht_bucket_html4_108: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"frac34\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85051,7 +85060,7 @@ static mut ht_bucket_html4_108: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_10D: [entity_cp_map; 2] = [
+static ht_bucket_html4_10D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"notin\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85065,7 +85074,7 @@ static mut ht_bucket_html4_10D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_10E: [entity_cp_map; 2] = [
+static ht_bucket_html4_10E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"dArr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85079,7 +85088,7 @@ static mut ht_bucket_html4_10E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_10F: [entity_cp_map; 2] = [
+static ht_bucket_html4_10F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Dagger\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85093,7 +85102,7 @@ static mut ht_bucket_html4_10F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_111: [entity_cp_map; 3] = [
+static ht_bucket_html4_111: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"yen\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85113,7 +85122,7 @@ static mut ht_bucket_html4_111: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_113: [entity_cp_map; 2] = [
+static ht_bucket_html4_113: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"uml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85127,7 +85136,7 @@ static mut ht_bucket_html4_113: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_117: [entity_cp_map; 2] = [
+static ht_bucket_html4_117: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"tilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85141,7 +85150,7 @@ static mut ht_bucket_html4_117: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_118: [entity_cp_map; 2] = [
+static ht_bucket_html4_118: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Aacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85155,7 +85164,7 @@ static mut ht_bucket_html4_118: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_11A: [entity_cp_map; 2] = [
+static ht_bucket_html4_11A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"loz\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85169,7 +85178,7 @@ static mut ht_bucket_html4_11A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_11B: [entity_cp_map; 3] = [
+static ht_bucket_html4_11B: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"agrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85189,7 +85198,7 @@ static mut ht_bucket_html4_11B: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_11E: [entity_cp_map; 2] = [
+static ht_bucket_html4_11E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"pi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -85203,7 +85212,7 @@ static mut ht_bucket_html4_11E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_11F: [entity_cp_map; 2] = [
+static ht_bucket_html4_11F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"micro\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85217,7 +85226,7 @@ static mut ht_bucket_html4_11F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_125: [entity_cp_map; 2] = [
+static ht_bucket_html4_125: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"spades\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85231,7 +85240,7 @@ static mut ht_bucket_html4_125: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_126: [entity_cp_map; 2] = [
+static ht_bucket_html4_126: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"phi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85245,7 +85254,7 @@ static mut ht_bucket_html4_126: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_12E: [entity_cp_map; 2] = [
+static ht_bucket_html4_12E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"darr\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85259,7 +85268,7 @@ static mut ht_bucket_html4_12E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_12F: [entity_cp_map; 4] = [
+static ht_bucket_html4_12F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Oslash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85285,7 +85294,7 @@ static mut ht_bucket_html4_12F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_135: [entity_cp_map; 2] = [
+static ht_bucket_html4_135: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ocirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85299,7 +85308,7 @@ static mut ht_bucket_html4_135: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_136: [entity_cp_map; 2] = [
+static ht_bucket_html4_136: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"alefsym\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -85313,7 +85322,7 @@ static mut ht_bucket_html4_136: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_138: [entity_cp_map; 2] = [
+static ht_bucket_html4_138: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"aacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85327,7 +85336,7 @@ static mut ht_bucket_html4_138: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_13A: [entity_cp_map; 2] = [
+static ht_bucket_html4_13A: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"divide\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85341,7 +85350,7 @@ static mut ht_bucket_html4_13A: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_13F: [entity_cp_map; 2] = [
+static ht_bucket_html4_13F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sdot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85355,7 +85364,7 @@ static mut ht_bucket_html4_13F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_143: [entity_cp_map; 2] = [
+static ht_bucket_html4_143: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"reg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85369,7 +85378,7 @@ static mut ht_bucket_html4_143: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_149: [entity_cp_map; 2] = [
+static ht_bucket_html4_149: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"real\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85383,7 +85392,7 @@ static mut ht_bucket_html4_149: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_14B: [entity_cp_map; 2] = [
+static ht_bucket_html4_14B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Scaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85397,7 +85406,7 @@ static mut ht_bucket_html4_14B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_14F: [entity_cp_map; 4] = [
+static ht_bucket_html4_14F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"cent\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85423,7 +85432,7 @@ static mut ht_bucket_html4_14F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_150: [entity_cp_map; 2] = [
+static ht_bucket_html4_150: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"thorn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85437,7 +85446,7 @@ static mut ht_bucket_html4_150: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_153: [entity_cp_map; 2] = [
+static ht_bucket_html4_153: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ndash\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85451,7 +85460,7 @@ static mut ht_bucket_html4_153: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_154: [entity_cp_map; 2] = [
+static ht_bucket_html4_154: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"piv\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85465,7 +85474,7 @@ static mut ht_bucket_html4_154: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_155: [entity_cp_map; 2] = [
+static ht_bucket_html4_155: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ocirc\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85479,7 +85488,7 @@ static mut ht_bucket_html4_155: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_156: [entity_cp_map; 2] = [
+static ht_bucket_html4_156: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Aring\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85493,7 +85502,7 @@ static mut ht_bucket_html4_156: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_158: [entity_cp_map; 2] = [
+static ht_bucket_html4_158: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nbsp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85507,7 +85516,7 @@ static mut ht_bucket_html4_158: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_15C: [entity_cp_map; 2] = [
+static ht_bucket_html4_15C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Iuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85521,7 +85530,7 @@ static mut ht_bucket_html4_15C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_15F: [entity_cp_map; 2] = [
+static ht_bucket_html4_15F: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rsquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85535,7 +85544,7 @@ static mut ht_bucket_html4_15F: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_160: [entity_cp_map; 2] = [
+static ht_bucket_html4_160: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rsaquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85549,7 +85558,7 @@ static mut ht_bucket_html4_160: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_163: [entity_cp_map; 2] = [
+static ht_bucket_html4_163: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"hellip\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85563,7 +85572,7 @@ static mut ht_bucket_html4_163: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_166: [entity_cp_map; 2] = [
+static ht_bucket_html4_166: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Otilde\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85577,7 +85586,7 @@ static mut ht_bucket_html4_166: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_16B: [entity_cp_map; 2] = [
+static ht_bucket_html4_16B: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"scaron\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85591,7 +85600,7 @@ static mut ht_bucket_html4_16B: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_16C: [entity_cp_map; 2] = [
+static ht_bucket_html4_16C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Yuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85605,7 +85614,7 @@ static mut ht_bucket_html4_16C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_16E: [entity_cp_map; 2] = [
+static ht_bucket_html4_16E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sup1\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85619,7 +85628,7 @@ static mut ht_bucket_html4_16E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_16F: [entity_cp_map; 4] = [
+static ht_bucket_html4_16F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"sup2\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85645,7 +85654,7 @@ static mut ht_bucket_html4_16F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_170: [entity_cp_map; 3] = [
+static ht_bucket_html4_170: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"sup3\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85665,7 +85674,7 @@ static mut ht_bucket_html4_170: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_173: [entity_cp_map; 2] = [
+static ht_bucket_html4_173: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"diams\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85679,7 +85688,7 @@ static mut ht_bucket_html4_173: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_175: [entity_cp_map; 2] = [
+static ht_bucket_html4_175: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"OElig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85693,7 +85702,7 @@ static mut ht_bucket_html4_175: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_176: [entity_cp_map; 2] = [
+static ht_bucket_html4_176: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"aring\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85707,7 +85716,7 @@ static mut ht_bucket_html4_176: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_178: [entity_cp_map; 2] = [
+static ht_bucket_html4_178: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"oplus\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85721,7 +85730,7 @@ static mut ht_bucket_html4_178: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_17C: [entity_cp_map; 2] = [
+static ht_bucket_html4_17C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"iuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85735,7 +85744,7 @@ static mut ht_bucket_html4_17C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_17F: [entity_cp_map; 3] = [
+static ht_bucket_html4_17F: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Egrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85755,7 +85764,7 @@ static mut ht_bucket_html4_17F: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_181: [entity_cp_map; 2] = [
+static ht_bucket_html4_181: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Beta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85769,7 +85778,7 @@ static mut ht_bucket_html4_181: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_183: [entity_cp_map; 2] = [
+static ht_bucket_html4_183: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nabla\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85783,7 +85792,7 @@ static mut ht_bucket_html4_183: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_186: [entity_cp_map; 3] = [
+static ht_bucket_html4_186: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"ETH\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85803,7 +85812,7 @@ static mut ht_bucket_html4_186: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_187: [entity_cp_map; 3] = [
+static ht_bucket_html4_187: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"laquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85823,7 +85832,7 @@ static mut ht_bucket_html4_187: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_18C: [entity_cp_map; 2] = [
+static ht_bucket_html4_18C: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"yuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85837,7 +85846,7 @@ static mut ht_bucket_html4_18C: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_18D: [entity_cp_map; 2] = [
+static ht_bucket_html4_18D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"cup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85851,7 +85860,7 @@ static mut ht_bucket_html4_18D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_18E: [entity_cp_map; 2] = [
+static ht_bucket_html4_18E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Rho\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85865,7 +85874,7 @@ static mut ht_bucket_html4_18E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_18F: [entity_cp_map; 5] = [
+static ht_bucket_html4_18F: [entity_cp_map; 5] = [
     entity_cp_map {
         entity: b"Ugrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85897,7 +85906,7 @@ static mut ht_bucket_html4_18F: [entity_cp_map; 5] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_194: [entity_cp_map; 2] = [
+static ht_bucket_html4_194: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"curren\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85911,7 +85920,7 @@ static mut ht_bucket_html4_194: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_196: [entity_cp_map; 2] = [
+static ht_bucket_html4_196: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"not\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -85925,7 +85934,7 @@ static mut ht_bucket_html4_196: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_197: [entity_cp_map; 2] = [
+static ht_bucket_html4_197: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"acute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -85939,7 +85948,7 @@ static mut ht_bucket_html4_197: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_19A: [entity_cp_map; 4] = [
+static ht_bucket_html4_19A: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"prod\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -85965,7 +85974,7 @@ static mut ht_bucket_html4_19A: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_19C: [entity_cp_map; 4] = [
+static ht_bucket_html4_19C: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"Eacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -85991,7 +86000,7 @@ static mut ht_bucket_html4_19C: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_19D: [entity_cp_map; 2] = [
+static ht_bucket_html4_19D: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sup\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -86005,7 +86014,7 @@ static mut ht_bucket_html4_19D: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_19F: [entity_cp_map; 4] = [
+static ht_bucket_html4_19F: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"egrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86031,7 +86040,7 @@ static mut ht_bucket_html4_19F: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A0: [entity_cp_map; 3] = [
+static ht_bucket_html4_1A0: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"zwj\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -86051,7 +86060,7 @@ static mut ht_bucket_html4_1A0: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A1: [entity_cp_map; 2] = [
+static ht_bucket_html4_1A1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"beta\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86065,7 +86074,7 @@ static mut ht_bucket_html4_1A1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A2: [entity_cp_map; 3] = [
+static ht_bucket_html4_1A2: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Ouml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86085,7 +86094,7 @@ static mut ht_bucket_html4_1A2: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A4: [entity_cp_map; 2] = [
+static ht_bucket_html4_1A4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"plusmn\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86099,7 +86108,7 @@ static mut ht_bucket_html4_1A4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A6: [entity_cp_map; 3] = [
+static ht_bucket_html4_1A6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"cedil\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -86119,7 +86128,7 @@ static mut ht_bucket_html4_1A6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A7: [entity_cp_map; 2] = [
+static ht_bucket_html4_1A7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86133,7 +86142,7 @@ static mut ht_bucket_html4_1A7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A8: [entity_cp_map; 2] = [
+static ht_bucket_html4_1A8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"radic\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -86147,7 +86156,7 @@ static mut ht_bucket_html4_1A8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1A9: [entity_cp_map; 2] = [
+static ht_bucket_html4_1A9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"para\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86161,7 +86170,7 @@ static mut ht_bucket_html4_1A9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1AC: [entity_cp_map; 2] = [
+static ht_bucket_html4_1AC: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Uacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86175,7 +86184,7 @@ static mut ht_bucket_html4_1AC: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1AE: [entity_cp_map; 4] = [
+static ht_bucket_html4_1AE: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"szlig\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -86201,7 +86210,7 @@ static mut ht_bucket_html4_1AE: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1AF: [entity_cp_map; 2] = [
+static ht_bucket_html4_1AF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ugrave\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86215,7 +86224,7 @@ static mut ht_bucket_html4_1AF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1B0: [entity_cp_map; 2] = [
+static ht_bucket_html4_1B0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rdquo\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -86229,7 +86238,7 @@ static mut ht_bucket_html4_1B0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1B5: [entity_cp_map; 4] = [
+static ht_bucket_html4_1B5: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"deg\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -86255,7 +86264,7 @@ static mut ht_bucket_html4_1B5: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1B9: [entity_cp_map; 3] = [
+static ht_bucket_html4_1B9: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Chi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -86275,7 +86284,7 @@ static mut ht_bucket_html4_1B9: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1BC: [entity_cp_map; 4] = [
+static ht_bucket_html4_1BC: [entity_cp_map; 4] = [
     entity_cp_map {
         entity: b"eacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86301,7 +86310,7 @@ static mut ht_bucket_html4_1BC: [entity_cp_map; 4] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1BE: [entity_cp_map; 2] = [
+static ht_bucket_html4_1BE: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"clubs\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -86315,7 +86324,7 @@ static mut ht_bucket_html4_1BE: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1BF: [entity_cp_map; 3] = [
+static ht_bucket_html4_1BF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Epsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -86335,7 +86344,7 @@ static mut ht_bucket_html4_1BF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1C2: [entity_cp_map; 2] = [
+static ht_bucket_html4_1C2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ouml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86349,7 +86358,7 @@ static mut ht_bucket_html4_1C2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1C4: [entity_cp_map; 2] = [
+static ht_bucket_html4_1C4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"#039\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86363,7 +86372,7 @@ static mut ht_bucket_html4_1C4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1C9: [entity_cp_map; 2] = [
+static ht_bucket_html4_1C9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Ograve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86377,7 +86386,7 @@ static mut ht_bucket_html4_1C9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1CC: [entity_cp_map; 3] = [
+static ht_bucket_html4_1CC: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"uacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86397,7 +86406,7 @@ static mut ht_bucket_html4_1CC: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1CF: [entity_cp_map; 3] = [
+static ht_bucket_html4_1CF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Upsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -86417,7 +86426,7 @@ static mut ht_bucket_html4_1CF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1D0: [entity_cp_map; 2] = [
+static ht_bucket_html4_1D0: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ordf\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86431,7 +86440,7 @@ static mut ht_bucket_html4_1D0: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1D4: [entity_cp_map; 2] = [
+static ht_bucket_html4_1D4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sube\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86445,7 +86454,7 @@ static mut ht_bucket_html4_1D4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1D7: [entity_cp_map; 2] = [
+static ht_bucket_html4_1D7: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ordm\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86459,7 +86468,7 @@ static mut ht_bucket_html4_1D7: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1D8: [entity_cp_map; 2] = [
+static ht_bucket_html4_1D8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Euml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86473,7 +86482,7 @@ static mut ht_bucket_html4_1D8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1D9: [entity_cp_map; 2] = [
+static ht_bucket_html4_1D9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"chi\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -86487,7 +86496,7 @@ static mut ht_bucket_html4_1D9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1DD: [entity_cp_map; 2] = [
+static ht_bucket_html4_1DD: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"nsub\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86501,7 +86510,7 @@ static mut ht_bucket_html4_1DD: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1DF: [entity_cp_map; 3] = [
+static ht_bucket_html4_1DF: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"epsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -86521,7 +86530,7 @@ static mut ht_bucket_html4_1DF: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1E6: [entity_cp_map; 3] = [
+static ht_bucket_html4_1E6: [entity_cp_map; 3] = [
     entity_cp_map {
         entity: b"Oacute\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86541,7 +86550,7 @@ static mut ht_bucket_html4_1E6: [entity_cp_map; 3] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1E8: [entity_cp_map; 2] = [
+static ht_bucket_html4_1E8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Uuml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86555,7 +86564,7 @@ static mut ht_bucket_html4_1E8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1E9: [entity_cp_map; 2] = [
+static ht_bucket_html4_1E9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ograve\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86569,7 +86578,7 @@ static mut ht_bucket_html4_1E9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1ED: [entity_cp_map; 2] = [
+static ht_bucket_html4_1ED: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"rang\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86583,7 +86592,7 @@ static mut ht_bucket_html4_1ED: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1EF: [entity_cp_map; 2] = [
+static ht_bucket_html4_1EF: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"upsilon\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 7 as ::core::ffi::c_ushort,
@@ -86597,7 +86606,7 @@ static mut ht_bucket_html4_1EF: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1F1: [entity_cp_map; 2] = [
+static ht_bucket_html4_1F1: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"ge\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -86611,7 +86620,7 @@ static mut ht_bucket_html4_1F1: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1F2: [entity_cp_map; 2] = [
+static ht_bucket_html4_1F2: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"Kappa\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 5 as ::core::ffi::c_ushort,
@@ -86625,7 +86634,7 @@ static mut ht_bucket_html4_1F2: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1F3: [entity_cp_map; 2] = [
+static ht_bucket_html4_1F3: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lfloor\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86639,7 +86648,7 @@ static mut ht_bucket_html4_1F3: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1F4: [entity_cp_map; 2] = [
+static ht_bucket_html4_1F4: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"sect\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86653,7 +86662,7 @@ static mut ht_bucket_html4_1F4: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1F6: [entity_cp_map; 2] = [
+static ht_bucket_html4_1F6: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"otimes\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 6 as ::core::ffi::c_ushort,
@@ -86667,7 +86676,7 @@ static mut ht_bucket_html4_1F6: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1F8: [entity_cp_map; 2] = [
+static ht_bucket_html4_1F8: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"euml\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -86681,7 +86690,7 @@ static mut ht_bucket_html4_1F8: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_html4_1F9: [entity_cp_map; 2] = [
+static ht_bucket_html4_1F9: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"shy\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -86695,7 +86704,7 @@ static mut ht_bucket_html4_1F9: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_html4: [*const entity_cp_map; 512] = {
+static ht_buckets_html4: php_zend_helpers::SyncStatic<[*const entity_cp_map; 512]> = php_zend_helpers::SyncStatic({
     [
         &raw const ht_bucket_html4_000 as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
@@ -87210,14 +87219,14 @@ static mut ht_buckets_html4: [*const entity_cp_map; 512] = {
         &raw const ht_bucket_empty as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
-};
-static mut ent_ht_html4: entity_ht = {
+});
+static ent_ht_html4: entity_ht = {
     entity_ht {
         num_elems: 0x200 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_html4 as *const entity_ht_bucket,
     }
 };
-static mut stage3_table_be_noapos_00000: [entity_stage3_row; 64] = [
+static stage3_table_be_noapos_00000: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -87795,7 +87804,7 @@ static mut stage3_table_be_noapos_00000: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut ht_bucket_be_noapos_000: [entity_cp_map; 2] = [
+static ht_bucket_be_noapos_000: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -87809,7 +87818,7 @@ static mut ht_bucket_be_noapos_000: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_noapos_003: [entity_cp_map; 2] = [
+static ht_bucket_be_noapos_003: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"amp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -87823,7 +87832,7 @@ static mut ht_bucket_be_noapos_003: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_noapos_004: [entity_cp_map; 2] = [
+static ht_bucket_be_noapos_004: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"#039\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -87837,7 +87846,7 @@ static mut ht_bucket_be_noapos_004: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_noapos_005: [entity_cp_map; 2] = [
+static ht_bucket_be_noapos_005: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -87851,7 +87860,7 @@ static mut ht_bucket_be_noapos_005: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_noapos_00E: [entity_cp_map; 2] = [
+static ht_bucket_be_noapos_00E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"quot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -87865,7 +87874,7 @@ static mut ht_bucket_be_noapos_00E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_be_noapos: [*const entity_cp_map; 16] = {
+static ht_buckets_be_noapos: php_zend_helpers::SyncStatic<[*const entity_cp_map; 16]> = php_zend_helpers::SyncStatic({
     [
         &raw const ht_bucket_be_noapos_000 as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
@@ -87884,14 +87893,14 @@ static mut ht_buckets_be_noapos: [*const entity_cp_map; 16] = {
         &raw const ht_bucket_be_noapos_00E as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
-};
-static mut ent_ht_be_noapos: entity_ht = {
+});
+static ent_ht_be_noapos: entity_ht = {
     entity_ht {
         num_elems: 0x10 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_be_noapos as *const entity_ht_bucket,
     }
 };
-static mut stage3_table_be_apos_00000: [entity_stage3_row; 64] = [
+static stage3_table_be_apos_00000: [entity_stage3_row; 64] = [
     entity_stage3_row {
         ambiguous: 0 as ::core::ffi::c_char,
         data: C2RustUnnamed_18 {
@@ -88469,7 +88478,7 @@ static mut stage3_table_be_apos_00000: [entity_stage3_row; 64] = [
         },
     },
 ];
-static mut ht_bucket_be_apos_000: [entity_cp_map; 2] = [
+static ht_bucket_be_apos_000: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"gt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -88483,7 +88492,7 @@ static mut ht_bucket_be_apos_000: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_apos_003: [entity_cp_map; 2] = [
+static ht_bucket_be_apos_003: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"amp\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 3 as ::core::ffi::c_ushort,
@@ -88497,7 +88506,7 @@ static mut ht_bucket_be_apos_003: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_apos_005: [entity_cp_map; 2] = [
+static ht_bucket_be_apos_005: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"lt\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 2 as ::core::ffi::c_ushort,
@@ -88511,7 +88520,7 @@ static mut ht_bucket_be_apos_005: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_apos_008: [entity_cp_map; 2] = [
+static ht_bucket_be_apos_008: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"apos\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -88525,7 +88534,7 @@ static mut ht_bucket_be_apos_008: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_bucket_be_apos_00E: [entity_cp_map; 2] = [
+static ht_bucket_be_apos_00E: [entity_cp_map; 2] = [
     entity_cp_map {
         entity: b"quot\0" as *const u8 as *const ::core::ffi::c_char,
         entity_len: 4 as ::core::ffi::c_ushort,
@@ -88539,7 +88548,7 @@ static mut ht_bucket_be_apos_00E: [entity_cp_map; 2] = [
         codepoint2: 0 as ::core::ffi::c_uint,
     },
 ];
-static mut ht_buckets_be_apos: [*const entity_cp_map; 16] = {
+static ht_buckets_be_apos: php_zend_helpers::SyncStatic<[*const entity_cp_map; 16]> = php_zend_helpers::SyncStatic({
     [
         &raw const ht_bucket_be_apos_000 as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
@@ -88558,8 +88567,8 @@ static mut ht_buckets_be_apos: [*const entity_cp_map; 16] = {
         &raw const ht_bucket_be_apos_00E as *const entity_cp_map,
         &raw const ht_bucket_empty as *const entity_cp_map,
     ]
-};
-static mut ent_ht_be_apos: entity_ht = {
+});
+static ent_ht_be_apos: entity_ht = {
     entity_ht {
         num_elems: 0x10 as ::core::ffi::c_uint,
         buckets: &raw const ht_buckets_be_apos as *const entity_ht_bucket,
