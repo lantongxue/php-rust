@@ -815,12 +815,12 @@ use php_zend_helpers::zend_string_equals_cstr;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 2 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_xpath_obj_from_obj(
+fn php_xpath_obj_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut dom_xpath_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize))
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_xpath_object;
+        .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
+        .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut dom_xpath_object;
 }
 use php_zend_helpers::smart_str_falloc;
 
@@ -1181,11 +1181,11 @@ pub unsafe extern "C" fn dom_xpath_document_read(
     return SUCCESS;
 }
 #[inline]
-unsafe fn php_xpath_obj_from_dom_obj(
+fn php_xpath_obj_from_dom_obj(
     mut obj: *mut dom_object,
 ) -> *mut dom_xpath_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut dom_xpath_object;
+        .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut dom_xpath_object;
 }
 #[no_mangle]
 pub unsafe extern "C" fn dom_xpath_register_node_ns_read(

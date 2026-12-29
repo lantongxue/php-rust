@@ -643,11 +643,11 @@ static mut enchant_broker_handlers: zend_object_handlers = _zend_object_handlers
     get_properties_for: None,
 };
 #[inline]
-unsafe fn enchant_broker_from_obj(
+fn enchant_broker_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut enchant_broker {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut enchant_broker;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut enchant_broker;
 }
 unsafe extern "C" fn enchant_broker_create_object(
     mut class_type: *mut zend_class_entry,
@@ -693,11 +693,11 @@ static mut enchant_dict_handlers: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 #[inline]
-unsafe fn enchant_dict_from_obj(
+fn enchant_dict_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut enchant_dict {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut enchant_dict;
+        .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut enchant_dict;
 }
 unsafe extern "C" fn enchant_dict_create_object(
     mut class_type: *mut zend_class_entry,

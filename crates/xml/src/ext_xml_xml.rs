@@ -1486,9 +1486,9 @@ unsafe fn xml_xmlchar_zval(
     }) as uint32_t;
 }
 #[inline]
-unsafe fn xml_parser_from_obj(mut obj: *mut zend_object) -> *mut xml_parser {
+fn xml_parser_from_obj(mut obj: *mut zend_object) -> *mut xml_parser {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(520 as ::core::ffi::c_ulong as isize)) as *mut xml_parser;
+        .wrapping_offset(-(520 as ::core::ffi::c_ulong as isize)) as *mut xml_parser;
 }
 unsafe extern "C" fn xml_parser_create_object(
     mut class_type: *mut zend_class_entry,

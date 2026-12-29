@@ -1092,15 +1092,15 @@ static mut spl_handlers_dual_it: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 #[inline]
-unsafe fn spl_recursive_it_from_obj(
+fn spl_recursive_it_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut spl_recursive_it_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(152 as ::core::ffi::c_ulong as isize))
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(152 as ::core::ffi::c_ulong as isize))
         as *mut spl_recursive_it_object;
 }
 #[inline]
-unsafe fn spl_dual_it_from_obj(mut obj: *mut zend_object) -> *mut spl_dual_it_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(136 as ::core::ffi::c_ulong as isize))
+fn spl_dual_it_from_obj(mut obj: *mut zend_object) -> *mut spl_dual_it_object {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(136 as ::core::ffi::c_ulong as isize))
         as *mut spl_dual_it_object;
 }
 unsafe extern "C" fn spl_recursive_it_dtor(mut _iter: *mut zend_object_iterator) {

@@ -36,8 +36,8 @@ const IR_BOTTOM: u8 = IR_LAST_OP as u8;
 type ir_sccp_val = ir_insn;
 
 use crate::ext_opcache_jit_ir::base_insn as base;
-unsafe fn val_at(values: *const ir_sccp_val, ref_: ir_ref) -> *mut ir_sccp_val {
-    values.offset(ref_ as isize) as *mut ir_sccp_val
+fn val_at(values: *const ir_sccp_val, ref_: ir_ref) -> *mut ir_sccp_val {
+    values.wrapping_offset(ref_ as isize) as *mut ir_sccp_val
 }
 /// insn->opt (op | type<<8, the uint16 overlay).
 fn opt_of(insn: &ir_insn) -> u32 {

@@ -631,11 +631,11 @@ use php_dom_helpers::php_libxml_invalidate_node_list_cache;
 
 use crate::ext_dom_element::php_dom_token_list_from_obj as php_dom_token_list_from_obj;
 #[inline]
-unsafe fn php_dom_token_list_from_dom_obj(
+fn php_dom_token_list_from_dom_obj(
     mut obj: *mut dom_object,
 ) -> *mut dom_token_list_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut dom_token_list_object;
+        .wrapping_offset(-(72 as ::core::ffi::c_ulong as isize)) as *mut dom_token_list_object;
 }
 #[inline(always)]
 unsafe fn dom_contains_ascii_whitespace(

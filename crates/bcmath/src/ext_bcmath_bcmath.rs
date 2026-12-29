@@ -6261,11 +6261,11 @@ static mut bcmath_number_obj_handlers: zend_object_handlers = _zend_object_handl
     get_properties_for: None,
 };
 #[inline(always)]
-unsafe fn get_bcmath_number_from_obj(
+fn get_bcmath_number_from_obj(
     mut obj: *const zend_object,
 ) -> *mut bcmath_number_obj_t {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut bcmath_number_obj_t;
+        .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut bcmath_number_obj_t;
 }
 #[inline(always)]
 unsafe fn get_bcmath_number_from_zval(

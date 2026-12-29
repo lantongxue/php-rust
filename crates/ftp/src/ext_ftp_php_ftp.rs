@@ -1016,18 +1016,18 @@ pub static mut php_ftp_module_entry: zend_module_entry = {
     }
 };
 #[inline]
-unsafe fn ftp_object_to_zend_object(
+fn ftp_object_to_zend_object(
     mut obj: *mut php_ftp_object,
 ) -> *mut zend_object {
-    return (obj.offset(1 as ::core::ffi::c_int as isize) as *mut zend_object)
-        .offset(-(1 as ::core::ffi::c_int as isize));
+    return (obj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut zend_object)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
 #[inline]
-unsafe fn ftp_object_from_zend_object(
+fn ftp_object_from_zend_object(
     mut zobj: *mut zend_object,
 ) -> *mut php_ftp_object {
-    return (zobj.offset(1 as ::core::ffi::c_int as isize) as *mut php_ftp_object)
-        .offset(-(1 as ::core::ffi::c_int as isize));
+    return (zobj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut php_ftp_object)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
 unsafe extern "C" fn ftp_object_create(
     mut ce: *mut zend_class_entry,

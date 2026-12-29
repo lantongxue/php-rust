@@ -10561,11 +10561,11 @@ use php_dom_helpers::php_dom_follow_spec_intern;
 
 pub const DOM_API_VERSION: [::core::ffi::c_char; 9] = { const __S: &[u8; 9] = b"20031129\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe fn php_dom_namespace_node_obj_from_obj(
+fn php_dom_namespace_node_obj_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut dom_object_namespace_node {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize))
+        .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut dom_object_namespace_node;
 }
 use php_dom_helpers::php_dom_follow_spec_node;

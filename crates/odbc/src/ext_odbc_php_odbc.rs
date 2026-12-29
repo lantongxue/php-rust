@@ -1368,9 +1368,9 @@ unsafe fn odbc_insert_new_result(
     );
 }
 #[inline]
-unsafe fn odbc_link_from_obj(mut obj: *mut zend_object) -> *mut odbc_link {
+fn odbc_link_from_obj(mut obj: *mut zend_object) -> *mut odbc_link {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut odbc_link;
+        .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut odbc_link;
 }
 unsafe extern "C" fn _close_pconn_with_res(
     mut zv: *mut zval,
@@ -1478,11 +1478,11 @@ unsafe extern "C" fn odbc_connection_free_obj(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*link).std);
 }
 #[inline]
-unsafe fn odbc_result_from_obj(
+fn odbc_result_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut odbc_result {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(64 as ::core::ffi::c_ulong as isize)) as *mut odbc_result;
+        .wrapping_offset(-(64 as ::core::ffi::c_ulong as isize)) as *mut odbc_result;
 }
 unsafe extern "C" fn odbc_result_create_object(
     mut class_type: *mut zend_class_entry,

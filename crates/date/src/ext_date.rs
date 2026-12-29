@@ -1365,25 +1365,25 @@ pub const TIMELIB_SPECIAL_WEEKDAY: ::core::ffi::c_int = 0x1 as ::core::ffi::c_in
 pub const TIMELIB_SPECIAL_FIRST_DAY_OF_MONTH: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_DATE_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
-unsafe fn php_date_obj_from_obj(mut obj: *mut zend_object) -> *mut php_date_obj {
-    return (obj as *mut ::core::ffi::c_char).offset(-(8 as ::core::ffi::c_ulong as isize))
+fn php_date_obj_from_obj(mut obj: *mut zend_object) -> *mut php_date_obj {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut php_date_obj;
 }
 #[inline]
-unsafe fn php_timezone_obj_from_obj(mut obj: *mut zend_object) -> *mut php_timezone_obj {
-    return (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
+fn php_timezone_obj_from_obj(mut obj: *mut zend_object) -> *mut php_timezone_obj {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut php_timezone_obj;
 }
 pub const PHP_DATE_CIVIL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_DATE_WALL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_interval_obj_from_obj(mut obj: *mut zend_object) -> *mut php_interval_obj {
-    return (obj as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
+fn php_interval_obj_from_obj(mut obj: *mut zend_object) -> *mut php_interval_obj {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(24 as ::core::ffi::c_ulong as isize))
         as *mut php_interval_obj;
 }
 #[inline]
-unsafe fn php_period_obj_from_obj(mut obj: *mut zend_object) -> *mut php_period_obj {
-    return (obj as *mut ::core::ffi::c_char).offset(-(48 as ::core::ffi::c_ulong as isize))
+fn php_period_obj_from_obj(mut obj: *mut zend_object) -> *mut php_period_obj {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(48 as ::core::ffi::c_ulong as isize))
         as *mut php_period_obj;
 }
 pub const PHP_DATE_INIT_CTOR: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

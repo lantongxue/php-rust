@@ -633,11 +633,11 @@ static mut sysvmsg_queue_object_handlers: zend_object_handlers = _zend_object_ha
     get_properties_for: None,
 };
 #[inline]
-unsafe fn sysvmsg_queue_from_obj(
+fn sysvmsg_queue_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut sysvmsg_queue_t {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvmsg_queue_t;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvmsg_queue_t;
 }
 unsafe extern "C" fn sysvmsg_queue_create_object(
     mut class_type: *mut zend_class_entry,

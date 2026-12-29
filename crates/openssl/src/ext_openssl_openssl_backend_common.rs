@@ -1177,27 +1177,27 @@ unsafe fn php_openssl_check_path_str(
     );
 }
 #[inline]
-unsafe extern "C" fn php_openssl_certificate_from_obj(
+extern "C" fn php_openssl_certificate_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_certificate_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize))
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut php_openssl_certificate_object;
 }
 #[inline]
-unsafe extern "C" fn php_openssl_request_from_obj(
+extern "C" fn php_openssl_request_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_request_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize))
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut php_openssl_request_object;
 }
 #[inline]
-unsafe extern "C" fn php_openssl_pkey_from_obj(
+extern "C" fn php_openssl_pkey_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_openssl_pkey_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_openssl_pkey_object;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_openssl_pkey_object;
 }
 pub const V_ASN1_UTF8STRING: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const V_ASN1_UTCTIME: ::core::ffi::c_int = 23 as ::core::ffi::c_int;

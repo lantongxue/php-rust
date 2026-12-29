@@ -1183,11 +1183,11 @@ static mut address_info_object_handlers: zend_object_handlers = _zend_object_han
     get_properties_for: None,
 };
 #[inline]
-unsafe fn address_info_from_obj(
+fn address_info_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_addrinfo {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut php_addrinfo;
+        .wrapping_offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut php_addrinfo;
 }
 unsafe extern "C" fn address_info_create_object(
     mut class_type: *mut zend_class_entry,

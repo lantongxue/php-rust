@@ -45159,7 +45159,7 @@ unsafe fn jit_op_addr(
     if type_ == IS_CONST {
         zend_addr_const_zval(
             (opline as *const u8)
-                .add(op.constant as i32 as isize as usize)
+                .wrapping_add(op.constant as i32 as isize as usize)
                 as *const zval,
         )
     } else {
@@ -45845,7 +45845,7 @@ unsafe fn op_jmp_addr(
     node: znode_op,
 ) -> *const zend_op {
     (opline as *const u8)
-        .add(node.jmp_offset as i32 as isize as usize)
+        .wrapping_add(node.jmp_offset as i32 as isize as usize)
         as *const zend_op
 }
 
@@ -60617,11 +60617,11 @@ unsafe fn zend_free_trampoline(func: *mut zend_function) {
 // (ZEND_CALL_FRAME_SLOT + n), slot = 80/16 = 5) and
 // EX_VAR(n) (zend_compile.h:735, ZEND_CALL_VAR:
 // (zval*)((char*)execute_data + (int)n)).
-unsafe fn ex_var_num_ptr(execute_data: *mut c_void, n: u32) -> *mut zval {
-    (execute_data as *mut zval).add(5 + n as usize)
+fn ex_var_num_ptr(execute_data: *mut c_void, n: u32) -> *mut zval {
+    (execute_data as *mut zval).wrapping_add(5 + n as usize)
 }
-unsafe fn ex_var_ptr(execute_data: *mut c_void, n: u32) -> *mut zval {
-    (execute_data as *mut u8).offset(n as i32 as isize) as *mut zval
+fn ex_var_ptr(execute_data: *mut c_void, n: u32) -> *mut zval {
+    (execute_data as *mut u8).wrapping_offset(n as i32 as isize) as *mut zval
 }
 
 // zend_vm_opcode_handler_t as the *const c_void the

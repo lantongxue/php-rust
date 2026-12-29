@@ -672,8 +672,8 @@ static bulk_header: php_zend_helpers::SyncStatic<[RespHeader; 33]> = php_zend_he
         },
     ]);
 #[inline(always)]
-unsafe fn bulk_header_get(mut n: size_t) -> *const RespHeader {
-    return (&raw const bulk_header.0 as *const RespHeader).offset(n as isize)
+fn bulk_header_get(mut n: size_t) -> *const RespHeader {
+    return (&raw const bulk_header.0 as *const RespHeader).wrapping_offset(n as isize)
         as *const RespHeader;
 }
 #[inline]

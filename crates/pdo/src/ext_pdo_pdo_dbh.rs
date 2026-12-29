@@ -4914,13 +4914,13 @@ unsafe extern "C" fn php_pdo_dbh_fetch_inner(mut obj: *mut zend_object) -> *mut 
 }
 
 #[inline]
-unsafe extern "C" fn php_pdo_dbh_fetch_object(mut obj: *mut zend_object) -> *mut pdo_dbh_object_t {
-    return (obj as *mut ::core::ffi::c_char).offset(-(8 as ::core::ffi::c_ulong as isize))
+extern "C" fn php_pdo_dbh_fetch_object(mut obj: *mut zend_object) -> *mut pdo_dbh_object_t {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_dbh_object_t;
 }
 #[inline]
-unsafe extern "C" fn php_pdo_stmt_fetch_object(mut obj: *mut zend_object) -> *mut pdo_stmt_t {
-    return (obj as *mut ::core::ffi::c_char).offset(-(160 as ::core::ffi::c_ulong as isize))
+extern "C" fn php_pdo_stmt_fetch_object(mut obj: *mut zend_object) -> *mut pdo_stmt_t {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(160 as ::core::ffi::c_ulong as isize))
         as *mut pdo_stmt_t;
 }
 static arginfo_class_PDO___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 5]> = php_zend_helpers::SyncStatic([

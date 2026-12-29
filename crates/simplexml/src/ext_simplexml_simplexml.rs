@@ -5822,11 +5822,11 @@ use php_dom_helpers::php_libxml_invalidate_node_list_cache_from_doc;
 
 pub const PHP_SIMPLEXML_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
-unsafe fn php_sxe_fetch_object(
+fn php_sxe_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_sxe_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(96 as ::core::ffi::c_ulong as isize)) as *mut php_sxe_object;
+        .wrapping_offset(-(96 as ::core::ffi::c_ulong as isize)) as *mut php_sxe_object;
 }
 static arginfo_simplexml_load_file: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 6]> = php_zend_helpers::SyncStatic([
         _zend_internal_arg_info {

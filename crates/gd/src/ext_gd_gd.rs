@@ -1643,11 +1643,11 @@ unsafe extern "C" fn php_gd_image_object_get_constructor(
     return ::core::ptr::null_mut::<zend_function>();
 }
 #[inline(always)]
-unsafe fn php_gd_exgdimage_from_zobj_p(
+fn php_gd_exgdimage_from_zobj_p(
     mut obj: *mut zend_object,
 ) -> *mut php_gd_image_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(40 as ::core::ffi::c_ulong as isize)) as *mut php_gd_image_object;
+        .wrapping_offset(-(40 as ::core::ffi::c_ulong as isize)) as *mut php_gd_image_object;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_gd_libgdimageptr_from_zval_p(
@@ -1762,17 +1762,17 @@ static mut php_gd_font_object_handlers: zend_object_handlers = _zend_object_hand
     compare: None,
     get_properties_for: None,
 };
-unsafe fn php_gd_font_object_from_zend_object(
+fn php_gd_font_object_from_zend_object(
     mut zobj: *mut zend_object,
 ) -> *mut php_gd_font_object {
-    return (zobj.offset(1 as ::core::ffi::c_int as isize) as *mut php_gd_font_object)
-        .offset(-(1 as ::core::ffi::c_int as isize));
+    return (zobj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut php_gd_font_object)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
-unsafe fn php_gd_font_object_to_zend_object(
+fn php_gd_font_object_to_zend_object(
     mut obj: *mut php_gd_font_object,
 ) -> *mut zend_object {
-    return (obj.offset(1 as ::core::ffi::c_int as isize) as *mut zend_object)
-        .offset(-(1 as ::core::ffi::c_int as isize));
+    return (obj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut zend_object)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
 unsafe extern "C" fn php_gd_font_object_create(
     mut ce: *mut zend_class_entry,

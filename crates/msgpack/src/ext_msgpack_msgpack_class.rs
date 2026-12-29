@@ -1551,18 +1551,18 @@ unsafe extern "C" fn msgpack_unserialize_execute(
     return ret;
 }
 #[inline]
-unsafe fn msgpack_base_fetch_object(
+fn msgpack_base_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_msgpack_base_t {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_msgpack_base_t;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_msgpack_base_t;
 }
 #[inline]
-unsafe fn msgpack_unpacker_fetch_object(
+fn msgpack_unpacker_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_msgpack_unpacker_t {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(41104 as ::core::ffi::c_ulong as isize))
+        .wrapping_offset(-(41104 as ::core::ffi::c_ulong as isize))
         as *mut php_msgpack_unpacker_t;
 }
 static mut msgpack_ce: *mut zend_class_entry = ::core::ptr::null::<zend_class_entry>()

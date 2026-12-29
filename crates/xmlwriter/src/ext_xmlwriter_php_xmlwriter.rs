@@ -10837,11 +10837,11 @@ unsafe fn register_class_XMLWriter() -> *mut zend_class_entry {
 }
 pub const PHP_XMLWRITER_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
-unsafe fn php_xmlwriter_fetch_object(
+fn php_xmlwriter_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut ze_xmlwriter_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut ze_xmlwriter_object;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut ze_xmlwriter_object;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

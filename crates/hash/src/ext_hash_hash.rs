@@ -923,11 +923,11 @@ pub const PHP_HASH_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_HASH_HMAC: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PHP_HASH_SERIALIZE_MAGIC_SPEC: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_hashcontext_from_object(
+fn php_hashcontext_from_object(
     mut obj: *mut zend_object,
 ) -> *mut php_hashcontext_object {
-    return (obj.offset(1 as ::core::ffi::c_int as isize) as *mut php_hashcontext_object)
-        .offset(-(1 as ::core::ffi::c_int as isize));
+    return (obj.wrapping_offset(1 as ::core::ffi::c_int as isize) as *mut php_hashcontext_object)
+        .wrapping_offset(-(1 as ::core::ffi::c_int as isize));
 }
 #[inline]
 unsafe fn php_hash_alloc_context(

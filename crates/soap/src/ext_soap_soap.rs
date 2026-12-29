@@ -1652,11 +1652,11 @@ unsafe extern "C" fn php_soap_deref(mut zv: *mut zval) -> *mut zval {
     return zv;
 }
 #[inline]
-unsafe extern "C" fn soap_url_object_fetch(
+extern "C" fn soap_url_object_fetch(
     mut obj: *mut zend_object,
 ) -> *mut soap_url_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_url_object;
 }
 #[no_mangle]
 pub static mut soap_class_entry: *mut zend_class_entry = ::core::ptr::null::<
@@ -1841,11 +1841,11 @@ unsafe extern "C" fn soap_url_cast_object(
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
 }
 #[inline]
-unsafe fn soap_sdl_object_fetch(
+fn soap_sdl_object_fetch(
     mut obj: *mut zend_object,
 ) -> *mut soap_sdl_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_sdl_object;
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut soap_sdl_object;
 }
 unsafe extern "C" fn soap_sdl_object_create(
     mut ce: *mut zend_class_entry,

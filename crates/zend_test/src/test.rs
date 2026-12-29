@@ -1474,7 +1474,7 @@ use php_zend_helpers::zend_arena_destroy;
 use php_zend_helpers::zend_call_stack_overflowed;
 
 #[inline]
-unsafe fn zend_call_stack_limit(
+fn zend_call_stack_limit(
     mut base: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut reserved_size: size_t,
@@ -1482,13 +1482,13 @@ unsafe fn zend_call_stack_limit(
     if (size > base as size_t) {
         return ::core::ptr::null_mut::<::core::ffi::c_void>();
     }
-    base = (base as *mut int8_t).offset(-(size as isize)) as *mut ::core::ffi::c_void;
+    base = (base as *mut int8_t).wrapping_offset(-(size as isize)) as *mut ::core::ffi::c_void;
     if ((18446744073709551615 as uintptr_t).wrapping_sub(base as uintptr_t)
         < reserved_size as uintptr_t)
     {
         return UINTPTR_MAX as *mut ::core::ffi::c_void;
     }
-    return (base as *mut int8_t).offset(reserved_size as isize)
+    return (base as *mut int8_t).wrapping_offset(reserved_size as isize)
         as *mut ::core::ffi::c_void;
 }
 pub const PHP_USER_CONSTANT: ::core::ffi::c_int = 0x7fffff as ::core::ffi::c_int;

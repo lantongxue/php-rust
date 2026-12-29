@@ -1232,8 +1232,8 @@ unsafe extern "C" fn php_pdo_stmt_fetch_object(mut obj: *mut zend_object) -> *mu
         as *mut pdo_stmt_t;
 }
 #[inline]
-unsafe fn php_pdo_row_fetch_object(mut obj: *mut zend_object) -> *mut pdo_row_t {
-    return (obj as *mut ::core::ffi::c_char).offset(-(8 as ::core::ffi::c_ulong as isize))
+fn php_pdo_row_fetch_object(mut obj: *mut zend_object) -> *mut pdo_row_t {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(8 as ::core::ffi::c_ulong as isize))
         as *mut pdo_row_t;
 }
 #[inline]

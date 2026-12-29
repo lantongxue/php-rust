@@ -1899,11 +1899,11 @@ pub const CDF_PROP_LIMIT: usize = (UINT32_MAX as usize)
         (64 as usize)
             .wrapping_mul(::core::mem::size_of::<cdf_property_info_t>() as usize),
     );
-unsafe fn cdf_offset(
+fn cdf_offset(
     mut p: *const ::core::ffi::c_void,
     mut l: size_t,
 ) -> *const ::core::ffi::c_void {
-    return (p as *const uint8_t).offset(l as isize) as *const ::core::ffi::c_void;
+    return (p as *const uint8_t).wrapping_offset(l as isize) as *const ::core::ffi::c_void;
 }
 unsafe fn cdf_get_property_info_pos(
     mut sst: *const cdf_stream_t,

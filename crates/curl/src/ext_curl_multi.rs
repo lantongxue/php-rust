@@ -2680,9 +2680,9 @@ pub const CURL_PUSH_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CURL_PUSH_DENY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_CURL_RETURN: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-unsafe extern "C" fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
+extern "C" fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(624 as ::core::ffi::c_ulong as isize)) as *mut php_curl;
+        .wrapping_offset(-(624 as ::core::ffi::c_ulong as isize)) as *mut php_curl;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

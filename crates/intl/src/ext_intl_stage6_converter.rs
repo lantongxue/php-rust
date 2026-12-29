@@ -33,8 +33,8 @@ const CONV_OBJECT_SIZE: usize = 176;
 static mut UConverter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();
 static mut CONV_HANDLERS: zend_object_handlers = handlers_box();
 
-unsafe fn conv_from_zo(zo: *mut ::core::ffi::c_void) -> *mut converter_layout {
-    (zo as *mut u8).sub(CONV_ZO_OFFSET) as *mut converter_layout
+fn conv_from_zo(zo: *mut ::core::ffi::c_void) -> *mut converter_layout {
+    (zo as *mut u8).wrapping_sub(CONV_ZO_OFFSET) as *mut converter_layout
 }
 unsafe fn conv_fetch(object: *mut zval) -> *mut converter_layout {
     conv_from_zo(obj_of_zval(object))

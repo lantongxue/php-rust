@@ -996,9 +996,9 @@ static mut sysvsem_object_handlers: zend_object_handlers = _zend_object_handlers
     get_properties_for: None,
 };
 #[inline]
-unsafe fn sysvsem_from_obj(mut obj: *mut zend_object) -> *mut sysvsem_sem {
+fn sysvsem_from_obj(mut obj: *mut zend_object) -> *mut sysvsem_sem {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvsem_sem;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut sysvsem_sem;
 }
 unsafe extern "C" fn sysvsem_create_object(
     mut class_type: *mut zend_class_entry,

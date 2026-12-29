@@ -573,9 +573,9 @@ static mut shmop_object_handlers: zend_object_handlers = _zend_object_handlers {
     get_properties_for: None,
 };
 #[inline]
-unsafe fn shmop_from_obj(mut obj: *mut zend_object) -> *mut php_shmop {
+fn shmop_from_obj(mut obj: *mut zend_object) -> *mut php_shmop {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_shmop;
+        .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut php_shmop;
 }
 unsafe extern "C" fn shmop_create_object(
     mut class_type: *mut zend_class_entry,

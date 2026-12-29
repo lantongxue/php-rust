@@ -2132,11 +2132,11 @@ fn lxb_url_is_special(url: &lxb_url_t) -> bool {
         != LXB_URL_SCHEMEL_TYPE__UNKNOWN as ::core::ffi::c_int as ::core::ffi::c_uint;
 }
 #[inline]
-unsafe fn lxb_url_scheme_by_type(
+fn lxb_url_scheme_by_type(
     mut type_0: lxb_url_scheme_type_t,
 ) -> *const lxb_url_scheme_data_t {
     return (&raw const lxb_url_scheme_res.0 as *const lxb_url_scheme_data_t)
-        .offset(type_0 as isize) as *const lxb_url_scheme_data_t;
+        .wrapping_offset(type_0 as isize) as *const lxb_url_scheme_data_t;
 }
 #[inline]
 fn lxb_url_scheme_is_special(

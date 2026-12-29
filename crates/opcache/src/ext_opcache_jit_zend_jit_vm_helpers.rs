@@ -192,8 +192,8 @@ pub(crate) unsafe fn ex_var(execute_data: *mut zend_execute_data, n: u32) -> *mu
 /// (sizeof(zend_execute_data) 80 / sizeof(zval) 16).
 /// n is int upstream; copy_extra_args passes
 /// first_extra_arg - 1, which is -1 when num_args is 0.
-unsafe fn ex_var_num(execute_data: *mut zend_execute_data, n: i32) -> *mut zval {
-    (execute_data as *mut zval).offset(5 + n as isize)
+fn ex_var_num(execute_data: *mut zend_execute_data, n: i32) -> *mut zval {
+    (execute_data as *mut zval).wrapping_offset(5 + n as isize)
 }
 
 /// RT_CONSTANT(opline, node) (zend_compile.h:820,
@@ -356,8 +356,8 @@ unsafe fn zend_vm_stack_free_call_frame(call: *mut zend_execute_data) {
 
 /// ZEND_CLOSURE_OBJECT(func) (zend_closures.h:28-29):
 /// (zend_object*)((char*)func - sizeof(zend_object)).
-unsafe fn closure_object(func: *mut c_void) -> *mut c_void {
-    (func as *mut u8).sub(SIZEOF_ZEND_OBJECT) as *mut c_void
+fn closure_object(func: *mut c_void) -> *mut c_void {
+    (func as *mut u8).wrapping_sub(SIZEOF_ZEND_OBJECT) as *mut c_void
 }
 
 // ============================================================
@@ -1097,20 +1097,20 @@ pub const FUNC_PROP_INFO_OFFSET: usize = 80;
 // the zend_jit_trace_rec view is 32 bytes, the real record
 // is 16. idx is c_int; the offset is computed in isize so
 // a negative idx addresses before the buffer as in C.
-unsafe fn vmh_trace_rec_at(
+fn vmh_trace_rec_at(
     trace_buffer: *mut zend_jit_trace_rec,
     idx: c_int,
 ) -> *mut u8 {
-    (trace_buffer as *mut u8).offset(idx as isize * TRACE_REC_SIZE as isize)
+    (trace_buffer as *mut u8).wrapping_offset(idx as isize * TRACE_REC_SIZE as isize)
 }
 
 // &trace_buffer[idx].ptr (the ptr/func/op_array/opline
 // union member at TRACE_REC_FUNC_OFFSET).
-unsafe fn vmh_trace_rec_ptr_slot(
+fn vmh_trace_rec_ptr_slot(
     trace_buffer: *mut zend_jit_trace_rec,
     idx: c_int,
 ) -> *mut *const c_void {
-    vmh_trace_rec_at(trace_buffer, idx).add(TRACE_REC_FUNC_OFFSET)
+    vmh_trace_rec_at(trace_buffer, idx).wrapping_add(TRACE_REC_FUNC_OFFSET)
         as *mut *const c_void
 }
 
@@ -1576,19 +1576,19 @@ unsafe fn vmh_ex_return_value(
         .add(EX_RETURN_VALUE_OFFSET) as *const *mut zval)
 }
 // &EX(This)
-unsafe fn vmh_ex_this(
+fn vmh_ex_this(
     execute_data: *mut zend_execute_data,
 ) -> *mut zval {
-    (execute_data as *mut u8).add(EX_THIS_OFFSET)
+    (execute_data as *mut u8).wrapping_add(EX_THIS_OFFSET)
         as *mut zval
 }
 // EX_VAR(var): var is a byte offset into the
 // frame (ZEND_CALL_VAR).
-unsafe fn vmh_ex_var(
+fn vmh_ex_var(
     execute_data: *mut zend_execute_data,
     var: u32,
 ) -> *mut zval {
-    (execute_data as *mut u8).add(var as usize)
+    (execute_data as *mut u8).wrapping_add(var as usize)
         as *mut zval
 }
 // EX(run_time_cache)

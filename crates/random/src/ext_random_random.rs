@@ -2398,10 +2398,10 @@ pub const PHP_RANDOM_RANGE_ATTEMPTS: ::core::ffi::c_int = 50 as ::core::ffi::c_i
 use php_zend_helpers::php_random_engine_from_obj;
 
 #[inline]
-unsafe extern "C" fn php_random_randomizer_from_obj(
+extern "C" fn php_random_randomizer_from_obj(
     mut object: *mut zend_object,
 ) -> *mut php_random_randomizer {
-    return (object as *mut ::core::ffi::c_char).offset(-(24 as ::core::ffi::c_ulong as isize))
+    return (object as *mut ::core::ffi::c_char).wrapping_offset(-(24 as ::core::ffi::c_ulong as isize))
         as *mut php_random_randomizer;
 }
 static arginfo_lcg_value: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 1]> = php_zend_helpers::SyncStatic([_zend_internal_arg_info {

@@ -6022,22 +6022,22 @@ pub const SQLITE_TEXT: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const SQLITE3_TEXT: ::core::ffi::c_int = 3;
 pub const SQLITE_UTF8: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_sqlite3_db_from_obj(
+fn php_sqlite3_db_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_sqlite3_db_object {
-    return (obj as *mut ::core::ffi::c_char).offset(-(136 as ::core::ffi::c_ulong as isize))
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(136 as ::core::ffi::c_ulong as isize))
         as *mut php_sqlite3_db_object;
 }
 #[inline]
-unsafe fn php_sqlite3_result_from_obj(
+fn php_sqlite3_result_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_sqlite3_result {
-    return (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut php_sqlite3_result;
 }
 #[inline]
-unsafe fn php_sqlite3_stmt_from_obj(mut obj: *mut zend_object) -> *mut php_sqlite3_stmt {
-    return (obj as *mut ::core::ffi::c_char).offset(-(32 as ::core::ffi::c_ulong as isize))
+fn php_sqlite3_stmt_from_obj(mut obj: *mut zend_object) -> *mut php_sqlite3_stmt {
+    return (obj as *mut ::core::ffi::c_char).wrapping_offset(-(32 as ::core::ffi::c_ulong as isize))
         as *mut php_sqlite3_stmt;
 }
 static arginfo_class_SQLite3___construct: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([

@@ -1535,11 +1535,11 @@ static mut ldap_result_entry_object_handlers: zend_object_handlers = _zend_objec
     get_properties_for: None,
 };
 #[inline]
-unsafe fn ldap_link_from_obj(
+fn ldap_link_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut ldap_linkdata {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut ldap_linkdata;
+        .wrapping_offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut ldap_linkdata;
 }
 unsafe extern "C" fn ldap_link_create_object(
     mut class_type: *mut zend_class_entry,
@@ -1578,11 +1578,11 @@ unsafe extern "C" fn ldap_link_free_obj(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*ld).std);
 }
 #[inline]
-unsafe fn ldap_result_from_obj(
+fn ldap_result_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut ldap_resultdata {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut ldap_resultdata;
+        .wrapping_offset(-(8 as ::core::ffi::c_ulong as isize)) as *mut ldap_resultdata;
 }
 unsafe extern "C" fn ldap_result_create_object(
     mut class_type: *mut zend_class_entry,
@@ -1617,11 +1617,11 @@ unsafe extern "C" fn ldap_result_free_obj(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*result).std);
 }
 #[inline]
-unsafe fn ldap_result_entry_from_obj(
+fn ldap_result_entry_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut ldap_result_entry {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut ldap_result_entry;
+        .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut ldap_result_entry;
 }
 unsafe extern "C" fn ldap_result_entry_create_object(
     mut class_type: *mut zend_class_entry,

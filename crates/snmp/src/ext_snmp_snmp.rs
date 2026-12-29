@@ -7252,11 +7252,11 @@ pub const USM_PRIV_PROTO_DES_LEN: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const USM_PRIV_PROTO_AES_LEN: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const PHP_SNMP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
-unsafe fn php_snmp_fetch_object(
+fn php_snmp_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_snmp_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(296 as ::core::ffi::c_ulong as isize)) as *mut php_snmp_object;
+        .wrapping_offset(-(296 as ::core::ffi::c_ulong as isize)) as *mut php_snmp_object;
 }
 pub const SNMP_VALUE_LIBRARY: ::core::ffi::c_int = (0 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;

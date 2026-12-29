@@ -1840,11 +1840,11 @@ unsafe extern "C" fn dba_connection_cast_object(
     return zend_std_cast_object_tostring(obj, result as *mut zval, type_0);
 }
 #[inline]
-unsafe fn dba_connection_from_obj(
+fn dba_connection_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut dba_connection {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut dba_connection;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut dba_connection;
 }
 unsafe extern "C" fn dba_connection_free_obj(mut obj: *mut zend_object) {
     let mut connection: *mut dba_connection = dba_connection_from_obj(obj);

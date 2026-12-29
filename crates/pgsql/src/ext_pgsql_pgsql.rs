@@ -1908,11 +1908,11 @@ static mut pgsql_link_object_handlers: zend_object_handlers = _zend_object_handl
     get_properties_for: None,
 };
 #[inline]
-unsafe fn pgsql_link_from_obj(
+fn pgsql_link_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut pgsql_link_handle {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut pgsql_link_handle;
+        .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut pgsql_link_handle;
 }
 unsafe extern "C" fn pgsql_link_create_object(
     mut class_type: *mut zend_class_entry,
@@ -2042,11 +2042,11 @@ unsafe extern "C" fn pgsql_link_free_obj(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*link).std);
 }
 #[inline]
-unsafe fn pgsql_result_from_obj(
+fn pgsql_result_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut pgsql_result_handle {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut pgsql_result_handle;
+        .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut pgsql_result_handle;
 }
 unsafe extern "C" fn pgsql_result_create_object(
     mut class_type: *mut zend_class_entry,
@@ -2081,9 +2081,9 @@ unsafe extern "C" fn pgsql_result_free_obj(mut obj: *mut zend_object) {
     zend_object_std_dtor(&raw mut (*pg_result).std);
 }
 #[inline]
-unsafe fn pgsql_lob_from_obj(mut obj: *mut zend_object) -> *mut pgLofp {
+fn pgsql_lob_from_obj(mut obj: *mut zend_object) -> *mut pgLofp {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut pgLofp;
+        .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut pgLofp;
 }
 unsafe extern "C" fn pgsql_lob_create_object(
     mut class_type: *mut zend_class_entry,

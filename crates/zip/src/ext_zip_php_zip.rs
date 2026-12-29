@@ -7738,11 +7738,11 @@ pub const ZIP_FL_OPEN_FILE_NOW: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint)
     << 30 as ::core::ffi::c_int;
 pub const PHP_ZIP_VERSION: [::core::ffi::c_char; 7] = { const __S: &[u8; 7] = b"1.22.8\0"; let mut __a = [0 as ::core::ffi::c_char; 7]; let mut __i = 0usize; while __i < 7 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline]
-unsafe fn php_zip_fetch_object(
+fn php_zip_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut ze_zip_object {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut ze_zip_object;
+        .wrapping_offset(-(48 as ::core::ffi::c_ulong as isize)) as *mut ze_zip_object;
 }
 #[inline(always)]
 unsafe extern "C" fn php_zip_object_za(mut obj: *const ze_zip_object) -> *mut zip {

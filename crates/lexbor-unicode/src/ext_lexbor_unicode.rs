@@ -1288,7 +1288,7 @@ unsafe fn lxb_unicode_entry_decomposition_hangul(
     }
     return p;
 }
-unsafe fn lxb_unicode_entry_compose_hangul(
+fn lxb_unicode_entry_compose_hangul(
     mut first: lxb_codepoint_t,
     mut second: lxb_codepoint_t,
 ) -> lxb_codepoint_t {

@@ -7495,7 +7495,7 @@ pub unsafe extern "C" fn zif_mb_strcut(
     );
     _efree((*ret).val as *mut ::core::ffi::c_void);
 }
-unsafe fn character_width(mut c: uint32_t) -> size_t {
+fn character_width(mut c: uint32_t) -> size_t {
     if c < FIRST_DOUBLEWIDTH_CODEPOINT as uint32_t {
         return 1 as size_t;
     }

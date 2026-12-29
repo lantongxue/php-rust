@@ -1286,11 +1286,11 @@ pub const PHP_OUTPUT_HANDLER_STDFLAGS: ::core::ffi::c_int = 0x70 as ::core::ffi:
 pub const PHP_OUTPUT_WRITTEN: ::core::ffi::c_int = 0x4 as ::core::ffi::c_int;
 pub const PHP_OUTPUT_SENT: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
 #[inline]
-unsafe fn php_tidy_fetch_object(
+fn php_tidy_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut PHPTidyObj {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut PHPTidyObj;
+        .wrapping_offset(-(32 as ::core::ffi::c_ulong as isize)) as *mut PHPTidyObj;
 }
 #[no_mangle]
 pub static mut tidy_globals: zend_tidy_globals = _zend_tidy_globals {

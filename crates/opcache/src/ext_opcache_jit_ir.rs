@@ -1224,8 +1224,8 @@ fn ir_hashtab_hash_size(mut size: u32) -> u32 {
 }
 
 /// ((uint32_t*)data)[(int32_t)key] slot access.
-unsafe fn hashtab_slot(data: *mut c_char, key: u32) -> *mut u32 {
-    (data as *mut u32).offset(key as i32 as isize)
+fn hashtab_slot(data: *mut c_char, key: u32) -> *mut u32 {
+    (data as *mut u32).wrapping_offset(key as i32 as isize)
 }
 
 unsafe fn ir_hashtab_resize(tab: *mut ir_hashtab) {

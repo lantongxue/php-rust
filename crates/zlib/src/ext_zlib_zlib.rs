@@ -4201,11 +4201,11 @@ static mut inflate_context_object_handlers: zend_object_handlers = _zend_object_
     get_properties_for: None,
 };
 #[inline]
-unsafe fn inflate_context_from_obj(
+fn inflate_context_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut RustInflateContext {
     return (obj as *mut ::core::ffi::c_char)
-        .sub(::core::mem::offset_of!(RustInflateContext, std)) as *mut RustInflateContext;
+        .wrapping_sub(::core::mem::offset_of!(RustInflateContext, std)) as *mut RustInflateContext;
 }
 unsafe extern "C" fn inflate_context_create_object(
     mut class_type: *mut zend_class_entry,
@@ -4274,11 +4274,11 @@ static mut deflate_context_object_handlers: zend_object_handlers = _zend_object_
     get_properties_for: None,
 };
 #[inline]
-unsafe fn deflate_context_from_obj(
+fn deflate_context_from_obj(
     mut obj: *mut zend_object,
 ) -> *mut php_zlib_context {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(176 as ::core::ffi::c_ulong as isize)) as *mut php_zlib_context;
+        .wrapping_offset(-(176 as ::core::ffi::c_ulong as isize)) as *mut php_zlib_context;
 }
 unsafe extern "C" fn deflate_context_create_object(
     mut class_type: *mut zend_class_entry,

@@ -432,7 +432,7 @@ unsafe extern "C" fn mb_convert_buf_result(
     return ret;
 }
 
-unsafe fn prop_lookup(
+fn prop_lookup(
     mut code: ::core::ffi::c_ulong,
     mut n: ::core::ffi::c_ulong,
 ) -> bool {

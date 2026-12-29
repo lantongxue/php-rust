@@ -454,9 +454,9 @@ static mut sysvshm_object_handlers: zend_object_handlers = _zend_object_handlers
     get_properties_for: None,
 };
 #[inline]
-unsafe fn sysvshm_from_obj(mut obj: *mut zend_object) -> *mut sysvshm_shm {
+fn sysvshm_from_obj(mut obj: *mut zend_object) -> *mut sysvshm_shm {
     return (obj as *mut ::core::ffi::c_char)
-        .offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut sysvshm_shm;
+        .wrapping_offset(-(24 as ::core::ffi::c_ulong as isize)) as *mut sysvshm_shm;
 }
 unsafe extern "C" fn sysvshm_create_object(
     mut class_type: *mut zend_class_entry,

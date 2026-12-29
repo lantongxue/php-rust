@@ -315,8 +315,8 @@ unsafe fn helpa_z_strval_p(zv: *const zval) -> *const c_char {
 }
 
 /// ZSTR_VAL(str) for a bare zend_string*.
-unsafe fn helpa_zstr_val(str_: *const zend_string) -> *const c_char {
-    (str_ as *const u8).add(24) as *const c_char
+fn helpa_zstr_val(str_: *const zend_string) -> *const c_char {
+    (str_ as *const u8).wrapping_add(24) as *const c_char
 }
 
 /// ZVAL_UNDEF(z): Z_TYPE_INFO_P(z) = IS_UNDEF
@@ -3866,8 +3866,8 @@ pub(crate) unsafe fn help603a_zstr_len(s: *const zend_string) -> usize {
 pub(crate) unsafe fn help603a_zstr_val(s: *const zend_string) -> *const c_char {
     (s as *const u8).add(ZEND_STRING_VAL_OFFSET) as *const c_char
 }
-unsafe fn help603a_zstr_val_mut(s: *mut zend_string) -> *mut c_char {
-    (s as *mut u8).add(ZEND_STRING_VAL_OFFSET) as *mut c_char
+fn help603a_zstr_val_mut(s: *mut zend_string) -> *mut c_char {
+    (s as *mut u8).wrapping_add(ZEND_STRING_VAL_OFFSET) as *mut c_char
 }
 unsafe fn help603a_zstr_h(s: *const zend_string) -> zend_ulong {
     *((s as *const u8).add(8) as *const zend_ulong)
@@ -5657,14 +5657,14 @@ unsafe fn help603b_z_refval_p(zv: *const zval) -> *mut zval {
 }
 
 /// &ref->val for a bare zend_reference*.
-unsafe fn help603b_ref_val(ref_: *mut zend_reference) -> *mut zval {
-    (ref_ as *mut u8).add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval
+fn help603b_ref_val(ref_: *mut zend_reference) -> *mut zval {
+    (ref_ as *mut u8).wrapping_add(ZEND_REFERENCE_VAL_OFFSET) as *mut zval
 }
 
 /// &ref->sources (zend_reference.sources@24), the
 /// zend_property_info_source_list word.
-unsafe fn help603b_ref_sources(ref_: *mut zend_reference) -> *mut usize {
-    (ref_ as *mut u8).add(HELP603B_REF_SOURCES_OFFSET) as *mut usize
+fn help603b_ref_sources(ref_: *mut zend_reference) -> *mut usize {
+    (ref_ as *mut u8).wrapping_add(HELP603B_REF_SOURCES_OFFSET) as *mut usize
 }
 
 /// Z_STR_P(zv) (zend_types.h:1040).
@@ -5673,8 +5673,8 @@ unsafe fn help603b_z_str_p(mut zv: *const zval) -> *mut zend_string {
 }
 
 /// ZSTR_VAL(str) (zend_string.val@24).
-unsafe fn help603b_zstr_val(str_: *const zend_string) -> *const c_char {
-    (str_ as *const u8).add(ZEND_STRING_VAL_OFFSET) as *const c_char
+fn help603b_zstr_val(str_: *const zend_string) -> *const c_char {
+    (str_ as *const u8).wrapping_add(ZEND_STRING_VAL_OFFSET) as *const c_char
 }
 
 /// prop->name (zend_property_info.name@8).

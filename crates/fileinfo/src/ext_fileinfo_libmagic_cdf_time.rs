@@ -51,7 +51,7 @@ extern "C" fn cdf_getdays(mut year: ::core::ffi::c_int) -> ::core::ffi::c_int {
     }
     return days;
 }
-unsafe fn cdf_getday(
+fn cdf_getday(
     mut year: ::core::ffi::c_int,
     mut days: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -75,7 +75,7 @@ unsafe fn cdf_getday(
     }
     return days;
 }
-unsafe fn cdf_getmonth(
+fn cdf_getmonth(
     mut year: ::core::ffi::c_int,
     mut days: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
