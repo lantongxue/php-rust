@@ -710,7 +710,7 @@ pub unsafe extern "C" fn phpdbg_do_list_class(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_list_file(
+pub unsafe fn phpdbg_list_file(
     mut filename: *mut zend_string,
     mut count: uint32_t,
     mut offset: ::core::ffi::c_int,
@@ -792,7 +792,7 @@ pub unsafe extern "C" fn phpdbg_list_file(
         }
     }
 }
-pub unsafe extern "C" fn phpdbg_list_function(mut fbc: *const zend_function) {
+pub unsafe fn phpdbg_list_function(mut fbc: *const zend_function) {
     let mut ops: *const zend_op_array = ::core::ptr::null::<zend_op_array>();
     if (*fbc).type_0 as ::core::ffi::c_int != ZEND_USER_FUNCTION {
         phpdbg_print(
@@ -1626,7 +1626,7 @@ pub unsafe extern "C" fn phpdbg_compile_string(
     }
     return op_array;
 }
-pub unsafe extern "C" fn phpdbg_init_list() {
+pub unsafe fn phpdbg_init_list() {
     phpdbg_globals.compile_file = zend_compile_file
        ;
     phpdbg_globals.compile_string = zend_compile_string;
@@ -1641,7 +1641,7 @@ pub unsafe extern "C" fn phpdbg_init_list() {
     )
        ;
 }
-pub unsafe extern "C" fn phpdbg_list_update() {
+pub unsafe fn phpdbg_list_update() {
     phpdbg_globals.init_compile_file = zend_compile_file
        ;
     zend_compile_file = Some(

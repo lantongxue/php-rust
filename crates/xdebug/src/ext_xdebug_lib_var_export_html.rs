@@ -608,7 +608,7 @@ unsafe fn handle_closure(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_var_export_html(
+pub unsafe fn xdebug_var_export_html(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut level: ::core::ffi::c_int,
@@ -1085,7 +1085,7 @@ pub unsafe extern "C" fn xdebug_var_export_html(
         xdebug_str_addc(str, '\n' as i32 as ::core::ffi::c_char);
     }
 }
-pub unsafe extern "C" fn xdebug_get_zval_value_html(
+pub unsafe fn xdebug_get_zval_value_html(
     mut name: *mut ::core::ffi::c_char,
     mut val: *mut zval,
     mut debug_zval: ::core::ffi::c_int,
@@ -1308,7 +1308,7 @@ unsafe fn xdebug_var_synopsis_html(
         }
     };
 }
-pub unsafe extern "C" fn xdebug_get_zval_synopsis_html(
+pub unsafe fn xdebug_get_zval_synopsis_html(
     mut name: *const ::core::ffi::c_char,
     mut val: *mut zval,
     mut debug_zval: ::core::ffi::c_int,

@@ -875,7 +875,7 @@ unsafe fn select_formats(
         return &raw mut text_formats as *mut *const ::core::ffi::c_char
     };
 }
-pub unsafe extern "C" fn xdebug_log_stack(
+pub unsafe fn xdebug_log_stack(
     mut error_type_str: *const ::core::ffi::c_char,
     mut buffer: *mut ::core::ffi::c_char,
     mut error_filename: *const ::core::ffi::c_char,
@@ -1026,7 +1026,7 @@ pub unsafe extern "C" fn xdebug_log_stack(
         fse = fse.offset(1);
     }
 }
-pub unsafe extern "C" fn xdebug_append_error_head(
+pub unsafe fn xdebug_append_error_head(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
     mut error_type_str: *const ::core::ffi::c_char,
@@ -1071,7 +1071,7 @@ pub unsafe extern "C" fn xdebug_append_error_head(
         }
     };
 }
-pub unsafe extern "C" fn xdebug_append_error_description(
+pub unsafe fn xdebug_append_error_description(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
     mut error_type_str: *const ::core::ffi::c_char,
@@ -1862,7 +1862,7 @@ unsafe extern "C" fn xdebug_dump_used_var_with_contents(
     }
     zval_ptr_dtor_nogc(&raw mut zvar);
 }
-pub unsafe extern "C" fn xdebug_append_printable_stack_from_zval(
+pub unsafe fn xdebug_append_printable_stack_from_zval(
     mut str: *mut xdebug_str,
     mut indent: bool,
     mut trace: *mut zval,
@@ -2217,7 +2217,7 @@ unsafe fn xdebug_append_nested_section_footer(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_append_printable_stack(
+pub unsafe fn xdebug_append_printable_stack(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
 ) {
@@ -2590,7 +2590,7 @@ pub unsafe extern "C" fn xdebug_append_printable_stack(
         }
     }
 }
-pub unsafe extern "C" fn xdebug_append_error_footer(
+pub unsafe fn xdebug_append_error_footer(
     mut str: *mut xdebug_str,
     mut html: ::core::ffi::c_int,
 ) {
@@ -2602,7 +2602,7 @@ pub unsafe extern "C" fn xdebug_append_error_footer(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_get_printable_stack(
+pub unsafe fn xdebug_get_printable_stack(
     mut html: ::core::ffi::c_int,
     mut error_type: ::core::ffi::c_int,
     mut buffer: *const ::core::ffi::c_char,
@@ -2672,7 +2672,7 @@ unsafe fn php_output_error(mut error: *const ::core::ffi::c_char) {
     }
     php_printf(b"%s\0" as *const u8 as *const ::core::ffi::c_char, error);
 }
-pub unsafe extern "C" fn xdebug_strip_php_stack_trace(
+pub unsafe fn xdebug_strip_php_stack_trace(
     mut buffer: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut tmp_buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2808,7 +2808,7 @@ unsafe fn clear_last_error() {
         core_globals.last_error_file = ::core::ptr::null_mut::<zend_string>();
     }
 }
-pub unsafe extern "C" fn xdebug_develop_error_cb(
+pub unsafe fn xdebug_develop_error_cb(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     error_lineno: ::core::ffi::c_uint,
@@ -3053,7 +3053,7 @@ pub unsafe extern "C" fn xdebug_develop_error_cb(
         _ => {}
     };
 }
-pub unsafe extern "C" fn xdebug_develop_throw_exception_hook(
+pub unsafe fn xdebug_develop_throw_exception_hook(
     mut exception: *mut zend_object,
     mut file: *mut zval,
     mut line: *mut zval,

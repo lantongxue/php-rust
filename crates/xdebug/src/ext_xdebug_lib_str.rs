@@ -86,14 +86,14 @@ unsafe fn xdebug_str_internal_addl(
         free(str as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn xdebug_str_add(
+pub unsafe fn xdebug_str_add(
     mut xs: *mut xdebug_str,
     mut str: *const ::core::ffi::c_char,
     mut f: ::core::ffi::c_int,
 ) {
     xdebug_str_internal_addl(xs, str, strlen(str) as ::core::ffi::c_int, f);
 }
-pub unsafe extern "C" fn xdebug_str_addl(
+pub unsafe fn xdebug_str_addl(
     mut xs: *mut xdebug_str,
     mut str: *const ::core::ffi::c_char,
     mut le: ::core::ffi::c_int,
@@ -101,7 +101,7 @@ pub unsafe extern "C" fn xdebug_str_addl(
 ) {
     xdebug_str_internal_addl(xs, str, le, f);
 }
-pub unsafe extern "C" fn xdebug_str_add_str(
+pub unsafe fn xdebug_str_add_str(
     mut xs: *mut xdebug_str,
     mut str: *const xdebug_str,
 ) {
@@ -112,7 +112,7 @@ pub unsafe extern "C" fn xdebug_str_add_str(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_str_add_zstr(
+pub unsafe fn xdebug_str_add_zstr(
     mut xs: *mut xdebug_str,
     mut str: *const zend_string,
 ) {
@@ -123,7 +123,7 @@ pub unsafe extern "C" fn xdebug_str_add_zstr(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_str_addc(
+pub unsafe fn xdebug_str_addc(
     mut xs: *mut xdebug_str,
     mut letter: ::core::ffi::c_char,
 ) {
@@ -133,7 +133,7 @@ pub unsafe extern "C" fn xdebug_str_addc(
         as ::core::ffi::c_char;
     (*xs).l = (*xs).l.wrapping_add(1 as size_t);
 }
-pub unsafe extern "C" fn xdebug_str_add_uint64(
+pub unsafe fn xdebug_str_add_uint64(
     mut xs: *mut xdebug_str,
     mut num: uint64_t,
 ) {
@@ -169,7 +169,7 @@ pub unsafe extern "C" fn xdebug_str_add_uint64(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_str_add_va_fmt(
+pub unsafe fn xdebug_str_add_va_fmt(
     mut xs: *mut xdebug_str,
     mut fmt: *const ::core::ffi::c_char,
     mut argv: ::core::ffi::VaList,
@@ -241,7 +241,7 @@ pub unsafe extern "C" fn xdebug_sprintf(
     xdebug_str_add_va_fmt(&raw mut tmp_str, fmt, args_0.as_va_list());
     return tmp_str.d;
 }
-pub unsafe extern "C" fn xdebug_str_chop(mut xs: *mut xdebug_str, mut c: size_t) {
+pub unsafe fn xdebug_str_chop(mut xs: *mut xdebug_str, mut c: size_t) {
     if !(c > (*xs).l) {
         (*xs).l = (*xs).l.wrapping_sub(c);
         *(*xs).d.offset((*xs).l as isize) = '\0' as i32 as ::core::ffi::c_char;
@@ -258,7 +258,7 @@ pub unsafe extern "C" fn xdebug_str_new() -> *mut xdebug_str {
     (*tmp).is_static = false_0 != 0;
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_str_create(
+pub unsafe fn xdebug_str_create(
     mut c: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut xdebug_str {
@@ -275,12 +275,12 @@ pub unsafe extern "C" fn xdebug_str_create(
     *(*tmp).d.offset((*tmp).l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_str_create_from_char(
+pub unsafe fn xdebug_str_create_from_char(
     mut c: *mut ::core::ffi::c_char,
 ) -> *mut xdebug_str {
     return xdebug_str_create(c, strlen(c));
 }
-pub unsafe extern "C" fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {
+pub unsafe fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xdebug_str {
     let mut tmp: *mut xdebug_str = ::core::ptr::null_mut::<xdebug_str>();
     tmp = xdebug_str_new();
     (*tmp).a = (*orig).l;
@@ -295,7 +295,7 @@ pub unsafe extern "C" fn xdebug_str_clone(mut orig: *mut xdebug_str) -> *mut xde
     *(*tmp).d.offset((*orig).l as isize) = '\0' as i32 as ::core::ffi::c_char;
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdebug_str {
+pub unsafe fn xdebug_str_copy(mut orig: *mut xdebug_str) -> *mut xdebug_str {
     (*orig).rc = (*orig).rc.wrapping_add(1);
     return orig;
 }
@@ -304,7 +304,7 @@ unsafe fn xdebug_str_free_storage(mut s: *mut xdebug_str) {
         free((*s).d as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn xdebug_str_destroy(mut s: *mut xdebug_str) {
+pub unsafe fn xdebug_str_destroy(mut s: *mut xdebug_str) {
     '_c2rust_label: {
         if (*s).is_static {} else {
             __assert_fail(
@@ -340,7 +340,7 @@ pub unsafe extern "C" fn xdebug_str_free(mut s: *mut xdebug_str) {
     xdebug_str_free_storage(s);
     free(s as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_str_is_equal(
+pub unsafe fn xdebug_str_is_equal(
     mut s1: *mut xdebug_str,
     mut s2: *mut xdebug_str,
 ) -> bool {

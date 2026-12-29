@@ -334,7 +334,7 @@ pub const ZEND_USER_OPCODE_CONTINUE: ::core::ffi::c_int = 0 as ::core::ffi::c_in
 pub const XDEBUG_LAST_EXCEPTION_TRACE_SLOTS: ::core::ffi::c_int = 8
     as ::core::ffi::c_int;
 pub static mut orig_var_dump_func: zif_handler = None;
-unsafe extern "C" fn xdebug_develop_overloaded_functions_setup() {
+unsafe fn xdebug_develop_overloaded_functions_setup() {
     let mut orig: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     orig = zend_hash_str_find_ptr(
         compiler_globals.function_table,
@@ -348,7 +348,7 @@ unsafe extern "C" fn xdebug_develop_overloaded_functions_setup() {
            ,
     );
 }
-pub unsafe extern "C" fn xdebug_init_develop_globals(
+pub unsafe fn xdebug_init_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
     (*xg).do_monitor_functions = false;
@@ -410,7 +410,7 @@ pub unsafe extern "C" fn xdebug_init_develop_globals(
         ),
     );
 }
-pub unsafe extern "C" fn xdebug_deinit_develop_globals(
+pub unsafe fn xdebug_deinit_develop_globals(
     mut xg: *mut xdebug_develop_globals_t,
 ) {
     xdebug_llist_empty(&raw mut (*xg).server, NULL_0);
@@ -422,7 +422,7 @@ pub unsafe extern "C" fn xdebug_deinit_develop_globals(
     xdebug_llist_empty(&raw mut (*xg).request, NULL_0);
     xdebug_llist_empty(&raw mut (*xg).session, NULL_0);
 }
-pub unsafe extern "C" fn xdebug_develop_minit(
+pub unsafe fn xdebug_develop_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
@@ -450,8 +450,8 @@ pub unsafe extern "C" fn xdebug_develop_minit(
     );
     xdebug_develop_overloaded_functions_setup();
 }
-pub extern "C" fn xdebug_develop_mshutdown() {}
-pub unsafe extern "C" fn xdebug_develop_rinit() {
+pub fn xdebug_develop_mshutdown() {}
+pub unsafe fn xdebug_develop_rinit() {
     let mut i: ::core::ffi::c_int = 0;
     xdebug_globals.globals.develop.collected_errors = xdebug_llist_alloc(
         Some(
@@ -486,7 +486,7 @@ pub unsafe extern "C" fn xdebug_develop_rinit() {
         i += 1;
     }
 }
-pub unsafe extern "C" fn xdebug_develop_rshutdown() {
+pub unsafe fn xdebug_develop_rshutdown() {
     let mut i: ::core::ffi::c_int = 0;
     xdebug_globals.globals.develop.last_exception_trace.next_slot = 0
         as ::core::ffi::c_int;
@@ -511,7 +511,7 @@ pub unsafe extern "C" fn xdebug_develop_rshutdown() {
         i += 1;
     }
 }
-pub unsafe extern "C" fn xdebug_develop_post_deactivate() {
+pub unsafe fn xdebug_develop_post_deactivate() {
     xdebug_llist_destroy(xdebug_globals.globals.develop.collected_errors, NULL_0);
     xdebug_globals.globals.develop.collected_errors = ::core::ptr::null_mut::<
         xdebug_llist,

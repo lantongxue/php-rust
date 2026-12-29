@@ -360,7 +360,7 @@ pub const PHPDBG_HAS_PAGINATION: ::core::ffi::c_ulonglong = (1
     as ::core::ffi::c_ulonglong) << 33 as ::core::ffi::c_int;
 pub const PHPDBG_STDIN: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const PHPDBG_STDOUT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe extern "C" fn phpdbg_consume_stdin_line(
+pub unsafe fn phpdbg_consume_stdin_line(
     mut buf: *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut bytes: ::core::ffi::c_int = phpdbg_globals.input_buflen;
@@ -437,7 +437,7 @@ pub unsafe extern "C" fn phpdbg_consume_stdin_line(
     }
     return bytes;
 }
-pub unsafe extern "C" fn phpdbg_mixed_read(
+pub unsafe fn phpdbg_mixed_read(
     mut fd: ::core::ffi::c_int,
     mut ptr: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
@@ -534,7 +534,7 @@ unsafe fn phpdbg_output_pager(
     }
     return bytes;
 }
-pub unsafe extern "C" fn phpdbg_mixed_write(
+pub unsafe fn phpdbg_mixed_write(
     mut fd: ::core::ffi::c_int,
     mut ptr: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,

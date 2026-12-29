@@ -540,7 +540,7 @@ unsafe fn dump_mapping_rules(mut map_info: *mut xdebug_path_maps) {
         ),
     );
 }
-pub unsafe extern "C" fn xdebug_path_maps_scan(
+pub unsafe fn xdebug_path_maps_scan(
     mut script_source: *const ::core::ffi::c_char,
 ) {
     let mut parts: *mut xdebug_arg = ::core::ptr::null_mut::<xdebug_arg>();
@@ -625,7 +625,7 @@ pub unsafe extern "C" fn xdebug_path_maps_scan(
     );
     dump_mapping_rules(xdebug_globals.globals.library.path_mapping_information);
 }
-pub unsafe extern "C" fn xdebug_path_maps_local_to_remote(
+pub unsafe fn xdebug_path_maps_local_to_remote(
     mut local_path: *const ::core::ffi::c_char,
     mut local_line: size_t,
     mut remote_path: *mut *mut xdebug_str,
@@ -639,7 +639,7 @@ pub unsafe extern "C" fn xdebug_path_maps_local_to_remote(
         remote_line,
     );
 }
-pub unsafe extern "C" fn xdebug_path_maps_remote_to_local(
+pub unsafe fn xdebug_path_maps_remote_to_local(
     mut remote_path: *const ::core::ffi::c_char,
     mut remote_line: size_t,
     mut local_path: *mut *mut xdebug_str,

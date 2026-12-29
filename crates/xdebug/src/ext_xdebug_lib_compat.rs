@@ -296,7 +296,7 @@ use php_zend_helpers::zend_string_truncate;
 
 use php_zend_helpers::zend_string_release;
 
-pub unsafe extern "C" fn xdebug_str_to_str(
+pub unsafe fn xdebug_str_to_str(
     mut haystack: *mut ::core::ffi::c_char,
     mut length: size_t,
     mut needle: *const ::core::ffi::c_char,
@@ -817,7 +817,7 @@ unsafe fn xdebug_base64_decode_impl(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn xdebug_base64_encode(
+pub unsafe fn xdebug_base64_encode(
     mut data: *mut ::core::ffi::c_uchar,
     mut data_len: size_t,
     mut new_len: *mut size_t,
@@ -841,7 +841,7 @@ pub unsafe extern "C" fn xdebug_base64_encode(
     *new_len = end.offset_from(retval) as ::core::ffi::c_long as size_t;
     return retval;
 }
-pub unsafe extern "C" fn xdebug_base64_decode(
+pub unsafe fn xdebug_base64_decode(
     mut data: *mut ::core::ffi::c_uchar,
     mut data_len: size_t,
     mut new_len: *mut size_t,
@@ -857,7 +857,7 @@ pub unsafe extern "C" fn xdebug_base64_decode(
     }
     return retval;
 }
-pub unsafe extern "C" fn xdebug_addslashes(
+pub unsafe fn xdebug_addslashes(
     mut str: *mut zend_string,
 ) -> *mut zend_string {
     let mut current_block: u64;
@@ -968,10 +968,10 @@ pub unsafe extern "C" fn xdebug_addslashes(
         }
     };
 }
-pub unsafe extern "C" fn xdebug_get_pid() -> zend_ulong {
+pub unsafe fn xdebug_get_pid() -> zend_ulong {
     return getpid() as zend_ulong;
 }
-pub unsafe extern "C" fn xdebug_setcookie(
+pub unsafe fn xdebug_setcookie(
     mut name: *const ::core::ffi::c_char,
     mut name_len: ::core::ffi::c_int,
     mut value: *mut ::core::ffi::c_char,
@@ -1041,7 +1041,7 @@ pub unsafe extern "C" fn xdebug_setcookie(
         zend_string_release(domain_s as *mut zend_string);
     } else {};
 }
-pub unsafe extern "C" fn xdebug_get_compiled_variable_name(
+pub unsafe fn xdebug_get_compiled_variable_name(
     mut op_array: *mut zend_op_array,
     mut var: uint32_t,
     mut cv_len: *mut ::core::ffi::c_int,
@@ -1051,12 +1051,12 @@ pub unsafe extern "C" fn xdebug_get_compiled_variable_name(
     *cv_len = (*cv).len as ::core::ffi::c_int;
     return &raw mut (*cv).val as *mut ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn xdebug_zend_hash_is_recursive(
+pub unsafe fn xdebug_zend_hash_is_recursive(
     mut ht: *mut HashTable,
 ) -> zend_bool {
     return php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t);
 }
-pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_begin(
+pub unsafe fn xdebug_zend_hash_apply_protection_begin(
     mut ht: *mut zend_array,
 ) -> zend_bool {
     if php_zend_type_core::flags_any_set(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {
@@ -1067,7 +1067,7 @@ pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_begin(
     }
     return true;
 }
-pub unsafe extern "C" fn xdebug_zend_hash_apply_protection_end(
+pub unsafe fn xdebug_zend_hash_apply_protection_end(
     mut ht: *mut zend_array,
 ) -> zend_bool {
     if php_zend_type_core::flags_are_clear(zval_gc_flags((*ht).gc.u.type_info), GC_PROTECTED as uint32_t) {

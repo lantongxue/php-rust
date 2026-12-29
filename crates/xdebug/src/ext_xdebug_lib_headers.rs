@@ -400,7 +400,7 @@ unsafe extern "C" fn xdebug_header_handler(
     }
     return SAPI_HEADER_ADD_0;
 }
-pub unsafe extern "C" fn xdebug_lib_zend_startup_overload_sapi_headers() {
+pub unsafe fn xdebug_lib_zend_startup_overload_sapi_headers() {
     if xdebug_orig_header_handler.is_some() {
         return;
     }
@@ -411,7 +411,7 @@ pub unsafe extern "C" fn xdebug_lib_zend_startup_overload_sapi_headers() {
     )
        ;
 }
-pub unsafe extern "C" fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
+pub unsafe fn xdebug_lib_zend_shutdown_restore_sapi_headers() {
     sapi_module.header_handler = xdebug_orig_header_handler;
     xdebug_orig_header_handler = None;
 }

@@ -511,7 +511,7 @@ unsafe extern "C" fn _zend_hash_append_ptr_ex(
 use php_zend_helpers::_zend_hash_append_ptr;
 
 pub const ADLER32_INIT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_script {
+pub unsafe fn create_persistent_script() -> *mut zend_persistent_script {
     let mut persistent_script: *mut zend_persistent_script = (if false {
         if ::core::mem::size_of::<zend_persistent_script>() as usize <= 8 as usize {
             _emalloc_8()
@@ -602,7 +602,7 @@ pub unsafe extern "C" fn create_persistent_script() -> *mut zend_persistent_scri
     );
     return persistent_script;
 }
-pub unsafe extern "C" fn free_persistent_script(
+pub unsafe fn free_persistent_script(
     mut persistent_script: *mut zend_persistent_script,
     mut destroy_elements: ::core::ffi::c_int,
 ) {
@@ -623,7 +623,7 @@ pub unsafe extern "C" fn free_persistent_script(
     zend_accel_free_delayed_early_binding_list(persistent_script);
     _efree(persistent_script as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zend_accel_move_user_functions(
+pub unsafe fn zend_accel_move_user_functions(
     mut src: *mut HashTable,
     mut count: uint32_t,
     mut script: *mut zend_script,
@@ -668,7 +668,7 @@ pub unsafe extern "C" fn zend_accel_move_user_functions(
     }
     (*src).pDestructor = orig_dtor;
 }
-pub unsafe extern "C" fn zend_accel_move_user_classes(
+pub unsafe fn zend_accel_move_user_classes(
     mut src: *mut HashTable,
     mut count: uint32_t,
     mut script: *mut zend_script,
@@ -716,7 +716,7 @@ pub unsafe extern "C" fn zend_accel_move_user_classes(
     (*src).pDestructor = orig_dtor;
 }
 #[inline(always)]
-unsafe extern "C" fn _zend_accel_function_hash_copy(
+unsafe fn _zend_accel_function_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
     mut call_observers: bool,
@@ -793,21 +793,21 @@ unsafe extern "C" fn _zend_accel_function_hash_copy(
     };
 }
 #[inline(always)]
-unsafe extern "C" fn zend_accel_function_hash_copy(
+unsafe fn zend_accel_function_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
     _zend_accel_function_hash_copy(target, source, false);
 }
 #[inline(never)]
-unsafe extern "C" fn zend_accel_function_hash_copy_notify(
+unsafe fn zend_accel_function_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
     _zend_accel_function_hash_copy(target, source, true);
 }
 #[inline(always)]
-unsafe extern "C" fn _zend_accel_class_hash_copy(
+unsafe fn _zend_accel_class_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
     mut call_observers: bool,
@@ -892,20 +892,20 @@ unsafe extern "C" fn _zend_accel_class_hash_copy(
     (*target).nInternalPointer = 0 as uint32_t;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_accel_class_hash_copy(
+unsafe fn zend_accel_class_hash_copy(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
     _zend_accel_class_hash_copy(target, source, false);
 }
 #[inline(never)]
-unsafe extern "C" fn zend_accel_class_hash_copy_notify(
+unsafe fn zend_accel_class_hash_copy_notify(
     mut target: *mut HashTable,
     mut source: *mut HashTable,
 ) {
     _zend_accel_class_hash_copy(target, source, true);
 }
-pub unsafe extern "C" fn zend_accel_build_delayed_early_binding_list(
+pub unsafe fn zend_accel_build_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
     let mut op_array: *mut zend_op_array = &raw mut (*persistent_script).script.main_op_array;
@@ -1119,7 +1119,7 @@ pub unsafe extern "C" fn zend_accel_build_delayed_early_binding_list(
         opline_0 = opline_0.offset(1);
     }
 }
-pub unsafe extern "C" fn zend_accel_finalize_delayed_early_binding_list(
+pub unsafe fn zend_accel_finalize_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
     if php_zend_type_core::value_is_zero((*persistent_script).num_early_bindings) {
@@ -1154,7 +1154,7 @@ pub unsafe extern "C" fn zend_accel_finalize_delayed_early_binding_list(
         opline = opline.offset(1);
     }
 }
-pub unsafe extern "C" fn zend_accel_free_delayed_early_binding_list(
+pub unsafe fn zend_accel_free_delayed_early_binding_list(
     mut persistent_script: *mut zend_persistent_script,
 ) {
     if php_zend_type_core::value_is_nonzero((*persistent_script).num_early_bindings) {
@@ -1172,7 +1172,7 @@ pub unsafe extern "C" fn zend_accel_free_delayed_early_binding_list(
         (*persistent_script).num_early_bindings = 0 as uint32_t;
     }
 }
-unsafe extern "C" fn zend_accel_do_delayed_early_binding(
+unsafe fn zend_accel_do_delayed_early_binding(
     mut persistent_script: *mut zend_persistent_script,
     mut op_array: *mut zend_op_array,
 ) {
@@ -1332,7 +1332,7 @@ unsafe extern "C" fn zend_accel_do_delayed_early_binding(
     compiler_globals.compiled_filename = orig_compiled_filename;
     compiler_globals.in_compilation = orig_in_compilation;
 }
-pub unsafe extern "C" fn zend_accel_load_script(
+pub unsafe fn zend_accel_load_script(
     mut persistent_script: *mut zend_persistent_script,
     mut from_shared_memory: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
@@ -1474,7 +1474,7 @@ pub unsafe extern "C" fn zend_accel_load_script(
 }
 pub const ADLER32_BASE: ::core::ffi::c_int = 65521 as ::core::ffi::c_int;
 pub const ADLER32_NMAX: ::core::ffi::c_int = 5552 as ::core::ffi::c_int;
-pub unsafe extern "C" fn zend_adler32(
+pub unsafe fn zend_adler32(
     mut checksum: ::core::ffi::c_uint,
     mut buf: *mut ::core::ffi::c_uchar,
     mut len: uint32_t,
@@ -1514,7 +1514,7 @@ pub unsafe extern "C" fn zend_adler32(
     }
     return s2 << 16 as ::core::ffi::c_int | s1;
 }
-pub unsafe extern "C" fn zend_accel_script_checksum(
+pub unsafe fn zend_accel_script_checksum(
     mut persistent_script: *mut zend_persistent_script,
 ) -> ::core::ffi::c_uint {
     let mut mem: *mut ::core::ffi::c_uchar = (*persistent_script).mem as *mut ::core::ffi::c_uchar;
@@ -1611,7 +1611,7 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 // crc32_x86 PCLMUL batch functions (round 11).
 // ---------------------------------------------------------------------------
 #[inline(always)]
-unsafe extern "C" fn adler32_do16_loop(
+unsafe fn adler32_do16_loop(
     mut buf: *mut ::core::ffi::c_uchar,
     mut end: *mut ::core::ffi::c_uchar,
     mut s1_out: *mut ::core::ffi::c_uint,

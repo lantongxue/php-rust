@@ -146,7 +146,7 @@ unsafe fn find_local_line_number_from_ranges(
         local_line,
     );
 }
-pub unsafe extern "C" fn remote_to_local(
+pub unsafe fn remote_to_local(
     mut maps: *mut xdebug_path_maps,
     mut remote_path: *const ::core::ffi::c_char,
     mut remote_line: size_t,
@@ -332,7 +332,7 @@ unsafe fn find_remote_line_number_from_ranges(
         remote_line,
     );
 }
-pub unsafe extern "C" fn local_to_remote(
+pub unsafe fn local_to_remote(
     mut maps: *mut xdebug_path_maps,
     mut local_path: *const ::core::ffi::c_char,
     mut local_line: size_t,
@@ -434,7 +434,7 @@ pub unsafe extern "C" fn local_to_remote(
     }
     return (*result).type_0;
 }
-pub unsafe extern "C" fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
+pub unsafe fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
     let mut tmp: *mut xdebug_path_maps = calloc(
         1 as size_t,
         ::core::mem::size_of::<xdebug_path_maps>() as size_t,
@@ -455,7 +455,7 @@ pub unsafe extern "C" fn xdebug_path_maps_ctor() -> *mut xdebug_path_maps {
     );
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_path_maps_dtor(mut maps: *mut xdebug_path_maps) {
+pub unsafe fn xdebug_path_maps_dtor(mut maps: *mut xdebug_path_maps) {
     xdebug_hash_destroy((*maps).remote_to_local_map);
     xdebug_hash_destroy((*maps).local_to_remote_map);
     free(maps as *mut ::core::ffi::c_void);
@@ -481,7 +481,7 @@ pub unsafe extern "C" fn xdebug_path_map_range_set(
     (*range).local_begin = local_begin;
     (*range).local_end = local_end;
 }
-pub unsafe extern "C" fn xdebug_path_map_range_copy(
+pub unsafe fn xdebug_path_map_range_copy(
     mut from: *mut xdebug_path_map_range,
     mut to: *mut xdebug_path_map_range,
 ) {

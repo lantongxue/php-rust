@@ -45,7 +45,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const XDEBUG_HASH_KEY_IS_STRING: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_HASH_KEY_IS_NUM: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe extern "C" fn xdebug_hash_key_to_str(
+pub unsafe fn xdebug_hash_key_to_str(
     mut key: *mut xdebug_hash_key,
     mut new_len: *mut ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
@@ -80,7 +80,7 @@ unsafe fn xdebug_hash_str(
     }
     return h;
 }
-extern "C" fn xdebug_hash_num(
+fn xdebug_hash_num(
     mut key: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_ulong {
     key = key.wrapping_add(!(key << 15 as ::core::ffi::c_int));
@@ -106,7 +106,7 @@ unsafe extern "C" fn hash_element_dtor(
     free(e as *mut ::core::ffi::c_void);
     e = ::core::ptr::null_mut::<xdebug_hash_element>();
 }
-pub unsafe extern "C" fn xdebug_hash_alloc(
+pub unsafe fn xdebug_hash_alloc(
     mut slots: ::core::ffi::c_int,
     mut dtor: xdebug_hash_dtor_t,
 ) -> *mut xdebug_hash {
@@ -139,7 +139,7 @@ pub unsafe extern "C" fn xdebug_hash_alloc(
     }
     return h;
 }
-pub unsafe extern "C" fn xdebug_hash_alloc_with_sort(
+pub unsafe fn xdebug_hash_alloc_with_sort(
     mut slots: ::core::ffi::c_int,
     mut dtor: xdebug_hash_dtor_t,
     mut sorter: xdebug_hash_apply_sorter_t,
@@ -259,7 +259,7 @@ pub unsafe extern "C" fn xdebug_hash_add_or_update(
         return 0 as ::core::ffi::c_int
     };
 }
-pub unsafe extern "C" fn xdebug_hash_extended_delete(
+pub unsafe fn xdebug_hash_extended_delete(
     mut h: *mut xdebug_hash,
     mut str_key: *const ::core::ffi::c_char,
     mut str_key_len: ::core::ffi::c_uint,
@@ -461,7 +461,7 @@ pub unsafe extern "C" fn xdebug_hash_apply_with_argument(
         i += 1;
     }
 }
-pub unsafe extern "C" fn xdebug_hash_destroy(mut h: *mut xdebug_hash) {
+pub unsafe fn xdebug_hash_destroy(mut h: *mut xdebug_hash) {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*h).slots {

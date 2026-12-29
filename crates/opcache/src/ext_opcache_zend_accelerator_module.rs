@@ -1264,7 +1264,7 @@ pub const MAX_ACCEL_FILES: ::core::ffi::c_int = 1000000 as ::core::ffi::c_int;
 static mut orig_file_exists: zif_handler = None;
 static mut orig_is_file: zif_handler = None;
 static mut orig_is_readable: zif_handler = None;
-unsafe extern "C" fn validate_api_restriction() -> ::core::ffi::c_int {
+unsafe fn validate_api_restriction() -> ::core::ffi::c_int {
     if php_zend_type_core::ptr_is_present(accel_globals.accel_directives.restrict_api.is_null())
         && php_zend_type_core::value_is_nonzero(*accel_globals.accel_directives.restrict_api as ::core::ffi::c_int)
     {
@@ -1796,7 +1796,7 @@ pub static mut ini_entries: [zend_ini_entry_def; 55] = [_zend_ini_entry_def {
     name_length: 0,
     modifiable: 0,
 }; 55];
-unsafe extern "C" fn filename_is_in_cache(mut filename: *mut zend_string) -> ::core::ffi::c_int {
+unsafe fn filename_is_in_cache(mut filename: *mut zend_string) -> ::core::ffi::c_int {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut ret: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     if !accel_globals.accelerator_enabled
@@ -1841,7 +1841,7 @@ unsafe extern "C" fn filename_is_in_cache(mut filename: *mut zend_string) -> ::c
     accelerator_shm_read_unlock();
     return ret;
 }
-unsafe extern "C" fn filename_is_in_file_cache(
+unsafe fn filename_is_in_file_cache(
     mut filename: *mut zend_string,
 ) -> ::core::ffi::c_int {
     let mut realpath: *mut zend_string =
@@ -1868,7 +1868,7 @@ unsafe extern "C" fn filename_is_in_file_cache(
     zend_destroy_file_handle(&raw mut handle);
     return (result != NULL_1 as *mut zend_persistent_script) as ::core::ffi::c_int;
 }
-unsafe extern "C" fn accel_file_in_cache(
+unsafe fn accel_file_in_cache(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -1936,7 +1936,7 @@ pub unsafe extern "C" fn zend_accel_register_ini_entries() {
         (*module).type_0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn zend_accel_override_file_functions() {
+pub unsafe fn zend_accel_override_file_functions() {
     let mut old_function: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if php_zend_type_core::value_is_nonzero(accel_globals.enabled as ::core::ffi::c_int)
         && php_zend_type_core::value_is_nonzero(accel_startup_ok as ::core::ffi::c_int)
@@ -2398,7 +2398,7 @@ pub static mut opcache_module_entry: zend_module_entry = {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-unsafe extern "C" fn accelerator_get_scripts(mut return_value: *mut zval) -> ::core::ffi::c_int {
+unsafe fn accelerator_get_scripts(mut return_value: *mut zval) -> ::core::ffi::c_int {
     let mut i: uint32_t = 0;
     let mut persistent_script_report: zval = _zval_struct {
         value: _zend_value { lval: 0 },

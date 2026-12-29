@@ -736,7 +736,7 @@ use php_zend_helpers::zend_hash_str_find_ptr;
 
 pub const CONST_OWNED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_int;
 static mut uninitialized_bucket: [uint32_t; 2] = [HT_INVALID_IDX, HT_INVALID_IDX];
-unsafe extern "C" fn zend_hash_persist(mut ht: *mut HashTable) {
+unsafe fn zend_hash_persist(mut ht: *mut HashTable) {
     let mut idx: uint32_t = 0;
     let mut nIndex: uint32_t = 0;
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -981,7 +981,7 @@ unsafe extern "C" fn zend_hash_persist(mut ht: *mut HashTable) {
         ) as *mut Bucket;
     };
 }
-unsafe extern "C" fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
+unsafe fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
     let mut i: uint32_t = 0;
     let mut node: *mut zend_ast = ::core::ptr::null_mut::<zend_ast>();
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int
@@ -1060,7 +1060,7 @@ unsafe extern "C" fn zend_persist_ast(mut ast: *mut zend_ast) -> *mut zend_ast {
     }
     return node;
 }
-unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
+unsafe fn zend_persist_zval(mut z: *mut zval) {
     let mut new_ptr: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
     match zval_get_type(z) as ::core::ffi::c_int {
         IS_STRING => {
@@ -1296,7 +1296,7 @@ unsafe extern "C" fn zend_persist_zval(mut z: *mut zval) {
         IS_PTR | _ => {}
     };
 }
-unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTable {
+unsafe fn zend_persist_attributes(mut attributes: *mut HashTable) -> *mut HashTable {
     let mut i: uint32_t = 0;
     let mut v: *mut zval = ::core::ptr::null_mut::<zval>();
     if !(*accel_globals.current_persistent_script).corrupted
@@ -1620,7 +1620,7 @@ unsafe extern "C" fn zend_persist_attributes(mut attributes: *mut HashTable) -> 
         (GC_ARRAY | (IS_ARRAY_IMMUTABLE | GC_NOT_COLLECTABLE) << GC_FLAGS_SHIFT) as uint32_t;
     return ptr;
 }
-pub unsafe extern "C" fn zend_accel_pending_ce_cache_begin() {
+pub unsafe fn zend_accel_pending_ce_cache_begin() {
     zend_accel_pending_ce_cache_discard();
     accel_globals.pending_ce_cache = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
@@ -1698,14 +1698,14 @@ pub unsafe extern "C" fn zend_accel_pending_ce_cache_begin() {
         false,
     );
 }
-pub unsafe extern "C" fn zend_accel_pending_ce_cache_discard() {
+pub unsafe fn zend_accel_pending_ce_cache_discard() {
     if php_zend_type_core::ptr_is_present(accel_globals.pending_ce_cache.is_null()) {
         zend_hash_destroy(accel_globals.pending_ce_cache);
         _efree(accel_globals.pending_ce_cache as *mut ::core::ffi::c_void);
         accel_globals.pending_ce_cache = ::core::ptr::null_mut::<HashTable>();
     }
 }
-pub unsafe extern "C" fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string) {
+pub unsafe fn zend_accel_get_class_name_map_ptr(mut type_name: *mut zend_string) {
     let mut ret: uint32_t = 0;
     let mut slot: *mut zval = ::core::ptr::null_mut::<zval>();
     if (*type_name).len
@@ -1754,7 +1754,7 @@ pub unsafe extern "C" fn zend_accel_get_class_name_map_ptr(mut type_name: *mut z
         (*__z).u1.type_info = IS_LONG as uint32_t;
     }
 }
-unsafe extern "C" fn zend_persist_type(mut type_0: *mut zend_type) {
+unsafe fn zend_persist_type(mut type_0: *mut zend_type) {
     if (*type_0).type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list: *mut zend_type_list = (*type_0).ptr as *mut zend_type_list;
         if (*type_0).type_mask & _ZEND_TYPE_ARENA_BIT as uint32_t != 0 as uint32_t
@@ -1859,7 +1859,7 @@ unsafe extern "C" fn zend_persist_type(mut type_0: *mut zend_type) {
         }
     }
 }
-unsafe extern "C" fn zend_persist_op_array_ex(
+unsafe fn zend_persist_op_array_ex(
     mut op_array: *mut zend_op_array,
     mut main_persistent_script: *mut zend_persistent_script,
 ) {
@@ -2550,7 +2550,7 @@ unsafe extern "C" fn zend_persist_op_array_ex(
         .wrapping_sub(1 as size_t)) as isize,
     ) as *mut ::core::ffi::c_void;
 }
-unsafe extern "C" fn zend_persist_op_array(mut zv: *mut zval) {
+unsafe fn zend_persist_op_array(mut zv: *mut zval) {
     let mut op_array: *mut zend_op_array = (*zv).value.ptr as *mut zend_op_array;
     let mut old_op_array: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     old_op_array = zend_shared_alloc_get_xlat_entry(op_array as *const ::core::ffi::c_void)
@@ -2587,7 +2587,7 @@ unsafe extern "C" fn zend_persist_op_array(mut zv: *mut zval) {
         (*zv).value.ptr = old_op_array as *mut ::core::ffi::c_void;
     };
 }
-unsafe extern "C" fn zend_persist_class_method(
+unsafe fn zend_persist_class_method(
     mut op_array: *mut zend_op_array,
     mut ce: *mut zend_class_entry,
 ) -> *mut zend_op_array {
@@ -2686,7 +2686,7 @@ unsafe extern "C" fn zend_persist_class_method(
     }
     return op_array;
 }
-unsafe extern "C" fn zend_persist_property_info(
+unsafe fn zend_persist_property_info(
     mut prop: *mut zend_property_info,
 ) -> *mut zend_property_info {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -2874,7 +2874,7 @@ unsafe extern "C" fn zend_persist_property_info(
     zend_persist_type(&raw mut (*prop).type_0);
     return prop;
 }
-unsafe extern "C" fn zend_persist_class_constant(mut zv: *mut zval) {
+unsafe fn zend_persist_class_constant(mut zv: *mut zval) {
     let mut orig_c: *mut zend_class_constant = (*zv).value.ptr as *mut zend_class_constant;
     let mut c: *mut zend_class_constant =
         zend_shared_alloc_get_xlat_entry(orig_c as *const ::core::ffi::c_void)
@@ -2984,7 +2984,7 @@ unsafe extern "C" fn zend_persist_class_constant(mut zv: *mut zval) {
     }
     zend_persist_type(&raw mut (*c).type_0);
 }
-pub unsafe extern "C" fn zend_persist_class_entry(
+pub unsafe fn zend_persist_class_entry(
     mut orig_ce: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
@@ -4632,7 +4632,7 @@ pub unsafe extern "C" fn zend_persist_class_entry(
     }
     return ce;
 }
-pub unsafe extern "C" fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
+pub unsafe fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
     if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_LINKED as uint32_t) {
         if php_zend_type_core::ptr_is_present((*ce).c2rust_unnamed.parent.is_null()) {
             let mut i: ::core::ffi::c_int = 0;
@@ -4873,7 +4873,7 @@ pub unsafe extern "C" fn zend_update_parent_ce(mut ce: *mut zend_class_entry) {
         }
     }
 }
-unsafe extern "C" fn zend_accel_persist_jit_op_array(
+unsafe fn zend_accel_persist_jit_op_array(
     mut op_array: *mut zend_op_array,
     mut ce: *mut zend_class_entry,
 ) {
@@ -4905,7 +4905,7 @@ unsafe extern "C" fn zend_accel_persist_jit_op_array(
         }
     }
 }
-unsafe extern "C" fn zend_accel_persist_link_func_info(
+unsafe fn zend_accel_persist_link_func_info(
     mut op_array: *mut zend_op_array,
     mut ce: *mut zend_class_entry,
 ) {
@@ -4931,7 +4931,7 @@ unsafe extern "C" fn zend_accel_persist_link_func_info(
         }
     }
 }
-unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
+unsafe fn zend_accel_persist_class_table(mut class_table: *mut HashTable) {
     let mut p: *mut Bucket = ::core::ptr::null_mut::<Bucket>();
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
     let mut orig_jit_on: bool = jit_globals.on;
@@ -5235,7 +5235,7 @@ unsafe extern "C" fn zend_accel_persist_class_table(mut class_table: *mut HashTa
         }
     }
 }
-pub unsafe extern "C" fn zend_persist_warnings(
+pub unsafe fn zend_persist_warnings(
     mut num_warnings: uint32_t,
     mut warnings: *mut *mut zend_error_info,
 ) -> *mut *mut zend_error_info {
@@ -5349,7 +5349,7 @@ pub unsafe extern "C" fn zend_persist_warnings(
     }
     return warnings;
 }
-unsafe extern "C" fn zend_persist_early_bindings(
+unsafe fn zend_persist_early_bindings(
     mut num_early_bindings: uint32_t,
     mut early_bindings: *mut zend_early_binding,
 ) -> *mut zend_early_binding {
@@ -5569,7 +5569,7 @@ unsafe extern "C" fn zend_persist_early_bindings(
     }
     return early_bindings;
 }
-pub unsafe extern "C" fn zend_accel_script_persist(
+pub unsafe fn zend_accel_script_persist(
     mut script: *mut zend_persistent_script,
     mut for_shm: ::core::ffi::c_int,
 ) -> *mut zend_persistent_script {
@@ -5844,7 +5844,7 @@ pub struct _zend_func_info {
 // (same precedent as zend_alloc_ce_cache in zend.rs, round 9).
 // ZEND_ASSERTs are no-ops in this build and are omitted.
 // ---------------------------------------------------------------------------
-pub unsafe extern "C" fn zend_accel_pending_ce_cache_commit() {
+pub unsafe fn zend_accel_pending_ce_cache_commit() {
     // ZEND_HASH_FOREACH_NUM_KEY_VAL(ZCG(pending_ce_cache), h, zv):
     // the numeric key is the type_name pointer, the value's lval is
     // the map_ptr slot to publish.

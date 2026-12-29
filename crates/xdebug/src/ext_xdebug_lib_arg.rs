@@ -22,14 +22,14 @@ extern "C" {
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
-pub unsafe extern "C" fn xdebug_arg_ctor() -> *mut xdebug_arg {
+pub unsafe fn xdebug_arg_ctor() -> *mut xdebug_arg {
     let mut tmp: *mut xdebug_arg = malloc(::core::mem::size_of::<xdebug_arg>() as size_t)
         as *mut xdebug_arg;
     (*tmp).args = ::core::ptr::null_mut::<*mut ::core::ffi::c_char>();
     (*tmp).c = 0 as ::core::ffi::c_int;
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
+pub unsafe fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < (*arg).c {
@@ -41,7 +41,7 @@ pub unsafe extern "C" fn xdebug_arg_dtor(mut arg: *mut xdebug_arg) {
     }
     free(arg as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_join(
+pub unsafe fn xdebug_join(
     mut delim: *const ::core::ffi::c_char,
     mut args: *mut xdebug_arg,
     mut begin: ::core::ffi::c_int,
@@ -64,7 +64,7 @@ pub unsafe extern "C" fn xdebug_join(
     xdebug_str_add(ret, *(*args).args.offset(end as isize), 0 as ::core::ffi::c_int);
     return ret;
 }
-pub unsafe extern "C" fn xdebug_explode(
+pub unsafe fn xdebug_explode(
     mut delim: *const ::core::ffi::c_char,
     mut str: *const ::core::ffi::c_char,
     mut args: *mut xdebug_arg,
@@ -160,7 +160,7 @@ pub unsafe extern "C" fn xdebug_explode(
         }
     };
 }
-pub unsafe extern "C" fn xdebug_memnstr(
+pub unsafe fn xdebug_memnstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
     mut needle_len: ::core::ffi::c_int,

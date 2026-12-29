@@ -437,7 +437,7 @@ unsafe fn xdebug_object_element_export(
     *fresh0 += 1;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_var_export_line(
+pub unsafe fn xdebug_var_export_line(
     mut struc: *mut *mut zval,
     mut str: *mut xdebug_str,
     mut level: ::core::ffi::c_int,
@@ -900,7 +900,7 @@ pub unsafe extern "C" fn xdebug_var_export_line(
         }
     };
 }
-pub unsafe extern "C" fn xdebug_get_zval_value_line(
+pub unsafe fn xdebug_get_zval_value_line(
     mut val: *mut zval,
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,
@@ -1057,7 +1057,7 @@ unsafe fn xdebug_var_synopsis(
         }
     };
 }
-pub unsafe extern "C" fn xdebug_get_zval_synopsis_line(
+pub unsafe fn xdebug_get_zval_synopsis_line(
     mut val: *mut zval,
     mut debug_zval: ::core::ffi::c_int,
     mut options: *mut xdebug_var_export_options,

@@ -372,7 +372,7 @@ pub unsafe extern "C" fn _phpdbg_asprintf(
     ret = vasprintf(buf, format, va.as_va_list());
     return ret;
 }
-pub unsafe extern "C" fn phpdbg_process_print(
+pub unsafe fn phpdbg_process_print(
     mut fd: ::core::ffi::c_int,
     mut type_0: ::core::ffi::c_int,
     mut msg: *const ::core::ffi::c_char,
@@ -514,7 +514,7 @@ pub unsafe extern "C" fn phpdbg_process_print(
     }
     return msgoutlen;
 }
-pub unsafe extern "C" fn phpdbg_vprint(
+pub unsafe fn phpdbg_vprint(
     mut type_0: ::core::ffi::c_int,
     mut fd: ::core::ffi::c_int,
     mut strfmt: *const ::core::ffi::c_char,

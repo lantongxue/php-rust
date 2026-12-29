@@ -840,7 +840,7 @@ pub unsafe extern "C" fn xdebug_compile_file(
     xdebug_debugger_compile_file(op_array);
     return op_array;
 }
-pub unsafe extern "C" fn xdebug_func_dtor_by_ref(mut elem: *mut xdebug_func) {
+pub unsafe fn xdebug_func_dtor_by_ref(mut elem: *mut xdebug_func) {
     if php_zend_type_core::ptr_is_present((*elem).function.is_null()) {
         zend_string_release((*elem).function as *mut zend_string);
     }
@@ -854,7 +854,7 @@ pub unsafe extern "C" fn xdebug_func_dtor_by_ref(mut elem: *mut xdebug_func) {
         zend_string_release((*elem).include_filename as *mut zend_string);
     }
 }
-pub unsafe extern "C" fn xdebug_func_dtor(mut elem: *mut xdebug_func) {
+pub unsafe fn xdebug_func_dtor(mut elem: *mut xdebug_func) {
     xdebug_func_dtor_by_ref(elem);
     free(elem as *mut ::core::ffi::c_void);
 }
@@ -955,7 +955,7 @@ unsafe fn find_line_number_for_current_execute_point(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_build_fname(
+pub unsafe fn xdebug_build_fname(
     mut tmp: *mut xdebug_func,
     mut edata: *mut zend_execute_data,
 ) {
@@ -1533,7 +1533,7 @@ unsafe extern "C" fn collect_params(
         }
     }
 }
-pub unsafe extern "C" fn xdebug_add_stack_frame(
+pub unsafe fn xdebug_add_stack_frame(
     mut zdata: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
     mut type_0: ::core::ffi::c_int,
@@ -2449,7 +2449,7 @@ pub unsafe extern "C" fn xdebug_base_minit(
     xdebug_globals.globals.base.control_socket_last_trigger = 0 as zend_long;
     xdebug_base_overloaded_functions_setup();
 }
-pub unsafe extern "C" fn xdebug_base_mshutdown() {
+pub unsafe fn xdebug_base_mshutdown() {
     zend_compile_file = old_compile_file;
     zend_execute_ex = xdebug_old_execute_ex;
     zend_execute_internal = xdebug_old_execute_internal;
@@ -2458,7 +2458,7 @@ pub unsafe extern "C" fn xdebug_base_mshutdown() {
         free(xdebug_globals.globals.base.private_tmp as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn xdebug_base_post_startup() {
+pub unsafe fn xdebug_base_post_startup() {
     old_compile_file = zend_compile_file;
     zend_compile_file = Some(
         xdebug_compile_file
@@ -2578,7 +2578,7 @@ pub unsafe extern "C" fn xdebug_base_rinit() {
         );
     }
 }
-pub unsafe extern "C" fn xdebug_base_post_deactivate() {
+pub unsafe fn xdebug_base_post_deactivate() {
     xdebug_hash_destroy(xdebug_globals.globals.base.fiber_stacks);
     xdebug_globals.globals.base.fiber_stacks = ::core::ptr::null_mut::<xdebug_hash>();
     xdebug_globals.globals.base.stack = ::core::ptr::null_mut::<xdebug_vector>();
@@ -2610,7 +2610,7 @@ pub unsafe extern "C" fn xdebug_base_post_deactivate() {
     >();
     xdebug_control_socket_teardown();
 }
-pub unsafe extern "C" fn xdebug_base_rshutdown() {
+pub unsafe fn xdebug_base_rshutdown() {
     xdebug_globals.globals.base.in_execution = false;
 }
 unsafe extern "C" fn xdebug_error_cb(
@@ -2657,10 +2657,10 @@ unsafe extern "C" fn xdebug_error_cb(
             )(orig_type, error_filename, error_lineno as uint32_t, message);
     };
 }
-pub unsafe extern "C" fn xdebug_base_use_original_error_cb() {
+pub unsafe fn xdebug_base_use_original_error_cb() {
     zend_error_cb = xdebug_old_error_cb;
 }
-pub unsafe extern "C" fn xdebug_base_use_xdebug_error_cb() {
+pub unsafe fn xdebug_base_use_xdebug_error_cb() {
     zend_error_cb = xdebug_new_error_cb;
 }
 unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
@@ -2794,7 +2794,7 @@ unsafe extern "C" fn xdebug_throw_exception_hook(mut exception: *mut zend_object
         free(code_str as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn xdebug_base_use_xdebug_throw_exception_hook() {
+pub unsafe fn xdebug_base_use_xdebug_throw_exception_hook() {
     zend_throw_exception_hook = Some(
         xdebug_throw_exception_hook,
     );

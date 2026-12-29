@@ -658,7 +658,7 @@ unsafe fn pretty_print(mut text: *const ::core::ffi::c_char) {
     );
     _efree(new as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn summary_print(cmd: *const phpdbg_command_t) {
+pub unsafe fn summary_print(cmd: *const phpdbg_command_t) {
     let mut summary: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -722,7 +722,7 @@ unsafe fn get_command(
     }
     return num_matches as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
+pub unsafe fn phpdbg_do_help_cmd(mut type_0: *const ::core::ffi::c_char) {
     let mut help: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();

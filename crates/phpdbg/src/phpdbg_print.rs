@@ -940,10 +940,10 @@ pub unsafe extern "C" fn phpdbg_do_print_func(
     _efree(lcname as *mut ::core::ffi::c_void);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_print_opcodes_main() {
+pub unsafe fn phpdbg_print_opcodes_main() {
     phpdbg_print_function_helper(phpdbg_globals.ops as *mut zend_function);
 }
-pub unsafe extern "C" fn phpdbg_print_opcodes_function(
+pub unsafe fn phpdbg_print_opcodes_function(
     mut function: *const ::core::ffi::c_char,
     mut len: size_t,
 ) {
@@ -997,7 +997,7 @@ unsafe fn phpdbg_print_opcodes_method_ce(
     }
     phpdbg_print_function_helper(func);
 }
-pub unsafe extern "C" fn phpdbg_print_opcodes_method(
+pub unsafe fn phpdbg_print_opcodes_method(
     mut class: *const ::core::ffi::c_char,
     mut function: *const ::core::ffi::c_char,
 ) {
@@ -1114,7 +1114,7 @@ unsafe fn phpdbg_print_opcodes_ce(mut ce: *mut zend_class_entry) {
         _p_0 = _p_0.offset(1);
     }
 }
-pub unsafe extern "C" fn phpdbg_print_opcodes_class(
+pub unsafe fn phpdbg_print_opcodes_class(
     mut class: *const ::core::ffi::c_char,
 ) {
     let mut ce: *mut zend_class_entry = ::core::ptr::null_mut::<zend_class_entry>();
@@ -1132,7 +1132,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes_class(
     }
     phpdbg_print_opcodes_ce(ce);
 }
-pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
+pub unsafe fn phpdbg_print_opcodes(mut function: *const ::core::ffi::c_char) {
     if php_zend_type_core::ptr_is_absent(function.is_null()) {
         phpdbg_print_opcodes_main();
     } else if *function.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
@@ -1235,7 +1235,7 @@ pub unsafe extern "C" fn phpdbg_print_opcodes(mut function: *const ::core::ffi::
         _efree(function_lowercase as *mut ::core::ffi::c_void);
     };
 }
-pub unsafe extern "C" fn phpdbg_print_opline(
+pub unsafe fn phpdbg_print_opline(
     mut execute_data: *mut zend_execute_data,
     mut ignore_flags: bool,
 ) {

@@ -13,7 +13,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const LIST_HEAD: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LIST_TAIL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe extern "C" fn xdebug_llist_alloc(
+pub unsafe fn xdebug_llist_alloc(
     mut dtor: xdebug_llist_dtor,
 ) -> *mut xdebug_llist {
     let mut l: *mut xdebug_llist = ::core::ptr::null_mut::<xdebug_llist>();
@@ -21,7 +21,7 @@ pub unsafe extern "C" fn xdebug_llist_alloc(
     xdebug_llist_init(l, dtor);
     return l;
 }
-pub unsafe extern "C" fn xdebug_llist_init(
+pub unsafe fn xdebug_llist_init(
     mut l: *mut xdebug_llist,
     mut dtor: xdebug_llist_dtor,
 ) {
@@ -30,7 +30,7 @@ pub unsafe extern "C" fn xdebug_llist_init(
     (*l).head = ::core::ptr::null_mut::<xdebug_llist_element>();
     (*l).tail = ::core::ptr::null_mut::<xdebug_llist_element>();
 }
-pub unsafe extern "C" fn xdebug_llist_insert_next(
+pub unsafe fn xdebug_llist_insert_next(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
     mut p: *const ::core::ffi::c_void,
@@ -62,7 +62,7 @@ pub unsafe extern "C" fn xdebug_llist_insert_next(
     (*l).size = (*l).size.wrapping_add(1);
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_llist_insert_prev(
+pub unsafe fn xdebug_llist_insert_prev(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
     mut p: *const ::core::ffi::c_void,
@@ -94,7 +94,7 @@ pub unsafe extern "C" fn xdebug_llist_insert_prev(
     (*l).size = (*l).size.wrapping_add(1);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_llist_remove(
+pub unsafe fn xdebug_llist_remove(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
     mut user: *mut ::core::ffi::c_void,
@@ -124,21 +124,21 @@ pub unsafe extern "C" fn xdebug_llist_remove(
     (*l).size = (*l).size.wrapping_sub(1);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_llist_remove_next(
+pub unsafe fn xdebug_llist_remove_next(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
     mut user: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     return xdebug_llist_remove(l, (*e).next as *mut xdebug_llist_element, user);
 }
-pub unsafe extern "C" fn xdebug_llist_remove_prev(
+pub unsafe fn xdebug_llist_remove_prev(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
     mut user: *mut ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
     return xdebug_llist_remove(l, (*e).prev as *mut xdebug_llist_element, user);
 }
-pub unsafe extern "C" fn xdebug_llist_jump(
+pub unsafe fn xdebug_llist_jump(
     mut l: *mut xdebug_llist,
     mut where_0: ::core::ffi::c_int,
     mut pos: ::core::ffi::c_int,
@@ -164,10 +164,10 @@ pub unsafe extern "C" fn xdebug_llist_jump(
     }
     return e;
 }
-pub unsafe extern "C" fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
+pub unsafe fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
     return (*l).size;
 }
-pub unsafe extern "C" fn xdebug_llist_empty(
+pub unsafe fn xdebug_llist_empty(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
 ) {
@@ -175,7 +175,7 @@ pub unsafe extern "C" fn xdebug_llist_empty(
         xdebug_llist_remove(l, (*l).tail, user);
     }
 }
-pub unsafe extern "C" fn xdebug_llist_destroy(
+pub unsafe fn xdebug_llist_destroy(
     mut l: *mut xdebug_llist,
     mut user: *mut ::core::ffi::c_void,
 ) {

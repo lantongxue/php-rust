@@ -686,7 +686,7 @@ unsafe fn dump_hash(
         zend_string_release(s as *mut zend_string);
     }
 }
-pub unsafe extern "C" fn xdebug_get_printable_superglobals(
+pub unsafe fn xdebug_get_printable_superglobals(
     mut html: ::core::ffi::c_int,
 ) -> *mut ::core::ffi::c_char {
     let mut str: xdebug_str = xdebug_str {
@@ -762,7 +762,7 @@ pub unsafe extern "C" fn xdebug_get_printable_superglobals(
     );
     return str.d;
 }
-pub unsafe extern "C" fn xdebug_superglobals_dump_tok(
+pub unsafe fn xdebug_superglobals_dump_tok(
     mut l: *mut xdebug_llist,
     mut str: *mut ::core::ffi::c_char,
 ) {

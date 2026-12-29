@@ -665,7 +665,7 @@ unsafe fn phpdbg_append_individual_arg(
     smart_str_appends(s, arg_print);
     _efree(arg_print as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn phpdbg_compile_stackframe(
+pub unsafe fn phpdbg_compile_stackframe(
     mut ex: *mut zend_execute_data,
 ) -> *mut zend_string {
     let mut s: smart_str = smart_str {
@@ -729,7 +729,7 @@ pub unsafe extern "C" fn phpdbg_compile_stackframe(
     smart_str_0(&raw mut s);
     return s.s;
 }
-pub unsafe extern "C" fn phpdbg_print_cur_frame_info() {
+pub unsafe fn phpdbg_print_cur_frame_info() {
     let mut file_chr: *const ::core::ffi::c_char = zend_get_executed_filename();
     let mut file: *mut zend_string = zend_string_init(
         file_chr,
@@ -744,7 +744,7 @@ pub unsafe extern "C" fn phpdbg_print_cur_frame_info() {
     );
     _efree(file as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn phpdbg_restore_frame() {
+pub unsafe fn phpdbg_restore_frame() {
     if phpdbg_globals.frame.num == 0 as ::core::ffi::c_int {
         return;
     }
@@ -760,7 +760,7 @@ pub unsafe extern "C" fn phpdbg_restore_frame() {
     executor_globals.current_execute_data = phpdbg_globals.frame.execute_data
         as *mut _zend_execute_data;
 }
-pub unsafe extern "C" fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
+pub unsafe fn phpdbg_switch_frame(mut frame: ::core::ffi::c_int) {
     let mut execute_data: *mut zend_execute_data = if php_zend_type_core::value_is_nonzero(phpdbg_globals.frame.num) {
         phpdbg_globals.frame.execute_data
     } else {
@@ -1031,7 +1031,7 @@ unsafe fn phpdbg_dump_prototype(mut tmp: *mut zval) {
         b")\0" as *const u8 as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn phpdbg_dump_backtrace(mut num: size_t) {
+pub unsafe fn phpdbg_dump_backtrace(mut num: size_t) {
     let mut zbacktrace: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },
@@ -1191,7 +1191,7 @@ pub unsafe extern "C" fn phpdbg_dump_backtrace(mut num: size_t) {
     php_output_deactivate();
     *output_globals_ptr = original_output_globals;
 }
-pub unsafe extern "C" fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
+pub unsafe fn phpdbg_open_generator_frame(mut gen: *mut zend_generator) {
     let mut s: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if executor_globals.current_execute_data == (*gen).execute_data {
         return;

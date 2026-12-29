@@ -389,7 +389,7 @@ use php_zend_helpers::tolower;
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const NANOS_IN_MICROSEC: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
 pub const NANOS_IN_SEC: ::core::ffi::c_int = 1000000000 as ::core::ffi::c_int;
-pub unsafe extern "C" fn xdebug_is_printable(
+pub unsafe fn xdebug_is_printable(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> bool {
@@ -408,7 +408,7 @@ pub unsafe extern "C" fn xdebug_is_printable(
     }
     return true_0 != 0;
 }
-pub unsafe extern "C" fn xdebug_strrstr(
+pub unsafe fn xdebug_strrstr(
     mut haystack: *const ::core::ffi::c_char,
     mut needle: *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -498,7 +498,7 @@ unsafe fn xdebug_htoi(mut s: *mut ::core::ffi::c_char) -> ::core::ffi::c_int {
         };
     return value;
 }
-pub unsafe extern "C" fn xdebug_raw_url_decode(
+pub unsafe fn xdebug_raw_url_decode(
     mut str: *mut ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -545,7 +545,7 @@ static hexchars: [::core::ffi::c_uchar; 17] = unsafe {
         [::core::ffi::c_uchar; 17],
     >(*b"0123456789ABCDEF\0")
 };
-pub unsafe extern "C" fn xdebug_raw_url_encode(
+pub unsafe fn xdebug_raw_url_encode(
     mut s: *const ::core::ffi::c_char,
     mut len: ::core::ffi::c_int,
     mut new_length: *mut ::core::ffi::c_int,
@@ -603,7 +603,7 @@ pub unsafe extern "C" fn xdebug_raw_url_encode(
     }
     return str as *mut ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn xdebug_path_from_url(
+pub unsafe fn xdebug_path_from_url(
     mut fileurl: *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
     let mut dfp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -736,7 +736,7 @@ unsafe fn xdebug_path_to_url(
     free(encoded_fileurl as *mut ::core::ffi::c_void);
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_zstr_path_to_url(
+pub unsafe fn xdebug_zstr_path_to_url(
     mut string: *mut zend_string,
 ) -> *mut ::core::ffi::c_char {
     return xdebug_path_to_url(
@@ -744,7 +744,7 @@ pub unsafe extern "C" fn xdebug_zstr_path_to_url(
         (*string).len,
     );
 }
-pub unsafe extern "C" fn xdebug_xdebug_str_path_to_url(
+pub unsafe fn xdebug_xdebug_str_path_to_url(
     mut string: *mut xdebug_str,
 ) -> *mut ::core::ffi::c_char {
     return xdebug_path_to_url((*string).d, (*string).l);
@@ -811,7 +811,7 @@ unsafe fn xdebug_open_file_with_random_ext(
     }
     return fh;
 }
-pub unsafe extern "C" fn xdebug_fopen(
+pub unsafe fn xdebug_fopen(
     mut fname: *mut ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut extension: *const ::core::ffi::c_char,
@@ -943,7 +943,7 @@ pub unsafe extern "C" fn xdebug_fopen(
     free(tmp_fname as *mut ::core::ffi::c_void);
     return fh;
 }
-pub unsafe extern "C" fn xdebug_format_output_filename(
+pub unsafe fn xdebug_format_output_filename(
     mut filename: *mut *mut ::core::ffi::c_char,
     mut format: *mut ::core::ffi::c_char,
     mut script_name: *mut ::core::ffi::c_char,
@@ -1216,7 +1216,7 @@ pub unsafe extern "C" fn xdebug_format_output_filename(
     *filename = fname.d;
     return fname.l as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_format_file_link(
+pub unsafe fn xdebug_format_file_link(
     mut filename: *mut *mut ::core::ffi::c_char,
     mut error_filename: *const ::core::ffi::c_char,
     mut error_lineno: ::core::ffi::c_int,
@@ -1267,7 +1267,7 @@ pub unsafe extern "C" fn xdebug_format_file_link(
     *filename = fname.d;
     return fname.l as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_format_filename(
+pub unsafe fn xdebug_format_filename(
     mut formatted_name: *mut *mut ::core::ffi::c_char,
     mut default_fmt: *const ::core::ffi::c_char,
     mut filename: *mut zend_string,

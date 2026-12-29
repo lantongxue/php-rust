@@ -345,7 +345,7 @@ pub static mut element_name_as_string: [*const ::core::ffi::c_char; 2] = [
     b"Remote\0" as *const u8 as *const ::core::ffi::c_char,
     b"Local\0" as *const u8 as *const ::core::ffi::c_char,
 ];
-unsafe extern "C" fn has_no_separator(
+unsafe fn has_no_separator(
     mut state: *mut path_maps_parser_state,
     mut prefix: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
@@ -1289,7 +1289,7 @@ unsafe extern "C" fn copy_rule_reverse(
         _ => {}
     };
 }
-pub unsafe extern "C" fn xdebug_path_maps_parse_file(
+pub unsafe fn xdebug_path_maps_parse_file(
     mut maps: *mut xdebug_path_maps,
     mut cwd: *const ::core::ffi::c_char,
     mut filename: *const ::core::ffi::c_char,

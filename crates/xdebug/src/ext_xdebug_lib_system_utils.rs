@@ -48,7 +48,7 @@ pub type FILE = _IO_FILE;
 pub type pid_t = __pid_t;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;
-pub unsafe extern "C" fn xdebug_scan_mountinfo_for_private_tmp(
+pub unsafe fn xdebug_scan_mountinfo_for_private_tmp(
     mut buffer: *const ::core::ffi::c_char,
     mut private_tmp: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -161,7 +161,7 @@ pub unsafe extern "C" fn xdebug_scan_mountinfo_for_private_tmp(
     xdebug_arg_dtor(lines);
     return retval;
 }
-pub unsafe extern "C" fn xdebug_read_systemd_private_tmp_directory(
+pub unsafe fn xdebug_read_systemd_private_tmp_directory(
     mut private_tmp: *mut *mut ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut current_pid: pid_t = 0;

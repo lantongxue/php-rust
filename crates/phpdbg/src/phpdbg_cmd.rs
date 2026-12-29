@@ -650,7 +650,7 @@ pub unsafe extern "C" fn phpdbg_copy_param(
         9 | 0 | _ => {}
     };
 }
-pub unsafe extern "C" fn phpdbg_hash_param(
+pub unsafe fn phpdbg_hash_param(
     mut param: *const phpdbg_param_t,
 ) -> zend_ulong {
     let mut hash: zend_ulong = (*param).type_0 as zend_ulong;
@@ -705,7 +705,7 @@ pub unsafe extern "C" fn phpdbg_hash_param(
     }
     return hash;
 }
-pub unsafe extern "C" fn phpdbg_match_param(
+pub unsafe fn phpdbg_match_param(
     mut l: *const phpdbg_param_t,
     mut r: *const phpdbg_param_t,
 ) -> bool {
@@ -994,7 +994,7 @@ pub unsafe extern "C" fn phpdbg_stack_separate(mut param: *mut phpdbg_param_t) {
     (*param).next = stack;
     (*stack).top = (*param).top;
 }
-pub unsafe extern "C" fn phpdbg_stack_verify(
+pub unsafe fn phpdbg_stack_verify(
     mut command: *const phpdbg_command_t,
     mut stack: *mut *mut phpdbg_param_t,
 ) -> ::core::ffi::c_int {
@@ -1533,7 +1533,7 @@ pub unsafe extern "C" fn phpdbg_stack_verify(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_stack_resolve(
+pub unsafe fn phpdbg_stack_resolve(
     mut commands: *const phpdbg_command_t,
     mut parent: *const phpdbg_command_t,
     mut top: *mut *mut phpdbg_param_t,
@@ -2312,7 +2312,7 @@ pub unsafe extern "C" fn phpdbg_stack_execute(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_read_input(
+pub unsafe fn phpdbg_read_input(
     mut buffered: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -2372,7 +2372,7 @@ pub unsafe extern "C" fn phpdbg_read_input(
 pub unsafe extern "C" fn phpdbg_destroy_input(mut input: *mut *mut ::core::ffi::c_char) {
     _efree(*input as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn phpdbg_ask_user_permission(
+pub unsafe fn phpdbg_ask_user_permission(
     mut question: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let mut buf: [::core::ffi::c_char; 500] = [0; 500];

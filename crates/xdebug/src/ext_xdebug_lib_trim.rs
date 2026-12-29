@@ -26,7 +26,7 @@ pub const _ISupper: C2RustUnnamed = 256;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-pub unsafe extern "C" fn xdebug_trim(
+pub unsafe fn xdebug_trim(
     mut str: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut trimmed: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<

@@ -598,7 +598,7 @@ pub const XDEBUG_MODE_PROFILING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const XDEBUG_MODE_TRACING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 5 as ::core::ffi::c_int;
 pub const XDEBUG_VERSION: [::core::ffi::c_char; 10] = { const __S: &[u8; 10] = b"3.5.4-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn xdebug_lib_docs_base() -> *mut ::core::ffi::c_char {
+pub unsafe fn xdebug_lib_docs_base() -> *mut ::core::ffi::c_char {
     let mut env: *mut ::core::ffi::c_char = getenv(
         b"XDEBUG_DOCS_BASE\0" as *const u8 as *const ::core::ffi::c_char,
     );
@@ -957,7 +957,7 @@ unsafe fn log_filename_not_opened(
     );
     xdebug_str_destroy(&raw mut full_filename);
 }
-pub unsafe extern "C" fn xdebug_log_diagnose_permissions(
+pub unsafe fn xdebug_log_diagnose_permissions(
     mut channel: ::core::ffi::c_int,
     mut directory: *const ::core::ffi::c_char,
     mut filename: *const ::core::ffi::c_char,
@@ -1105,7 +1105,7 @@ unsafe fn print_feature_row(
         );
     };
 }
-pub unsafe extern "C" fn xdebug_print_info() {
+pub unsafe fn xdebug_print_info() {
     php_info_print_table_start();
     print_logo();
     php_info_print_table_row(
@@ -2419,7 +2419,7 @@ pub unsafe extern "C" fn zif_xdebug_info(
         &raw mut (*group).val as *mut ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn xdebug_open_log() {
+pub unsafe fn xdebug_open_log() {
     xdebug_globals.globals.library.log_file = ::core::ptr::null_mut::<FILE>();
     xdebug_globals.globals.library.log_opened_message_sent = 0 as ::core::ffi::c_int
         != 0;
@@ -2449,7 +2449,7 @@ pub unsafe extern "C" fn xdebug_open_log() {
         );
     }
 }
-pub unsafe extern "C" fn xdebug_close_log() {
+pub unsafe fn xdebug_close_log() {
     let mut timestr: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();

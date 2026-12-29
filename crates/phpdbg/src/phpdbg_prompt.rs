@@ -1547,7 +1547,7 @@ unsafe fn phpdbg_line_init(
         executor_globals.bailout = __orig_bailout;
     }
 }
-pub unsafe extern "C" fn phpdbg_string_init(mut buffer: *mut ::core::ffi::c_char) {
+pub unsafe fn phpdbg_string_init(mut buffer: *mut ::core::ffi::c_char) {
     let mut state: phpdbg_init_state = phpdbg_init_state {
         line: 0 as ::core::ffi::c_int,
         in_code: false,
@@ -1570,7 +1570,7 @@ pub unsafe extern "C" fn phpdbg_string_init(mut buffer: *mut ::core::ffi::c_char
         free(state.code as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn phpdbg_try_file_init(
+pub unsafe fn phpdbg_try_file_init(
     mut init_file: *mut ::core::ffi::c_char,
     mut init_file_len: size_t,
     mut free_init: bool,
@@ -1634,7 +1634,7 @@ pub unsafe extern "C" fn phpdbg_try_file_init(
         }
     }
 }
-pub unsafe extern "C" fn phpdbg_init(
+pub unsafe fn phpdbg_init(
     mut init_file: *mut ::core::ffi::c_char,
     mut init_file_len: size_t,
     mut use_default: bool,
@@ -1699,7 +1699,7 @@ pub unsafe extern "C" fn phpdbg_init(
         );
     }
 }
-pub unsafe extern "C" fn phpdbg_clean(mut full: bool, mut resubmit: bool) {
+pub unsafe fn phpdbg_clean(mut full: bool, mut resubmit: bool) {
     if php_zend_type_core::ptr_is_present(phpdbg_globals.ops.is_null()) {
         destroy_op_array(phpdbg_globals.ops);
         _efree(phpdbg_globals.ops as *mut ::core::ffi::c_void);
@@ -1982,7 +1982,7 @@ pub unsafe extern "C" fn phpdbg_do_stdin(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_compile_stdin(
+pub unsafe fn phpdbg_compile_stdin(
     mut code: *mut zend_string,
 ) -> ::core::ffi::c_int {
     phpdbg_globals.ops = zend_compile_string
@@ -2051,7 +2051,7 @@ pub unsafe extern "C" fn phpdbg_compile_stdin(
     );
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn phpdbg_compile() -> ::core::ffi::c_int {
+pub unsafe fn phpdbg_compile() -> ::core::ffi::c_int {
     let mut fh: zend_file_handle = _zend_file_handle {
         handle: C2RustUnnamed_15 {
             fp: ::core::ptr::null_mut::<FILE>(),
@@ -2126,7 +2126,7 @@ pub extern "C" fn phpdbg_do_continue(
 ) -> ::core::ffi::c_int {
     return PHPDBG_NEXT;
 }
-pub unsafe extern "C" fn phpdbg_skip_line_helper() -> ::core::ffi::c_int {
+pub unsafe fn phpdbg_skip_line_helper() -> ::core::ffi::c_int {
     let mut ex: *mut zend_execute_data = phpdbg_user_execute_data(
         executor_globals.current_execute_data as *mut zend_execute_data,
     );
@@ -3657,7 +3657,7 @@ unsafe extern "C" fn add_zendext_info(mut ext: *mut zend_extension) {
         (*ext).name,
     );
 }
-pub unsafe extern "C" fn phpdbg_load_module_or_extension(
+pub unsafe fn phpdbg_load_module_or_extension(
     mut path: *mut *mut ::core::ffi::c_char,
     mut name: *mut *const ::core::ffi::c_char,
 ) -> *const ::core::ffi::c_char {
@@ -3920,7 +3920,7 @@ pub unsafe extern "C" fn phpdbg_load_module_or_extension(
     dlclose(handle);
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
-pub unsafe extern "C" fn phpdbg_do_dl(
+pub unsafe fn phpdbg_do_dl(
     mut param: *const phpdbg_param_t,
 ) -> ::core::ffi::c_int {
     let mut type_0: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -5045,7 +5045,7 @@ pub unsafe extern "C" fn phpdbg_execute_ex(mut execute_data: *mut zend_execute_d
         }
     };
 }
-pub unsafe extern "C" fn phpdbg_force_interruption() {
+pub unsafe fn phpdbg_force_interruption() {
     let mut exception: *mut zend_object = executor_globals.exception;
     let mut data: *mut zend_execute_data = executor_globals.current_execute_data
         as *mut zend_execute_data;

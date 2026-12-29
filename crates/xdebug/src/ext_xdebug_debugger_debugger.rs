@@ -736,7 +736,7 @@ pub const XDEBUG_HIT_GREATER_EQUAL: ::core::ffi::c_int = 1;
 pub const XDEBUG_HIT_EQUAL: ::core::ffi::c_int = 2;
 pub const XDEBUG_HIT_MOD: ::core::ffi::c_int = 3;
 static mut xdebug_orig_ub_write: php_zend_layout::OptExternFn2<*const ::core::ffi::c_char, size_t, size_t> = None;
-pub unsafe extern "C" fn xdebug_init_debugger_globals(
+pub unsafe fn xdebug_init_debugger_globals(
     mut xg: *mut xdebug_debugger_globals_t,
 ) {
     (*xg).breakpoint_count = 0 as ::core::ffi::c_uint;
@@ -786,7 +786,7 @@ unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe extern "C" fn xdebug_debugger_reset_ide_key(
+pub unsafe fn xdebug_debugger_reset_ide_key(
     mut envval: *mut ::core::ffi::c_char,
 ) {
     if !xdebug_globals.globals.debugger.ide_key.is_null() {
@@ -794,14 +794,14 @@ pub unsafe extern "C" fn xdebug_debugger_reset_ide_key(
     }
     xdebug_globals.globals.debugger.ide_key = strdup(envval);
 }
-pub unsafe extern "C" fn xdebug_debugger_bailout_if_no_exec_requested() -> ::core::ffi::c_int {
+pub unsafe fn xdebug_debugger_bailout_if_no_exec_requested() -> ::core::ffi::c_int {
     if xdebug_globals.globals.debugger.no_exec == 1 as ::core::ffi::c_uint {
         php_printf(b"DEBUG SESSION ENDED\0" as *const u8 as *const ::core::ffi::c_char);
         return 1 as ::core::ffi::c_int;
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_debugger_set_program_name(
+pub unsafe fn xdebug_debugger_set_program_name(
     mut filename: *mut zend_string,
 ) {
     if xdebug_globals.globals.debugger.context.program_name.is_null() {
@@ -945,7 +945,7 @@ pub unsafe extern "C" fn xdebug_do_eval(
     executor_globals.bailout = original_bailout;
     return res;
 }
-pub unsafe extern "C" fn xdebug_debugger_check_evaled_code_zstr(
+pub unsafe fn xdebug_debugger_check_evaled_code_zstr(
     mut filename_in: *mut zend_string,
     mut filename_out: *mut *mut zend_string,
 ) -> bool {
@@ -986,7 +986,7 @@ pub unsafe extern "C" fn xdebug_debugger_check_evaled_code_zstr(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn xdebug_debugger_check_evaled_code_xdebug_str(
+pub unsafe fn xdebug_debugger_check_evaled_code_xdebug_str(
     mut filename_in: *mut xdebug_str,
     mut filename_out: *mut *mut zend_string,
 ) -> bool {
@@ -1028,7 +1028,7 @@ pub unsafe extern "C" fn xdebug_debugger_check_evaled_code_xdebug_str(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn next_condition_met(
+pub unsafe fn next_condition_met(
     mut fse: *mut function_stack_entry,
 ) -> ::core::ffi::c_int {
     if !xdebug_globals.globals.debugger.context.next_stack.is_null() {
@@ -1046,7 +1046,7 @@ pub unsafe extern "C" fn next_condition_met(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn finish_condition_met(
+pub unsafe fn finish_condition_met(
     mut fse: *mut function_stack_entry,
     mut break_at_return_scope: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1113,7 +1113,7 @@ unsafe fn log_map_result(
         local_line,
     );
 }
-pub unsafe extern "C" fn xdebug_debugger_map_remote_to_local(
+pub unsafe fn xdebug_debugger_map_remote_to_local(
     mut remote_filename: *mut zend_string,
     mut remote_lineno: ::core::ffi::c_int,
     mut local_path: *mut *mut xdebug_str,
@@ -1166,7 +1166,7 @@ pub unsafe extern "C" fn xdebug_debugger_map_remote_to_local(
     *must_free = true_0 != 0;
     return XDEBUG_PATH_MAP_RESULT_UNKNOWN;
 }
-pub unsafe extern "C" fn xdebug_debugger_statement_call(
+pub unsafe fn xdebug_debugger_statement_call(
     mut filename: *mut zend_string,
     mut lineno: ::core::ffi::c_int,
 ) {
@@ -1418,7 +1418,7 @@ pub unsafe extern "C" fn xdebug_debugger_statement_call(
         xdebug_str_free(mapped_path);
     }
 }
-pub unsafe extern "C" fn xdebug_debugger_throw_exception_hook(
+pub unsafe fn xdebug_debugger_throw_exception_hook(
     mut exception: *mut zend_object,
     mut file: *mut zval,
     mut line: *mut zval,
@@ -1521,7 +1521,7 @@ pub unsafe extern "C" fn xdebug_debugger_throw_exception_hook(
         xdebug_str_free(mapped_path);
     }
 }
-pub unsafe extern "C" fn xdebug_debugger_error_cb(
+pub unsafe fn xdebug_debugger_error_cb(
     mut error_filename: *mut zend_string,
     mut error_lineno: ::core::ffi::c_int,
     mut type_0: ::core::ffi::c_int,
@@ -1977,13 +1977,13 @@ unsafe fn xdebug_unhook_output_handlers() {
 pub unsafe extern "C" fn xdebug_debugger_zend_startup() {
     xdebug_hook_output_handlers();
 }
-pub unsafe extern "C" fn xdebug_debugger_zend_shutdown() {
+pub unsafe fn xdebug_debugger_zend_shutdown() {
     xdebug_unhook_output_handlers();
 }
-pub unsafe extern "C" fn xdebug_debugger_minit() {
+pub unsafe fn xdebug_debugger_minit() {
     xdebug_globals.globals.debugger.breakpoint_count = 0 as ::core::ffi::c_uint;
 }
-pub unsafe extern "C" fn xdebug_debugger_minfo() {
+pub unsafe fn xdebug_debugger_minfo() {
     php_info_print_table_start();
     php_info_print_table_header(
         2 as ::core::ffi::c_int,
@@ -1997,7 +1997,7 @@ pub unsafe extern "C" fn xdebug_debugger_minfo() {
     );
     php_info_print_table_end();
 }
-pub unsafe extern "C" fn xdebug_debugger_rinit() {
+pub unsafe fn xdebug_debugger_rinit() {
     let mut idekey: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2092,7 +2092,7 @@ pub unsafe extern "C" fn xdebug_debugger_rinit() {
         ::core::ffi::c_char,
     >();
 }
-pub unsafe extern "C" fn xdebug_debugger_post_deactivate() {
+pub unsafe fn xdebug_debugger_post_deactivate() {
     if xdebug_globals.globals.debugger.remote_connection_enabled {
         (*xdebug_globals.globals.debugger.context.handler)
             .remote_deinit
@@ -2144,7 +2144,7 @@ pub unsafe extern "C" fn xdebug_debugger_post_deactivate() {
         >();
     }
 }
-pub unsafe extern "C" fn xdebug_debugger_get_breakable_lines_from_oparray(
+pub unsafe fn xdebug_debugger_get_breakable_lines_from_oparray(
     mut opa: *mut zend_op_array,
 ) -> *mut xdebug_set {
     let mut i: ::core::ffi::c_int = 0;
@@ -2369,7 +2369,7 @@ unsafe fn resolve_breakpoints_for_class(
     }
     resolve_breakpoints_for_property_hooks(file_function_lines_list, ce, filename);
 }
-pub unsafe extern "C" fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
+pub unsafe fn xdebug_debugger_compile_file(mut op_array: *mut zend_op_array) {
     let mut function_op_array: *mut zend_op_array = ::core::ptr::null_mut::<
         zend_op_array,
     >();
@@ -2522,7 +2522,7 @@ pub unsafe extern "C" fn xdebug_debugger_register_eval(
         resolve_breakpoints_for_eval(eval_id, (*fse).op_array);
     }
 }
-pub unsafe extern "C" fn xdebug_debugger_restart_if_pid_changed() {
+pub unsafe fn xdebug_debugger_restart_if_pid_changed() {
     let mut pid: zend_ulong = 0;
     if !xdebug_globals.globals.debugger.remote_connection_enabled {
         return;

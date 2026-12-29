@@ -617,7 +617,7 @@ unsafe fn xdebug_path_info_make_sure_level_exists(
         }
     }
 }
-pub unsafe extern "C" fn xdebug_path_info_add_path_for_level(
+pub unsafe fn xdebug_path_info_add_path_for_level(
     mut path_info: *mut xdebug_path_info,
     mut path: *mut xdebug_path,
     mut level: ::core::ffi::c_uint,
@@ -626,14 +626,14 @@ pub unsafe extern "C" fn xdebug_path_info_add_path_for_level(
     let ref mut fresh1 = *(*path_info).paths.offset(level as isize);
     *fresh1 = path;
 }
-pub unsafe extern "C" fn xdebug_path_info_get_path_for_level(
+pub unsafe fn xdebug_path_info_get_path_for_level(
     mut path_info: *mut xdebug_path_info,
     mut level: ::core::ffi::c_uint,
 ) -> *mut xdebug_path {
     xdebug_path_info_make_sure_level_exists(path_info, level);
     return *(*path_info).paths.offset(level as isize);
 }
-pub unsafe extern "C" fn xdebug_path_new(
+pub unsafe fn xdebug_path_new(
     mut old_path: *mut xdebug_path,
 ) -> *mut xdebug_path {
     let mut tmp: *mut xdebug_path = ::core::ptr::null_mut::<xdebug_path>();
@@ -649,7 +649,7 @@ pub unsafe extern "C" fn xdebug_path_new(
     }
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_path_free(mut path: *mut xdebug_path) {
+pub unsafe fn xdebug_path_free(mut path: *mut xdebug_path) {
     if !(*path).elements.is_null() {
         free((*path).elements as *mut ::core::ffi::c_void);
     }
@@ -714,7 +714,7 @@ unsafe fn xdebug_branch_find_path(
     }
     xdebug_path_info_add_path(&raw mut (*branch_info).path_info, new_path);
 }
-pub unsafe extern "C" fn xdebug_path_info_ctor() -> *mut xdebug_path_info {
+pub unsafe fn xdebug_path_info_ctor() -> *mut xdebug_path_info {
     let mut tmp: *mut xdebug_path_info = ::core::ptr::null_mut::<xdebug_path_info>();
     tmp = malloc(::core::mem::size_of::<xdebug_path_info>() as size_t)
         as *mut xdebug_path_info;
@@ -724,7 +724,7 @@ pub unsafe extern "C" fn xdebug_path_info_ctor() -> *mut xdebug_path_info {
     (*tmp).path_hash = ::core::ptr::null_mut::<xdebug_hash>();
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_path_info_dtor(mut path_info: *mut xdebug_path_info) {
+pub unsafe fn xdebug_path_info_dtor(mut path_info: *mut xdebug_path_info) {
     let mut i: ::core::ffi::c_uint = 0;
     i = 0 as ::core::ffi::c_uint;
     while i < (*path_info).paths_count {
@@ -739,7 +739,7 @@ pub unsafe extern "C" fn xdebug_path_info_dtor(mut path_info: *mut xdebug_path_i
     }
     free(path_info as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_create_key_for_path(
+pub unsafe fn xdebug_create_key_for_path(
     mut path: *mut xdebug_path,
     mut str: *mut xdebug_str,
 ) {
@@ -807,7 +807,7 @@ pub unsafe extern "C" fn xdebug_branch_find_paths(
         i = i.wrapping_add(1);
     }
 }
-pub unsafe extern "C" fn xdebug_branch_info_mark_reached(
+pub unsafe fn xdebug_branch_info_mark_reached(
     mut filename: *mut zend_string,
     mut function_name: *mut ::core::ffi::c_char,
     mut op_array: *mut zend_op_array,
@@ -989,7 +989,7 @@ pub unsafe extern "C" fn xdebug_branch_info_mark_reached(
             as ::core::ffi::c_int;
     }
 }
-pub unsafe extern "C" fn xdebug_branch_info_mark_end_of_function_reached(
+pub unsafe fn xdebug_branch_info_mark_end_of_function_reached(
     mut filename: *mut zend_string,
     mut function_name: *mut ::core::ffi::c_char,
     mut key: *mut ::core::ffi::c_char,

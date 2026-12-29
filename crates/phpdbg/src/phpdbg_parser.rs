@@ -1363,7 +1363,7 @@ extern "C" fn yydestruct(
         yymsg = b"Deleting\0" as *const u8 as *const ::core::ffi::c_char;
     }
 }
-pub unsafe extern "C" fn phpdbg_parse() -> ::core::ffi::c_int {
+pub unsafe fn phpdbg_parse() -> ::core::ffi::c_int {
     let mut current_block: u64;
     let mut yychar: ::core::ffi::c_int = 0;
     static mut yyval_default: PHPDBG_STYPE = _phpdbg_param {

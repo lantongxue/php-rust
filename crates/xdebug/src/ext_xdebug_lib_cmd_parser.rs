@@ -36,7 +36,7 @@ pub const STATE_VALUE_FOLLOWS_FIRST_CHAR: ::core::ffi::c_int = 4;
 pub const STATE_VALUE_FOLLOWS: ::core::ffi::c_int = 5;
 pub const STATE_SKIP_CHAR: ::core::ffi::c_int = 6;
 pub const STATE_ESCAPED_CHAR_FOLLOWS: ::core::ffi::c_int = 7;
-pub unsafe extern "C" fn xdebug_cmd_arg_dtor(mut arg: *mut xdebug_dbgp_arg) {
+pub unsafe fn xdebug_cmd_arg_dtor(mut arg: *mut xdebug_dbgp_arg) {
     let mut i: ::core::ffi::c_int = 0;
     i = 0 as ::core::ffi::c_int;
     while i < 27 as ::core::ffi::c_int {
@@ -47,7 +47,7 @@ pub unsafe extern "C" fn xdebug_cmd_arg_dtor(mut arg: *mut xdebug_dbgp_arg) {
     }
     free(arg as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_cmd_parse(
+pub unsafe fn xdebug_cmd_parse(
     mut line: *const ::core::ffi::c_char,
     mut cmd: *mut *mut ::core::ffi::c_char,
     mut ret_args: *mut *mut xdebug_dbgp_arg,

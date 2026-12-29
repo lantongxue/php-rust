@@ -744,7 +744,7 @@ unsafe fn xdebug_create_socket_unix(
     }
     return sockfd;
 }
-pub unsafe extern "C" fn set_keepalive_options(mut fd: ::core::ffi::c_int) {
+pub unsafe fn set_keepalive_options(mut fd: ::core::ffi::c_int) {
     let mut optval: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
     let mut optlen: ::core::ffi::c_int = ::core::mem::size_of::<::core::ffi::c_int>()
         as ::core::ffi::c_int;
@@ -1162,7 +1162,7 @@ unsafe fn xdebug_create_socket(
     }
     return sockfd;
 }
-pub unsafe extern "C" fn xdebug_close_socket(mut socketfd: ::core::ffi::c_int) {
+pub unsafe fn xdebug_close_socket(mut socketfd: ::core::ffi::c_int) {
     close(socketfd);
 }
 unsafe fn get_client_discovery_address(
@@ -1607,26 +1607,26 @@ unsafe fn xdebug_init_debugger() {
     }
     xdebug_str_free(connection_attempts);
 }
-pub unsafe extern "C" fn xdebug_abort_debugger() {
+pub unsafe fn xdebug_abort_debugger() {
     if xdebug_globals.globals.debugger.remote_connection_enabled {
         xdebug_mark_debug_connection_not_active();
     }
 }
-pub unsafe extern "C" fn xdebug_restart_debugger() {
+pub unsafe fn xdebug_restart_debugger() {
     xdebug_abort_debugger();
     xdebug_init_debugger();
 }
-pub unsafe extern "C" fn xdebug_mark_debug_connection_active() {
+pub unsafe fn xdebug_mark_debug_connection_active() {
     xdebug_globals.globals.debugger.remote_connection_enabled = 1 as ::core::ffi::c_int
         != 0;
     xdebug_globals.globals.debugger.remote_connection_pid = xdebug_get_pid();
 }
-pub unsafe extern "C" fn xdebug_mark_debug_connection_pending() {
+pub unsafe fn xdebug_mark_debug_connection_pending() {
     xdebug_globals.globals.debugger.remote_connection_enabled = 0 as ::core::ffi::c_int
         != 0;
     xdebug_globals.globals.debugger.remote_connection_pid = 0 as zend_ulong;
 }
-pub unsafe extern "C" fn xdebug_mark_debug_connection_not_active() {
+pub unsafe fn xdebug_mark_debug_connection_not_active() {
     if xdebug_globals.globals.debugger.remote_connection_enabled {
         xdebug_close_socket(xdebug_globals.globals.debugger.context.socket);
     }
@@ -1634,7 +1634,7 @@ pub unsafe extern "C" fn xdebug_mark_debug_connection_not_active() {
         != 0;
     xdebug_globals.globals.debugger.remote_connection_pid = 0 as zend_ulong;
 }
-pub unsafe extern "C" fn xdebug_should_ignore() -> bool {
+pub unsafe fn xdebug_should_ignore() -> bool {
     let mut ignore_value: *const ::core::ffi::c_char = ::core::ptr::null::<
         ::core::ffi::c_char,
     >();
@@ -1675,7 +1675,7 @@ pub unsafe extern "C" fn xdebug_should_ignore() -> bool {
     );
     return true_0 != 0;
 }
-pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_connect_to_client() {
+pub unsafe fn xdebug_debug_init_if_requested_on_connect_to_client() {
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1692,7 +1692,7 @@ pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_connect_to_client() {
         xdebug_init_debugger();
     }
 }
-pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_error() {
+pub unsafe fn xdebug_debug_init_if_requested_on_error() {
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1709,7 +1709,7 @@ pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_error() {
         xdebug_init_debugger();
     }
 }
-pub unsafe extern "C" fn xdebug_debug_init_if_requested_on_xdebug_break() {
+pub unsafe fn xdebug_debug_init_if_requested_on_xdebug_break() {
     if if xdebug_global_mode & (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int != 0
     {
         1 as ::core::ffi::c_int
@@ -1906,7 +1906,7 @@ unsafe fn xdebug_handle_stop_session() {
         );
     }
 }
-pub unsafe extern "C" fn xdebug_debug_init_if_requested_at_startup() {
+pub unsafe fn xdebug_debug_init_if_requested_at_startup() {
     let mut found_trigger_value: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();

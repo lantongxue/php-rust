@@ -2014,7 +2014,7 @@ pub unsafe extern "C" fn zif_phpdbg_start_oplog(
     (*phpdbg_globals.oplog_cur).next = ::core::ptr::null_mut::<phpdbg_oplog_entry>();
 }
 #[inline(always)]
-extern "C" fn phpdbg_is_ignored_opcode(mut opcode: uint8_t) -> bool {
+fn phpdbg_is_ignored_opcode(mut opcode: uint8_t) -> bool {
     return opcode as ::core::ffi::c_int == ZEND_NOP
         || opcode as ::core::ffi::c_int == ZEND_OP_DATA
         || opcode as ::core::ffi::c_int == ZEND_FE_FREE
@@ -2989,7 +2989,7 @@ unsafe extern "C" fn phpdbg_stdiop_write(
         .php_stdiop_write
         .expect("non-null function pointer")(stream, buf, count);
 }
-pub unsafe extern "C" fn phpdbg_register_file_handles() {
+pub unsafe fn phpdbg_register_file_handles() {
     let mut zin: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

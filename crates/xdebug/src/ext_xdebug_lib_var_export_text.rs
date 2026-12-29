@@ -1307,7 +1307,7 @@ unsafe fn xdebug_var_export_text_ansi(
     }
     xdebug_str_addc(str, '\n' as i32 as ::core::ffi::c_char);
 }
-pub unsafe extern "C" fn xdebug_get_zval_value_text_ansi(
+pub unsafe fn xdebug_get_zval_value_text_ansi(
     mut val: *mut zval,
     mut mode: ::core::ffi::c_int,
     mut debug_zval: ::core::ffi::c_int,
@@ -1589,7 +1589,7 @@ unsafe fn xdebug_var_synopsis_text_ansi(
         }
     };
 }
-pub unsafe extern "C" fn xdebug_get_zval_synopsis_text_ansi(
+pub unsafe fn xdebug_get_zval_synopsis_text_ansi(
     mut val: *mut zval,
     mut mode: ::core::ffi::c_int,
     mut debug_zval: ::core::ffi::c_int,

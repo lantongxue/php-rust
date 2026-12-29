@@ -493,7 +493,7 @@ unsafe fn parse_nl_msg(
     }
     return nlmsg_type;
 }
-pub unsafe extern "C" fn xdebug_get_ip_for_interface(
+pub unsafe fn xdebug_get_ip_for_interface(
     mut iface: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
@@ -601,7 +601,7 @@ unsafe fn get_gateway_and_iface(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
+pub unsafe fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
     let mut addr: in_addr_t = 0 as in_addr_t;
     let mut iface: [::core::ffi::c_char; 16] = [0; 16];
     let mut addrbuf: [::core::ffi::c_char; 46] = [0; 46];
@@ -624,7 +624,7 @@ pub unsafe extern "C" fn xdebug_get_gateway_ip() -> *mut ::core::ffi::c_char {
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe extern "C" fn xdebug_get_private_nameserver() -> *mut ::core::ffi::c_char {
+pub unsafe fn xdebug_get_private_nameserver() -> *mut ::core::ffi::c_char {
     let mut res: res_state = malloc(::core::mem::size_of::<__res_state>() as size_t)
         as res_state;
     let mut ns_addr: in_addr_t = 0 as in_addr_t;
