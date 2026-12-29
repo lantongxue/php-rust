@@ -1732,7 +1732,7 @@ unsafe fn xdebug_env_config() {
     }
     xdebug_arg_dtor(parts);
 }
-pub unsafe extern "C" fn xdebug_is_output_tty() -> ::core::ffi::c_int {
+pub unsafe fn xdebug_is_output_tty() -> ::core::ffi::c_int {
     if xdebug_globals.globals.base.output_is_tty == OUTPUT_NOT_CHECKED {
         xdebug_globals.globals.base.output_is_tty = isatty(STDOUT_FILENO);
     }

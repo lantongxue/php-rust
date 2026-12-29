@@ -94,7 +94,7 @@ unsafe fn xdebug_xml_return_text_node(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_xml_return_node(
+pub unsafe fn xdebug_xml_return_node(
     mut node: *mut xdebug_xml_node,
     mut output: *mut xdebug_str,
 ) {
@@ -160,7 +160,7 @@ pub unsafe extern "C" fn xdebug_xml_node_init_ex(
     (*xml).free_tag = free_tag;
     return xml;
 }
-pub unsafe extern "C" fn xdebug_xml_add_attribute_exl(
+pub unsafe fn xdebug_xml_add_attribute_exl(
     mut xml: *mut xdebug_xml_node,
     mut attribute: *const ::core::ffi::c_char,
     mut attribute_len: size_t,
@@ -189,7 +189,7 @@ pub unsafe extern "C" fn xdebug_xml_add_attribute_exl(
     }
     *ptr = attr;
 }
-pub unsafe extern "C" fn xdebug_xml_get_attribute_value(
+pub unsafe fn xdebug_xml_get_attribute_value(
     mut xml: *mut xdebug_xml_node,
     mut attribute: *const ::core::ffi::c_char,
 ) -> *mut xdebug_str {
@@ -222,7 +222,7 @@ unsafe fn xdebug_xml_text_node_dtor(mut node: *mut xdebug_xml_text_node) {
     }
     free(node as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn xdebug_xml_add_text(
+pub unsafe fn xdebug_xml_add_text(
     mut xml: *mut xdebug_xml_node,
     mut text: *mut ::core::ffi::c_char,
 ) {
@@ -234,7 +234,7 @@ pub unsafe extern "C" fn xdebug_xml_add_text(
         0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn xdebug_xml_add_text_encode(
+pub unsafe fn xdebug_xml_add_text_encode(
     mut xml: *mut xdebug_xml_node,
     mut text: *mut ::core::ffi::c_char,
 ) {

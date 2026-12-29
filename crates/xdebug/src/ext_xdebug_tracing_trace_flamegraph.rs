@@ -431,7 +431,7 @@ unsafe fn compute_inclusive_value(
     }
     return value;
 }
-pub unsafe extern "C" fn xdebug_trace_flamegraph_init(
+pub unsafe fn xdebug_trace_flamegraph_init(
     mut fname: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut mode: ::core::ffi::c_int,

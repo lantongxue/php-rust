@@ -606,7 +606,7 @@ unsafe fn add_xml_attribute_or_element(
         );
     };
 }
-pub unsafe extern "C" fn xdebug_var_xml_attach_uninitialized_var(
+pub unsafe fn xdebug_var_xml_attach_uninitialized_var(
     mut options: *mut xdebug_var_export_options,
     mut node: *mut xdebug_xml_node,
     mut name: *mut xdebug_str,
@@ -1411,7 +1411,7 @@ unsafe fn xdebug_var_xml_attach_property_with_contents(
         );
     };
 }
-pub unsafe extern "C" fn xdebug_var_xml_attach_static_vars(
+pub unsafe fn xdebug_var_xml_attach_static_vars(
     mut node: *mut xdebug_xml_node,
     mut options: *mut xdebug_var_export_options,
     mut ce: *mut zend_class_entry,
@@ -1557,7 +1557,7 @@ pub unsafe extern "C" fn xdebug_var_xml_attach_static_vars(
     );
     xdebug_xml_add_child(node, static_container);
 }
-pub unsafe extern "C" fn xdebug_var_export_xml_node(
+pub unsafe fn xdebug_var_export_xml_node(
     mut struc: *mut *mut zval,
     mut name: *mut xdebug_str,
     mut node: *mut xdebug_xml_node,
@@ -2017,7 +2017,7 @@ xdebug_xml_add_attribute_exl(node, b"type\0" as *const u8 as *const ::core::ffi:
         }
     }
 }
-pub unsafe extern "C" fn xdebug_get_zval_value_xml_node_ex(
+pub unsafe fn xdebug_get_zval_value_xml_node_ex(
     mut name: *mut xdebug_str,
     mut val: *mut zval,
     mut var_type: ::core::ffi::c_int,

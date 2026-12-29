@@ -506,7 +506,7 @@ unsafe fn xdebug_select_trace_handler(
     }
     return tmp;
 }
-pub unsafe extern "C" fn xdebug_trace_open_file(
+pub unsafe fn xdebug_trace_open_file(
     mut requested_filename: *mut ::core::ffi::c_char,
     mut script_filename: *mut zend_string,
     mut options: ::core::ffi::c_long,
@@ -629,7 +629,7 @@ unsafe extern "C" fn xdebug_stop_trace() {
         )(xdebug_globals.globals.tracing.trace_context);
     xdebug_globals.globals.tracing.trace_context = NULL_0;
 }
-pub unsafe extern "C" fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
+pub unsafe fn xdebug_get_trace_filename() -> *mut ::core::ffi::c_char {
     if !(!xdebug_globals.globals.tracing.trace_context.is_null()
         && !xdebug_globals.globals.tracing.trace_handler.is_null()
         && (*xdebug_globals.globals.tracing.trace_handler).get_filename.is_some())
@@ -781,7 +781,7 @@ pub unsafe extern "C" fn zif_xdebug_get_tracefile_name(
     (*__z).value.str_0 = __s as *mut zend_string;
     (*__z).u1.type_info = IS_STRING_EX as uint32_t;
 }
-extern "C" fn get_assign_operation(
+fn get_assign_operation(
     mut extended_value: uint32_t,
 ) -> *const ::core::ffi::c_char {
     match extended_value {
@@ -1663,7 +1663,7 @@ pub unsafe extern "C" fn xdebug_post_dec_obj_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_assign_concat_handler(
+pub unsafe fn xdebug_assign_concat_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {
     return xdebug_common_assign_dim_handler(
@@ -1751,13 +1751,13 @@ pub unsafe extern "C" fn xdebug_post_dec_static_prop_handler(
         execute_data,
     );
 }
-pub unsafe extern "C" fn xdebug_init_tracing_globals(
+pub unsafe fn xdebug_init_tracing_globals(
     mut xg: *mut xdebug_tracing_globals_t,
 ) {
     (*xg).trace_handler = ::core::ptr::null_mut::<xdebug_trace_handler_t>();
     (*xg).trace_context = NULL_0;
 }
-pub unsafe extern "C" fn xdebug_tracing_minit(
+pub unsafe fn xdebug_tracing_minit(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
@@ -1930,7 +1930,7 @@ pub unsafe extern "C" fn xdebug_tracing_minit(
         ),
     );
 }
-pub unsafe extern "C" fn xdebug_tracing_register_constants(
+pub unsafe fn xdebug_tracing_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) {
@@ -1983,20 +1983,20 @@ pub unsafe extern "C" fn xdebug_tracing_register_constants(
         module_number,
     );
 }
-pub unsafe extern "C" fn xdebug_tracing_rinit() {
+pub unsafe fn xdebug_tracing_rinit() {
     xdebug_globals.globals.tracing.trace_handler = ::core::ptr::null_mut::<
         xdebug_trace_handler_t,
     >();
     xdebug_globals.globals.tracing.trace_context = NULL_0;
     xdebug_disable_opcache_optimizer();
 }
-pub unsafe extern "C" fn xdebug_tracing_post_deactivate() {
+pub unsafe fn xdebug_tracing_post_deactivate() {
     if !xdebug_globals.globals.tracing.trace_context.is_null() {
         xdebug_stop_trace();
     }
     xdebug_globals.globals.tracing.trace_context = NULL_0;
 }
-pub unsafe extern "C" fn xdebug_tracing_init_if_requested(
+pub unsafe fn xdebug_tracing_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
     if xdebug_lib_start_with_request(XDEBUG_MODE_TRACING) != 0
@@ -2129,13 +2129,13 @@ pub unsafe extern "C" fn xdebug_tracing_execute_internal_end(
             )(xdebug_globals.globals.tracing.trace_context, fse, return_value);
     }
 }
-pub unsafe extern "C" fn xdebug_tracing_save_trace_context(
+pub unsafe fn xdebug_tracing_save_trace_context(
     mut original_trace_context: *mut *mut ::core::ffi::c_void,
 ) {
     *original_trace_context = xdebug_globals.globals.tracing.trace_context;
     xdebug_globals.globals.tracing.trace_context = NULL_0;
 }
-pub unsafe extern "C" fn xdebug_tracing_restore_trace_context(
+pub unsafe fn xdebug_tracing_restore_trace_context(
     mut original_trace_context: *mut ::core::ffi::c_void,
 ) {
     xdebug_globals.globals.tracing.trace_context = original_trace_context;
