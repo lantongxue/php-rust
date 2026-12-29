@@ -1576,7 +1576,7 @@ unsafe extern "C" fn pgsql_stmt_param_hook(
                             php_file_le_pstream(),
                         ) as *mut php_stream;
                         if php_zend_type_core::ptr_is_present(stm.is_null()) {
-                            if (*stm).ops == &raw const pdo_pgsql_lob_stream_ops {
+                            if (*stm).ops == &raw const pdo_pgsql_lob_stream_ops as *const _ {
                                 let mut self_0: *mut pdo_pgsql_lob_self = (*stm).abstract_0
                                     as *mut pdo_pgsql_lob_self;
                                 let mut P: *mut pdo_pgsql_bound_param = (*param).driver_data

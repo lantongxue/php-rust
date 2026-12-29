@@ -1342,7 +1342,7 @@ unsafe extern "C" fn spl_filesystem_object_new(
 #[inline]
 unsafe fn spl_intern_is_glob(mut intern: *const spl_filesystem_object) -> bool {
     return php_zend_type_core::ptr_is_present((*intern).u.dir.dirp.is_null())
-        && (*(*intern).u.dir.dirp).ops == &raw const php_glob_stream_ops;
+        && (*(*intern).u.dir.dirp).ops == &raw const php_glob_stream_ops as *const _;
 }
 #[no_mangle]
 pub unsafe extern "C" fn spl_filesystem_object_get_path(
@@ -4292,7 +4292,7 @@ pub unsafe extern "C" fn zim_GlobIterator_count(
         );
     };
 }
-static mut spl_filesystem_dir_it_funcs: zend_object_iterator_funcs = {
+static spl_filesystem_dir_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             spl_filesystem_dir_it_dtor,
@@ -4319,7 +4319,7 @@ static mut spl_filesystem_dir_it_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn spl_filesystem_dir_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -4344,7 +4344,7 @@ unsafe extern "C" fn spl_filesystem_dir_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const spl_filesystem_dir_it_funcs;
+    (*iterator).intern.funcs = &raw const spl_filesystem_dir_it_funcs as *const _;
     (*iterator).current = *object;
     return &raw mut (*iterator).intern;
 }
@@ -4536,7 +4536,7 @@ unsafe extern "C" fn spl_filesystem_tree_it_rewind(mut iter: *mut zend_object_it
         (*iterator).current.u1.type_info = IS_UNDEF as uint32_t;
     }
 }
-static mut spl_filesystem_tree_it_funcs: zend_object_iterator_funcs = {
+static spl_filesystem_tree_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             spl_filesystem_tree_it_dtor,
@@ -4563,7 +4563,7 @@ static mut spl_filesystem_tree_it_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn spl_filesystem_tree_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -4588,7 +4588,7 @@ unsafe extern "C" fn spl_filesystem_tree_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const spl_filesystem_tree_it_funcs;
+    (*iterator).intern.funcs = &raw const spl_filesystem_tree_it_funcs as *const _;
     return &raw mut (*iterator).intern;
 }
 unsafe fn spl_filesystem_file_cannot_read(mut intern: *mut spl_filesystem_object) {
@@ -10221,7 +10221,7 @@ unsafe fn register_class_SplFileInfo(
         strlen(b"SplFileInfo\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplFileInfo_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -10415,7 +10415,7 @@ unsafe fn register_class_DirectoryIterator(
         strlen(b"DirectoryIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_DirectoryIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -10578,7 +10578,7 @@ unsafe fn register_class_FilesystemIterator(
         strlen(b"FilesystemIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_FilesystemIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11049,7 +11049,7 @@ unsafe fn register_class_RecursiveDirectoryIterator(
         strlen(b"RecursiveDirectoryIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveDirectoryIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11213,7 +11213,7 @@ unsafe fn register_class_GlobIterator(
         strlen(b"GlobIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_GlobIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11374,7 +11374,7 @@ unsafe fn register_class_SplFileObject(
         strlen(b"SplFileObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplFileObject_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11642,7 +11642,7 @@ unsafe fn register_class_SplTempFileObject(
         strlen(b"SplTempFileObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplTempFileObject_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

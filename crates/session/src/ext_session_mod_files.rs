@@ -211,7 +211,7 @@ pub const FD_CLOEXEC: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const FILE_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"sess_\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[no_mangle]
-pub static mut ps_mod_files: ps_module = {
+pub static ps_mod_files: php_zend_helpers::SyncStatic<ps_module> = php_zend_helpers::SyncStatic({
     ps_module_struct {
         s_name: b"files\0" as *const u8 as *const ::core::ffi::c_char,
         s_open: Some(
@@ -251,7 +251,7 @@ pub static mut ps_mod_files: ps_module = {
                ,
         ),
     }
-};
+});
 unsafe fn ps_files_path_create(
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,

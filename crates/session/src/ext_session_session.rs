@@ -2511,7 +2511,7 @@ unsafe extern "C" fn OnUpdateSaveHandler(
         }
         return FAILURE as ::core::ffi::c_int;
     }
-    if !ps_globals.set_handler && tmp == &raw const ps_mod_user {
+    if !ps_globals.set_handler && tmp == &raw const ps_mod_user as *const _ {
         php_error_docref(
             ::core::ptr::null::<::core::ffi::c_char>(),
             err_type,
@@ -4094,8 +4094,8 @@ pub const MAX_MODULES: ::core::ffi::c_int = 32 as ::core::ffi::c_int;
 pub const PREDEFINED_MODULES: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static mut ps_modules: [*const ps_module; 33] = {
     [
-        &raw const ps_mod_files,
-        &raw const ps_mod_user,
+        &raw const ps_mod_files as *const _,
+        &raw const ps_mod_user as *const _,
         ::core::ptr::null::<ps_module>(),
         ::core::ptr::null::<ps_module>(),
         ::core::ptr::null::<ps_module>(),
@@ -6492,7 +6492,7 @@ pub unsafe extern "C" fn zif_session_set_save_handler(
         }
         if ps_globals.session_status as ::core::ffi::c_uint
             != php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
-            && (php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) || ps_globals.mod_0 != &raw const ps_mod_user)
+            && (php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) || ps_globals.mod_0 != &raw const ps_mod_user as *const _)
         {
             set_user_save_handler_ini();
         }
@@ -6726,7 +6726,7 @@ pub unsafe extern "C" fn zif_session_set_save_handler(
         b"session_shutdown\0" as *const u8 as *const ::core::ffi::c_char,
         strlen(b"session_shutdown\0" as *const u8 as *const ::core::ffi::c_char),
     );
-    if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) || ps_globals.mod_0 != &raw const ps_mod_user {
+    if php_zend_type_core::ptr_is_absent(ps_globals.mod_0.is_null()) || ps_globals.mod_0 != &raw const ps_mod_user as *const _ {
         set_user_save_handler_ini();
     }
     if !(zval_get_type(&raw mut ps_globals.mod_user_names.ps_open) as ::core::ffi::c_int
@@ -11509,7 +11509,7 @@ unsafe fn register_class_SessionHandlerInterface() -> *mut zend_class_entry {
         strlen(b"SessionHandlerInterface\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SessionHandlerInterface_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
@@ -11665,7 +11665,7 @@ unsafe fn register_class_SessionIdInterface() -> *mut zend_class_entry {
         strlen(b"SessionIdInterface\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SessionIdInterface_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
@@ -11825,7 +11825,7 @@ unsafe fn register_class_SessionUpdateTimestampHandlerInterface() -> *mut zend_c
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SessionUpdateTimestampHandlerInterface_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_interface(&raw mut ce);
@@ -11984,7 +11984,7 @@ unsafe fn register_class_SessionHandler(
         strlen(b"SessionHandler\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SessionHandler_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(

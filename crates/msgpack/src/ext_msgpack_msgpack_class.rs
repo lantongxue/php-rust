@@ -2956,7 +2956,7 @@ pub unsafe extern "C" fn msgpack_init_class() {
         strlen(b"MessagePack\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw mut msgpack_base_methods
         as *mut zend_function_entry;
     msgpack_ce = zend_register_internal_class(&raw mut ce);
@@ -3007,7 +3007,7 @@ pub unsafe extern "C" fn msgpack_init_class() {
         strlen(b"MessagePackUnpacker\0" as *const u8 as *const ::core::ffi::c_char),
         1 as ::core::ffi::c_int != 0,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw mut msgpack_unpacker_methods
         as *mut zend_function_entry;
     msgpack_unpacker_ce = zend_register_internal_class(&raw mut ce);

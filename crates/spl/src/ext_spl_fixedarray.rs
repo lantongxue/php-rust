@@ -1687,7 +1687,7 @@ unsafe fn register_class_SplFixedArray(
         strlen(b"SplFixedArray\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplFixedArray_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -3313,7 +3313,7 @@ unsafe extern "C" fn spl_fixedarray_it_move_forward(mut iter: *mut zend_object_i
     let ref mut fresh6 = (*(iter as *mut spl_fixedarray_it)).current;
     *fresh6 += 1;
 }
-static mut spl_fixedarray_it_funcs: zend_object_iterator_funcs = {
+static spl_fixedarray_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(spl_fixedarray_it_dtor),
         valid: Some(
@@ -3337,7 +3337,7 @@ static mut spl_fixedarray_it_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn spl_fixedarray_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -3427,7 +3427,7 @@ unsafe extern "C" fn spl_fixedarray_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const spl_fixedarray_it_funcs;
+    (*iterator).intern.funcs = &raw const spl_fixedarray_it_funcs as *const _;
     return &raw mut (*iterator).intern;
 }
 #[no_mangle]

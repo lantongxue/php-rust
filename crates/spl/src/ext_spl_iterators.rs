@@ -1677,7 +1677,7 @@ unsafe extern "C" fn spl_recursive_it_rewind(mut iter: *mut zend_object_iterator
         &raw mut (*iter).data,
     );
 }
-static mut spl_recursive_it_iterator_funcs: zend_object_iterator_funcs = {
+static spl_recursive_it_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(spl_recursive_it_dtor),
         valid: Some(
@@ -1701,7 +1701,7 @@ static mut spl_recursive_it_iterator_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn spl_recursive_it_get_iterator(
     mut ce: *mut zend_class_entry,
     mut zobject: *mut zval,
@@ -1801,7 +1801,7 @@ unsafe extern "C" fn spl_recursive_it_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const spl_recursive_it_iterator_funcs;
+    (*iterator).intern.funcs = &raw const spl_recursive_it_iterator_funcs as *const _;
     return iterator as *mut zend_object_iterator;
 }
 unsafe fn spl_get_iterator_from_aggregate(
@@ -11046,7 +11046,7 @@ unsafe fn register_class_EmptyIterator(
         strlen(b"EmptyIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_EmptyIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11205,7 +11205,7 @@ unsafe fn register_class_CallbackFilterIterator(
         strlen(b"CallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_CallbackFilterIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11364,7 +11364,7 @@ unsafe fn register_class_RecursiveCallbackFilterIterator(
         strlen(b"RecursiveCallbackFilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveCallbackFilterIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11527,7 +11527,7 @@ unsafe fn register_class_RecursiveIterator(
         strlen(b"RecursiveIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11682,7 +11682,7 @@ unsafe fn register_class_RecursiveIteratorIterator(
         strlen(b"RecursiveIteratorIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveIteratorIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -11949,7 +11949,7 @@ unsafe fn register_class_OuterIterator(
         strlen(b"OuterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_OuterIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -12104,7 +12104,7 @@ unsafe fn register_class_IteratorIterator(
         strlen(b"IteratorIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_IteratorIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -12267,7 +12267,7 @@ unsafe fn register_class_FilterIterator(
         strlen(b"FilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_FilterIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -12426,7 +12426,7 @@ unsafe fn register_class_RecursiveFilterIterator(
         strlen(b"RecursiveFilterIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveFilterIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -12589,7 +12589,7 @@ unsafe fn register_class_ParentIterator(
         strlen(b"ParentIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ParentIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -12747,7 +12747,7 @@ unsafe fn register_class_SeekableIterator(
         strlen(b"SeekableIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SeekableIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -12902,7 +12902,7 @@ unsafe fn register_class_LimitIterator(
         strlen(b"LimitIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_LimitIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -13063,7 +13063,7 @@ unsafe fn register_class_CachingIterator(
         strlen(b"CachingIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_CachingIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -13385,7 +13385,7 @@ unsafe fn register_class_RecursiveCachingIterator(
         strlen(b"RecursiveCachingIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveCachingIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -13548,7 +13548,7 @@ unsafe fn register_class_NoRewindIterator(
         strlen(b"NoRewindIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_NoRewindIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -13706,7 +13706,7 @@ unsafe fn register_class_AppendIterator(
         strlen(b"AppendIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_AppendIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -13864,7 +13864,7 @@ unsafe fn register_class_InfiniteIterator(
         strlen(b"InfiniteIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_InfiniteIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -14022,7 +14022,7 @@ unsafe fn register_class_RegexIterator(
         strlen(b"RegexIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RegexIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -14388,7 +14388,7 @@ unsafe fn register_class_RecursiveRegexIterator(
         strlen(b"RecursiveRegexIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveRegexIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -14551,7 +14551,7 @@ unsafe fn register_class_RecursiveTreeIterator(
         strlen(b"RecursiveTreeIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveTreeIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

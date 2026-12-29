@@ -1352,7 +1352,7 @@ unsafe extern "C" fn php_pdosqlite3_stream_stat(
     (*ssb).sb.st_size = (*sqlite3_stream).size as __off_t;
     return 0 as ::core::ffi::c_int;
 }
-static mut php_stream_pdosqlite3_ops: php_stream_ops = {
+static php_stream_pdosqlite3_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_pdosqlite3_stream_write
@@ -1385,7 +1385,7 @@ static mut php_stream_pdosqlite3_ops: php_stream_ops = {
         ),
         set_option: None,
     }
-};
+});
 pub unsafe extern "C" fn zim_Pdo_Sqlite_openBlob(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1539,7 +1539,7 @@ pub unsafe extern "C" fn zim_Pdo_Sqlite_openBlob(
         mode = b"r+b\0" as *const u8 as *const ::core::ffi::c_char as *mut ::core::ffi::c_char;
     }
     stream = _php_stream_alloc(
-        &raw const php_stream_pdosqlite3_ops,
+        &raw const php_stream_pdosqlite3_ops as *const _,
         sqlite3_stream as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         mode,
@@ -3067,7 +3067,7 @@ unsafe fn register_class_Pdo_Sqlite(
         strlen(b"Pdo\\Sqlite\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Pdo_Sqlite_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

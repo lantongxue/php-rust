@@ -513,7 +513,7 @@ extern "C" fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment>() as size_t;
 }
 #[no_mangle]
-pub static mut zend_alloc_mmap_handlers: zend_shared_memory_handlers = {
+pub static zend_alloc_mmap_handlers: php_zend_helpers::SyncStatic<zend_shared_memory_handlers> = php_zend_helpers::SyncStatic({
     zend_shared_memory_handlers {
         create_segments: Some(
             create_segments
@@ -524,7 +524,7 @@ pub static mut zend_alloc_mmap_handlers: zend_shared_memory_handlers = {
         ),
         segment_type_size: Some(segment_type_size),
     }
-};
+});
 pub const MAP_HUGETLB: ::core::ffi::c_int = 0x40000 as ::core::ffi::c_int;
 pub const PROT_READ: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
 pub const PROT_WRITE: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;

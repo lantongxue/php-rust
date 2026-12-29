@@ -782,7 +782,7 @@ pub const DBSETPWD: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const DBSETAPP: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
 pub const DBSETCHARSET: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const DBSETDBNAME: ::core::ffi::c_int = 14 as ::core::ffi::c_int;
-pub static mut pdo_dblib_datatypes: *mut zval = ::core::ptr::null::<zval>() as *mut zval;
+pub static pdo_dblib_datatypes: php_zend_helpers::SyncStatic<*mut zval> = php_zend_helpers::SyncStatic(::core::ptr::null::<zval>() as *mut zval);
 unsafe extern "C" fn dblib_fetch_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
@@ -1373,7 +1373,7 @@ unsafe extern "C" fn dblib_get_attribute(
     }
     return 1 as ::core::ffi::c_int;
 }
-static mut dblib_methods: pdo_dbh_methods = {
+static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(dblib_handle_closer),
         preparer: Some(
@@ -1420,7 +1420,7 @@ static mut dblib_methods: pdo_dbh_methods = {
         get_gc: None,
         scanner: None,
     }
-};
+});
 unsafe extern "C" fn pdo_dblib_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
@@ -1821,7 +1821,7 @@ unsafe extern "C" fn pdo_dblib_handle_factory(
         }
         i += 1;
     }
-    (*dbh).methods = &raw const dblib_methods;
+    (*dbh).methods = &raw const dblib_methods as *const _;
     (*dbh).driver_data = H as *mut ::core::ffi::c_void;
     if php_zend_type_core::value_is_zero(ret) {
         zend_throw_exception_ex(

@@ -3114,7 +3114,7 @@ pub unsafe extern "C" fn zim_SplHeap___unserialize(
         return;
     }
 }
-static mut spl_heap_it_funcs: zend_object_iterator_funcs = {
+static spl_heap_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(spl_heap_it_dtor),
         valid: Some(
@@ -3135,8 +3135,8 @@ static mut spl_heap_it_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
-static mut spl_pqueue_it_funcs: zend_object_iterator_funcs = {
+});
+static spl_pqueue_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(spl_heap_it_dtor),
         valid: Some(
@@ -3157,7 +3157,7 @@ static mut spl_pqueue_it_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe extern "C" fn spl_heap_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -3246,7 +3246,7 @@ unsafe extern "C" fn spl_heap_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).it.funcs = &raw const spl_heap_it_funcs;
+    (*iterator).it.funcs = &raw const spl_heap_it_funcs as *const _;
     (*iterator).ce = ce;
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return &raw mut (*iterator).it;
@@ -3339,7 +3339,7 @@ unsafe extern "C" fn spl_pqueue_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).it.funcs = &raw const spl_pqueue_it_funcs;
+    (*iterator).it.funcs = &raw const spl_pqueue_it_funcs as *const _;
     (*iterator).ce = ce;
     (*iterator).value.u1.type_info = IS_UNDEF as uint32_t;
     return &raw mut (*iterator).it;
@@ -4583,7 +4583,7 @@ unsafe fn register_class_SplPriorityQueue(
         strlen(b"SplPriorityQueue\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplPriorityQueue_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4826,7 +4826,7 @@ unsafe fn register_class_SplHeap(
         strlen(b"SplHeap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplHeap_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4990,7 +4990,7 @@ unsafe fn register_class_SplMinHeap(
         strlen(b"SplMinHeap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplMinHeap_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -5145,7 +5145,7 @@ unsafe fn register_class_SplMaxHeap(
         strlen(b"SplMaxHeap\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplMaxHeap_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

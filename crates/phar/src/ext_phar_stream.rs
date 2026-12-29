@@ -584,7 +584,7 @@ pub const PHAR_ENT_COMPRESSION_MASK: ::core::ffi::c_int = 0xf000 as ::core::ffi:
 pub const PHAR_ENT_PERM_MASK: ::core::ffi::c_int = 0x1ff as ::core::ffi::c_int;
 use php_zend_helpers::phar_get_pharfp;
 
-static mut phar_ops: php_stream_ops = {
+static phar_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             phar_stream_write
@@ -614,8 +614,8 @@ static mut phar_ops: php_stream_ops = {
         ),
         set_option: None,
     }
-};
-static mut phar_stream_wops: php_stream_wrapper_ops = {
+});
+static phar_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             phar_wrapper_open_url
@@ -650,15 +650,15 @@ static mut phar_stream_wops: php_stream_wrapper_ops = {
         ),
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_phar_wrapper: php_stream_wrapper = {
+pub static php_stream_phar_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const phar_stream_wops,
+        wops: &raw const phar_stream_wops as *const _,
         abstract_0: NULL_0,
         is_url: 0 as ::core::ffi::c_int,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn phar_parse_url(
     mut wrapper: *mut php_stream_wrapper,
@@ -974,7 +974,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
             _efree(error as *mut ::core::ffi::c_void);
         }
         fpf = _php_stream_alloc(
-            &raw const phar_ops,
+            &raw const phar_ops as *const _,
             idata as *mut ::core::ffi::c_void,
             ::core::ptr::null::<::core::ffi::c_char>(),
             mode,
@@ -1282,7 +1282,7 @@ unsafe extern "C" fn phar_wrapper_open_url(
         match current_block {
             13701363580996591051 => {
                 fpf = _php_stream_alloc(
-                    &raw const phar_ops,
+                    &raw const phar_ops as *const _,
                     idata as *mut ::core::ffi::c_void,
                     ::core::ptr::null::<::core::ffi::c_char>(),
                     mode,

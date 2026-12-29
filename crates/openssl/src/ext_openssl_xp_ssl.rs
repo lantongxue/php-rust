@@ -4077,7 +4077,7 @@ unsafe fn php_openssl_setup_crypto(
     }
     SSL_ctrl((*sslsock).ssl_handle, SSL_CTRL_MODE, 0x10 as ::core::ffi::c_long, NULL_0);
     if php_zend_type_core::ptr_is_present((*cparam).inputs.session.is_null()) {
-        if (*(*cparam).inputs.session).ops != &raw const php_openssl_socket_ops {
+        if (*(*cparam).inputs.session).ops != &raw const php_openssl_socket_ops as *const _ {
             php_error_docref(
                 ::core::ptr::null::<::core::ffi::c_char>(),
                 E_WARNING,
@@ -5469,7 +5469,7 @@ unsafe extern "C" fn php_openssl_sockop_cast(
         _ => return FAILURE as ::core::ffi::c_int,
     };
 }
-static mut php_openssl_socket_ops: php_stream_ops = {
+static php_openssl_socket_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_openssl_sockop_write
@@ -5502,7 +5502,7 @@ static mut php_openssl_socket_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 unsafe fn php_openssl_get_crypto_method(
     mut ctx: *mut php_stream_context,
     mut crypto_method: zend_long,
@@ -5761,7 +5761,7 @@ pub unsafe extern "C" fn php_openssl_ssl_socket_factory(
     (*sslsock).s.socket = -(1 as ::core::ffi::c_int) as php_socket_t;
     (*sslsock).ctx = ::core::ptr::null_mut::<SSL_CTX>();
     stream = _php_stream_alloc(
-        &raw const php_openssl_socket_ops,
+        &raw const php_openssl_socket_ops as *const _,
         sslsock as *mut ::core::ffi::c_void,
         persistent_id,
         b"r+\0" as *const u8 as *const ::core::ffi::c_char,

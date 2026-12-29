@@ -3811,7 +3811,7 @@ unsafe extern "C" fn spl_array_it_get_gc(
     *table = &raw mut (*iter).data as *mut zval;
     return ::core::ptr::null_mut::<HashTable>();
 }
-static mut spl_array_it_funcs: zend_object_iterator_funcs = {
+static spl_array_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(spl_array_it_dtor),
         valid: Some(
@@ -3835,7 +3835,7 @@ static mut spl_array_it_funcs: zend_object_iterator_funcs = {
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn spl_array_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -3916,7 +3916,7 @@ unsafe extern "C" fn spl_array_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).it.funcs = &raw const spl_array_it_funcs;
+    (*iterator).it.funcs = &raw const spl_array_it_funcs as *const _;
     (*iterator).by_ref = php_zend_type_core::value_is_nonzero(by_ref);
     return &raw mut (*iterator).it;
 }
@@ -6421,7 +6421,7 @@ unsafe fn register_class_ArrayObject(
         strlen(b"ArrayObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ArrayObject_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -6642,7 +6642,7 @@ unsafe fn register_class_ArrayIterator(
         strlen(b"ArrayIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ArrayIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -6861,7 +6861,7 @@ unsafe fn register_class_RecursiveArrayIterator(
         strlen(b"RecursiveArrayIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_RecursiveArrayIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

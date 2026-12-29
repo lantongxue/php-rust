@@ -1705,7 +1705,7 @@ unsafe extern "C" fn php_ftp_dirstream_close(
     (*stream).abstract_0 = NULL_0;
     return 0 as ::core::ffi::c_int;
 }
-static mut php_ftp_dirstream_ops: php_stream_ops = {
+static php_ftp_dirstream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: None,
         read: Some(
@@ -1723,7 +1723,7 @@ static mut php_ftp_dirstream_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 unsafe extern "C" fn php_stream_ftp_opendir(
     mut wrapper: *mut php_stream_wrapper,
     mut path: *const ::core::ffi::c_char,
@@ -1969,7 +1969,7 @@ unsafe extern "C" fn php_stream_ftp_opendir(
                             (*dirsdata).datastream = datastream;
                             (*dirsdata).controlstream = stream;
                             (*dirsdata).dirstream = _php_stream_alloc(
-                                &raw const php_ftp_dirstream_ops,
+                                &raw const php_ftp_dirstream_ops as *const _,
                                 dirsdata as *mut ::core::ffi::c_void,
                                 ::core::ptr::null::<::core::ffi::c_char>(),
                                 mode,
@@ -2669,7 +2669,7 @@ unsafe extern "C" fn php_stream_ftp_rmdir(
     }
     return 0 as ::core::ffi::c_int;
 }
-static mut ftp_stream_wops: php_stream_wrapper_ops = {
+static ftp_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_ftp
@@ -2710,15 +2710,15 @@ static mut ftp_stream_wops: php_stream_wrapper_ops = {
         ),
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_ftp_wrapper: php_stream_wrapper = {
+pub static php_stream_ftp_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const ftp_stream_wops,
+        wops: &raw const ftp_stream_wops as *const _,
         abstract_0: NULL_0,
         is_url: 1 as ::core::ffi::c_int,
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;

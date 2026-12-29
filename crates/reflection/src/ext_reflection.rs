@@ -27462,7 +27462,7 @@ unsafe fn register_class_ReflectionException(
         strlen(b"ReflectionException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Exception, 0 as uint32_t);
@@ -27613,7 +27613,7 @@ unsafe fn register_class_Reflection() -> *mut zend_class_entry {
         strlen(b"Reflection\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Reflection_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -27771,7 +27771,7 @@ unsafe fn register_class_Reflector(
         strlen(b"Reflector\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_interface(&raw mut ce);
     zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Stringable);
@@ -27924,7 +27924,7 @@ unsafe fn register_class_ReflectionFunctionAbstract(
         strlen(b"ReflectionFunctionAbstract\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionFunctionAbstract_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -28101,7 +28101,7 @@ unsafe fn register_class_ReflectionFunction(
         strlen(b"ReflectionFunction\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionFunction_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -28344,7 +28344,7 @@ unsafe fn register_class_ReflectionGenerator() -> *mut zend_class_entry {
         strlen(b"ReflectionGenerator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionGenerator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -28502,7 +28502,7 @@ unsafe fn register_class_ReflectionMethod(
         strlen(b"ReflectionMethod\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionMethod_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -28891,7 +28891,7 @@ unsafe fn register_class_ReflectionClass(
         strlen(b"ReflectionClass\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionClass_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -29225,7 +29225,7 @@ unsafe fn register_class_ReflectionObject(
         strlen(b"ReflectionObject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionObject_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -29439,7 +29439,7 @@ unsafe fn register_class_ReflectionProperty(
         strlen(b"ReflectionProperty\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionProperty_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -29951,7 +29951,7 @@ unsafe fn register_class_ReflectionClassConstant(
         strlen(b"ReflectionClassConstant\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionClassConstant_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -30250,7 +30250,7 @@ unsafe fn register_class_ReflectionParameter(
         strlen(b"ReflectionParameter\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionParameter_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -30585,7 +30585,7 @@ unsafe fn register_class_ReflectionType(
         strlen(b"ReflectionType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionType_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -30744,7 +30744,7 @@ unsafe fn register_class_ReflectionNamedType(
         strlen(b"ReflectionNamedType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionNamedType_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -30902,7 +30902,7 @@ unsafe fn register_class_ReflectionUnionType(
         strlen(b"ReflectionUnionType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionUnionType_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -31060,7 +31060,7 @@ unsafe fn register_class_ReflectionIntersectionType(
         strlen(b"ReflectionIntersectionType\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionIntersectionType_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -31218,7 +31218,7 @@ unsafe fn register_class_ReflectionExtension(
         strlen(b"ReflectionExtension\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionExtension_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -31395,7 +31395,7 @@ unsafe fn register_class_ReflectionZendExtension(
         strlen(b"ReflectionZendExtension\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionZendExtension_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -31570,7 +31570,7 @@ unsafe fn register_class_ReflectionReference() -> *mut zend_class_entry {
         strlen(b"ReflectionReference\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionReference_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -31728,7 +31728,7 @@ unsafe fn register_class_ReflectionAttribute(
         strlen(b"ReflectionAttribute\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionAttribute_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -31931,7 +31931,7 @@ unsafe fn register_class_ReflectionEnum(
         strlen(b"ReflectionEnum\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionEnum_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -32089,7 +32089,7 @@ unsafe fn register_class_ReflectionEnumUnitCase(
         strlen(b"ReflectionEnumUnitCase\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionEnumUnitCase_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -32247,7 +32247,7 @@ unsafe fn register_class_ReflectionEnumBackedCase(
         strlen(b"ReflectionEnumBackedCase\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionEnumBackedCase_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -32403,7 +32403,7 @@ unsafe fn register_class_ReflectionFiber() -> *mut zend_class_entry {
         strlen(b"ReflectionFiber\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionFiber_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -32561,7 +32561,7 @@ unsafe fn register_class_ReflectionConstant(
         strlen(b"ReflectionConstant\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_ReflectionConstant_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

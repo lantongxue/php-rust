@@ -17031,7 +17031,7 @@ pub unsafe extern "C" fn zif_pg_socket(
     }
     pgsql = (*link).conn;
     stream = _php_stream_alloc(
-        &raw const php_stream_pgsql_fd_ops,
+        &raw const php_stream_pgsql_fd_ops as *const _,
         pgsql as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         b"r\0" as *const u8 as *const ::core::ffi::c_char,
@@ -23243,7 +23243,7 @@ pub const PGSQL_DML_STRING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 11 as ::core::ffi::c_int;
 pub const PGSQL_DML_ESCAPE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 12 as ::core::ffi::c_int;
-static mut php_stream_pgsql_fd_ops: php_stream_ops = {
+static php_stream_pgsql_fd_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             php_pgsql_fd_write
@@ -23273,7 +23273,7 @@ static mut php_stream_pgsql_fd_ops: php_stream_ops = {
                ,
         ),
     }
-};
+});
 pub const PGSQL_MAX_REGEXES: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 0 as ::core::ffi::c_int;
@@ -34240,7 +34240,7 @@ unsafe fn register_class_PgSql_Connection() -> *mut zend_class_entry {
         strlen(b"PgSql\\Connection\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -34400,7 +34400,7 @@ unsafe fn register_class_PgSql_Result() -> *mut zend_class_entry {
         strlen(b"PgSql\\Result\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -34560,7 +34560,7 @@ unsafe fn register_class_PgSql_Lob() -> *mut zend_class_entry {
         strlen(b"PgSql\\Lob\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

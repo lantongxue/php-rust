@@ -1530,7 +1530,7 @@ unsafe extern "C" fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend
     }
     return SUCCESS;
 }
-static mut odbc_methods: pdo_dbh_methods = {
+static odbc_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(odbc_handle_closer),
         preparer: Some(
@@ -1570,7 +1570,7 @@ static mut odbc_methods: pdo_dbh_methods = {
         get_gc: None,
         scanner: None,
     }
-};
+});
 unsafe extern "C" fn pdo_odbc_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
@@ -2296,7 +2296,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
                                         618 as ::core::ffi::c_int,
                                     );
                                 } else {
-                                    (*dbh).methods = &raw const odbc_methods;
+                                    (*dbh).methods = &raw const odbc_methods as *const _;
                                     (*dbh)
                                         .set_alloc_own_columns(
                                             (true) as bool,
@@ -2310,7 +2310,7 @@ unsafe extern "C" fn pdo_odbc_handle_factory(
             }
         }
     }
-    (*dbh).methods = &raw const odbc_methods;
+    (*dbh).methods = &raw const odbc_methods as *const _;
     return 0 as ::core::ffi::c_int;
 }
 #[no_mangle]

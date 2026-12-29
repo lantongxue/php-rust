@@ -1570,14 +1570,14 @@ unsafe extern "C" fn pdo_mysql_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut 
     }
     return ::core::ptr::null_mut::<MYSQLND>();
 }
-static mut pdo_mysql_reverse_api: MYSQLND_REVERSE_API = {
+static pdo_mysql_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = php_zend_helpers::SyncStatic({
     st_mysqlnd_reverse_api {
         module: &raw const pdo_mysql_module_entry as *mut zend_module_entry,
         conversion_cb: Some(
             pdo_mysql_convert_zv_to_mysqlnd,
         ),
     }
-};
+});
 pub unsafe extern "C" fn zim_Pdo_Mysql_getWarningCount(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -1773,7 +1773,7 @@ pub unsafe extern "C" fn zm_startup_pdo_mysql(
         b"use Pdo\\Mysql::ATTR_LOCAL_INFILE_DIRECTORY instead\0" as *const u8
             as *const ::core::ffi::c_char,
     );
-    mysqlnd_reverse_api_register_api(&raw const pdo_mysql_reverse_api);
+    mysqlnd_reverse_api_register_api(&raw const pdo_mysql_reverse_api as *const _);
     pdo_mysql_ce = register_class_Pdo_Mysql(pdo_dbh_ce);
     (*pdo_mysql_ce).c2rust_unnamed_0.create_object =
         Some(pdo_dbh_new)
@@ -2074,7 +2074,7 @@ unsafe fn register_class_Pdo_Mysql(
         strlen(b"Pdo\\Mysql\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Pdo_Mysql_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

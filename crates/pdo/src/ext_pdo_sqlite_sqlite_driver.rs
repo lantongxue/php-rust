@@ -2505,7 +2505,7 @@ unsafe extern "C" fn pdo_sqlite_get_gc(
         collation = (*collation).next;
     }
 }
-static mut sqlite_methods: pdo_dbh_methods = {
+static sqlite_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(sqlite_handle_closer),
         preparer: Some(
@@ -2558,7 +2558,7 @@ static mut sqlite_methods: pdo_dbh_methods = {
             pdo_sqlite_scanner,
         ),
     }
-};
+});
 unsafe fn make_filename_safe(
     mut filename: *const ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
@@ -2816,7 +2816,7 @@ unsafe extern "C" fn pdo_sqlite_handle_factory(
             ret = 1 as ::core::ffi::c_int;
         }
     }
-    (*dbh).methods = &raw const sqlite_methods;
+    (*dbh).methods = &raw const sqlite_methods as *const _;
     return ret;
 }
 #[no_mangle]

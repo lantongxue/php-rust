@@ -3661,7 +3661,7 @@ unsafe extern "C" fn phar_spl_foreign_clone(
         (*phar_data).refcount += 1;
     }
 }
-static mut phar_spl_foreign_handler: spl_other_handler = {
+static phar_spl_foreign_handler: php_zend_helpers::SyncStatic<spl_other_handler> = php_zend_helpers::SyncStatic({
     _spl_other_handler {
         dtor: Some(
             phar_spl_foreign_dtor
@@ -3672,7 +3672,7 @@ static mut phar_spl_foreign_handler: spl_other_handler = {
                ,
         ),
     }
-};
+});
 pub unsafe extern "C" fn zim_Phar___construct(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3848,7 +3848,7 @@ pub unsafe extern "C" fn zim_Phar___construct(
         (*phar_data).refcount += 1;
     }
     (*phar_obj).archive = phar_data;
-    (*phar_obj).spl.oth_handler = &raw const phar_spl_foreign_handler;
+    (*phar_obj).spl.oth_handler = &raw const phar_spl_foreign_handler as *const _;
     if php_zend_type_core::ptr_is_present(entry.is_null()) {
         fname_len = zend_spprintf(
             &raw mut fname,
@@ -18260,7 +18260,7 @@ unsafe fn register_class_PharException(
         strlen(b"PharException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -18423,7 +18423,7 @@ unsafe fn register_class_Phar(
         strlen(b"Phar\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Phar_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -19057,7 +19057,7 @@ unsafe fn register_class_PharData(
         strlen(b"PharData\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_PharData_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -19225,7 +19225,7 @@ unsafe fn register_class_PharFileInfo(
         strlen(b"PharFileInfo\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_PharFileInfo_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(

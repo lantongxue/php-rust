@@ -6241,7 +6241,7 @@ unsafe fn register_class_SplObserver() -> *mut zend_class_entry {
         strlen(b"SplObserver\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplObserver_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -6393,7 +6393,7 @@ unsafe fn register_class_SplSubject() -> *mut zend_class_entry {
         strlen(b"SplSubject\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplSubject_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -6550,7 +6550,7 @@ unsafe fn register_class_SplObjectStorage(
         strlen(b"SplObjectStorage\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SplObjectStorage_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -6893,7 +6893,7 @@ unsafe fn register_class_MultipleIterator(
         strlen(b"MultipleIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_MultipleIterator_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

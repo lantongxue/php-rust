@@ -5524,7 +5524,7 @@ unsafe extern "C" fn zend_file_cache_unserialize_class(
     (*ce).default_object_handlers = if php_zend_type_core::flags_any_set((*ce).ce_flags, ZEND_ACC_ENUM as uint32_t) {
         &raw mut zend_enum_object_handlers as *const zend_object_handlers
     } else {
-        &raw const std_object_handlers
+        &raw const std_object_handlers as *const _
     };
 }
 unsafe extern "C" fn zend_file_cache_unserialize_warnings(

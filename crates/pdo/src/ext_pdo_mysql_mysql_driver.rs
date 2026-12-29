@@ -2459,7 +2459,7 @@ unsafe extern "C" fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
         & 1 as ::core::ffi::c_uint
         != 0 as ::core::ffi::c_uint;
 }
-static mut mysql_methods: pdo_dbh_methods = {
+static mysql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(mysql_handle_closer),
         preparer: Some(
@@ -2508,7 +2508,7 @@ static mut mysql_methods: pdo_dbh_methods = {
             pdo_mysql_scanner,
         ),
     }
-};
+});
 unsafe extern "C" fn pdo_mysql_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
@@ -3142,7 +3142,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
                             (*H).set_attached(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
                             (*dbh).set_alloc_own_columns((true) as bool);
                             (*dbh).max_escaped_char_length = 2 as uint8_t;
-                            (*dbh).methods = &raw const mysql_methods;
+                            (*dbh).methods = &raw const mysql_methods as *const _;
                             ret = 1 as ::core::ffi::c_int;
                         }
                     }
@@ -3160,7 +3160,7 @@ unsafe extern "C" fn pdo_mysql_handle_factory(
         }
         i = i.wrapping_add(1);
     }
-    (*dbh).methods = &raw const mysql_methods;
+    (*dbh).methods = &raw const mysql_methods as *const _;
     return ret;
 }
 #[no_mangle]

@@ -1650,7 +1650,7 @@ unsafe extern "C" fn pgsql_lob_seek(
     };
 }
 #[no_mangle]
-pub static mut pdo_pgsql_lob_stream_ops: php_stream_ops = {
+pub static pdo_pgsql_lob_stream_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             pgsql_lob_write
@@ -1677,7 +1677,7 @@ pub static mut pdo_pgsql_lob_stream_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn pdo_pgsql_create_lob_stream(
     mut dbh: *mut zend_object,
@@ -1698,7 +1698,7 @@ pub unsafe extern "C" fn pdo_pgsql_create_lob_stream(
     (*self_0).oid = oid;
     (*self_0).conn = (*H).server;
     stm = _php_stream_alloc(
-        &raw const pdo_pgsql_lob_stream_ops,
+        &raw const pdo_pgsql_lob_stream_ops as *const _,
         self_0 as *mut ::core::ffi::c_void,
         ::core::ptr::null::<::core::ffi::c_char>(),
         b"r+b\0" as *const u8 as *const ::core::ffi::c_char,
@@ -4458,7 +4458,7 @@ unsafe extern "C" fn pdo_pgsql_get_gc(
         zend_get_gc_buffer_add_fcc(gc_buffer, (*H).notice_callback);
     }
 }
-static mut pgsql_methods: pdo_dbh_methods = {
+static pgsql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(pgsql_handle_closer),
         preparer: Some(
@@ -4519,7 +4519,7 @@ static mut pgsql_methods: pdo_dbh_methods = {
                ,
         ),
     }
-};
+});
 unsafe extern "C" fn pdo_pgsql_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
@@ -4724,12 +4724,12 @@ unsafe extern "C" fn pdo_pgsql_handle_factory(
         );
         (*H).set_attached(1 as ::core::ffi::c_uint as ::core::ffi::c_uint);
         (*H).pgoid = -(1 as ::core::ffi::c_int) as Oid;
-        (*dbh).methods = &raw const pgsql_methods;
+        (*dbh).methods = &raw const pgsql_methods as *const _;
         (*dbh).set_alloc_own_columns((true) as bool);
         (*dbh).max_escaped_char_length = 2 as uint8_t;
         ret = 1 as ::core::ffi::c_int;
     }
-    (*dbh).methods = &raw const pgsql_methods;
+    (*dbh).methods = &raw const pgsql_methods as *const _;
     if php_zend_type_core::value_is_zero(ret) {
         pgsql_handle_closer(dbh);
     }

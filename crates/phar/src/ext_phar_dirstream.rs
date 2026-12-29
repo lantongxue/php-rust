@@ -556,7 +556,7 @@ pub(crate) unsafe extern "C" fn phar_is_magic_phar(mut path: *const zend_string)
         (*path).len,
     );
 }
-static mut phar_dir_ops: php_stream_ops = {
+static phar_dir_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: Some(
             phar_dir_write
@@ -582,7 +582,7 @@ static mut phar_dir_ops: php_stream_ops = {
         stat: None,
         set_option: None,
     }
-};
+});
 unsafe extern "C" fn phar_dir_close(
     mut stream: *mut php_stream,
     mut close_handle: ::core::ffi::c_int,
@@ -860,7 +860,7 @@ unsafe fn phar_make_dirstream(
         || phar_path_is_magic_phar_ex(dir, dirlen) as ::core::ffi::c_int != 0
     {
         return _php_stream_alloc(
-            &raw const phar_dir_ops,
+            &raw const phar_dir_ops as *const _,
             data as *mut ::core::ffi::c_void,
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"r\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1047,14 +1047,14 @@ unsafe fn phar_make_dirstream(
             false,
         );
         return _php_stream_alloc(
-            &raw const phar_dir_ops,
+            &raw const phar_dir_ops as *const _,
             data as *mut ::core::ffi::c_void,
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"r\0" as *const u8 as *const ::core::ffi::c_char,
         );
     } else {
         return _php_stream_alloc(
-            &raw const phar_dir_ops,
+            &raw const phar_dir_ops as *const _,
             data as *mut ::core::ffi::c_void,
             ::core::ptr::null::<::core::ffi::c_char>(),
             b"r\0" as *const u8 as *const ::core::ffi::c_char,

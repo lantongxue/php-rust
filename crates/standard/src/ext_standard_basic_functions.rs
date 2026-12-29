@@ -3105,7 +3105,7 @@ pub unsafe extern "C" fn zm_startup_basic(
     }
     php_register_url_stream_wrapper(
         b"php\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_php_wrapper,
+        &raw const php_stream_php_wrapper as *const _,
     );
     php_register_url_stream_wrapper(
         b"file\0" as *const u8 as *const ::core::ffi::c_char,
@@ -3113,19 +3113,19 @@ pub unsafe extern "C" fn zm_startup_basic(
     );
     php_register_url_stream_wrapper(
         b"glob\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_glob_stream_wrapper,
+        &raw const php_glob_stream_wrapper as *const _,
     );
     php_register_url_stream_wrapper(
         b"data\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_rfc2397_wrapper,
+        &raw const php_stream_rfc2397_wrapper as *const _,
     );
     php_register_url_stream_wrapper(
         b"http\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_http_wrapper,
+        &raw const php_stream_http_wrapper as *const _,
     );
     php_register_url_stream_wrapper(
         b"ftp\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_ftp_wrapper,
+        &raw const php_stream_ftp_wrapper as *const _,
     );
     return SUCCESS;
 }
@@ -53518,7 +53518,7 @@ pub unsafe extern "C" fn register_class___PHP_Incomplete_Class() -> *mut zend_cl
         strlen(b"__PHP_Incomplete_Class\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -53689,7 +53689,7 @@ pub unsafe extern "C" fn register_class_AssertionError(
         strlen(b"AssertionError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry =
         zend_register_internal_class_with_flags(&raw mut ce, class_entry_Error, 0 as uint32_t);

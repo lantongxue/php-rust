@@ -2410,14 +2410,14 @@ unsafe extern "C" fn mysqli_convert_zv_to_mysqlnd(mut zv: *mut zval) -> *mut MYS
     }
     return ::core::ptr::null_mut::<MYSQLND>();
 }
-static mut mysqli_reverse_api: MYSQLND_REVERSE_API = {
+static mysqli_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = php_zend_helpers::SyncStatic({
     st_mysqlnd_reverse_api {
         module: &raw const mysqli_module_entry as *mut zend_module_entry,
         conversion_cb: Some(
             mysqli_convert_zv_to_mysqlnd,
         ),
     }
-};
+});
 pub static mut ini_entries: [zend_ini_entry_def; 12] = [_zend_ini_entry_def {
     name: ::core::ptr::null::<::core::ffi::c_char>(),
     on_modify: None,
@@ -2735,7 +2735,7 @@ pub unsafe extern "C" fn zm_startup_mysqli(
         &raw mut mysqli_stmt_properties as *mut ::core::ffi::c_void,
     );
     register_mysqli_symbols(module_number);
-    mysqlnd_reverse_api_register_api(&raw const mysqli_reverse_api);
+    mysqlnd_reverse_api_register_api(&raw const mysqli_reverse_api as *const _);
     return SUCCESS;
 }
 pub unsafe extern "C" fn zm_shutdown_mysqli(
@@ -18451,7 +18451,7 @@ unsafe fn register_class_mysqli_driver() -> *mut zend_class_entry {
         strlen(b"mysqli_driver\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -18699,7 +18699,7 @@ unsafe fn register_class_mysqli() -> *mut zend_class_entry {
         strlen(b"mysqli\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_mysqli_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -19616,7 +19616,7 @@ unsafe fn register_class_mysqli_result(
         strlen(b"mysqli_result\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_mysqli_result_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -19891,7 +19891,7 @@ unsafe fn register_class_mysqli_stmt() -> *mut zend_class_entry {
         strlen(b"mysqli_stmt\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_mysqli_stmt_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -20283,7 +20283,7 @@ unsafe fn register_class_mysqli_warning() -> *mut zend_class_entry {
         strlen(b"mysqli_warning\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_mysqli_warning_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -20505,7 +20505,7 @@ unsafe fn register_class_mysqli_sql_exception(
         strlen(b"mysqli_sql_exception\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_mysqli_sql_exception_methods
         as *const zend_function_entry
         as *const _zend_function_entry;

@@ -949,7 +949,7 @@ unsafe extern "C" fn php_password_bcrypt_hash(
     }
     return result;
 }
-pub static mut php_password_algo_bcrypt: php_password_algo = {
+pub static php_password_algo_bcrypt: php_zend_helpers::SyncStatic<php_password_algo> = php_zend_helpers::SyncStatic({
     _php_password_algo {
         name: b"bcrypt\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -972,7 +972,7 @@ pub static mut php_password_algo_bcrypt: php_password_algo = {
             php_password_bcrypt_valid,
         ),
     }
-};
+});
 unsafe fn extract_argon2_parameters(
     mut hash: *const zend_string,
     mut v: *mut zend_long,
@@ -1265,7 +1265,7 @@ unsafe extern "C" fn php_password_argon2i_hash(
 ) -> *mut zend_string {
     return php_password_argon2_hash(password, options, php_password_kdf::Variant::I);
 }
-pub static mut php_password_algo_argon2i: php_password_algo = {
+pub static php_password_algo_argon2i: php_zend_helpers::SyncStatic<php_password_algo> = php_zend_helpers::SyncStatic({
     _php_password_algo {
         name: b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -1286,7 +1286,7 @@ pub static mut php_password_algo_argon2i: php_password_algo = {
         ),
         valid: None,
     }
-};
+});
 unsafe extern "C" fn php_password_argon2id_verify(
     password: *const zend_string,
     hash: *const zend_string,
@@ -1303,7 +1303,7 @@ unsafe extern "C" fn php_password_argon2id_hash(
 ) -> *mut zend_string {
     return php_password_argon2_hash(password, options, php_password_kdf::Variant::Id);
 }
-pub static mut php_password_algo_argon2id: php_password_algo = {
+pub static php_password_algo_argon2id: php_zend_helpers::SyncStatic<php_password_algo> = php_zend_helpers::SyncStatic({
     _php_password_algo {
         name: b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -1324,7 +1324,7 @@ pub static mut php_password_algo_argon2id: php_password_algo = {
         ),
         valid: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn zm_startup_password(
     mut type_0: ::core::ffi::c_int,
@@ -1344,7 +1344,7 @@ pub unsafe extern "C" fn zm_startup_password(
     if FAILURE as ::core::ffi::c_int
         == php_password_algo_register(
             b"2y\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw const php_password_algo_bcrypt,
+            &raw const php_password_algo_bcrypt as *const _,
         )
     {
         return FAILURE;
@@ -1352,7 +1352,7 @@ pub unsafe extern "C" fn zm_startup_password(
     if FAILURE as ::core::ffi::c_int
         == php_password_algo_register(
             b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw const php_password_algo_argon2i,
+            &raw const php_password_algo_argon2i as *const _,
         )
     {
         return FAILURE;
@@ -1360,7 +1360,7 @@ pub unsafe extern "C" fn zm_startup_password(
     if FAILURE as ::core::ffi::c_int
         == php_password_algo_register(
             b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw const php_password_algo_argon2id,
+            &raw const php_password_algo_argon2id as *const _,
         )
     {
         return FAILURE;
@@ -1376,7 +1376,7 @@ pub unsafe extern "C" fn zm_shutdown_password(
     return SUCCESS;
 }
 pub extern "C" fn php_password_algo_default() -> *const php_password_algo {
-    return &raw const php_password_algo_bcrypt;
+    return &raw const php_password_algo_bcrypt as *const _;
 }
 #[no_mangle]
 pub unsafe extern "C" fn php_password_algo_find(
@@ -1406,9 +1406,9 @@ unsafe fn php_password_algo_find_zval(
     }
     match arg_long {
         0 => return php_password_algo_default(),
-        1 => return &raw const php_password_algo_bcrypt,
-        2 => return &raw const php_password_algo_argon2i,
-        3 => return &raw const php_password_algo_argon2id,
+        1 => return &raw const php_password_algo_bcrypt as *const _,
+        2 => return &raw const php_password_algo_argon2i as *const _,
+        3 => return &raw const php_password_algo_argon2id as *const _,
         _ => {}
     }
     return ::core::ptr::null::<php_password_algo>();

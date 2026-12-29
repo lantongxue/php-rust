@@ -2951,7 +2951,7 @@ unsafe extern "C" fn pdo_firebird_in_manually_transaction(
         as *mut pdo_firebird_db_handle;
     return (*H).in_manually_txn;
 }
-static mut firebird_methods: pdo_dbh_methods = {
+static firebird_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
         closer: Some(
             firebird_handle_closer,
@@ -3006,7 +3006,7 @@ static mut firebird_methods: pdo_dbh_methods = {
         get_gc: None,
         scanner: None,
     }
-};
+});
 unsafe extern "C" fn pdo_firebird_handle_factory(
     mut dbh: *mut pdo_dbh_t,
     mut driver_options: *mut zval,
@@ -3442,7 +3442,7 @@ unsafe extern "C" fn pdo_firebird_handle_factory(
                 &raw mut dpb_buffer as *mut ::core::ffi::c_char,
             ) != 0)
             {
-                (*dbh).methods = &raw const firebird_methods;
+                (*dbh).methods = &raw const firebird_methods as *const _;
                 (*dbh).native_case = PDO_CASE_UPPER as ::core::ffi::c_int as uint8_t;
                 (*dbh).set_alloc_own_columns((true) as bool);
                 ret = 1 as ::core::ffi::c_int;

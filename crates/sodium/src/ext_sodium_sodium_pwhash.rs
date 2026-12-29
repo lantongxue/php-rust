@@ -556,7 +556,7 @@ unsafe extern "C" fn php_sodium_argon2i_hash(
 ) -> *mut zend_string {
     return php_sodium_argon2_hash(password, options, crypto_pwhash_ALG_ARGON2I13);
 }
-static mut sodium_algo_argon2i: php_password_algo = {
+static sodium_algo_argon2i: php_zend_helpers::SyncStatic<php_password_algo> = php_zend_helpers::SyncStatic({
     _php_password_algo {
         name: b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -577,14 +577,14 @@ static mut sodium_algo_argon2i: php_password_algo = {
         ),
         valid: None,
     }
-};
+});
 unsafe extern "C" fn php_sodium_argon2id_hash(
     mut password: *const zend_string,
     mut options: *mut zend_array,
 ) -> *mut zend_string {
     return php_sodium_argon2_hash(password, options, crypto_pwhash_ALG_ARGON2ID13);
 }
-static mut sodium_algo_argon2id: php_password_algo = {
+static sodium_algo_argon2id: php_zend_helpers::SyncStatic<php_password_algo> = php_zend_helpers::SyncStatic({
     _php_password_algo {
         name: b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
         hash: Some(
@@ -605,7 +605,7 @@ static mut sodium_algo_argon2id: php_password_algo = {
         ),
         valid: None,
     }
-};
+});
 #[no_mangle]
 pub unsafe extern "C" fn zm_startup_sodium_password_hash(
     mut type_0: ::core::ffi::c_int,
@@ -625,7 +625,7 @@ pub unsafe extern "C" fn zm_startup_sodium_password_hash(
     if FAILURE as ::core::ffi::c_int
         == php_password_algo_register(
             b"argon2i\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw const sodium_algo_argon2i,
+            &raw const sodium_algo_argon2i as *const _,
         )
     {
         return FAILURE;
@@ -633,7 +633,7 @@ pub unsafe extern "C" fn zm_startup_sodium_password_hash(
     if FAILURE as ::core::ffi::c_int
         == php_password_algo_register(
             b"argon2id\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw const sodium_algo_argon2id,
+            &raw const sodium_algo_argon2id as *const _,
         )
     {
         return FAILURE;

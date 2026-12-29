@@ -3173,7 +3173,7 @@ extern "C" fn php_stream_http_stream_stat(
 ) -> ::core::ffi::c_int {
     return -(1 as ::core::ffi::c_int);
 }
-static mut http_stream_wops: php_stream_wrapper_ops = {
+static http_stream_wops: php_zend_helpers::SyncStatic<php_stream_wrapper_ops> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper_ops {
         stream_opener: Some(
             php_stream_url_wrap_http
@@ -3193,15 +3193,15 @@ static mut http_stream_wops: php_stream_wrapper_ops = {
         stream_rmdir: None,
         stream_metadata: None,
     }
-};
+});
 #[no_mangle]
-pub static mut php_stream_http_wrapper: php_stream_wrapper = {
+pub static php_stream_http_wrapper: php_zend_helpers::SyncStatic<php_stream_wrapper> = php_zend_helpers::SyncStatic({
     _php_stream_wrapper {
-        wops: &raw const http_stream_wops,
+        wops: &raw const http_stream_wops as *const _,
         abstract_0: NULL_1,
         is_url: 1 as ::core::ffi::c_int,
     }
-};
+});
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

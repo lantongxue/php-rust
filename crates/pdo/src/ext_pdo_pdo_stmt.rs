@@ -6196,7 +6196,7 @@ unsafe extern "C" fn pdo_stmt_iter_move_forwards(mut iter: *mut zend_object_iter
     }
     (*I).key = (*I).key.wrapping_add(1);
 }
-static mut pdo_stmt_iter_funcs: zend_object_iterator_funcs = {
+static pdo_stmt_iter_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(pdo_stmt_iter_dtor),
         valid: Some(
@@ -6216,7 +6216,7 @@ static mut pdo_stmt_iter_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 pub unsafe extern "C" fn pdo_stmt_iter_get(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,
@@ -6245,7 +6245,7 @@ pub unsafe extern "C" fn pdo_stmt_iter_get(
         ::core::mem::size_of::<php_pdo_iterator>() as size_t,
     ) as *mut php_pdo_iterator;
     zend_iterator_init(&raw mut (*I).iter);
-    (*I).iter.funcs = &raw const pdo_stmt_iter_funcs;
+    (*I).iter.funcs = &raw const pdo_stmt_iter_funcs as *const _;
     zval_addref_p(object as *mut zval);
     let mut __z: *mut zval = &raw mut (*I).iter.data;
     (*__z).value.obj = (*object).value.obj;
@@ -8848,7 +8848,7 @@ unsafe fn register_class_PDOStatement(
         strlen(b"PDOStatement\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_PDOStatement_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -9032,7 +9032,7 @@ unsafe fn register_class_PDORow() -> *mut zend_class_entry {
         strlen(b"PDORow\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

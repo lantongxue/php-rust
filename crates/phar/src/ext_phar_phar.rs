@@ -8317,7 +8317,7 @@ pub unsafe extern "C" fn zm_startup_phar(
     if php_c2rust_fast_registration() {
         return php_register_url_stream_wrapper(
             b"phar\0" as *const u8 as *const ::core::ffi::c_char,
-            &raw const php_stream_phar_wrapper,
+            &raw const php_stream_phar_wrapper as *const _,
         );
     }
     phar_orig_compile_file = zend_compile_file;
@@ -8335,7 +8335,7 @@ pub unsafe extern "C" fn zm_startup_phar(
     phar_save_orig_functions();
     return php_register_url_stream_wrapper(
         b"phar\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_phar_wrapper,
+        &raw const php_stream_phar_wrapper as *const _,
     );
 }
 pub unsafe extern "C" fn zm_shutdown_phar(

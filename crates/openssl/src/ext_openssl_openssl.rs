@@ -2739,11 +2739,11 @@ pub unsafe extern "C" fn zm_startup_openssl(
     );
     php_register_url_stream_wrapper(
         b"https\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_http_wrapper,
+        &raw const php_stream_http_wrapper as *const _,
     );
     php_register_url_stream_wrapper(
         b"ftps\0" as *const u8 as *const ::core::ffi::c_char,
-        &raw const php_stream_ftp_wrapper,
+        &raw const php_stream_ftp_wrapper as *const _,
     );
     // Round 496: REGISTER_INI_ENTRIES stripped — the harness
     // registers the openssl ini table Once (round-20 pattern).
@@ -26733,7 +26733,7 @@ unsafe fn register_class_OpenSSLCertificate() -> *mut zend_class_entry {
         strlen(b"OpenSSLCertificate\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -26896,7 +26896,7 @@ unsafe fn register_class_OpenSSLCertificateSigningRequest() -> *mut zend_class_e
         ),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -27056,7 +27056,7 @@ unsafe fn register_class_OpenSSLAsymmetricKey() -> *mut zend_class_entry {
         strlen(b"OpenSSLAsymmetricKey\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

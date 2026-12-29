@@ -5161,7 +5161,7 @@ pub unsafe extern "C" fn zim_SimpleXMLElement___construct(
         NULL_0,
     );
 }
-static mut php_sxe_iterator_funcs: zend_object_iterator_funcs = {
+static php_sxe_iterator_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_funcs> = php_zend_helpers::SyncStatic({
     _zend_object_iterator_funcs {
         dtor: Some(
             php_sxe_iterator_dtor
@@ -5190,7 +5190,7 @@ static mut php_sxe_iterator_funcs: zend_object_iterator_funcs = {
         invalidate_current: None,
         get_gc: None,
     }
-};
+});
 unsafe fn php_sxe_iterator_fetch(
     mut sxe: *mut php_sxe_object,
     mut node: xmlNodePtr,
@@ -5403,7 +5403,7 @@ pub unsafe extern "C" fn php_sxe_get_iterator(
     zend_gc_addref(&mut (*__o).gc);
     (*__z).value.obj = __o as *mut zend_object;
     (*__z).u1.type_info = IS_OBJECT_EX as uint32_t;
-    (*iterator).intern.funcs = &raw const php_sxe_iterator_funcs;
+    (*iterator).intern.funcs = &raw const php_sxe_iterator_funcs as *const _;
     (*iterator).sxe = php_sxe_fetch_object((*object).value.obj as *mut zend_object);
     return iterator as *mut zend_object_iterator;
 }
@@ -8245,7 +8245,7 @@ unsafe fn register_class_SimpleXMLElement(
         strlen(b"SimpleXMLElement\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_SimpleXMLElement_methods
         as *const zend_function_entry as *const _zend_function_entry;
     class_entry = zend_register_internal_class_with_flags(
@@ -8414,7 +8414,7 @@ unsafe fn register_class_SimpleXMLIterator(
         strlen(b"SimpleXMLIterator\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,

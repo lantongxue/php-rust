@@ -4457,7 +4457,7 @@ unsafe fn register_class_Random_Engine_Mt19937(
         strlen(b"Random\\Engine\\Mt19937\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Random_Engine_Mt19937_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4620,7 +4620,7 @@ unsafe fn register_class_Random_Engine_PcgOneseq128XslRr64(
         strlen(b"Random\\Engine\\PcgOneseq128XslRr64\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Random_Engine_PcgOneseq128XslRr64_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4783,7 +4783,7 @@ unsafe fn register_class_Random_Engine_Xoshiro256StarStar(
         strlen(b"Random\\Engine\\Xoshiro256StarStar\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Random_Engine_Xoshiro256StarStar_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -4946,7 +4946,7 @@ unsafe fn register_class_Random_Engine_Secure(
         strlen(b"Random\\Engine\\Secure\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Random_Engine_Secure_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -5107,7 +5107,7 @@ unsafe fn register_class_Random_Engine() -> *mut zend_class_entry {
         strlen(b"Random\\Engine\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Random_Engine_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -5261,7 +5261,7 @@ unsafe fn register_class_Random_CryptoSafeEngine(
         strlen(b"Random\\CryptoSafeEngine\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_interface(&raw mut ce);
     zend_class_implements(
@@ -5416,7 +5416,7 @@ unsafe fn register_class_Random_Randomizer() -> *mut zend_class_entry {
         strlen(b"Random\\Randomizer\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = &raw const class_Random_Randomizer_methods
         as *const zend_function_entry
         as *const _zend_function_entry;
@@ -5636,7 +5636,7 @@ unsafe fn register_class_Random_RandomError(
         strlen(b"Random\\RandomError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -5792,7 +5792,7 @@ unsafe fn register_class_Random_BrokenRandomEngineError(
         strlen(b"Random\\BrokenRandomEngineError\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
@@ -5948,7 +5948,7 @@ unsafe fn register_class_Random_RandomException(
         strlen(b"Random\\RandomException\0" as *const u8 as *const ::core::ffi::c_char),
         true,
     ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
     ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
     class_entry = zend_register_internal_class_with_flags(
         &raw mut ce,
