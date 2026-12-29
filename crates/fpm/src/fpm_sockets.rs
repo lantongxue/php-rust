@@ -866,7 +866,7 @@ unsafe fn fpm_sockets_get_listening_socket(
     );
     return sock;
 }
-pub unsafe extern "C" fn fpm_sockets_domain_from_address(
+pub unsafe fn fpm_sockets_domain_from_address(
     mut address: *mut ::core::ffi::c_char,
 ) -> fpm_address_domain {
     if !strchr(address, ':' as i32).is_null() {
@@ -1309,7 +1309,7 @@ pub unsafe extern "C" fn fpm_socket_get_listening_queue(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_socket_unix_test_connect(
+pub unsafe fn fpm_socket_unix_test_connect(
     mut sock: *mut sockaddr_un,
     mut socklen: size_t,
 ) -> ::core::ffi::c_int {

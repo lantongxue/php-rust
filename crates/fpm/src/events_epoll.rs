@@ -124,7 +124,7 @@ static mut epollfds: *mut epoll_event = ::core::ptr::null::<epoll_event>()
     as *mut epoll_event;
 static mut nepollfds: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut epollfd: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-pub extern "C" fn fpm_event_epoll_module() -> *mut fpm_event_module_s {
+pub fn fpm_event_epoll_module() -> *mut fpm_event_module_s {
     return &raw mut epoll_module;
 }
 unsafe extern "C" fn fpm_event_epoll_init(

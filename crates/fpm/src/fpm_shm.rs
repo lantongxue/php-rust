@@ -107,6 +107,6 @@ pub unsafe extern "C" fn fpm_shm_free(
     }
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_shm_get_size_allocated() -> size_t {
+pub unsafe fn fpm_shm_get_size_allocated() -> size_t {
     return fpm_shm_size;
 }

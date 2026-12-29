@@ -214,7 +214,7 @@ pub type zend_persistent_script_dynamic_members = php_zend_layout::ZendPersisten
 pub type zend_early_binding = _zend_early_binding;
 pub type _zend_early_binding = php_zend_layout::ZendEarlyBinding<zend_string>;
 pub type accel_time_t = time_t;
-unsafe extern "C" fn zend_accel_error_va_args(
+unsafe fn zend_accel_error_va_args(
     mut type_0: ::core::ffi::c_int,
     mut format: *const ::core::ffi::c_char,
     mut args: ::core::ffi::VaList,

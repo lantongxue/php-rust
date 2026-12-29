@@ -649,11 +649,11 @@ pub unsafe extern "C" fn fpm_pctl(
         _ => {}
     };
 }
-pub unsafe extern "C" fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
+pub unsafe fn fpm_pctl_can_spawn_children() -> ::core::ffi::c_int {
     return (fpm_state == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int)
         as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
+pub unsafe fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     if fpm_state == FPM_PCTL_STATE_NORMAL as ::core::ffi::c_int {
         return 0 as ::core::ffi::c_int;
     }
@@ -665,7 +665,7 @@ pub unsafe extern "C" fn fpm_pctl_child_exited() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_pctl_init_main() -> ::core::ffi::c_int {
+pub unsafe fn fpm_pctl_init_main() -> ::core::ffi::c_int {
     let mut i: ::core::ffi::c_int = 0;
     saved_argc = fpm_globals.argc;
     saved_argv = malloc(

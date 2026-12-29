@@ -311,7 +311,7 @@ pub static mut accel_blacklist: zend_blacklist = _zend_blacklist {
     pos: 0,
     regexp_list: ::core::ptr::null::<zend_regexp_list>() as *mut zend_regexp_list,
 };
-pub unsafe extern "C" fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
+pub unsafe fn zend_accel_blacklist_init(mut blacklist: *mut zend_blacklist) {
     (*blacklist).pos = 0 as ::core::ffi::c_int;
     (*blacklist).size = ZEND_BLACKLIST_BLOCK_SIZE;
     if php_zend_type_core::ptr_is_present((*blacklist).entries.is_null()) {
@@ -329,7 +329,7 @@ pub unsafe extern "C" fn zend_accel_blacklist_init(mut blacklist: *mut zend_blac
     }
     (*blacklist).regexp_list = ::core::ptr::null_mut::<zend_regexp_list>();
 }
-unsafe extern "C" fn blacklist_report_regexp_error(
+unsafe fn blacklist_report_regexp_error(
     mut pcre_error: *const ::core::ffi::c_char,
     mut pcre_error_offset: ::core::ffi::c_int,
 ) {
@@ -341,7 +341,7 @@ unsafe extern "C" fn blacklist_report_regexp_error(
         pcre_error,
     );
 }
-unsafe extern "C" fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist) {
+unsafe fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend_blacklist) {
     let mut pcre_error: [PCRE2_UCHAR8; 128] = [0; 128];
     let mut i: ::core::ffi::c_int = 0;
     let mut errnumber: ::core::ffi::c_int = 0;
@@ -507,7 +507,7 @@ unsafe extern "C" fn zend_accel_blacklist_update_regexp(mut blacklist: *mut zend
         }
     }
 }
-pub unsafe extern "C" fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) {
+pub unsafe fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_blacklist) {
     if php_zend_type_core::ptr_is_absent((*blacklist).entries.is_null()) {
         return;
     }
@@ -531,7 +531,7 @@ pub unsafe extern "C" fn zend_accel_blacklist_shutdown(mut blacklist: *mut zend_
     }
 }
 #[inline]
-unsafe extern "C" fn zend_accel_blacklist_allocate(mut blacklist: *mut zend_blacklist) {
+unsafe fn zend_accel_blacklist_allocate(mut blacklist: *mut zend_blacklist) {
     if (*blacklist).pos == (*blacklist).size {
         (*blacklist).size += ZEND_BLACKLIST_BLOCK_SIZE;
         (*blacklist).entries = realloc(
@@ -541,7 +541,7 @@ unsafe extern "C" fn zend_accel_blacklist_allocate(mut blacklist: *mut zend_blac
         ) as *mut zend_blacklist_entry;
     }
 }
-unsafe extern "C" fn zend_accel_blacklist_loadone(
+unsafe fn zend_accel_blacklist_loadone(
     mut blacklist: *mut zend_blacklist,
     mut filename: *mut ::core::ffi::c_char,
 ) {
@@ -641,7 +641,7 @@ unsafe extern "C" fn zend_accel_blacklist_loadone(
         free(blacklist_path as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zend_accel_blacklist_load(
+pub unsafe fn zend_accel_blacklist_load(
     mut blacklist: *mut zend_blacklist,
     mut filename: *mut ::core::ffi::c_char,
 ) {
@@ -683,7 +683,7 @@ pub unsafe extern "C" fn zend_accel_blacklist_load(
     }
     zend_accel_blacklist_update_regexp(blacklist);
 }
-pub unsafe extern "C" fn zend_accel_blacklist_is_blacklisted(
+pub unsafe fn zend_accel_blacklist_is_blacklisted(
     mut blacklist: *mut zend_blacklist,
     mut verify_path: *mut ::core::ffi::c_char,
     mut verify_path_len: size_t,
@@ -720,7 +720,7 @@ pub unsafe extern "C" fn zend_accel_blacklist_is_blacklisted(
     }
     return php_zend_type_core::value_is_nonzero(ret);
 }
-pub unsafe extern "C" fn zend_accel_blacklist_apply(
+pub unsafe fn zend_accel_blacklist_apply(
     mut blacklist: *mut zend_blacklist,
     mut func: blacklist_apply_func_arg_t,
     mut argument: *mut ::core::ffi::c_void,

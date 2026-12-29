@@ -509,7 +509,7 @@ pub unsafe extern "C" fn fpm_event_mechanism_name() -> *const ::core::ffi::c_cha
         ::core::ptr::null::<::core::ffi::c_char>()
     };
 }
-pub unsafe extern "C" fn fpm_event_support_edge_trigger() -> ::core::ffi::c_int {
+pub unsafe fn fpm_event_support_edge_trigger() -> ::core::ffi::c_int {
     return if php_zend_type_core::ptr_is_present(module.is_null()) {
         (*module).support_edge_trigger
     } else {
@@ -761,14 +761,14 @@ pub unsafe extern "C" fn fpm_event_loop(mut err: ::core::ffi::c_int) {
         }
     };
 }
-pub unsafe extern "C" fn fpm_event_fire(mut ev: *mut fpm_event_s) {
+pub unsafe fn fpm_event_fire(mut ev: *mut fpm_event_s) {
     if php_zend_type_core::ptr_is_absent(ev.is_null()) || (*ev).callback.is_none() {
         return;
     }
     Some((*ev).callback.expect("non-null function pointer"))
         .expect("non-null function pointer")(ev, (*ev).which, (*ev).arg);
 }
-pub unsafe extern "C" fn fpm_event_set(
+pub unsafe fn fpm_event_set(
     mut ev: *mut fpm_event_s,
     mut fd: ::core::ffi::c_int,
     mut flags: ::core::ffi::c_int,
@@ -789,7 +789,7 @@ pub unsafe extern "C" fn fpm_event_set(
     (*ev).flags = flags;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_event_add(
+pub unsafe fn fpm_event_add(
     mut ev: *mut fpm_event_s,
     mut frequency: ::core::ffi::c_ulong,
 ) -> ::core::ffi::c_int {
@@ -833,7 +833,7 @@ pub unsafe extern "C" fn fpm_event_add(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
+pub unsafe fn fpm_event_del(mut ev: *mut fpm_event_s) -> ::core::ffi::c_int {
     if (*ev).index >= 0 as ::core::ffi::c_int
         && fpm_event_queue_del(&raw mut fpm_event_queue_fd, ev)
             != 0 as ::core::ffi::c_int

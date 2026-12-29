@@ -786,7 +786,7 @@ pub unsafe extern "C" fn php_stream_mode_from_str(
     }
     return TEMP_STREAM_READONLY;
 }
-pub extern "C" fn _php_stream_mode_to_str(
+pub fn _php_stream_mode_to_str(
     mut mode: ::core::ffi::c_int,
 ) -> *const ::core::ffi::c_char {
     if mode == TEMP_STREAM_READONLY {
@@ -885,7 +885,7 @@ pub unsafe extern "C" fn _php_stream_memory_create(
     (*stream).flags |= PHP_STREAM_FLAG_NO_BUFFER as uint32_t;
     return stream;
 }
-pub unsafe extern "C" fn _php_stream_memory_open(
+pub unsafe fn _php_stream_memory_open(
     mut mode: ::core::ffi::c_int,
     mut buf: *mut zend_string,
 ) -> *mut php_stream {
@@ -898,7 +898,7 @@ pub unsafe extern "C" fn _php_stream_memory_open(
     }
     return stream;
 }
-pub unsafe extern "C" fn _php_stream_memory_get_buffer(
+pub unsafe fn _php_stream_memory_get_buffer(
     mut stream: *mut php_stream,
 ) -> *mut zend_string {
     let mut ms: *mut php_stream_memory_data = (*stream).abstract_0 as *mut php_stream_memory_data;
@@ -1173,7 +1173,7 @@ pub unsafe extern "C" fn _php_stream_temp_create(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
 }
-pub unsafe extern "C" fn _php_stream_temp_open(
+pub unsafe fn _php_stream_temp_open(
     mut mode: ::core::ffi::c_int,
     mut max_memory_usage: size_t,
     mut buf: *const ::core::ffi::c_char,

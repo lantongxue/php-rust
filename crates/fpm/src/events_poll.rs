@@ -84,7 +84,7 @@ static mut pollfds: *mut pollfd = ::core::ptr::null::<pollfd>() as *mut pollfd;
 static mut active_pollfds: *mut pollfd = ::core::ptr::null::<pollfd>() as *mut pollfd;
 static mut npollfds: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 static mut next_free_slot: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub extern "C" fn fpm_event_poll_module() -> *mut fpm_event_module_s {
+pub fn fpm_event_poll_module() -> *mut fpm_event_module_s {
     return &raw mut poll_module;
 }
 unsafe extern "C" fn fpm_event_poll_init(

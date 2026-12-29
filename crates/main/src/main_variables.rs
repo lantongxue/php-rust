@@ -875,7 +875,7 @@ unsafe fn php_is_forbidden_variable_name(
     }
     return false_0 != 0;
 }
-pub unsafe extern "C" fn php_register_variable_ex(
+pub unsafe fn php_register_variable_ex(
     mut var_name: *const ::core::ffi::c_char,
     mut val: *mut zval,
     mut track_vars_array: *mut zval,
@@ -10658,7 +10658,7 @@ unsafe extern "C" fn php_auto_globals_create_request(mut name: *mut zend_string)
     );
     return false_0 != 0;
 }
-pub unsafe extern "C" fn php_startup_auto_globals() {
+pub unsafe fn php_startup_auto_globals() {
     zend_register_auto_global(
         zend_string_init_interned.expect("non-null function pointer")(
             b"_GET\0" as *const u8 as *const ::core::ffi::c_char,

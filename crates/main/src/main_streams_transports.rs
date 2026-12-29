@@ -490,7 +490,7 @@ static mut xport_hash: HashTable = _zend_array {
 pub extern "C" fn php_stream_xport_get_hash() -> *mut HashTable {
     return &raw mut xport_hash;
 }
-pub unsafe extern "C" fn php_stream_xport_register(
+pub unsafe fn php_stream_xport_register(
     mut protocol: *const ::core::ffi::c_char,
     mut factory: php_stream_transport_factory,
 ) -> ::core::ffi::c_int {
@@ -507,13 +507,13 @@ pub unsafe extern "C" fn php_stream_xport_register(
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_stream_xport_unregister(
+pub unsafe fn php_stream_xport_unregister(
     mut protocol: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return zend_hash_str_del(&raw mut xport_hash, protocol, strlen(protocol))
         as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn _php_stream_xport_create(
+pub unsafe fn _php_stream_xport_create(
     mut name: *const ::core::ffi::c_char,
     mut namelen: size_t,
     mut options: ::core::ffi::c_int,
@@ -824,7 +824,7 @@ pub unsafe extern "C" fn _php_stream_xport_create(
     }
     return stream;
 }
-pub unsafe extern "C" fn php_stream_xport_bind(
+pub unsafe fn php_stream_xport_bind(
     mut stream: *mut php_stream,
     mut name: *const ::core::ffi::c_char,
     mut namelen: size_t,
@@ -885,7 +885,7 @@ pub unsafe extern "C" fn php_stream_xport_bind(
     }
     return ret;
 }
-pub unsafe extern "C" fn php_stream_xport_connect(
+pub unsafe fn php_stream_xport_connect(
     mut stream: *mut php_stream,
     mut name: *const ::core::ffi::c_char,
     mut namelen: size_t,
@@ -957,7 +957,7 @@ pub unsafe extern "C" fn php_stream_xport_connect(
     }
     return ret;
 }
-pub unsafe extern "C" fn php_stream_xport_listen(
+pub unsafe fn php_stream_xport_listen(
     mut stream: *mut php_stream,
     mut backlog: ::core::ffi::c_int,
     mut error_text: *mut *mut zend_string,
@@ -1016,7 +1016,7 @@ pub unsafe extern "C" fn php_stream_xport_listen(
     }
     return ret;
 }
-pub unsafe extern "C" fn php_stream_xport_accept(
+pub unsafe fn php_stream_xport_accept(
     mut stream: *mut php_stream,
     mut client: *mut *mut php_stream,
     mut textaddr: *mut *mut zend_string,
@@ -1101,7 +1101,7 @@ pub unsafe extern "C" fn php_stream_xport_accept(
     }
     return ret;
 }
-pub unsafe extern "C" fn php_stream_xport_get_name(
+pub unsafe fn php_stream_xport_get_name(
     mut stream: *mut php_stream,
     mut want_peer: ::core::ffi::c_int,
     mut textaddr: *mut *mut zend_string,
@@ -1176,7 +1176,7 @@ pub unsafe extern "C" fn php_stream_xport_get_name(
     }
     return ret;
 }
-pub unsafe extern "C" fn php_stream_xport_crypto_setup(
+pub unsafe fn php_stream_xport_crypto_setup(
     mut stream: *mut php_stream,
     mut crypto_method: php_stream_xport_crypt_method_t,
     mut session_stream: *mut php_stream,
@@ -1215,7 +1215,7 @@ pub unsafe extern "C" fn php_stream_xport_crypto_setup(
     );
     return ret;
 }
-pub unsafe extern "C" fn php_stream_xport_crypto_enable(
+pub unsafe fn php_stream_xport_crypto_enable(
     mut stream: *mut php_stream,
     mut activate: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1252,7 +1252,7 @@ pub unsafe extern "C" fn php_stream_xport_crypto_enable(
     );
     return ret;
 }
-pub unsafe extern "C" fn php_stream_xport_recvfrom(
+pub unsafe fn php_stream_xport_recvfrom(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut buflen: size_t,
@@ -1333,7 +1333,7 @@ pub unsafe extern "C" fn php_stream_xport_recvfrom(
         -(1 as ::core::ffi::c_int)
     };
 }
-pub unsafe extern "C" fn php_stream_xport_sendto(
+pub unsafe fn php_stream_xport_sendto(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut buflen: size_t,
@@ -1408,7 +1408,7 @@ pub unsafe extern "C" fn php_stream_xport_sendto(
     }
     return -(1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn php_stream_xport_shutdown(
+pub unsafe fn php_stream_xport_shutdown(
     mut stream: *mut php_stream,
     mut how: stream_shutdown_t,
 ) -> ::core::ffi::c_int {

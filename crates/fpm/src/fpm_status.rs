@@ -540,7 +540,7 @@ unsafe fn fpm_status_escape(
     }
     return str as *mut ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn fpm_status_export_to_zval(
+pub unsafe fn fpm_status_export_to_zval(
     mut status: *mut zval,
 ) -> ::core::ffi::c_int {
     let mut scoreboard_p: *mut fpm_scoreboard_s = ::core::ptr::null_mut::<

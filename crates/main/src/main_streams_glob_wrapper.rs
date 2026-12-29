@@ -343,7 +343,7 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 
 pub const STREAM_DISABLE_OPEN_BASEDIR: ::core::ffi::c_int = 0x400 as ::core::ffi::c_int;
-pub unsafe extern "C" fn _php_glob_stream_get_path(
+pub unsafe fn _php_glob_stream_get_path(
     mut stream: *mut php_stream,
     mut plen: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -360,7 +360,7 @@ pub unsafe extern "C" fn _php_glob_stream_get_path(
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     };
 }
-pub unsafe extern "C" fn _php_glob_stream_get_pattern(
+pub unsafe fn _php_glob_stream_get_pattern(
     mut stream: *mut php_stream,
     mut plen: *mut size_t,
 ) -> *mut ::core::ffi::c_char {
@@ -387,7 +387,7 @@ fn php_glob_stream_get_result_count(
         (*pglob).glob.gl_pathc
     }) as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn _php_glob_stream_get_count(
+pub unsafe fn _php_glob_stream_get_count(
     mut stream: *mut php_stream,
     mut pflags: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {

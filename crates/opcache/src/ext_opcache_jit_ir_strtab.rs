@@ -186,7 +186,7 @@ unsafe fn ir_strtab_grow_buf(strtab: *mut ir_strtab, len: u32) {
     }
 }
 
-pub unsafe extern "C" fn ir_strtab_init(
+pub unsafe fn ir_strtab_init(
     strtab: *mut ir_strtab,
     size: u32,
     buf_size: u32,
@@ -219,7 +219,7 @@ pub unsafe extern "C" fn ir_strtab_init(
     }
 }
 
-pub unsafe extern "C" fn ir_strtab_find(
+pub unsafe fn ir_strtab_find(
     strtab: *const ir_strtab,
     str_: *const c_char,
     len: u32,
@@ -243,7 +243,7 @@ pub unsafe extern "C" fn ir_strtab_find(
     0
 }
 
-pub unsafe extern "C" fn ir_strtab_lookup(
+pub unsafe fn ir_strtab_lookup(
     strtab: *mut ir_strtab,
     mut str_: *const c_char,
     len: u32,
@@ -302,7 +302,7 @@ pub unsafe extern "C" fn ir_strtab_lookup(
     val
 }
 
-pub unsafe extern "C" fn ir_strtab_update(
+pub unsafe fn ir_strtab_update(
     strtab: *mut ir_strtab,
     str_: *const c_char,
     len: u32,
@@ -328,7 +328,7 @@ pub unsafe extern "C" fn ir_strtab_update(
     0
 }
 
-pub unsafe extern "C" fn ir_strtab_str(
+pub unsafe fn ir_strtab_str(
     strtab: *const ir_strtab,
     idx: ir_ref,
 ) -> *const c_char {
@@ -336,7 +336,7 @@ pub unsafe extern "C" fn ir_strtab_str(
     (*((*strtab).data as *const ir_strtab_bucket).add(idx as usize)).str_
 }
 
-pub unsafe extern "C" fn ir_strtab_strl(
+pub unsafe fn ir_strtab_strl(
     strtab: *const ir_strtab,
     idx: ir_ref,
     len: *mut usize,
@@ -347,7 +347,7 @@ pub unsafe extern "C" fn ir_strtab_strl(
     (*b).str_
 }
 
-pub unsafe extern "C" fn ir_strtab_free(strtab: *mut ir_strtab) {
+pub unsafe fn ir_strtab_free(strtab: *mut ir_strtab) {
     let hash_size = (-((*strtab).mask as i32)) as u32;
     let data = ((*strtab).data as *mut c_char)
         .sub(hash_size as usize * ::core::mem::size_of::<u32>());
@@ -359,7 +359,7 @@ pub unsafe extern "C" fn ir_strtab_free(strtab: *mut ir_strtab) {
     }
 }
 
-pub unsafe extern "C" fn ir_strtab_apply(
+pub unsafe fn ir_strtab_apply(
     strtab: *const ir_strtab,
     func: ir_strtab_apply_t,
 ) {

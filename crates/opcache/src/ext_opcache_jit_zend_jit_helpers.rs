@@ -1269,7 +1269,7 @@ pub unsafe extern "C" fn zend_jit_undefined_op_helper(var: u32) -> c_int {
 // zend_jit_undefined_op_helper_write (438-456)
 // ============================================================
 
-pub unsafe extern "C" fn zend_jit_undefined_op_helper_write(
+pub unsafe fn zend_jit_undefined_op_helper_write(
     ht: *mut HashTable,
     var: u32,
 ) -> c_int {

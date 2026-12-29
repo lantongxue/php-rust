@@ -860,7 +860,7 @@ unsafe extern "C" fn free_filename(mut el: *mut zval) {
     let mut filename: *mut zend_string = (*el).value.str_0 as *mut zend_string;
     zend_string_release_ex(filename as *mut zend_string, false);
 }
-pub unsafe extern "C" fn destroy_uploaded_files_hash() {
+pub unsafe fn destroy_uploaded_files_hash() {
     let mut el: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut __ht: *const HashTable = sapi_globals.rfc1867_uploaded_files;
     let mut _p: *mut Bucket = (*__ht)
@@ -3285,7 +3285,7 @@ pub unsafe extern "C" fn rfc1867_post_handler(
         _efree(mbuff as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn php_rfc1867_set_multibyte_callbacks(
+pub unsafe fn php_rfc1867_set_multibyte_callbacks(
     mut encoding_translation: php_rfc1867_encoding_translation_t,
     mut get_detect_order: php_rfc1867_get_detect_order_t,
     mut set_input_encoding: php_rfc1867_set_input_encoding_t,

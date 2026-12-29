@@ -948,13 +948,13 @@ unsafe fn fcgi_setup_signals() {
         sigaction(SIGPIPE, &raw mut new_sa, ::core::ptr::null_mut::<sigaction>());
     }
 }
-pub unsafe extern "C" fn fcgi_set_in_shutdown(mut new_value: ::core::ffi::c_int) {
+pub unsafe fn fcgi_set_in_shutdown(mut new_value: ::core::ffi::c_int) {
     in_shutdown = new_value;
 }
-pub unsafe extern "C" fn fcgi_in_shutdown() -> ::core::ffi::c_int {
+pub unsafe fn fcgi_in_shutdown() -> ::core::ffi::c_int {
     return in_shutdown;
 }
-pub unsafe extern "C" fn fcgi_terminate() {
+pub unsafe fn fcgi_terminate() {
     in_shutdown = 1 as ::core::ffi::c_int;
 }
 #[no_mangle]
@@ -981,7 +981,7 @@ pub unsafe extern "C" fn fcgi_log_default(
     ap = crate::zend_API::VaListImpl::from_va_list(args.clone());
     vfprintf(stderr, format, ap.as_va_list());
 }
-pub unsafe extern "C" fn fcgi_init() -> ::core::ffi::c_int {
+pub unsafe fn fcgi_init() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_zero(is_initialized) {
         let mut sa: sa_t = _sa_t {
             sa: sockaddr {
@@ -1291,7 +1291,7 @@ pub unsafe extern "C" fn fcgi_listen(
     fcgi_setup_signals();
     return listen_socket;
 }
-pub unsafe extern "C" fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
+pub unsafe fn fcgi_set_allowed_clients(mut ip: *mut ::core::ffi::c_char) {
     let mut cur: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
     >();
@@ -2528,7 +2528,7 @@ pub unsafe extern "C" fn fcgi_finish_request(
     }
     return ret;
 }
-pub unsafe extern "C" fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
+pub unsafe fn fcgi_has_env(mut req: *mut fcgi_request) -> ::core::ffi::c_int {
     return (php_zend_type_core::ptr_is_present(req.is_null()) && php_zend_type_core::value_is_nonzero((*req).has_env)) as ::core::ffi::c_int;
 }
 #[no_mangle]
@@ -2581,7 +2581,7 @@ pub unsafe extern "C" fn fcgi_quick_getenv(
         &raw mut val_len,
     );
 }
-pub unsafe extern "C" fn fcgi_putenv(
+pub unsafe fn fcgi_putenv(
     mut req: *mut fcgi_request,
     mut var: *mut ::core::ffi::c_char,
     mut var_len: ::core::ffi::c_int,
@@ -2676,7 +2676,7 @@ pub unsafe extern "C" fn fcgi_loadenv(
 ) {
     fcgi_hash_apply(&raw mut (*req).env, func, array as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn fcgi_set_mgmt_var(
+pub unsafe fn fcgi_set_mgmt_var(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
     mut value: *const ::core::ffi::c_char,
@@ -2710,7 +2710,7 @@ pub unsafe extern "C" fn fcgi_free_mgmt_var_cb(mut zv: *mut zval) {
         _efree((*zv).value.str_0 as *mut ::core::ffi::c_void);
     };
 }
-pub unsafe extern "C" fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
+pub unsafe fn fcgi_get_last_client_ip() -> *const ::core::ffi::c_char {
     static mut str: [::core::ffi::c_char; 46] = [0; 46];
     if client_sa.sa.sa_family as ::core::ffi::c_int == AF_INET {
         return inet_ntop(

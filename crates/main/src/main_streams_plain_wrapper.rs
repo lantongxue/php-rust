@@ -637,7 +637,7 @@ pub const PHP_STREAM_META_OWNER: ::core::ffi::c_int = 3;
 pub const PHP_STREAM_META_GROUP_NAME: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const PHP_STREAM_META_GROUP: ::core::ffi::c_int = 5;
 pub const PHP_STREAM_META_ACCESS: ::core::ffi::c_int = 6;
-pub unsafe extern "C" fn php_stream_parse_fopen_modes(
+pub unsafe fn php_stream_parse_fopen_modes(
     mut mode: *const ::core::ffi::c_char,
     mut open_flags: *mut ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -888,7 +888,7 @@ unsafe fn _php_stream_fopen_from_file_int(
         mode,
     );
 }
-pub unsafe extern "C" fn _php_stream_fopen_temporary_file(
+pub unsafe fn _php_stream_fopen_temporary_file(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_ptr: *mut *mut zend_string,
@@ -928,7 +928,7 @@ pub unsafe extern "C" fn _php_stream_fopen_temporary_file(
     }
     return ::core::ptr::null_mut::<php_stream>();
 }
-pub unsafe extern "C" fn _php_stream_fopen_tmpfile(
+pub unsafe fn _php_stream_fopen_tmpfile(
     mut dummy: ::core::ffi::c_int,
 ) -> *mut php_stream {
     return _php_stream_fopen_temporary_file(
@@ -2607,7 +2607,7 @@ pub static mut php_plain_files_wrapper: php_stream_wrapper = {
         is_url: 0 as ::core::ffi::c_int,
     }
 };
-pub unsafe extern "C" fn _php_stream_fopen_with_path(
+pub unsafe fn _php_stream_fopen_with_path(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
@@ -3024,7 +3024,7 @@ pub const LOCK_UN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const MAP_FAILED: *mut ::core::ffi::c_void =
     -(1 as ::core::ffi::c_int) as *mut ::core::ffi::c_void;
 #[inline]
-extern "C" fn gnu_dev_major(mut __dev: __dev_t) -> ::core::ffi::c_uint {
+fn gnu_dev_major(mut __dev: __dev_t) -> ::core::ffi::c_uint {
     let mut __major: ::core::ffi::c_uint = 0;
     __major = ((__dev & 0xfff00 as ::core::ffi::c_uint as __dev_t) >> 8 as ::core::ffi::c_int)
         as ::core::ffi::c_uint;
@@ -3034,7 +3034,7 @@ extern "C" fn gnu_dev_major(mut __dev: __dev_t) -> ::core::ffi::c_uint {
     return __major;
 }
 #[inline]
-extern "C" fn gnu_dev_minor(mut __dev: __dev_t) -> ::core::ffi::c_uint {
+fn gnu_dev_minor(mut __dev: __dev_t) -> ::core::ffi::c_uint {
     let mut __minor: ::core::ffi::c_uint = 0;
     __minor = ((__dev & 0xff as ::core::ffi::c_uint as __dev_t) >> 0 as ::core::ffi::c_int)
         as ::core::ffi::c_uint;

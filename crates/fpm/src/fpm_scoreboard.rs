@@ -687,7 +687,7 @@ unsafe fn fpm_scoreboard_proc_get_ex(
     return (&raw mut (*scoreboard).procs as *mut fpm_scoreboard_proc_s)
         .offset(child_index as isize) as *mut fpm_scoreboard_proc_s;
 }
-pub unsafe extern "C" fn fpm_scoreboard_proc_get(
+pub unsafe fn fpm_scoreboard_proc_get(
     mut scoreboard: *mut fpm_scoreboard_s,
     mut child_index: ::core::ffi::c_int,
 ) -> *mut fpm_scoreboard_proc_s {
@@ -756,7 +756,7 @@ pub unsafe extern "C" fn fpm_scoreboard_acquire(
     }
     return s;
 }
-pub unsafe extern "C" fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
+pub unsafe fn fpm_scoreboard_release(mut scoreboard: *mut fpm_scoreboard_s) {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {
         return;
     }
@@ -1003,7 +1003,7 @@ pub unsafe extern "C" fn fpm_scoreboard_proc_alloc(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float {
+pub unsafe fn fpm_scoreboard_get_tick() -> ::core::ffi::c_float {
     return fpm_scoreboard_tick;
 }
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

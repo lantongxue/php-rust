@@ -1263,7 +1263,7 @@ unsafe fn ir_hashtab_resize(tab: *mut ir_hashtab) {
     }
 }
 
-pub unsafe extern "C" fn ir_hashtab_init(tab: *mut ir_hashtab, size: u32) {
+pub unsafe fn ir_hashtab_init(tab: *mut ir_hashtab, size: u32) {
     debug_assert!(php_zend_type_core::value_is_positive(size));
     let hash_size = ir_hashtab_hash_size(size);
     let data = ir_mem_malloc(
@@ -1283,7 +1283,7 @@ pub unsafe extern "C" fn ir_hashtab_init(tab: *mut ir_hashtab, size: u32) {
     (*tab).pos = 0;
 }
 
-pub unsafe extern "C" fn ir_hashtab_free(tab: *mut ir_hashtab) {
+pub unsafe fn ir_hashtab_free(tab: *mut ir_hashtab) {
     let hash_size = (-((*tab).mask as i32)) as u32;
     let data = ((*tab).data as *mut c_char)
         .sub(hash_size as usize * ::core::mem::size_of::<u32>());
@@ -1291,7 +1291,7 @@ pub unsafe extern "C" fn ir_hashtab_free(tab: *mut ir_hashtab) {
     (*tab).data = ::core::ptr::null_mut();
 }
 
-pub unsafe extern "C" fn ir_hashtab_find(tab: *const ir_hashtab, key: u32) -> ir_ref {
+pub unsafe fn ir_hashtab_find(tab: *const ir_hashtab, key: u32) -> ir_ref {
     let data = (*tab).data as *const c_char;
     let mut pos = *hashtab_slot(data as *mut c_char, key | (*tab).mask);
     while pos != IR_INVALID_IDX {
@@ -1304,7 +1304,7 @@ pub unsafe extern "C" fn ir_hashtab_find(tab: *const ir_hashtab, key: u32) -> ir
     IR_INVALID_VAL as ir_ref
 }
 
-pub unsafe extern "C" fn ir_hashtab_add(
+pub unsafe fn ir_hashtab_add(
     tab: *mut ir_hashtab,
     mut key: u32,
     val: ir_ref,
@@ -1343,7 +1343,7 @@ unsafe extern "C" fn ir_hashtab_key_cmp(
         .wrapping_sub((*(b2 as *const ir_hashtab_bucket)).key) as c_int
 }
 
-pub unsafe extern "C" fn ir_hashtab_key_sort(tab: *mut ir_hashtab) {
+pub unsafe fn ir_hashtab_key_sort(tab: *mut ir_hashtab) {
     if php_zend_type_core::value_is_zero((*tab).count) {
         return;
     }
@@ -1419,7 +1419,7 @@ unsafe fn ir_addrtab_resize(tab: *mut ir_hashtab) {
     }
 }
 
-pub unsafe extern "C" fn ir_addrtab_init(tab: *mut ir_hashtab, size: u32) {
+pub unsafe fn ir_addrtab_init(tab: *mut ir_hashtab, size: u32) {
     debug_assert!(php_zend_type_core::value_is_positive(size));
     let hash_size = ir_hashtab_hash_size(size);
     let data = ir_mem_malloc(
@@ -1439,7 +1439,7 @@ pub unsafe extern "C" fn ir_addrtab_init(tab: *mut ir_hashtab, size: u32) {
     (*tab).pos = 0;
 }
 
-pub unsafe extern "C" fn ir_addrtab_free(tab: *mut ir_hashtab) {
+pub unsafe fn ir_addrtab_free(tab: *mut ir_hashtab) {
     let hash_size = (-((*tab).mask as i32)) as u32;
     let data = ((*tab).data as *mut c_char)
         .sub(hash_size as usize * ::core::mem::size_of::<u32>());
@@ -1447,7 +1447,7 @@ pub unsafe extern "C" fn ir_addrtab_free(tab: *mut ir_hashtab) {
     (*tab).data = ::core::ptr::null_mut();
 }
 
-pub unsafe extern "C" fn ir_addrtab_find(tab: *const ir_hashtab, key: u64) -> ir_ref {
+pub unsafe fn ir_addrtab_find(tab: *const ir_hashtab, key: u64) -> ir_ref {
     let data = (*tab).data as *const c_char;
     let mut pos = *hashtab_slot(data as *mut c_char, key as u32 | (*tab).mask);
     while pos != IR_INVALID_IDX {
@@ -1460,7 +1460,7 @@ pub unsafe extern "C" fn ir_addrtab_find(tab: *const ir_hashtab, key: u64) -> ir
     IR_INVALID_VAL as ir_ref
 }
 
-pub unsafe extern "C" fn ir_addrtab_set(
+pub unsafe fn ir_addrtab_set(
     tab: *mut ir_hashtab,
     mut key: u64,
     val: ir_ref,
@@ -1507,7 +1507,7 @@ pub unsafe extern "C" fn ir_mem_mmap(size: usize) -> *mut c_void {
     ret
 }
 
-pub unsafe extern "C" fn ir_mem_unmap(ptr: *mut c_void, size: usize) -> c_int {
+pub unsafe fn ir_mem_unmap(ptr: *mut c_void, size: usize) -> c_int {
     libc::munmap(ptr, size);
     1
 }
@@ -1526,7 +1526,7 @@ pub unsafe extern "C" fn ir_mem_unprotect(ptr: *mut c_void, size: usize) -> c_in
     1
 }
 
-pub extern "C" fn ir_mem_flush(ptr: *mut c_void, size: usize) -> c_int {
+pub fn ir_mem_flush(ptr: *mut c_void, size: usize) -> c_int {
     // __builtin___clear_cache(ptr, ptr + size) on x86_64 is a
     // no-op (coherent icache); core::arch::x86_64::_mm_mfence
     // would be stronger than C. Keep the exact C semantics:
@@ -1636,7 +1636,7 @@ pub unsafe extern "C" fn ir_get_str(ctx: *const ir_ctx, idx: ir_ref) -> *const c
     crate::ext_opcache_jit_ir_strtab::ir_strtab_str(&(*ctx).strtab, idx - 1)
 }
 
-pub unsafe extern "C" fn ir_get_strl(
+pub unsafe fn ir_get_strl(
     ctx: *const ir_ctx,
     idx: ir_ref,
     len: *mut usize,
@@ -1645,7 +1645,7 @@ pub unsafe extern "C" fn ir_get_strl(
     crate::ext_opcache_jit_ir_strtab::ir_strtab_strl(&(*ctx).strtab, idx - 1, len)
 }
 
-pub unsafe extern "C" fn ir_print_const(
+pub unsafe fn ir_print_const(
     ctx: *const ir_ctx,
     insn: *const ir_insn,
     f: *mut libc::FILE,
@@ -2029,7 +2029,7 @@ unsafe fn ir_next_insn(ctx: *mut ir_ctx) -> ir_ref {
     ref_
 }
 
-pub unsafe extern "C" fn ir_truncate(ctx: *mut ir_ctx) {
+pub unsafe fn ir_truncate(ctx: *mut ir_ctx) {
     let buf = ir_mem_malloc(
         ((*ctx).consts_count + (*ctx).insns_count) as usize
             * ::core::mem::size_of::<ir_insn>(),
@@ -2181,7 +2181,7 @@ unsafe fn ir_const_hash_rehash(ctx: *mut ir_ctx) {
     }
 }
 
-pub unsafe extern "C" fn ir_const_ex(
+pub unsafe fn ir_const_ex(
     ctx: *mut ir_ctx,
     val: ir_val,
     type_: u8,
@@ -2239,12 +2239,12 @@ ir_const_typed!(ir_const_u64, u64, IR_U64, |c: u64| c);
 ir_const_typed!(ir_const_char, c_char, IR_CHAR, |c: c_char| c as i64 as u64);
 ir_const_typed!(ir_const_double, f64, IR_DOUBLE, |c: f64| c.to_bits());
 
-pub extern "C" fn ir_const_bool(ctx: *mut ir_ctx, c: bool) -> ir_ref {
+pub fn ir_const_bool(ctx: *mut ir_ctx, c: bool) -> ir_ref {
     let _ = ctx;
     if c { IR_TRUE } else { IR_FALSE }
 }
 
-pub unsafe extern "C" fn ir_const_float(ctx: *mut ir_ctx, c: f32) -> ir_ref {
+pub unsafe fn ir_const_float(ctx: *mut ir_ctx, c: f32) -> ir_ref {
     // C: val.u32_hi = 0; val.f = c;
     let val = ir_val { u64_: c.to_bits() as u64 };
     ir_const(ctx, val, IR_FLOAT)
@@ -2258,7 +2258,7 @@ pub unsafe extern "C" fn ir_const_addr(ctx: *mut ir_ctx, c: usize) -> ir_ref {
     ir_const(ctx, val, IR_ADDR)
 }
 
-pub unsafe extern "C" fn ir_const_func_addr(
+pub unsafe fn ir_const_func_addr(
     ctx: *mut ir_ctx,
     c: usize,
     proto: ir_ref,
@@ -2276,7 +2276,7 @@ pub unsafe extern "C" fn ir_const_func_addr(
     )
 }
 
-pub unsafe extern "C" fn ir_const_func(
+pub unsafe fn ir_const_func(
     ctx: *mut ir_ctx,
     str_: ir_ref,
     proto: ir_ref,
@@ -2291,17 +2291,17 @@ pub unsafe extern "C" fn ir_const_func(
     )
 }
 
-pub unsafe extern "C" fn ir_const_sym(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
+pub unsafe fn ir_const_sym(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
     let val = ir_val { u64_: str_ as i64 as u64 };
     ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_SYM as u32, IR_ADDR as u32, 0))
 }
 
-pub unsafe extern "C" fn ir_const_str(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
+pub unsafe fn ir_const_str(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
     let val = ir_val { u64_: str_ as i64 as u64 };
     ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_STR as u32, IR_ADDR as u32, 0))
 }
 
-pub unsafe extern "C" fn ir_const_label(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
+pub unsafe fn ir_const_label(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
     let val = ir_val { u64_: str_ as i64 as u64 };
     ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_LABEL as u32, IR_ADDR as u32, 0))
 }
@@ -2324,14 +2324,14 @@ unsafe fn ir_proto_bytes(
     ir_strl(ctx, proto.as_ptr() as *const c_char, 3 + params.len())
 }
 
-pub unsafe extern "C" fn ir_proto_0(
+pub unsafe fn ir_proto_0(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[])
 }
-pub unsafe extern "C" fn ir_proto_1(
+pub unsafe fn ir_proto_1(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
@@ -2348,7 +2348,7 @@ pub unsafe extern "C" fn ir_proto_2(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2])
 }
-pub unsafe extern "C" fn ir_proto_3(
+pub unsafe fn ir_proto_3(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
@@ -2358,7 +2358,7 @@ pub unsafe extern "C" fn ir_proto_3(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3])
 }
-pub unsafe extern "C" fn ir_proto_4(
+pub unsafe fn ir_proto_4(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
@@ -2369,7 +2369,7 @@ pub unsafe extern "C" fn ir_proto_4(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3, t4])
 }
-pub unsafe extern "C" fn ir_proto_5(
+pub unsafe fn ir_proto_5(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
@@ -2382,7 +2382,7 @@ pub unsafe extern "C" fn ir_proto_5(
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3, t4, t5])
 }
 
-pub unsafe extern "C" fn ir_proto(
+pub unsafe fn ir_proto(
     ctx: *mut ir_ctx,
     flags: u8,
     ret_type: ir_type,
@@ -2422,7 +2422,7 @@ pub unsafe extern "C" fn ir_emit(
     (*insn).op3 = op3;
     ref_
 }
-pub unsafe extern "C" fn ir_emit0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
+pub unsafe fn ir_emit0(ctx: *mut ir_ctx, opt: u32) -> ir_ref {
     ir_emit(ctx, opt, IR_UNUSED, IR_UNUSED, IR_UNUSED)
 }
 pub unsafe extern "C" fn ir_emit1(ctx: *mut ir_ctx, opt: u32, op1: ir_ref) -> ir_ref {
@@ -2436,7 +2436,7 @@ pub unsafe extern "C" fn ir_emit2(
 ) -> ir_ref {
     ir_emit(ctx, opt, op1, op2, IR_UNUSED)
 }
-pub unsafe extern "C" fn ir_emit3(
+pub unsafe fn ir_emit3(
     ctx: *mut ir_ctx,
     opt: u32,
     op1: ir_ref,
@@ -2473,12 +2473,12 @@ pub unsafe extern "C" fn ir_set_op(ctx: *mut ir_ctx, ref_: ir_ref, n: i32, val: 
     ir_insn_set_op(insn, n, val);
 }
 
-pub unsafe extern "C" fn ir_get_op(ctx: *const ir_ctx, ref_: ir_ref, n: i32) -> ir_ref {
+pub unsafe fn ir_get_op(ctx: *const ir_ctx, ref_: ir_ref, n: i32) -> ir_ref {
     let insn = base_insn(&*(ctx), ref_);
     ir_insn_op(insn, n)
 }
 
-pub unsafe extern "C" fn ir_param(
+pub unsafe fn ir_param(
     ctx: *mut ir_ctx,
     type_: ir_type,
     region: ir_ref,
@@ -2495,7 +2495,7 @@ pub unsafe extern "C" fn ir_param(
     )
 }
 
-pub unsafe extern "C" fn ir_var(
+pub unsafe fn ir_var(
     ctx: *mut ir_ctx,
     type_: ir_type,
     region: ir_ref,
@@ -2620,7 +2620,7 @@ pub unsafe extern "C" fn ir_build_def_use_lists(ctx: *mut ir_ctx) {
     ir_mem_free(linked_lists as *mut c_void);
 }
 
-pub unsafe extern "C" fn ir_use_list_remove_all(
+pub unsafe fn ir_use_list_remove_all(
     ctx: *mut ir_ctx,
     from: ir_ref,
     ref_: ir_ref,
@@ -2653,7 +2653,7 @@ pub unsafe extern "C" fn ir_use_list_remove_all(
     }
 }
 
-pub unsafe extern "C" fn ir_use_list_remove_one(
+pub unsafe fn ir_use_list_remove_one(
     ctx: *mut ir_ctx,
     from: ir_ref,
     ref_: ir_ref,
@@ -2679,7 +2679,7 @@ pub unsafe extern "C" fn ir_use_list_remove_one(
     }
 }
 
-pub unsafe extern "C" fn ir_use_list_replace_one(
+pub unsafe fn ir_use_list_replace_one(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     use_: ir_ref,
@@ -2699,7 +2699,7 @@ pub unsafe extern "C" fn ir_use_list_replace_one(
     }
 }
 
-pub unsafe extern "C" fn ir_use_list_replace_all(
+pub unsafe fn ir_use_list_replace_all(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     use_: ir_ref,
@@ -2718,7 +2718,7 @@ pub unsafe extern "C" fn ir_use_list_replace_all(
     }
 }
 
-pub unsafe extern "C" fn ir_use_list_add(
+pub unsafe fn ir_use_list_add(
     ctx: *mut ir_ctx,
     to: ir_ref,
     ref_: ir_ref,
@@ -2773,7 +2773,7 @@ pub unsafe extern "C" fn ir_use_list_add(
     true
 }
 
-pub unsafe extern "C" fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_ref) {
+pub unsafe fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_ref) {
     debug_assert!(ref_ != new_ref);
     let mut use_list = (*ctx).use_lists.offset(ref_ as isize);
     let mut n = (*use_list).count;
@@ -2811,7 +2811,7 @@ pub unsafe extern "C" fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_
     }
 }
 
-pub unsafe extern "C" fn ir_update_op(
+pub unsafe fn ir_update_op(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     idx: u32,
@@ -3040,7 +3040,7 @@ pub unsafe fn ir_sparse_set_pop(set: *mut ir_sparse_set) -> u32 {
     u32::MAX // -1: empty set
 }
 
-pub unsafe extern "C" fn ir_array_grow(a: *mut ir_array, mut size: u32) {
+pub unsafe fn ir_array_grow(a: *mut ir_array, mut size: u32) {
     debug_assert!(size > (*a).size);
     if size >= 256 {
         size = ir_aligned_size(size as usize, 256) as u32;
@@ -3058,7 +3058,7 @@ pub unsafe extern "C" fn ir_array_grow(a: *mut ir_array, mut size: u32) {
     (*a).size = size;
 }
 
-pub unsafe extern "C" fn ir_array_insert(a: *mut ir_array, i: u32, val: ir_ref) {
+pub unsafe fn ir_array_insert(a: *mut ir_array, i: u32, val: ir_ref) {
     debug_assert!(i < (*a).size);
     if *(*a).refs.add(((*a).size - 1) as usize) != 0 {
         ir_array_grow(a, (*a).size + 1);
@@ -3071,7 +3071,7 @@ pub unsafe extern "C" fn ir_array_insert(a: *mut ir_array, i: u32, val: ir_ref) 
     *(*a).refs.add(i as usize) = val;
 }
 
-pub unsafe extern "C" fn ir_array_remove(a: *mut ir_array, i: u32) {
+pub unsafe fn ir_array_remove(a: *mut ir_array, i: u32) {
     debug_assert!(i < (*a).size);
     libc::memmove(
         (*a).refs.add(i as usize) as *mut c_void,
@@ -3081,7 +3081,7 @@ pub unsafe extern "C" fn ir_array_remove(a: *mut ir_array, i: u32) {
     *(*a).refs.add(((*a).size - 1) as usize) = IR_UNUSED;
 }
 
-pub unsafe extern "C" fn ir_list_insert(l: *mut ir_list, i: u32, val: ir_ref) {
+pub unsafe fn ir_list_insert(l: *mut ir_list, i: u32, val: ir_ref) {
     debug_assert!(i < (*l).len);
     if (*l).len >= (*l).a.size {
         ir_array_grow(&mut (*l).a, (*l).a.size + 1);
@@ -3095,7 +3095,7 @@ pub unsafe extern "C" fn ir_list_insert(l: *mut ir_list, i: u32, val: ir_ref) {
     (*l).len += 1;
 }
 
-pub unsafe extern "C" fn ir_list_remove(l: *mut ir_list, i: u32) {
+pub unsafe fn ir_list_remove(l: *mut ir_list, i: u32) {
     debug_assert!(i < (*l).len);
     libc::memmove(
         (*l).a.refs.add(i as usize) as *mut c_void,
@@ -3105,7 +3105,7 @@ pub unsafe extern "C" fn ir_list_remove(l: *mut ir_list, i: u32) {
     (*l).len -= 1;
 }
 
-pub unsafe extern "C" fn ir_list_find(l: *const ir_list, val: ir_ref) -> u32 {
+pub unsafe fn ir_list_find(l: *const ir_list, val: ir_ref) -> u32 {
     let mut i = 0;
     while i < (*l).len {
         if ir_array_at(&(*l).a, i) == val {
@@ -3123,7 +3123,7 @@ pub const IR_MAY_ALIAS: ir_alias = -1;
 pub const IR_NO_ALIAS: ir_alias = 0;
 pub const IR_MUST_ALIAS: ir_alias = 1;
 
-pub unsafe extern "C" fn ir_check_partial_aliasing(
+pub unsafe fn ir_check_partial_aliasing(
     ctx: *const ir_ctx,
     addr1: ir_ref,
     addr2: ir_ref,
@@ -3329,7 +3329,7 @@ pub unsafe fn ir_find_aliasing_load_i(
     IR_UNUSED
 }
 
-pub unsafe extern "C" fn ir_find_aliasing_load(
+pub unsafe fn ir_find_aliasing_load(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     type_: ir_type,
@@ -3416,7 +3416,7 @@ pub unsafe fn ir_find_aliasing_vload_i(
     IR_UNUSED
 }
 
-pub unsafe extern "C" fn ir_find_aliasing_vload(
+pub unsafe fn ir_find_aliasing_vload(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     type_: ir_type,
@@ -3517,7 +3517,7 @@ pub unsafe fn ir_find_aliasing_store_i(
     IR_UNUSED
 }
 
-pub unsafe extern "C" fn ir_find_aliasing_store(
+pub unsafe fn ir_find_aliasing_store(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     addr: ir_ref,
@@ -3609,7 +3609,7 @@ pub unsafe fn ir_find_aliasing_vstore_i(
     IR_UNUSED
 }
 
-pub unsafe extern "C" fn ir_find_aliasing_vstore(
+pub unsafe fn ir_find_aliasing_vstore(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     var: ir_ref,
@@ -3849,7 +3849,7 @@ pub unsafe fn ir_check_dominating_predicates_i(
     condition
 }
 
-pub unsafe extern "C" fn ir_check_dominating_predicates(
+pub unsafe fn ir_check_dominating_predicates(
     ctx: *const ir_ctx,
     ref_: ir_ref,
     condition: ir_ref,
@@ -6049,7 +6049,7 @@ pub unsafe extern "C" fn ir_fold2(ctx: *mut ir_ctx, opt: u32, op1: ir_ref, op2: 
     ir_fold(ctx, opt, op1, op2, IR_UNUSED)
 }
 
-pub unsafe extern "C" fn ir_fold3(
+pub unsafe fn ir_fold3(
     ctx: *mut ir_ctx,
     opt: u32,
     op1: ir_ref,

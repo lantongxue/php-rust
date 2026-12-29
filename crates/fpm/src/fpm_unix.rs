@@ -167,7 +167,7 @@ pub const FPM_EXIT_OK: ::core::ffi::c_int = EX_OK;
 pub const FPM_EXIT_SOFTWARE: ::core::ffi::c_int = EX_SOFTWARE;
 pub static mut fpm_pagesize: size_t = 0;
 #[inline]
-unsafe extern "C" fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {
+unsafe fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {
     return strlen(name)
         == strspn(name, b"0123456789\0" as *const u8 as *const ::core::ffi::c_char)
             as size_t;

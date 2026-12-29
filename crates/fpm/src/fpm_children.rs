@@ -280,7 +280,7 @@ unsafe fn fpm_child_unlink(mut child: *mut fpm_child_s) {
         (*(*child).next).prev = (*child).prev;
     }
 }
-pub unsafe extern "C" fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
+pub unsafe fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut child: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();
     wp = fpm_worker_all_pools;
@@ -776,7 +776,7 @@ pub unsafe extern "C" fn fpm_children_create_initial(
         1 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn fpm_children_init_main() -> ::core::ffi::c_int {
+pub unsafe fn fpm_children_init_main() -> ::core::ffi::c_int {
     if php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_threshold)
         && php_zend_type_core::value_is_nonzero(fpm_global_config.emergency_restart_interval)
     {

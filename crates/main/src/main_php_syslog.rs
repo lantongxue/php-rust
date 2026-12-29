@@ -220,7 +220,7 @@ pub const PHP_SYSLOG_FILTER_RAW: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 // no VaList::arg / VaList::as_va_list (E0599).
 use crate::zend_API::VaListImpl;
 
-pub unsafe extern "C" fn php_syslog_str(
+pub unsafe fn php_syslog_str(
     mut priority: ::core::ffi::c_int,
     mut message: *const zend_string,
 ) {
@@ -302,7 +302,7 @@ pub unsafe extern "C" fn php_syslog_str(
     );
     smart_string_free_ex(&raw mut sbuf, false);
 }
-pub unsafe extern "C" fn php_openlog(
+pub unsafe fn php_openlog(
     mut ident: *const ::core::ffi::c_char,
     mut option: ::core::ffi::c_int,
     mut facility: ::core::ffi::c_int,

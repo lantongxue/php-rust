@@ -527,7 +527,7 @@ pub extern "C" fn zend_jit_leave_func_helper() {
 // zend_jit_copy_extra_args_helper_no_skip_recv (230-233)
 // ============================================================
 
-pub unsafe extern "C" fn zend_jit_copy_extra_args_helper_ex_impl(
+pub unsafe fn zend_jit_copy_extra_args_helper_ex_impl(
     execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
     skip_recv: bool,
@@ -925,7 +925,7 @@ pub extern "C" fn zend_jit_undefined_string_key() {
 // non-global-regs arm); the trampolines pass r14 in.
 // ============================================================
 
-pub unsafe extern "C" fn zend_quick_get_constant_impl(
+pub unsafe fn zend_quick_get_constant_impl(
     execute_data: *mut zend_execute_data,
     mut key: *const zval,
     flags: u32,

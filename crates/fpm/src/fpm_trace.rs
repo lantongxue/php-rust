@@ -7,7 +7,7 @@ extern "C" {
 }
 pub type size_t = usize;
 pub const SIZEOF_LONG: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-pub unsafe extern "C" fn fpm_trace_get_strz(
+pub unsafe fn fpm_trace_get_strz(
     mut buf: *mut ::core::ffi::c_char,
     mut sz: size_t,
     mut addr: ::core::ffi::c_long,

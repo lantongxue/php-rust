@@ -1369,10 +1369,10 @@ const fn build_date_bytes() -> [u8; 21] {
 pub extern "C" fn php_version() -> *const ::core::ffi::c_char {
     return PHP_VERSION.as_ptr();
 }
-pub extern "C" fn php_version_id() -> ::core::ffi::c_uint {
+pub fn php_version_id() -> ::core::ffi::c_uint {
     return PHP_VERSION_ID as ::core::ffi::c_uint;
 }
-pub extern "C" fn php_build_provider() -> *const ::core::ffi::c_char {
+pub fn php_build_provider() -> *const ::core::ffi::c_char {
     return ::core::ptr::null::<::core::ffi::c_char>();
 }
 pub unsafe extern "C" fn php_get_version(
@@ -2311,7 +2311,7 @@ unsafe extern "C" fn display_errors_mode(
         }
     };
 }
-pub unsafe extern "C" fn php_get_internal_encoding() -> *const ::core::ffi::c_char {
+pub unsafe fn php_get_internal_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.internal_encoding.is_null())
         && *core_globals
             .internal_encoding
@@ -2329,7 +2329,7 @@ pub unsafe extern "C" fn php_get_internal_encoding() -> *const ::core::ffi::c_ch
     }
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn php_get_input_encoding() -> *const ::core::ffi::c_char {
+pub unsafe fn php_get_input_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.input_encoding.is_null())
         && *core_globals
             .input_encoding
@@ -2347,7 +2347,7 @@ pub unsafe extern "C" fn php_get_input_encoding() -> *const ::core::ffi::c_char 
     }
     return b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn php_get_output_encoding() -> *const ::core::ffi::c_char {
+pub unsafe fn php_get_output_encoding() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.output_encoding.is_null())
         && *core_globals
             .output_encoding
@@ -2610,10 +2610,10 @@ static mut module_shutdown: bool = false_0 != 0;
 pub unsafe extern "C" fn php_during_module_startup() -> bool {
     return module_startup;
 }
-pub unsafe extern "C" fn php_during_module_shutdown() -> bool {
+pub unsafe fn php_during_module_shutdown() -> bool {
     return module_shutdown;
 }
-pub unsafe extern "C" fn php_get_module_initialized() -> bool {
+pub unsafe fn php_get_module_initialized() -> bool {
     return module_initialized;
 }
 
@@ -2637,7 +2637,7 @@ pub unsafe extern "C" fn php_harness_module_startup_done() {
 /// after the post-startup cb; without this split a missing
 /// preload file reached zend_error_noreturn_unchecked's abort
 /// instead of bailing to accel_preload's catch (measured).
-pub unsafe extern "C" fn php_harness_set_module_initialized() {
+pub unsafe fn php_harness_set_module_initialized() {
     module_initialized = true;
 }
 
@@ -2724,7 +2724,7 @@ pub unsafe extern "C" fn php_log_err_with_severity(
     }
     core_globals.in_error_log = false;
 }
-pub unsafe extern "C" fn php_write(mut buf: *mut ::core::ffi::c_void, mut size: size_t) -> size_t {
+pub unsafe fn php_write(mut buf: *mut ::core::ffi::c_void, mut size: size_t) -> size_t {
     return php_output_write(buf as *const ::core::ffi::c_char, size);
 }
 // php_printf / php_printf_unchecked are NOT defined here (round 8):
@@ -3069,7 +3069,7 @@ pub unsafe extern "C" fn php_error_docref2(
         _efree(params as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn php_html_puts(mut str: *const ::core::ffi::c_char, mut size: size_t) {
+pub unsafe fn php_html_puts(mut str: *const ::core::ffi::c_char, mut size: size_t) {
     zend_html_puts(str, size);
 }
 unsafe fn clear_last_error() {
@@ -3440,7 +3440,7 @@ unsafe extern "C" fn php_error_cb(
         _ => {}
     };
 }
-pub unsafe extern "C" fn php_get_current_user() -> *mut ::core::ffi::c_char {
+pub unsafe fn php_get_current_user() -> *mut ::core::ffi::c_char {
     let mut pstat: *mut zend_stat_t = ::core::ptr::null_mut::<zend_stat_t>();
     if php_zend_type_core::ptr_is_present(sapi_globals.request_info.current_user.is_null()) {
         return sapi_globals.request_info.current_user;
@@ -4036,7 +4036,7 @@ pub unsafe extern "C" fn php_request_shutdown(mut dummy: *mut ::core::ffi::c_voi
     zend_signal_deactivate();
     core_globals.modules_activated = false;
 }
-pub extern "C" fn php_com_initialize() {}
+pub fn php_com_initialize() {}
 unsafe fn core_globals_dtor(mut core_globals_0: *mut php_core_globals) {
     if php_zend_type_core::ptr_is_present((*core_globals_0).php_binary.is_null()) {
         free((*core_globals_0).php_binary as *mut ::core::ffi::c_void);

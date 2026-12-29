@@ -452,7 +452,7 @@ unsafe fn php_do_open_temporary_file(
     _efree(random_prefix as *mut ::core::ffi::c_void);
     return fd;
 }
-pub unsafe extern "C" fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
+pub unsafe fn php_get_temporary_directory() -> *const ::core::ffi::c_char {
     if php_zend_type_core::ptr_is_present(core_globals.php_sys_temp_dir.is_null()) {
         return core_globals.php_sys_temp_dir;
     }
@@ -494,7 +494,7 @@ pub unsafe extern "C" fn php_get_temporary_directory() -> *const ::core::ffi::c_
     core_globals.php_sys_temp_dir = _estrdup(b"/tmp\0" as *const u8 as *const ::core::ffi::c_char);
     return core_globals.php_sys_temp_dir;
 }
-pub unsafe extern "C" fn php_open_temporary_fd_ex(
+pub unsafe fn php_open_temporary_fd_ex(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,
@@ -539,14 +539,14 @@ pub unsafe extern "C" fn php_open_temporary_fd_ex(
         return -(1 as ::core::ffi::c_int);
     };
 }
-pub unsafe extern "C" fn php_open_temporary_fd(
+pub unsafe fn php_open_temporary_fd(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,
 ) -> ::core::ffi::c_int {
     return php_open_temporary_fd_ex(dir, pfx, opened_path_p, PHP_TMP_FILE_DEFAULT as uint32_t);
 }
-pub unsafe extern "C" fn php_open_temporary_file(
+pub unsafe fn php_open_temporary_file(
     mut dir: *const ::core::ffi::c_char,
     mut pfx: *const ::core::ffi::c_char,
     mut opened_path_p: *mut *mut zend_string,

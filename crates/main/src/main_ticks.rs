@@ -215,7 +215,7 @@ pub unsafe extern "C" fn php_startup_ticks() {
 pub unsafe extern "C" fn php_deactivate_ticks() {
     zend_llist_clean(&raw mut core_globals.tick_functions);
 }
-pub unsafe extern "C" fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {
+pub unsafe fn php_shutdown_ticks(mut core_globals_0: *mut php_core_globals) {
     zend_llist_destroy(&raw mut (*core_globals_0).tick_functions);
 }
 unsafe extern "C" fn php_compare_tick_functions(
@@ -239,7 +239,7 @@ pub unsafe extern "C" fn php_add_tick_function(
         &raw mut tmp as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn php_remove_tick_function(
+pub unsafe fn php_remove_tick_function(
     mut func: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
 ) {

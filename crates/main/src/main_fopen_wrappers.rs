@@ -626,7 +626,7 @@ pub unsafe extern "C" fn OnUpdateBaseDir(
     zend_string_release(tmp as *mut zend_string);
     return SUCCESS as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn php_check_specific_open_basedir(
+pub unsafe fn php_check_specific_open_basedir(
     mut basedir: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
@@ -780,12 +780,12 @@ pub unsafe extern "C" fn php_check_specific_open_basedir(
         return -(1 as ::core::ffi::c_int);
     };
 }
-pub unsafe extern "C" fn php_check_open_basedir(
+pub unsafe fn php_check_open_basedir(
     mut path: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     return php_check_open_basedir_ex(path, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn php_check_open_basedir_ex(
+pub unsafe fn php_check_open_basedir_ex(
     mut path: *const ::core::ffi::c_char,
     mut warn: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -1020,7 +1020,7 @@ unsafe fn tsrm_realpath_str(mut path: *const ::core::ffi::c_char) -> *mut zend_s
     _efree(realpath as *mut ::core::ffi::c_void);
     return realpath_str;
 }
-pub unsafe extern "C" fn php_resolve_path(
+pub unsafe fn php_resolve_path(
     mut filename: *const ::core::ffi::c_char,
     mut filename_length: size_t,
     mut path: *const ::core::ffi::c_char,
@@ -1351,7 +1351,7 @@ pub unsafe extern "C" fn php_resolve_path(
     }
     return ::core::ptr::null_mut::<zend_string>();
 }
-pub unsafe extern "C" fn php_fopen_with_path(
+pub unsafe fn php_fopen_with_path(
     mut filename: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut path: *const ::core::ffi::c_char,
@@ -1701,7 +1701,7 @@ pub unsafe extern "C" fn php_fopen_with_path(
     _efree(pathbuf as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<FILE>();
 }
-pub unsafe extern "C" fn php_strip_url_passwd(
+pub unsafe fn php_strip_url_passwd(
     mut url: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
     let mut p: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
@@ -1771,7 +1771,7 @@ pub unsafe extern "C" fn expand_filepath_ex(
         CWD_FILEPATH,
     );
 }
-pub unsafe extern "C" fn expand_filepath_with_mode(
+pub unsafe fn expand_filepath_with_mode(
     mut filepath: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,
     mut relative_to: *const ::core::ffi::c_char,

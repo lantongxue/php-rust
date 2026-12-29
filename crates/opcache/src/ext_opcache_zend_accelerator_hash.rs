@@ -187,7 +187,7 @@ pub const ZEND_ACCEL_HASH_INDIRECT: uintptr_t = 1;
 use php_zend_helpers::zend_atomic_load_acquire_uintptr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_atomic_store_release_uintptr(
+unsafe fn zend_atomic_store_release_uintptr(
     mut ptr: *mut uintptr_t,
     mut value: uintptr_t,
 ) {
@@ -196,7 +196,7 @@ unsafe extern "C" fn zend_atomic_store_release_uintptr(
 }
 use crate::ext_opcache_zend_accelerator_module::zend_accel_hash_load_entry as zend_accel_hash_load_entry;
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_store_entry(
+unsafe fn zend_accel_hash_store_entry(
     mut ptr: *mut uintptr_t,
     mut value: *mut zend_accel_hash_entry,
 ) {
@@ -205,7 +205,7 @@ unsafe extern "C" fn zend_accel_hash_store_entry(
 use php_zend_helpers::zend_accel_hash_load_data;
 
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_store_data(
+unsafe fn zend_accel_hash_store_data(
     mut entry: *mut zend_accel_hash_entry,
     mut value: uintptr_t,
 ) {
@@ -249,7 +249,7 @@ static prime_numbers: php_zend_helpers::SyncStatic<[uint32_t; 18]> = php_zend_he
     1048793 as ::core::ffi::c_int as uint32_t,
 ]);
 static mut num_prime_numbers: uint32_t = 0;
-pub unsafe extern "C" fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_hash) {
+pub unsafe fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_hash) {
     (*accel_hash).num_entries = 0 as uint32_t;
     (*accel_hash).num_direct_entries = 0 as uint32_t;
     memset(
@@ -259,7 +259,7 @@ pub unsafe extern "C" fn zend_accel_hash_clean(mut accel_hash: *mut zend_accel_h
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     );
 }
-pub unsafe extern "C" fn zend_accel_hash_init(
+pub unsafe fn zend_accel_hash_init(
     mut accel_hash: *mut zend_accel_hash,
     mut hash_size: uint32_t,
 ) {
@@ -303,7 +303,7 @@ pub unsafe extern "C" fn zend_accel_hash_init(
             .wrapping_mul((*accel_hash).max_num_entries as size_t),
     );
 }
-pub unsafe extern "C" fn zend_accel_hash_update(
+pub unsafe fn zend_accel_hash_update(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
     mut indirect: bool,
@@ -384,7 +384,7 @@ pub unsafe extern "C" fn zend_accel_hash_update(
     return entry;
 }
 #[inline(always)]
-unsafe extern "C" fn zend_accel_hash_find_ex(
+unsafe fn zend_accel_hash_find_ex(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
     mut data: ::core::ffi::c_int,
@@ -415,20 +415,20 @@ unsafe extern "C" fn zend_accel_hash_find_ex(
     }
     return NULL;
 }
-pub unsafe extern "C" fn zend_accel_hash_find(
+pub unsafe fn zend_accel_hash_find(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
 ) -> *mut ::core::ffi::c_void {
     return zend_accel_hash_find_ex(accel_hash, key, 1 as ::core::ffi::c_int);
 }
-pub unsafe extern "C" fn zend_accel_hash_find_entry(
+pub unsafe fn zend_accel_hash_find_entry(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
 ) -> *mut zend_accel_hash_entry {
     return zend_accel_hash_find_ex(accel_hash, key, 0 as ::core::ffi::c_int)
         as *mut zend_accel_hash_entry;
 }
-pub unsafe extern "C" fn zend_accel_hash_unlink(
+pub unsafe fn zend_accel_hash_unlink(
     mut accel_hash: *mut zend_accel_hash,
     mut key: *mut zend_string,
 ) -> ::core::ffi::c_int {

@@ -1297,7 +1297,7 @@ unsafe fn ir_sccp_transform(
 }
 
 // ir_iter_add_uses (ir_sccp.c:1189-1198).
-pub unsafe extern "C" fn ir_iter_add_uses(
+pub unsafe fn ir_iter_add_uses(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     worklist: *mut ir_bitqueue,
@@ -1361,7 +1361,7 @@ unsafe fn ir_iter_remove_insn(
 }
 
 // ir_iter_replace (ir_sccp.c:1253-1295).
-pub unsafe extern "C" fn ir_iter_replace(
+pub unsafe fn ir_iter_replace(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     new_ref: ir_ref,
@@ -1439,7 +1439,7 @@ unsafe fn ir_iter_replace_insn(
 }
 
 // ir_iter_update_op (ir_sccp.c:1325-1342).
-pub unsafe extern "C" fn ir_iter_update_op(
+pub unsafe fn ir_iter_update_op(
     ctx: *mut ir_ctx,
     ref_: ir_ref,
     idx: u32,
@@ -3992,7 +3992,7 @@ unsafe fn ir_iter_optimize_guard(
 }
 
 // ir_iter_opt (ir_sccp.c:3701-3876).
-pub unsafe extern "C" fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueue) {
+pub unsafe fn ir_iter_opt(ctx: *mut ir_ctx, worklist: *mut ir_bitqueue) {
     loop {
         let i = ir_bitqueue_pop(worklist);
         if php_zend_type_core::value_is_negative(i) {

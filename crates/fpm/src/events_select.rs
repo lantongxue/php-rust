@@ -71,7 +71,7 @@ static mut select_module: fpm_event_module_s = {
     }
 };
 static mut fds: fd_set = fd_set { fds_bits: [0; 16] };
-pub extern "C" fn fpm_event_select_module() -> *mut fpm_event_module_s {
+pub fn fpm_event_select_module() -> *mut fpm_event_module_s {
     return &raw mut select_module;
 }
 unsafe extern "C" fn fpm_event_select_init(

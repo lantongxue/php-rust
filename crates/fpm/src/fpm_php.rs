@@ -485,7 +485,7 @@ pub const FPM_PHP_INI_ALTERING_ERROR: ::core::ffi::c_int = -(1 as ::core::ffi::c
 pub const FPM_PHP_INI_APPLIED: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FPM_PHP_INI_EXTENSION_FAILED: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const FPM_PHP_INI_EXTENSION_LOADED: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn fpm_php_apply_defines_ex(
+pub unsafe fn fpm_php_apply_defines_ex(
     mut kv: *mut key_value_s,
     mut mode: ::core::ffi::c_int,
 ) -> ::core::ffi::c_int {
@@ -618,10 +618,10 @@ unsafe extern "C" fn fpm_php_cleanup(
         fpm_worker_pool_free_limit_extensions(limit_extensions);
     }
 }
-pub unsafe extern "C" fn fpm_php_soft_quit() {
+pub unsafe fn fpm_php_soft_quit() {
     fcgi_terminate();
 }
-pub unsafe extern "C" fn fpm_php_init_main() -> ::core::ffi::c_int {
+pub unsafe fn fpm_php_init_main() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int
         > fpm_cleanup_add(
             FPM_CLEANUP_PARENT as ::core::ffi::c_int,

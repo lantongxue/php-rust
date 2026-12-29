@@ -83,7 +83,7 @@ pub unsafe extern "C" fn fpm_trace_signal(mut pid: pid_t) -> ::core::ffi::c_int 
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_trace_ready(mut pid: pid_t) -> ::core::ffi::c_int {
+pub unsafe fn fpm_trace_ready(mut pid: pid_t) -> ::core::ffi::c_int {
     traced_pid = pid;
     return 0 as ::core::ffi::c_int;
 }

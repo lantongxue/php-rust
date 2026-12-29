@@ -39,7 +39,7 @@ static mut cleanups: fpm_array_s = fpm_array_s {
     used: 0,
     allocated: 0,
 };
-pub unsafe extern "C" fn fpm_cleanup_add(
+pub unsafe fn fpm_cleanup_add(
     mut type_0: ::core::ffi::c_int,
     mut cleanup: php_zend_layout::OptExternFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
     mut arg: *mut ::core::ffi::c_void,
@@ -54,7 +54,7 @@ pub unsafe extern "C" fn fpm_cleanup_add(
     (*c).arg = arg;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_cleanups_run(mut type_0: ::core::ffi::c_int) {
+pub unsafe fn fpm_cleanups_run(mut type_0: ::core::ffi::c_int) {
     let mut c: *mut cleanup_s = fpm_array_item_last(&raw mut cleanups) as *mut cleanup_s;
     let mut cl: ::core::ffi::c_int = cleanups.used as ::core::ffi::c_int;
     loop {

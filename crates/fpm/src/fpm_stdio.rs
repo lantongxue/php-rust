@@ -193,7 +193,7 @@ unsafe fn fpm_use_error_log() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_stdio_init_final() -> ::core::ffi::c_int {
+pub unsafe fn fpm_stdio_init_final() -> ::core::ffi::c_int {
     if 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_error_log()
         || 0 as ::core::ffi::c_int > fpm_stdio_redirect_stderr_to_dev_null_for_syslog()
     {
@@ -271,7 +271,7 @@ pub unsafe extern "C" fn fpm_stdio_redirect_stderr_to_error_log() -> ::core::ffi
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe extern "C" fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int {
+pub unsafe fn fpm_stdio_redirect_stderr_to_dev_null_for_syslog() -> ::core::ffi::c_int {
     if fpm_use_error_log() != 0 {
         if fpm_globals.error_log_fd == ZLOG_SYSLOG {
             dup2(STDOUT_FILENO, STDERR_FILENO);
@@ -293,7 +293,7 @@ pub unsafe extern "C" fn fpm_stdio_init_child(
     return 0 as ::core::ffi::c_int;
 }
 pub const FPM_STDIO_CMD_FLUSH: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"\0fscf\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-pub unsafe extern "C" fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
+pub unsafe fn fpm_stdio_flush_child() -> ::core::ffi::c_int {
     return write(
         STDERR_FILENO,
         FPM_STDIO_CMD_FLUSH.as_ptr() as *const ::core::ffi::c_void,

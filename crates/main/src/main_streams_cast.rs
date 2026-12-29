@@ -409,7 +409,7 @@ static stream_cookie_functions: php_zend_helpers::SyncStatic<cookie_io_functions
         ),
     }
 });
-pub unsafe extern "C" fn php_stream_mode_sanitize_fdopen_fopencookie(
+pub unsafe fn php_stream_mode_sanitize_fdopen_fopencookie(
     mut stream: *mut php_stream,
     mut result: *mut ::core::ffi::c_char,
 ) {
@@ -454,7 +454,7 @@ pub unsafe extern "C" fn php_stream_mode_sanitize_fdopen_fopencookie(
     }
     *result.offset(res_curs as isize) = '\0' as i32 as ::core::ffi::c_char;
 }
-pub unsafe extern "C" fn _php_stream_cast(
+pub unsafe fn _php_stream_cast(
     mut stream: *mut php_stream,
     mut castas: ::core::ffi::c_int,
     mut ret: *mut *mut ::core::ffi::c_void,
@@ -577,7 +577,7 @@ pub unsafe extern "C" fn _php_stream_cast(
     }
     return SUCCESS;
 }
-pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(
+pub unsafe fn _php_stream_open_wrapper_as_file(
     mut path: *mut ::core::ffi::c_char,
     mut mode: *mut ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
@@ -614,7 +614,7 @@ pub unsafe extern "C" fn _php_stream_open_wrapper_as_file(
     }
     return fp;
 }
-pub unsafe extern "C" fn _php_stream_make_seekable(
+pub unsafe fn _php_stream_make_seekable(
     mut origstream: *mut php_stream,
     mut newstream: *mut *mut php_stream,
     mut flags: ::core::ffi::c_int,

@@ -217,7 +217,7 @@ pub const ALLOC_SUCCESS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const MAP_FAILED: *mut ::core::ffi::c_void =
     -(1 as ::core::ffi::c_int) as *mut ::core::ffi::c_void;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe extern "C" fn find_preferred_mmap_base(
+unsafe fn find_preferred_mmap_base(
     mut requested_size: size_t,
 ) -> *mut ::core::ffi::c_void {
     let mut huge_page_size: size_t = (2 as ::core::ffi::c_int

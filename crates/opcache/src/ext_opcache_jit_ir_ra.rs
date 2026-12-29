@@ -1715,12 +1715,12 @@ pub unsafe extern "C" fn ir_fix_stack_frame(ctx: *mut ir_ctx) {
 // ---- ir_ra.c ----
 
 /// ir_regs_number (ir_ra.c:30-33).
-pub extern "C" fn ir_regs_number() -> c_int {
+pub fn ir_regs_number() -> c_int {
     IR_REG_NUM as c_int
 }
 
 /// ir_reg_is_int (ir_ra.c:35-39).
-pub extern "C" fn ir_reg_is_int(reg: i32) -> bool {
+pub fn ir_reg_is_int(reg: i32) -> bool {
     debug_assert!(php_zend_type_core::value_is_nonnegative(reg) && reg < IR_REG_NUM as i32);
     reg >= IR_REG_GP_FIRST as i32 && reg <= IR_REG_GP_LAST as i32
 }
@@ -3366,7 +3366,7 @@ pub unsafe extern "C" fn ir_coalesce(ctx: *mut ir_ctx) -> c_int {
 }
 
 /// ir_compute_dessa_moves (ir_ra.c:2118-2162).
-pub unsafe extern "C" fn ir_compute_dessa_moves(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_compute_dessa_moves(ctx: *mut ir_ctx) -> c_int {
     let mut b: u32 = 1;
     while b <= (*ctx).cfg_blocks_count {
         let bb = bb_at(&*(ctx), b);

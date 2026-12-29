@@ -1193,7 +1193,7 @@ unsafe fn ir_schedule_topsort(
     }
 }
 
-pub unsafe extern "C" fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
+pub unsafe fn ir_schedule(ctx: *mut ir_ctx) -> c_int {
     let mut _next =
         ir_mem_malloc((*ctx).insns_count as usize * ::core::mem::size_of::<ir_ref>())
             as *mut ir_ref;
