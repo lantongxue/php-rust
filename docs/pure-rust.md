@@ -6295,3 +6295,76 @@ standard offset 2880。php-test
   1880 起。可并行分片：src 模块 crate::
   引用普查、锚点按 crate、dl 登记表；
   应用验证推送单线。php-test 不刷新。
+
+### 第 172 轮（2026-12-31，zend-core 整簇扩）
+
+- b1 整簇迁入 zend-core：zend_alloc/
+  zend_hash/zend_gc/zend_variables/
+  zend_objects_API/zend_objects/
+  zend_weakrefs/zend_hrtime/
+  optimize_temp_vars_5/compact_vars
+  10 模块（外部引用改 extern 声明，
+  src 暂加导出 zend_error_zstr_at/
+  add_assoc_object_ex/zend_ast_ref_destroy/
+  zend_lazy_object_del_info/clone；
+  首验 E0603 zend_bitset_excl 私有
+  保留）`c5b0f2eb` offset1920 双边同
+  28 过/12 跳。
+- b2 调用方转换 371 文件（KEEP
+  helpers 内部 98 符号，core 内部
+  crate:: 引用修复，intl/soap/phpdbg
+  锚点恢复+helpers 规范声明恢复
+  14 处，jit_helpers 重复导入修复；
+  首验失败多轮保留）7 段推送
+  `fc3c308d` offset1960 双边同 40 过。
+- b3 剥整簇导出 109 处改 Rust ABI
+  `ec443b3a` offset2000 双边同
+  37 过/2 失败/1 跳。
+- b4 迁入 zend_dfg/zend_ini/
+  zend_attributes/zend_property_hooks/
+  zend_lazy_objects/zend_constants
+  6 模块（request_clock/
+  cli_server_readiness 内联 mod 恢复
+  不迁；暂加导出 zend_uv/
+  zend_get_configuration_directive/
+  zend_std_get_properties_ex/
+  zend_get_object_type_case/
+  zend_deprecated_class_constant/
+  fast_registration；首验 E0308/
+  内联 mod/E0603 保留）`b1a3ccf1`
+  offset2040 双边同 37 过/3 跳。
+- b5 调用方转换 123 文件（core 内部
+  ini/lazy 引用修复，intl 本地 extern
+  声明 zend_alter_ini_entry；首验
+  失败多轮保留）3 段推送 `1fc746eb`
+  offset2080 双边同 32 过/8 跳。
+- b6 剥 ini/attributes/lazy/constants
+  导出 31 处（重启丢锁重获 HELD，
+  未重复推送）`b9e54859` offset2120
+  双边同 21 过/8 失败/11 跳。
+  各批 Rust 独有失败 0。php -m 79 行
+  差仅 oracle 缺 PECL，zend-type-core
+  测试 239。度量拆分（git grep 口径）：
+  unsafe 本身 27,401→27,403（+2 字面量，
+  迁模块/剥导出不消 unsafe 定义，不
+  冒充消除），extern "C" 5,497→5,385，
+  no_mangle 3,540→3,411（净剥 129，
+  含暂加导出 +11），static mut
+  3,895→3,897，*mut 252,547→252,139，
+  transmute 3,777、transmute_const
+  2,795、export_name 83 持平，forbid
+  15+64、crate 97，zend-core 共 54
+  模块，src 剩 46 文件。VPS 剩
+  11G/target 4.0G。尚未真正纯 Rust。
+  登记：暂加导出待 zend/zend_API/
+  zend_execute/harness 迁入回收；
+  mysqlnd/html_tree 名义别名环仍阻断
+  整簇；optimizer 簇（block_pass/dce/
+  dfa_pass/sccp/scdf/zend_cfg/zend_ssa/
+  zend_optimizer 等）整簇迁入评估。
+  下一轮：zend-core 继续扩、锚点整簇
+  名义化、剥 no_mangle 与解包；
+  standard offset 2160 起。可并行
+  分片：src 模块 crate:: 引用普查、
+  锚点按 crate、dl 登记表；应用验证
+  推送单线。php-test 不刷新。
