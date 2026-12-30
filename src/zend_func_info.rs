@@ -6806,7 +6806,7 @@ pub const MAY_BE_INDIRECT: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 25 as ::core::ffi::c_int;
 pub const MAY_BE_RC1: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 30 as ::core::ffi::c_int;
 pub const MAY_BE_RCN: ::core::ffi::c_uint = (1 as ::core::ffi::c_uint) << 31 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

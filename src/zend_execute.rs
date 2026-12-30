@@ -177598,7 +177598,7 @@ pub const MAY_BE_ARRAY_SHIFT: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const MAY_BE_ARRAY_OF_ARRAY: ::core::ffi::c_int = MAY_BE_ARRAY << MAY_BE_ARRAY_SHIFT;
 pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     zend_pass_function = _zend_internal_function {
         type_0: ZEND_INTERNAL_FUNCTION as uint8_t,
         arg_flags: [

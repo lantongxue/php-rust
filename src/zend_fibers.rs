@@ -2946,7 +2946,7 @@ unsafe fn register_class_FiberError(
     );
     return class_entry;
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_FiberError_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
