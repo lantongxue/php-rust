@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_attributes::zend_get_attribute_object;
+use php_zend_core::zend_attributes::zend_get_attribute_str;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_init;
+use php_zend_core::zend_constants::zend_register_constant;
 use php_zend_core::zend_alloc::_efree_1024;
 use php_zend_core::zend_alloc::_efree_112;
 use php_zend_core::zend_alloc::_efree_128;
@@ -209,7 +213,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zend_is_smart_branch(opline: *const zend_op) -> bool;
     fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    fn zend_lazy_object_init(obj: *mut zend_object) -> *mut zend_object;
     static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_is_callable_ex(
@@ -298,7 +301,6 @@ extern "C" {
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
     fn zend_objects_store_del(object: *mut zend_object);
-    fn zend_register_constant(c: *mut zend_constant) -> *mut zend_constant;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
@@ -311,18 +313,6 @@ extern "C" {
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
     fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
     static mut zend_ce_countable: *mut zend_class_entry;
-    fn zend_get_attribute_str(
-        attributes: *mut HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zend_attribute;
-    fn zend_get_attribute_object(
-        out: *mut zval,
-        attribute_ce: *mut zend_class_entry,
-        attribute_data: *mut zend_attribute,
-        scope: *mut zend_class_entry,
-        filename: *mut zend_string,
-    ) -> zend_result;
     fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,

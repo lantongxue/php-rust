@@ -1,3 +1,4 @@
+use php_zend_core::zend_ini::zend_ini_sort_entries;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_alloc::is_zend_mm;
@@ -5,7 +6,7 @@ use php_zend_core::zend_hash::zend_hash_copy;
 use php_zend_core::zend_highlight::zend_html_puts;
 use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
 use php_zend_helpers::decl5::{get_zend_version};
-use php_zend_helpers::core_api2::{php_output_write, zend_ini_sort_entries, zend_str_tolower};
+use php_zend_helpers::core_api2::{php_output_write, zend_str_tolower};
 use crate::ext_standard_html::php_escape_html_entities;
 use php_zend_helpers::core_api::{ap_php_snprintf, zend_argument_value_error, zend_hash_destroy, zend_hash_str_find, zend_spprintf, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};

@@ -6,6 +6,22 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_va_list::as_va_list;
+use php_zend_core::zend_va_list::from_va_list;
+use php_zend_core::zend_ini::OnUpdateBool;
+use php_zend_core::zend_ini::OnUpdateLong;
+use php_zend_core::zend_ini::OnUpdateStr;
+use php_zend_core::zend_ini::OnUpdateStrNotEmpty;
+use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
+use php_zend_core::zend_ini::zend_ini_long;
+use php_zend_core::zend_ini::zend_ini_parse_bool;
+use php_zend_core::zend_ini::zend_ini_parse_quantity;
+use php_zend_core::zend_ini::zend_ini_parse_uquantity;
+use php_zend_core::zend_attributes::zend_mark_internal_attribute;
+use php_zend_core::zend_ini::zend_register_ini_entries_ex;
+use php_zend_core::zend_constants::zend_register_long_constant;
+use php_zend_core::zend_constants::zend_register_string_constant;
+use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_core::zend_alloc::_efree_1024;
 use php_zend_core::zend_alloc::_efree_112;
 use php_zend_core::zend_alloc::_efree_128;
@@ -68,10 +84,10 @@ use php_zend_helpers::decl8::{compile_string};
 
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use php_zend_helpers::decl4::{sapi_handle_post, sapi_read_post_data};
-use php_zend_helpers::core_api3::{destroy_op_array, object_init_with_constructor, php_uri_get_parser, php_uri_parse_to_struct, zend_add_attribute, zend_add_system_entropy, zend_alloc_ce_cache, zend_ast_destroy, zend_ast_export, zend_call_method, zend_call_method_if_exists, zend_compile_string_to_ast, zend_declare_class_constant_ex, zend_declare_typed_class_constant, zend_declare_typed_property, zend_enum_add_case_cstr, zend_enum_get_case_cstr, zend_execute, zend_get_called_scope, zend_is_auto_global_str, zend_mark_internal_attribute, zend_optimizer_register_pass, zend_parse_arg_class, zend_parse_arg_number_or_str_slow, zend_register_functions, zend_register_internal_enum, zend_set_local_var, zend_std_get_method, zend_std_get_static_method, zend_type_to_string, zend_vspprintf};
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateStr, OnUpdateStrNotEmpty, _call_user_function_impl, _php_stream_free, _php_stream_read, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, zend_call_function, zend_ini_boolean_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity, zend_ini_parse_uquantity, zend_lookup_class, zend_register_class_alias_ex, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_unregister_ini_entries_ex, zend_update_property_ex};
+use php_zend_helpers::core_api3::{destroy_op_array, object_init_with_constructor, php_uri_get_parser, php_uri_parse_to_struct, zend_add_attribute, zend_add_system_entropy, zend_alloc_ce_cache, zend_ast_destroy, zend_ast_export, zend_call_method, zend_call_method_if_exists, zend_compile_string_to_ast, zend_declare_class_constant_ex, zend_declare_typed_class_constant, zend_declare_typed_property, zend_enum_add_case_cstr, zend_enum_get_case_cstr, zend_execute, zend_get_called_scope, zend_is_auto_global_str, zend_optimizer_register_pass, zend_parse_arg_class, zend_parse_arg_number_or_str_slow, zend_register_functions, zend_register_internal_enum, zend_set_local_var, zend_std_get_method, zend_std_get_static_method, zend_type_to_string, zend_vspprintf};
+use php_zend_helpers::core_api2::{_call_user_function_impl, _php_stream_free, _php_stream_read, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, zend_call_function, zend_lookup_class, zend_register_class_alias_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_update_property_ex};
 use php_c2rust_opcache::ext_opcache_zend_accelerator_api::opcache_preloading;
-use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, add_next_index_long, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_destroy, zend_hash_str_add, zend_hash_str_update, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, add_next_index_long, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_destroy, zend_hash_str_add, zend_hash_str_update, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{__sigsetjmp, fread};

@@ -245,12 +245,13 @@ pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 extern "C" {
     fn zend_ref_add_type_source(list: *mut zend_property_info_source_list, prop: *mut zend_property_info);
 }
+use crate::zend_lazy_objects::zend_lazy_object_init;
 use crate::zend_hash::_zend_new_array_0;
 use crate::zend_gc::zend_get_gc_buffer_create;
 use crate::zend_hash::zend_hash_iterator_add;
 use crate::zend_hash::zend_hash_iterator_pos;
 use crate::zend_hash::zend_hash_lookup;
-use php_zend_helpers::core_api3::{zend_check_property_access, zend_lazy_object_init};
+use php_zend_helpers::core_api3::{zend_check_property_access};
 use php_zend_helpers::core_api2::{zend_read_property_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, zend_hash_add_new, zend_throw_error};

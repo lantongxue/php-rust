@@ -2,6 +2,7 @@ extern "C" {
     fn zend_deprecated_class_constant(c: *const zend_class_constant, constant_name: *const zend_string);
     fn fast_registration() -> bool;
 }
+use crate::zend_attributes::zend_get_attribute_str;
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_filename_ex, zend_str_tolower, zend_str_tolower_copy};
 use crate::zend_variables::zval_internal_ptr_dtor;
 use php_zend_helpers::core_api::{zend_binary_strcasecmp, zend_error, zend_throw_error};
@@ -76,11 +77,6 @@ extern "C" {
         class_name: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_get_attribute_str(
-        attributes: *mut HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zend_attribute;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

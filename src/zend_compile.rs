@@ -1,6 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_attributes::zend_get_attribute_str;
+use php_zend_core::zend_attributes::zend_get_attribute_target_names;
+use php_zend_core::zend_attributes::zend_get_parameter_attribute_str;
+use php_zend_core::zend_property_hooks::zend_hooked_object_get_iterator;
+use php_zend_core::zend_attributes::zend_is_attribute_repeated;
+use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_alloc::_efree_1024;
 use php_zend_core::zend_alloc::_efree_112;
 use php_zend_core::zend_alloc::_efree_128;
@@ -59,7 +65,7 @@ use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::decl5::{get_binary_op, get_function_or_method_name};
 use php_zend_helpers::core_api2::{convert_to_array, convert_to_double, zend_lookup_class_ex, zend_str_tolower, zend_str_tolower_copy, zend_string_tolower_ex};
 use crate::zend::zend_error_noreturn_unchecked;
-use php_zend_helpers::core_api::{_convert_to_string, _safe_erealloc, _zend_new_array, zend_array_destroy, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_register_long_constant, zend_strpprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zend_zval_value_name, zval_get_string_func, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_convert_to_string, _safe_erealloc, _zend_new_array, zend_array_destroy, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_strpprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zend_zval_value_name, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{getcwd, memchr, memcpy, memmove, memset, strlen};
 use crate::zend_API::zend_check_magic_method_implementation;
@@ -201,11 +207,6 @@ extern "C" {
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
     fn zend_class_redeclaration_error(type_0: ::core::ffi::c_int, old_ce: *mut zend_class_entry);
-    fn zend_hooked_object_get_iterator(
-        ce: *mut zend_class_entry,
-        object: *mut zval,
-        by_ref: ::core::ffi::c_int,
-    ) -> *mut zend_object_iterator;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_alloc_ce_cache(type_name: *mut zend_string);
     static zend_empty_array: HashTable;
@@ -215,19 +216,6 @@ extern "C" {
         lval: *mut zend_long,
         dval: *mut ::core::ffi::c_double,
     ) -> uint8_t;
-    fn zend_get_attribute_str(
-        attributes: *mut HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zend_attribute;
-    fn zend_get_parameter_attribute_str(
-        attributes: *mut HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-        offset: uint32_t,
-    ) -> *mut zend_attribute;
-    fn zend_get_attribute_target_names(targets: uint32_t) -> *mut zend_string;
-    fn zend_is_attribute_repeated(attributes: *mut HashTable, attr: *mut zend_attribute) -> bool;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

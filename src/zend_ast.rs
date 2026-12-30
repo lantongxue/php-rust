@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_constants::zend_get_constant_ex;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_find_ptr_lc;
 use php_zend_core::zend_objects::zend_objects_new;
@@ -87,11 +88,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_function(name: *mut zend_string) -> *mut zend_function;
     fn zend_undefined_method(ce: *const zend_class_entry, method: *const zend_string);
-    fn zend_get_constant_ex(
-        name: *mut zend_string,
-        scope: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zval;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
 }

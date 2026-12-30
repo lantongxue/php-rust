@@ -1,8 +1,9 @@
+use php_zend_core::zend_ini::zend_ini_string;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_virtual_cwd::virtual_file_ex;
 use php_zend_helpers::decl2::{xdebug_str_add_fmt};
-use php_zend_helpers::core_api2::{zend_ini_string};
+
 use php_c2rust_random::ext_random_random::php_combined_lcg;
 use php_zend_helpers::core_api::{zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree};

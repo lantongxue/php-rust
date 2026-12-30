@@ -1,3 +1,4 @@
+use php_zend_core::zend_attributes::zend_get_parameter_attribute_str;
 use php_zend_core::zend_alloc::zend_memory_usage;
 use php_zend_core::zend_observer::zend_observer_fcall_register;
 use php_zend_core::zend_observer::zend_observer_fiber_switch_register;
@@ -118,12 +119,6 @@ extern "C" {
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
     fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
-    fn zend_get_parameter_attribute_str(
-        attributes: *mut HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-        offset: uint32_t,
-    ) -> *mut zend_attribute;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

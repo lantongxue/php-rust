@@ -1,9 +1,11 @@
+use php_zend_core::zend_ini::zend_register_ini_entries_ex;
+use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_hash::zend_hash_add_empty_element;
 use php_zend_core::zend_hash::zend_hash_clean;
 use php_zend_helpers::core_api3::{php_escape_html_entities_ex};
-use php_zend_helpers::core_api2::{zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
+
 use crate::ext_standard_url::php_url_free;
 use php_zend_helpers::core_api::{php_error_docref, zend_binary_strcasecmp, zend_hash_destroy, zend_hash_find, zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree};

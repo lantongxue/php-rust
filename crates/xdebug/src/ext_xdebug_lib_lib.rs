@@ -1,5 +1,6 @@
+use php_zend_core::zend_ini::zend_alter_ini_entry;
 use php_zend_helpers::decl2::{xdebug_hash_add_or_update, xdebug_hash_extended_find, xdebug_set_create, xdebug_str_new};
-use php_zend_helpers::core_api3::{zend_alter_ini_entry, zend_get_user_opcode_handler, zend_set_user_opcode_handler};
+use php_zend_helpers::core_api3::{zend_get_user_opcode_handler, zend_set_user_opcode_handler};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use php_zend_helpers::core_api::{zend_strpprintf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;

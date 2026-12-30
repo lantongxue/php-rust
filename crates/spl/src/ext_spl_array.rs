@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_lazy_objects::zend_lazy_object_init;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_copy;
 use php_zend_core::zend_hash::zend_hash_del;
@@ -73,7 +74,6 @@ extern "C" {
         offset: *const zval,
         type_0: ::core::ffi::c_int,
     );
-    fn zend_lazy_object_init(obj: *mut zend_object) -> *mut zend_object;
     fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

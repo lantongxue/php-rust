@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_attributes::zend_get_attribute_str;
 use php_zend_core::zend_alloc::__zend_realloc;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_efree_huge;
@@ -116,11 +117,6 @@ extern "C" {
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
-    fn zend_get_attribute_str(
-        attributes: *mut HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zend_attribute;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

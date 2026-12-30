@@ -1,6 +1,11 @@
+use php_zend_core::zend_ini::OnUpdateBool;
+use php_zend_core::zend_ini::OnUpdateLong;
+use php_zend_core::zend_ini::OnUpdateString;
+use php_zend_core::zend_ini::zend_alter_ini_entry;
+use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
 use php_zend_core::zend_alloc::_estrndup;
-use php_zend_helpers::core_api3::{zend_alter_ini_entry, zend_get_module_version, zend_is_auto_global_str, zend_startup_module};
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, zend_ini_boolean_displayer_cb};
+use php_zend_helpers::core_api3::{zend_get_module_version, zend_is_auto_global_str, zend_startup_module};
+
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{_zend_bailout, php_info_print_table_header, zend_error};
 use php_zend_helpers::alloc::{_efree};
