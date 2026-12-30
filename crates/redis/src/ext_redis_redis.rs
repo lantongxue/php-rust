@@ -1,6 +1,21 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_library::redis_free_reply_callbacks;
+use crate::ext_redis_library::redis_free_socket;
+use crate::ext_redis_library::redis_sock_clear_err;
+use crate::ext_redis_redis_cmd::redis_cmd_cat_str;
+use crate::ext_redis_redis_commands::redis_compress_handler;
+use crate::ext_redis_redis_commands::redis_digest_handler;
+use crate::ext_redis_redis_commands::redis_getoption_handler;
+use crate::ext_redis_redis_commands::redis_pack_handler;
+use crate::ext_redis_redis_commands::redis_prefix_handler;
+use crate::ext_redis_redis_commands::redis_scan_cmd_append;
+use crate::ext_redis_redis_commands::redis_serialize_handler;
+use crate::ext_redis_redis_commands::redis_setoption_handler;
+use crate::ext_redis_redis_commands::redis_uncompress_handler;
+use crate::ext_redis_redis_commands::redis_unpack_handler;
+use crate::ext_redis_redis_commands::redis_unserialize_handler;
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_llist_destroy, zend_register_internal_class_with_flags};
 use php_c2rust_session::ext_session_session::php_session_register_module;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_hash_get_current_data_ex, zend_hash_index_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_str_find, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_spprintf, zend_throw_error, zend_throw_exception, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -33,12 +48,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn redis_unserialize_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        ex: *mut zend_class_entry,
-    );
     fn redis_sock_read_scan_reply(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -52,13 +61,6 @@ extern "C" {
         buf_size: ::core::ffi::c_int,
         line_len: *mut size_t,
     ) -> ::core::ffi::c_int;
-    fn redis_scan_cmd_append(
-        cmd: *mut RedisCmd,
-        cursor: uint64_t,
-        pat: *const ::core::ffi::c_char,
-        pat_len: size_t,
-        count: zend_long,
-    );
     fn redis_read_multibulk_recursive(
         redis_sock: *mut RedisSock,
         elements: ::core::ffi::c_longlong,
@@ -1178,17 +1180,6 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_unpack_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
-    fn redis_uncompress_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        ex: *mut zend_class_entry,
-    );
     fn redis_sock_write(
         redis_sock: *mut RedisSock,
         cmd: *const ::core::ffi::c_char,
@@ -1226,56 +1217,15 @@ extern "C" {
         redis_sock: *mut RedisSock,
         opts: *mut HashTable,
     ) -> ::core::ffi::c_int;
-    fn redis_sock_clear_err(redis_sock: *mut RedisSock);
-    fn redis_setoption_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        c: *mut redisCluster,
-    );
-    fn redis_serialize_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
     fn redis_scan_cmd_create(
         redis_sock: *mut RedisSock,
         type_0: REDIS_SCAN_TYPE,
     ) -> *mut RedisCmd;
-    fn redis_prefix_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
-    fn redis_pack_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
     fn redis_key_prefix_zstr(
         redis_sock: *const RedisSock,
         key: *mut zend_string,
     ) -> *mut zend_string;
-    fn redis_getoption_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        c: *const redisCluster,
-    );
-    fn redis_free_socket(redis_sock: *mut RedisSock);
-    fn redis_free_reply_callbacks(redis_sock: *mut RedisSock);
     fn redis_free_fold_items(items: *mut fold_item, count: size_t);
-    fn redis_digest_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-        exception_ce: *mut zend_class_entry,
-    );
-    fn redis_compress_handler(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *const RedisSock,
-    );
     fn redis_cmd_str(cmd: *mut RedisCmd) -> *const ::core::ffi::c_char;
     fn redis_cmd_len(cmd: *mut RedisCmd) -> size_t;
     fn redis_cmd_create(
@@ -1284,11 +1234,6 @@ extern "C" {
         kwlen: size_t,
     ) -> *mut RedisCmd;
     fn redis_cmd_cat_zstr(cmd: *mut RedisCmd, str: *mut zend_string);
-    fn redis_cmd_cat_str(
-        cmd: *mut RedisCmd,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    );
     fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
     fn redis_cmd_cat_key_zstr(cmd: *mut RedisCmd, key: *mut zend_string) -> zend_bool;
     fn redis_build_raw_cmd(
