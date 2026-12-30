@@ -1,4 +1,5 @@
 use php_c2rust_session::ext_session_session::php_set_session_var;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{free, memcpy, strcasecmp, strcmp, strlen};
 use php_c2rust_session::ext_session_session::php_session_register_serializer;
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
@@ -251,7 +252,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static mut core_globals: _php_core_globals;
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,

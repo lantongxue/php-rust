@@ -27,11 +27,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn strtok_r(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-        __save_ptr: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
@@ -131,7 +126,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static mut core_globals: _php_core_globals;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
@@ -560,6 +554,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{__ctype_b_loc, strtok_r};
 use php_zend_helpers::sys::{getenv, memchr, memcmp, memcpy, memmove, memset, strcasecmp, strchr, strlen, strncmp};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

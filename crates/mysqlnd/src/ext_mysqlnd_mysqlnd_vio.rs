@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::sys::{setsockopt};
 use php_zend_helpers::sys::{free, memcmp, strlen};
 use php_c2rust_main::main_streams::_php_stream_set_option;
 use php_c2rust_main::main_streams::php_stream_context_set;
@@ -46,13 +47,6 @@ extern "C" {
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }

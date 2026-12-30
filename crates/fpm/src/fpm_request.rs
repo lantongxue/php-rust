@@ -1,4 +1,5 @@
 use crate::fpm_php_trace::fpm_php_trace;
+use php_zend_helpers::sys::{strlcpy, time};
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -42,13 +43,7 @@ extern "C" {
     fn fpm_php_auth_user() -> *mut ::core::ffi::c_char;
     fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
-    fn time(__timer: *mut time_t) -> time_t;
     fn times(__buffer: *mut tms) -> clock_t;
 }
 pub type size_t = usize;

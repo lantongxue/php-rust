@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
+use php_zend_helpers::sys::{MagickRelinquishMemory};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_imagick_imagick_helpers::php_imagick_convert_imagickpixel_exception;
 use crate::ext_imagick_imagick_helpers::php_imagick_zval_to_pixelwand;
@@ -26,7 +27,6 @@ extern "C" {
     fn zend_wrong_parameters_none_error();
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn MagickRelinquishMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn PixelGetColorAsString(_: *const PixelWand) -> *mut ::core::ffi::c_char;
     fn PixelGetAlpha(_: *const PixelWand) -> ::core::ffi::c_double;
     fn PixelGetBlack(_: *const PixelWand) -> ::core::ffi::c_double;

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams_transports::_php_stream_xport_create;
+use php_zend_helpers::sys::{__errno_location, gai_strerror, getsockopt, inet_ntop, inet_pton, setsockopt, socket};
 use php_zend_helpers::sys::{close, free, malloc, memchr, memcpy, memset, realloc, strchr, strcmp, strerror, strlen};
 use crate::main_streams_xp_socket::php_stream_generic_socket_ops;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -137,7 +138,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -145,11 +145,6 @@ extern "C" {
         ...
     );
     fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
@@ -169,20 +164,6 @@ extern "C" {
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn getsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *mut ::core::ffi::c_void,
-        __optlen: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
     fn accept(
         __fd: ::core::ffi::c_int,
@@ -211,18 +192,6 @@ extern "C" {
         __pai: *mut *mut addrinfo,
     ) -> ::core::ffi::c_int;
     fn freeaddrinfo(__ai: *mut addrinfo);
-    fn gai_strerror(__ecode: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn inet_pton(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

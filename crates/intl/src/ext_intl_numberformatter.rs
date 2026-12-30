@@ -9,6 +9,7 @@
 // stage-3 intl_object_layout (err@0, unum@16, zo@24, 80 bytes).
 
 use crate::ext_intl_intl_convert::intl_convert_utf8_offset_to_utf16;
+use php_zend_helpers::sys::{setlocale};
 use crate::ext_intl_intl_convert::intl_convert_utf16_offset_to_utf8;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
@@ -175,7 +176,6 @@ extern "C" {
         locale_type: i32,
         status: *mut UErrorCode,
     ) -> *const ::core::ffi::c_char;
-    fn setlocale(category: i32, locale: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
 }
 
 pub static mut NumberFormatter_ce_ptr: *mut zend_class_entry = ::core::ptr::null_mut();

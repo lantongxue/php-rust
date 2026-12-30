@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_zend_helpers::sys::{strlcpy};
 use php_zend_helpers::sys::{memset, strcasecmp, strlen};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_imagick_imagick::php_imagick_exception_class_entry;
@@ -22,11 +23,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn zend_replace_error_handling(
         error_handling: zend_error_handling_t,
         exception_class: *mut zend_class_entry,

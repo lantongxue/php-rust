@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_shm::fpm_shm_alloc;
+use php_zend_helpers::sys::{strlcpy, sysconf, time};
 use php_zend_helpers::sys::{free, getpid, malloc, memset};
 use crate::fpm_shm::fpm_shm_free;
 extern "C" {
@@ -14,13 +15,6 @@ extern "C" {
         ...
     );
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
-    fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
-    fn time(__timer: *mut time_t) -> time_t;
     fn sched_yield() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

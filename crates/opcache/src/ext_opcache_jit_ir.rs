@@ -45,6 +45,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use ::core::ffi::{c_char, c_double, c_int, c_uint, c_void};
+use php_zend_helpers::sys::{strtod};
 
 pub use crate::ext_opcache_jit_ir_strtab::{ir_ref, ir_strtab};
 
@@ -58,7 +59,6 @@ extern "C" {
         format: *const c_char,
         ...
     ) -> c_int;
-    fn strtod(nptr: *const c_char, endptr: *mut *mut c_char) -> c_double;
 }
 
 /// `const char *table[N]` with C layout; Sync because the

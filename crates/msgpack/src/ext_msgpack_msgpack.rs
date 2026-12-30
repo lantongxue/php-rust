@@ -1,4 +1,5 @@
 use php_c2rust_session::ext_session_session::php_add_session_var;
+use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memcpy};
 use php_c2rust_session::ext_session_session::php_set_session_var;
 use php_c2rust_session::ext_session_session::php_session_register_serializer;
@@ -33,12 +34,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
-    fn __assert_fail(
-        __assertion: *const ::core::ffi::c_char,
-        __file: *const ::core::ffi::c_char,
-        __line: ::core::ffi::c_uint,
-        __function: *const ::core::ffi::c_char,
-    ) -> !;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_unregister_ini_entries_ex(
         module_number: ::core::ffi::c_int,

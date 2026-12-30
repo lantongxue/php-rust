@@ -1,6 +1,5 @@
-extern "C" {
-    fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-}
+use php_zend_helpers::sys::{ceil};
+
 pub type __int16_t = i16;
 pub type __uint64_t = u64;
 pub type int16_t = __int16_t;

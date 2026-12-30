@@ -18,10 +18,6 @@ extern "C" {
         ...
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn getcwd(
-        __buf: *mut ::core::ffi::c_char,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
@@ -251,6 +247,7 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{getcwd};
 use php_zend_helpers::sys::{strlen};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

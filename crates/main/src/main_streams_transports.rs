@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams::php_stream_from_persistent_id;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strncmp};
 use crate::main_streams::_php_stream_set_option;
 use crate::main_streams::php_stream_context_set;
@@ -67,7 +68,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

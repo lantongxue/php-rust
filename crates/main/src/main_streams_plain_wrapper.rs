@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{__errno_location, chown, flock, ftruncate, mmap, munmap, rename, strlcpy};
 use php_zend_helpers::sys::{access, close, free, lseek, memchr, memcpy, memset, read, strchr, strerror, strlen, strncasecmp, strrchr, unlink, write};
 use crate::main_fopen_wrappers::php_check_open_basedir_ex;
 use crate::main_fopen_wrappers::expand_filepath_with_mode;
@@ -68,15 +69,6 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
-    fn rename(
-        __old: *const ::core::ffi::c_char,
-        __new: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
@@ -155,14 +147,8 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn chown(
-        __file: *const ::core::ffi::c_char,
-        __owner: __uid_t,
-        __group: __gid_t,
-    ) -> ::core::ffi::c_int;
     fn rmdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fsync(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn ftruncate(__fd: ::core::ffi::c_int, __length: __off_t) -> ::core::ffi::c_int;
     fn fdatasync(__fildes: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
@@ -170,7 +156,6 @@ extern "C" {
     fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn umask(__mask: __mode_t) -> __mode_t;
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_is_executing() -> bool;
@@ -216,21 +201,11 @@ extern "C" {
         __oflag: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn flock(__fd: ::core::ffi::c_int, __operation: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn php_clear_stat_cache(
         clear_realpath_cache: bool,
         filename: *const ::core::ffi::c_char,
         filename_len: size_t,
     );
-    fn mmap(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-        __flags: ::core::ffi::c_int,
-        __fd: ::core::ffi::c_int,
-        __offset: __off_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

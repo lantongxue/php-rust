@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_network::php_network_connect_socket;
+use php_zend_helpers::sys::{__errno_location, listen, recv, send, shutdown, socket};
 use php_zend_helpers::sys::{close, free, memchr, memcpy, memset, strlen, strncmp};
 use crate::main_network::php_network_bind_socket_to_local_addr;
 use crate::main_network::php_network_populate_name_from_sockaddr;
@@ -136,7 +137,6 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_is_true(op: *const zval) -> bool;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
@@ -144,28 +144,11 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
         __len: socklen_t,
     ) -> ::core::ffi::c_int;
-    fn send(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
-    fn recv(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
     fn sendto(
         __fd: ::core::ffi::c_int,
         __buf: *const ::core::ffi::c_void,
@@ -182,8 +165,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
     ) -> ssize_t;
-    fn listen(__fd: ::core::ffi::c_int, __n: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn shutdown(__fd: ::core::ffi::c_int, __how: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

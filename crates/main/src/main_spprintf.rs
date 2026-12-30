@@ -2,6 +2,7 @@
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
 use crate::main_snprintf::ap_php_conv_10;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memset, strchr, strlen};
 use crate::main_snprintf::php_conv_fp;
 use crate::main_snprintf::ap_php_conv_p2;
@@ -30,7 +31,6 @@ extern "C" {
         exponent: ::core::ffi::c_char,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn localeconv() -> *mut lconv;
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;

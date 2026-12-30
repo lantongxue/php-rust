@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanups_run;
+use php_zend_helpers::sys::{__errno_location, chdir, chown, chroot, fork, geteuid, getuid, initgroups, pipe, setgid, setsid, setuid, strspn, strtoul};
 use php_zend_helpers::sys::{close, exit, getpid, read, strdup, strlen};
 use crate::fpm_clock::fpm_clock_init;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
@@ -25,11 +26,6 @@ extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     static mut fpm_globals: fpm_globals_s;
     static mut fpm_global_config: fpm_global_config_s;
-    fn strtoul(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulong;
     fn select(
         __nfds: ::core::ffi::c_int,
         __readfds: *mut fd_set,
@@ -37,11 +33,6 @@ extern "C" {
         __exceptfds: *mut fd_set,
         __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn strspn(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_ulong;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn strtoumax(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -56,28 +47,10 @@ extern "C" {
         __who: id_t,
         __prio: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn pipe(__pipedes: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn chown(
-        __file: *const ::core::ffi::c_char,
-        __owner: __uid_t,
-        __group: __gid_t,
-    ) -> ::core::ffi::c_int;
-    fn chdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn setsid() -> __pid_t;
-    fn getuid() -> __uid_t;
-    fn geteuid() -> __uid_t;
-    fn setuid(__uid: __uid_t) -> ::core::ffi::c_int;
-    fn setgid(__gid: __gid_t) -> ::core::ffi::c_int;
-    fn fork() -> __pid_t;
-    fn chroot(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn getpagesize() -> ::core::ffi::c_int;
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
     fn getpwnam(__name: *const ::core::ffi::c_char) -> *mut passwd;
     fn getgrnam(__name: *const ::core::ffi::c_char) -> *mut group;
-    fn initgroups(
-        __user: *const ::core::ffi::c_char,
-        __group: __gid_t,
-    ) -> ::core::ffi::c_int;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

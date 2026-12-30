@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_resolve_path;
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, strcat, strcoll, strlcpy};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memmove, memset, strchr, strlen, strncasecmp, strncmp};
 use crate::main_fopen_wrappers::php_strip_url_passwd;
 use crate::main_main::php_error_docref1;
@@ -74,19 +75,6 @@ extern "C" {
         __size: size_t,
         __compar: __compar_fn_t,
     );
-    fn strcat(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strcoll(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn zend_vspprintf(
@@ -213,7 +201,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn zend_register_list_destructors_ex(
@@ -240,7 +227,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     fn php_get_stream_filters_hash_global() -> *mut HashTable;
     fn php_stream_xport_get_hash() -> *mut HashTable;

@@ -8,6 +8,7 @@
 )]
 #![feature(extern_types, raw_ref_op)]
 use crate::main_open_temporary_file::php_open_temporary_fd_ex;
+use php_zend_helpers::sys::{__ctype_b_loc, strpbrk};
 use php_zend_helpers::sys::{close, memchr, memcmp, memcpy, memmove, strcasecmp, strchr, strcmp, strlen, strrchr, strstr, unlink, write};
 use crate::main_variables::php_register_variable_ex;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -31,10 +32,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -182,7 +179,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

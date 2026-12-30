@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::sys::{kill};
 use php_zend_helpers::sys::{exit, free, getpid, malloc, strdup};
 use crate::fpm_cleanup::fpm_cleanups_run;
 use crate::fpm_conf::fpm_conf_unlink_pid;
@@ -71,7 +72,6 @@ extern "C" {
         nb_to_spawn: ::core::ffi::c_int,
         is_debug: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn execvp(
         __file: *const ::core::ffi::c_char,
         __argv: *const *mut ::core::ffi::c_char,

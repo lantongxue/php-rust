@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_zend_helpers::sys::{MagickQueryFonts, MagickRelinquishMemory, ceil, floor, setlocale};
 use php_zend_helpers::sys::{access, strcmp, strlen, strncasecmp};
 use crate::ext_imagick_imagick::imagick_globals;
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
@@ -31,8 +32,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_declare_class_constant_long(
         ce: *mut zend_class_entry,
@@ -107,7 +106,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn MagickClearException(_: *mut MagickWand) -> MagickBooleanType;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
-    fn MagickRelinquishMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn PixelGetException(
         _: *const PixelWand,
         _: *mut ExceptionType,
@@ -132,10 +130,6 @@ extern "C" {
         _: *mut ExceptionType,
     ) -> *mut ::core::ffi::c_char;
     fn PixelClearIteratorException(_: *mut PixelIterator) -> MagickBooleanType;
-    fn MagickQueryFonts(
-        _: *const ::core::ffi::c_char,
-        _: *mut size_t,
-    ) -> *mut *mut ::core::ffi::c_char;
     fn MagickGetImageHeight(_: *mut MagickWand) -> size_t;
     fn MagickGetImageWidth(_: *mut MagickWand) -> size_t;
     fn MagickGetNumberImages(_: *mut MagickWand) -> size_t;
@@ -150,10 +144,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn setlocale(
-        __category: ::core::ffi::c_int,
-        __locale: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

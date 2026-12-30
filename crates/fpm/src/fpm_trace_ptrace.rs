@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{__errno_location};
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -11,7 +12,6 @@ extern "C" {
         ...
     );
     fn ptrace(__request: __ptrace_request, ...) -> ::core::ffi::c_long;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type __pid_t = ::core::ffi::c_int;
 pub type pid_t = __pid_t;

@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageFile;
+use php_zend_helpers::sys::{MagickGetCopyright, MagickGetReleaseDate, MagickGetVersion, MagickQueryFormats, MagickRelinquishMemory};
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen};
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageBlob;
 use crate::ext_imagick_imagick_class::zim_Imagick_vignetteImage;
@@ -625,7 +626,6 @@ extern "C" {
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
     fn MagickWandTerminus();
     fn MagickWandGenesis();
-    fn MagickRelinquishMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn CloneKernelInfo(_: *const KernelInfo) -> *mut KernelInfo;
     fn GetMagickVersion(_: *mut size_t) -> *const ::core::ffi::c_char;
     fn DestroyPixelWand(_: *mut PixelWand) -> *mut PixelWand;
@@ -633,13 +633,6 @@ extern "C" {
     fn CloneDrawingWand(_: *const DrawingWand) -> *mut DrawingWand;
     fn DestroyDrawingWand(_: *mut DrawingWand) -> *mut DrawingWand;
     fn DestroyPixelIterator(_: *mut PixelIterator) -> *mut PixelIterator;
-    fn MagickQueryFormats(
-        _: *const ::core::ffi::c_char,
-        _: *mut size_t,
-    ) -> *mut *mut ::core::ffi::c_char;
-    fn MagickGetReleaseDate() -> *const ::core::ffi::c_char;
-    fn MagickGetVersion(_: *mut size_t) -> *const ::core::ffi::c_char;
-    fn MagickGetCopyright() -> *const ::core::ffi::c_char;
     fn MagickSetResourceLimit(
         type_0: ResourceType,
         limit: MagickSizeType,

@@ -1,4 +1,5 @@
 use crate::main_streams::_php_stream_read;
+use php_zend_helpers::sys::{chdir, getcwd, strpbrk, strtok_r, time, tzset};
 use php_zend_helpers::sys::{access, close, exit, free, getenv, memchr, memset, strchr, strcmp, strlen, strncmp, strrchr, write};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -94,15 +95,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strtok_r(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-        __save_ptr: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
@@ -332,8 +324,6 @@ extern "C" {
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_mm_set_max_allocs(max_allocs: uint64_t);
     fn zend_mm_max_allocs_hit() -> bool;
-    fn chdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
     fn zend_interned_strings_dtor();
     fn zend_interned_strings_activate();
     fn zend_interned_strings_deactivate();
@@ -472,10 +462,8 @@ extern "C" {
     fn sapi_flush() -> ::core::ffi::c_int;
     fn sapi_get_stat() -> *mut zend_stat_t;
     fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char;
-    fn time(__timer: *mut time_t) -> time_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn asctime_r(__tp: *const tm, __buf: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn tzset();
     fn php_clear_stat_cache(
         clear_realpath_cache: bool,
         filename: *const ::core::ffi::c_char,

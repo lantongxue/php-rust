@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
+use php_zend_helpers::sys::{MagickRelinquishMemory};
 use php_zend_helpers::sys::{strcmp, strlen};
 use crate::ext_imagick_imagick::php_imagickdraw_sc_entry;
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
@@ -72,7 +73,6 @@ extern "C" {
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn MagickRelinquishMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn DestroyDrawInfo(_: *mut DrawInfo) -> *mut DrawInfo;
     fn DestroyPixelWand(_: *mut PixelWand) -> *mut PixelWand;
     fn NewPixelWand() -> *mut PixelWand;

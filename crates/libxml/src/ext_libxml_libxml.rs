@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_zend_helpers::sys::{xmlInitParser, xmlResetLastError};
 use php_zend_helpers::sys::{memset, strcmp, strdup, strlen, strstr};
 use crate::ext_libxml_image_svg::php_libxml_register_image_svg_handler;
 use crate::ext_libxml_image_svg::php_libxml_unregister_image_svg_handler;
@@ -293,7 +294,6 @@ extern "C" {
     fn xmlOutputBufferClose(out: xmlOutputBufferPtr) -> ::core::ffi::c_int;
     fn xmlParseCharEncoding(name: *const ::core::ffi::c_char) -> xmlCharEncoding;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
-    fn xmlInitParser();
     fn xmlNewIOInputStream(
         ctxt: xmlParserCtxtPtr,
         input: xmlParserInputBufferPtr,
@@ -311,7 +311,6 @@ extern "C" {
         handler: xmlStructuredErrorFunc,
     );
     fn xmlGetLastError() -> xmlErrorPtr;
-    fn xmlResetLastError();
     fn xmlResetError(err: xmlErrorPtr);
     fn xmlCopyError(from: xmlErrorPtr, to: xmlErrorPtr) -> ::core::ffi::c_int;
     fn xmlRemoveID(doc: xmlDocPtr, attr: xmlAttrPtr) -> ::core::ffi::c_int;

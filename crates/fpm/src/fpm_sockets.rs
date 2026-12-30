@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::sys::{gai_strerror, getsockopt, inet_ntop, listen, setenv, setsockopt, socket, strcpy, strlcpy, strspn, unsetenv};
 use php_zend_helpers::sys::{calloc, close, free, getenv, malloc, memcpy, memset, realloc, strchr, strcmp, strdup, strlen, strrchr, unlink};
 use crate::zlog::zlog_set_level;
 pub type sockaddr_x25 = php_zend_layout::SockaddrX25;
@@ -50,30 +51,6 @@ extern "C" {
         action: ::core::ffi::c_int,
         scoreboard: *mut fpm_scoreboard_s,
     );
-    fn setenv(
-        __name: *const ::core::ffi::c_char,
-        __value: *const ::core::ffi::c_char,
-        __replace: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn unsetenv(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strspn(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_ulong;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
@@ -84,27 +61,6 @@ extern "C" {
         __addr: __CONST_SOCKADDR_ARG,
         __len: socklen_t,
     ) -> ::core::ffi::c_int;
-    fn getsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *mut ::core::ffi::c_void,
-        __optlen: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn listen(__fd: ::core::ffi::c_int, __n: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
     fn umask(__mask: __mode_t) -> __mode_t;
     fn getaddrinfo(
         __name: *const ::core::ffi::c_char,
@@ -113,7 +69,6 @@ extern "C" {
         __pai: *mut *mut addrinfo,
     ) -> ::core::ffi::c_int;
     fn freeaddrinfo(__ai: *mut addrinfo);
-    fn gai_strerror(__ecode: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn sprintf(
         __s: *mut ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,

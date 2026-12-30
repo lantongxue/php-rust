@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use php_c2rust_main::main_php_syslog::php_syslog;
+use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, getpid, malloc, memcpy, memset, realloc, strerror, strlen, write};
 use php_c2rust_main::main_snprintf::ap_php_vsnprintf;
 extern "C" {
@@ -18,7 +19,6 @@ extern "C" {
         __tp: *const tm,
     ) -> size_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

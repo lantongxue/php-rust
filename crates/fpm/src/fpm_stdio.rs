@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_php_syslog::php_openlog;
+use php_zend_helpers::sys::{__errno_location, dup, dup2, pipe};
 use php_zend_helpers::sys::{close, isatty, malloc, memcmp, read, strcasecmp, strcmp, write};
 use php_c2rust_main::main_php_syslog::php_closelog;
 use crate::fpm_events::fpm_event_set;
@@ -48,10 +49,6 @@ extern "C" {
         __oflag: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn pipe(__pipedes: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn dup2(__fd: ::core::ffi::c_int, __fd2: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_json::ext_json::php_json_encode_string;
+use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{strcmp, strdup, strlen};
 use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -59,7 +60,6 @@ extern "C" {
         duplicate: bool,
         replace: bool,
     ) -> ::core::ffi::c_int;
-    fn time(__timer: *mut time_t) -> time_t;
     fn strftime(
         __s: *mut ::core::ffi::c_char,
         __maxsize: size_t,

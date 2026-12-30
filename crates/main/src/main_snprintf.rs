@@ -2,6 +2,7 @@
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
 use crate::zend_API::VaListImpl;
+use php_zend_helpers::sys::{__ctype_b_loc, strlcpy};
 use php_zend_helpers::sys::{free, malloc, memcpy, strchr, strdup, strlen};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -14,11 +15,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn vasprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __f: *const ::core::ffi::c_char,
@@ -46,7 +42,6 @@ extern "C" {
         exponent: ::core::ffi::c_char,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn localeconv() -> *mut lconv;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

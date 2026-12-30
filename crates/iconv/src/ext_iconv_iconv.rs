@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_quot_print::php_quot_print_decode;
+use php_zend_helpers::sys::{__errno_location, strpbrk};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memmove, strchr, strlen, strncasecmp, strstr};
 use php_c2rust_main::main_main::php_get_internal_encoding;
 use php_c2rust_main::main_main::php_get_input_encoding;
@@ -27,10 +28,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
@@ -157,7 +154,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,

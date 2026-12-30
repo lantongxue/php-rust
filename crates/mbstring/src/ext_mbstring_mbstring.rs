@@ -1,4 +1,5 @@
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search;
+use php_zend_helpers::sys::{__ctype_b_loc, strtok_r, strtol};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memmove, strcasecmp, strchr, strlen, strncmp};
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search_getregs;
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search_setpos;
@@ -146,30 +147,6 @@ extern "C" {
         arg: *mut zval,
         res: *mut ::core::ffi::c_char,
     ) -> *const mbfl_encoding;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn strtok_r(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-        __save_ptr: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -365,7 +342,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

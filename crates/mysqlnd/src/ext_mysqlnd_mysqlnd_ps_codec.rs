@@ -1,14 +1,9 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
+use php_zend_helpers::sys::{pow};
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_field_length;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_store_length;
 extern "C" {
-
-
-
-
-
-    fn pow(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

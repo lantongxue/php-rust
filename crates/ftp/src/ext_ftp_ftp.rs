@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_network_connect_socket;
+use php_zend_helpers::sys::{ERR_clear_error, ERR_error_string_n, ERR_get_error, __ctype_b_loc, __errno_location, inet_ntop, listen, recv, send, socket, strpbrk, strtoul, time};
 use php_zend_helpers::sys::{close, memchr, memmove, memset, strchr, strerror, strlen, strrchr};
 use php_c2rust_main::main_network::php_network_connect_socket_to_host;
 use php_c2rust_main::main_network::php_any_addr;
@@ -59,15 +60,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn strtoul(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulong;
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn sscanf(
         __s: *const ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
@@ -109,14 +101,12 @@ extern "C" {
     ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
@@ -126,11 +116,6 @@ extern "C" {
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
@@ -147,41 +132,14 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn send(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
-    fn recv(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
-    fn listen(__fd: ::core::ffi::c_int, __n: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn accept(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
-    fn time(__timer: *mut time_t) -> time_t;
     fn mktime(__tp: *mut tm) -> time_t;
     fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
-    fn ERR_get_error() -> ::core::ffi::c_ulong;
-    fn ERR_clear_error();
-    fn ERR_error_string_n(
-        e: ::core::ffi::c_ulong,
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-    );
     fn SSL_CTX_set_options(ctx: *mut SSL_CTX, op: uint64_t) -> uint64_t;
     fn SSL_CTX_sess_set_new_cb(
         ctx: *mut SSL_CTX,

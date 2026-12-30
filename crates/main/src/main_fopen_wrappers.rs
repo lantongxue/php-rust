@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams_plain_wrapper::php_plain_files_wrapper;
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, getcwd, readlink, strlcpy, strncpy};
 use php_zend_helpers::sys::{close, memcpy, memset, strchr, strcmp, strlen, strncmp, strrchr};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -41,16 +42,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -99,14 +90,7 @@ extern "C" {
     fn _emalloc_1536() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
-    fn readlink(
-        __path: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_char,
-        __len: size_t,
-    ) -> ssize_t;
     static mut zend_empty_string: *mut zend_string;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_stream_open(handle: *mut zend_file_handle) -> zend_result;
     static mut executor_globals: zend_executor_globals;
@@ -118,7 +102,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn getpwnam(__name: *const ::core::ffi::c_char) -> *mut passwd;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,

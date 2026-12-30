@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickkernel_sc_entry;
+use php_zend_helpers::sys::{AcquireAlignedMemory, fabs, sqrt};
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_imagick_imagick::php_imagickkernel_exception_class_entry;
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -11,8 +12,6 @@ extern "C" {
         type_0: php_imagick_class_type_t,
         description: *const ::core::ffi::c_char,
     );
-    fn sqrt(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -78,7 +77,6 @@ extern "C" {
     fn AcquireKernelInfo(_: *const ::core::ffi::c_char) -> *mut KernelInfo;
     fn ScaleKernelInfo(_: *mut KernelInfo, _: ::core::ffi::c_double, _: GeometryFlags);
     fn UnityAddKernelInfo(_: *mut KernelInfo, _: ::core::ffi::c_double);
-    fn AcquireAlignedMemory(_: size_t, _: size_t) -> *mut ::core::ffi::c_void;
     fn RelinquishAlignedMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,

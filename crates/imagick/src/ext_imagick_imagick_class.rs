@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_trim;
+use php_zend_helpers::sys::{AcquireAlignedMemory, MagickGetCopyright, MagickGetReleaseDate, MagickGetVersion, MagickQueryFonts, MagickQueryFormats, MagickRelinquishMemory, ceil, floor, sqrt, strtok_r};
 use php_zend_helpers::sys::{memcpy, strchr, strlen, strncmp};
 use crate::ext_imagick_imagick::imagick_globals;
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
@@ -77,14 +78,6 @@ extern "C" {
         filename_len: size_t,
     ) -> zend_bool;
     fn php_imagick_file_deinit(file: *mut php_imagick_file_t);
-    fn strtok_r(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-        __save_ptr: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn sqrt(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -170,7 +163,6 @@ extern "C" {
     fn MagickGetIteratorIndex(_: *mut MagickWand) -> ssize_t;
     fn MagickSetLastIterator(_: *mut MagickWand);
     fn MagickSetFirstIterator(_: *mut MagickWand);
-    fn MagickRelinquishMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn ClearMagickWand(_: *mut MagickWand);
     fn MagickResetIterator(_: *mut MagickWand);
     fn DestroyExceptionInfo(_: *mut ExceptionInfo) -> *mut ExceptionInfo;
@@ -193,7 +185,6 @@ extern "C" {
         _: *mut ExceptionInfo,
     ) -> *mut ::core::ffi::c_void;
     fn ResetImageRegistryIterator();
-    fn AcquireAlignedMemory(_: size_t, _: size_t) -> *mut ::core::ffi::c_void;
     fn RelinquishMagickMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn GetMagickFeatures() -> *const ::core::ffi::c_char;
     fn MagickToMime(_: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
@@ -360,25 +351,14 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         _: *mut size_t,
     ) -> *mut *mut ::core::ffi::c_char;
-    fn MagickQueryFonts(
-        _: *const ::core::ffi::c_char,
-        _: *mut size_t,
-    ) -> *mut *mut ::core::ffi::c_char;
-    fn MagickQueryFormats(
-        _: *const ::core::ffi::c_char,
-        _: *mut size_t,
-    ) -> *mut *mut ::core::ffi::c_char;
     fn MagickGetFilename(_: *const MagickWand) -> *mut ::core::ffi::c_char;
     fn MagickGetFormat(_: *mut MagickWand) -> *mut ::core::ffi::c_char;
     fn MagickGetFont(_: *mut MagickWand) -> *mut ::core::ffi::c_char;
     fn MagickGetColorspace(_: *mut MagickWand) -> ColorspaceType;
     fn MagickGetCompression(_: *mut MagickWand) -> CompressionType;
-    fn MagickGetCopyright() -> *const ::core::ffi::c_char;
     fn MagickGetPackageName() -> *const ::core::ffi::c_char;
     fn MagickGetQuantumDepth(_: *mut size_t) -> *const ::core::ffi::c_char;
     fn MagickGetQuantumRange(_: *mut size_t) -> *const ::core::ffi::c_char;
-    fn MagickGetReleaseDate() -> *const ::core::ffi::c_char;
-    fn MagickGetVersion(_: *mut size_t) -> *const ::core::ffi::c_char;
     fn MagickQueryMultilineFontMetrics(
         _: *mut MagickWand,
         _: *const DrawingWand,

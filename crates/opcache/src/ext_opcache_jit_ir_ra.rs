@@ -35,6 +35,7 @@
 #![allow(non_camel_case_types, dead_code, unused_assignments)]
 
 use ::core::ffi::{c_char, c_int, c_void};
+use php_zend_helpers::sys::{dlsym};
 use php_zend_helpers::sys::{exit};
 
 use crate::ext_opcache_jit_ir::*;
@@ -47,7 +48,6 @@ extern "C" {
         size: usize,
         compar: unsafe extern "C" fn(*const c_void, *const c_void) -> c_int,
     );
-    fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
     static mut stderr: *mut c_void;
 }
 

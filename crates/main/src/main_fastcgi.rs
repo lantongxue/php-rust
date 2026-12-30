@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::main_network::php_network_gethostbyname;
+use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, listen, recv, setsockopt, shutdown, socket, strncpy};
 use php_zend_helpers::sys::{calloc, close, free, getenv, malloc, memcmp, memcpy, memset, read, strchr, strdup, strerror, strlen, strncmp, unlink, write};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -22,11 +23,6 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut stderr: *mut FILE;
     fn vfprintf(
         __s: *mut FILE,
@@ -58,12 +54,6 @@ extern "C" {
         __act: *const sigaction,
         __oact: *mut sigaction,
     ) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
@@ -74,28 +64,10 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn recv(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn listen(__fd: ::core::ffi::c_int, __n: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn accept(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn shutdown(
-        __fd: ::core::ffi::c_int,
-        __how: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn poll(
         __fds: *mut pollfd,
@@ -107,17 +79,6 @@ extern "C" {
         __cmd: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn inet_pton(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

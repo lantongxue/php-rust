@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_image::php_sig_gif;
+use php_zend_helpers::sys::{pow};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen, unlink};
 use php_c2rust_standard::ext_standard_image::php_sig_bmp;
 use php_c2rust_standard::ext_standard_image::php_sig_jpg;
@@ -68,10 +69,6 @@ extern "C" {
         __off: ::core::ffi::c_long,
         __whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn pow(
-        __x: ::core::ffi::c_double,
-        __y: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;

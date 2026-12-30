@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_image::php_image_register_handler;
+use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{strcasecmp};
 use php_c2rust_standard::ext_standard_image::php_image_unregister_handler;
 use php_c2rust_main::main_streams::_php_stream_getc;
@@ -29,10 +30,6 @@ extern "C" {
     ) -> ::core::ffi::c_longlong;
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlKeepBlanksDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlPedanticParserDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlLineNumbersDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn xmlFreeTextReader(reader: xmlTextReaderPtr);
     fn xmlTextReaderRead(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;
     fn xmlTextReaderNodeType(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;
@@ -50,8 +47,6 @@ extern "C" {
         options: ::core::ffi::c_int,
     ) -> xmlTextReaderPtr;
     static mut xmlFree: xmlFreeFunc;
-    fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
-    fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
