@@ -5,9 +5,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api2::{zend_strndup};
+
+use php_zend_core::zend_alloc::_estrndup;
+use php_zend_core::zend_alloc::zend_strndup;
 use crate::phpdbg_io::phpdbg_mixed_write;
-use php_zend_helpers::alloc::{_estrndup};
+
 use php_zend_helpers::sys::{gettimeofday};
 use php_zend_helpers::sys::{free, strdup, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;

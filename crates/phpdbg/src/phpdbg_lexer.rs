@@ -345,8 +345,10 @@ pub const PHPDBG_UNDEF: phpdbg_tokentype = 257;
 pub const PHPDBG_error: phpdbg_tokentype = 256;
 pub const END: phpdbg_tokentype = 0;
 pub const PHPDBG_EMPTY: phpdbg_tokentype = -2;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_alloc::_estrndup;
 use php_zend_helpers::atoi;
-use php_zend_helpers::alloc::{_estrdup, _estrndup};
+
 use php_zend_helpers::sys::{strtoul};
 use php_zend_helpers::sys::{strlen};
 #[no_mangle]

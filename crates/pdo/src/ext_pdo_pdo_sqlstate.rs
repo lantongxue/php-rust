@@ -163,8 +163,9 @@ pub struct pdo_sqlstate_info {
     pub desc: *const ::core::ffi::c_char,
 }
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_helpers::zend_hash_str_add_ptr;
-use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
+use php_zend_helpers::core_api::{zend_hash_destroy};
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 

@@ -11,9 +11,10 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api3::{object_properties_load, php_random_generate_fallback_seed};
 use crate::ext_random_random::php_random_range;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_argument_value_error, zend_array_dup, zend_error, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add, zend_std_get_properties, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_zend_new_array, zend_argument_value_error, zend_array_dup, zend_error, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add, zend_std_get_properties, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_random_random::random_ce_Random_RandomException;
 use crate::ext_random_random::php_random_bin2hex_le;

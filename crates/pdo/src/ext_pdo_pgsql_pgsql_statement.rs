@@ -1,12 +1,15 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_list::zend_fetch_resource2_ex;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, php_file_le_pstream, php_file_le_stream};
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
-use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, ap_php_snprintf, zend_is_true, zend_spprintf, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
+use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, ap_php_snprintf, zend_is_true, zend_spprintf, zval_ptr_dtor};
+use php_zend_helpers::alloc::{_efree};
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_close_lob_streams;
 use php_zend_helpers::sys::{PQfreemem, strtoul};
 use php_zend_helpers::sys::{strcmp, strlen, strncmp};
