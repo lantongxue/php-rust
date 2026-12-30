@@ -55,6 +55,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_hash::_zend_handle_numeric_str;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_flags;
 use php_zend_helpers::core_api2::{zend_objects_store_del};
 use ::core::ffi::{c_char, c_int, c_void};

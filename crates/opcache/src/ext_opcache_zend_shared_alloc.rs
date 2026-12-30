@@ -1,6 +1,9 @@
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_hash::zend_hash_clean;
+use php_zend_core::zend_hash::zend_hash_discard;
 use php_zend_helpers::core_api3::{zend_accel_error};
 use crate::ext_opcache_shared_alloc_mmap::zend_alloc_mmap_handlers;
-use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_destroy, zend_hash_discard};
+use php_zend_helpers::core_api::{zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fcntl, open, snprintf};
 use php_zend_helpers::sys::{__errno_location, mkstemp, mprotect};

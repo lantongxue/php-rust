@@ -1,7 +1,8 @@
 
+use php_zend_core::zend_hash::zend_hash_rehash;
 use php_zend_core::zend_extensions::zend_extensions_op_array_persist_calc;
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
-use php_zend_helpers::core_api::{zend_hash_rehash};
+
 use crate::ext_opcache_zend_accelerator::accel_new_interned_string;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_memdup_size;
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_register_xlat_entry;

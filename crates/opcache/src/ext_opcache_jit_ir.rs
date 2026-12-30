@@ -44,6 +44,8 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_erealloc;
 use ::core::ffi::{c_char, c_double, c_int, c_uint, c_void};
 use php_zend_helpers::sys::{strtod};
 

@@ -1,6 +1,7 @@
+use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_helpers::decl4::{mbfl_convert_filter_copy, mbfl_convert_filter_new, mbfl_filter_output_null, mbfl_memory_device_output, mbfl_memory_device_result};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_init;
-use php_zend_helpers::alloc::{_ecalloc};
+
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_convert_filter_delete;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_clear;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_string::mbfl_string_init;

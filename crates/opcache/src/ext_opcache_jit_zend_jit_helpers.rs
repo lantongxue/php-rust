@@ -58,10 +58,12 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_alloc::_efree_32;
+use php_zend_core::zend_alloc::_erealloc;
 use php_zend_core::zend_string::zend_string_equal_val;
 use php_zend_helpers::decl7::{_is_numeric_string_ex};
 use ::core::ffi::{c_char, c_int, c_void};
-use php_zend_helpers::alloc::{_efree, _efree_32, _emalloc, _erealloc};
+use php_zend_helpers::alloc::{_efree, _emalloc};
 use php_zend_helpers::sys::{free};
 
 use crate::ext_opcache_jit_zend_jit_ir::{

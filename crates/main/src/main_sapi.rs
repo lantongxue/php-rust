@@ -11,11 +11,12 @@
 //! these now carry the real C behaviour. The php/php-cgi bins
 //! do not call them (harness path unchanged).
 
+use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_llist::zend_llist_destroy;
 use php_zend_helpers::decl4::{sapi_read_post_block};
 use php_zend_helpers::core_api3::{php_register_extensions};
 use php_c2rust_calendar::ext_calendar_calendar::calendar_module_entry;
-use php_zend_helpers::core_api::{_zend_hash_init, add_assoc_stringl_ex, zend_hash_destroy};
+use php_zend_helpers::core_api::{add_assoc_stringl_ex, zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_ctype::ext_ctype::ctype_module_entry;
 use php_c2rust_gettext::ext_gettext_gettext::php_gettext_module_entry;

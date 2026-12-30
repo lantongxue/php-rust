@@ -1,8 +1,10 @@
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_hash::zend_hash_str_find_ptr_lc;
 use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_stream::zend_stream_init_filename_ex;
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateReal, OnUpdateString, OnUpdateStringUnempty, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_str, add_next_index_stringl, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_error, zend_hash_str_find_ptr_lc, zend_hash_update, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_str, add_next_index_stringl, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_error, zend_hash_update, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__sigsetjmp, asctime, localtime};
 use php_zend_helpers::sys::{memcmp, strcmp, strlen};

@@ -1,6 +1,7 @@
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api2::{zend_str_tolower_copy};
 use crate::ext_openssl_openssl::openssl_globals;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_str, php_error_docref, zend_hash_str_find};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_str, php_error_docref, zend_hash_str_find};
 use crate::ext_openssl_openssl::php_openssl_pkey_object_init;
 use crate::ext_openssl_openssl::php_openssl_store_errors;
 use php_zend_helpers::sys::{CRYPTO_free, EVP_PKEY_type, OBJ_sn2nid, OBJ_txt2nid};

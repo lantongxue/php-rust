@@ -1,3 +1,7 @@
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_variables::zval_add_ref;
 use php_zend_core::zend_list::zend_register_persistent_resource;
 use php_zend_core::zend_llist::zend_llist_clean;
 use php_zend_core::zend_llist::zend_llist_get_first_ex;
@@ -6,8 +10,8 @@ use php_zend_core::zend_ptr_stack::zend_ptr_stack_init_ex;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_num_elements;
 
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_long_ex, add_assoc_string_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_hash_next_index_insert, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_add_ref, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_long_ex, add_assoc_string_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_hash_next_index_insert, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{calloc, strlen, strncasecmp};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_statistics::_mysqlnd_get_client_stats;

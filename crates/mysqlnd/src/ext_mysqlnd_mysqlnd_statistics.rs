@@ -1,6 +1,9 @@
+use php_zend_core::zend_alloc::__zend_calloc;
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_hash::_zend_new_array_0;
 use ::core::arch::asm;
-use php_zend_helpers::core_api::{__zend_calloc, _zend_new_array, _zend_new_array_0, add_assoc_string_ex, ap_php_snprintf};
-use php_zend_helpers::alloc::{_ecalloc, _efree};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_string_ex, ap_php_snprintf};
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{free};
 
 pub type size_t = usize;

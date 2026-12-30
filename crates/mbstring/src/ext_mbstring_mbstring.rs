@@ -1,3 +1,9 @@
+use php_zend_core::zend_alloc::__zend_calloc;
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_alloc::_estrndup;
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_string::zend_string_concat2;
 use php_zend_core::zend_multibyte::zend_multibyte_restore_functions;
 use php_zend_core::zend_multibyte::zend_multibyte_set_functions;
@@ -6,8 +12,8 @@ use php_zend_helpers::decl8::{mb_convert_kana_codepoint, mb_fast_convert, zm_act
 use php_zend_helpers::decl4::{mbfl_encoding_preferred_mime_name, mbfl_get_supported_encodings, mbfl_name2encoding, mbfl_name2encoding_ex, mbfl_no2encoding, mbfl_no2language, mbfl_strcut, sapi_add_header_ex, sapi_read_standard_form_data, sapi_register_post_entries, sapi_register_treat_data, sapi_unregister_post_entry};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, zend_ini_boolean_displayer_cb, zend_ini_str, zend_ini_str_ex, zend_register_ini_entries_ex, zend_str_tolower, zend_unregister_ini_entries_ex};
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search;
-use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_header, php_info_print_table_row, php_info_print_table_start, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_hash_add, zend_hash_destroy, zend_hash_index_add, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_try_get_long};
-use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup, _safe_emalloc};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_header, php_info_print_table_row, php_info_print_table_start, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_hash_add, zend_hash_destroy, zend_hash_index_add, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_try_get_long};
+use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{__ctype_b_loc, strtok_r, strtol};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memmove, strcasecmp, strchr, strlen, strncmp};
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search_getregs;

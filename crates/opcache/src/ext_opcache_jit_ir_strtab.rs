@@ -29,6 +29,7 @@
 //! emitter, and zend_jit_vm_helpers.c, before check_support
 //! may return SUCCESS.
 
+use php_zend_core::zend_alloc::_erealloc;
 use ::core::ffi::{c_char, c_void};
 
 /// `typedef int32_t ir_ref;` (ir.h:427).

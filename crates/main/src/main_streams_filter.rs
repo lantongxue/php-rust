@@ -247,11 +247,18 @@ pub type hostent = php_zend_layout::Hostent;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_alloc::__zend_calloc;
+use php_zend_core::zend_alloc::__zend_realloc;
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_erealloc;
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_hash::zend_hash_copy;
+use php_zend_core::zend_hash::zend_hash_str_del;
 use php_zend_core::zend_list::zend_list_delete;
-use php_zend_helpers::core_api3::{__zend_realloc};
+
 use php_zend_helpers::zval_gc_flags;
-use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, php_error_docref, zend_hash_copy, zend_hash_str_del};
-use php_zend_helpers::alloc::{__zend_malloc, _ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _safe_emalloc};
+use php_zend_helpers::core_api::{php_error_docref};
+use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{free, memcpy, memmove, memset, strlen, strrchr};
 
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;

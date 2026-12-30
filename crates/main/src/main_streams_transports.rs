@@ -1,11 +1,14 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api3::{__zend_strdup};
+
+use php_zend_core::zend_alloc::__zend_strdup;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_hash::zend_hash_str_del;
 use php_zend_helpers::core_api2::{_php_stream_free};
 use crate::main_streams::php_stream_from_persistent_id;
-use php_zend_helpers::core_api::{_zend_bailout, php_error_docref, zend_hash_str_del, zend_strpprintf};
-use php_zend_helpers::alloc::{_estrdup};
+use php_zend_helpers::core_api::{_zend_bailout, php_error_docref, zend_strpprintf};
+
 use php_zend_helpers::sys::{__ctype_b_loc, __sigsetjmp};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strncmp};
 use crate::main_streams::_php_stream_set_option;

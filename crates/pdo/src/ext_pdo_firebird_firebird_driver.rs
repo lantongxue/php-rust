@@ -1,13 +1,52 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::__zend_calloc;
+use php_zend_core::zend_alloc::__zend_strdup;
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_efree_1024;
+use php_zend_core::zend_alloc::_efree_112;
+use php_zend_core::zend_alloc::_efree_128;
+use php_zend_core::zend_alloc::_efree_1280;
+use php_zend_core::zend_alloc::_efree_1536;
+use php_zend_core::zend_alloc::_efree_16;
+use php_zend_core::zend_alloc::_efree_160;
+use php_zend_core::zend_alloc::_efree_1792;
+use php_zend_core::zend_alloc::_efree_192;
+use php_zend_core::zend_alloc::_efree_2048;
+use php_zend_core::zend_alloc::_efree_224;
+use php_zend_core::zend_alloc::_efree_24;
+use php_zend_core::zend_alloc::_efree_256;
+use php_zend_core::zend_alloc::_efree_2560;
+use php_zend_core::zend_alloc::_efree_3072;
+use php_zend_core::zend_alloc::_efree_32;
+use php_zend_core::zend_alloc::_efree_320;
+use php_zend_core::zend_alloc::_efree_384;
+use php_zend_core::zend_alloc::_efree_40;
+use php_zend_core::zend_alloc::_efree_448;
+use php_zend_core::zend_alloc::_efree_48;
+use php_zend_core::zend_alloc::_efree_512;
+use php_zend_core::zend_alloc::_efree_56;
+use php_zend_core::zend_alloc::_efree_64;
+use php_zend_core::zend_alloc::_efree_640;
+use php_zend_core::zend_alloc::_efree_768;
+use php_zend_core::zend_alloc::_efree_8;
+use php_zend_core::zend_alloc::_efree_80;
+use php_zend_core::zend_alloc::_efree_896;
+use php_zend_core::zend_alloc::_efree_96;
+use php_zend_core::zend_alloc::_efree_huge;
+use php_zend_core::zend_alloc::_efree_large;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_alloc::_estrndup;
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_alloc::zend_strndup;
 use php_zend_helpers::decl8::{fb_interpret, fb_ping, fb_sqlstate};
 use php_zend_helpers::decl7::{pdo_get_bool_param, pdo_get_long_param};
-use php_zend_helpers::core_api3::{__zend_strdup, php_pdo_get_exception};
-use php_zend_helpers::core_api2::{zend_strndup};
+use php_zend_helpers::core_api3::{php_pdo_get_exception};
+
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
-use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, add_next_index_long, add_next_index_stringl, zend_hash_destroy, zend_hash_str_update, zend_throw_exception_ex, zend_value_error};
-use php_zend_helpers::alloc::{_ecalloc, _efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
+use php_zend_helpers::core_api::{add_next_index_long, add_next_index_stringl, zend_hash_destroy, zend_hash_str_update, zend_throw_exception_ex, zend_value_error};
+use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{strcpy, strlcat};
 use php_zend_helpers::sys::{free, memcpy, strcasecmp, strlen, strncmp};

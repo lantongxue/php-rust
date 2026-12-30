@@ -1,6 +1,7 @@
+use php_zend_core::zend_alloc::zend_strndup;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_helpers::decl7::{php_glob};
-use php_zend_helpers::core_api2::{expand_filepath, expand_filepath_ex, zend_strndup};
+use php_zend_helpers::core_api2::{expand_filepath, expand_filepath_ex};
 use php_c2rust_pcre::ext_pcre::pcre_globals;
 use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{calloc, free, malloc, memcpy, memset, realloc, strlen};

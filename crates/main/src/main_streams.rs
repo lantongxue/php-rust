@@ -1,6 +1,19 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::__zend_realloc;
+use php_zend_core::zend_alloc::__zend_strdup;
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_erealloc;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_alloc::_estrndup;
+use php_zend_core::zend_alloc::_ferealloc;
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_hash::zend_hash_apply_with_argument;
+use php_zend_core::zend_hash::zend_hash_copy;
+use php_zend_core::zend_hash::zend_hash_del;
+use php_zend_core::zend_hash::zend_hash_str_del;
 use php_zend_core::zend_list::zend_list_close;
 use php_zend_core::zend_list::zend_list_delete;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
@@ -14,8 +27,8 @@ use php_zend_core::zend_llist::zend_llist_get_next_ex;
 use php_zend_core::zend_llist::zend_llist_init;
 use php_zend_helpers::core_api2::{php_output_write, zend_str_tolower};
 use crate::main_fopen_wrappers::php_resolve_path;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, php_error_docref, zend_array_dup, zend_hash_apply_with_argument, zend_hash_copy, zend_hash_del, zend_hash_destroy, zend_hash_str_del, zend_hash_str_find, zend_hash_str_update, zend_value_error, zval_ptr_dtor};
-use php_zend_helpers::alloc::{__zend_malloc, _ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, php_error_docref, zend_array_dup, zend_hash_destroy, zend_hash_str_find, zend_hash_str_update, zend_value_error, zval_ptr_dtor};
+use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{fclose, fflush, qsort};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, strcat, strcoll, strlcpy};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memmove, memset, strchr, strlen, strncasecmp, strncmp};
@@ -91,10 +104,7 @@ extern "C" {
     ) -> size_t;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _ferealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
     fn copy_file_range(
         __infd: ::core::ffi::c_int,
         __pinoff: *mut __off64_t,

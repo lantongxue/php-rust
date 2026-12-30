@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::zend_strndup;
 use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1InitArgs, PHP_SHA1Update};
-use php_zend_helpers::core_api2::{zend_strndup};
+
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
 use php_zend_helpers::core_api::{zend_spprintf};
 use php_zend_helpers::alloc::{_efree};

@@ -171,8 +171,10 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V18<enum_func_status
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V20<MYSQLND_STATS, MYSQLND_STRING>;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_hash::zend_hash_apply;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_hash_apply, zend_hash_destroy};
+use php_zend_helpers::core_api::{php_error_docref, zend_hash_destroy};
 use php_zend_helpers::sys::{strlen};
 
 pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int =
