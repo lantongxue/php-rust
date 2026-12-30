@@ -1,9 +1,10 @@
+use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_helpers::decl3::{SSL_new};
 use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use php_zend_helpers::core_api2::{zend_is_callable};
 use crate::ext_event_php_event::php_event_base_ce;
 use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_ecalloc, _efree};
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{evutil_make_socket_nonblocking};
 use crate::ext_event_php_event::php_event_http_req_ce;
 use crate::ext_event_php_event::php_event_ssl_context_ce;

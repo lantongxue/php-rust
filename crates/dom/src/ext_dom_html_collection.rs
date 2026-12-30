@@ -1,5 +1,6 @@
+use php_zend_core::zend_gc::zend_get_gc_buffer_create;
 use php_zend_helpers::decl2::{xmlHasNsProp};
-use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_std_get_gc};
+use php_zend_helpers::core_api2::{zend_std_get_gc};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{zend_std_get_properties, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;

@@ -1,4 +1,5 @@
-use php_zend_helpers::core_api3::{zend_memory_peak_usage};
+
+use php_zend_core::zend_alloc::zend_memory_peak_usage;
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_php_trace::fpm_php_trace;
 use php_zend_helpers::sys::{strlcpy, time};

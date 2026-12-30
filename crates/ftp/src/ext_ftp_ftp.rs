@@ -1,10 +1,14 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_alloc::_estrndup;
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_seek, _php_stream_write};
 use php_c2rust_main::main_network::php_network_connect_socket;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, ap_php_snprintf, php_error_docref, zend_hash_str_update, zend_hash_update, zend_spprintf};
-use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup, _safe_emalloc};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, ap_php_snprintf, php_error_docref, zend_hash_str_update, zend_hash_update, zend_spprintf};
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{clock_gettime, gmtime_r, mktime, poll};
 use php_zend_helpers::sys::{ERR_clear_error, ERR_error_string_n, ERR_get_error, __ctype_b_loc, __errno_location, inet_ntop, listen, recv, send, socket, strpbrk, strtoul, time};
 use php_zend_helpers::sys::{close, memchr, memmove, memset, strchr, strerror, strlen, strrchr};

@@ -1,9 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_objects::zend_object_std_dtor;
+use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, php_file_le_pstream, php_file_le_stream, zend_register_internal_class_with_flags, zend_try_assign_typed_ref_str};
 use php_c2rust_main::main_streams::_php_stream_tell;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_hash_next_index_insert, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_throw_error, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_hash_next_index_insert, zend_parse_parameters, zend_register_long_constant, zend_throw_error, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

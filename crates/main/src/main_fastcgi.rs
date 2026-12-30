@@ -5,8 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_hash_init;
 use crate::main_network::php_network_gethostbyname;
-use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_add, zend_hash_destroy, zend_hash_str_find};
+use php_zend_helpers::core_api::{zend_hash_add, zend_hash_destroy, zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{chmod, poll, sigemptyset};
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, listen, recv, setsockopt, shutdown, socket, strncpy};

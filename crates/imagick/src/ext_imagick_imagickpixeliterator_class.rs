@@ -1,5 +1,6 @@
+use php_zend_core::zend_hash::_zend_new_array_0;
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_error, zend_parse_parameters, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_error, zend_parse_parameters, zend_wrong_parameters_none_error};
 use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
 use crate::ext_imagick_imagick::php_imagickpixeliterator_sc_entry;

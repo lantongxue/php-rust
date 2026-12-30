@@ -36,8 +36,9 @@ pub struct hash_si {
 }
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_helpers::zval_gc_flags;
-use php_zend_helpers::alloc::{_ecalloc, _efree};
+use php_zend_helpers::alloc::{_efree};
 
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 6 as ::core::ffi::c_int;

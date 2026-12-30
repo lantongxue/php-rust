@@ -5,10 +5,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api3::{php_escape_html_entities_ex};
 use php_zend_helpers::core_api2::{php_output_write, zlog_ex};
 use php_c2rust_json::ext_json::php_json_encode_string;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_spprintf};
+use php_zend_helpers::core_api::{_zend_new_array, zend_spprintf};
 use php_zend_helpers::alloc::{_efree};
 use crate::fpm_request::fpm_request_executing;
 use php_zend_helpers::sys::{localtime, strftime, time};
