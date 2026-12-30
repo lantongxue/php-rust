@@ -38,9 +38,9 @@ pub mod zend_ini_parser;
 pub mod zend_ini_scanner;
 pub mod zend_list;
 pub mod zend_stream;
-pub mod zend_stack;
-pub mod zend_ptr_stack;
-pub mod zend_llist;
+pub use php_zend_core::zend_stack; // pure-Rust line round 169: crates/zend-core
+pub use php_zend_core::zend_ptr_stack; // pure-Rust line round 169: crates/zend-core
+pub use php_zend_core::zend_llist; // pure-Rust line round 169: crates/zend-core
 pub mod zend_lazy_objects;
 pub mod zend_fibers;
 pub mod zend_weakrefs;
@@ -53,7 +53,7 @@ pub mod zend_inheritance;
 pub mod zend_extensions;
 pub mod zend_builtin_functions;
 pub mod zend_closures;
-pub mod zend_cpuinfo;
+pub use php_zend_core::zend_cpuinfo; // pure-Rust line round 169: crates/zend-core
 pub mod zend_default_classes;
 pub mod zend_enum;
 pub mod zend_gdb;
@@ -65,8 +65,8 @@ pub mod zend_virtual_cwd;
 pub mod zend_property_hooks;
 pub mod zend_vm_opcodes;
 pub use php_c2rust_standard::ext_standard_basic_functions; // pure-Rust line: crates/standard
-pub mod zend_sort;
-pub mod zend_sort_core;
+pub use php_zend_core::zend_sort; // pure-Rust line round 169: crates/zend-core
+pub use php_zend_core::zend_sort_core; // pure-Rust line round 169: crates/zend-core
 pub mod zend_hash_core;
 pub mod zend_smart_str_core;
 pub mod zend_ini_quantity_core;

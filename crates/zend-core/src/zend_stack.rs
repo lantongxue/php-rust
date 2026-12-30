@@ -1,4 +1,4 @@
-use crate::zend_alloc::_efree;
+use php_zend_helpers::alloc::_efree;
 use php_zend_helpers::core_api::{_safe_erealloc};
 use php_zend_helpers::sys::{memcpy};
 

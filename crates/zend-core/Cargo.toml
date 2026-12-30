@@ -1,0 +1,15 @@
+[package]
+name = "php-zend-core"
+version = "0.1.0"
+edition = "2021"
+description = "Zend core modules extracted from the root crate (pure-Rust line round 169); FFI quarantine crate, bodies dereference raw pointers"
+license = "PHP-3.01 AND Zend-2.0"
+
+[lib]
+name = "php_zend_core"
+path = "src/lib.rs"
+
+[dependencies]
+php-zend-layout = { path = "../zend-layout" }
+php-zend-helpers = { path = "../zend-helpers" }
+php-zend-type-core = { path = "../zend-type-core" }

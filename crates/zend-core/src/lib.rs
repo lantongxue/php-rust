@@ -1,0 +1,13 @@
+//! Zend core modules extracted from the root crate (pure-Rust line
+//! round 169): sort/stack/ptr-stack/llist/cpuinfo first, so extension
+//! crates can depend on the definitions directly instead of extern
+//! declarations. FFI quarantine crate, bodies dereference raw pointers.
+#![allow(non_camel_case_types, non_snake_case, non_upper_case_globals, dead_code, clippy::all)]
+
+pub use php_zend_type_core as zend_type_core;
+pub mod zend_sort;
+pub mod zend_sort_core;
+pub mod zend_stack;
+pub mod zend_ptr_stack;
+pub mod zend_llist;
+pub mod zend_cpuinfo;
