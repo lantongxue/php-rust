@@ -1,4 +1,8 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_destroy;
+use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_restore_state;
+use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_save_state;
+use crate::ext_mysqlnd_mysqlnd_ps_codec::_mysqlnd_init_ps_fetch_subsystem;
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
@@ -21,12 +25,8 @@ extern "C" {
     ) -> *mut MYSQLND_RES_BUFFERED;
     static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
     fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    fn mysqlnd_mempool_save_state(pool: *mut MYSQLND_MEMORY_POOL);
-    fn mysqlnd_mempool_restore_state(pool: *mut MYSQLND_MEMORY_POOL);
-    fn mysqlnd_mempool_destroy(pool: *mut MYSQLND_MEMORY_POOL);
     fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
     static mut mysqlnd_globals: zend_mysqlnd_globals;
-    fn _mysqlnd_init_ps_fetch_subsystem();
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
