@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{__msan_unpoison, __msan_unpoison_string, zend_llist_del_element};
 use php_zend_helpers::decl4::{sapi_flush, sapi_getenv};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, add_index_double, convert_to_array, zend_call_function, zend_get_executed_scope, zend_ini_get_value, zend_ini_parse_quantity, zend_ini_sort_entries, zend_ini_str, zend_ini_string, zend_ini_string_ex, zend_llist_add_element, zend_llist_destroy, zend_llist_init, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_strip, zend_strndup, zend_try_assign_typed_ref_long};
 use crate::ext_standard_file::zif_fclose;
@@ -636,8 +637,6 @@ extern "C" {
         __loadavg: *mut ::core::ffi::c_double,
         __nelem: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t);
-    fn __msan_unpoison_string(a: *const ::core::ffi::c_char);
     static std_object_handlers: zend_object_handlers;
     fn zend_print_zval_r(expr: *mut zval, indent: ::core::ffi::c_int);
     fn zend_print_zval_r_to_str(expr: *mut zval, indent: ::core::ffi::c_int) -> *mut zend_string;
@@ -681,11 +680,6 @@ extern "C" {
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
     fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
-    fn zend_llist_del_element(
-        l: *mut zend_llist,
-        element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
-    );
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;

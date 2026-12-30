@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{zend_destroy_rsrc_list};
 use php_zend_helpers::core_api2::{OnUpdateBool, _call_user_function_impl, zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_register_ini_entries_ex, zend_string_init, zend_unmangle_property_name_ex};
 use crate::zend_constants::free_zend_constant;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, ap_php_snprintf, zend_binary_strcasecmp, zend_hash_add_empty_element, zend_hash_destroy, zend_hash_graceful_reverse_destroy, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
@@ -161,7 +162,6 @@ extern "C" {
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_is_executing() -> bool;
-    fn zend_destroy_rsrc_list(ht: *mut HashTable);
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_type_error: *mut zend_class_entry;
     static mut zend_ce_value_error: *mut zend_class_entry;

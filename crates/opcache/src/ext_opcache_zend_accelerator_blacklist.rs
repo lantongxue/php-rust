@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{php_glob};
 use php_zend_helpers::core_api2::{expand_filepath, expand_filepath_ex, tsrm_realpath, zend_strndup};
 use php_c2rust_pcre::ext_pcre::pcre_globals;
 use php_zend_helpers::sys::{fclose, fgets, fopen};
@@ -38,12 +39,6 @@ extern "C" {
         _: uint32_t,
         _: *mut pcre2_match_data_8,
         _: *mut pcre2_match_context_8,
-    ) -> ::core::ffi::c_int;
-    fn php_glob(
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
-        _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
     fn php_globfree(_: *mut php_glob_t);
 }

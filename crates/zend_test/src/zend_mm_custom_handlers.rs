@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl7::{zend_mm_get_custom_handlers_ex, zend_mm_set_custom_handlers_ex};
 use php_zend_helpers::core_api3::{_zend_mm_alloc, _zend_mm_free, _zend_mm_realloc, zend_mm_gc, zend_mm_get_heap, zend_mm_is_custom_heap, zend_mm_set_heap, zend_mm_shutdown, zend_mm_startup};
 use php_zend_helpers::core_api2::{OnUpdateBool, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex};
 use crate::test::zend_test_globals;
@@ -14,24 +15,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
-extern "C" {
-    fn zend_mm_set_custom_handlers_ex(
-        heap: *mut zend_mm_heap,
-        _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
-        _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-        _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-        _gc: php_zend_layout::OptRustFn0<size_t>,
-        _shutdown: php_zend_layout::OptRustFn2<bool, bool, ()>,
-    );
-    fn zend_mm_get_custom_handlers_ex(
-        heap: *mut zend_mm_heap,
-        _malloc: *mut php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
-        _free: *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-        _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-        _gc: *mut php_zend_layout::OptRustFn0<size_t>,
-        _shutdown: *mut php_zend_layout::OptRustFn2<bool, bool, ()>,
-    );
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

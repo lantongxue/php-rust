@@ -21,6 +21,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_helpers::decl7::{__jit_debug_register_code};
 use ::core::ffi::{c_char, c_int, c_void};
 use php_zend_helpers::sys::{open, snprintf};
 use php_zend_helpers::sys::{readlink};
@@ -599,7 +600,6 @@ pub struct ir_gdbjit_descriptor {
  * defined in Zend/zend_gdb.c (src/zend_gdb.rs). */
 extern "C" {
     static mut __jit_debug_descriptor: ir_gdbjit_descriptor;
-    fn __jit_debug_register_code();
 }
 
 extern "C" {

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{zend_llist_del_element};
 use php_zend_helpers::decl4::{sapi_activate, sapi_get_request_time};
 use php_zend_helpers::core_api2::{php_output_end_all, php_output_set_status, zend_get_executed_filename_ex, zend_lookup_class_ex};
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
@@ -110,11 +111,6 @@ extern "C" {
     fn zend_map_ptr_extend(last: size_t);
     static mut zend_map_ptr_static_last: size_t;
     static mut zend_map_ptr_static_size: size_t;
-    fn zend_llist_del_element(
-        l: *mut zend_llist,
-        element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
-    );
     fn zend_interned_strings_set_request_storage_handlers(
         handler: zend_new_interned_string_func_t,
         init_handler: zend_string_init_interned_func_t,

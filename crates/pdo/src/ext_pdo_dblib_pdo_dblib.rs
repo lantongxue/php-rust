@@ -13,7 +13,6 @@ extern "C" {
     fn php_pdo_register_driver(driver: *const pdo_driver_t) -> zend_result;
     fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_dblib_driver: pdo_driver_t;
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut pdo_dbh_ce: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
     fn zend_declare_typed_class_constant(
@@ -400,6 +399,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_helpers::decl7::{pdo_dbh_new};
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_zend_helpers::zval_gc_flags;
 use php_zend_helpers::core_api::{php_info_print_table_row};

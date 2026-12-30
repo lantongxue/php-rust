@@ -29,6 +29,7 @@
 // orig_format@24, orig_format_len@32, arg_types@40,
 // tz_set@48, zo@56, sizeof 112.
 
+use php_zend_helpers::decl7::{_is_numeric_string_ex};
 use php_zend_helpers::decl5::{get_timezone_info};
 use crate::ext_intl_intl_convert::intl_convert_utf16_offset_to_utf8;
 use crate::ext_intl_stage2_common::*;
@@ -96,15 +97,6 @@ extern "C" {
     fn ucal_getDefaultTimeZone(result: *mut u16, capacity: i32, status: *mut UErrorCode) -> i32;
     #[link_name = "ucal_setDefaultTimeZone_74"]
     fn ucal_setDefaultTimeZone(zone_id: *const u16, status: *mut UErrorCode);
-    fn _is_numeric_string_ex(
-        str_: *const ::core::ffi::c_char,
-        length: usize,
-        lval: *mut i64,
-        dval: *mut f64,
-        allow_errors: bool,
-        oflow_info: *mut i32,
-        trailing_data: *mut bool,
-    ) -> u8;
     fn instanceof_function_slow(
         instance_ce: *mut zend_class_entry,
         ce: *mut zend_class_entry,

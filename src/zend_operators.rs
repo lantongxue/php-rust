@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{__ctype_get_mb_cur_max};
 use php_zend_helpers::core_api2::{zend_objects_new, zend_strtod, zend_symtable_to_proptable};
 use crate::zend_object_handlers::zend_std_build_object_properties_array;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_array_dup, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_compare, zend_hash_index_add_new, zend_std_get_properties, zend_strpprintf, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_zval_type_name, zend_zval_value_name};
@@ -67,7 +68,6 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 pub type __m128i_u = __m128i;
 
 extern "C" {
-    fn __ctype_get_mb_cur_max() -> size_t;
     static std_object_handlers: zend_object_handlers;
     static mut zend_ce_closure: *mut zend_class_entry;
     fn zend_get_properties_for(

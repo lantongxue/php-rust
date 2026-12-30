@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl7::{_fecalloc};
 use php_zend_helpers::core_api3::{_femalloc, _safe_ferealloc, zend_handle_delayed_oom};
 use php_c2rust_uriparser::ext_uri_uriparser_uri_common::uriHasHostA;
 use php_zend_helpers::core_api::{_safe_erealloc, zend_long_to_str, zend_throw_exception};
@@ -102,7 +103,6 @@ extern "C" {
     fn uriMakeOwnerMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int;
     fn uriFreeUriMembersMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager)
         -> ::core::ffi::c_int;
-    fn _fecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut executor_globals: zend_executor_globals;

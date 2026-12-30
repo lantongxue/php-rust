@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{_fecalloc};
 use php_zend_helpers::decl4::{sapi_handle_post};
 use php_zend_helpers::core_api3::{php_url_decode};
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_seek};
@@ -28,7 +29,6 @@ extern "C" {
         error_mode: ::core::ffi::c_uint,
         num_errors: *mut ::core::ffi::c_uint,
     ) -> *mut zend_string;
-    fn _fecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;

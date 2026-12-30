@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{event_pending};
 use php_zend_helpers::decl6::{bufferevent_get_input, bufferevent_get_output, bufferevent_getfd, bufferevent_openssl_get_allow_dirty_shutdown, bufferevent_openssl_set_allow_dirty_shutdown, bufferevent_priority_set, evbuffer_get_contiguous_space, evbuffer_get_length};
 use php_zend_helpers::core_api2::{convert_to_boolean};
 use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_private_key;
@@ -12,11 +13,6 @@ pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
-    fn event_pending(
-        ev: *const event,
-        events: ::core::ffi::c_short,
-        tv: *mut timeval,
-    ) -> ::core::ffi::c_int;
     fn evconnlistener_get_fd(lev: *mut evconnlistener) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

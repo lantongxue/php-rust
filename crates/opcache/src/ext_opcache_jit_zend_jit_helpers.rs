@@ -58,6 +58,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_helpers::decl7::{_is_numeric_string_ex};
 use ::core::ffi::{c_char, c_int, c_void};
 use php_zend_helpers::alloc::{_efree, _efree_32, _emalloc, _erealloc};
 use php_zend_helpers::sys::{free};
@@ -231,15 +232,6 @@ extern "C" {
     fn zend_dval_to_lval_slow(d: f64) -> zend_long;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _is_numeric_string_ex(
-        str_: *const c_char,
-        length: usize,
-        lval: *mut zend_long,
-        dval: *mut f64,
-        allow_errors: bool,
-        oflow_info: *mut c_int,
-        trailing_data: *mut bool,
-    ) -> u8;
     fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_false_to_array_deprecated();

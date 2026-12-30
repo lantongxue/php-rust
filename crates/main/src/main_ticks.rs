@@ -7,16 +7,12 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_helpers::decl7::{zend_llist_del_element};
 use php_zend_helpers::core_api3::{zend_llist_apply_with_argument};
 use php_zend_helpers::core_api2::{zend_llist_add_element, zend_llist_clean, zend_llist_destroy, zend_llist_init};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_llist_del_element(
-        l: *mut zend_llist,
-        element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
-    );
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

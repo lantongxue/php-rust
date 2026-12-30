@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{__h_errno_location};
 use php_c2rust_main::main_network::php_network_gethostbyname;
 use php_zend_helpers::core_api::{php_error_docref, zend_value_error};
 use php_zend_helpers::sys::{freeaddrinfo, getaddrinfo, inet_pton};
@@ -8,7 +9,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn __h_errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -70,6 +70,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_helpers::decl7::{_Unwind_Backtrace, _Unwind_GetCFA, zend_cpu_supports, zend_fetch_static_property, zend_frameless_observed_call, zend_handle_undef_args};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
 use php_zend_helpers::alloc::{_efree, _efree_32, _emalloc, _emalloc_32, _erealloc};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_undefined_long_key_ex;
@@ -4833,7 +4834,6 @@ pub const EG_UNINITIALIZED_ZVAL_OFFSET: usize = 0;
 extern "C" {
     fn execute_ex(execute_data: *mut c_void);
     static mut zend_touch_vm_stack_data: php_zend_layout::OptRustFn1<*mut c_void, ()>;
-    fn zend_cpu_supports(feature: c_int) -> c_int;
 }
 
 // zend_jit_helpers.c bodies land with the helpers
@@ -4875,13 +4875,7 @@ pub struct zend_jit_unwind_arg {
     pub cfa: [usize; 3],
 }
 
-extern "C" {
-    fn _Unwind_Backtrace(
-        trace: php_zend_layout::OptRustFn2<*mut c_void, *mut c_void, c_int>,
-        arg: *mut c_void,
-    ) -> c_int;
-    fn _Unwind_GetCFA(ctx: *mut c_void) -> usize;
-}
+
 
 pub unsafe fn zend_jit_unwind_cb(ctx: *mut c_void, a: *mut c_void) -> c_int {
     let arg = a as *mut zend_jit_unwind_arg;
@@ -16920,8 +16914,7 @@ pub const ZEND_ARG_INFO_SIZE: usize = 32;
 
 extern "C" {
     // zend_handle_undef_args(zend_execute_data *call)
-    // -> zend_result; address taken only.
-    fn zend_handle_undef_args(call: *mut c_void) -> c_int;
+    // -> zend_result;
 }
 
 // zend_check_arg_send_type (zend_compile.h:1145-1156,
@@ -30959,11 +30952,7 @@ use crate::ext_opcache_jit_zend_jit_vm_helpers::vmh_ht_is_packed as ht_is_packed
 
 extern "C" {
     // zend_fetch_static_property (zend_execute.h:513,
-    // ZEND_FASTCALL); only its address is taken.
-    fn zend_fetch_static_property(
-        ex: *mut c_void,
-        fetch_type: c_int,
-    ) -> *mut zval;
+    // ZEND_FASTCALL);
 }
 
 // zend_jit_helpers.c bodies land with the helpers
@@ -34032,8 +34021,7 @@ extern "C" {
     // Zend/zend_frameless_function.h:117-118.
     static mut zend_flf_handlers: *mut *mut c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
-    // Zend/zend_execute.h:517; address only.
-    fn zend_frameless_observed_call(execute_data: *mut c_void);
+    // Zend/zend_execute.h:517;
 }
 
 // trace->op1_type / trace->op2_type raw reads at

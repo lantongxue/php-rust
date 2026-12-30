@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{_smart_string_alloc, _smart_string_alloc_persistent};
 use php_zend_helpers::decl4::{sapi_header_op};
 use php_zend_helpers::core_api3::{zend_objects_store_mark_destructed, zend_rebuild_symbol_table, zend_set_memory_limit};
 use php_zend_helpers::core_api2::{add_index_null, add_index_stringl, zend_ini_string_ex, zend_read_property};
@@ -73,8 +74,6 @@ extern "C" {
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_ce_throwable: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
-    fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-    fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

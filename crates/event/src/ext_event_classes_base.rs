@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{event_base_dispatch, event_base_free, event_base_get_features, event_base_get_method, event_base_gettimeofday_cached, event_base_got_break, event_base_got_exit, event_base_loop, event_base_loopcontinue, event_base_loopexit, event_base_new, event_base_new_with_config, event_base_priority_init, event_base_set, event_base_update_cache_time, event_pending, event_reinit};
 use crate::ext_event_php_event::php_event_ce;
 use php_zend_helpers::core_api::{php_error_docref, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{strlen};
@@ -9,34 +10,7 @@ pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
 pub type event_config = php_zend_layout::EventConfig;
 extern "C" {
-    fn event_base_new() -> *mut event_base;
-    fn event_reinit(base: *mut event_base) -> ::core::ffi::c_int;
-    fn event_base_dispatch(_: *mut event_base) -> ::core::ffi::c_int;
-    fn event_base_get_method(_: *const event_base) -> *const ::core::ffi::c_char;
-    fn event_base_get_features(base: *const event_base) -> ::core::ffi::c_int;
-    fn event_base_new_with_config(_: *const event_config) -> *mut event_base;
-    fn event_base_free(_: *mut event_base);
-    fn event_base_set(_: *mut event_base, _: *mut event) -> ::core::ffi::c_int;
-    fn event_base_loop(_: *mut event_base, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn event_base_loopexit(_: *mut event_base, _: *const timeval) -> ::core::ffi::c_int;
     fn event_base_loopbreak(_: *mut event_base) -> ::core::ffi::c_int;
-    fn event_base_loopcontinue(_: *mut event_base) -> ::core::ffi::c_int;
-    fn event_base_got_exit(_: *mut event_base) -> ::core::ffi::c_int;
-    fn event_base_got_break(_: *mut event_base) -> ::core::ffi::c_int;
-    fn event_pending(
-        ev: *const event,
-        events: ::core::ffi::c_short,
-        tv: *mut timeval,
-    ) -> ::core::ffi::c_int;
-    fn event_base_priority_init(
-        _: *mut event_base,
-        _: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn event_base_gettimeofday_cached(
-        base: *mut event_base,
-        tv: *mut timeval,
-    ) -> ::core::ffi::c_int;
-    fn event_base_update_cache_time(base: *mut event_base) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

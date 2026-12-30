@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl7::{_exit, zend_assign_to_typed_ref};
 use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_lookup_class, zend_objects_new, zend_std_get_static_property, zend_str_tolower_copy, zend_string_concat2, zend_string_concat3, zend_string_tolower_ex, zend_unmangle_property_name_ex};
 use crate::zend_alloc_shim_generated::zend_flf_capacity;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_argument_count_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_del, zend_hash_extend, zend_hash_find, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_next_index_insert_new, zend_hash_str_del, zend_hash_str_update, zend_hash_update, zend_is_true, zend_long_to_str, zend_spprintf, zend_throw_error, zval_get_string_func, zval_update_constant_ex};
@@ -140,7 +141,6 @@ extern "C" {
     static mut zend_flf_functions: *mut *mut zend_function;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
-    fn _exit(__status: ::core::ffi::c_int) -> !;
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
@@ -156,12 +156,6 @@ extern "C" {
         strict: bool,
     ) -> bool;
     fn zend_readonly_property_modification_error(info: *const zend_property_info);
-    fn zend_assign_to_typed_ref(
-        variable_ptr: *mut zval,
-        value: *mut zval,
-        value_type: uint8_t,
-        strict: bool,
-    ) -> *mut zval;
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
     fn zend_fetch_function(name: *mut zend_string) -> *mut zend_function;
     fn zend_verify_class_constant_type(

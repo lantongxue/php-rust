@@ -44,12 +44,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_stack_apply_with_argument(
-        stack: *mut zend_stack,
-        type_0: zend_stack_apply_direction,
-        apply_function: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
-        arg: *mut ::core::ffi::c_void,
-    );
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
 }
@@ -372,6 +366,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_helpers::decl7::{zend_stack_apply_with_argument};
 use php_zend_helpers::decl4::{sapi_flush};
 use php_zend_helpers::core_api3::{php_header, php_url_scanner_add_var, php_url_scanner_reset_vars, zend_fcall_info_init, zend_get_compiled_filename, zend_get_compiled_lineno, zend_is_compiling, zend_is_executing, zend_stack_base, zend_stack_count, zend_stack_del_top, zend_stack_destroy, zend_stack_init, zend_stack_push, zend_stack_top};
 use php_zend_helpers::core_api2::{zend_call_function, zend_get_executed_filename_ex, zend_get_executed_lineno};

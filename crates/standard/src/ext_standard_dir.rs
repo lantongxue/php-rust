@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl7::{php_glob};
 use php_zend_helpers::core_api3::{php_le_stream_context, zend_declare_typed_property, zend_list_close, zend_list_delete};
 use php_zend_helpers::core_api2::{_php_stream_seek, get_active_function_name, php_file_le_stream, zend_fetch_resource_ex, zend_objects_not_comparable, zend_register_internal_class_with_flags};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -74,12 +75,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
-    fn php_glob(
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-        _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
-        _: *mut php_glob_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

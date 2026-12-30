@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl7::{crypto_pwhash_str_alg};
 use php_c2rust_standard::ext_standard_password::php_password_algo_register;
 use php_zend_helpers::core_api::{zend_hash_str_find, zend_register_long_constant, zend_register_string_constant, zend_value_error};
 use php_zend_helpers::sys::{sscanf};
@@ -9,16 +10,7 @@ use php_zend_helpers::sys::{memcmp, strlen};
 use php_c2rust_standard::ext_standard_password::php_password_algo_find;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn crypto_pwhash_str_alg(
-        out: *mut ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        passwdlen: ::core::ffi::c_ulonglong,
-        opslimit: ::core::ffi::c_ulonglong,
-        memlimit: size_t,
-        alg: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

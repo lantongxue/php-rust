@@ -1,3 +1,4 @@
+use php_zend_helpers::decl7::{__xmlGenericError, __xmlGenericErrorContext};
 use php_zend_helpers::core_api2::{zend_release_fcall_info_cache};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, zend_argument_value_error, zend_hash_real_finit_packed, zend_is_true, zend_object_std_dtor, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
@@ -78,8 +79,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn zend_is_executing() -> bool;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
-    fn __xmlGenericError() -> *mut xmlGenericErrorFunc;
-    fn __xmlGenericErrorContext() -> *mut *mut ::core::ffi::c_void;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
     fn xmlXPathNewContext(doc: xmlDocPtr) -> xmlXPathContextPtr;
     fn xmlXPathFreeContext(ctxt: xmlXPathContextPtr);

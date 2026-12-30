@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl7::{zend_ptr_stack_clean};
 use php_zend_helpers::core_api2::{zend_llist_add_element, zend_strtod};
 use crate::zend_ast::zend_ast_process;
 use php_zend_helpers::core_api::{_safe_erealloc, zend_error, zend_error_noreturn, zend_hash_add_empty_element, zend_throw_exception, zend_throw_exception_ex, zval_ptr_dtor};
@@ -143,11 +144,6 @@ extern "C" {
     ) -> size_t;
     fn zend_multibyte_get_internal_encoding() -> *const zend_encoding;
     fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
-    fn zend_ptr_stack_clean(
-        stack: *mut zend_ptr_stack,
-        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-        free_elements: bool,
-    );
     fn zend_exception_restore();
     fn zend_clear_exception();
 }

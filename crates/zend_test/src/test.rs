@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl7::{zend_mm_set_custom_handlers};
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use php_zend_helpers::decl4::{sapi_handle_post, sapi_read_post_data};
 use php_zend_helpers::core_api3::{_zend_mem_block_size, _zend_mm_alloc, _zend_mm_free, _zend_mm_realloc, destroy_op_array, object_init_with_constructor, php_uri_get_parser, php_uri_parse_to_struct, zend_add_attribute, zend_add_system_entropy, zend_alloc_ce_cache, zend_ast_destroy, zend_ast_export, zend_call_method, zend_call_method_if_exists, zend_call_stack_get, zend_compile_string_to_ast, zend_declare_class_constant_ex, zend_declare_typed_class_constant, zend_declare_typed_property, zend_enum_add_case_cstr, zend_enum_get_case_cstr, zend_execute, zend_get_called_scope, zend_is_auto_global_str, zend_mark_internal_attribute, zend_mm_gc, zend_mm_get_heap, zend_mm_set_heap, zend_mm_shutdown, zend_mm_startup, zend_new_array_singleton, zend_new_pair, zend_optimizer_register_pass, zend_parse_arg_class, zend_parse_arg_number_or_str_slow, zend_register_functions, zend_register_internal_enum, zend_register_list_destructors_ex, zend_set_local_var, zend_std_get_method, zend_std_get_static_method, zend_type_to_string, zend_vspprintf, zend_weakrefs_hash_add, zend_weakrefs_hash_clean, zend_weakrefs_hash_del};
@@ -65,12 +66,6 @@ extern "C" {
         position: zend_compile_position,
     ) -> *mut zend_op_array;
     fn is_zend_ptr(ptr: *const ::core::ffi::c_void) -> bool;
-    fn zend_mm_set_custom_handlers(
-        heap: *mut zend_mm_heap,
-        _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
-        _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-        _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
