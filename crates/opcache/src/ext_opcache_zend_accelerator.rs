@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_signal::zend_signal_globals;
 use php_zend_core::zend_virtual_cwd::realpath_cache_clean;
 use php_zend_core::zend_signal::zend_signal_handler_unblock;
 use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
@@ -126,7 +127,6 @@ extern "C" {
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     fn gc_enable(enable: bool) -> bool;
-    static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
         filename: *const ::core::ffi::c_char,

@@ -1,3 +1,4 @@
+use php_zend_core::zend_signal::zend_signal_globals;
 use php_zend_core::zend_virtual_cwd::virtual_cwd_deactivate;
 use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
 use php_zend_core::zend_stack::zend_stack_del_top;
@@ -142,7 +143,6 @@ extern "C" {
     fn gc_enable(enable: bool) -> bool;
     fn gc_enabled() -> bool;
     static zend_empty_array: HashTable;
-    static mut zend_signal_globals: zend_signal_globals_t;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;

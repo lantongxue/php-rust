@@ -349,7 +349,6 @@ pub unsafe fn zend_sigaction(
         );
     }
 }
-#[no_mangle]
 pub unsafe fn zend_signal(
     mut signo: ::core::ffi::c_int,
     mut handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,

@@ -1152,7 +1152,6 @@ unsafe fn tsrm_realpath_r(
         }
     }
 }
-#[no_mangle]
 pub unsafe fn virtual_file_ex(
     mut state: *mut cwd_state,
     mut path: *const ::core::ffi::c_char,
@@ -1397,7 +1396,6 @@ pub unsafe fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> zend_result
         SUCCESS as ::core::ffi::c_int
     }) as zend_result;
 }
-#[no_mangle]
 pub unsafe fn virtual_chdir_file(
     mut path: *const ::core::ffi::c_char,
     mut p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,

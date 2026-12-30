@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
 use php_zend_helpers::decl5::{get_binary_op};
 use php_zend_helpers::core_api2::{zend_std_get_property_ptr_ptr, zend_std_read_property, zend_std_write_property};
@@ -62,7 +63,6 @@ extern "C" {
         ce: *mut *mut zend_class_entry,
         ce_is_instanceof: *mut bool,
     ) -> uint32_t;
-    static mut zend_ce_generator: *mut zend_class_entry;
     static mut zend_ce_closure: *mut zend_class_entry;
     static mut executor_globals: zend_executor_globals;
 }

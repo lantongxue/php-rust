@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_signal::zend_signal_globals;
 use php_zend_core::zend_signal::zend_signal_handler_unblock;
 use php_zend_helpers::decl4::{apc_sma_free, apc_sma_malloc, apc_time};
 use php_zend_helpers::core_api2::{add_index_long, zend_call_function};
@@ -59,7 +60,6 @@ extern "C" {
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
     static mut basic_globals: php_basic_globals;
-    static mut zend_signal_globals: zend_signal_globals_t;
     static mut executor_globals: zend_executor_globals;
     fn scandir(
         __dir: *const ::core::ffi::c_char,

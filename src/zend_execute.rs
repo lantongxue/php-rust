@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_generators::zend_generator_close;
 use php_zend_core::zend_generators::zend_generator_update_current;
 use php_zend_core::zend_generators::zend_generator_update_root;
@@ -273,7 +274,6 @@ extern "C" {
         lc_parent_name: *mut zend_string,
         key: *const zend_string,
     ) -> *mut zend_class_entry;
-    static mut zend_ce_generator: *mut zend_class_entry;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int;
     fn rc_dtor_func(p: *mut zend_refcounted);

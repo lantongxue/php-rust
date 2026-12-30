@@ -10,6 +10,7 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_generators::zend_generator_update_current;
 use php_zend_core::zend_generators::zend_generator_update_root;
 use php_zend_core::zend_extensions::zend_get_extension;
@@ -182,7 +183,6 @@ extern "C" {
     fn zend_get_closure_invoke_method(obj: *mut zend_object) -> *mut zend_function;
     fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
     fn zend_get_closure_this_ptr(obj: *mut zval) -> *mut zval;
-    static mut zend_ce_generator: *mut zend_class_entry;
     fn zend_fetch_debug_backtrace(
         return_value: *mut zval,
         skip_last: ::core::ffi::c_int,

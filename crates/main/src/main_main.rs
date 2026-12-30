@@ -1,3 +1,4 @@
+use php_zend_core::zend_virtual_cwd::cwd_globals;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_core::zend_virtual_cwd::virtual_chdir_file;
 use php_zend_core::zend_virtual_cwd::virtual_cwd_activate;
@@ -212,7 +213,6 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut cwd_globals: virtual_cwd_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn asctime_r(__tp: *const tm, __buf: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;

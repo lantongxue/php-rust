@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_virtual_cwd::virtual_chdir_file;
 use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
 use php_zend_core::zend_generators::zend_generator_update_current;
@@ -174,7 +175,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
     fn zend_vm_call_opcode_handler(ex: *mut zend_execute_data) -> ::core::ffi::c_int;
-    static mut zend_ce_generator: *mut zend_class_entry;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_extensions: zend_llist;
