@@ -61,7 +61,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
@@ -187,6 +186,7 @@ pub struct _realpath_cache_bucket {
 pub const O_CREAT: ::core::ffi::c_int = 0o100 as ::core::ffi::c_int;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_mempcpy;
+use crate::zend_alloc::_efree;
 use php_zend_helpers::sys::{__errno_location, chown, getcwd, readlink, rename, time};
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
