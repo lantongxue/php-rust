@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_strtod::zend_gcvt;
 use php_zend_helpers::core_api2::{OnUpdateLong, php_output_write, zend_read_property_ex, zend_register_ini_entries_ex, zend_unmangle_property_name_ex};
 use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_array_count, zend_error, zend_hash_add, zend_hash_add_empty_element, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add_new, zend_hash_index_find, zend_hash_str_find, zend_is_true, zend_spprintf, zend_std_get_properties, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -73,13 +74,6 @@ extern "C" {
     fn zend_memory_reset_peak_usage();
     static mut zend_known_strings: *mut *mut zend_string;
     fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zend_gcvt(
-        value: ::core::ffi::c_double,
-        ndigit: ::core::ffi::c_int,
-        dec_point: ::core::ffi::c_char,
-        exponent: ::core::ffi::c_char,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
     fn zend_is_valid_class_name(name: *mut zend_string) -> bool;
     fn zend_call_stack_size_error();

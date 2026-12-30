@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_generator_close;
+use php_zend_core::zend_generators::zend_generator_update_current;
+use php_zend_core::zend_generators::zend_generator_update_root;
+use php_zend_core::zend_generators::zend_generator_yield_from;
 use php_zend_core::zend_observer::zend_observer_fcall_begin;
 use php_zend_core::zend_observer::zend_observer_fcall_begin_prechecked;
 use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
@@ -75,8 +79,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
-    fn zend_generator_yield_from(generator: *mut zend_generator, from: *mut zend_generator);
-    fn zend_generator_close(generator: *mut zend_generator, finished_execution: bool);
     fn zend_detach_symbol_table(execute_data: *mut zend_execute_data);
     fn zend_closure_from_frame(closure_zv: *mut zval, frame: *mut zend_execute_data);
     fn zend_attach_symbol_table(execute_data: *mut zend_execute_data);
@@ -272,8 +274,6 @@ extern "C" {
         key: *const zend_string,
     ) -> *mut zend_class_entry;
     static mut zend_ce_generator: *mut zend_class_entry;
-    fn zend_generator_update_current(generator: *mut zend_generator) -> *mut zend_generator;
-    fn zend_generator_update_root(generator: *mut zend_generator) -> *mut zend_generator;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int;
     fn rc_dtor_func(p: *mut zend_refcounted);
@@ -18442,7 +18442,7 @@ unsafe fn zend_dispatch_try_catch_finally_helper_SPEC(
         let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
         executor_globals.current_execute_data =
             (*execute_data).prev_execute_data as *mut _zend_execute_data;
-        zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
+        zend_generator_close(generator as *mut _, crate::zend_type_core::c_bool_is_true(1));
         return ZEND_VM_ENTER_BIT as *const zend_op;
     } else {
         if crate::zend_type_core::ptr_is_present((*execute_data).return_value.is_null()) {
@@ -18539,7 +18539,7 @@ unsafe fn ZEND_USER_OPCODE_SPEC_HANDLER(
                 let mut generator: *mut zend_generator = zend_get_running_generator(&mut *(execute_data));
                 executor_globals.current_execute_data =
                     (*execute_data).prev_execute_data as *mut _zend_execute_data;
-                zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
+                zend_generator_close(generator as *mut _, crate::zend_type_core::c_bool_is_true(1));
                 return ZEND_VM_ENTER_BIT as *const zend_op;
             } else {
                 return zend_leave_helper_SPEC(execute_data, opline);
@@ -22482,7 +22482,7 @@ unsafe fn ZEND_GENERATOR_RETURN_SPEC_CONST_HANDLER(
     }
     executor_globals.current_execute_data =
         (*execute_data).prev_execute_data as *mut _zend_execute_data;
-    zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
+    zend_generator_close(generator as *mut _, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
 unsafe fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
@@ -22641,7 +22641,7 @@ unsafe fn ZEND_GENERATOR_RETURN_SPEC_OBSERVER_HANDLER(
     );
     executor_globals.current_execute_data =
         (*execute_data).prev_execute_data as *mut _zend_execute_data;
-    zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
+    zend_generator_close(generator as *mut _, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
 unsafe fn ZEND_THROW_SPEC_CONST_HANDLER(
@@ -25332,7 +25332,7 @@ unsafe fn ZEND_YIELD_FROM_SPEC_CONST_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     } else {
-                        zend_generator_yield_from(generator, new_gen);
+                        zend_generator_yield_from(generator as *mut _, new_gen as *mut _);
                     }
                 } else {
                     if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
@@ -48654,7 +48654,7 @@ unsafe fn ZEND_YIELD_FROM_SPEC_TMPVAR_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     } else {
-                        zend_generator_yield_from(generator, new_gen);
+                        zend_generator_yield_from(generator as *mut _, new_gen as *mut _);
                     }
                 } else {
                     if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
@@ -60380,7 +60380,7 @@ unsafe fn ZEND_GENERATOR_RETURN_SPEC_TMP_HANDLER(
     }
     executor_globals.current_execute_data =
         (*execute_data).prev_execute_data as *mut _zend_execute_data;
-    zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
+    zend_generator_close(generator as *mut _, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
 unsafe fn ZEND_SEND_USER_SPEC_TMP_HANDLER(
@@ -68377,7 +68377,7 @@ unsafe fn ZEND_GENERATOR_RETURN_SPEC_VAR_HANDLER(
     }
     executor_globals.current_execute_data =
         (*execute_data).prev_execute_data as *mut _zend_execute_data;
-    zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
+    zend_generator_close(generator as *mut _, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
 unsafe fn ZEND_SEND_USER_SPEC_VAR_HANDLER(
@@ -121969,7 +121969,7 @@ unsafe fn ZEND_GENERATOR_RETURN_SPEC_CV_HANDLER(
     }
     executor_globals.current_execute_data =
         (*execute_data).prev_execute_data as *mut _zend_execute_data;
-    zend_generator_close(generator, crate::zend_type_core::c_bool_is_true(1));
+    zend_generator_close(generator as *mut _, crate::zend_type_core::c_bool_is_true(1));
     return ZEND_VM_ENTER_BIT as *const zend_op;
 }
 unsafe fn ZEND_THROW_SPEC_CV_HANDLER(
@@ -124088,7 +124088,7 @@ unsafe fn ZEND_YIELD_FROM_SPEC_CV_HANDLER(
                         opline = (*execute_data).opline as *const zend_op;
                         return opline;
                     } else {
-                        zend_generator_yield_from(generator, new_gen);
+                        zend_generator_yield_from(generator as *mut _, new_gen as *mut _);
                     }
                 } else {
                     if crate::zend_type_core::result_type_is_used((*opline).result_type as ::core::ffi::c_int, IS_UNUSED) {
@@ -177194,12 +177194,12 @@ unsafe extern "C" fn zend_generator_get_current(
     }
     let mut root: *mut zend_generator = (*generator).node.ptr.root;
     if root.is_null() {
-        root = zend_generator_update_root(generator);
+        root = zend_generator_update_root(generator as *mut _) as *mut _;
     }
     if crate::zend_type_core::ptr_is_present((*root).execute_data.is_null()) {
         return root;
     }
-    return zend_generator_update_current(generator);
+    return zend_generator_update_current(generator as *mut _) as *mut _;
 }
 pub const ZEND_OBSERVER_NONE_OBSERVED: *mut ::core::ffi::c_void =
     3 as ::core::ffi::c_int as *mut ::core::ffi::c_void;

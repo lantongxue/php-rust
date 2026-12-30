@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_dump::zend_dump_op_array;
 use php_zend_helpers::decl5::{get_binary_op};
 use php_zend_helpers::core_api2::{zend_str_tolower};
 use crate::block_pass::zend_optimizer_get_persistent_constant;
@@ -79,12 +80,6 @@ extern "C" {
         op_array: *const zend_op_array,
     ) -> *mut *mut zend_call_info;
     static mut zend_func_info_rid: ::core::ffi::c_int;
-    fn zend_dump_op_array(
-        op_array: *const zend_op_array,
-        dump_flags: uint32_t,
-        msg: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_void,
-    );
     fn zend_init_func_return_info(
         op_array: *const zend_op_array,
         script: *const zend_script,

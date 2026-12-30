@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_generator_frame_gc;
 use php_zend_core::zend_observer::zend_observer_fiber_destroy_notify;
 use php_zend_core::zend_observer::zend_observer_fiber_init_notify;
 use php_zend_core::zend_observer::zend_observer_fiber_switch_notify;
@@ -27,10 +28,6 @@ extern "C" {
         call: *mut zend_execute_data,
         gc_buffer: *mut zend_get_gc_buffer,
         suspended_by_yield: bool,
-    ) -> *mut HashTable;
-    fn zend_generator_frame_gc(
-        gc_buffer: *mut zend_get_gc_buffer,
-        generator: *mut zend_generator,
     ) -> *mut HashTable;
     static std_object_handlers: zend_object_handlers;
     fn zend_get_page_size() -> size_t;

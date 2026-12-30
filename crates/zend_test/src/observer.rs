@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
 use php_zend_core::zend_extensions::zend_get_op_array_extension_handle;
 use php_zend_core::zend_observer::zend_observer_add_begin_handler;
 use php_zend_core::zend_observer::zend_observer_add_end_handler;
@@ -19,7 +20,7 @@ use php_zend_core::zend_observer::zend_observer_remove_begin_handler;
 use php_zend_core::zend_observer::zend_observer_remove_end_handler;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_id;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
-use php_zend_helpers::core_api3::{zend_generator_check_placeholder_frame, zend_set_user_opcode_handler};
+use php_zend_helpers::core_api3::{zend_set_user_opcode_handler};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, zend_ini_boolean_displayer_cb, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_var::php_var_export_ex;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_error, zend_hash_add_empty_element, zend_hash_clean, zend_hash_destroy, zend_throw_exception, zend_zval_type_name, zval_ptr_dtor};

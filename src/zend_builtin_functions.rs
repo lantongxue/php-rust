@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
 use php_zend_core::zend_stack::zend_stack_push;
 use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_binary_strcmp, zend_binary_strncasecmp, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_get_executed_scope, zend_get_properties_no_lazy_init, zend_lookup_class, zend_lookup_class_ex, zend_read_property_ex, zend_register_class_alias_ex, zend_register_constant, zend_register_internal_class_with_flags, zend_str_tolower_copy, zend_unmangle_property_name_ex};
@@ -126,9 +127,6 @@ extern "C" {
     ) -> *mut zend_attribute;
     fn zend_trace_to_string(trace: *const HashTable, include_main: bool) -> *mut zend_string;
     static mut zend_extensions: zend_llist;
-    fn zend_generator_check_placeholder_frame(
-        ptr: *mut zend_execute_data,
-    ) -> *mut zend_execute_data;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

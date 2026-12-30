@@ -1,3 +1,4 @@
+use php_zend_core::zend_virtual_cwd::virtual_cwd_deactivate;
 use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
 use php_zend_core::zend_stack::zend_stack_del_top;
 use php_zend_core::zend_stack::zend_stack_destroy;
@@ -174,7 +175,6 @@ extern "C" {
         precision: ::core::ffi::c_int,
         zero_fraction: bool,
     );
-    fn virtual_cwd_deactivate();
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;

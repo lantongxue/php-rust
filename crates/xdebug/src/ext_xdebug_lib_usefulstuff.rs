@@ -1,3 +1,4 @@
+use php_zend_core::zend_virtual_cwd::virtual_file_ex;
 use php_zend_helpers::decl2::{xdebug_str_add_fmt};
 use php_zend_helpers::core_api2::{zend_ini_string};
 use php_c2rust_random::ext_random_random::php_combined_lcg;
@@ -33,12 +34,6 @@ extern "C" {
         __stream: *mut FILE,
     ) -> *mut FILE;
     static mut core_globals: _php_core_globals;
-    fn virtual_file_ex(
-        state: *mut cwd_state,
-        path: *const ::core::ffi::c_char,
-        verify_path: verify_path_func,
-        use_realpath: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

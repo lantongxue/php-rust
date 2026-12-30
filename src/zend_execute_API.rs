@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_signal::zend_signal;
 use php_zend_core::zend_observer::zend_observer_fcall_begin;
 use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_core::zend_llist::zend_llist_apply;
@@ -104,10 +105,6 @@ extern "C" {
     static mut zend_flf_functions: *mut *mut zend_function;
     fn is_zend_mm() -> bool;
     fn zend_handle_delayed_oom();
-    fn zend_signal(
-        signo: ::core::ffi::c_int,
-        handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
-    );
     pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);

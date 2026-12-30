@@ -1,3 +1,4 @@
+use php_zend_core::zend_virtual_cwd::virtual_getcwd_ex;
 use php_zend_helpers::decl7::{php_glob};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use php_zend_helpers::alloc::{_efree};
@@ -25,7 +26,6 @@ extern "C" {
         cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
     static mut xdebug_globals: zend_xdebug_globals;
-    fn virtual_getcwd_ex(length: *mut size_t) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
