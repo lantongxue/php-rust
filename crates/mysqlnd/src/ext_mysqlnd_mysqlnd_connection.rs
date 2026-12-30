@@ -697,14 +697,7 @@ pub type st_mysqlnd_string = php_zend_layout::StMysqlndString;
 pub type MYSQLND_STRING = st_mysqlnd_string;
 pub type st_mysqlnd_const_string = php_zend_layout::StMysqlndConstString;
 pub type MYSQLND_CSTRING = st_mysqlnd_const_string;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_memory_pool {
-    pub arena: *mut zend_arena,
-    pub checkpoint: *mut ::core::ffi::c_void,
-    pub get_chunk:
-        php_zend_layout::OptRustFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
-}
+pub type st_mysqlnd_memory_pool = php_zend_layout::NominalMysqlndMemoryPool<zend_arena>;
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub type st_mysqlnd_row_buffer = php_zend_layout::StMysqlndRowBuffer;
 pub type MYSQLND_ROW_BUFFER = st_mysqlnd_row_buffer;
@@ -712,29 +705,12 @@ pub type st_mysqlnd_cmd_buffer = php_zend_layout::StMysqlndCmdBuffer;
 pub type MYSQLND_CMD_BUFFER = st_mysqlnd_cmd_buffer;
 pub type st_mysqlnd_field = php_zend_layout::StMysqlndField<zend_string, mysqlnd_field_types>;
 pub type MYSQLND_FIELD = st_mysqlnd_field;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_upsert_status {
-    pub warning_count: ::core::ffi::c_uint,
-    pub server_status: ::core::ffi::c_uint,
-    pub affected_rows: uint64_t,
-    pub last_insert_id: uint64_t,
-    pub m: *mut st_mysqlnd_upsert_status_methods,
-}
+pub type st_mysqlnd_upsert_status = php_zend_layout::NominalMysqlndUpsertStatus;
 pub type st_mysqlnd_upsert_status_methods = php_zend_layout::StMysqlndUpsertStatusMethods<func_mysqlnd_upsert_status__reset, func_mysqlnd_upsert_status__set_affected_rows_to_error>;
 pub type func_mysqlnd_upsert_status__set_affected_rows_to_error = php_zend_layout::FuncMysqlndUpsertStatusSetAffectedRowsToError<MYSQLND_UPSERT_STATUS>;
 pub type MYSQLND_UPSERT_STATUS = st_mysqlnd_upsert_status;
 pub type func_mysqlnd_upsert_status__reset = php_zend_layout::FuncMysqlndUpsertStatusReset<MYSQLND_UPSERT_STATUS>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_error_info {
-    pub error: [::core::ffi::c_char; 513],
-    pub sqlstate: [::core::ffi::c_char; 6],
-    pub error_no: ::core::ffi::c_uint,
-    pub error_list: zend_llist,
-    pub persistent: bool,
-    pub m: *mut st_mysqlnd_error_info_methods,
-}
+pub type st_mysqlnd_error_info = php_zend_layout::NominalMysqlndErrorInfo<zend_llist>;
 pub type st_mysqlnd_error_info_methods = php_zend_layout::StMysqlndErrorInfoMethods<func_mysqlnd_error_info__reset, func_mysqlnd_error_info__set_client_error>;
 pub type func_mysqlnd_error_info__set_client_error = php_zend_layout::FuncMysqlndErrorInfoSetClientError<MYSQLND_ERROR_INFO>;
 pub type MYSQLND_ERROR_INFO = st_mysqlnd_error_info;
@@ -849,12 +825,7 @@ pub type func_mysqlnd_pfc__read_compressed_packet_from_stream_and_fill_read_buff
 pub type MYSQLND_STATS = st_mysqlnd_stats;
 pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub type MYSQLND_VIO = st_mysqlnd_vio;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_vio {
-    pub data: *mut st_mysqlnd_vio_data,
-    pub persistent: bool,
-}
+pub type st_mysqlnd_vio = php_zend_layout::NominalMysqlndVio<st_mysqlnd_vio_data>;
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct st_mysqlnd_vio_data {
@@ -926,14 +897,7 @@ pub struct st_mysqlnd_res {
 pub type st_mysqlnd_res_methods = php_zend_layout::StMysqlndResMethods<mysqlnd_fetch_row_func, func_mysqlnd_res__use_result, func_mysqlnd_res__store_result, func_mysqlnd_res__fetch_into, func_mysqlnd_res__fetch_row_c, func_mysqlnd_res__num_rows, func_mysqlnd_res__num_fields, func_mysqlnd_res__skip_result, func_mysqlnd_res__seek_data, func_mysqlnd_res__seek_field, func_mysqlnd_res__field_tell, func_mysqlnd_res__fetch_field, func_mysqlnd_res__fetch_field_direct, func_mysqlnd_res__fetch_fields, func_mysqlnd_res__read_result_metadata, func_mysqlnd_res__fetch_lengths, func_mysqlnd_res__store_result_fetch_data, func_mysqlnd_res__free_result_buffers, func_mysqlnd_res__free_result, func_mysqlnd_res__free_result_contents, func_mysqlnd_res__result_meta_init>;
 pub type func_mysqlnd_res__result_meta_init = php_zend_layout::FuncMysqlndResResultMetaInit<MYSQLND_RES, MYSQLND_RES_METADATA>;
 pub type MYSQLND_RES_METADATA = st_mysqlnd_result_metadata;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_result_metadata {
-    pub fields: *mut MYSQLND_FIELD,
-    pub m: *mut st_mysqlnd_res_meta_methods,
-    pub current_field: ::core::ffi::c_uint,
-    pub field_count: ::core::ffi::c_uint,
-}
+pub type st_mysqlnd_result_metadata = php_zend_layout::NominalMysqlndResultMetadata<MYSQLND_FIELD, MYSQLND_RES, MYSQLND_CONN_DATA, MYSQLND_FIELD_OFFSET, enum_func_status>;
 pub type st_mysqlnd_res_meta_methods = php_zend_layout::StMysqlndResMetaMethods<func_mysqlnd_res_meta__fetch_field, func_mysqlnd_res_meta__fetch_field_direct, func_mysqlnd_res_meta__fetch_fields, func_mysqlnd_res_meta__field_tell, func_mysqlnd_res_meta__field_seek, func_mysqlnd_res_meta__read_metadata, func_mysqlnd_res_meta__clone_metadata, func_mysqlnd_res_meta__free_metadata>;
 pub type func_mysqlnd_res_meta__free_metadata = php_zend_layout::FuncMysqlndResMetaFreeMetadata<MYSQLND_RES_METADATA>;
 pub type func_mysqlnd_res_meta__clone_metadata = php_zend_layout::FuncMysqlndResMetaCloneMetadata<MYSQLND_RES, MYSQLND_RES_METADATA>;
@@ -1162,12 +1126,7 @@ pub type func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_OK =
 pub type func_mysqlnd_protocol_payload_decoder_factory__send_command_handle_response = php_zend_layout::FuncMysqlndProtocolPayloadDecoderFactorySendCommandHandleResponse<MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY, mysqlnd_packet_type, php_mysqlnd_server_command, MYSQLND_ERROR_INFO, MYSQLND_UPSERT_STATUS, MYSQLND_STRING, enum_func_status>;
 pub type func_mysqlnd_protocol_payload_decoder_factory__send_command = php_zend_layout::FuncMysqlndProtocolPayloadDecoderFactorySendCommand<MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY, php_mysqlnd_server_command, MYSQLND_CONNECTION_STATE, MYSQLND_ERROR_INFO, MYSQLND_UPSERT_STATUS, MYSQLND_STATS, func_mysqlnd_conn_data__send_close, enum_func_status>;
 pub type MYSQLND_CONNECTION_STATE = st_mysqlnd_connection_state;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_connection_state {
-    pub state: mysqlnd_connection_state,
-    pub m: *mut st_mysqlnd_connection_state_methods,
-}
+pub type st_mysqlnd_connection_state = php_zend_layout::NominalMysqlndConnectionState;
 pub type st_mysqlnd_connection_state_methods = php_zend_layout::StMysqlndConnectionStateMethods<func_mysqlnd_connection_state__get, func_mysqlnd_connection_state__set>;
 pub type func_mysqlnd_connection_state__set = php_zend_layout::FuncMysqlndConnectionStateSet<MYSQLND_CONNECTION_STATE, mysqlnd_connection_state>;
 pub type func_mysqlnd_connection_state__get = php_zend_layout::FuncMysqlndConnectionStateGet<MYSQLND_CONNECTION_STATE, mysqlnd_connection_state>;

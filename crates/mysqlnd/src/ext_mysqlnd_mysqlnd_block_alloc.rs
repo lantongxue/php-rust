@@ -4,14 +4,7 @@ extern "C" {
 pub type size_t = usize;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_memory_pool {
-    pub arena: *mut zend_arena,
-    pub checkpoint: *mut ::core::ffi::c_void,
-    pub get_chunk:
-        php_zend_layout::OptRustFn2<*mut MYSQLND_MEMORY_POOL, size_t, *mut ::core::ffi::c_void>,
-}
+pub type st_mysqlnd_memory_pool = php_zend_layout::NominalMysqlndMemoryPool<zend_arena>;
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 use php_zend_helpers::zend_arena_create;

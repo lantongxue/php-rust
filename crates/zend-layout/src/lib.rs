@@ -22659,3 +22659,63 @@ pub struct NominalMysqlndConnection<Data, Cstring, CloseType, Status> {
     pub persistent: bool,
     pub m: *mut NominalMysqlndConnMethods<Self, Cstring, CloseType, Status>,
 }
+
+/// Nominal st_mysqlnd_error_info (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndErrorInfo<Llist> {
+    pub error: [core::ffi::c_char; 513],
+    pub sqlstate: [core::ffi::c_char; 6],
+    pub error_no: core::ffi::c_uint,
+    pub error_list: Llist,
+    pub persistent: bool,
+    pub m: *mut StMysqlndErrorInfoMethods<FuncMysqlndErrorInfoReset<Self>, FuncMysqlndErrorInfoSetClientError<Self>>,
+}
+/// Nominal st_mysqlnd_upsert_status (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndUpsertStatus {
+    pub warning_count: core::ffi::c_uint,
+    pub server_status: core::ffi::c_uint,
+    pub affected_rows: u64,
+    pub last_insert_id: u64,
+    pub m: *mut StMysqlndUpsertStatusMethods<FuncMysqlndUpsertStatusReset<Self>, FuncMysqlndUpsertStatusSetAffectedRowsToError<Self>>,
+}
+/// Nominal st_mysqlnd_connection_state (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndConnectionState {
+    pub state: core::ffi::c_uint,
+    pub m: *mut StMysqlndConnectionStateMethods<FuncMysqlndConnectionStateGet<Self, core::ffi::c_uint>, FuncMysqlndConnectionStateSet<Self, core::ffi::c_uint>>,
+}
+/// Nominal st_mysqlnd_memory_pool (round 163): get_chunk takes Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndMemoryPool<Arena> {
+    pub arena: *mut Arena,
+    pub checkpoint: *mut core::ffi::c_void,
+    pub get_chunk: OptRustFn2<*mut Self, usize, *mut core::ffi::c_void>,
+}
+/// Nominal st_mysqlnd_vio (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndVio<Data> {
+    pub data: *mut Data,
+    pub persistent: bool,
+}
+/// Nominal st_mysqlnd_stmt (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndStmt<Data, Methods> {
+    pub data: *mut Data,
+    pub m: *mut Methods,
+}
+/// Nominal st_mysqlnd_result_metadata (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndResultMetadata<Field, Res, ConnData, FieldOffset, FuncStatus> {
+    pub fields: *mut Field,
+    pub m: *mut StMysqlndResMetaMethods<FuncMysqlndResMetaFetchField<Self, Field>, FuncMysqlndResMetaFetchFieldDirect<Self, FieldOffset, Field>, FuncMysqlndResMetaFetchFields<Self, Field>, FuncMysqlndResMetaFieldTell<Self, FieldOffset>, FuncMysqlndResMetaFieldSeek<Self, FieldOffset>, FuncMysqlndResMetaReadMetadata<Self, ConnData, Res, FuncStatus>, FuncMysqlndResMetaCloneMetadata<Res, Self>, FuncMysqlndResMetaFreeMetadata<Self>>,
+    pub current_field: core::ffi::c_uint,
+    pub field_count: core::ffi::c_uint,
+}
