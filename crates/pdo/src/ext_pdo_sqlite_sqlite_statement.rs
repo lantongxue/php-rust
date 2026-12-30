@@ -9,70 +9,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn sqlite3_changes(_: *mut sqlite3) -> ::core::ffi::c_int;
-    fn sqlite3_stmt_readonly(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn sqlite3_stmt_isexplain(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn sqlite3_stmt_explain(
-        pStmt: *mut sqlite3_stmt,
-        eMode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn sqlite3_stmt_busy(_: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn sqlite3_bind_blob(
-        _: *mut sqlite3_stmt,
-        _: ::core::ffi::c_int,
-        _: *const ::core::ffi::c_void,
-        n: ::core::ffi::c_int,
-        _: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-    ) -> ::core::ffi::c_int;
-    fn sqlite3_bind_int64(
-        _: *mut sqlite3_stmt,
-        _: ::core::ffi::c_int,
-        _: sqlite3_int64,
-    ) -> ::core::ffi::c_int;
-    fn sqlite3_bind_null(_: *mut sqlite3_stmt, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn sqlite3_bind_text(
-        _: *mut sqlite3_stmt,
-        _: ::core::ffi::c_int,
-        _: *const ::core::ffi::c_char,
-        _: ::core::ffi::c_int,
-        _: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-    ) -> ::core::ffi::c_int;
-    fn sqlite3_bind_parameter_index(
-        _: *mut sqlite3_stmt,
-        zName: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn sqlite3_column_count(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn sqlite3_column_name(
-        _: *mut sqlite3_stmt,
-        N: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn sqlite3_column_table_name(
-        _: *mut sqlite3_stmt,
-        _: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn sqlite3_column_decltype(
-        _: *mut sqlite3_stmt,
-        _: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_char;
-    fn sqlite3_step(_: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn sqlite3_data_count(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn sqlite3_column_blob(
-        _: *mut sqlite3_stmt,
-        iCol: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_void;
-    fn sqlite3_column_double(
-        _: *mut sqlite3_stmt,
-        iCol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_double;
-    fn sqlite3_column_int64(_: *mut sqlite3_stmt, iCol: ::core::ffi::c_int) -> sqlite3_int64;
-    fn sqlite3_column_text(
-        _: *mut sqlite3_stmt,
-        iCol: ::core::ffi::c_int,
-    ) -> *const ::core::ffi::c_uchar;
-    fn sqlite3_column_bytes(_: *mut sqlite3_stmt, iCol: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn sqlite3_column_type(_: *mut sqlite3_stmt, iCol: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn sqlite3_finalize(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
-    fn sqlite3_reset(pStmt: *mut sqlite3_stmt) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -559,6 +495,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_zend_helpers::decl3::{sqlite3_bind_blob, sqlite3_bind_int64, sqlite3_bind_null, sqlite3_bind_parameter_index, sqlite3_bind_text, sqlite3_changes, sqlite3_column_blob, sqlite3_column_bytes, sqlite3_column_count, sqlite3_column_decltype, sqlite3_column_double, sqlite3_column_int64, sqlite3_column_name, sqlite3_column_table_name, sqlite3_column_text, sqlite3_column_type, sqlite3_data_count, sqlite3_finalize, sqlite3_reset, sqlite3_step, sqlite3_stmt_busy, sqlite3_stmt_explain, sqlite3_stmt_isexplain, sqlite3_stmt_readonly};
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, convert_to_long, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_next_index_string, zend_throw_error, zend_type_error, zend_value_error, zend_zval_value_name, zval_ptr_dtor};

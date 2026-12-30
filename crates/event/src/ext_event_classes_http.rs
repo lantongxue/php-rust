@@ -1,3 +1,4 @@
+use php_zend_helpers::decl3::{SSL_new};
 use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use php_zend_helpers::core_api2::{zend_is_callable};
 use crate::ext_event_php_event::php_event_base_ce;
@@ -66,7 +67,6 @@ extern "C" {
         alias: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn evhttp_set_timeout(http: *mut evhttp, timeout_in_secs: ::core::ffi::c_int);
-    fn SSL_new(ctx: *mut SSL_CTX) -> *mut SSL;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
