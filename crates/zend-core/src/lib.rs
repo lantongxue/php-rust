@@ -49,3 +49,7 @@ pub mod zend_va_list;
 pub mod zend_smart_str;
 pub mod zend_iterators;
 pub mod zend_fibers;
+pub mod zend_highlight;
+pub mod zend_stream;
+pub mod zend_list;
+pub mod zend_string;

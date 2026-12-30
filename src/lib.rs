@@ -36,8 +36,8 @@ pub mod zend_language_parser;
 pub mod zend_language_scanner;
 pub mod zend_ini_parser;
 pub use php_zend_core::zend_ini_scanner; // pure-Rust line round 170: crates/zend-core
-pub mod zend_list;
-pub mod zend_stream;
+pub use php_zend_core::zend_list; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_stream; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_stack; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_ptr_stack; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_llist; // pure-Rust line round 169: crates/zend-core
@@ -81,7 +81,7 @@ pub use php_zend_core::zend_call_stack; // pure-Rust line round 169: crates/zend
 pub use php_zend_core::zend_smart_str; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_multibyte; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_highlight_core; // pure-Rust line round 171: crates/zend-core
-pub mod zend_highlight;
+pub use php_zend_core::zend_highlight; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_signal; // pure-Rust line round 170: crates/zend-core
 pub use php_c2rust_standard::ext_standard_string; // pure-Rust line: crates/standard
 pub use php_c2rust_main::main_streams; // pure-Rust line: crates/main
@@ -181,7 +181,7 @@ pub mod zend_operators;
 pub use php_zend_core::zend_strtod; // pure-Rust line round 170: crates/zend-core
 pub mod zend_variables;
 pub mod zend_hash;
-pub mod zend_string;
+pub use php_zend_core::zend_string; // pure-Rust line round 171: crates/zend-core
 
 /// Test-harness helper: start the real Zend memory manager once per process
 /// and hold a process-wide lock for the duration of the calling test.

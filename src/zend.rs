@@ -936,11 +936,13 @@ pub const PRINT_ZVAL_INDENT: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[no_mangle]
 pub static mut zend_standard_class_def: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
+#[no_mangle]
 pub static mut zend_printf: Option<
     unsafe extern "C" fn(*const ::core::ffi::c_char, ...) -> size_t,
 > = None;
 #[no_mangle]
 pub static mut zend_write: zend_write_func_t = None;
+#[no_mangle]
 pub static mut zend_fopen: php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut FILE> = None;
 #[no_mangle]
 pub static mut zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result> = None;

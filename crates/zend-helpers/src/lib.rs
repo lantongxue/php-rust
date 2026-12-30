@@ -225,6 +225,14 @@ pub unsafe fn zend_string_release(s: *mut zend_string) {
 }
 
 #[inline(always)]
+pub unsafe extern "C" fn zend_string_delref(s: *mut zend_string) -> u32 {
+    if php_zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as u32) {
+        return zend_gc_delref(&mut (*s).gc);
+    }
+    1 as u32
+}
+
+#[inline(always)]
 pub unsafe extern "C" fn zend_string_copy(s: *mut zend_string) -> *mut zend_string {
     if php_zend_type_core::flags_are_clear(
         zval_gc_flags((*s).gc.u.type_info),
@@ -7807,6 +7815,8 @@ pub mod core_api3 {
         pub fn zend_clean_and_cache_symbol_table(symbol_table: *mut HashTable);
         pub fn zend_cleanup_unfinished_execution( execute_data: *mut zend_execute_data, op_num: uint32_t, catch_op_num: uint32_t, );
         pub fn zend_clear_exception();
+        pub static mut zend_printf: Option<unsafe extern "C" fn(*const c_char, ...) -> size_t>;
+        pub static mut zend_fopen: php_zend_layout::OptRustFn2<*mut zend_string, *mut *mut zend_string, *mut php_zend_layout::IoFile>;
         pub fn zend_closure_from_frame(closure_zv: *mut zval, frame: *mut zend_execute_data);
         pub fn zend_collect_module_handlers();
         pub fn zend_compile_string_to_ast( code: *mut zend_string, ast_arena: *mut *mut _zend_arena, filename: *mut zend_string, ) -> *mut zend_ast;
