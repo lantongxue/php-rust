@@ -11,24 +11,7 @@ pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_element_attr_by_id(
-        element: *mut lxb_dom_element_t,
-        attr_id: lxb_dom_attr_id_t,
-    ) -> *mut lxb_dom_attr_t;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_selectedcontent_clone_option(
-        sc: *mut lxb_html_selectedcontent_element_t,
-        option: *mut lxb_html_option_element_t,
-    ) -> lxb_dom_exception_code_t;
-    fn lxb_html_select_get_enabled_selectedcontent(
-        el: *mut lxb_html_select_element_t,
-    ) -> *mut lxb_html_selectedcontent_element_t;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -422,6 +405,7 @@ pub const LXB_DOM_ATTR__UNDEF: C2RustUnnamed_2 = 0;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
+use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_element_attr_by_id, lxb_dom_node_interface_destroy, lxb_html_select_get_enabled_selectedcontent, lxb_html_selectedcontent_clone_option};
 use php_lexbor_helpers::lxb_html_document_original_ref;
 #[no_mangle]
 

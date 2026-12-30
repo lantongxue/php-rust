@@ -1,3 +1,4 @@
+use php_lexbor_helpers::decl::{lexbor_array_pop, lexbor_array_push, lexbor_calloc, lexbor_free};
 use crate::ext_lexbor_array::lexbor_array_create;
 use php_zend_helpers::sys::{memset};
 use crate::ext_lexbor_array::lexbor_array_init;
@@ -8,15 +9,7 @@ use crate::ext_lexbor_mem::lexbor_mem_init;
 use crate::ext_lexbor_mem::lexbor_mem_clean;
 use crate::ext_lexbor_mem::lexbor_mem_destroy;
 use crate::ext_lexbor_mem::lexbor_mem_alloc;
-extern "C" {
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_push(
-        array: *mut lexbor_array_t,
-        value: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lexbor_array_pop(array: *mut lexbor_array_t) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;

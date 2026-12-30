@@ -1,3 +1,4 @@
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_dobject_calloc, lexbor_dobject_free, lexbor_free, lexbor_mraw_alloc, lexbor_mraw_free, lexbor_mraw_init, lexbor_str_data_ncmp};
 use crate::ext_lexbor_dobject::lexbor_dobject_create;
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_lexbor_dobject::lexbor_dobject_init;
@@ -10,29 +11,7 @@ use crate::ext_lexbor_str::lexbor_str_res_map_lowercase;
 use crate::ext_lexbor_str::lexbor_str_data_nlocmp_right;
 use crate::ext_lexbor_str::lexbor_str_res_map_uppercase;
 use crate::ext_lexbor_str::lexbor_str_data_nupcmp_right;
-extern "C" {
-    fn lexbor_mraw_init(mraw: *mut lexbor_mraw_t, chunk_size: size_t) -> lxb_status_t;
-    fn lexbor_str_data_ncmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_alloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint32_t = u32;

@@ -1,14 +1,9 @@
+use php_lexbor_helpers::decl::{lexbor_str_data_ncmp};
 use crate::ext_lexbor_str::lexbor_str_res_map_lowercase;
 use crate::ext_lexbor_str::lexbor_str_data_nlocmp_right;
 use crate::ext_lexbor_str::lexbor_str_res_map_uppercase;
 use crate::ext_lexbor_str::lexbor_str_data_nupcmp_right;
-extern "C" {
-    fn lexbor_str_data_ncmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-}
+
 pub type size_t = usize;
 pub type lxb_char_t = ::core::ffi::c_uchar;
 pub type lexbor_shs_entry_t = php_lexbor_layout::LexborShsEntry;

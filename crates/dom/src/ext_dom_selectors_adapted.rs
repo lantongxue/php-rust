@@ -1,3 +1,4 @@
+use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_str_data_ncasecmp, lexbor_str_data_ncmp};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
 use php_zend_helpers::sys::{trunc, xmlStrEqual};
 use php_zend_helpers::sys::{strcmp, strlen};
@@ -23,17 +24,6 @@ extern "C" {
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    fn lexbor_str_data_ncmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_str_data_ncasecmp(
-        first: *const lxb_char_t,
-        sec: *const lxb_char_t,
-        size: size_t,
-    ) -> bool;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static mut executor_globals: zend_executor_globals;
