@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_get_parameters_array_ex};
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_register_internal_class_with_flags};
 use crate::ext_redis_library::redis_conf_double;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_zval_ex, add_next_index_stringl, ap_php_snprintf, object_properties_init, php_error_docref, zend_argument_type_error, zend_array_dup, zend_hash_destroy, zend_hash_index_find, zend_hash_str_find, zend_object_std_dtor, zend_object_std_init, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zval_ptr_dtor};
@@ -57,10 +58,6 @@ extern "C" {
         out_pos: *mut ::core::ffi::c_int,
     ) -> *mut zval;
     static std_object_handlers: zend_object_handlers;
-    fn zend_get_parameters_array_ex(
-        param_count: uint32_t,
-        argument_array: *mut zval,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;

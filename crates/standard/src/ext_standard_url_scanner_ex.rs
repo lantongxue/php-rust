@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{php_escape_html_entities_ex};
 use php_zend_helpers::core_api2::{zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use crate::ext_standard_url::php_url_free;
 use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_binary_strcasecmp, zend_hash_add_empty_element, zend_hash_clean, zend_hash_destroy, zend_hash_find, zend_hash_str_find};
@@ -63,15 +64,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn php_escape_html_entities_ex(
-        old: *const ::core::ffi::c_uchar,
-        oldlen: size_t,
-        all: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        hint_charset: *const ::core::ffi::c_char,
-        double_encode: bool,
-        quiet: bool,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

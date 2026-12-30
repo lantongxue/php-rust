@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_is_valid_class_name, zend_ref_add_type_source, zend_ref_del_type_source, zend_separate_class_constants_table, zend_verify_prop_assignable_by_ref};
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_call_function, zend_lookup_class, zend_lookup_class_ex, zend_string_finit_existing_interned, zend_string_ftolower_ex, zend_strtod, zend_unmangle_property_name_ex};
 use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_hash_init, object_init_ex, php_error_docref, zend_error, zend_hash_add_new, zend_hash_destroy, zend_hash_fextend, zend_hash_find, zend_hash_index_del, zend_hash_index_lookup, zend_hash_lookup, zend_hash_str_update, zend_throw_error, zend_throw_exception_ex, zval_ptr_dtor, zval_update_constant_ex};
@@ -41,26 +42,11 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn zend_separate_class_constants_table(class_type: *mut zend_class_entry) -> *mut HashTable;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_is_valid_class_name(name: *mut zend_string) -> bool;
-    fn zend_verify_prop_assignable_by_ref(
-        prop_info: *const zend_property_info,
-        orig_val: *mut zval,
-        strict: bool,
-    ) -> bool;
-    fn zend_ref_add_type_source(
-        source_list: *mut zend_property_info_source_list,
-        prop: *mut zend_property_info,
-    );
-    fn zend_ref_del_type_source(
-        source_list: *mut zend_property_info_source_list,
-        prop: *const zend_property_info,
-    );
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

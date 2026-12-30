@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{php_random_bytes, zend_declare_class_constant_ex, zend_register_list_destructors_ex};
 use crate::ext_redis_library::redis_free_reply_callbacks;
 use crate::ext_redis_library::redis_free_socket;
 use crate::ext_redis_library::redis_sock_clear_err;
@@ -1243,27 +1244,9 @@ extern "C" {
     fn redis_add_reply_callback(redis_sock: *mut RedisSock) -> *mut fold_item;
     fn srand(__seed: ::core::ffi::c_uint);
     static std_object_handlers: zend_object_handlers;
-    fn zend_declare_class_constant_ex(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-    ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn zend_register_list_destructors_ex(
-        ld: rsrc_dtor_func_t,
-        pld: rsrc_dtor_func_t,
-        type_name: *const ::core::ffi::c_char,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_random_bytes(
-        bytes: *mut ::core::ffi::c_void,
-        size: size_t,
-        should_throw: bool,
-    ) -> zend_result;
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);

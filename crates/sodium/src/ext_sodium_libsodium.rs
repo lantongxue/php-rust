@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_get_exception_base};
 use php_zend_helpers::core_api2::{convert_to_null, zend_read_property_ex, zend_register_internal_class_with_flags};
 use crate::ext_sodium_sodium_pwhash::zm_startup_sodium_password_hash;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, add_next_index_stringl, php_info_print_table_row, zend_argument_error, zend_error, zend_error_noreturn, zend_hash_find, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_throw_exception, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -521,7 +522,6 @@ extern "C" {
         passwdlen: ::core::ffi::c_ulonglong,
     ) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
-    fn zend_get_exception_base(object: *const zend_object) -> *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

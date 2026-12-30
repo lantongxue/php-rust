@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{__zend_strdup, php_pdo_get_exception};
 use crate::ext_pdo_dblib_pdo_dblib::dblib_globals;
 use php_zend_helpers::core_api::{__zend_calloc, add_next_index_long, add_next_index_string, zend_spprintf, zend_throw_exception_ex};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
@@ -17,7 +18,6 @@ pub struct tds_dblib_loginrec {
 }
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     fn pdo_dblib_msg_handler(
@@ -31,7 +31,6 @@ extern "C" {
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static dblib_stmt_methods: pdo_stmt_methods;
-    fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn dbcancel(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbcanquery(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbclose(dbproc: *mut DBPROCESS);

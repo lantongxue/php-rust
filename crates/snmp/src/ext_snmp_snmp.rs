@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{add_property_zval_ex, object_init, zend_declare_typed_class_constant, zend_declare_typed_property, zend_get_property_info, zend_reset_lc_ctype_locale, zend_verify_property_type};
 use php_zend_helpers::core_api2::{convert_to_boolean, zend_register_internal_class_with_flags, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_write_property};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_hash_destroy, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -20,42 +21,8 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_get_property_info(
-        ce: *const zend_class_entry,
-        member: *mut zend_string,
-        silent: ::core::ffi::c_int,
-    ) -> *mut _zend_property_info;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
-    fn object_init(arg: *mut zval);
-    fn add_property_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_reset_lc_ctype_locale();
     static mut executor_globals: zend_executor_globals;
-    fn zend_verify_property_type(
-        info: *const zend_property_info,
-        property: *mut zval,
-        strict: bool,
-    ) -> bool;
     fn snmp_add_null_var(
         pdu: *mut netsnmp_pdu,
         name: *const oid,

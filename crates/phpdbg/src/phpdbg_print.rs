@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_dump_op_array, zend_dump_op_line};
 use php_zend_helpers::core_api2::{zend_get_executed_scope, zend_str_tolower_copy, zend_str_tolower_dup};
 use crate::phpdbg_out::phpdbg_out_internal;
 use php_zend_helpers::alloc::{_efree};
@@ -31,19 +32,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_dump_op_array(
-        op_array: *const zend_op_array,
-        dump_flags: uint32_t,
-        msg: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_void,
-    );
-    fn zend_dump_op_line(
-        op_array: *const zend_op_array,
-        b: *const zend_basic_block,
-        opline: *const zend_op,
-        dump_flags: uint32_t,
-        data: *const ::core::ffi::c_void,
-    );
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

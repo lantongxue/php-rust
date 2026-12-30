@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_memory_usage};
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
 use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{__errno_location, listen, select, socket};
@@ -53,7 +54,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn zend_memory_usage(real_usage: bool) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

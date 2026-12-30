@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_declare_typed_property, zend_enum_add_case_cstr, zend_handle_delayed_oom, zend_register_internal_enum, zend_update_exception_properties};
 use php_zend_helpers::core_api2::{zend_objects_clone_members, zend_register_internal_class_with_flags, zend_try_assign_typed_ref, zend_update_property, zend_update_property_ex, zend_update_property_str};
 use crate::ext_uri_php_uri_common::php_uri_property_read_helper;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_info_print_table_row, zend_argument_value_error, zend_array_dup, zend_hash_destroy, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add_new, zend_hash_str_find, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_ptr_safe_dtor};
@@ -42,15 +43,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_handle_delayed_oom();
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
@@ -58,23 +50,6 @@ extern "C" {
     static mut zend_ce_throwable: *mut zend_class_entry;
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
-    fn zend_update_exception_properties(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        message: *mut zend_string,
-        code: zend_long,
-        previous: *mut zval,
-    ) -> zend_result;
-    fn zend_register_internal_enum(
-        name: *const ::core::ffi::c_char,
-        type_0: uint8_t,
-        functions: *const zend_function_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_enum_add_case_cstr(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

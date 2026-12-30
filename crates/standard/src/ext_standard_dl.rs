@@ -25,11 +25,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static mut module_registry: HashTable;
-    fn zend_register_module_ex(
-        module: *mut zend_module_entry,
-        module_type: ::core::ffi::c_int,
-    ) -> *mut zend_module_entry;
-    fn zend_startup_module_ex(module: *mut zend_module_entry) -> zend_result;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }
@@ -280,6 +275,7 @@ pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{zend_register_module_ex, zend_startup_module_ex};
 use php_zend_helpers::core_api2::{zend_ini_string_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_error, zend_spprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error};

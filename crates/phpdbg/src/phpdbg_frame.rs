@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_fetch_debug_backtrace, zend_generator_freeze_call_stack, zend_generator_restore_call_stack};
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use php_c2rust_main::main_output::php_output_activate;
 use php_zend_helpers::core_api::{zend_hash_find};
@@ -36,16 +37,6 @@ extern "C" {
     static mut phpdbg_globals: zend_phpdbg_globals;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_debug_backtrace(
-        return_value: *mut zval,
-        skip_last: ::core::ffi::c_int,
-        options: ::core::ffi::c_int,
-        limit: ::core::ffi::c_int,
-    );
-    fn zend_generator_restore_call_stack(generator: *mut zend_generator);
-    fn zend_generator_freeze_call_stack(
-        execute_data: *mut zend_execute_data,
-    ) -> *mut zend_execute_data;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

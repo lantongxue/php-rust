@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{_php_stream_stat_path, zend_execute, zend_get_opcode_name, zend_rebuild_symbol_table};
 use php_zend_helpers::core_api2::{tsrm_realpath, zend_get_executed_filename, zend_get_executed_lineno, zend_str_tolower_dup, zend_string_concat3};
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_func, zend_hash_index_add, zend_hash_index_del, zend_hash_internal_pointer_end_ex, zend_hash_str_del, zend_hash_str_find_ptr_lc, zend_is_true};
@@ -38,17 +39,8 @@ extern "C" {
     fn phpdbg_copy_param(_: *const phpdbg_param_t, _: *mut phpdbg_param_t);
     fn phpdbg_clear_param(_: *mut phpdbg_param_t);
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
-    fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn _php_stream_stat_path(
-        path: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        ssb: *mut php_stream_statbuf,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

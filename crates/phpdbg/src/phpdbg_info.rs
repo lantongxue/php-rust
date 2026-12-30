@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_get_type_by_const, zend_is_auto_global, zend_memory_peak_usage, zend_memory_usage, zend_mm_set_heap, zend_print_zval, zend_rebuild_symbol_table, zend_rsrc_list_get_rsrc_type};
 use crate::phpdbg_bp::phpdbg_print_breakpoints;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_apply, zend_hash_destroy, zend_hash_update};
 use php_zend_helpers::sys::{__sigsetjmp};
@@ -29,19 +30,9 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
-    fn zend_print_zval(expr: *mut zval, indent: ::core::ffi::c_int) -> size_t;
-    fn zend_is_auto_global(name: *mut zend_string) -> bool;
-    fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
     fn is_zend_mm() -> bool;
-    fn zend_memory_usage(real_usage: bool) -> size_t;
-    fn zend_memory_peak_usage(real_usage: bool) -> size_t;
-    fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_rsrc_list_get_rsrc_type(
-        res: *mut zend_resource,
-    ) -> *const ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{convert_scalar_to_number, zend_new_pair, zend_update_class_constants};
 use php_zend_helpers::core_api2::{convert_to_double, convert_to_long, zend_iterator_init, zend_register_internal_class_with_flags, zend_std_cast_object_tostring, zend_std_compare_objects};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, add_assoc_zval_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_class_implements, zend_hash_add_new, zend_hash_clean, zend_hash_lookup, zend_hash_next_index_insert, zend_hash_next_index_insert_new, zend_hash_real_finit_packed, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_throw_error, zend_throw_exception, zend_type_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor, zval_try_get_string_func};
@@ -24,13 +25,10 @@ pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
-    fn convert_scalar_to_number(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn xmlSplitQName2(name: *const xmlChar, prefix: *mut *mut xmlChar) -> *mut xmlChar;
     fn xmlNewNs(

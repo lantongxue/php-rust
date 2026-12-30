@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_helpers::core_api3::{_safe_femalloc, _safe_ferealloc, object_properties_load, rc_dtor_func, zend_call_known_instance_method_with_2_params, zend_illegal_container_offset, zend_use_resource_as_offset};
 use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval, zend_iterator_init, zend_objects_clone_members, zend_register_internal_class_with_flags};
 use php_c2rust_json::ext_json::php_json_serializable_ce;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_add_new, zend_hash_clean, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_real_init_packed, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -26,32 +27,10 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_illegal_container_offset(
-        container: *const zend_string,
-        offset: *const zval,
-        type_0: ::core::ffi::c_int,
-    );
-    fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
-    fn zend_call_known_instance_method_with_2_params(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        retval_ptr: *mut zval,
-        param1: *mut zval,
-        param2: *mut zval,
-    );
-    fn _safe_femalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static mut executor_globals: zend_executor_globals;
-    fn zend_use_resource_as_offset(dim: *const zval);
     static mut zend_ce_aggregate: *mut zend_class_entry;
     static mut zend_ce_arrayaccess: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;

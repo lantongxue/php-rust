@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_print_flat_zval_r};
 use php_zend_helpers::core_api2::{zend_get_executed_scope};
 use crate::phpdbg_btree::phpdbg_btree_init;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_add, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_index_add_empty_element, zend_hash_index_del, zend_hash_index_find, zend_long_to_str, zend_strpprintf, zval_ptr_dtor};
@@ -47,7 +48,6 @@ extern "C" {
         lower_idx: zend_ulong,
         higher_idx: zend_ulong,
     ) -> phpdbg_btree_position;
-    fn zend_print_flat_zval_r(expr: *mut zval);
     static mut zend_write: zend_write_func_t;
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
     static mut zend_known_strings: *mut *mut zend_string;

@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_set_timeout, zend_unset_timeout};
 use php_zend_helpers::core_api2::{zend_ini_get_value};
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
 use php_zend_helpers::core_api::{_convert_to_string, zend_hash_str_find};
@@ -51,8 +52,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
-    fn zend_unset_timeout();
     fn connect(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,

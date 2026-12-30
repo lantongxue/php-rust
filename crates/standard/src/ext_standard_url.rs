@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{php_le_stream_context};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, convert_to_array, zend_fetch_resource_ex};
 use php_c2rust_main::main_streams::php_stream_context_alloc;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_stringl_ex, add_next_index_str, add_next_index_stringl, zend_argument_value_error, zend_hash_add_new, zend_hash_str_find, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
@@ -49,7 +50,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

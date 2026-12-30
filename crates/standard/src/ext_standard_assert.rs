@@ -24,20 +24,9 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_alter_ini_entry_ex(
-        name: *mut zend_string,
-        new_value: *mut zend_string,
-        modify_type: ::core::ffi::c_int,
-        stage: ::core::ffi::c_int,
-        force_change: bool,
-    ) -> zend_result;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut zend_ce_throwable: *mut zend_class_entry;
-    fn zend_exception_error(
-        exception: *mut zend_object,
-        severity: ::core::ffi::c_int,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -385,6 +374,7 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{zend_alter_ini_entry_ex, zend_exception_error};
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_value_error, zend_is_true, zend_throw_exception, zend_throw_exception_internal, zend_throw_unwind_exit, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};

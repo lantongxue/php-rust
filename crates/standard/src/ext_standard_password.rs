@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{php_crypt, php_random_bytes};
 use php_zend_helpers::core_api2::{zend_string_concat2};
 use php_c2rust_main::main_safe_bcmp::php_safe_bcmp;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_str, ap_php_snprintf, php_error_docref, zend_argument_value_error, zend_hash_destroy, zend_hash_find, zend_hash_str_del, zend_hash_str_find, zend_register_long_constant, zend_register_string_constant, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -12,20 +13,8 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn php_crypt(
-        password: *const ::core::ffi::c_char,
-        pass_len: ::core::ffi::c_int,
-        salt: *const ::core::ffi::c_char,
-        salt_len: ::core::ffi::c_int,
-        quiet: bool,
-    ) -> *mut zend_string;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
-    fn php_random_bytes(
-        bytes: *mut ::core::ffi::c_void,
-        size: size_t,
-        should_throw: bool,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

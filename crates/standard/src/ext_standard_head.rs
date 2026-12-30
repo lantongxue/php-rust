@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{php_format_date, php_time, zend_llist_apply_with_argument, zend_parse_arg_long_slow};
 use php_zend_helpers::core_api2::{get_active_function_name, zend_try_assign_typed_ref_empty_string, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string};
 use php_c2rust_main::main_output::php_output_get_start_filename;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_is_true, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_safe_dtor};
@@ -31,21 +32,8 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn zend_parse_arg_long_slow(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
-    fn zend_llist_apply_with_argument(
-        l: *mut zend_llist,
-        func: llist_apply_with_arg_func_t,
-        arg: *mut ::core::ffi::c_void,
-    );
     static mut zend_empty_string: *mut zend_string;
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
-    fn php_time() -> time_t;
-    fn php_format_date(
-        format: *const ::core::ffi::c_char,
-        format_len: size_t,
-        ts: time_t,
-        localtime: bool,
-    ) -> *mut zend_string;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(op: sapi_header_op_enum, arg: *mut ::core::ffi::c_void)
         -> ::core::ffi::c_int;

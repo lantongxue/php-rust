@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{_safe_ferealloc, zend_get_constant_str};
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, add_index_long, add_index_string};
 use php_c2rust_main::main_streams::_php_stream_getc;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, php_error_docref, zend_argument_value_error, zend_hash_destroy, zend_hash_index_del, zend_hash_str_find, zend_register_long_constant, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
@@ -55,9 +56,7 @@ extern "C" {
         features: *mut AvifInfoFeatures,
     ) -> AvifInfoStatus;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
     static mut basic_functions_module: zend_module_entry;
-    fn _safe_ferealloc(ptr: *mut ::core::ffi::c_void, nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn uncompress(
         dest: *mut ::core::ffi::c_uchar,
         destLen: *mut ::core::ffi::c_ulong,

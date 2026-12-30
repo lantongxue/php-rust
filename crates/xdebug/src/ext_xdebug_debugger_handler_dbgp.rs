@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_class_init_statics, zend_fetch_class, zend_get_constant_str};
 use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, tsrm_realpath, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use php_c2rust_main::main_network::php_socket_strerror;
 use php_zend_helpers::core_api::{_zend_bailout, zend_binary_strcasecmp, zend_hash_apply_with_arguments, zval_ptr_dtor};
@@ -127,16 +128,7 @@ extern "C" {
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
-    fn zend_class_init_statics(ce: *mut zend_class_entry);
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_class(
-        class_name: *mut zend_string,
-        fetch_type: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_get_constant_str(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> *mut zval;
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type __uint8_t = u8;

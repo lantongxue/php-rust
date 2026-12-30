@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{php_random_bytes};
 use php_zend_helpers::core_api2::{zend_ini_long, zend_ini_string, zend_string_concat2};
 use php_c2rust_session::ext_session_session::php_session_create_id;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_binary_strcasecmp, zend_error_noreturn, zend_spprintf, zend_strpprintf, zval_ptr_dtor};
@@ -120,11 +121,6 @@ extern "C" {
         persistent: ::core::ffi::c_int,
     ) -> *mut redisCluster;
     static mut zend_empty_string: *mut zend_string;
-    fn php_random_bytes(
-        bytes: *mut ::core::ffi::c_void,
-        size: size_t,
-        should_throw: bool,
-    ) -> zend_result;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     static mut sapi_module: sapi_module_struct;
 }

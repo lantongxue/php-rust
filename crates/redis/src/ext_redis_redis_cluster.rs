@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_declare_class_constant_ex, zend_get_parameters_array_ex};
 use php_zend_helpers::core_api2::{zend_ini_long, zend_ini_string, zend_register_internal_class_with_flags};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_bool, add_next_index_long, add_next_index_str, add_next_index_stringl, ap_php_snprintf, object_properties_init, php_error_docref, zend_array_dup, zend_binary_strcasecmp, zend_hash_destroy, zend_hash_get_current_data_ex, zend_hash_get_current_key_ex, zend_hash_index_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_object_std_dtor, zend_object_std_init, zend_throw_exception, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -1131,17 +1132,6 @@ extern "C" {
     );
     fn cluster_abort_exec(c: *mut redisCluster) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn zend_get_parameters_array_ex(
-        param_count: uint32_t,
-        argument_array: *mut zval,
-    ) -> zend_result;
-    fn zend_declare_class_constant_ex(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-    ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
     fn smart_str_append_printf(

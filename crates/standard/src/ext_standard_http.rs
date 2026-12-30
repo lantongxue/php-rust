@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_check_property_access, zend_double_to_str, zend_new_pair};
 use php_zend_helpers::core_api2::{zend_ini_parse_quantity, zend_string_concat2, zend_string_concat3, zend_unmangle_property_name_ex};
 use crate::ext_standard_url::php_url_encode;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_argument_type_error, zend_binary_strcasecmp, zend_error, zend_spprintf, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -57,14 +58,7 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn zend_check_property_access(
-        zobj: *const zend_object,
-        prop_info_name: *mut zend_string,
-        is_dynamic: bool,
-    ) -> zend_result;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
-    fn zend_double_to_str(num: ::core::ffi::c_double) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;

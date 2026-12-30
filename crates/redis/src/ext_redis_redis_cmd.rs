@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_gcvt};
 use crate::ext_redis_cluster_library::cluster_hash_key;
 use php_zend_helpers::core_api::{zend_error_noreturn};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -27,13 +28,6 @@ extern "C" {
         key: *mut *mut ::core::ffi::c_char,
         key_len: *mut size_t,
     ) -> ::core::ffi::c_int;
-    fn zend_gcvt(
-        value: ::core::ffi::c_double,
-        ndigit: ::core::ffi::c_int,
-        dec_point: ::core::ffi::c_char,
-        exponent: ::core::ffi::c_char,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }

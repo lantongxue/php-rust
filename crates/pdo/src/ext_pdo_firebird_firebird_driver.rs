@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{__zend_strdup, php_pdo_get_exception};
 use php_zend_helpers::core_api2::{zend_strndup};
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, add_next_index_long, add_next_index_stringl, zend_hash_destroy, zend_hash_str_update, zend_throw_exception_ex, zend_value_error};
@@ -16,11 +17,9 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     static firebird_stmt_methods: pdo_stmt_methods;
-    fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
     fn isc_attach_database(
         _: *mut ISC_STATUS,

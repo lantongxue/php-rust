@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_enum_get_case_cstr, zend_handle_delayed_oom};
 use php_zend_helpers::core_api2::{zend_update_property, zend_update_property_ex, zend_update_property_string};
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_long_to_str, zend_throw_exception_ex, zval_ptr_dtor};
@@ -122,15 +123,10 @@ extern "C" {
     ) -> *mut lxb_unicode_idna_t;
     fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
     fn lexbor_array_obj_pop(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn zend_handle_delayed_oom();
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn zend_enum_get_case_cstr(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

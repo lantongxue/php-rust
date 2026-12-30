@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_get_parameters_array_ex, zend_memory_peak_usage, zend_memory_usage, zend_rebuild_symbol_table};
 use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, zend_error, zend_parse_parameters, zend_wrong_param_count};
@@ -30,13 +31,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn zend_get_parameters_array_ex(
-        param_count: uint32_t,
-        argument_array: *mut zval,
-    ) -> zend_result;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_memory_usage(real_usage: bool) -> size_t;
-    fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }

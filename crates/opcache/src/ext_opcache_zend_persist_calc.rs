@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_extensions_op_array_persist_calc};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use php_zend_helpers::core_api::{zend_hash_rehash};
 use crate::ext_opcache_zend_accelerator::accel_new_interned_string;
@@ -7,7 +8,6 @@ use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_get_xlat_entry;
 use crate::ext_opcache_zend_shared_alloc::zend_accel_in_shm;
 extern "C" {
     static mut accel_globals: zend_accel_globals;
-    fn zend_extensions_op_array_persist_calc(op_array: *mut zend_op_array) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

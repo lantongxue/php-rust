@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{rc_dtor_func};
 use crate::ext_soap_php_xml::soap_xmlParseMemory;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_bailout, _zend_new_array, _zend_new_array_0, zend_array_destroy, zend_hash_str_find, zval_ptr_dtor};
 use php_zend_helpers::sys::{__sigsetjmp, strcmp, strlen};
@@ -32,7 +33,6 @@ extern "C" {
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
     static mut zend_empty_string: *mut zend_string;
-    fn rc_dtor_func(p: *mut zend_refcounted);
     static mut executor_globals: zend_executor_globals;
     fn xmlGetIntSubset(doc: *const xmlDoc) -> xmlDtdPtr;
     fn xmlFreeDoc(cur: xmlDocPtr);

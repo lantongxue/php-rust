@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{__zend_strdup, php_pdo_get_exception, zend_i64_to_str};
 use php_zend_helpers::core_api2::{expand_filepath, get_active_function_or_method_name, zend_release_fcall_info_cache};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{__zend_calloc, add_next_index_long, add_next_index_string, php_error_docref, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor};
@@ -8,10 +9,7 @@ use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 use crate::ext_pdo_sqlite_sqlite_sql_parser::pdo_sqlite_scanner;
 extern "C" {
     static sqlite_stmt_methods: pdo_stmt_methods;
-    fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn zend_i64_to_str(num: int64_t) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;

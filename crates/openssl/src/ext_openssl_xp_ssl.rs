@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{__zend_strdup, _safe_malloc};
 use php_zend_helpers::core_api2::{_call_user_function_impl, _php_stream_alloc, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, get_active_function_name, zend_ini_string, zend_strndup};
 use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, php_error_docref, zend_binary_strcasecmp, zend_error, zend_hash_str_find, zend_is_true, zend_value_error, zval_ptr_dtor};
@@ -61,12 +62,6 @@ pub struct ssl_cipher_st {
 }
 extern "C" {
     static php_stream_socket_ops: php_stream_ops;
-    fn _safe_malloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut file_globals: php_file_globals;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
     fn OPENSSL_sk_value(

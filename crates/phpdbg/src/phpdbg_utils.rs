@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_fetch_class_by_name, zend_is_auto_global_str, zend_rebuild_symbol_table};
 use php_zend_helpers::core_api2::{expand_filepath, zend_get_executed_filename, zend_lookup_class};
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
 use php_zend_helpers::core_api::{ap_php_snprintf, zend_error, zend_hash_str_find_ptr_lc, zend_spprintf};
@@ -36,14 +37,7 @@ extern "C" {
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_is_auto_global_str(name: *const ::core::ffi::c_char, len: size_t) -> bool;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_class_by_name(
-        class_name: *mut zend_string,
-        lcname: *mut zend_string,
-        fetch_type: uint32_t,
-    ) -> *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

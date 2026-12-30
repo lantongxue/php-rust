@@ -59,12 +59,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
-extern "C" {
-    fn zend_cpu_supports_ssse3() -> ::core::ffi::c_int;
-    fn zend_cpu_supports_avx2() -> ::core::ffi::c_int;
-    fn zend_cpu_supports_avx512() -> ::core::ffi::c_int;
-    fn zend_cpu_supports_avx512_vbmi() -> ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -309,6 +304,7 @@ pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{zend_cpu_supports_avx2, zend_cpu_supports_avx512, zend_cpu_supports_avx512_vbmi, zend_cpu_supports_ssse3};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 

@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{__zend_realloc, __zend_strdup};
 use php_zend_helpers::core_api2::{_php_stream_seek, zend_strndup};
 use php_c2rust_main::main_streams::_php_stream_tell;
 use php_zend_helpers::core_api::{__zend_calloc, php_error_docref, zend_hash_str_find, zend_is_true};
@@ -37,10 +38,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
-    fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

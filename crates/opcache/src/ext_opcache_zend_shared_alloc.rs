@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_accel_error};
 use crate::ext_opcache_shared_alloc_mmap::zend_alloc_mmap_handlers;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_destroy, zend_hash_discard};
 use php_zend_helpers::alloc::{_efree};
@@ -8,7 +9,6 @@ use crate::ext_opcache_shared_alloc_posix::zend_alloc_posix_handlers;
 use crate::ext_opcache_shared_alloc_shm::zend_alloc_shm_handlers;
 use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
-    fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut accel_globals: zend_accel_globals;
     fn memfd_create(
         __name: *const ::core::ffi::c_char,

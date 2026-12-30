@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{php_format_date};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, zend_get_executed_filename, zend_get_executed_lineno, zend_ini_str_ex, zend_ini_string_ex};
 use crate::ext_standard_exec::php_escape_shell_cmd;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_binary_strcasecmp, zend_spprintf, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name};
@@ -54,12 +55,6 @@ extern "C" {
     fn strsignal(__sig: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
-    fn php_format_date(
-        format: *const ::core::ffi::c_char,
-        format_len: size_t,
-        ts: time_t,
-        localtime: bool,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

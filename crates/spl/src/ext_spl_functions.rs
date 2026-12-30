@@ -14,20 +14,7 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn zend_mangle_property_name(
-        src1: *const ::core::ffi::c_char,
-        src1_length: size_t,
-        src2: *const ::core::ffi::c_char,
-        src2_length: size_t,
-        internal: bool,
-    ) -> *mut zend_string;
-    fn zend_fetch_class_by_name(
-        class_name: *mut zend_string,
-        lcname: *mut zend_string,
-        fetch_type: uint32_t,
-    ) -> *mut zend_class_entry;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -189,6 +176,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{zend_fetch_class_by_name, zend_mangle_property_name};
 use php_zend_helpers::zval_gc_flags;
 use php_zend_helpers::core_api::{zend_hash_add, zend_hash_find, zend_hash_update};
 

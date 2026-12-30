@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_handle_delayed_oom, zend_readonly_property_modification_error_ex};
 use crate::ext_uri_php_uri::php_uri_ce_error;
 use php_zend_helpers::core_api::{zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -26,13 +27,8 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_handle_delayed_oom();
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_readonly_property_modification_error_ex(
-        class_name: *const ::core::ffi::c_char,
-        prop_name: *const ::core::ffi::c_char,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

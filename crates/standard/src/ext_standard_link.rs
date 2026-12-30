@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{php_stream_locate_url_wrapper, zend_dirname};
 use php_zend_helpers::core_api2::{expand_filepath, expand_filepath_ex};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{php_error_docref, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
@@ -31,7 +32,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn link(
         __from: *const ::core::ffi::c_char,
         __to: *const ::core::ffi::c_char,
@@ -40,11 +40,6 @@ extern "C" {
         __from: *const ::core::ffi::c_char,
         __to: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
-        path: *const ::core::ffi::c_char,
-        path_for_open: *mut *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_stream_wrapper;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

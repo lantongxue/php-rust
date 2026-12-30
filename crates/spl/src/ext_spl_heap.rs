@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_helpers::core_api3::{object_properties_load, zend_declare_typed_class_constant, zend_user_it_invalidate_current};
 use php_zend_helpers::core_api2::{zend_compare, zend_iterator_init, zend_objects_clone_members, zend_register_internal_class_with_flags};
 use crate::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, _zend_new_array_0, add_assoc_zval_ex, object_properties_init, zend_array_dup, zend_class_implements, zend_hash_copy, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_find, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_add_ref, zval_ptr_dtor};
@@ -25,21 +26,11 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
-    fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
-    fn zend_user_it_invalidate_current(_iter: *mut zend_object_iterator);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
