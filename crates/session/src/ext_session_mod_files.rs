@@ -1,4 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
+use php_zend_helpers::sys::{fcntl, open};
 use php_zend_helpers::sys::{fstat, stat, strtoll};
 use php_zend_helpers::sys::{__errno_location, flock, ftruncate, geteuid, getuid, time};
 use php_zend_helpers::sys::{access, close, memcpy, strchr, strerror, strlen, strncmp, unlink};
@@ -36,16 +37,6 @@ extern "C" {
     fn closedir(__dirp: *mut DIR) -> ::core::ffi::c_int;
     fn opendir(__name: *const ::core::ffi::c_char) -> *mut DIR;
     fn readdir(__dirp: *mut DIR) -> *mut dirent;
-    fn fcntl(
-        __fd: ::core::ffi::c_int,
-        __cmd: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

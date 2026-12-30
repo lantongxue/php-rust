@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::sys::{fcntl};
 use php_zend_helpers::sys::{__sigsetjmp, fclose, fflush, fileno, fopen, fread, fseek, fstat, fwrite, getpwnam, stat};
 use crate::ext_opcache_zend_shared_alloc::zend_accel_shared_protect;
 use php_zend_helpers::sys::{__errno_location, fork, getcwd, geteuid, initgroups, kill, madvise, mmap, mprotect, munmap, setgid, setuid, time, waitpid};
@@ -301,7 +302,6 @@ extern "C" {
     fn zend_jit_check_support() -> ::core::ffi::c_int;
     fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
     static mut zend_func_info_rid: ::core::ffi::c_int;
-    fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn init_op_array(
         op_array: *mut zend_op_array,

@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
+use php_zend_helpers::sys::{ioctl};
 use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop, setsockopt};
 use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_sockets_sockets::sockets_globals;
@@ -34,11 +35,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn ioctl(
-        __fd: ::core::ffi::c_int,
-        __request: ::core::ffi::c_ulong,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

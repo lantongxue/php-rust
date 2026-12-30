@@ -1,4 +1,5 @@
 use crate::ext_standard_exec::php_escape_shell_cmd;
+use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{pclose, popen};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, time};
 use php_zend_helpers::sys::{strcmp, strerror, strlen};
@@ -59,11 +60,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn strsignal(__sig: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,

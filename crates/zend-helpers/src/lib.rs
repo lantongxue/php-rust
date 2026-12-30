@@ -6588,7 +6588,7 @@ pub type OutputFunctionT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, 
 /// extern declarations are replaced by `use` of this module;
 /// unsafe remains only at the call sites and here.
 pub mod sys {
-    use php_zend_layout::{Addrinfo, ComparFnT, FdSet, IoFile, JmpBufTag, Passwd, Pollfd, Sigset, Sockaddr, Stat, Timespec, Timeval, Tm};
+    use php_zend_layout::{Addrinfo, ComparFnT, ConstSockaddrArg, FdSet, In6Addr, InAddr, IoFile, JmpBufTag, Passwd, Pollfd, Sigset, Sockaddr, SockaddrArg, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn, SockaddrIn6, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn, SockaddrX25, Stat, Timespec, Timeval, Tm};
     use ::core::ffi::{c_char, c_double, c_float, c_int, c_long, c_longlong, c_short, c_uint, c_ulong, c_ulonglong, c_uchar, c_ushort, c_void};
     extern "C" {
         pub fn memcpy(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
@@ -6809,5 +6809,20 @@ pub mod sys {
         pub fn xmlStrEqual(str1: *const c_uchar, str2: *const c_uchar) -> c_int;
         pub fn xmlStrlen(str: *const c_uchar) -> c_int;
         pub fn xmlStrdup(cur: *const c_uchar) -> *mut c_uchar;
+        pub fn fprintf(__stream: *mut IoFile, __format: *const c_char, ...) -> c_int;
+        pub fn printf(__format: *const c_char, ...) -> c_int;
+        pub fn snprintf(__s: *mut c_char, __maxlen: usize, __format: *const c_char, ...) -> c_int;
+        pub fn sprintf(__s: *mut c_char, __format: *const c_char, ...) -> c_int;
+        pub fn sscanf(__s: *const c_char, __format: *const c_char, ...) -> c_int;
+        pub fn open(__file: *const c_char, __oflag: c_int, ...) -> c_int;
+        pub fn fcntl(__fd: c_int, __cmd: c_int, ...) -> c_int;
+        pub fn ioctl(__fd: c_int, __request: c_ulong, ...) -> c_int;
+        pub fn bind(__fd: c_int, __addr: ConstSockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __len: u32) -> c_int;
+        pub fn connect(__fd: c_int, __addr: ConstSockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __len: u32) -> c_int;
+        pub fn accept(__fd: c_int, __addr: SockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __addr_len: *mut u32) -> c_int;
+        pub fn getpeername(__fd: c_int, __addr: SockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __len: *mut u32) -> c_int;
+        pub fn getsockname(__fd: c_int, __addr: SockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __len: *mut u32) -> c_int;
+        pub fn sendto(__fd: c_int, __buf: *const c_void, __n: usize, __flags: c_int, __addr: ConstSockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __addr_len: u32) -> isize;
+        pub fn recvfrom(__fd: c_int, __buf: *mut c_void, __n: usize, __flags: c_int, __addr: SockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __addr_len: *mut u32) -> isize;
     }
 }

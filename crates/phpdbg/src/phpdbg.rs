@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{__sigsetjmp, fclose, fflush, fileno, fstat, siglongjmp, stat};
 use crate::phpdbg_bp::phpdbg_set_breakpoint_symbol;
 use crate::phpdbg_watch::phpdbg_purge_watchpoint_tree;
@@ -108,11 +109,6 @@ extern "C" {
     static mut stdin: *mut FILE;
     static mut stdout: *mut FILE;
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,

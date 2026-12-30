@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_io::phpdbg_consume_stdin_line;
+use php_zend_helpers::sys::{fprintf};
 use crate::phpdbg_out::phpdbg_activate_err_buf;
 use crate::phpdbg_out::phpdbg_free_err_buf;
 use php_zend_helpers::sys::{__ctype_b_loc};
@@ -31,11 +32,6 @@ extern "C" {
     fn phpdbg_do_run(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_do_ev(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn asprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __fmt: *const ::core::ffi::c_char,

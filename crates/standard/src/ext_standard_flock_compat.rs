@@ -1,8 +1,7 @@
 use php_zend_helpers::sys::{__errno_location};
+use php_zend_helpers::sys::{fcntl};
 
-extern "C" {
-    fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-}
+
 pub type __off_t = ::core::ffi::c_long;
 pub type __pid_t = ::core::ffi::c_int;
 pub type flock = php_zend_layout::Flock<__off_t, __pid_t>;

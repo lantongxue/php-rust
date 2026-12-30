@@ -1,4 +1,5 @@
 use crate::ext_date_lib_parse_posix::timelib_posix_str_dtor;
+use php_zend_helpers::sys::{printf, snprintf};
 use crate::ext_date_lib_timelib::timelib_time_dtor;
 use crate::ext_date_lib_unixtime2tm::timelib_unixtime2gmt;
 use php_zend_helpers::sys::{memcmp, memcpy, strcmp, strlen};
@@ -7,13 +8,6 @@ use crate::ext_date_lib_parse_posix::timelib_fetch_posix_timezone_offset;
 extern "C" {
     fn timelib_time_offset_ctor() -> *mut timelib_time_offset;
     fn timelib_time_ctor() -> *mut timelib_time;
-    fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
-    fn snprintf(
-        __s: *mut ::core::ffi::c_char,
-        __maxlen: size_t,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;

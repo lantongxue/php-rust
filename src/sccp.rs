@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_dump::zend_dump_ht;
+use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{memcmp, memset};
 use crate::zend_dump::zend_dump_const;
 use crate::zend_dump::zend_dump_op_array_name;
@@ -72,11 +73,6 @@ extern "C" {
         ssa: *mut zend_ssa,
     );
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     static mut zend_flf_functions: *mut *mut zend_function;
     fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);

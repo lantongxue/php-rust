@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{fcntl, open};
 use php_zend_helpers::sys::{chmod, fclose, fdopen, feof, fflush, fileno, fopen, fread, fseek, fstat, ftell, fwrite, lstat, pclose, stat, umask};
 use php_zend_helpers::sys::{__errno_location, chown, flock, ftruncate, mmap, munmap, rename, strlcpy};
 use php_zend_helpers::sys::{access, close, free, lseek, memchr, memcpy, memset, read, strchr, strerror, strlen, strncasecmp, strrchr, unlink, write};
@@ -163,12 +164,6 @@ extern "C" {
         src: *const ::core::ffi::c_char,
         dest: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn php_clear_stat_cache(
         clear_realpath_cache: bool,
         filename: *const ::core::ffi::c_char,

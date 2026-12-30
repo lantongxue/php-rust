@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_socket_error_str;
+use php_zend_helpers::sys::{fcntl, open};
 use php_zend_helpers::sys::{__errno_location, dup, kill, pipe, socketpair, waitpid};
 use php_zend_helpers::sys::{close, memset, strerror, strlen};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
@@ -171,12 +172,6 @@ extern "C" {
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
-    fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn posix_spawn(
         __pid: *mut pid_t,
         __path: *const ::core::ffi::c_char,

@@ -1,4 +1,5 @@
 use crate::main_streams::_php_stream_read;
+use php_zend_helpers::sys::{fprintf, open};
 use php_zend_helpers::sys::{__sigsetjmp, fwrite, localtime_r, stat};
 use crate::main_output::php_output_end_all;
 use crate::main_output::php_output_set_status;
@@ -100,11 +101,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn zend_startup(utility_functions: *mut zend_utility_functions);
     fn zend_shutdown();
     fn zend_register_standard_ini_entries();
@@ -433,11 +429,6 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     static mut cwd_globals: virtual_cwd_globals;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn zend_startup_extensions();
     fn zend_init_internal_run_time_cache();
     static mut sapi_module: sapi_module_struct;

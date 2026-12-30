@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{siglongjmp, stat, strtoll};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -275,11 +276,6 @@ extern "C" {
         rvalue: *mut ::core::ffi::c_void,
         avalue: *mut *mut ::core::ffi::c_void,
     );
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,

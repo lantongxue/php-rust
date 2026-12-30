@@ -1,4 +1,5 @@
 use crate::ext_opcache_shared_alloc_mmap::zend_alloc_mmap_handlers;
+use php_zend_helpers::sys::{fcntl, open, snprintf};
 use php_zend_helpers::sys::{__errno_location, mkstemp, mprotect};
 use php_zend_helpers::sys::{close, free, malloc, memcpy, memset, strcmp, strerror, strncmp, unlink};
 use crate::ext_opcache_shared_alloc_posix::zend_alloc_posix_handlers;
@@ -11,19 +12,7 @@ extern "C" {
         __name: *const ::core::ffi::c_char,
         __flags: ::core::ffi::c_uint,
     ) -> ::core::ffi::c_int;
-    fn snprintf(
-        __s: *mut ::core::ffi::c_char,
-        __maxlen: size_t,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,

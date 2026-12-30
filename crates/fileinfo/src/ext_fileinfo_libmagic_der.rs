@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{strcmp, strlen, strncmp};
+use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{__ctype_b_loc, strlcpy};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -8,11 +9,6 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
+use php_zend_helpers::sys::{fcntl, open};
 use crate::fpm_process_ctl::fpm_pctl_kill_all;
 use crate::zlog::zlog_stream_init_ex;
 use php_zend_helpers::sys::{dup2, getppid, localtime, strftime, time};
@@ -58,16 +59,6 @@ extern "C" {
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
     static mut sapi_globals: sapi_globals_struct;
-    fn fcntl(
-        __fd: ::core::ffi::c_int,
-        __cmd: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

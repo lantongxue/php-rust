@@ -1,4 +1,5 @@
 use crate::ext_standard_string::php_basename;
+use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{gmtime_r, mktime};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, strpbrk, strtol, strtoul, time};
 use php_zend_helpers::sys::{memcpy, strchr, strlen, strrchr};
@@ -71,11 +72,6 @@ extern "C" {
         read_mode: php_uri_component_read_mode,
         silent: bool,
     ) -> *mut php_uri;
-    fn sscanf(
-        __s: *const ::core::ffi::c_char,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

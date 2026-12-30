@@ -1,12 +1,8 @@
 use php_zend_helpers::sys::{calloc, strstr};
+use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{mmap, munmap};
 extern "C" {
-    fn sscanf(
-        __s: *const ::core::ffi::c_char,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn execute_ex(execute_data: *mut zend_execute_data);
     static mut jit_globals: zend_jit_globals;
     fn zend_jit_check_support() -> ::core::ffi::c_int;

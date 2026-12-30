@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_php::fpm_php_soft_quit;
+use php_zend_helpers::sys::{fcntl};
 use php_zend_helpers::sys::{__errno_location, sigemptyset, socket, socketpair};
 use php_zend_helpers::sys::{close, getpid, memset, write};
 extern "C" {
@@ -28,11 +29,6 @@ extern "C" {
         __sig: ::core::ffi::c_int,
         __act: *const sigaction,
         __oact: *mut sigaction,
-    ) -> ::core::ffi::c_int;
-    fn fcntl(
-        __fd: ::core::ffi::c_int,
-        __cmd: ::core::ffi::c_int,
-        ...
     ) -> ::core::ffi::c_int;
     fn zend_signal_init();
 }

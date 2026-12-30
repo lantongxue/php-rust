@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_safe_bcmp::php_safe_bcmp;
+use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{memchr, memcmp, strchr, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -16,11 +17,6 @@ extern "C" {
         salt_len: ::core::ffi::c_int,
         quiet: bool,
     ) -> *mut zend_string;
-    fn sscanf(
-        __s: *const ::core::ffi::c_char,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

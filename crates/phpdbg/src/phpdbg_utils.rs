@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
+use php_zend_helpers::sys::{fcntl, ioctl};
 use php_zend_helpers::sys::{__sigsetjmp, fileno};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{free, getpid, memcmp, memcpy, strchr, strdup, strlen, strncasecmp};
@@ -103,16 +104,6 @@ extern "C" {
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn fcntl(
-        __fd: ::core::ffi::c_int,
-        __cmd: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn ioctl(
-        __fd: ::core::ffi::c_int,
-        __request: ::core::ffi::c_ulong,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

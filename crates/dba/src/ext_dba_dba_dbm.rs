@@ -60,11 +60,6 @@ extern "C" {
     fn firstkey() -> datum;
     fn nextkey(key: datum) -> datum;
     fn dbmclose() -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -297,6 +292,7 @@ pub const GC_STRING: ::core::ffi::c_int = IS_STRING
     | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
+use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{close, free, memset, strcmp};
 
 use php_zend_helpers::zend_string_falloc;

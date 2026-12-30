@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_switch_context;
+use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{__sigsetjmp, fstat, xmlStrlen};
 use php_zend_helpers::sys::{rename, time};
 use php_zend_helpers::sys::{close, free, malloc, memcmp, memcpy, memset, read, strchr, strcmp, strdup, strlen, strncasecmp, strncmp, strrchr, strstr, unlink, write};
@@ -187,11 +188,6 @@ extern "C" {
     ) -> xmlNsPtr;
     fn xmlGetLastError() -> xmlErrorPtr;
     static mut xmlFree: xmlFreeFunc;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

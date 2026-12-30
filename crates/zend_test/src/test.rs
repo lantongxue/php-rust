@@ -7,6 +7,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_opcache::ext_opcache_zend_accelerator_api::opcache_preloading;
+use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{__sigsetjmp, fread};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -62,11 +63,6 @@ extern "C" {
     ) -> *mut php_uri;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_static_method(
         ce: *mut zend_class_entry,

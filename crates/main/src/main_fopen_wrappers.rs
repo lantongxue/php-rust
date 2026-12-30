@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams_plain_wrapper::php_plain_files_wrapper;
+use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{fclose, fopen, getpwnam};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, getcwd, readlink, strlcpy, strncpy};
 use php_zend_helpers::sys::{close, memcpy, memset, strchr, strcmp, strlen, strncmp, strrchr};
@@ -109,11 +110,6 @@ extern "C" {
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
     static mut core_globals: _php_core_globals;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn virtual_file_ex(
         state: *mut cwd_state,
         path: *const ::core::ffi::c_char,

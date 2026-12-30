@@ -1,4 +1,5 @@
 use crate::zend_API::VaListImpl;
+use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{asctime, fclose, fflush, fopen, localtime};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{abort, exit, getpid, strcmp};
@@ -11,11 +12,6 @@ extern "C" {
 
 
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn vfprintf(
         __s: *mut FILE,
         __format: *const ::core::ffi::c_char,

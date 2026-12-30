@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{close, strcmp, strlen, unlink};
+use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{ftruncate, madvise, mkstemp, mmap, munmap};
 extern "C" {
     fn zend_error_noreturn(
@@ -12,11 +13,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __int64_t = i64;

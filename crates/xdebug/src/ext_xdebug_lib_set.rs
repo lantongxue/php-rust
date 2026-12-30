@@ -1,7 +1,6 @@
 use php_zend_helpers::sys::{calloc, free};
-extern "C" {
-    fn printf(__format: *const ::core::ffi::c_char, ...) -> ::core::ffi::c_int;
-}
+use php_zend_helpers::sys::{printf};
+
 pub type size_t = usize;
 pub type _xdebug_set = php_zend_layout::XdebugSet;
 pub type xdebug_set = _xdebug_set;

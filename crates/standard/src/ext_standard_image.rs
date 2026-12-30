@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_getc;
+use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{__errno_location, strtol};
 use php_zend_helpers::sys::{memcmp, memcpy, strcmp, strlen, strncmp, strrchr};
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
@@ -75,11 +76,6 @@ extern "C" {
         skip: skip_stream_t,
         features: *mut AvifInfoFeatures,
     ) -> AvifInfoStatus;
-    fn sscanf(
-        __s: *const ::core::ffi::c_char,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn add_index_string(arg: *mut zval, index: zend_ulong, str: *const ::core::ffi::c_char);
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);

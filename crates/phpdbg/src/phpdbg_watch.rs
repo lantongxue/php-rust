@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_btree::phpdbg_btree_init;
+use php_zend_helpers::sys::{ioctl};
 use php_zend_helpers::sys::{mprotect, sysconf};
 use php_zend_helpers::sys::{close, free, malloc, memcmp, memcpy, read};
 use crate::phpdbg_btree::phpdbg_btree_find;
@@ -120,11 +121,6 @@ extern "C" {
         __oldtype: *mut ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn pthread_cancel(__th: pthread_t) -> ::core::ffi::c_int;
-    fn ioctl(
-        __fd: ::core::ffi::c_int,
-        __request: ::core::ffi::c_ulong,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

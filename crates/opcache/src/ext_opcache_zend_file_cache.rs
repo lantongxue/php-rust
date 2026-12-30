@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{__errno_location, __sigsetjmp, flock, siglongjmp};
 use php_zend_helpers::sys::{close, memcmp, memcpy, read, strerror, strlen, unlink};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
@@ -82,11 +83,6 @@ extern "C" {
     static mut zend_system_id: [::core::ffi::c_char; 32];
     static mut zend_enum_object_handlers: zend_object_handlers;
     static mut jit_globals: zend_jit_globals;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn writev(
         __fd: ::core::ffi::c_int,
         __iovec: *const iovec,

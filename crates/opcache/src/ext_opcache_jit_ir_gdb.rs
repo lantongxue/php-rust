@@ -22,6 +22,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use ::core::ffi::{c_char, c_int, c_void};
+use php_zend_helpers::sys::{open, snprintf};
 use php_zend_helpers::sys::{readlink};
 use php_zend_helpers::sys::{close, free, malloc, read, strstr};
 
@@ -602,9 +603,7 @@ extern "C" {
 }
 
 extern "C" {
-    fn open(path: *const c_char, flags: c_int, ...) -> c_int;
     fn atoi(s: *const c_char) -> c_int;
-    fn snprintf(s: *mut c_char, n: usize, format: *const c_char, ...) -> c_int;
 }
 
 unsafe fn ir_gdb_register_code(object: *const c_void, size: usize) -> bool {
