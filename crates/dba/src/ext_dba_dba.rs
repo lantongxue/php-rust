@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateString, _php_stream_free, _php_stream_open_wrapper_ex, add_index_str, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_persistent_resource_ex, zend_std_cast_object_tostring, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_string, add_next_index_stringl, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_hash_add_new, zend_hash_apply_with_argument, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_index_del, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_parse_parameters_ex, zend_register_long_constant, zend_spprintf, zend_strpprintf, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -30,13 +31,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn dba_update_tcadb(
         info: *mut dba_info,
         key: *mut zend_string,
@@ -288,35 +282,6 @@ extern "C" {
     fn dba_delete_db1(info: *mut dba_info, key: *mut zend_string) -> zend_result;
     fn dba_delete_cdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_cast_object_tostring(
-        object: *mut zend_object,
-        writeobj: *mut zval,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn add_index_str(arg: *mut zval, index: zend_ulong, str: *mut zend_string);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
     fn zend_register_list_destructors_ex(
@@ -324,15 +289,6 @@ extern "C" {
         pld: rsrc_dtor_func_t,
         type_name: *const ::core::ffi::c_char,
         module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_persistent_resource_ex(
-        key: *mut zend_string,
-        rsrc_pointer: *mut ::core::ffi::c_void,
-        rsrc_type: ::core::ffi::c_int,
-    ) -> *mut zend_resource;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_ini_parse_quantity_warn, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_cast_object_tostring, zend_std_read_property, zend_std_unset_property, zend_std_write_property, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_math::rounding_mode_ce;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_properties_init, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_hash_find, zend_hash_str_update, zend_hash_update, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -38,53 +39,12 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_cast_object_tostring(
-        object: *mut zend_object,
-        writeobj: *mut zval,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_std_read_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn zend_std_write_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        value: *mut zval,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
-    fn zend_std_unset_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    );
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn zend_alter_ini_entry(
         name: *mut zend_string,
         new_value: *mut zend_string,
         modify_type: ::core::ffi::c_int,
         stage: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zend_ini_parse_quantity_warn(
-        value: *mut zend_string,
-        setting: *mut zend_string,
-    ) -> zend_long;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

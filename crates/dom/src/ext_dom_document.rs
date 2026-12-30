@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{expand_filepath, tsrm_realpath, zend_str_tolower_dup_ex};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_hash_destroy, zend_is_true, zend_parse_parameters, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
@@ -83,19 +84,7 @@ extern "C" {
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_str_tolower_dup_ex(
-        source: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
-    fn expand_filepath(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn xmlOutputBufferCreateBuffer(
         buffer: xmlBufferPtr,
         encoder: xmlCharEncodingHandlerPtr,

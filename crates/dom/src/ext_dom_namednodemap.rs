@@ -2,12 +2,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-extern "C" {
-    fn zend_create_internal_iterator_zval(
-        return_value: *mut zval,
-        obj: *mut zval,
-    ) -> zend_result;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -277,6 +272,7 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V5<zend_string, xmlC
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_ns_named_item_into_zval;

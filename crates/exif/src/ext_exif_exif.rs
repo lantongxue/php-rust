@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateString, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, add_index_double, add_index_long, add_index_string, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2, zend_register_ini_entries_ex, zend_try_assign_typed_ref_long, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_image::php_image_type_to_mime_type;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_hash_destroy, zend_parse_parameters, zend_register_long_constant, zend_spprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup, _safe_emalloc};
@@ -27,23 +28,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn expf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
     fn logf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
     fn zend_vspprintf(
@@ -53,34 +37,6 @@ extern "C" {
         ap: ::core::ffi::VaList,
     ) -> size_t;
     static mut module_registry: HashTable;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
-    fn add_index_double(arg: *mut zval, index: zend_ulong, d: ::core::ffi::c_double);
-    fn add_index_string(
-        arg: *mut zval,
-        index: zend_ulong,
-        str: *const ::core::ffi::c_char,
-    );
-    fn zend_try_assign_typed_ref_long(
-        ref_0: *mut zend_reference,
-        lval: zend_long,
-    ) -> zend_result;
     fn _safe_femalloc(
         nmemb: size_t,
         size: size_t,
@@ -111,18 +67,6 @@ extern "C" {
         return_size: *mut size_t,
         persistent: bool,
     ) -> zend_result;
-    fn zend_fetch_resource2(
-        res: *mut zend_resource,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

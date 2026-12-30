@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{add_index_long, zend_call_function};
 use crate::ext_apcu_apc::apc_find_serializer;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, ap_php_snprintf, php_error_docref, zend_error_noreturn, zend_hash_add_new, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup};
@@ -63,11 +64,6 @@ extern "C" {
         init_callback: apc_sma_malloc_init_f,
     ) -> *mut ::core::ffi::c_void;
     fn apc_sma_free(sma: *mut apc_sma_t, p: *mut ::core::ffi::c_void);
-    fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
-    fn zend_call_function(
-        fci: *mut zend_fcall_info,
-        fci_cache: *mut zend_fcall_info_cache,
-    ) -> zend_result;
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_signal_handler_unblock();
     static mut executor_globals: zend_executor_globals;

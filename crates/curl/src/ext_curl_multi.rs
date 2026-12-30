@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{add_index_string, get_active_function_name, zend_get_gc_buffer_create, zend_is_callable_ex, zend_llist_add_element, zend_llist_clean, zend_llist_count, zend_llist_init, zend_objects_not_comparable, zend_try_assign_typed_ref_long};
 use crate::ext_curl_interface::curl_ce;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_real_init_packed, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -22,38 +23,11 @@ extern "C" {
     fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
     fn _php_curl_cleanup_handle(_: *mut php_curl);
     static std_object_handlers: zend_object_handlers;
-    fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_is_callable_ex(
-        callable: *mut zval,
-        object: *mut zend_object,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-        fcc: *mut zend_fcall_info_cache,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> bool;
-    fn add_index_string(
-        arg: *mut zval,
-        index: zend_ulong,
-        str: *const ::core::ffi::c_char,
-    );
-    fn zend_try_assign_typed_ref_long(
-        ref_0: *mut zend_reference,
-        lval: zend_long,
-    ) -> zend_result;
-    fn zend_llist_init(
-        l: *mut zend_llist,
-        size: size_t,
-        dtor: llist_dtor_func_t,
-        persistent: ::core::ffi::c_uchar,
-    );
-    fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
     fn zend_llist_del_element(
         l: *mut zend_llist,
         element: *mut ::core::ffi::c_void,
         compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
-    fn zend_llist_clean(l: *mut zend_llist);
-    fn zend_llist_count(l: *mut zend_llist) -> size_t;
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
@@ -63,9 +37,7 @@ extern "C" {
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     static mut executor_globals: zend_executor_globals;
-    fn get_active_function_name() -> *const ::core::ffi::c_char;
     fn curl_multi_init() -> *mut ::core::ffi::c_void;
     fn curl_multi_add_handle(
         multi_handle: *mut ::core::ffi::c_void,

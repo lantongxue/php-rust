@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{php_file_le_pstream, php_file_le_stream, zend_call_function, zend_fetch_resource2, zend_fetch_resource2_ex, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string};
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
 use php_zend_helpers::core_api::{php_error_docref, zend_throw_exception, zend_throw_exception_ex, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::sys::{fileno};
@@ -26,33 +27,7 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type event_base = php_zend_layout::EventBase;
 extern "C" {
-    fn zend_call_function(
-        fci: *mut zend_fcall_info,
-        fci_cache: *mut zend_fcall_info_cache,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_long(
-        ref_0: *mut zend_reference,
-        lval: zend_long,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_string(
-        ref_0: *mut zend_reference,
-        string: *const ::core::ffi::c_char,
-    ) -> zend_result;
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_resource2(
-        res: *mut zend_resource,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_fetch_resource2_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn getsockname(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex, zend_fetch_resource_ex, zend_register_internal_class_with_flags};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{ap_php_snprintf, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_throw_error, zend_throw_exception, zend_zval_value_name};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -25,18 +26,6 @@ pub struct magic_set {
     _private: [u8; 0],
 }
 extern "C" {
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn magic_stream(_: magic_t, _: *mut php_stream) -> *const ::core::ffi::c_char;
     fn magic_setflags(_: magic_t, _: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn magic_open(_: ::core::ffi::c_int) -> magic_t;
@@ -63,33 +52,11 @@ extern "C" {
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> zend_result;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_resource_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_fetch_resource2_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,

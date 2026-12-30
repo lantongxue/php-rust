@@ -1,6 +1,7 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use php_zend_helpers::core_api2::{zend_string_concat3};
 use crate::ext_dom_private_data::php_dom_retrieve_templated_content;
 use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, zend_array_dup, zend_hash_add_empty_element, zend_hash_destroy, zend_hash_next_index_insert_new, zend_hash_str_add_new, zend_throw_error};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
@@ -26,14 +27,6 @@ extern "C" {
     ) -> bool;
     static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    fn zend_string_concat3(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-        str3: *const ::core::ffi::c_char,
-        str3_len: size_t,
-    ) -> *mut zend_string;
     fn xmlGetUTF8Char(
         utf: *const ::core::ffi::c_uchar,
         len: *mut ::core::ffi::c_int,

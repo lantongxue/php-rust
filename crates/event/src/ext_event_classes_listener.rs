@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_is_callable};
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_string, object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{evutil_closesocket, evutil_inet_ntop, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
@@ -12,11 +13,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
 extern "C" {
-    fn zend_is_callable(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-    ) -> bool;
     fn zend_fcall_info_init(
         callable: *mut zval,
         check_flags: uint32_t,

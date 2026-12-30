@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval};
 use crate::ext_dom_entityreference::dom_entity_reference_fetch_and_sync_declaration;
 use php_zend_helpers::core_api::{zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
@@ -12,10 +13,6 @@ extern "C" {
         offset: *const zval,
         type_0: ::core::ffi::c_int,
     );
-    fn zend_create_internal_iterator_zval(
-        return_value: *mut zval,
-        obj: *mut zval,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

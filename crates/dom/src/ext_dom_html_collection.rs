@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_std_get_gc};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{zend_std_get_properties, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
@@ -18,17 +19,11 @@ extern "C" {
     fn dom_modern_nodelist_get_index(
         offset: *const zval,
     ) -> dom_nodelist_dimension_index;
-    fn zend_std_get_gc(
-        object: *mut zend_object,
-        table: *mut *mut zval,
-        n: *mut ::core::ffi::c_int,
-    ) -> *mut HashTable;
     fn zend_illegal_container_offset(
         container: *const zend_string,
         offset: *const zval,
         type_0: ::core::ffi::c_int,
     );
-    fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     fn xmlHasNsProp(
         node: *const xmlNode,
         name: *const xmlChar,

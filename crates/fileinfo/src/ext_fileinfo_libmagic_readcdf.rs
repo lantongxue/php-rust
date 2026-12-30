@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_str_tolower_dup};
 use crate::ext_fileinfo_libmagic_cdf::cdf_tole2;
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location};
@@ -97,10 +98,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_str_tolower_dup(
-        source: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

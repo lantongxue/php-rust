@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_write};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_get_stream_context;
 use php_zend_helpers::core_api::{zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_value_error};
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, strstr, xmlStrEqual, xmlStrdup};
@@ -82,18 +83,6 @@ extern "C" {
         name: *const lxb_char_t,
         length: size_t,
     ) -> *const lxb_encoding_data_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn lxb_encoding_encode_iso_2022_jp_eof(
         ctx: *mut lxb_encoding_encode_t,
     ) -> lxb_status_t;
@@ -108,11 +97,6 @@ extern "C" {
         end: *const lxb_char_t,
     ) -> lxb_status_t;
     fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn lxb_html_document_destroy(
         document: *mut lxb_html_document_t,
     ) -> *mut lxb_html_document_t;
@@ -158,10 +142,6 @@ extern "C" {
     );
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlNewDocNode(
         doc: xmlDocPtr,

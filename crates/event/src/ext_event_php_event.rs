@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{convert_to_boolean, zend_declare_class_constant_long, zend_declare_class_constant_stringl, zend_declare_property_null, zend_objects_destroy_object, zend_objects_new, zend_register_internal_class, zend_register_internal_class_ex};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_zend_hash_init, object_properties_init, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_hash_add, zend_hash_destroy, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_register_string_constant, zend_std_get_properties, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
@@ -209,37 +210,8 @@ pub struct stack_st_void {
 extern "C" {
     fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class(
-        class_entry: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_register_internal_class_ex(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_declare_property_null(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        access_type: ::core::ffi::c_int,
-    );
-    fn zend_declare_class_constant_long(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: zend_long,
-    );
-    fn zend_declare_class_constant_stringl(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: *const ::core::ffi::c_char,
-        value_length: size_t,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn convert_to_boolean(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn zend_objects_destroy_object(object: *mut zend_object);
     fn event_config_free(cfg: *mut event_config);
     fn event_base_free(_: *mut event_base);
     fn event_set_log_callback(cb: event_log_cb);

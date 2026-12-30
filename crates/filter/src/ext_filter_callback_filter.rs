@@ -1,21 +1,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn zend_is_callable(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-    ) -> bool;
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
-    fn get_active_function_name() -> *const ::core::ffi::c_char;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -175,6 +160,7 @@ pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{_call_user_function_impl, get_active_function_name, zend_is_callable};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_type_error, zval_ptr_dtor};
 

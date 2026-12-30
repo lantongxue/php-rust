@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, OnUpdateStringUnempty, zend_ini_boolean_displayer_cb, zend_ini_parse_quantity_warn, zend_strtod, zend_try_assign_typed_ref_bool, zend_unregister_ini_entries_ex};
 use crate::ext_apcu_apc::_apc_register_serializer;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, php_error_docref, php_info_print_table_row, zend_hash_add_new, zend_hash_index_add_new, zend_hash_update, zend_long_to_str, zend_register_long_constant, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_safe_dtor};
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -44,58 +45,6 @@ extern "C" {
     fn apc_sma_get_avail_mem(sma: *mut apc_sma_t) -> size_t;
     fn apc_sma_free_info(sma: *mut apc_sma_t, info: *mut apc_sma_info_t);
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn zend_ini_parse_quantity_warn(
-        value: *mut zend_string,
-        setting: *mut zend_string,
-    ) -> zend_long;
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStringUnempty(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_try_assign_typed_ref_bool(
-        ref_0: *mut zend_reference,
-        val: bool,
-    ) -> zend_result;
-    fn zend_strtod(
-        s00: *const ::core::ffi::c_char,
-        se: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut sapi_module: sapi_module_struct;
 }

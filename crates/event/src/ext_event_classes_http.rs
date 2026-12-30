@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_is_callable};
 use crate::ext_event_php_event::php_event_base_ce;
 use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -19,11 +20,6 @@ pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
-    fn zend_is_callable(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-    ) -> bool;
     fn zend_fcall_info_init(
         callable: *mut zval,
         check_flags: uint32_t,

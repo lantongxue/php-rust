@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateString, zend_ini_parse_bool, zend_is_callable_ex, zend_iterator_init, zend_objects_store_put, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_string_concat3};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_hash_init, _zend_new_array, _zend_new_array_0, php_info_print_table_row, zend_argument_value_error, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_destroy, zend_hash_index_add, zend_hash_index_add_new, zend_hash_next_index_insert_new, zend_hash_str_add, zend_hash_str_add_new, zend_is_true, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_wrong_parameter_class_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrndup};
@@ -40,34 +41,6 @@ extern "C" {
     ) -> size_t;
     static mut zend_write: zend_write_func_t;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    fn zend_is_callable_ex(
-        callable: *mut zval,
-        object: *mut zend_object,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-        fcc: *mut zend_fcall_info_cache,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> bool;
     fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -76,23 +49,13 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_class_constant;
-    fn zend_iterator_init(iter: *mut zend_object_iterator);
     fn is_zend_ptr(ptr: *const ::core::ffi::c_void) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_string_concat3(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-        str3: *const ::core::ffi::c_char,
-        str3_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_store_put(object: *mut zend_object);
     static mut zend_ce_error: *mut zend_class_entry;
     fn zend_weakrefs_notify(object: *mut zend_object);
     static mut sapi_module: sapi_module_struct;

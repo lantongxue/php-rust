@@ -1,6 +1,7 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use php_zend_helpers::core_api2::{zend_str_toupper};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{_zend_hash_init, object_init_ex, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_binary_strcasecmp, zend_hash_destroy, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
@@ -68,7 +69,6 @@ extern "C" {
     static php_dom_obj_map_attributes: php_dom_obj_map_handler;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_str_toupper(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferCreateFilename(

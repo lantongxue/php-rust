@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_objects_not_comparable, zend_update_property};
 use crate::ext_curl_interface::curl_globals;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, object_init_ex, object_properties_init, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor, zval_try_get_long};
 use php_zend_helpers::sys::{memcpy, strlen};
@@ -7,14 +8,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_update_property(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: *mut zval,
-    );
     fn curl_share_init() -> *mut ::core::ffi::c_void;
     fn curl_share_setopt(
         share: *mut ::core::ffi::c_void,

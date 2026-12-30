@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{convert_to_array, convert_to_long};
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
 use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_hash_str_find, zend_parse_parameters, zend_throw_exception};
 use php_zend_helpers::sys::{__errno_location, setsockopt};
@@ -8,8 +9,6 @@ use crate::ext_event_src_util::_php_event_getsockname;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn convert_to_long(op: *mut zval);
-    fn convert_to_array(op: *mut zval);
     fn RAND_poll() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{add_index_string};
 use crate::ext_calendar_cal_unix::zif_unixtojd;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_hash_real_init_packed, zend_parse_parameters, zend_register_long_constant, zend_strpprintf, zend_value_error};
 use php_zend_helpers::sys::{strlen};
@@ -23,13 +24,7 @@ use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn add_index_string(
-        arg: *mut zval,
-        index: zend_ulong,
-        str: *const ::core::ffi::c_char,
-    );
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

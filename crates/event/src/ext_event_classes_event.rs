@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{convert_to_long, zend_is_callable};
 use crate::ext_event_php_event::php_event_ce;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use crate::ext_event_php_event::php_event_base_ce;
@@ -8,11 +9,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
 extern "C" {
-    fn zend_is_callable(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-    ) -> bool;
     fn zend_fcall_info_init(
         callable: *mut zval,
         check_flags: uint32_t,
@@ -21,7 +17,6 @@ extern "C" {
         callable_name: *mut *mut zend_string,
         error: *mut *mut ::core::ffi::c_char,
     ) -> zend_result;
-    fn convert_to_long(op: *mut zval);
     fn event_get_supported_methods() -> *mut *const ::core::ffi::c_char;
     fn event_new(
         _: *mut event_base,

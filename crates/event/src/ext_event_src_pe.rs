@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{convert_to_boolean};
 use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_private_key;
 use php_zend_helpers::core_api::{object_init_ex, zend_hash_index_find, zval_ptr_dtor};
 use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_local_cert;
@@ -10,7 +11,6 @@ pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
-    fn convert_to_boolean(op: *mut zval);
     fn event_pending(
         ev: *const event,
         events: ::core::ffi::c_short,

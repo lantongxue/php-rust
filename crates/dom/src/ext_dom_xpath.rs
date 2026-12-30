@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_release_fcall_info_cache};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, zend_argument_value_error, zend_hash_real_finit_packed, zend_is_true, zend_object_std_dtor, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{memchr, memcpy, strlen};
@@ -73,7 +74,6 @@ extern "C" {
     ) -> php_dom_in_scope_ns;
     static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
     fn zend_is_executing() -> bool;
