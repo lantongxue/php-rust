@@ -5892,3 +5892,59 @@ standard offset 2880。php-test
   extern 改 use 后再解包、hash/zval 声明
   去重隔离；standard offset 360 起。
   php-test 不刷新。
+
+- 第164轮（2026-12-30，head `e59af51a`，
+  零落后 R630、领先 1,583）：b1 zend-helpers
+  新增 core_api 隔离模块（173 个 canonical
+  声明，hash/zval/error/parse_parameters 等
+  src 定义族），删 TU 副本声明净 461 文件
+  +692/-12,794，8 段推送 `b0e1be17`
+  offset400 双边同 39 过/1 跳、Rust 独有
+  失败 0（首验 intl 多行 use 块内插入 import
+  致语法错、4 文件锚点不匹配恢复、ssh 断连
+  部分日志假绿均如实保留，import 改插首个
+  use 之前）。b2 名义化保留
+  NominalLxbCssSyntaxRule 21 +
+  NominalMysqlndDebug 9 +
+  NominalMysqlndProtocolFrameCodec 24 份
+  副本删除，净 48 文件 +145/-723，
+  `c2531b59` offset440 双边 40/40；
+  lxb_css_parser↔rule、cb_block↔at_rule、
+  mysqlnd authentication_plugin methods
+  别名环 E0391 恢复登记（未用 nominal 定义
+  留 zend-layout）。b3 zend-helpers 新增
+  core_api2 隔离模块（180 个 canonical
+  声明，register/declare/stream/ini 族），
+  删副本声明净 331 文件 +577/-6,570，
+  6 段推送 `5090a28d` offset480 双边同
+  39 过/1 跳。b4 同 crate extern 改 use
+  候选 434 处/107 文件 + transmute_const
+  解包候选 282 处，逐波恢复锚点不匹配
+  文件后净保留 3 文件 +26/-100，
+  `e59af51a` offset520 双边 40/40。
+  度量拆分（git grep 口径）：unsafe 本身
+  27,397 持平（声明去重/名义化不消 unsafe
+  定义，不冒充消除），extern "C"
+  5,853→5,814、*mut 259,310→252,143
+  （声明/副本文本删除），no_mangle 3,731、
+  static mut 3,910、transmute 3,775、
+  transmute_const 2,795、export_name 83
+  持平，forbid 15+64、crate 96，VPS 剩
+  9.7G/target 6.0G。尚未真正纯 Rust。
+  登记：剩余锚点 lxb_html_tree 31、
+  mysqlnd st_* 剩余（vio_data/unbuffered/
+  res/buffered/protocol_payload_decoder_
+  factory/protocol_frame_codec_data/
+  object_factory/connection_data/
+  authentication/stmt）、lxb_css_parser/
+  cb_block 21、lxb_encoding_data/
+  dom_document_type 10；extern 声明剩余
+  大头 lexbor_mraw/dom_node/stream
+  filter/register module-functions/declare
+  constant-property_info 族。下一轮：
+  mysqlnd st_* 名义化续、lexbor 锚点、
+  下一族声明去重隔离、声明去重后剥
+  no_mangle 与解包；standard offset 600 起。
+  可并行分片：锚点按 crate（mysqlnd/
+  lexbor）、声明去重按族、dl 登记表；
+  应用验证推送单线。php-test 不刷新。
