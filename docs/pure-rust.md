@@ -6237,3 +6237,61 @@ standard offset 2880。php-test
   src 模块 crate:: 引用普查、锚点按
   crate、dl 登记表；应用验证推送单线。
   php-test 不刷新。
+
+- 第 171 轮（2026-12-31）：ini-scanner
+  extern static 转 use + 剥 static 导出，
+  zend-core 迁入 10 个 forbid core 模块
+  （首验 E0432 缺 numeric-core 依赖、
+  E0308 ini_scanner_globals 锚点 cast，
+  保留修正）`bf0eb44e` offset1680 双边
+  同 23 过/17 跳。VaListImpl 自 zend_API
+  抽入 zend-core，迁入 zend_smart_str/
+  zend_iterators/zend_fibers（_erealloc2/
+  _ferealloc2/zend_create_graceful_exit
+  暂加导出+helpers 声明，待 zend_alloc/
+  exceptions 迁入回收；zend_mmap_set_name
+  定义随 fibers 迁入；首验 core 自引用、
+  zend_alloc 内部引用保留修正）
+  `95a0842a` offset1720 双边同 26 过/
+  14 跳。调用方转换+剥导出 17 处
+  （smart_str 4 符号 helpers 内部引用
+  恢复、zend_iterator_init intl 锚点
+  恢复、jit_ir 锚点文件恢复、fiber
+  参数 cast；首验失败保留）`5dabdc5c`
+  offset1760 双边同 21 过/1 失败/18 跳。
+  迁入 zend_highlight/zend_stream/
+  zend_list/zend_string（zend_printf/
+  zend_fopen static 暂加导出+helpers
+  声明，zend_string_delref helpers
+  镜像实现）`478c8aba` offset1800 双边
+  同 18 过/22 跳。调用方转换 122 文件
+  +剥导出（helpers 内部 3 声明恢复、
+  intl zend_string_init 锚点 3 文件恢复、
+  stream 首参全树 cast、链接恢复
+  le_index_ptr/zend_stream_fixup/interned
+  static 2 处；首验失败保留）`669a2717`
+  offset1840 双边同 0 过/3 失败/37 跳。
+  各批 Rust 独有失败 0。php -m 79 行差
+  仅 oracle 缺 PECL，zend-type-core
+  测试 239。度量拆分（git grep 口径）：
+  unsafe 本身 27,399→27,401（+2 字面量，
+  迁模块/剥导出不消 unsafe 定义，不
+  冒充消除），extern "C" 5,534→5,497，
+  no_mangle 3,584→3,540（净剥 44），
+  static mut 3,898→3,895，*mut
+  252,636→252,547，transmute 3,777、
+  transmute_const 2,795、export_name 83
+  持平，forbid 15+64、crate 97，zend-core
+  共 38 模块。VPS 剩 12G/target 3.2G。
+  尚未真正纯 Rust。登记：暂加导出
+  _erealloc2/_ferealloc2/graceful_exit/
+  zend_printf/zend_fopen 待对应模块迁入
+  回收；dump_*/realpath_cache_* 保留
+  导出待锚点解；mysqlnd/html_tree 名义
+  别名环仍阻断整簇。下一轮：zend-core
+  继续扩（zend_variables/zend_objects_API/
+  zend_gc 等评估）、锚点整簇名义化、
+  剥 no_mangle 与解包；standard offset
+  1880 起。可并行分片：src 模块 crate::
+  引用普查、锚点按 crate、dl 登记表；
+  应用验证推送单线。php-test 不刷新。
