@@ -1,4 +1,7 @@
 use php_c2rust_standard::ext_standard_quot_print::php_quot_print_decode;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__errno_location, strpbrk};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memmove, strchr, strlen, strncasecmp, strstr};
 use php_c2rust_main::main_main::php_get_internal_encoding;
@@ -50,7 +53,6 @@ extern "C" {
         modify_type: ::core::ffi::c_int,
         stage: ::core::ffi::c_int,
     ) -> zend_result;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn OnUpdateString(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,
@@ -185,8 +187,6 @@ extern "C" {
         ...
     );
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,

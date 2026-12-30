@@ -1,4 +1,6 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_import_node;
@@ -148,8 +150,6 @@ extern "C" {
         ...
     );
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlSplitQName2(name: *const xmlChar, prefix: *mut *mut xmlChar) -> *mut xmlChar;

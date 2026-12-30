@@ -25,7 +25,6 @@ extern "C" {
         array: *mut lexbor_array_obj_t,
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -92,6 +91,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_lexbor_helpers::lexbor_array_obj_get;
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
 use php_zend_helpers::sys::{memchr};
 
 use php_lexbor_helpers::lexbor_array_obj_length;

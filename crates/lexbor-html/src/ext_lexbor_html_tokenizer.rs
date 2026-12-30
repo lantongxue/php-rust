@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
 use php_zend_helpers::sys::{memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_clean;
@@ -41,7 +42,6 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
     fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lxb_html_tokenizer_state_script_data_before(
         tkz: *mut lxb_html_tokenizer_t,
         data: *const lxb_char_t,

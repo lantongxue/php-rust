@@ -1,4 +1,5 @@
 use crate::ext_intl_collator_methods::zif_collator_compare;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{getenv, memset, strlen};
 use crate::ext_intl_collator_methods::zif_collator_create;
 use crate::ext_intl_collator_methods::zif_collator_get_attribute;
@@ -238,7 +239,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_parse_quantity_warn(
         value: *mut zend_string,
         setting: *mut zend_string,

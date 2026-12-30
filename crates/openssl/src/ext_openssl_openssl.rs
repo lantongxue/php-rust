@@ -1,4 +1,7 @@
 use php_c2rust_standard::ext_standard_ftp_fopen_wrapper::php_stream_ftp_wrapper;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{CRYPTO_free, ERR_error_string_n, ERR_get_error, EVP_PKEY_type, OBJ_nid2ln, OBJ_nid2sn};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_standard::ext_standard_http_fopen_wrapper::php_stream_http_wrapper;
@@ -189,7 +192,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -839,8 +841,6 @@ extern "C" {
     fn BN_free(a: *mut BIGNUM);
     fn BN_bn2hex(a: *const BIGNUM) -> *mut ::core::ffi::c_char;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

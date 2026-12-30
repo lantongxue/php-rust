@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_stristr;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
 use php_zend_helpers::sys::{strlcpy, strnlen, time};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, memset, strlen, strncmp, strrchr, strstr};
 use php_c2rust_main::main_streams::_php_stream_tell;
@@ -45,10 +46,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
     fn _php_stream_seek(
         stream: *mut php_stream,
         offset: zend_off_t,

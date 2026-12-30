@@ -2,6 +2,9 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_math::rounding_mode_ce;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use php_c2rust_standard::ext_standard_math::php_math_round_mode_from_enum;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
@@ -79,7 +82,6 @@ extern "C" {
         modify_type: ::core::ffi::c_int,
         stage: ::core::ffi::c_int,
     ) -> zend_result;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_parse_quantity_warn(
         value: *mut zend_string,
         setting: *mut zend_string,
@@ -167,8 +169,6 @@ extern "C" {
     ) -> *mut zend_object;
     static mut zend_ce_stringable: *mut zend_class_entry;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

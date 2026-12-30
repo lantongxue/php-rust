@@ -2,6 +2,9 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_versioning::php_version_compare;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{floor, fmod, time, trunc};
 use php_zend_helpers::sys::{abs, memcmp, memcpy, memset, strcmp, strlen, strncasecmp};
 use php_c2rust_main::main_php_ini::cfg_get_entry;
@@ -225,7 +228,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_double(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -474,8 +476,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn strftime(
         __s: *mut ::core::ffi::c_char,
         __maxsize: size_t,

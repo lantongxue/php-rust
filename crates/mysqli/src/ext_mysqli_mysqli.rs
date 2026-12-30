@@ -1,4 +1,5 @@
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_register_api;
@@ -166,7 +167,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_boolean_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
     fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
     fn OnUpdateBool(

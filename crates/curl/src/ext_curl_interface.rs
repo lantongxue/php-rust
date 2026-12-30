@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strlen};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
@@ -105,7 +106,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_string_ex(
         name: *const ::core::ffi::c_char,
         name_length: size_t,

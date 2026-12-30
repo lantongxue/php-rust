@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use php_c2rust_main::main_main::php_child_init;
 use php_zend_helpers::sys::{strcmp, strlen};
 use php_c2rust_standard::ext_standard_dl::php_dl;
 use php_c2rust_main::main_fastcgi::fcgi_terminate;
@@ -43,7 +44,6 @@ extern "C" {
     fn zend_interned_strings_switch_storage(request: bool);
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
-    fn php_child_init();
     static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;

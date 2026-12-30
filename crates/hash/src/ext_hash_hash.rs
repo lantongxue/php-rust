@@ -2,6 +2,8 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_safe_bcmp::php_safe_bcmp;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__ctype_b_loc, explicit_bzero};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
@@ -238,8 +240,6 @@ extern "C" {
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut file_globals: php_file_globals;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_value_error: *mut zend_class_entry;

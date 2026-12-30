@@ -36,7 +36,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
         force_change: bool,
     ) -> zend_result;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
     fn zend_ini_boolean_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
     fn _call_user_function_impl(
@@ -463,6 +462,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{free, memcpy, strlen};
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;

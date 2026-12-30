@@ -1,13 +1,8 @@
 use php_c2rust_main::main_variables::php_default_treat_data;
+use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{strtok_r};
 use php_zend_helpers::sys::{strchr, strlen};
 extern "C" {
-    fn php_register_variable_safe(
-        var: *const ::core::ffi::c_char,
-        val: *const ::core::ffi::c_char,
-        val_len: size_t,
-        track_vars_array: *mut zval,
-    );
     fn _php_stream_copy_to_mem(
         src: *mut php_stream,
         maxlen: size_t,

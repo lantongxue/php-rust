@@ -1,4 +1,6 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{free, getenv, malloc, realloc, strcmp, strdup, strlen};
 use crate::ext_xdebug_debugger_com::xdebug_close_socket;
 use crate::ext_xdebug_debugger_com::xdebug_restart_debugger;
@@ -91,8 +93,6 @@ extern "C" {
     static mut sapi_globals: sapi_globals_struct;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn zend_get_exception_base(object: *const zend_object) -> *mut zend_class_entry;
     fn zend_clear_exception();
 }

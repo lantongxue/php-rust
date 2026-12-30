@@ -10,6 +10,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_printf::php_printf;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{getenv, memset, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -43,7 +44,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn OnUpdateLong(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,

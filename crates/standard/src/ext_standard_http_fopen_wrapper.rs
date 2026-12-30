@@ -1,4 +1,5 @@
 use crate::ext_standard_string::php_trim;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
 use php_zend_helpers::sys::{__ctype_b_loc, strlcpy, strpbrk};
 use php_zend_helpers::sys::{memchr, memcpy, memmove, memset, strchr, strlen, strncasecmp, strncmp, strrchr, strstr};
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
@@ -79,10 +80,6 @@ extern "C" {
         maxlen: size_t,
         returned_len: *mut size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn php_uri_struct_free(uri: *mut php_uri);
     fn php_uri_parse_to_struct(

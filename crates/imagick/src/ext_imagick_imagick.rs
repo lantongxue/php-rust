@@ -1,4 +1,7 @@
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageFile;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{MagickGetCopyright, MagickGetReleaseDate, MagickGetVersion, MagickQueryFormats, MagickRelinquishMemory};
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen};
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageBlob;
@@ -576,7 +579,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn OnUpdateBool(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,
@@ -646,8 +648,6 @@ extern "C" {
     static mut zend_ce_countable: *mut zend_class_entry;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::main_php_odbc_utils::php_odbc_connstr_is_quoted;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{close, free, memcpy, memset, read, strcasecmp, strlen, strncmp, strstr};
 use crate::main_php_odbc_utils::php_odbc_connstr_should_quote;
 use crate::main_php_odbc_utils::php_odbc_connstr_estimate_quote_length;
@@ -48,7 +49,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_boolean_displayer_cb(
         ini_entry: *mut zend_ini_entry,
         type_0: ::core::ffi::c_int,

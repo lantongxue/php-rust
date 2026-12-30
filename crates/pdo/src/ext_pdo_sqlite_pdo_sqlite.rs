@@ -1,4 +1,6 @@
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_function_internal;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memset, strlen};
 use crate::ext_pdo_sqlite_sqlite_driver::pdo_sqlite_create_aggregate_internal;
@@ -115,8 +117,6 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn sqlite3_db_config(_: *mut sqlite3, op: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn sqlite3_errmsg(_: *mut sqlite3) -> *const ::core::ffi::c_char;
     fn sqlite3_load_extension(

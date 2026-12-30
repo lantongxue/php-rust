@@ -1,3 +1,5 @@
+use php_c2rust_standard::ext_standard_md5::PHP_MD5Final;
+use php_c2rust_standard::ext_standard_md5::PHP_MD5InitArgs;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -10,8 +12,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     fn PHP_MD5Update(ctx: *mut PHP_MD5_CTX, data: *const ::core::ffi::c_void, size: size_t);
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn php_hash_unserialize_spec(
         hash: *mut php_hashcontext_object,
         zv: *const zval,

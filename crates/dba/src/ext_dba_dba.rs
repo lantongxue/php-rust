@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{free, memcpy, memset, strcasecmp, strchr, strcmp, strlen};
 use php_c2rust_main::main_streams::_php_stream_set_option;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
@@ -314,7 +315,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn OnUpdateString(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,

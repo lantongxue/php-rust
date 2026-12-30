@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_main::main_php_glob::php_globfree;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{dlclose, dlerror, dlopen, dlsym};
 use php_zend_helpers::sys::{close, free, malloc, memchr, memcmp, memcpy, memset, read, strcmp, strlen, strncmp};
 use crate::ext_ffi_ffi_parser::zend_ffi_parse_decl;
@@ -58,7 +60,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     ) -> zend_result;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
     fn OnUpdateString(
         entry: *mut zend_ini_entry,
@@ -291,7 +292,6 @@ extern "C" {
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
-    fn php_globfree(_: *mut php_glob_t);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

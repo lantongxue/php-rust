@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memset, strlen, strrchr};
 use php_c2rust_standard::ext_standard_string::php_stristr;
@@ -48,10 +49,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
     fn _php_stream_copy_to_mem(
         src: *mut php_stream,
         maxlen: size_t,

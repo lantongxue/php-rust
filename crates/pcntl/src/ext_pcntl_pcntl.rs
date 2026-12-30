@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_ticks::php_add_tick_function;
+use php_c2rust_main::main_main::php_child_init;
 use php_zend_helpers::sys::{__errno_location, fork, sysconf, waitpid};
 use php_zend_helpers::sys::{close, getpid, memcpy, memset, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -193,7 +194,6 @@ extern "C" {
         exception: *mut zend_object,
         add_previous: *mut zend_object,
     );
-    fn php_child_init();
     fn wait(__stat_loc: *mut ::core::ffi::c_int) -> __pid_t;
     fn waitid(
         __idtype: idtype_t,

@@ -111,8 +111,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut OnigEncodingASCII: OnigEncodingType;
     static mut OnigEncodingISO_8859_1: OnigEncodingType;
     static mut OnigEncodingISO_8859_2: OnigEncodingType;
@@ -713,6 +711,8 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__ctype_b_loc, strtoul};
 use php_zend_helpers::sys::{free, strcasecmp, strlen};
 

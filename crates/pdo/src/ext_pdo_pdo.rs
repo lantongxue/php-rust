@@ -1,4 +1,6 @@
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memset, strlen, strncmp};
 use crate::ext_pdo_pdo_dbh::pdo_dbh_init;
@@ -98,8 +100,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

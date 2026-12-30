@@ -2,6 +2,11 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_set_session_var;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_struct_free;
 use php_zend_helpers::sys::{free, memchr, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncmp};
 use php_c2rust_session::ext_session_session::php_get_session_var_str;
 use php_c2rust_session::ext_session_session::php_session_start;
@@ -56,16 +61,11 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn _php_stream_filter_append(
-        chain: *mut php_stream_filter_chain,
-        filter: *mut php_stream_filter,
-    );
     fn _php_stream_seek(
         stream: *mut php_stream,
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_uri_struct_free(uri: *mut php_uri);
     fn to_zval_user(
         ret: *mut zval,
         type_0: encodeTypePtr,
@@ -149,7 +149,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_long(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -447,8 +446,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,

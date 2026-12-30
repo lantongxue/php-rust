@@ -1,4 +1,5 @@
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_int64_to_data;
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strcmp};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_dec_to_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_create;
@@ -73,7 +74,6 @@ extern "C" {
     fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lxb_unicode_idna_to_unicode(
         idna: *mut lxb_unicode_idna_t,
         data: *const lxb_char_t,

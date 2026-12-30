@@ -1,4 +1,5 @@
 use crate::ext_standard_html::php_escape_html_entities;
+use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{free, strcasecmp, strchr, strlen};
 use crate::ext_standard_url::php_url_encode;
@@ -72,7 +73,6 @@ extern "C" {
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
     static mut module_registry: HashTable;
     fn zend_ini_sort_entries();
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_get_module_version(
         module_name: *const ::core::ffi::c_char,
     ) -> *const ::core::ffi::c_char;

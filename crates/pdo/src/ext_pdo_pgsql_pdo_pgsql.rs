@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_libpq_version;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{PQfreemem};
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen};
 use crate::ext_pdo_pgsql_pgsql_driver::pgsqlCopyFromArray_internal;
@@ -111,8 +113,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn PQescapeIdentifier(
         conn: *mut PGconn,
         str: *const ::core::ffi::c_char,

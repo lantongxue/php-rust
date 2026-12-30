@@ -2,6 +2,8 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_uri_php_uri_common::php_uri_property_read_helper;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_uri_php_uri_common::php_uri_property_write_str_helper;
 use crate::ext_uri_php_uri_common::php_uri_property_write_str_or_null_helper;
@@ -185,8 +187,6 @@ extern "C" {
         value: *mut zval,
     );
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

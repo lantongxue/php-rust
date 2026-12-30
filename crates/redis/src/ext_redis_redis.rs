@@ -2,6 +2,9 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_session_register_module;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{ZSTD_maxCLevel, rand};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen, strncasecmp};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
@@ -1303,7 +1306,6 @@ extern "C" {
         ...
     );
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -1423,8 +1425,6 @@ extern "C" {
     static mut zend_ce_iterator: *mut zend_class_entry;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn ZSTD_minCLevel() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_sodium_sodium_pwhash::zm_startup_sodium_password_hash;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{crypto_pwhash_str_needs_rehash, crypto_pwhash_str_verify};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -74,8 +76,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn sodium_version_string() -> *const ::core::ffi::c_char;
     fn sodium_library_version_major() -> ::core::ffi::c_int;
     fn sodium_library_version_minor() -> ::core::ffi::c_int;

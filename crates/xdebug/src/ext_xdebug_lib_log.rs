@@ -1,4 +1,6 @@
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, getenv, strcmp, strerror, strlen, strncmp, strstr};
 use php_c2rust_main::main_main::php_log_err_with_severity;
@@ -70,8 +72,6 @@ extern "C" {
     static mut sapi_module: sapi_module_struct;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

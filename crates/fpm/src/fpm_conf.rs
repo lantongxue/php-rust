@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{__ctype_b_loc, geteuid, strcpy, strtok};
 use php_zend_helpers::sys::{close, free, malloc, memset, read, realloc, strcasecmp, strcmp, strdup, strlen, strstr, unlink, write};
 use crate::fpm_events::fpm_event_support_edge_trigger;
@@ -79,7 +80,6 @@ extern "C" {
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
-    fn php_globfree(_: *mut php_glob_t);
     static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type size_t = usize;

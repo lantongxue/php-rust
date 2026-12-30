@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_destroy;
@@ -60,7 +61,6 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
     fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

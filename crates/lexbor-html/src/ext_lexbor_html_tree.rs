@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_create;
+use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
 use php_zend_helpers::sys::{memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_init;
 use php_c2rust_lexbor_ext::ext_lexbor_array::lexbor_array_clean;
@@ -110,7 +111,6 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
     fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
-    fn lexbor_array_obj_clean(array: *mut lexbor_array_obj_t);
     fn lexbor_array_delete(array: *mut lexbor_array_t, begin: size_t, length: size_t);
     fn lxb_html_tree_open_elements_remove_by_node(
         tree: *mut lxb_html_tree_t,

@@ -1,4 +1,6 @@
 use php_c2rust_session::ext_session_session::php_add_session_var;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memcpy};
 use php_c2rust_session::ext_session_session::php_set_session_var;
@@ -105,8 +107,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut core_globals: _php_core_globals;
 }
 pub type __uint128_t = u128;

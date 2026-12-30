@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_file::zif_fclose;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{dup};
 use php_zend_helpers::sys::{close, memcpy, strchr, strlen, strncasecmp, unlink};
 use php_c2rust_standard::ext_standard_file::zif_fwrite;
@@ -142,8 +144,6 @@ extern "C" {
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn BZ2_bzDecompressInit(
         strm: *mut bz_stream,
         verbosity: ::core::ffi::c_int,
