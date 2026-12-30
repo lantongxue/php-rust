@@ -57,11 +57,11 @@ pub use php_zend_core::zend_cpuinfo; // pure-Rust line round 169: crates/zend-co
 pub mod zend_default_classes;
 pub mod zend_enum;
 pub use php_zend_core::zend_gdb; // pure-Rust line round 169: crates/zend-core
-pub mod zend_generators;
+pub use php_zend_core::zend_generators; // pure-Rust line round 170: crates/zend-core
 pub mod zend_hrtime;
 pub mod zend_ini;
 pub mod zend_iterators;
-pub mod zend_virtual_cwd;
+pub use php_zend_core::zend_virtual_cwd; // pure-Rust line round 170: crates/zend-core
 pub mod zend_property_hooks;
 pub use php_zend_core::zend_vm_opcodes; // pure-Rust line round 169: crates/zend-core
 pub use php_c2rust_standard::ext_standard_basic_functions; // pure-Rust line: crates/standard
@@ -82,7 +82,7 @@ pub mod zend_smart_str;
 pub use php_zend_core::zend_multibyte; // pure-Rust line round 169: crates/zend-core
 pub mod zend_highlight_core;
 pub mod zend_highlight;
-pub mod zend_signal;
+pub use php_zend_core::zend_signal; // pure-Rust line round 170: crates/zend-core
 pub use php_c2rust_standard::ext_standard_string; // pure-Rust line: crates/standard
 pub use php_c2rust_main::main_streams; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_streams_plain_wrapper; // pure-Rust line: crates/main
@@ -119,7 +119,7 @@ pub mod scdf;
 pub mod dce;
 pub mod compact_literals;
 pub mod zend_cfg;
-pub mod zend_dump;
+pub use php_zend_core::zend_dump; // pure-Rust line round 170: crates/zend-core
 pub mod dfa_pass;
 pub mod zend_ssa;
 pub mod block_pass;
@@ -153,7 +153,7 @@ pub mod zend_alloc_shim;
 pub mod zend_alloc_shim_generated;
 pub mod zend_exceptions;
 pub mod zend_execute_API;
-pub mod zend_float;
+pub use php_zend_core::zend_float; // pure-Rust line round 170: crates/zend-core
 pub mod zend_gc;
 pub mod harness;
 // Round 501: lexbor encoding/url/unicode/punycode live in their own
@@ -178,7 +178,7 @@ pub mod zend_object_handlers;
 pub mod zend_objects;
 pub mod zend_objects_API;
 pub mod zend_operators;
-pub mod zend_strtod;
+pub use php_zend_core::zend_strtod; // pure-Rust line round 170: crates/zend-core
 pub mod zend_variables;
 pub mod zend_hash;
 pub mod zend_string;

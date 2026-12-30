@@ -270,8 +270,8 @@ pub const IS_NEVER: uint32_t = 17 as uint32_t;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 
-use php_zend_core::zend_vm_opcodes::zend_get_opcode_flags;
-use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
+use crate::zend_vm_opcodes::zend_get_opcode_flags;
+use crate::zend_vm_opcodes::zend_get_opcode_name;
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::sys::{fprintf};
 
