@@ -1,4 +1,5 @@
 use crate::ext_standard_exec::php_escape_shell_cmd;
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_binary_strcasecmp, zend_spprintf, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{pclose, popen};
@@ -62,14 +63,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     fn strsignal(__sig: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_ini_string_ex(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -82,37 +75,14 @@ extern "C" {
         orig: bool,
         exists: *mut bool,
     ) -> *mut zend_string;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_lineno() -> uint32_t;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_format_date(
         format: *const ::core::ffi::c_char,
         format_len: size_t,

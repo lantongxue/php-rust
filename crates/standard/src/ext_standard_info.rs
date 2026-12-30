@@ -1,4 +1,5 @@
 use crate::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, zend_argument_value_error, zend_hash_copy, zend_hash_destroy, zend_hash_str_find, zend_spprintf, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree, _estrdup};
 use php_zend_helpers::sys::{localtime_r};
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -58,17 +59,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
     fn get_zend_version() -> *const ::core::ffi::c_char;
     fn zend_print_zval_r(expr: *mut zval, indent: ::core::ffi::c_int);
     fn zend_print_zval_r_to_str(expr: *mut zval, indent: ::core::ffi::c_int) -> *mut zend_string;
@@ -78,44 +68,11 @@ extern "C" {
     fn zend_get_module_version(
         module_name: *const ::core::ffi::c_char,
     ) -> *const ::core::ffi::c_char;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn is_zend_mm() -> bool;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_copy(
-        target: *mut HashTable,
-        source: *const HashTable,
-        pCopyConstructor: copy_ctor_func_t,
-    );
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut sapi_module: sapi_module_struct;
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);

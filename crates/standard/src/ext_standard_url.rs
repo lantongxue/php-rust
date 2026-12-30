@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_stringl_ex, add_next_index_str, add_next_index_stringl, zend_argument_value_error, zend_hash_add_new, zend_hash_str_find, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{strchr, strlen};
@@ -52,38 +53,8 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
-    fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
-    fn add_next_index_stringl(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> zend_result;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn convert_to_array(op: *mut zval);
     fn zend_fetch_resource_ex(
         res: *mut zval,

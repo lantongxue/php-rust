@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{close, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp, strstr, strtoll};
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_value_error, zend_throw_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup};
 use php_zend_helpers::sys::{fstat};
 use php_zend_helpers::sys::{__errno_location, dup, strtok_r};
@@ -116,20 +117,8 @@ extern "C" {
     static mut stdin: *mut FILE;
     static mut stdout: *mut FILE;
     static mut stderr: *mut FILE;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn getdtablesize() -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

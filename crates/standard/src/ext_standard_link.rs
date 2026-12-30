@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::core_api::{php_error_docref, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree, _estrndup};
 use php_zend_helpers::sys::{lstat};
 use php_zend_helpers::sys::{__errno_location, readlink};
@@ -30,14 +31,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn link(
         __from: *const ::core::ffi::c_char,
         __to: *const ::core::ffi::c_char,
@@ -46,12 +39,6 @@ extern "C" {
         __from: *const ::core::ffi::c_char,
         __to: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,

@@ -1,4 +1,5 @@
 use crate::ext_standard_url::php_url_free;
+use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_binary_strcasecmp, zend_hash_add_empty_element, zend_hash_clean, zend_hash_destroy, zend_hash_find, zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree, _estrndup};
 use php_zend_helpers::sys::{__ctype_tolower_loc, strtok_r};
 use php_zend_helpers::sys::{free, malloc, memcmp, memmove, memset, strcasecmp, strchr, strlen, strncasecmp};
@@ -67,34 +68,7 @@ extern "C" {
         module_type: ::core::ffi::c_int,
     );
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_add_empty_element(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn php_escape_html_entities_ex(

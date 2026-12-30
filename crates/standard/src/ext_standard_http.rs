@@ -1,4 +1,5 @@
 use crate::ext_standard_url::php_url_encode;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_argument_type_error, zend_binary_strcasecmp, zend_error, zend_spprintf, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_standard_url::php_raw_url_encode;
@@ -60,19 +61,6 @@ extern "C" {
         prop_info_name: *mut zend_string,
         is_dynamic: bool,
     ) -> zend_result;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_unmangle_property_name_ex(
         name: *const zend_string,
         class_name: *mut *const ::core::ffi::c_char,
@@ -81,17 +69,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_ini_parse_quantity(value: *mut zend_string, errstr: *mut *mut zend_string)
         -> zend_long;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,
@@ -107,16 +84,7 @@ extern "C" {
         str3_len: size_t,
     ) -> *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_double_to_str(num: ::core::ffi::c_double) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;

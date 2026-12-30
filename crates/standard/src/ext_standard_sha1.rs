@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_md5::make_digest_ex;
+use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -38,14 +39,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

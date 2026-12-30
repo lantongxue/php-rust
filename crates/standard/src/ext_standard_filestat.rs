@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_stringl_ex, php_error_docref, zend_argument_value_error, zend_hash_next_index_insert, zend_hash_str_add_new, zend_hash_str_update, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{chmod, fclose, fopen, getpwnam};
 use php_zend_helpers::sys::{__errno_location, chown, getgid, getgroups, getuid};
@@ -48,63 +49,12 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     static mut basic_globals: php_basic_globals;
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
-    fn add_assoc_bool_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t, b: bool);
-    fn add_assoc_double_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        d: ::core::ffi::c_double,
-    );
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn lchown(
         __file: *const ::core::ffi::c_char,
         __owner: __uid_t,
         __group: __gid_t,
     ) -> ::core::ffi::c_int;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_add_new(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{getpid};
+use php_zend_helpers::core_api::{zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{getgid, getuid};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -22,7 +23,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn zend_wrong_parameters_none_error();
     fn sapi_get_stat() -> *mut zend_stat_t;
 }
 pub type size_t = usize;

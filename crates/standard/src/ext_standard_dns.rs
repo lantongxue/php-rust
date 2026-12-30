@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_network_gethostbyname;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_destroy, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{__errno_location, gethostname, inet_ntop, inet_pton};
 use php_zend_helpers::sys::{free, memcpy, memset, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -12,40 +13,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_string(arg: *mut zval, str: *const ::core::ffi::c_char) -> zend_result;
-    fn add_next_index_stringl(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn getnameinfo(
         __sa: *const sockaddr,
         __salen: socklen_t,

@@ -24,41 +24,13 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,
         str2: *const ::core::ffi::c_char,
         str2_len: size_t,
     ) -> *mut zend_string;
-    fn zend_hash_index_update(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -338,6 +310,7 @@ pub union Copy64_0 {
     pub i: uint64_t,
 }
 use php_zend_helpers::atoi;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_value_error, zend_array_destroy, zend_hash_index_update, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{__errno_location, strtol};
 use php_zend_helpers::sys::{memcpy, memset};

@@ -9,13 +9,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_zval_get_legacy_type(arg: *const zval) -> *mut zend_string;
     fn zend_is_callable_ex(
         callable: *mut zval,
         object: *mut zend_object,
@@ -34,36 +27,13 @@ extern "C" {
         ref_0: *mut zend_reference,
         str: *mut zend_string,
     ) -> zend_result;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn _convert_to_string(op: *mut zval);
     fn convert_to_long(op: *mut zval);
     fn convert_to_double(op: *mut zval);
     fn convert_to_null(op: *mut zval);
     fn convert_to_boolean(op: *mut zval);
     fn convert_to_array(op: *mut zval);
     fn convert_to_object(op: *mut zval);
-    fn zend_is_true(op: *const zval) -> bool;
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_rsrc_list_get_rsrc_type(
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
@@ -378,6 +348,7 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::core_api::{_convert_to_string, zend_argument_value_error, zend_binary_strcasecmp, zend_is_true, zend_strpprintf, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_get_legacy_type, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{strlen};
 

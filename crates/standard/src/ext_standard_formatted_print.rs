@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_snprintf::php_conv_fp;
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_count_error, zend_error_noreturn, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{__ctype_b_loc, strtoll};
 use php_zend_helpers::sys::{memchr, memcpy, strlen};
@@ -49,21 +50,6 @@ extern "C" {
         buf: *const ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn zend_argument_count_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,
@@ -72,12 +58,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn localeconv() -> *mut lconv;
 }
 pub type __uint8_t = u8;

@@ -14,7 +14,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn add_index_double(arg: *mut zval, index: zend_ulong, d: ::core::ffi::c_double);
     fn add_index_string(arg: *mut zval, index: zend_ulong, str: *const ::core::ffi::c_char);
@@ -38,21 +37,11 @@ extern "C" {
         string: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     fn zend_strtod(
         s00: *const ::core::ffi::c_char,
         se: *mut *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_double;
     fn convert_to_null(op: *mut zval);
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -247,6 +236,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, ap_php_snprintf, zend_value_error, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{__ctype_b_loc, strtoll};
 use php_zend_helpers::sys::{memset, strlen};
