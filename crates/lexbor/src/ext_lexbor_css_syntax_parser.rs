@@ -185,26 +185,7 @@ pub type lxb_css_parser_state = php_lexbor_layout::LxbCssParserState<lxb_css_par
 pub type lxb_css_parser_state_f = php_zend_layout::LxbCssParserStateF<lxb_css_parser_t, lxb_css_syntax_token_t>;
 pub type lxb_css_parser_t = lxb_css_parser;
 pub type lxb_css_syntax_rule_t = lxb_css_syntax_rule;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_syntax_rule {
-    pub phase: lxb_css_syntax_state_f,
-    pub state: lxb_css_parser_state_f,
-    pub back: lxb_css_syntax_state_f,
-    pub back_state: lxb_css_parser_state_f,
-    pub context: *mut ::core::ffi::c_void,
-    pub context_old: *mut ::core::ffi::c_void,
-    pub returned: *mut ::core::ffi::c_void,
-    pub cbx: C2RustUnnamed_0,
-    pub offset: size_t,
-    pub deep: size_t,
-    pub begin: size_t,
-    pub block_end: lxb_css_syntax_token_type_t,
-    pub nested: bool,
-    pub skip_consume: bool,
-    pub important: bool,
-    pub failed: bool,
-}
+pub type lxb_css_syntax_rule = php_zend_layout::NominalLxbCssSyntaxRule<lxb_css_parser_t, lxb_css_syntax_token_t, C2RustUnnamed_0, lxb_css_syntax_token_type_t>;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V2<lxb_css_syntax_cb_base_t, lxb_css_syntax_cb_list_rules_t, lxb_css_syntax_cb_at_rule_t, lxb_css_syntax_cb_qualified_rule_t, lxb_css_syntax_cb_components_t, lxb_css_syntax_cb_declarations_t, lxb_css_syntax_cb_function_t, lxb_css_syntax_cb_block_t, lxb_css_syntax_cb_pipe_t>;
 pub type lxb_css_syntax_cb_pipe_t = lxb_css_syntax_cb_pipe;
 pub type lxb_css_syntax_cb_pipe = php_lexbor_layout::LxbCssSyntaxCbPipe<lxb_css_syntax_cb_base_t, lxb_css_parser_state_f>;

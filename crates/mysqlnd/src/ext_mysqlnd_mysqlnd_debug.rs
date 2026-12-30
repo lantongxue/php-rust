@@ -260,21 +260,7 @@ pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub type st_mysqlnd_plugin_header = php_zend_layout::StMysqlndPluginHeader<C2RustUnnamed_16, C2RustUnnamed_15>;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V18<enum_func_status>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V20<MYSQLND_STATS, MYSQLND_STRING>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_debug {
-    pub stream: *mut php_stream,
-    pub flags: ::core::ffi::c_uint,
-    pub nest_level_limit: ::core::ffi::c_uint,
-    pub pid: ::core::ffi::c_int,
-    pub file_name: *mut ::core::ffi::c_char,
-    pub call_stack: zend_stack,
-    pub call_time_stack: zend_stack,
-    pub not_filtered_functions: HashTable,
-    pub function_profiles: HashTable,
-    pub m: *mut st_mysqlnd_debug_methods,
-    pub skip_functions: *mut *const ::core::ffi::c_char,
-}
+pub type st_mysqlnd_debug = php_zend_layout::NominalMysqlndDebug<php_stream, zend_stack, HashTable, enum_func_status>;
 pub type st_mysqlnd_debug_methods = php_zend_layout::StMysqlndDebugMethods<MYSQLND_DEBUG, enum_func_status>;
 pub type MYSQLND_DEBUG = st_mysqlnd_debug;
 #[derive(Copy, Clone)]

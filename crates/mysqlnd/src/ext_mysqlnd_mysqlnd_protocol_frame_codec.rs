@@ -726,13 +726,7 @@ pub struct st_mysqlnd_protocol_frame_codec_data {
 pub type st_mysqlnd_protocol_packet_frame_codec_methods = php_zend_layout::StMysqlndProtocolPacketFrameCodecMethods<func_mysqlnd_pfc__init, func_mysqlnd_pfc__dtor, func_mysqlnd_pfc__reset, func_mysqlnd_pfc__set_client_option, func_mysqlnd_pfc__decode, func_mysqlnd_pfc__encode, func_mysqlnd_pfc__send, func_mysqlnd_pfc__receive, func_mysqlnd_pfc__read_compressed_packet_from_stream_and_fill_read_buffer, func_mysqlnd_pfc__free_contents>;
 pub type func_mysqlnd_pfc__free_contents = php_zend_layout::FuncMysqlndPfcFreeContents<MYSQLND_PFC>;
 pub type MYSQLND_PFC = st_mysqlnd_protocol_frame_codec;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_protocol_frame_codec {
-    pub cmd_buffer: MYSQLND_CMD_BUFFER,
-    pub data: *mut st_mysqlnd_protocol_frame_codec_data,
-    pub persistent: bool,
-}
+pub type st_mysqlnd_protocol_frame_codec = php_zend_layout::NominalMysqlndProtocolFrameCodec<MYSQLND_CMD_BUFFER, st_mysqlnd_protocol_frame_codec_data>;
 pub type func_mysqlnd_pfc__read_compressed_packet_from_stream_and_fill_read_buffer = php_zend_layout::FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer<MYSQLND_PFC, MYSQLND_VIO, MYSQLND_STATS, MYSQLND_ERROR_INFO, enum_func_status>;
 pub type MYSQLND_STATS = st_mysqlnd_stats;
 pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
@@ -1078,21 +1072,7 @@ pub type func_mysqlnd_object_factory__get_pfc = php_zend_layout::FuncMysqlndObje
 pub type func_mysqlnd_object_factory__get_prepared_statement = php_zend_layout::FuncMysqlndObjectFactoryGetPreparedStatement<MYSQLND_CONN_DATA, MYSQLND_STMT>;
 pub type func_mysqlnd_object_factory__clone_connection_object = php_zend_layout::FuncMysqlndObjectFactoryCloneConnectionObject<MYSQLND>;
 pub type func_mysqlnd_object_factory__get_connection = php_zend_layout::FuncMysqlndObjectFactoryGetConnection<st_mysqlnd_object_factory_methods, MYSQLND>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_debug {
-    pub stream: *mut php_stream,
-    pub flags: ::core::ffi::c_uint,
-    pub nest_level_limit: ::core::ffi::c_uint,
-    pub pid: ::core::ffi::c_int,
-    pub file_name: *mut ::core::ffi::c_char,
-    pub call_stack: zend_stack,
-    pub call_time_stack: zend_stack,
-    pub not_filtered_functions: HashTable,
-    pub function_profiles: HashTable,
-    pub m: *mut st_mysqlnd_debug_methods,
-    pub skip_functions: *mut *const ::core::ffi::c_char,
-}
+pub type st_mysqlnd_debug = php_zend_layout::NominalMysqlndDebug<php_stream, zend_stack, HashTable, enum_func_status>;
 pub type st_mysqlnd_debug_methods = php_zend_layout::StMysqlndDebugMethods<MYSQLND_DEBUG, enum_func_status>;
 pub type MYSQLND_DEBUG = st_mysqlnd_debug;
 pub type _zend_mysqlnd_globals = php_zend_layout::ZendMysqlndGlobals<MYSQLND_DEBUG>;

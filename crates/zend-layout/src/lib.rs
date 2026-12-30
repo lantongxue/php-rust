@@ -22773,3 +22773,94 @@ pub struct NominalLxbCssRule<Memory> {
     pub memory: *mut Memory,
     pub ref_count: usize,
 }
+
+/// Nominal lxb_css_syntax_rule (round 164): state fn types
+/// constructed with Self breaking the alias cycle.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbCssSyntaxRule<Parser, Token, Cbx, BlockEnd> {
+    pub phase: LxbCssSyntaxStateF<Parser, Token, Self>,
+    pub state: LxbCssParserStateF<Parser, Token>,
+    pub back: LxbCssSyntaxStateF<Parser, Token, Self>,
+    pub back_state: LxbCssParserStateF<Parser, Token>,
+    pub context: *mut core::ffi::c_void,
+    pub context_old: *mut core::ffi::c_void,
+    pub returned: *mut core::ffi::c_void,
+    pub cbx: Cbx,
+    pub offset: usize,
+    pub deep: usize,
+    pub begin: usize,
+    pub block_end: BlockEnd,
+    pub nested: bool,
+    pub skip_consume: bool,
+    pub important: bool,
+    pub failed: bool,
+}
+/// Nominal lxb_css_syntax_cb_block (round 164).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbCssSyntaxCbBlock<Cb, Parser, Token, AtRule, Decl, Qual> {
+    pub cb: Cb,
+    pub next: LxbCssParserStateF<Parser, Token>,
+    pub at_rule: LxbCssSyntaxBeginAtRuleF<Parser, Token, AtRule>,
+    pub declarations: LxbCssSyntaxBeginDeclarationsF<Parser, Token, Decl>,
+    pub qualified_rule: LxbCssSyntaxBeginQualifiedRuleF<Parser, Token, Qual>,
+}
+/// Nominal lxb_css_parser (round 164).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbCssParser<Tkz, Selectors, Memory, Rule, State, Type, Token, Str, Log, Stage, Offset, Status> {
+    pub tkz: *mut Tkz,
+    pub selectors: *mut Selectors,
+    pub memory: *mut Memory,
+    pub rules_begin: *mut Rule,
+    pub rules_end: *mut Rule,
+    pub rules: *mut Rule,
+    pub states_begin: *mut State,
+    pub states_end: *mut State,
+    pub states: *mut State,
+    pub types_begin: *mut Type,
+    pub types_end: *mut Type,
+    pub types_pos: *mut Type,
+    pub token_end: Token,
+    pub str_0: Str,
+    pub str_size: usize,
+    pub log: *mut Log,
+    pub stage: Stage,
+    pub offset: Offset,
+    pub loop_0: bool,
+    pub fake_null: bool,
+    pub my_tkz: bool,
+    pub status: Status,
+}
+/// Nominal st_mysqlnd_debug (round 164): methods with Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndDebug<Stream, Stack, Hash, Status> {
+    pub stream: *mut Stream,
+    pub flags: core::ffi::c_uint,
+    pub nest_level_limit: core::ffi::c_uint,
+    pub pid: core::ffi::c_int,
+    pub file_name: *mut core::ffi::c_char,
+    pub call_stack: Stack,
+    pub call_time_stack: Stack,
+    pub not_filtered_functions: Hash,
+    pub function_profiles: Hash,
+    pub m: *mut StMysqlndDebugMethods<Self, Status>,
+    pub skip_functions: *mut *const core::ffi::c_char,
+}
+/// Nominal st_mysqlnd_protocol_frame_codec (round 164).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndProtocolFrameCodec<CmdBuffer, Data> {
+    pub cmd_buffer: CmdBuffer,
+    pub data: *mut Data,
+    pub persistent: bool,
+}
+/// Nominal st_mysqlnd_authentication_plugin (round 164).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndAuthenticationPlugin<Header, Methods> {
+    pub plugin_header: Header,
+    pub methods: Methods,
+}
