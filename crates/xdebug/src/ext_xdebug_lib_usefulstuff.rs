@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_str_add_fmt};
 use php_zend_helpers::core_api2::{zend_ini_string};
 use php_c2rust_random::ext_random_random::php_combined_lcg;
 use php_zend_helpers::core_api::{zend_hash_str_find};
@@ -25,7 +26,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
     fn freopen(
         __filename: *const ::core::ffi::c_char,

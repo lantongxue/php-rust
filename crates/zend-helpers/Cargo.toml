@@ -13,3 +13,4 @@ path = "src/lib.rs"
 php-zend-layout = { path = "../zend-layout" }
 php-zend-type-core = { path = "../zend-type-core" }
 php-zend-numeric-core = { path = "../zend-numeric-core" }
+php-xml-layout = { path = "../xml-layout" }

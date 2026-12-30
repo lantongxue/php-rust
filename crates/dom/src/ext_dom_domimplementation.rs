@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlAddChild, xmlCreateIntSubset, xmlDocSetRootElement, xmlFreeDoc, xmlFreeURI, xmlNewDoc, xmlNewDocNode, xmlNewDocRawNode, xmlNewNs, xmlParseURI, xmlStrchr, xmlValidateQName};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error};
 use php_zend_helpers::sys::{strstr, xmlStrdup, xmlStrlen};
@@ -32,41 +33,7 @@ extern "C" {
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
     static mut zend_empty_string: *mut zend_string;
-    fn xmlStrchr(str: *const xmlChar, val: xmlChar) -> *const xmlChar;
-    fn xmlValidateQName(
-        value: *const xmlChar,
-        space: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xmlCreateIntSubset(
-        doc: xmlDocPtr,
-        name: *const xmlChar,
-        ExternalID: *const xmlChar,
-        SystemID: *const xmlChar,
-    ) -> xmlDtdPtr;
-    fn xmlNewNs(
-        node: xmlNodePtr,
-        href: *const xmlChar,
-        prefix: *const xmlChar,
-    ) -> xmlNsPtr;
-    fn xmlNewDoc(version: *const xmlChar) -> xmlDocPtr;
-    fn xmlFreeDoc(cur: xmlDocPtr);
-    fn xmlNewDocNode(
-        doc: xmlDocPtr,
-        ns: xmlNsPtr,
-        name: *const xmlChar,
-        content: *const xmlChar,
-    ) -> xmlNodePtr;
-    fn xmlNewDocRawNode(
-        doc: xmlDocPtr,
-        ns: xmlNsPtr,
-        name: *const xmlChar,
-        content: *const xmlChar,
-    ) -> xmlNodePtr;
-    fn xmlDocSetRootElement(doc: xmlDocPtr, root: xmlNodePtr) -> xmlNodePtr;
-    fn xmlAddChild(parent: xmlNodePtr, cur: xmlNodePtr) -> xmlNodePtr;
     static mut xmlFree: xmlFreeFunc;
-    fn xmlParseURI(str: *const ::core::ffi::c_char) -> xmlURIPtr;
-    fn xmlFreeURI(uri: xmlURIPtr);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

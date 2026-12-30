@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_strndup};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use php_zend_helpers::sys::{fclose, fopen, fread};
 use php_zend_helpers::sys::{memrchr};
@@ -9,12 +10,7 @@ use crate::ext_xdebug_lib_str::xdebug_sprintf;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
-extern "C" {
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-}
+
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;
 pub type __off64_t = ::core::ffi::c_long;

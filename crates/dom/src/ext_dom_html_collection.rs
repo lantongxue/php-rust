@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlHasNsProp};
 use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_std_get_gc};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{zend_std_get_properties, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
@@ -24,11 +25,6 @@ extern "C" {
         offset: *const zval,
         type_0: ::core::ffi::c_int,
     );
-    fn xmlHasNsProp(
-        node: *const xmlNode,
-        name: *const xmlChar,
-        nameSpace: *const xmlChar,
-    ) -> xmlAttrPtr;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

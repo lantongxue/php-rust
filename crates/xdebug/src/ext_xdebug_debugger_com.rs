@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_str_add_fmt, xdebug_str_new};
 use php_zend_helpers::core_api3::{zend_set_timeout, zend_unset_timeout};
 use php_zend_helpers::core_api2::{zend_ini_get_value};
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
@@ -41,8 +42,6 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_handler_dbgp: xdebug_remote_handler;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_str_add_fmt, xdebug_str_new, xdebug_strndup};
 use php_zend_helpers::core_api2::{zend_read_property, zend_unmangle_property_name_ex};
 use crate::ext_xdebug_lib_lib::xdebug_lib_has_active_data;
 use php_zend_helpers::core_api::{zend_hash_index_find, zend_hash_str_find};
@@ -27,12 +28,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,

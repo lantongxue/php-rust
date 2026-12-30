@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl2::{xmlCopyDoc, xmlDocCopyNode, xmlDocGetRootElement, xmlFreeDoc};
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_release_fcall_info_cache, zend_std_read_property};
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_del, zend_hash_find, zend_hash_update, zend_is_true, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -87,14 +88,6 @@ extern "C" {
     fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
     static mut executor_globals: zend_executor_globals;
     fn zend_is_executing() -> bool;
-    fn xmlFreeDoc(cur: xmlDocPtr);
-    fn xmlCopyDoc(doc: xmlDocPtr, recursive: ::core::ffi::c_int) -> xmlDocPtr;
-    fn xmlDocCopyNode(
-        node: xmlNodePtr,
-        doc: xmlDocPtr,
-        recursive: ::core::ffi::c_int,
-    ) -> xmlNodePtr;
-    fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
     fn xsltParseStylesheetDoc(doc: xmlDocPtr) -> xsltStylesheetPtr;
     static mut xmlMalloc: xmlMallocFunc;
     static mut xmlFree: xmlFreeFunc;

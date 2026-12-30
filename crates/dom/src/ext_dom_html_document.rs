@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlAddChild, xmlDocGetRootElement, xmlFreeNode, xmlNewDocNode, xmlNewDocText, xmlPathToURI, xmlReplaceNode, xmlStrcat, xmlUnlinkNode};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_write};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_get_stream_context;
 use php_zend_helpers::core_api::{zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_value_error};
@@ -142,21 +143,7 @@ extern "C" {
     );
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
-    fn xmlNewDocNode(
-        doc: xmlDocPtr,
-        ns: xmlNsPtr,
-        name: *const xmlChar,
-        content: *const xmlChar,
-    ) -> xmlNodePtr;
-    fn xmlNewDocText(doc: *const xmlDoc, content: *const xmlChar) -> xmlNodePtr;
-    fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
-    fn xmlAddChild(parent: xmlNodePtr, cur: xmlNodePtr) -> xmlNodePtr;
-    fn xmlReplaceNode(old: xmlNodePtr, cur: xmlNodePtr) -> xmlNodePtr;
-    fn xmlUnlinkNode(cur: xmlNodePtr);
-    fn xmlFreeNode(cur: xmlNodePtr);
     static mut xmlFree: xmlFreeFunc;
-    fn xmlPathToURI(path: *const xmlChar) -> *mut xmlChar;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;

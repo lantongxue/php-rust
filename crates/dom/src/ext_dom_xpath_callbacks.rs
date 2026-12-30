@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlValidateNCName, xmlXPathCastToString, xmlXPathFreeObject, xmlXPathNewBoolean, xmlXPathNewNodeSet, xmlXPathNewString};
 use php_zend_helpers::core_api2::{zend_call_function, zend_get_gc_buffer_create, zend_is_callable_ex, zend_std_get_gc};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, zend_argument_type_error, zend_argument_value_error, zend_hash_destroy, zend_hash_next_index_insert_new, zend_hash_real_init_packed, zend_hash_str_find, zend_hash_update, zend_std_get_properties, zend_throw_error, zend_type_error, zval_ptr_dtor, zval_try_get_string_func};
@@ -16,21 +17,12 @@ pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 extern "C" {
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn xmlValidateNCName(
-        value: *const xmlChar,
-        space: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);
-    fn xmlXPathCastToString(val: xmlXPathObjectPtr) -> *mut xmlChar;
     fn valuePop(ctxt: xmlXPathParserContextPtr) -> xmlXPathObjectPtr;
     fn valuePush(
         ctxt: xmlXPathParserContextPtr,
         value: xmlXPathObjectPtr,
     ) -> ::core::ffi::c_int;
-    fn xmlXPathNewString(val: *const xmlChar) -> xmlXPathObjectPtr;
-    fn xmlXPathNewBoolean(val: ::core::ffi::c_int) -> xmlXPathObjectPtr;
-    fn xmlXPathNewNodeSet(val: xmlNodePtr) -> xmlXPathObjectPtr;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

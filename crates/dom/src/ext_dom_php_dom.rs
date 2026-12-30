@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlCopyDtd, xmlDictCreate, xmlDictFree, xmlDocCopyNode, xmlFreeNode, xmlHasNsProp, xmlNewDocNode, xmlNewNs, xmlNodeAddContent, xmlNodeGetContent, xmlReconciliateNs, xmlSearchNs, xmlSearchNsByHref, xmlSetNsProp, xmlSetTreeDoc, xmlSplitQName2, xmlStrcat, xmlUnlinkNode, xmlValidateQName};
 use php_zend_helpers::core_api2::{zend_objects_clone_members, zend_register_class_alias_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_std_get_debug_info, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_unset_property, zend_std_write_property, zend_str_tolower_dup_ex};
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagName;
 use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_row, zend_argument_type_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_hash_copy, zend_hash_del, zend_hash_destroy, zend_hash_merge, zend_hash_update, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_std_get_properties, zend_throw_error, zend_value_error, zval_ptr_dtor};
@@ -410,58 +411,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         value: *mut zval,
     );
-    fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
-    fn xmlValidateQName(
-        value: *const xmlChar,
-        space: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xmlSplitQName2(name: *const xmlChar, prefix: *mut *mut xmlChar) -> *mut xmlChar;
-    fn xmlNewNs(
-        node: xmlNodePtr,
-        href: *const xmlChar,
-        prefix: *const xmlChar,
-    ) -> xmlNsPtr;
-    fn xmlCopyDtd(dtd: xmlDtdPtr) -> xmlDtdPtr;
-    fn xmlNewDocNode(
-        doc: xmlDocPtr,
-        ns: xmlNsPtr,
-        name: *const xmlChar,
-        content: *const xmlChar,
-    ) -> xmlNodePtr;
-    fn xmlDocCopyNode(
-        node: xmlNodePtr,
-        doc: xmlDocPtr,
-        recursive: ::core::ffi::c_int,
-    ) -> xmlNodePtr;
-    fn xmlUnlinkNode(cur: xmlNodePtr);
-    fn xmlFreeNode(cur: xmlNodePtr);
-    fn xmlSetTreeDoc(tree: xmlNodePtr, doc: xmlDocPtr);
-    fn xmlSearchNs(
-        doc: xmlDocPtr,
-        node: xmlNodePtr,
-        nameSpace: *const xmlChar,
-    ) -> xmlNsPtr;
-    fn xmlSearchNsByHref(
-        doc: xmlDocPtr,
-        node: xmlNodePtr,
-        href: *const xmlChar,
-    ) -> xmlNsPtr;
-    fn xmlSetNsProp(
-        node: xmlNodePtr,
-        ns: xmlNsPtr,
-        name: *const xmlChar,
-        value: *const xmlChar,
-    ) -> xmlAttrPtr;
-    fn xmlHasNsProp(
-        node: *const xmlNode,
-        name: *const xmlChar,
-        nameSpace: *const xmlChar,
-    ) -> xmlAttrPtr;
-    fn xmlNodeAddContent(cur: xmlNodePtr, content: *const xmlChar);
-    fn xmlNodeGetContent(cur: *const xmlNode) -> *mut xmlChar;
-    fn xmlReconciliateNs(doc: xmlDocPtr, tree: xmlNodePtr) -> ::core::ffi::c_int;
-    fn xmlDictCreate() -> xmlDictPtr;
-    fn xmlDictFree(dict: xmlDictPtr);
     static mut xmlFree: xmlFreeFunc;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
     static mut zend_ce_exception: *mut zend_class_entry;

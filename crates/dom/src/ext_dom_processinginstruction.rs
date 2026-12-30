@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlNewPI, xmlNodeSetContentLen, xmlValidateName};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
 use php_zend_helpers::core_api::{zend_parse_parameters};
 use php_zend_helpers::sys::{strlen};
@@ -8,18 +9,7 @@ use crate::ext_dom_php_dom::php_dom_get_content_into_zval;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
-extern "C" {
-    fn xmlValidateName(
-        value: *const xmlChar,
-        space: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xmlNewPI(name: *const xmlChar, content: *const xmlChar) -> xmlNodePtr;
-    fn xmlNodeSetContentLen(
-        cur: xmlNodePtr,
-        content: *const xmlChar,
-        len: ::core::ffi::c_int,
-    );
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

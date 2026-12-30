@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlGetDocEntity, xmlNewReference, xmlValidateName};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
 use php_zend_helpers::core_api::{zend_parse_parameters};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
@@ -14,12 +15,6 @@ extern "C" {
         obj: *mut dom_object,
         retval: *mut zval,
     ) -> zend_result;
-    fn xmlValidateName(
-        value: *const xmlChar,
-        space: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xmlNewReference(doc: *const xmlDoc, name: *const xmlChar) -> xmlNodePtr;
-    fn xmlGetDocEntity(doc: *const xmlDoc, name: *const xmlChar) -> xmlEntityPtr;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

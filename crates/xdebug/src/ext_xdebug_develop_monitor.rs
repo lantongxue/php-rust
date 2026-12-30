@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_hash_add_or_update, xdebug_hash_extended_find, xdebug_show_fname};
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_string_ex, zend_error, zend_parse_parameters};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -13,24 +14,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn xdebug_show_fname(
-        t: xdebug_func,
-        flags: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
 }

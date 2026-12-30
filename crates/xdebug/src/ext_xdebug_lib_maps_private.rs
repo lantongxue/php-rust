@@ -1,24 +1,11 @@
+use php_zend_helpers::decl2::{xdebug_hash_extended_find, xdebug_str_add_fmt, xdebug_str_new, xdebug_strndup};
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{calloc, free, malloc, strlen, strrchr};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
 use crate::ext_xdebug_lib_str::xdebug_str_copy;
-extern "C" {
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;
 pub type _xdebug_llist_element = php_zend_layout::XdebugLlistElement;

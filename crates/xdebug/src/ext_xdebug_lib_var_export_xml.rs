@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_str_new, xdebug_strndup, xdebug_xml_add_child, xdebug_xml_node_init_ex};
 use php_zend_helpers::core_api3::{zend_class_init_statics, zend_fetch_class, zend_get_property_info, zend_rsrc_list_get_rsrc_type};
 use php_zend_helpers::core_api2::{zend_get_properties_no_lazy_init, zend_unmangle_property_name_ex};
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
@@ -31,16 +32,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
-    fn xdebug_xml_node_init_ex(
-        tag: *const ::core::ffi::c_char,
-        free_tag: ::core::ffi::c_int,
-    ) -> *mut xdebug_xml_node;
-    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
-    fn xdebug_strndup(
-        s: *const ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn xdebug_str_new() -> *mut xdebug_str;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut compiler_globals: _zend_compiler_globals;
     static mut core_globals: _php_core_globals;

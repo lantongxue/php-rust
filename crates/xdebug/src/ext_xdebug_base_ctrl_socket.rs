@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_str_new, xdebug_xml_add_child, xdebug_xml_node_init_ex};
 use php_zend_helpers::core_api3::{zend_memory_usage};
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
 use php_zend_helpers::core_api::{ap_php_snprintf};
@@ -30,12 +31,6 @@ pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn xdebug_xml_node_init_ex(
-        tag: *const ::core::ffi::c_char,
-        free_tag: ::core::ffi::c_int,
-    ) -> *mut xdebug_xml_node;
-    fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
-    fn xdebug_str_new() -> *mut xdebug_str;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     static mut stdout: *mut FILE;

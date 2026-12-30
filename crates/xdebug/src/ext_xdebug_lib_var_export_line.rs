@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_str_add_fmt, xdebug_str_new};
 use php_zend_helpers::core_api3::{zend_rsrc_list_get_rsrc_type};
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
@@ -20,8 +21,6 @@ use crate::ext_xdebug_lib_var::xdebug_add_variable_attributes;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlDictSetLimit};
 use php_zend_helpers::core_api2::{convert_to_long, zend_get_gc_buffer_create, zend_is_callable, zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_str_toupper};
 use php_c2rust_standard::ext_standard_html::php_next_utf8_char;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_hash_find, zend_hash_find_ptr_lc, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_find, zend_hash_update, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_parse_parameters_ex, zend_register_long_constant, zend_register_string_constant, zend_std_get_properties, zend_throw_error, zend_zval_type_name, zval_ptr_dtor};
@@ -71,7 +72,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn xmlDictSetLimit(dict: xmlDictPtr, limit: size_t) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

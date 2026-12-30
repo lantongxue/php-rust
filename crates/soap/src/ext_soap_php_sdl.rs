@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl2::{xmlFreeDoc, xmlGetLastError, xmlSearchNs};
 use php_zend_helpers::core_api2::{tsrm_realpath, zend_fetch_resource_ex, zend_str_tolower_dup, zend_strndup};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_switch_context;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, zend_error, zend_hash_del, zend_hash_destroy, zend_hash_str_add, zend_hash_str_del, zend_hash_str_find, zend_strpprintf, zval_ptr_dtor};
@@ -89,13 +90,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
-    fn xmlFreeDoc(cur: xmlDocPtr);
-    fn xmlSearchNs(
-        doc: xmlDocPtr,
-        node: xmlNodePtr,
-        nameSpace: *const xmlChar,
-    ) -> xmlNsPtr;
-    fn xmlGetLastError() -> xmlErrorPtr;
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;

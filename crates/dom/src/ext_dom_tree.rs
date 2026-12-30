@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlFreeNode, xmlNewDocFragment, xmlNewDocTextLen, xmlUnlinkNode};
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use php_zend_helpers::core_api::{object_init_ex, zend_argument_type_error, zend_argument_value_error, zend_zval_type_name};
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
@@ -22,14 +23,6 @@ extern "C" {
     static php_dom_obj_map_child_elements: php_dom_obj_map_handler;
     static mut dom_html_collection_class_entry: *mut zend_class_entry;
     fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn xmlNewDocTextLen(
-        doc: xmlDocPtr,
-        content: *const xmlChar,
-        len: ::core::ffi::c_int,
-    ) -> xmlNodePtr;
-    fn xmlNewDocFragment(doc: xmlDocPtr) -> xmlNodePtr;
-    fn xmlUnlinkNode(cur: xmlNodePtr);
-    fn xmlFreeNode(cur: xmlNodePtr);
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;

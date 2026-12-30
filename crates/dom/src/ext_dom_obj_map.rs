@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlDictExists, xmlDictReference, xmlDocGetRootElement, xmlHasNsProp, xmlHasProp, xmlHashLookup, xmlHashSize};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{zend_hash_index_find};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
@@ -13,24 +14,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
-    fn xmlHasProp(node: *const xmlNode, name: *const xmlChar) -> xmlAttrPtr;
-    fn xmlHasNsProp(
-        node: *const xmlNode,
-        name: *const xmlChar,
-        nameSpace: *const xmlChar,
-    ) -> xmlAttrPtr;
-    fn xmlDictReference(dict: xmlDictPtr) -> ::core::ffi::c_int;
-    fn xmlDictExists(
-        dict: xmlDictPtr,
-        name: *const xmlChar,
-        len: ::core::ffi::c_int,
-    ) -> *const xmlChar;
-    fn xmlHashLookup(
-        table: xmlHashTablePtr,
-        name: *const xmlChar,
-    ) -> *mut ::core::ffi::c_void;
-    fn xmlHashSize(table: xmlHashTablePtr) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;

@@ -1,8 +1,7 @@
+use php_zend_helpers::decl2::{xdebug_str_new};
 use crate::ext_xdebug_lib_str::xdebug_str_add;
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, realloc, strlen};
-extern "C" {
-    fn xdebug_str_new() -> *mut xdebug_str;
-}
+
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_arg = php_zend_layout::XdebugArg;

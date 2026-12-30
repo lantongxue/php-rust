@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xdebug_show_fname, xdebug_str_add_fmt};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, malloc};
@@ -17,11 +18,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn xdebug_show_fname(
-        t: xdebug_func,
-        flags: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     static mut xdebug_globals: zend_xdebug_globals;
 }
 pub type size_t = usize;

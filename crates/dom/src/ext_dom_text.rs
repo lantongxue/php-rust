@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlAddNextSibling, xmlIsBlankNode, xmlNewDocText, xmlNewText, xmlNodeSetContent, xmlUTF8Strlen, xmlUTF8Strndup, xmlUTF8Strsub};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
@@ -8,18 +9,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn xmlUTF8Strndup(utf: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
-    fn xmlUTF8Strsub(
-        utf: *const xmlChar,
-        start: ::core::ffi::c_int,
-        len: ::core::ffi::c_int,
-    ) -> *mut xmlChar;
-    fn xmlUTF8Strlen(utf: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlNewDocText(doc: *const xmlDoc, content: *const xmlChar) -> xmlNodePtr;
-    fn xmlNewText(content: *const xmlChar) -> xmlNodePtr;
-    fn xmlIsBlankNode(node: *const xmlNode) -> ::core::ffi::c_int;
-    fn xmlAddNextSibling(cur: xmlNodePtr, elem: xmlNodePtr) -> xmlNodePtr;
-    fn xmlNodeSetContent(cur: xmlNodePtr, content: *const xmlChar);
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;

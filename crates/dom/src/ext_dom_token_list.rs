@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlHasNsProp};
 use php_zend_helpers::core_api3::{zend_illegal_container_offset, zend_use_resource_as_offset};
 use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval, zend_iterator_init, zend_str_tolower, zend_str_tolower_copy};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_node_ptr_ref;
@@ -15,11 +16,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn xmlHasNsProp(
-        node: *const xmlNode,
-        name: *const xmlChar,
-        nameSpace: *const xmlChar,
-    ) -> xmlAttrPtr;
     static mut xmlFree: xmlFreeFunc;
     static mut zend_ce_type_error: *mut zend_class_entry;
 }

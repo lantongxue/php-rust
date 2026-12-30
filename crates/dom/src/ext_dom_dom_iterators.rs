@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlHashScan, xmlHashSize};
 use php_zend_helpers::core_api2::{zend_iterator_init};
 use crate::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{zend_throw_error, zval_ptr_dtor};
@@ -11,12 +12,6 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
     static php_dom_obj_map_attributes: php_dom_obj_map_handler;
-    fn xmlHashSize(table: xmlHashTablePtr) -> ::core::ffi::c_int;
-    fn xmlHashScan(
-        table: xmlHashTablePtr,
-        f: xmlHashScanner,
-        data: *mut ::core::ffi::c_void,
-    );
     static mut xmlMalloc: xmlMallocFunc;
 }
 pub type size_t = usize;

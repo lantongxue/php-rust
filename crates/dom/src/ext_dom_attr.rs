@@ -1,3 +1,4 @@
+use php_zend_helpers::decl2::{xmlAddChild, xmlNewDocTextLen, xmlNewProp, xmlNodeSetContentLen, xmlRemoveID, xmlValidateName};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
 use php_zend_helpers::core_api::{zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{strlen, xmlStrEqual};
@@ -13,27 +14,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn xmlValidateName(
-        value: *const xmlChar,
-        space: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn xmlNewProp(
-        node: xmlNodePtr,
-        name: *const xmlChar,
-        value: *const xmlChar,
-    ) -> xmlAttrPtr;
-    fn xmlNewDocTextLen(
-        doc: xmlDocPtr,
-        content: *const xmlChar,
-        len: ::core::ffi::c_int,
-    ) -> xmlNodePtr;
-    fn xmlAddChild(parent: xmlNodePtr, cur: xmlNodePtr) -> xmlNodePtr;
-    fn xmlNodeSetContentLen(
-        cur: xmlNodePtr,
-        content: *const xmlChar,
-        len: ::core::ffi::c_int,
-    );
-    fn xmlRemoveID(doc: xmlDocPtr, attr: xmlAttrPtr) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;
