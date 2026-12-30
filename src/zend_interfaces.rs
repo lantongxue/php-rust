@@ -1,11 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_property_hooks::zend_hooked_object_get_iterator;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_gc::zend_get_gc_buffer_create;
 use php_zend_core::zend_hash::zend_hash_str_find_ptr_lc;
 use php_zend_core::zend_objects::zend_object_std_init;
-use php_zend_helpers::core_api3::{zend_hooked_object_get_iterator};
+
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags, zend_register_internal_interface};
 use crate::zend_API::zend_get_object_type_case;
 use php_zend_helpers::core_api::{object_init_ex, zend_class_implements, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_throw_error, zend_throw_exception_ex};

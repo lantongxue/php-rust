@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_lazy_objects::zend_lazy_object_get_instance;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_init;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_efree_huge;
 use php_zend_core::zend_alloc::_efree_large;
@@ -98,8 +100,6 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    fn zend_lazy_object_init(obj: *mut zend_object) -> *mut zend_object;
-    fn zend_lazy_object_get_instance(obj: *mut zend_object) -> *mut zend_object;
     fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     static mut zend_empty_string: *mut zend_string;
