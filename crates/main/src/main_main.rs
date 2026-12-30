@@ -1,3 +1,4 @@
+use php_zend_core::zend_smart_str::smart_string_append_printf;
 use php_zend_core::zend_virtual_cwd::cwd_globals;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_core::zend_virtual_cwd::virtual_chdir_file;
@@ -259,7 +260,6 @@ extern "C" {
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn zend_startup_system_id();
     fn zend_finalize_system_id();
-    fn smart_string_append_printf(dest: *mut smart_string, format: *const ::core::ffi::c_char, ...);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

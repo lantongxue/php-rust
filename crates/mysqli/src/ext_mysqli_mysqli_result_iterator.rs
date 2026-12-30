@@ -893,7 +893,8 @@ pub struct php_mysqli_result_iterator {
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
-use php_zend_helpers::core_api2::{zend_iterator_init};
+
+use php_zend_core::zend_iterators::zend_iterator_init;
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_error, zend_throw_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc};

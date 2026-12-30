@@ -1,3 +1,4 @@
+use php_zend_core::zend_smart_str::smart_str_append_printf;
 use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, _php_stream_write, get_active_function_name, zend_str_tolower};
 use crate::ext_standard_string::php_trim;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_binary_strcasecmp, zend_hash_next_index_insert, zend_is_true, zend_spprintf, zend_strpprintf, zend_value_error, zval_ptr_dtor};
@@ -85,7 +86,6 @@ extern "C" {
         value: *mut zval,
         force: bool,
     ) -> zend_result;
-    fn smart_str_append_printf(dest: *mut smart_str, format: *const ::core::ffi::c_char, ...);
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

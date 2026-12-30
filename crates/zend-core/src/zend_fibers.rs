@@ -474,7 +474,6 @@ unsafe fn zend_fiber_restore_vm_state(mut state: *mut zend_fiber_vm_state) {
     executor_globals.stack_base = (*state).stack_base;
     executor_globals.stack_limit = (*state).stack_limit;
 }
-#[no_mangle]
 pub static mut zend_ce_fiber: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 static mut zend_ce_fiber_error: *mut zend_class_entry =
@@ -674,15 +673,13 @@ unsafe fn zend_fiber_stack_free(mut stack: *mut zend_fiber_stack) {
     );
     _efree(stack as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_stack_limit(
+pub unsafe fn zend_fiber_stack_limit(
     mut stack: *mut zend_fiber_stack,
 ) -> *mut ::core::ffi::c_void {
     let mut reserve: zend_ulong = executor_globals.reserved_stack_size;
     return ((*stack).pointer as *mut int8_t).offset(reserve as isize) as *mut ::core::ffi::c_void;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_stack_base(
+pub unsafe fn zend_fiber_stack_base(
     mut stack: *mut zend_fiber_stack,
 ) -> *mut ::core::ffi::c_void {
     return ((*stack).pointer as uintptr_t).wrapping_add((*stack).size as uintptr_t)
@@ -703,18 +700,15 @@ unsafe extern "C" fn zend_fiber_trampoline(mut data: boost_context_data) -> ! {
     zend_fiber_switch_context(&raw mut transfer);
     abort();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_switch_block() {
+pub unsafe fn zend_fiber_switch_block() {
     zend_fiber_switch_blocking = zend_fiber_switch_blocking.wrapping_add(1);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_switch_unblock() {
+pub unsafe fn zend_fiber_switch_unblock() {
     zend_fiber_switch_blocking = zend_fiber_switch_blocking.wrapping_sub(1);
 }
 pub unsafe fn zend_fiber_switch_blocked() -> bool {
     return crate::zend_type_core::value_is_nonzero(zend_fiber_switch_blocking);
 }
-#[no_mangle]
 pub unsafe fn zend_fiber_init_context(
     mut context: *mut zend_fiber_context,
     mut kind: *mut ::core::ffi::c_void,
@@ -751,8 +745,7 @@ pub unsafe fn zend_fiber_destroy_context(mut context: *mut zend_fiber_context) {
     }
     zend_fiber_stack_free((*context).stack);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_switch_context(mut transfer: *mut zend_fiber_transfer) {
+pub unsafe fn zend_fiber_switch_context(mut transfer: *mut zend_fiber_transfer) {
     let mut from: *mut zend_fiber_context = executor_globals.current_fiber_context;
     let mut to: *mut zend_fiber_context = (*transfer).context;
     let mut state: zend_fiber_vm_state = _zend_fiber_vm_state {
@@ -1009,8 +1002,7 @@ unsafe fn zend_fiber_suspend_internal(
     (*fiber).execute_data = executor_globals.current_execute_data as *mut zend_execute_data;
     return zend_fiber_switch_to(caller, value, false_0 != 0);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_start(
+pub unsafe fn zend_fiber_start(
     mut fiber: *mut zend_fiber,
     mut return_value: *mut zval,
 ) -> zend_result {
@@ -1034,8 +1026,7 @@ pub unsafe extern "C" fn zend_fiber_start(
     );
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_resume(
+pub unsafe fn zend_fiber_resume(
     mut fiber: *mut zend_fiber,
     mut value: *mut zval,
     mut return_value: *mut zval,
@@ -1064,8 +1055,7 @@ pub unsafe fn zend_fiber_resume_exception(
         return_value,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fiber_suspend(
+pub unsafe fn zend_fiber_suspend(
     mut fiber: *mut zend_fiber,
     mut value: *mut zval,
     mut return_value: *mut zval,
@@ -1991,7 +1981,7 @@ use php_zend_helpers::zend_rethrow_exception;
 
 extern "C" { fn prctl(option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int; }
 #[inline(always)]
-pub unsafe extern "C" fn zend_mmap_set_name(
+pub unsafe fn zend_mmap_set_name(
     mut start: *const ::core::ffi::c_void,
     mut len: size_t,
     mut name: *const ::core::ffi::c_char,

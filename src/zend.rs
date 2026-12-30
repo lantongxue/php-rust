@@ -1,3 +1,4 @@
+use php_zend_core::zend_smart_str::smart_str_append_double;
 use php_zend_core::zend_ini_scanner::ini_scanner_globals;
 use php_zend_core::zend_signal::zend_signal_globals;
 use php_zend_core::zend_virtual_cwd::virtual_cwd_deactivate;
@@ -169,12 +170,6 @@ extern "C" {
         limit: ::core::ffi::c_int,
     );
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
-    fn smart_str_append_double(
-        str: *mut smart_str,
-        num: ::core::ffi::c_double,
-        precision: ::core::ffi::c_int,
-        zero_fraction: bool,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;

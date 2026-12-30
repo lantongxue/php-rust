@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_smart_str::_smart_string_alloc;
+use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_core::zend_llist::zend_llist_destroy;
 use php_zend_helpers::core_api3::{php_random_bytes, zend_declare_class_constant_ex, zend_register_list_destructors_ex};
 use crate::ext_redis_library::redis_free_reply_callbacks;
@@ -1248,8 +1250,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-    fn _smart_string_alloc(str: *mut smart_string, len: size_t);
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     static mut zend_ce_iterator: *mut zend_class_entry;
     fn ZSTD_minCLevel() -> ::core::ffi::c_int;

@@ -6,7 +6,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api3::{zend_clear_exception, zend_exception_error, zend_exception_set_previous, zend_fiber_init_context, zend_fiber_stack_base, zend_fiber_stack_limit, zend_fiber_switch_context, zend_is_graceful_exit, zend_is_unwind_exit, zend_vm_stack_destroy};
+use php_zend_core::zend_fibers::zend_fiber_init_context;
+use php_zend_core::zend_fibers::zend_fiber_stack_base;
+use php_zend_core::zend_fibers::zend_fiber_stack_limit;
+use php_zend_core::zend_fibers::zend_fiber_switch_context;
+use php_zend_helpers::core_api3::{zend_clear_exception, zend_exception_error, zend_exception_set_previous, zend_is_graceful_exit, zend_is_unwind_exit, zend_vm_stack_destroy};
 use php_zend_helpers::core_api2::{zend_call_function, zend_register_internal_class_with_flags};
 use crate::test::zend_test_globals;
 use php_zend_helpers::core_api::{_zend_bailout, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_throw_exception_internal, zend_throw_graceful_exit, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};

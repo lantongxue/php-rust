@@ -11,8 +11,9 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_iterators::zend_iterator_init;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
-use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, _php_stream_seek, _php_stream_write, zend_fetch_resource_ex, zend_iterator_init, zend_objects_clone_members, zend_objects_destroy_object, zend_register_internal_class_with_flags, zend_string_concat3};
+use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, _php_stream_seek, _php_stream_write, zend_fetch_resource_ex, zend_objects_clone_members, zend_objects_destroy_object, zend_register_internal_class_with_flags, zend_string_concat3};
 use crate::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, object_properties_init, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup, _safe_emalloc};

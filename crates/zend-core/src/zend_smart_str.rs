@@ -462,8 +462,7 @@ unsafe extern "C" fn zend_compute_escaped_string_len(
     };
     crate::zend_smart_str_core::escaped_string_len(bytes)
 }
-#[no_mangle]
-pub unsafe extern "C" fn smart_str_append_escaped(
+pub unsafe fn smart_str_append_escaped(
     str: *mut smart_str,
     s: *const ::core::ffi::c_char,
     l: size_t,
@@ -481,8 +480,7 @@ pub unsafe extern "C" fn smart_str_append_escaped(
     let out = ::core::slice::from_raw_parts_mut(res, len);
     crate::zend_smart_str_core::write_escaped(bytes, out);
 }
-#[no_mangle]
-pub unsafe extern "C" fn smart_str_append_double(
+pub unsafe fn smart_str_append_double(
     mut str: *mut smart_str,
     mut num: ::core::ffi::c_double,
     mut precision: ::core::ffi::c_int,
@@ -512,7 +510,6 @@ pub unsafe extern "C" fn smart_str_append_double(
         );
     }
 }
-#[no_mangle]
 pub unsafe extern "C" fn smart_str_append_printf(
     mut dest: *mut smart_str,
     mut format: *const ::core::ffi::c_char,
@@ -522,7 +519,6 @@ pub unsafe extern "C" fn smart_str_append_printf(
     arg = VaListImpl::from_va_list(args.clone());
     zend_printf_to_smart_str.expect("non-null function pointer")(dest, format, arg.as_va_list());
 }
-#[no_mangle]
 pub unsafe extern "C" fn smart_string_append_printf(
     mut dest: *mut smart_string,
     mut format: *const ::core::ffi::c_char,
@@ -1039,8 +1035,7 @@ pub unsafe fn smart_str_append_scalar(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn smart_str_append_zval(
+pub unsafe fn smart_str_append_zval(
     mut dest: *mut smart_str,
     mut value: *const zval,
     mut truncate: size_t,

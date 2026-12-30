@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_smart_str::_smart_string_alloc;
+use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_core::zend_strtod::zend_gcvt;
 use crate::ext_redis_cluster_library::cluster_hash_key;
 use php_zend_helpers::core_api::{zend_error_noreturn};
@@ -29,8 +31,6 @@ extern "C" {
         key: *mut *mut ::core::ffi::c_char,
         key_len: *mut size_t,
     ) -> ::core::ffi::c_int;
-    fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-    fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

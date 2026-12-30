@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_smart_str::smart_str_append_zval;
 use php_zend_helpers::core_api2::{zend_call_function, zend_get_executed_filename, zend_get_executed_lineno, zend_objects_new, zend_read_property_ex, zend_register_internal_class_with_flags, zend_register_internal_interface};
 use crate::zend_API::zend_get_object_type_case;
 use php_zend_helpers::core_api::{_zend_bailout, object_init_ex, object_properties_init, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_find, zend_hash_find_known_hash, zend_parse_parameters, zend_strpprintf_unchecked, zend_throw_error};
@@ -60,11 +61,6 @@ extern "C" {
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
     static mut zend_ce_stringable: *mut zend_class_entry;
-    fn smart_str_append_zval(
-        dest: *mut smart_str,
-        value: *const zval,
-        truncate: size_t,
-    ) -> zend_result;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

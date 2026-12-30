@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_fibers::zend_ce_fiber;
 use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
 use php_zend_core::zend_extensions::zend_get_op_array_extension_handle;
 use php_zend_core::zend_observer::zend_observer_add_begin_handler;
@@ -37,7 +38,6 @@ extern "C" {
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
-    static mut zend_ce_fiber: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

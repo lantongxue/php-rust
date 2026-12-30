@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_smart_str::smart_str_append_printf;
 use php_zend_helpers::core_api3::{zend_declare_class_constant_ex, zend_get_parameters_array_ex};
 use php_zend_helpers::core_api2::{zend_ini_long, zend_ini_string, zend_register_internal_class_with_flags};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
@@ -1134,11 +1135,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
-    fn smart_str_append_printf(
-        dest: *mut smart_str,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     static mut sapi_module: sapi_module_struct;
 }

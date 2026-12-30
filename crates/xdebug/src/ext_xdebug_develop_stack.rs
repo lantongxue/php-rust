@@ -1,4 +1,6 @@
-use php_zend_helpers::decl7::{_smart_string_alloc, _smart_string_alloc_persistent};
+
+use php_zend_core::zend_smart_str::_smart_string_alloc;
+use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_helpers::decl4::{sapi_header_op};
 use php_zend_helpers::core_api3::{zend_objects_store_mark_destructed, zend_rebuild_symbol_table, zend_set_memory_limit};
 use php_zend_helpers::core_api2::{add_index_null, add_index_stringl, zend_ini_string_ex, zend_read_property};

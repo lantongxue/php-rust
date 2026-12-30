@@ -390,8 +390,7 @@ unsafe fn iter_wrapper_get_gc(
 pub unsafe extern "C" fn zend_iterator_init(mut iter: *mut zend_object_iterator) {
     zend_object_std_init(&raw mut (*iter).std, &raw mut zend_iterator_class_entry);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_iterator_dtor(mut iter: *mut zend_object_iterator) {
+pub unsafe fn zend_iterator_dtor(mut iter: *mut zend_object_iterator) {
     if zend_gc_delref(&mut (*iter).std.gc) > 0 as uint32_t {
         return;
     }

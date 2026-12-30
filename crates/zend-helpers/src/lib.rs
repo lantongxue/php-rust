@@ -3872,8 +3872,6 @@ pub unsafe extern "C" fn smart_string_alloc(
 // support decls copied from TU definitions (round 114)
 extern "C" {
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-}
-extern "C" {
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }
 
@@ -7251,8 +7249,6 @@ pub mod core_api2 {
         pub fn zend_is_callable( callable: *mut zval, check_flags: uint32_t, callable_name: *mut *mut zend_string, ) -> bool;
         pub fn zend_is_callable_ex( callable: *mut zval, object: *mut zend_object, check_flags: uint32_t, callable_name: *mut *mut zend_string, fcc: *mut zend_fcall_info_cache, error: *mut *mut c_char, ) -> bool;
         pub fn zend_is_identical(op1: *const zval, op2: *const zval) -> bool;
-        pub fn zend_iterator_dtor(iter: *mut zend_object_iterator);
-        pub fn zend_iterator_init(iter: *mut zend_object_iterator);
         pub fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
         pub fn zend_lookup_class_ex( name: *mut zend_string, lcname: *mut zend_string, flags: uint32_t, ) -> *mut zend_class_entry;
         pub fn zend_memnstr_ex( haystack: *const c_char, needle: *const c_char, needle_len: size_t, end: *const c_char, ) -> *const c_char;
@@ -7915,15 +7911,6 @@ pub mod core_api3 {
         pub fn zend_ffi_val_number( val: *mut zend_ffi_val, base: c_int, str: *const c_char, str_len: size_t, );
         pub fn zend_ffi_val_string( val: *mut zend_ffi_val, str: *const c_char, str_len: size_t, );
         pub fn zend_ffi_validate_type_name(dcl: *mut zend_ffi_dcl);
-        pub fn zend_fiber_init_context( context: *mut zend_fiber_context, kind: *mut c_void, coroutine: zend_fiber_coroutine, stack_size: size_t, ) -> zend_result;
-        pub fn zend_fiber_resume(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
-        pub fn zend_fiber_stack_base(stack: *mut zend_fiber_stack) -> *mut c_void;
-        pub fn zend_fiber_stack_limit(stack: *mut zend_fiber_stack) -> *mut c_void;
-        pub fn zend_fiber_start(fiber: *mut zend_fiber, return_value: *mut zval) -> zend_result;
-        pub fn zend_fiber_suspend(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
-        pub fn zend_fiber_switch_block();
-        pub fn zend_fiber_switch_context(transfer: *mut zend_fiber_transfer);
-        pub fn zend_fiber_switch_unblock();
         pub fn zend_file_cache_script_load( file_handle: *mut zend_file_handle, ) -> *mut zend_persistent_script;
         pub fn zend_finalize_system_id();
         pub fn zend_flf_parse_arg_bool_slow(arg: *const zval, dest: *mut bool, arg_num: u32) -> bool;
@@ -10148,8 +10135,6 @@ pub mod decl7 {
         pub fn _exit(__status: c_int) -> !;
         pub fn _fecalloc(nmemb: size_t, size: size_t) -> *mut c_void;
         pub fn _is_numeric_string_ex( str_: *const c_char, length: usize, lval: *mut i64, dval: *mut f64, allow_errors: bool, oflow_info: *mut i32, trailing_data: *mut bool, ) -> u8;
-        pub fn _smart_string_alloc(str: *mut smart_string, len: size_t);
-        pub fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
         pub fn crypto_pwhash_str_alg( out: *mut c_char, passwd: *const c_char, passwdlen: c_ulonglong, opslimit: c_ulonglong, memlimit: size_t, alg: c_int, ) -> c_int;
         pub fn event_base_dispatch(_: *mut event_base) -> c_int;
         pub fn event_base_free(_: *mut event_base);

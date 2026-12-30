@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_smart_str::smart_str_append_zval;
+use php_zend_core::zend_fibers::zend_fiber_switch_block;
+use php_zend_core::zend_fibers::zend_fiber_switch_unblock;
+use php_zend_core::zend_iterators::zend_iterator_dtor;
 use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_generators::zend_generator_close;
 use php_zend_core::zend_generators::zend_generator_update_current;
@@ -183,7 +187,6 @@ extern "C" {
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
     fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
-    fn zend_iterator_dtor(iter: *mut zend_object_iterator);
     fn zend_handle_delayed_oom();
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_stream_open(handle: *mut zend_file_handle) -> zend_result;
@@ -240,8 +243,6 @@ extern "C" {
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
     fn zend_objects_store_del(object: *mut zend_object);
-    fn zend_fiber_switch_block();
-    fn zend_fiber_switch_unblock();
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     fn zend_register_constant(c: *mut zend_constant) -> *mut zend_constant;
     static mut zend_empty_string: *mut zend_string;
@@ -280,11 +281,6 @@ extern "C" {
     static zend_empty_array: HashTable;
     fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
     fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
-    fn smart_str_append_zval(
-        dest: *mut smart_str,
-        value: *const zval,
-        truncate: size_t,
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

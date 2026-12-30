@@ -10,6 +10,11 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_fibers::zend_ce_fiber;
+use php_zend_core::zend_smart_str::smart_str_append_double;
+use php_zend_core::zend_smart_str::smart_str_append_escaped;
+use php_zend_core::zend_smart_str::smart_str_append_printf;
+use php_zend_core::zend_smart_str::smart_str_append_zval;
 use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_generators::zend_generator_update_current;
 use php_zend_core::zend_generators::zend_generator_update_root;
@@ -102,7 +107,6 @@ extern "C" {
         by_ref: ::core::ffi::c_int,
     ) -> *mut zend_object_iterator;
     fn rc_dtor_func(p: *mut zend_refcounted);
-    static mut zend_ce_fiber: *mut zend_class_entry;
     static zend_empty_array: HashTable;
     fn zend_get_constant_ptr(name: *mut zend_string) -> *mut zend_constant;
     fn zend_verify_ref_assignable_zval(
@@ -189,19 +193,6 @@ extern "C" {
         options: ::core::ffi::c_int,
         limit: ::core::ffi::c_int,
     );
-    fn smart_str_append_escaped(str: *mut smart_str, s: *const ::core::ffi::c_char, l: size_t);
-    fn smart_str_append_double(
-        str: *mut smart_str,
-        num: ::core::ffi::c_double,
-        precision: ::core::ffi::c_int,
-        zero_fraction: bool,
-    );
-    fn smart_str_append_printf(dest: *mut smart_str, format: *const ::core::ffi::c_char, ...);
-    fn smart_str_append_zval(
-        dest: *mut smart_str,
-        value: *const zval,
-        truncate: size_t,
-    ) -> zend_result;
     fn zend_register_internal_enum(
         name: *const ::core::ffi::c_char,
         type_0: uint8_t,

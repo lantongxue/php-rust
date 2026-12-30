@@ -1,3 +1,5 @@
+use php_zend_core::zend_smart_str::_smart_string_alloc;
+use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, zend_objects_clone_members, zend_register_internal_class, zend_register_internal_class_ex, zend_str_tolower, zend_unregister_ini_entries_ex};
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageFile;
 use php_zend_helpers::core_api::{object_properties_init, php_info_print_table_header, php_info_print_table_row, zend_class_implements, zend_error, zend_object_std_dtor, zend_object_std_init, zend_spprintf};
@@ -596,8 +598,6 @@ extern "C" {
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
-    fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
-    fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

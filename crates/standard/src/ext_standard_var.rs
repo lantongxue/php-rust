@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_smart_str::smart_str_append_double;
 use php_zend_core::zend_strtod::zend_gcvt;
 use php_zend_helpers::core_api2::{OnUpdateLong, php_output_write, zend_read_property_ex, zend_register_ini_entries_ex, zend_unmangle_property_name_ex};
 use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
@@ -79,12 +80,6 @@ extern "C" {
     fn zend_call_stack_size_error();
     fn zend_rsrc_list_get_rsrc_type(res: *mut zend_resource) -> *const ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
-    fn smart_str_append_double(
-        str: *mut smart_str,
-        num: ::core::ffi::c_double,
-        precision: ::core::ffi::c_int,
-        zero_fraction: bool,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
