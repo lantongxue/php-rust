@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_ssa::zend_ssa_remove_instr;
+use crate::zend_ssa::zend_ssa_rename_var_uses;
 use crate::zend_ssa::zend_ssa_remove_phi;
 use crate::zend_ssa::zend_ssa_remove_uses_of_var;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
@@ -27,12 +28,6 @@ extern "C" {
         __c: ::core::ffi::c_int,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_ssa_rename_var_uses(
-        ssa: *mut zend_ssa,
-        old_var: ::core::ffi::c_int,
-        new_var: ::core::ffi::c_int,
-        update_types: bool,
-    );
     fn zend_may_throw(
         opline: *const zend_op,
         ssa_op: *const zend_ssa_op,

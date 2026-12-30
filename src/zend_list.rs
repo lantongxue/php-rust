@@ -42,7 +42,6 @@ extern "C" {
     ) -> !;
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_256() -> *mut ::core::ffi::c_void;
     fn _emalloc_16() -> *mut ::core::ffi::c_void;
     fn _emalloc_24() -> *mut ::core::ffi::c_void;
@@ -75,54 +74,11 @@ extern "C" {
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree_320(_: *mut ::core::ffi::c_void);
-    fn _efree_3072(_: *mut ::core::ffi::c_void);
-    fn _efree_24(_: *mut ::core::ffi::c_void);
-    fn _efree_16(_: *mut ::core::ffi::c_void);
-    fn _efree_40(_: *mut ::core::ffi::c_void);
-    fn _efree_48(_: *mut ::core::ffi::c_void);
-    fn _efree_56(_: *mut ::core::ffi::c_void);
-    fn _efree_64(_: *mut ::core::ffi::c_void);
-    fn _efree_80(_: *mut ::core::ffi::c_void);
-    fn _efree_96(_: *mut ::core::ffi::c_void);
-    fn _efree_112(_: *mut ::core::ffi::c_void);
-    fn _efree_128(_: *mut ::core::ffi::c_void);
-    fn _efree_160(_: *mut ::core::ffi::c_void);
-    fn _efree_192(_: *mut ::core::ffi::c_void);
-    fn _efree_224(_: *mut ::core::ffi::c_void);
-    fn _efree_256(_: *mut ::core::ffi::c_void);
-    fn _efree_8(_: *mut ::core::ffi::c_void);
-    fn _efree_384(_: *mut ::core::ffi::c_void);
-    fn _efree_448(_: *mut ::core::ffi::c_void);
-    fn _efree_512(_: *mut ::core::ffi::c_void);
-    fn _efree_640(_: *mut ::core::ffi::c_void);
-    fn _efree_768(_: *mut ::core::ffi::c_void);
-    fn _efree_896(_: *mut ::core::ffi::c_void);
-    fn _efree_1024(_: *mut ::core::ffi::c_void);
-    fn _efree_1280(_: *mut ::core::ffi::c_void);
-    fn _efree_1536(_: *mut ::core::ffi::c_void);
-    fn _efree_1792(_: *mut ::core::ffi::c_void);
-    fn _efree_2048(_: *mut ::core::ffi::c_void);
-    fn _efree_2560(_: *mut ::core::ffi::c_void);
-    fn _efree_32(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_index_add_new(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_graceful_reverse_destroy(ht: *mut HashTable);
-    fn zend_hash_apply_with_argument(
-        ht: *mut HashTable,
-        apply_func: apply_func_arg_t,
-        _: *mut ::core::ffi::c_void,
-    );
     fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
     fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
@@ -341,6 +297,41 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use crate::zend_alloc::_efree;
+use crate::zend_alloc::_efree_1024;
+use crate::zend_alloc::_efree_112;
+use crate::zend_alloc::_efree_1280;
+use crate::zend_alloc::_efree_128;
+use crate::zend_alloc::_efree_1536;
+use crate::zend_alloc::_efree_160;
+use crate::zend_alloc::_efree_16;
+use crate::zend_alloc::_efree_1792;
+use crate::zend_alloc::_efree_192;
+use crate::zend_alloc::_efree_2048;
+use crate::zend_alloc::_efree_224;
+use crate::zend_alloc::_efree_24;
+use crate::zend_alloc::_efree_2560;
+use crate::zend_alloc::_efree_256;
+use crate::zend_alloc::_efree_3072;
+use crate::zend_alloc::_efree_320;
+use crate::zend_alloc::_efree_32;
+use crate::zend_alloc::_efree_384;
+use crate::zend_alloc::_efree_40;
+use crate::zend_alloc::_efree_448;
+use crate::zend_alloc::_efree_48;
+use crate::zend_alloc::_efree_512;
+use crate::zend_alloc::_efree_56;
+use crate::zend_alloc::_efree_640;
+use crate::zend_alloc::_efree_64;
+use crate::zend_alloc::_efree_768;
+use crate::zend_alloc::_efree_80;
+use crate::zend_alloc::_efree_896;
+use crate::zend_alloc::_efree_8;
+use crate::zend_alloc::_efree_96;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::zend_hash_apply_with_argument;
+use crate::zend_hash::zend_hash_destroy;
+use crate::zend_hash::zend_hash_graceful_reverse_destroy;
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

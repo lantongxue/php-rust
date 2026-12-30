@@ -35,7 +35,6 @@ extern "C" {
         __n: size_t,
     ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;
     fn _emalloc_1280() -> *mut ::core::ffi::c_void;
@@ -944,6 +943,7 @@ pub unsafe fn zend_build_dfg(
 }
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_bitset_len;
+use crate::zend_alloc::_efree;
 
 use php_zend_helpers::zend_bitset_in;
 

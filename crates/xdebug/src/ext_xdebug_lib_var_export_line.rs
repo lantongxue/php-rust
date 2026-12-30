@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, strcmp};
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
@@ -19,7 +20,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     fn zend_rsrc_list_get_rsrc_type(
         res: *mut zend_resource,

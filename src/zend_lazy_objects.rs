@@ -2,6 +2,13 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_hash::zend_hash_reverse_apply;
+use crate::zend_alloc::_efree;
+use crate::zend_execute::zend_ref_add_type_source;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::zend_hash_destroy;
+use crate::zend_objects::zend_objects_destroy_object;
+use crate::zend_objects_API::zend_objects_store_del;
+use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_objects::zend_object_dtor_dynamic_properties;
 use crate::zend_objects::zend_object_dtor_property;
 use crate::zend_objects::zend_objects_clone_obj;
@@ -56,7 +63,6 @@ extern "C" {
     fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
     fn _emalloc_1280() -> *mut ::core::ffi::c_void;
     fn _emalloc_80() -> *mut ::core::ffi::c_void;
@@ -89,13 +95,6 @@ extern "C" {
     fn _emalloc_256() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_str_add(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,
@@ -106,20 +105,13 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     static mut executor_globals: zend_executor_globals;
-    fn zend_ref_add_type_source(
-        source_list: *mut zend_property_info_source_list,
-        prop: *mut zend_property_info,
-    );
-    fn zend_objects_store_del(object: *mut zend_object);
     fn zend_get_property_info_for_slot_slow(
         obj: *mut zend_object,
         slot: *mut zval,
     ) -> *mut zend_property_info;
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn zend_objects_destroy_object(object: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -2,6 +2,10 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_cfg::zend_cfg_remark_reachable_blocks;
+use crate::zend_alloc::_efree;
+use crate::zend_cfg::zend_build_cfg;
+use crate::zend_dump::zend_dump_op_array;
+use crate::zend_operators::_convert_to_string;
 use crate::zend_constants::_zend_get_special_const;
 use crate::zend_optimizer::zend_optimizer_eval_binary_op;
 use crate::zend_optimizer::zend_optimizer_eval_unary_op;
@@ -81,7 +85,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
     fn _emalloc_768() -> *mut ::core::ffi::c_void;
     fn _emalloc_896() -> *mut ::core::ffi::c_void;
@@ -117,22 +120,9 @@ extern "C" {
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn _convert_to_string(op: *mut zval);
     fn zend_is_true(op: *const zval) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_build_cfg(
-        arena: *mut *mut zend_arena,
-        op_array: *const zend_op_array,
-        build_flags: uint32_t,
-        cfg: *mut zend_cfg,
-    );
-    fn zend_dump_op_array(
-        op_array: *const zend_op_array,
-        dump_flags: uint32_t,
-        msg: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_void,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

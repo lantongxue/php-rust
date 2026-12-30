@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
+use crate::ext_xsl_xsltprocessor::xsl_ext_function_object_php;
+use crate::ext_xsl_xsltprocessor::xsl_ext_function_string_php;
 use php_zend_helpers::sys::{free, memcpy, memset, strcmp, strlen, strstr};
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_dtor;
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_get_gc_for_whole_object;
@@ -35,14 +37,6 @@ pub struct _xsltCompMatch {
     _private: [u8; 0],
 }
 extern "C" {
-    fn xsl_ext_function_string_php(
-        ctxt: xmlXPathParserContextPtr,
-        nargs: ::core::ffi::c_int,
-    );
-    fn xsl_ext_function_object_php(
-        ctxt: xmlXPathParserContextPtr,
-        nargs: ::core::ffi::c_int,
-    );
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_property_ptr_ptr(
         object: *mut zend_object,

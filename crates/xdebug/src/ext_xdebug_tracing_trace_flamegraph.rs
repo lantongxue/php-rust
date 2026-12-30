@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, malloc};
 use crate::ext_xdebug_lib_file::xdebug_file_printf;
 use crate::ext_xdebug_lib_file::xdebug_file_close;
@@ -14,7 +15,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     fn xdebug_show_fname(
         t: xdebug_func,

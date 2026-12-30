@@ -1,4 +1,6 @@
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
+use crate::ext_xdebug_lib_xml::xdebug_xml_add_text_ex;
 use php_zend_helpers::sys::{calloc, free, malloc, memchr, strcmp, strdup, strlen};
 use crate::ext_xdebug_lib_compat::xdebug_addslashes;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
@@ -29,20 +31,12 @@ extern "C" {
         tag: *const ::core::ffi::c_char,
         free_tag: ::core::ffi::c_int,
     ) -> *mut xdebug_xml_node;
-    fn xdebug_xml_add_text_ex(
-        xml: *mut xdebug_xml_node,
-        text: *mut ::core::ffi::c_char,
-        length: ::core::ffi::c_int,
-        free_text: ::core::ffi::c_int,
-        encode: ::core::ffi::c_int,
-    );
     fn xdebug_xml_add_child(xml: *mut xdebug_xml_node, child: *mut xdebug_xml_node);
     fn xdebug_strndup(
         s: *const ::core::ffi::c_char,
         length: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn zend_class_init_statics(ce: *mut zend_class_entry);
     fn zend_get_property_info(
         ce: *const zend_class_entry,

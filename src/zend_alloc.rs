@@ -2,6 +2,11 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_error_zstr_at;
+use crate::zend_exceptions::zend_throw_unwind_exit;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::zend_hash_clean;
+use crate::zend_hash::zend_hash_del_bucket;
+use crate::zend_hash::zend_hash_destroy;
 use php_zend_helpers::sys::{__errno_location, madvise, mmap, munmap, sysconf};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -102,20 +107,11 @@ extern "C" {
     fn zend_is_compiling() -> bool;
     fn _exit(__status: ::core::ffi::c_int) -> !;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_clean(ht: *mut HashTable);
     fn zend_hash_index_add_new(
         ht: *mut HashTable,
         h: zend_ulong,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_del_bucket(ht: *mut HashTable, p: *mut Bucket);
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
@@ -126,7 +122,6 @@ extern "C" {
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_is_executing() -> bool;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn zend_throw_unwind_exit();
     fn mremap(
         __addr: *mut ::core::ffi::c_void,
         __old_len: size_t,

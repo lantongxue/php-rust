@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_file::xdebug_file_ctor;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, strdup, strlen};
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;
 use crate::ext_xdebug_lib_file::xdebug_file_open;
@@ -32,7 +33,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn xdebug_str_free(s: *mut xdebug_str);
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;

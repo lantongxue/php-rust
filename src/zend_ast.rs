@@ -2,6 +2,18 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_API::zend_wrong_property_read;
+use crate::zend_alloc::_efree;
+use crate::zend_closures::zend_create_fake_closure;
+use crate::zend_execute::zend_non_static_method_call;
+use crate::zend_execute_API::zend_call_known_function;
+use crate::zend_hash::zend_array_destroy;
+use crate::zend_object_handlers::zend_abstract_method_call;
+use crate::zend_object_handlers::zend_bad_method_call;
+use crate::zend_opcode::destroy_op_array;
+use crate::zend_operators::zend_nan_coerced_to_type_warning;
+use crate::zend_smart_str::smart_str_append_double;
+use crate::zend_variables::zval_copy_ctor_func;
+use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_closures::zend_create_closure;
 use crate::zend_compile::function_add_ref;
 use crate::zend_compile::zend_binary_op_produces_error;
@@ -60,12 +72,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
-    fn zend_bad_method_call(
-        fbc: *const zend_function,
-        method_name: *const zend_string,
-        scope: *const zend_class_entry,
-    );
-    fn zend_abstract_method_call(fbc: *const zend_function);
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
@@ -80,7 +86,6 @@ extern "C" {
     );
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn get_binary_op(opcode: ::core::ffi::c_int) -> binary_op_type;
-    fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_read_property_ex(
         scope: *mut zend_class_entry,
         object: *mut zend_object,
@@ -90,17 +95,7 @@ extern "C" {
     ) -> *mut zval;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_24() -> *mut ::core::ffi::c_void;
     fn _emalloc_40() -> *mut ::core::ffi::c_void;
     fn _emalloc_768() -> *mut ::core::ffi::c_void;
@@ -142,19 +137,15 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
     fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
     fn zend_hash_find_ptr_lc(
         ht: *const HashTable,
         key: *mut zend_string,
     ) -> *mut ::core::ffi::c_void;
-    fn zval_copy_ctor_func(zvalue: *mut zval);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
     fn zval_get_long_func(op: *const zval, is_strict: bool) -> zend_long;
     fn zval_get_double_func(op: *const zval) -> ::core::ffi::c_double;
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
@@ -170,26 +161,12 @@ extern "C" {
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_fetch_function(name: *mut zend_string) -> *mut zend_function;
     fn zend_undefined_method(ce: *const zend_class_entry, method: *const zend_string);
-    fn zend_non_static_method_call(fbc: *const zend_function);
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     fn zend_get_constant_ex(
         name: *mut zend_string,
         scope: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zval;
-    fn smart_str_append_double(
-        str: *mut smart_str,
-        num: ::core::ffi::c_double,
-        precision: ::core::ffi::c_int,
-        zero_fraction: bool,
-    );
-    fn zend_create_fake_closure(
-        res: *mut zval,
-        op_array: *mut zend_function,
-        scope: *mut zend_class_entry,
-        called_scope: *mut zend_class_entry,
-        this_ptr: *mut zval,
-    );
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
 }

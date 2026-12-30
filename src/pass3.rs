@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_optimizer::zend_optimizer_convert_to_free_op1;
+use crate::zend_alloc::_efree;
 use crate::zend_optimizer::zend_optimizer_add_literal;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
@@ -17,7 +18,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_192() -> *mut ::core::ffi::c_void;
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_160() -> *mut ::core::ffi::c_void;

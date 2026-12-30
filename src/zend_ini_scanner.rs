@@ -52,14 +52,11 @@ extern "C" {
         len: *mut size_t,
     ) -> zend_result;
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_stack_init(stack: *mut zend_stack, size: ::core::ffi::c_int);
     fn zend_stack_push(
         stack: *mut zend_stack,
         element: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_del_top(stack: *mut zend_stack);
-    fn zend_stack_destroy(stack: *mut zend_stack);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -299,6 +296,9 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zval_gc_flags;
+use crate::zend_stack::zend_stack_del_top;
+use crate::zend_stack::zend_stack_destroy;
+use crate::zend_stack::zend_stack_init;
 
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;

@@ -1,4 +1,9 @@
 use crate::zend_object_handlers::zend_std_build_object_properties_array;
+use crate::zend_API::object_init;
+use crate::zend_hash::zend_hash_merge;
+use crate::zend_variables::rc_dtor_func;
+use crate::zend_variables::zval_add_ref;
+use crate::zend_variables::zval_ptr_dtor;
 use php_zend_helpers::sys::{__ctype_tolower_loc, pow, setlocale, strcoll};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
@@ -104,7 +109,6 @@ extern "C" {
     fn zend_zval_type_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn object_init(arg: *mut zval);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_1536() -> *mut ::core::ffi::c_void;
     fn _emalloc_192() -> *mut ::core::ffi::c_void;
@@ -151,12 +155,6 @@ extern "C" {
         h: zend_ulong,
         pData: *mut zval,
     ) -> *mut zval;
-    fn zend_hash_merge(
-        target: *mut HashTable,
-        source: *const HashTable,
-        pCopyConstructor: copy_ctor_func_t,
-        overwrite: bool,
-    );
     fn zend_hash_compare(
         ht1: *mut HashTable,
         ht2: *mut HashTable,
@@ -171,9 +169,6 @@ extern "C" {
         ht: *mut HashTable,
         always_duplicate: bool,
     ) -> *mut HashTable;
-    fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_add_ref(p: *mut zval);
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,

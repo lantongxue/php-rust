@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_dfg::zend_build_dfg;
+use crate::zend_alloc::_efree;
 use crate::zend_dump::zend_dump_dfg;
 use crate::zend_dump::zend_dump_phi_placement;
 use crate::zend_optimizer::zend_optimizer_get_class_entry;
@@ -39,7 +40,6 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_64() -> *mut ::core::ffi::c_void;
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
     fn _emalloc_256() -> *mut ::core::ffi::c_void;

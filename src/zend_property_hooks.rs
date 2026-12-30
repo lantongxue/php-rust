@@ -33,9 +33,7 @@ extern "C" {
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn zend_iterator_init(iter: *mut zend_object_iterator);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_768() -> *mut ::core::ffi::c_void;
@@ -69,21 +67,14 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static zend_empty_array: HashTable;
-    fn zend_hash_real_init_mixed(ht: *mut HashTable);
     fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_lookup(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_hash_iterator_add(ht: *mut HashTable, pos: HashPosition) -> uint32_t;
     fn zend_hash_iterator_pos(idx: uint32_t, ht: *mut HashTable) -> HashPosition;
-    fn zend_hash_iterator_del(idx: uint32_t);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     static mut executor_globals: zend_executor_globals;
-    fn zend_ref_add_type_source(
-        source_list: *mut zend_property_info_source_list,
-        prop: *mut zend_property_info,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -311,6 +302,12 @@ pub const IS_REFERENCE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use crate::zend_alloc::_efree;
+use crate::zend_execute::zend_ref_add_type_source;
+use crate::zend_hash::zend_hash_iterator_del;
+use crate::zend_hash::zend_hash_real_init_mixed;
+use crate::zend_iterators::zend_iterator_init;
+use crate::zend_variables::zval_ptr_dtor;
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

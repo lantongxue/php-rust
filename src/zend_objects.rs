@@ -2,6 +2,45 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_lazy_objects::zend_lazy_object_del_info;
+use crate::zend_alloc::_efree;
+use crate::zend_alloc::_efree_1024;
+use crate::zend_alloc::_efree_112;
+use crate::zend_alloc::_efree_1280;
+use crate::zend_alloc::_efree_128;
+use crate::zend_alloc::_efree_1536;
+use crate::zend_alloc::_efree_160;
+use crate::zend_alloc::_efree_16;
+use crate::zend_alloc::_efree_1792;
+use crate::zend_alloc::_efree_192;
+use crate::zend_alloc::_efree_2048;
+use crate::zend_alloc::_efree_224;
+use crate::zend_alloc::_efree_24;
+use crate::zend_alloc::_efree_2560;
+use crate::zend_alloc::_efree_256;
+use crate::zend_alloc::_efree_3072;
+use crate::zend_alloc::_efree_320;
+use crate::zend_alloc::_efree_32;
+use crate::zend_alloc::_efree_384;
+use crate::zend_alloc::_efree_40;
+use crate::zend_alloc::_efree_448;
+use crate::zend_alloc::_efree_48;
+use crate::zend_alloc::_efree_512;
+use crate::zend_alloc::_efree_56;
+use crate::zend_alloc::_efree_640;
+use crate::zend_alloc::_efree_64;
+use crate::zend_alloc::_efree_768;
+use crate::zend_alloc::_efree_80;
+use crate::zend_alloc::_efree_896;
+use crate::zend_alloc::_efree_8;
+use crate::zend_alloc::_efree_96;
+use crate::zend_execute::zend_ref_add_type_source;
+use crate::zend_execute::zend_ref_del_type_source;
+use crate::zend_hash::zend_array_destroy;
+use crate::zend_hash::zend_hash_destroy;
+use crate::zend_hash::zend_hash_real_init_mixed;
+use crate::zend_objects_API::zend_objects_store_put;
+use crate::zend_variables::zval_add_ref;
+use crate::zend_weakrefs::zend_weakrefs_notify;
 use crate::zend_lazy_objects::zend_lazy_object_clone;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
@@ -45,7 +84,6 @@ extern "C" {
     );
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_48() -> *mut ::core::ffi::c_void;
     fn _emalloc_56() -> *mut ::core::ffi::c_void;
@@ -78,65 +116,21 @@ extern "C" {
     fn _emalloc_24() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree_896(_: *mut ::core::ffi::c_void);
-    fn _efree_3072(_: *mut ::core::ffi::c_void);
-    fn _efree_8(_: *mut ::core::ffi::c_void);
-    fn _efree_16(_: *mut ::core::ffi::c_void);
-    fn _efree_24(_: *mut ::core::ffi::c_void);
-    fn _efree_32(_: *mut ::core::ffi::c_void);
-    fn _efree_40(_: *mut ::core::ffi::c_void);
-    fn _efree_48(_: *mut ::core::ffi::c_void);
-    fn _efree_56(_: *mut ::core::ffi::c_void);
-    fn _efree_64(_: *mut ::core::ffi::c_void);
-    fn _efree_80(_: *mut ::core::ffi::c_void);
-    fn _efree_96(_: *mut ::core::ffi::c_void);
-    fn _efree_112(_: *mut ::core::ffi::c_void);
-    fn _efree_128(_: *mut ::core::ffi::c_void);
-    fn _efree_160(_: *mut ::core::ffi::c_void);
-    fn _efree_224(_: *mut ::core::ffi::c_void);
-    fn _efree_256(_: *mut ::core::ffi::c_void);
-    fn _efree_320(_: *mut ::core::ffi::c_void);
-    fn _efree_384(_: *mut ::core::ffi::c_void);
-    fn _efree_448(_: *mut ::core::ffi::c_void);
-    fn _efree_512(_: *mut ::core::ffi::c_void);
-    fn _efree_640(_: *mut ::core::ffi::c_void);
-    fn _efree_768(_: *mut ::core::ffi::c_void);
-    fn _efree_1024(_: *mut ::core::ffi::c_void);
-    fn _efree_1280(_: *mut ::core::ffi::c_void);
-    fn _efree_1536(_: *mut ::core::ffi::c_void);
-    fn _efree_1792(_: *mut ::core::ffi::c_void);
-    fn _efree_2048(_: *mut ::core::ffi::c_void);
-    fn _efree_2560(_: *mut ::core::ffi::c_void);
-    fn _efree_192(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_real_init_mixed(ht: *mut HashTable);
     fn zend_hash_extend(ht: *mut HashTable, nSize: uint32_t, packed: bool);
     fn zend_hash_index_add_new(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn zval_add_ref(p: *mut zval);
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_ref_add_type_source(
-        source_list: *mut zend_property_info_source_list,
-        prop: *mut zend_property_info,
-    );
-    fn zend_ref_del_type_source(
-        source_list: *mut zend_property_info_source_list,
-        prop: *const zend_property_info,
-    );
     fn zend_get_executed_scope() -> *mut zend_class_entry;
-    fn zend_objects_store_put(object: *mut zend_object);
     fn zend_get_property_info_for_slot_slow(
         obj: *mut zend_object,
         slot: *mut zval,
     ) -> *mut zend_property_info;
     fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
-    fn zend_weakrefs_notify(object: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

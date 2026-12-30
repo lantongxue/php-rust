@@ -1,6 +1,6 @@
+use crate::zend_alloc::_efree;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,

@@ -2,6 +2,14 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::dce::dce_optimize_op_array;
+use crate::zend_alloc::_efree;
+use crate::zend_cfg::zend_build_cfg;
+use crate::zend_dump::zend_dump_op_array;
+use crate::zend_hash::zend_array_destroy;
+use crate::zend_ssa::zend_ssa_compute_use_def_chains;
+use crate::zend_ssa::zend_ssa_rename_var_uses;
+use crate::zend_ssa::zend_ssa_replace_use_chain;
+use crate::zend_ssa::zend_ssa_unlink_use_chain;
 use crate::escape_analysis::zend_ssa_escape_analysis;
 use crate::sccp::sccp_optimize_op_array;
 use crate::zend_dump::zend_dump_dominators;
@@ -39,7 +47,6 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_48() -> *mut ::core::ffi::c_void;
     fn _emalloc_448() -> *mut ::core::ffi::c_void;
     fn _emalloc_1792() -> *mut ::core::ffi::c_void;
@@ -78,7 +85,6 @@ extern "C" {
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
@@ -86,12 +92,6 @@ extern "C" {
         s2: *const ::core::ffi::c_char,
         len2: size_t,
     ) -> ::core::ffi::c_int;
-    fn zend_build_cfg(
-        arena: *mut *mut zend_arena,
-        op_array: *const zend_op_array,
-        build_flags: uint32_t,
-        cfg: *mut zend_cfg,
-    );
     fn zend_cfg_build_predecessors(arena: *mut *mut zend_arena, cfg: *mut zend_cfg);
     fn zend_cfg_compute_dominators_tree(op_array: *const zend_op_array, cfg: *mut zend_cfg);
     fn zend_cfg_identify_loops(op_array: *const zend_op_array, cfg: *mut zend_cfg);
@@ -102,35 +102,7 @@ extern "C" {
         build_flags: uint32_t,
         ssa: *mut zend_ssa,
     ) -> zend_result;
-    fn zend_ssa_compute_use_def_chains(
-        arena: *mut *mut zend_arena,
-        op_array: *const zend_op_array,
-        ssa: *mut zend_ssa,
-    );
-    fn zend_ssa_unlink_use_chain(
-        ssa: *mut zend_ssa,
-        op: ::core::ffi::c_int,
-        var: ::core::ffi::c_int,
-    );
-    fn zend_ssa_replace_use_chain(
-        ssa: *mut zend_ssa,
-        op: ::core::ffi::c_int,
-        new_op: ::core::ffi::c_int,
-        var: ::core::ffi::c_int,
-    );
-    fn zend_ssa_rename_var_uses(
-        ssa: *mut zend_ssa,
-        old_var: ::core::ffi::c_int,
-        new_var: ::core::ffi::c_int,
-        update_types: bool,
-    );
     static mut zend_func_info_rid: ::core::ffi::c_int;
-    fn zend_dump_op_array(
-        op_array: *const zend_op_array,
-        dump_flags: uint32_t,
-        msg: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_void,
-    );
     fn zend_ssa_find_false_dependencies(op_array: *const zend_op_array, ssa: *mut zend_ssa);
     fn zend_ssa_find_sccs(op_array: *const zend_op_array, ssa: *mut zend_ssa);
     fn zend_ssa_inference(

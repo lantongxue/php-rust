@@ -2,6 +2,10 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_get_configuration_directive;
+use crate::zend_alloc::_efree;
+use crate::zend_operators::_convert_to_string;
+use crate::zend_variables::zval_copy_ctor_func;
+use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_ini_scanner::shutdown_ini_scanner;
 use crate::zend_ini_scanner::zend_ini_scanner_get_lineno;
 use crate::zend_ini_scanner::zend_ini_scanner_get_filename;
@@ -69,7 +73,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_8() -> *mut ::core::ffi::c_void;
@@ -104,9 +107,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
-    fn zval_copy_ctor_func(zvalue: *mut zval);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn _convert_to_string(op: *mut zval);
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     fn zval_update_constant_ex(pp: *mut zval, scope: *mut zend_class_entry) -> zend_result;

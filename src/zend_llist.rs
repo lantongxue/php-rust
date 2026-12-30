@@ -1,3 +1,5 @@
+use crate::zend_alloc::_efree;
+use crate::zend_sort::zend_sort;
 extern "C" {
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn memcpy(
@@ -6,7 +8,6 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_1792() -> *mut ::core::ffi::c_void;
     fn _emalloc_32() -> *mut ::core::ffi::c_void;
     fn _emalloc_40() -> *mut ::core::ffi::c_void;
@@ -40,13 +41,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_sort(
-        base: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        siz: size_t,
-        cmp: compare_func_t,
-        swp: swap_func_t,
-    );
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

@@ -2,6 +2,12 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_API::zend_get_object_type_case;
+use crate::zend_API::zend_wrong_parameters_none_error;
+use crate::zend_execute_API::zend_call_known_function;
+use crate::zend_iterators::zend_iterator_dtor;
+use crate::zend_iterators::zend_iterator_init;
+use crate::zend_objects::zend_object_std_dtor;
+use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_exceptions::zend_exception_uncaught_error;
 use crate::zend_execute::zend_fetch_function_str;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
@@ -79,18 +85,6 @@ extern "C" {
         ...
     );
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_call_known_function(
-        fn_0: *mut zend_function,
-        object: *mut zend_object,
-        called_scope: *mut zend_class_entry,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    );
-    fn zend_wrong_parameters_none_error();
-    fn zend_iterator_init(iter: *mut zend_object_iterator);
-    fn zend_iterator_dtor(iter: *mut zend_object_iterator);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;
@@ -133,7 +127,6 @@ extern "C" {
         str: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     fn zend_hooked_object_get_iterator(
         ce: *mut zend_class_entry,
@@ -147,7 +140,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
     fn zend_throw_exception_ex(
         exception_ce: *mut zend_class_entry,
         code: zend_long,

@@ -1,3 +1,4 @@
+use crate::zend_alloc::_efree;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -42,7 +43,6 @@ extern "C" {
         orig: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
     fn _emalloc_1280() -> *mut ::core::ffi::c_void;
     fn _emalloc_1536() -> *mut ::core::ffi::c_void;

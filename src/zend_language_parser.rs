@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zenderror;
+use crate::zend_ast::zend_ast_destroy;
 use crate::zend_ast::zend_ast_create_fcc;
 use crate::zend_ast::zend_ast_create_zval_ex;
 use crate::zend_ast::zend_ast_create_zval;
@@ -101,7 +102,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_ast_destroy(ast: *mut zend_ast);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;

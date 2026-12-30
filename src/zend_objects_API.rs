@@ -30,7 +30,6 @@ extern "C" {
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_1792() -> *mut ::core::ffi::c_void;
@@ -64,10 +63,7 @@ extern "C" {
     fn _emalloc_64() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn gc_remove_from_buffer(ref_0: *mut zend_refcounted);
     static mut executor_globals: zend_executor_globals;
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn zend_objects_destroy_object(object: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -291,6 +287,10 @@ pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_executor_globals = _zend_executor_globals;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use crate::zend_alloc::_efree;
+use crate::zend_gc::gc_remove_from_buffer;
+use crate::zend_objects::zend_object_std_dtor;
+use crate::zend_objects::zend_objects_destroy_object;
 
 pub const GC_TYPE_MASK: ::core::ffi::c_int = 0xf as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

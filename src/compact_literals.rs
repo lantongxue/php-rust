@@ -2,6 +2,9 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_compile::zend_create_member_string;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::zend_hash_clean;
+use crate::zend_hash::zend_hash_destroy;
 use crate::zend_extensions::zend_op_array_extension_handles;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
@@ -36,14 +39,6 @@ extern "C" {
         str3: *const ::core::ffi::c_char,
         str3_len: size_t,
     ) -> *mut zend_string;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_clean(ht: *mut HashTable);
     fn zend_hash_add(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_index_add_new(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;

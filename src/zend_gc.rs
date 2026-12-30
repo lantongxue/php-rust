@@ -2,6 +2,10 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_weakrefs::zend_weakmap_get_gc;
+use crate::zend_alloc::_efree;
+use crate::zend_hash::zend_hash_destroy;
+use crate::zend_objects::zend_objects_destroy_object;
+use crate::zend_variables::rc_dtor_func;
 use crate::zend_weakrefs::zend_weakmap_get_key_entry_gc;
 use crate::zend_weakrefs::zend_weakmap_get_entry_gc;
 use crate::zend_weakrefs::zend_weakmap_get_object_key_entry_gc;
@@ -42,7 +46,6 @@ extern "C" {
     ) -> !;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_128() -> *mut ::core::ffi::c_void;
     fn _emalloc_56() -> *mut ::core::ffi::c_void;
@@ -79,11 +82,8 @@ extern "C" {
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zend_hash_destroy(ht: *mut HashTable);
     static mut executor_globals: zend_executor_globals;
     static mut zend_ce_fiber: *mut zend_class_entry;
-    fn zend_objects_destroy_object(object: *mut zend_object);
     fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
 }
 pub type size_t = usize;

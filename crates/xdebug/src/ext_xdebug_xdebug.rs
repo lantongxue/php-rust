@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_dispatch;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -121,7 +122,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
     fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
-    fn xdebug_control_socket_dispatch();
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     static mut zend_write: zend_write_func_t;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;

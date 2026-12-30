@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, strcmp, strlen};
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_begin;
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_apply_protection_end;
@@ -22,7 +23,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
     fn _efree(ptr: *mut ::core::ffi::c_void);

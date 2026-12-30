@@ -2,6 +2,8 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_optimizer::zend_optimizer_get_called_func;
+use crate::zend_alloc::_efree;
+use crate::zend_optimizer::zend_foreach_op_array;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -27,7 +29,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_320() -> *mut ::core::ffi::c_void;
     fn _emalloc_64() -> *mut ::core::ffi::c_void;
     fn _emalloc_224() -> *mut ::core::ffi::c_void;
@@ -60,11 +61,6 @@ extern "C" {
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_foreach_op_array(
-        script: *mut zend_script,
-        func: zend_op_array_func_t,
-        context: *mut ::core::ffi::c_void,
-    );
     static mut zend_func_info_rid: ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -1,4 +1,7 @@
 use crate::zend_variables::zval_internal_ptr_dtor;
+use crate::zend_alloc::_efree;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::zend_hash_apply_with_argument;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -74,7 +77,6 @@ extern "C" {
         scope: *mut zend_class_entry,
     ) -> zend_result;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_512() -> *mut ::core::ffi::c_void;
     fn _emalloc_896() -> *mut ::core::ffi::c_void;
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;
@@ -111,17 +113,6 @@ extern "C" {
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_apply_with_argument(
-        ht: *mut HashTable,
-        apply_func: apply_func_arg_t,
-        _: *mut ::core::ffi::c_void,
-    );
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     fn zend_str_tolower_copy(
         dest: *mut ::core::ffi::c_char,

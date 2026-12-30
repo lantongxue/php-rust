@@ -2,6 +2,8 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_object_handlers::zend_std_get_constructor;
+use crate::zend_alloc::_efree;
+use crate::zend_objects::zend_objects_destroy_object;
 use crate::zend_optimizer::zend_optimizer_get_class_entry_from_op1;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
 
@@ -22,7 +24,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_160() -> *mut ::core::ffi::c_void;
     fn _emalloc_192() -> *mut ::core::ffi::c_void;
@@ -55,7 +56,6 @@ extern "C" {
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_objects_destroy_object(object: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

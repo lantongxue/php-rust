@@ -2,6 +2,24 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_error_zstr_at;
+use crate::zend_API::add_assoc_double_ex;
+use crate::zend_API::add_assoc_long_ex;
+use crate::zend_API::zend_wrong_parameter_error;
+use crate::zend_API::zend_wrong_parameter_type_error;
+use crate::zend_API::zend_wrong_parameters_none_error;
+use crate::zend_alloc::_efree;
+use crate::zend_exceptions::zend_throw_unwind_exit;
+use crate::zend_gc::zend_gc_get_status;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::zend_array_destroy;
+use crate::zend_hash::zend_hash_packed_grow;
+use crate::zend_hash::zend_hash_real_init_mixed;
+use crate::zend_hash::zend_hash_real_init_packed;
+use crate::zend_llist::zend_llist_apply_with_argument;
+use crate::zend_object_handlers::zend_bad_method_call;
+use crate::zend_stack::zend_stack_del_top;
+use crate::zend_variables::zval_copy_ctor_func;
+use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_API::zend_class_redeclaration_error_ex;
 use crate::zend_attributes::zend_ce_sensitive_parameter_value;
 use crate::zend_attributes::zend_sensitive_parameter_value_init;
@@ -57,11 +75,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_get_properties_no_lazy_init(zobj: *mut zend_object) -> *mut HashTable;
-    fn zend_bad_method_call(
-        fbc: *const zend_function,
-        method_name: *const zend_string,
-        scope: *const zend_class_entry,
-    );
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
     fn zend_check_property_access(
         zobj: *const zend_object,
@@ -122,40 +135,14 @@ extern "C" {
         rv: *mut zval,
     ) -> *mut zval;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
     fn add_assoc_bool_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t, b: bool);
-    fn add_assoc_double_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        d: ::core::ffi::c_double,
-    );
     fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
     fn add_next_index_string(arg: *mut zval, str: *const ::core::ffi::c_char) -> zend_result;
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_wrong_parameters_none_error();
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_wrong_parameter_type_error(
-        num: uint32_t,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_8() -> *mut ::core::ffi::c_void;
     fn _emalloc_16() -> *mut ::core::ffi::c_void;
@@ -191,23 +178,9 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_mm_get_heap() -> *mut zend_mm_heap;
     fn zend_mm_gc(heap: *mut zend_mm_heap) -> size_t;
-    fn zend_llist_apply_with_argument(
-        l: *mut zend_llist,
-        func: llist_apply_with_arg_func_t,
-        arg: *mut ::core::ffi::c_void,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_real_init_packed(ht: *mut HashTable);
-    fn zend_hash_real_init_mixed(ht: *mut HashTable);
-    fn zend_hash_packed_grow(ht: *mut HashTable);
     fn zend_hash_real_finit(ht: *mut HashTable, packed: bool, fallible: bool) -> zend_result;
     fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     fn zend_hash_fadd_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval)
@@ -227,15 +200,11 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
     fn _zend_fnew_array_0() -> *mut HashTable;
     fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
-    fn zval_copy_ctor_func(zvalue: *mut zval);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
     fn gc_enabled() -> bool;
-    fn zend_gc_get_status(status: *mut zend_gc_status);
     fn zend_str_tolower_copy(
         dest: *mut ::core::ffi::c_char,
         source: *const ::core::ffi::c_char,
@@ -268,7 +237,6 @@ extern "C" {
         element: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_del_top(stack: *mut zend_stack);
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_lookup_class_ex(
         name: *mut zend_string,
@@ -301,7 +269,6 @@ extern "C" {
         offset: uint32_t,
     ) -> *mut zend_attribute;
     fn zend_trace_to_string(trace: *const HashTable, include_main: bool) -> *mut zend_string;
-    fn zend_throw_unwind_exit();
     static mut zend_extensions: zend_llist;
     fn zend_generator_check_placeholder_frame(
         ptr: *mut zend_execute_data,

@@ -1,4 +1,8 @@
 use ::core::arch::asm;
+use crate::zend_alloc::_efree;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::zend_hash_destroy;
+use crate::zend_hash::zend_hash_real_init_mixed;
 
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -25,7 +29,6 @@ extern "C" {
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_malloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_1536() -> *mut ::core::ffi::c_void;
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_16() -> *mut ::core::ffi::c_void;
@@ -60,14 +63,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_femalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_real_init_mixed(ht: *mut HashTable);
     fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
     static mut compiler_globals: _zend_compiler_globals;
 }

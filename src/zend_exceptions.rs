@@ -2,6 +2,13 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_API::zend_get_object_type_case;
+use crate::zend::zend_user_exception_handler;
+use crate::zend_API::zend_unset_property;
+use crate::zend_API::zend_update_property_ex;
+use crate::zend_API::zend_wrong_parameters_none_error;
+use crate::zend_builtin_functions::zend_fetch_debug_backtrace;
+use crate::zend_variables::zval_ptr_dtor;
+use crate::zend_variables::zval_ptr_safe_dtor;
 use crate::zend_observer::zend_observer_errors_observed;
 use crate::zend_observer::_zend_observer_error_notify;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
@@ -68,7 +75,6 @@ extern "C" {
     );
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn zend_user_exception_handler();
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -95,18 +101,6 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_property_info;
-    fn zend_update_property_ex(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *mut zend_string,
-        value: *mut zval,
-    );
-    fn zend_unset_property(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-    );
     fn zend_read_property_ex(
         scope: *mut zend_class_entry,
         object: *mut zend_object,
@@ -120,25 +114,16 @@ extern "C" {
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
-    fn zend_fetch_debug_backtrace(
-        return_value: *mut zval,
-        skip_last: ::core::ffi::c_int,
-        options: ::core::ffi::c_int,
-        limit: ::core::ffi::c_int,
-    );
     static mut zend_ce_stringable: *mut zend_class_entry;
     fn smart_str_append_zval(
         dest: *mut smart_str,
