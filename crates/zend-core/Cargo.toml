@@ -14,3 +14,4 @@ php-zend-layout = { path = "../zend-layout" }
 php-zend-helpers = { path = "../zend-helpers" }
 php-zend-type-core = { path = "../zend-type-core" }
 libc = "0.2"
+php-zend-numeric-core = { path = "../zend-numeric-core" } # pure-Rust line round 171

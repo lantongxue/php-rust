@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernel for Zend/zend_string.h zend_inline_hash_func
 //! (DJBX33A). The C code unrolls 8/4/3/2/1-byte tails as

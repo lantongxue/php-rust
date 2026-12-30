@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernels for Zend/zend_highlight.c. The unsafe adapters
 //! own lex_scan, zend_write/zend_printf and token zvals.

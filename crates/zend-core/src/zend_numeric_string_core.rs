@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernel for Zend/zend_operators.c _is_numeric_string_ex.
 //! The unsafe adapter in zend_operators.rs owns the pointer

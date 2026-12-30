@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernels for Zend/zend_operators.c long arithmetic:
 //! pow_function_base long arm, div_function_base long arm,

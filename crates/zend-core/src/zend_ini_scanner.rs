@@ -317,8 +317,6 @@ use php_zend_helpers::zend_string_init;
 use php_zend_helpers::zend_string_copy;
 
 use php_zend_helpers::zend_string_release;
-#[no_mangle]
-
 pub static mut ini_scanner_globals: zend_ini_scanner_globals = _zend_ini_scanner_globals {
     yy_in: ::core::ptr::null::<zend_file_handle>() as *mut zend_file_handle,
     yy_out: ::core::ptr::null::<zend_file_handle>() as *mut zend_file_handle,

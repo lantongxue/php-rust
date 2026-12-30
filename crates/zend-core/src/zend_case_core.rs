@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernels for Zend/zend_operators.c zend_str_tolower /
 //! zend_str_toupper family. zend_tolower_map / zend_toupper_map

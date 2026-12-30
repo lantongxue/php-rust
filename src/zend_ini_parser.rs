@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_ini_scanner::ini_scanner_globals;
 use php_zend_helpers::core_api3::{zend_get_constant};
 use crate::zend::zend_get_configuration_directive;
 use php_zend_helpers::core_api::{zend_error, zval_get_string_func, zval_update_constant_ex};
@@ -46,7 +47,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
     static mut zend_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
-    static mut ini_scanner_globals: zend_ini_scanner_globals;
     fn stpcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

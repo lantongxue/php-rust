@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernels for Zend/zend_operators.c zend_memnstr_ex /
 //! zend_memnrstr_ex (Boyer-Moore-Horspool search with the

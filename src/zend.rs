@@ -1,3 +1,4 @@
+use php_zend_core::zend_ini_scanner::ini_scanner_globals;
 use php_zend_core::zend_signal::zend_signal_globals;
 use php_zend_core::zend_virtual_cwd::virtual_cwd_deactivate;
 use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
@@ -105,7 +106,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     fn zend_init_rsrc_list_dtors();
-    static mut ini_scanner_globals: zend_ini_scanner_globals;
     fn strncat(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
@@ -1970,7 +1970,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
         true,
     );
     zend_init_rsrc_list_dtors();
-    ini_scanner_globals_ctor(&raw mut ini_scanner_globals);
+    ini_scanner_globals_ctor((&raw mut ini_scanner_globals) as *mut _);
     php_scanner_globals_ctor(&raw mut language_scanner_globals);
     zend_set_default_compile_time_values();
     compiler_globals.map_ptr_real_base = NULL_0;

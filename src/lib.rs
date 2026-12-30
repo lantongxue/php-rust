@@ -67,20 +67,20 @@ pub use php_zend_core::zend_vm_opcodes; // pure-Rust line round 169: crates/zend
 pub use php_c2rust_standard::ext_standard_basic_functions; // pure-Rust line: crates/standard
 pub use php_zend_core::zend_sort; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_sort_core; // pure-Rust line round 169: crates/zend-core
-pub mod zend_hash_core;
-pub mod zend_smart_str_core;
-pub mod zend_ini_quantity_core;
-pub mod zend_binary_strcmp_core;
-pub mod zend_numeric_string_core;
-pub mod zend_memnstr_core;
-pub mod zend_case_core;
-pub mod zend_arith_core;
+pub use php_zend_core::zend_hash_core; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_smart_str_core; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_ini_quantity_core; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_binary_strcmp_core; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_numeric_string_core; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_memnstr_core; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_case_core; // pure-Rust line round 171: crates/zend-core
+pub use php_zend_core::zend_arith_core; // pure-Rust line round 171: crates/zend-core
 pub mod zend_type_core;
-pub mod zend_print_core;
+pub use php_zend_core::zend_print_core; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_call_stack; // pure-Rust line round 169: crates/zend-core
 pub mod zend_smart_str;
 pub use php_zend_core::zend_multibyte; // pure-Rust line round 169: crates/zend-core
-pub mod zend_highlight_core;
+pub use php_zend_core::zend_highlight_core; // pure-Rust line round 171: crates/zend-core
 pub mod zend_highlight;
 pub use php_zend_core::zend_signal; // pure-Rust line round 170: crates/zend-core
 pub use php_c2rust_standard::ext_standard_string; // pure-Rust line: crates/standard

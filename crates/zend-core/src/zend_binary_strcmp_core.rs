@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernels for Zend/zend_operators.c zend_binary_strcmp
 //! family. The unsafe adapters in zend_operators.rs own the

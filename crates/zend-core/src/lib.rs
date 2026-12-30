@@ -25,3 +25,23 @@ pub mod zend_dump;
 pub mod zend_virtual_cwd;
 pub mod zend_generators;
 pub mod zend_ini_scanner;
+#[forbid(unsafe_code)]
+pub mod zend_arith_core;
+#[forbid(unsafe_code)]
+pub mod zend_binary_strcmp_core;
+#[forbid(unsafe_code)]
+pub mod zend_case_core;
+#[forbid(unsafe_code)]
+pub mod zend_hash_core;
+#[forbid(unsafe_code)]
+pub mod zend_highlight_core;
+#[forbid(unsafe_code)]
+pub mod zend_ini_quantity_core;
+#[forbid(unsafe_code)]
+pub mod zend_memnstr_core;
+#[forbid(unsafe_code)]
+pub mod zend_numeric_string_core;
+#[forbid(unsafe_code)]
+pub mod zend_print_core;
+#[forbid(unsafe_code)]
+pub mod zend_smart_str_core;

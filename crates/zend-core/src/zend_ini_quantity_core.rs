@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernel for Zend/zend_ini.c zend_ini_parse_quantity_internal
 //! (and its zend_ini_consume_quantity_prefix helper). The unsafe

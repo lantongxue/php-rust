@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernels for zend_print_zval_r_to_buf (print_r) fixed
 //! literals and the enum suffix dispatch. The unsafe adapter in

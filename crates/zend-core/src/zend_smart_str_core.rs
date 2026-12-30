@@ -1,4 +1,3 @@
-#![forbid(unsafe_code)]
 
 //! Safe kernels for Zend/zend_smart_str.c escaped-string
 //! appending. The unsafe adapter in zend_smart_str.rs owns the
