@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_write;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{add_history, dlsym, read_history, readline, strcpy};
 use php_zend_helpers::sys::{free, getenv, malloc, memcpy, strcmp, strdup, strlen, strncmp, strstr};
@@ -149,8 +151,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn rl_completion_matches(
         _: *const ::core::ffi::c_char,
         _: Option<rl_compentry_func_t>,

@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__errno_location, inet_ntop, strcat, strcpy};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memmove, memset, strchr, strerror, strlen};
 use php_c2rust_main::main_main::php_verror;
@@ -199,8 +201,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn snmp_add_null_var(
         pdu: *mut netsnmp_pdu,
         name: *const oid,

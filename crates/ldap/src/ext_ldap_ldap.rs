@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -579,8 +581,6 @@ extern "C" {
         value: *mut berval,
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

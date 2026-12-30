@@ -1,4 +1,6 @@
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagName;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp};
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagNameNS;
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
@@ -638,8 +640,6 @@ extern "C" {
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut zend_ce_aggregate: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
 }

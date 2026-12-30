@@ -1,4 +1,6 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strlen};
@@ -379,8 +381,6 @@ extern "C" {
     fn curl_easy_upkeep(curl: *mut ::core::ffi::c_void) -> CURLcode;
     static mut core_globals: _php_core_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

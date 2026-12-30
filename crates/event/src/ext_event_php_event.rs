@@ -1,4 +1,6 @@
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use crate::ext_event_classes_base::zim_EventBase___construct;
 use crate::ext_event_classes_base::zim_EventBase___sleep;
@@ -354,8 +356,6 @@ extern "C" {
     fn evdns_base_free(base: *mut evdns_base, fail_requests: ::core::ffi::c_int);
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn bufferevent_openssl_get_ssl(bufev: *mut bufferevent) -> *mut ssl_st;
     fn evhttp_free(http: *mut evhttp);
     fn evhttp_request_free(req: *mut evhttp_request);

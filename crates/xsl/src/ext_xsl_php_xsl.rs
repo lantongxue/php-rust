@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use crate::ext_xsl_xsltprocessor::xsl_ext_function_object_php;
 use crate::ext_xsl_xsltprocessor::xsl_ext_function_string_php;
 use php_zend_helpers::sys::{free, memcpy, memset, strcmp, strlen, strstr};
@@ -146,8 +148,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn xsltFreeStylesheet(style: xsltStylesheetPtr);
     static mut xsltMaxDepth: ::core::ffi::c_int;
     static mut xsltMaxVars: ::core::ffi::c_int;

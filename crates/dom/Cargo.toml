@@ -10,6 +10,7 @@ name = "php_c2rust_dom"
 path = "src/lib.rs"
 
 [dependencies]
+php-c2rust-standard = { path = "../standard" } # pure-rust r158 cross-crate use
 php-c2rust-libxml = { path = "../libxml" } # pure-rust round 150 cross-crate use
 php-c2rust-lexbor-html = { path = "../lexbor-html" } # pure-rust round 150 cross-crate use
 php-c2rust-lexbor-ext = { path = "../lexbor-ext" } # pure-rust round 150 cross-crate use

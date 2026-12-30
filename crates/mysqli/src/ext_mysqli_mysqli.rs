@@ -1,4 +1,6 @@
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
@@ -298,8 +300,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,

@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::main_php_odbc_utils::php_odbc_connstr_is_quoted;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{close, free, memcpy, memset, read, strcasecmp, strlen, strncmp, strstr};
 use crate::main_php_odbc_utils::php_odbc_connstr_should_quote;
@@ -263,8 +265,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn SQLAllocConnect(
         EnvironmentHandle: SQLHENV,
         ConnectionHandle: *mut SQLHDBC,

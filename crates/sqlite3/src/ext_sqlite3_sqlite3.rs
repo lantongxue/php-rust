@@ -1,4 +1,6 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
@@ -232,8 +234,6 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn sqlite3_libversion_number() -> ::core::ffi::c_int;
     fn sqlite3_close(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;

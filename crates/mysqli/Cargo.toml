@@ -10,6 +10,7 @@ name = "php_c2rust_mysqli"
 path = "src/lib.rs"
 
 [dependencies]
+php-c2rust-standard = { path = "../standard" } # pure-rust r158 cross-crate use
 php-c2rust-spl = { path = "../spl" } # pure-rust round 150 cross-crate use
 php-c2rust-mysqlnd = { path = "../mysqlnd" } # pure-rust round 150 cross-crate use
 php-c2rust-main = { path = "../main" } # pure-rust round 150 cross-crate use

@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_glob::php_globfree;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{dlclose, dlerror, dlopen, dlsym};
@@ -224,8 +226,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_put(object: *mut zend_object);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut zend_ce_error: *mut zend_class_entry;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,

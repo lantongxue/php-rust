@@ -1,4 +1,6 @@
 use php_c2rust_main::main_network::php_set_sock_blocking;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__errno_location, getsockopt, if_indextoname, if_nametoindex, inet_ntop, listen, recv, send, setsockopt, shutdown, socket, socketpair};
 use php_zend_helpers::sys::{close, memcpy, memset, strerror, strlen, write};
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
@@ -251,8 +253,6 @@ extern "C" {
     fn freeaddrinfo(__ai: *mut addrinfo);
     static mut file_globals: php_file_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
