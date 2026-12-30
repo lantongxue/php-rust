@@ -1,10 +1,11 @@
+use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_real_finit_packed;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_helpers::decl7::{__xmlGenericError, __xmlGenericErrorContext};
 use php_zend_helpers::core_api2::{zend_release_fcall_info_cache};
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, php_error_docref, zend_argument_value_error, zend_is_true, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, php_error_docref, zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{memchr, memcpy, strlen};
 use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
 use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_dtor;

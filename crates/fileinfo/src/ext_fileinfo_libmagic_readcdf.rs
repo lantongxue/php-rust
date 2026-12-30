@@ -1,4 +1,5 @@
-use php_zend_helpers::core_api2::{zend_str_tolower_dup};
+
+use php_zend_core::zend_operators::zend_str_tolower_dup;
 use crate::ext_fileinfo_libmagic_cdf::cdf_tole2;
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location};

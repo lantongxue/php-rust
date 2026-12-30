@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_optimizer::zend_optimize_script;
 use php_zend_core::zend_ini::zend_alter_ini_entry_chars;
 use php_zend_core::zend_constants::zend_get_constant_str;
 use php_zend_core::zend_alloc::__zend_realloc;
@@ -168,11 +169,6 @@ extern "C" {
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut zend_extensions: zend_llist;
-    fn zend_optimize_script(
-        script: *mut zend_script,
-        optimization_level: zend_long,
-        debug_level: zend_long,
-    );
     static mut core_globals: _php_core_globals;
     fn zend_do_link_class(
         ce: *mut zend_class_entry,

@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateLong;
 use php_zend_core::zend_ini::OnUpdateString;
@@ -6,7 +7,7 @@ use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
 use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
-use php_zend_helpers::core_api::{_convert_to_string, ap_php_snprintf, php_info_print_table_row};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_row};
 use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_library_init;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

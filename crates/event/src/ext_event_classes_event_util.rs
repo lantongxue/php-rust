@@ -1,4 +1,6 @@
-use php_zend_helpers::core_api2::{convert_to_array, convert_to_long};
+
+use php_zend_core::zend_operators::convert_to_array;
+use php_zend_core::zend_operators::convert_to_long;
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
 use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_hash_str_find, zend_parse_parameters, zend_throw_exception};
 use php_zend_helpers::sys::{__errno_location, setsockopt};

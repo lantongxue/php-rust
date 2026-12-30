@@ -1,6 +1,7 @@
+use php_zend_core::zend_operators::convert_to_long;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::core_api3::{zend_fcall_info_init};
-use php_zend_helpers::core_api2::{convert_to_long, zend_is_callable};
+use php_zend_helpers::core_api2::{zend_is_callable};
 use crate::ext_event_php_event::php_event_ce;
 use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use crate::ext_event_php_event::php_event_base_ce;

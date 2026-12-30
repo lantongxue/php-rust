@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_operators::zend_str_tolower;
+use php_zend_core::zend_operators::zval_try_get_long;
 use php_zend_core::zend_ini::OnUpdateLong;
 use php_zend_core::zend_ini::display_link_numbers;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
@@ -11,9 +14,9 @@ use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
-use php_zend_helpers::core_api2::{add_index_string, add_index_stringl, get_active_function_name, zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_str_tolower, zend_try_assign_typed_ref_empty_string, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string, zend_try_assign_typed_ref_stringl};
+use php_zend_helpers::core_api2::{add_index_string, add_index_stringl, get_active_function_name, zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_try_assign_typed_ref_empty_string, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string, zend_try_assign_typed_ref_stringl};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_bool, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_error, zend_hash_find, zend_hash_index_find, zend_hash_index_update, zend_hash_str_find, zend_hash_str_update, zend_is_true, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor, zval_ptr_safe_dtor, zval_try_get_long};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_bool, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_error, zend_hash_find, zend_hash_index_find, zend_hash_index_update, zend_hash_str_find, zend_hash_str_update, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

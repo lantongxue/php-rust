@@ -1,3 +1,14 @@
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
+use php_zend_core::zend_object_handlers::zend_get_property_info;
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_object_handlers::zend_std_get_debug_info;
+use php_zend_core::zend_object_handlers::zend_std_get_properties;
+use php_zend_core::zend_object_handlers::zend_std_get_property_ptr_ptr;
+use php_zend_core::zend_object_handlers::zend_std_has_property;
+use php_zend_core::zend_object_handlers::zend_std_read_property;
+use php_zend_core::zend_object_handlers::zend_std_unset_property;
+use php_zend_core::zend_object_handlers::zend_std_write_property;
+use php_zend_core::zend_operators::zend_str_tolower_dup_ex;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_hash_init;
@@ -8,9 +19,9 @@ use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_objects::zend_objects_clone_members;
 use php_zend_helpers::decl2::{xmlCopyDtd, xmlDictCreate, xmlDictFree, xmlDocCopyNode, xmlFreeNode, xmlHasNsProp, xmlNewDocNode, xmlNewNs, xmlNodeAddContent, xmlNodeGetContent, xmlReconciliateNs, xmlSearchNs, xmlSearchNsByHref, xmlSetNsProp, xmlSetTreeDoc, xmlSplitQName2, xmlStrcat, xmlUnlinkNode, xmlValidateQName};
-use php_zend_helpers::core_api2::{zend_register_class_alias_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_std_get_debug_info, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_unset_property, zend_std_write_property, zend_str_tolower_dup_ex};
+use php_zend_helpers::core_api2::{zend_register_class_alias_ex, zend_register_internal_class_with_flags, zend_register_internal_interface};
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagName;
-use php_zend_helpers::core_api::{ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_row, zend_argument_type_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_hash_destroy, zend_hash_update, zend_is_true, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_value_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_row, zend_argument_type_error, zend_array_dup, zend_class_implements, zend_hash_destroy, zend_hash_update, zend_parse_parameters, zend_throw_error, zend_value_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
 use crate::ext_dom_obj_map::php_dom_obj_map_get_ns_named_item_into_zval;
@@ -371,11 +382,6 @@ extern "C" {
     static php_dom_obj_map_noop: php_dom_obj_map_handler;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     static std_object_handlers: zend_object_handlers;
-    fn zend_get_property_info(
-        ce: *const zend_class_entry,
-        member: *mut zend_string,
-        silent: ::core::ffi::c_int,
-    ) -> *mut _zend_property_info;
     fn zend_illegal_container_offset(
         container: *const zend_string,
         offset: *const zval,

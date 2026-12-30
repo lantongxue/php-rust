@@ -1,6 +1,16 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_object_handlers::zend_std_compare_objects;
+use php_zend_core::zend_object_handlers::zend_std_get_debug_info;
+use php_zend_core::zend_object_handlers::zend_std_get_properties;
+use php_zend_core::zend_object_handlers::zend_std_get_properties_for;
+use php_zend_core::zend_object_handlers::zend_std_get_property_ptr_ptr;
+use php_zend_core::zend_object_handlers::zend_std_has_property;
+use php_zend_core::zend_object_handlers::zend_std_read_property;
+use php_zend_core::zend_object_handlers::zend_std_unset_property;
+use php_zend_core::zend_object_handlers::zend_std_write_property;
 use php_zend_core::zend_ini::OnUpdateString;
 use php_zend_core::zend_ini::zend_ini_double;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
@@ -49,9 +59,9 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_objects::zend_objects_clone_members;
 use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_core::zend_iterators::zend_iterator_init;
-use php_zend_helpers::core_api2::{add_index_long, add_index_string, get_active_function_or_method_name, zend_create_internal_iterator_zval, zend_lookup_class, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_std_compare_objects, zend_std_get_debug_info, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_unset_property, zend_std_write_property, zend_unmangle_property_name_ex, zend_update_property};
+use php_zend_helpers::core_api2::{add_index_long, add_index_string, get_active_function_or_method_name, zend_create_internal_iterator_zval, zend_lookup_class, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_unmangle_property_name_ex, zend_update_property};
 use php_c2rust_standard::ext_standard_versioning::php_version_compare;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_next_index_long, add_next_index_string, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_destroy, zend_hash_str_find, zend_hash_str_update, zend_is_true, zend_parse_parameters_ex, zend_spprintf, zend_std_get_properties, zend_strpprintf, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_next_index_long, add_next_index_string, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_destroy, zend_hash_str_find, zend_hash_str_update, zend_parse_parameters_ex, zend_spprintf, zend_strpprintf, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{gettimeofday, strftime, strtoll};
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -190,10 +200,6 @@ extern "C" {
     fn round(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     static std_object_handlers: zend_object_handlers;
     fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
-    fn zend_std_get_properties_for(
-        obj: *mut zend_object,
-        purpose: zend_prop_purpose,
-    ) -> *mut HashTable;
     fn zend_replace_error_handling(
         error_handling: zend_error_handling_t,
         exception_class: *mut zend_class_entry,

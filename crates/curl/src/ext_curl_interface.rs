@@ -1,3 +1,5 @@
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_operators::zend_long_to_str;
 use php_zend_core::zend_ini::zend_ini_string_ex;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
 use php_zend_core::zend_constants::zend_register_long_constant;
@@ -15,7 +17,7 @@ use php_zend_core::zend_llist::zend_llist_clean;
 use php_zend_core::zend_llist::zend_llist_init;
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, get_active_function_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_is_callable_ex, zend_objects_not_comparable, zend_read_property, zend_read_property_ex, zend_register_internal_class_with_flags, zend_std_cast_object_tostring};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_double_ex, add_assoc_long_ex, add_assoc_str_ex, add_assoc_string_ex, add_assoc_zval_ex, add_next_index_string, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_hash_destroy, zend_is_true, zend_long_to_str, zend_throw_error, zend_throw_exception, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_double_ex, add_assoc_long_ex, add_assoc_str_ex, add_assoc_string_ex, add_assoc_zval_ex, add_next_index_string, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_hash_destroy, zend_throw_error, zend_throw_exception, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{fflush, fread, fwrite};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

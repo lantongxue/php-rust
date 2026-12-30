@@ -1,3 +1,8 @@
+use php_zend_core::zend_object_handlers::zend_get_property_info;
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_object_handlers::zend_std_has_property;
+use php_zend_core::zend_object_handlers::zend_std_read_property;
+use php_zend_core::zend_object_handlers::zend_std_write_property;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::OnUpdateLong;
 use php_zend_core::zend_ini::OnUpdateString;
@@ -17,9 +22,9 @@ use php_zend_core::zend_hash::zend_symtable_to_proptable;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
-use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval, zend_register_internal_class_with_flags, zend_std_has_property, zend_std_read_property, zend_std_write_property};
+use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval, zend_register_internal_class_with_flags};
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_destroy, zend_is_true, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_destroy, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -152,11 +157,6 @@ extern "C" {
         resource_status: ::core::ffi::c_int,
     );
     static std_object_handlers: zend_object_handlers;
-    fn zend_get_property_info(
-        ce: *const zend_class_entry,
-        member: *mut zend_string,
-        silent: ::core::ffi::c_int,
-    ) -> *mut _zend_property_info;
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_parse_method_parameters(
         num_args: uint32_t,

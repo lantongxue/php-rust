@@ -1,6 +1,7 @@
+use php_zend_core::zend_operators::convert_to_boolean;
 use php_zend_helpers::decl7::{event_pending};
 use php_zend_helpers::decl6::{bufferevent_get_input, bufferevent_get_output, bufferevent_getfd, bufferevent_openssl_get_allow_dirty_shutdown, bufferevent_openssl_set_allow_dirty_shutdown, bufferevent_priority_set, evbuffer_get_contiguous_space, evbuffer_get_length};
-use php_zend_helpers::core_api2::{convert_to_boolean};
+
 use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_private_key;
 use php_zend_helpers::core_api::{object_init_ex, zend_hash_index_find, zval_ptr_dtor};
 use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_local_cert;

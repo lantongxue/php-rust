@@ -1,9 +1,13 @@
+use php_zend_core::zend_operators::_convert_to_string;
+use php_zend_core::zend_operators::convert_to_double;
+use php_zend_core::zend_operators::convert_to_long;
+use php_zend_core::zend_operators::zend_u64_to_str;
 use php_zend_core::zend_strtod::zend_gcvt;
 use php_zend_core::zend_strtod::zend_strtod;
-use php_zend_helpers::core_api3::{zend_u64_to_str};
-use php_zend_helpers::core_api2::{convert_to_double, convert_to_long};
+
+
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
-use php_zend_helpers::core_api::{_convert_to_string, ap_php_snprintf, php_error_docref, zend_strpprintf, zval_ptr_dtor};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::sys::{pow};
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_field_length;
