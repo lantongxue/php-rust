@@ -10973,7 +10973,7 @@ unsafe fn register_class_GMP() -> *mut zend_class_entry {
     return class_entry;
 }
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_GMP_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,

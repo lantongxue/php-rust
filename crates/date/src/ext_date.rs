@@ -30960,7 +30960,7 @@ pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core
 pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_long;
 pub const E_NOTICE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 3 as ::core::ffi::c_long;
 pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 13 as ::core::ffi::c_long;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_DatePeriod_methods = [
         _zend_function_entry {
             fname: b"createFromISO8601String\0" as *const u8 as *const ::core::ffi::c_char,

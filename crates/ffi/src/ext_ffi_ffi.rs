@@ -28651,7 +28651,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
     .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 pub const __BIGGEST_ALIGNMENT__: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_FFI_CType_methods = [
         _zend_function_entry {
             fname: b"getName\0" as *const u8 as *const ::core::ffi::c_char,

@@ -1006,7 +1006,7 @@ unsafe extern "C" fn lxb_html_tokenizer_state_comment_end_bang(
     );
     return data;
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     two = lexbor_str_t {
         data: b"--!\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 4]>() as size_t)

@@ -1408,7 +1408,7 @@ pub unsafe fn lxb_css_selector_pseudo_function_can_empty(
     }
     return lxb_css_selectors_pseudo_data_pseudo_element_function[id as usize].empty;
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     lxb_css_selectors_pseudo_class_shs = [
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

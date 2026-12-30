@@ -1082,7 +1082,7 @@ pub unsafe fn PHP_HAVAL256Final(
 }
 pub const PHP_HAVAL_SPEC: [::core::ffi::c_char; 9] =
     { const __S: &[u8; 9] = b"l8l2b128\0"; let mut __a = [0 as ::core::ffi::c_char; 9]; let mut __i = 0usize; while __i < 9 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

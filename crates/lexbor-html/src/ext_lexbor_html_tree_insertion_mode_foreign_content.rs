@@ -902,7 +902,7 @@ pub unsafe extern "C" fn lxb_html_tree_insertion_mode_foreign_content(
         }
     };
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     rep_len = (::core::mem::size_of::<[lxb_char_t; 4]>() as usize)
         .wrapping_sub(1 as usize) as ::core::ffi::c_uint;
 }

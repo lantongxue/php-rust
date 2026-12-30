@@ -294,7 +294,7 @@ pub static php_hash_adler32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
     });
 pub const PHP_ADLER32_SPEC: [::core::ffi::c_char; 3] =
     [b'l' as ::core::ffi::c_char, b'.' as ::core::ffi::c_char, 0];
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

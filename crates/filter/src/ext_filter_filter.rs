@@ -4800,7 +4800,7 @@ pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 1 as ::core::ffi::c_long;
 pub const E_DEPRECATED: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 13 as ::core::ffi::c_long;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {
             name: b"filter.default\0" as *const u8 as *const ::core::ffi::c_char,

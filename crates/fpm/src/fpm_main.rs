@@ -5957,7 +5957,7 @@ pub fn fpm_main_entry() {
         )
     }
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"fastcgi_finish_request\0" as *const u8

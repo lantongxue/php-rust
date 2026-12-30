@@ -18,7 +18,7 @@
 /// type, so layout and calling convention are unchanged. Variadic
 /// signatures cannot be expressed generically and stay inline.
 /// Bare (non-optional) counterpart, e.g. INIT_ARRAY element type.
-pub type ExternFn0<R> = unsafe extern "C" fn() -> R;
+pub type ExternFn0<R> = unsafe fn() -> R;
 pub type RustFn1<A, R> = unsafe fn(A) -> R;
 pub type RustFn2<A, B, R> = unsafe fn(A, B) -> R;
 pub type RustFn3<A, B, C, R> = unsafe fn(A, B, C) -> R;

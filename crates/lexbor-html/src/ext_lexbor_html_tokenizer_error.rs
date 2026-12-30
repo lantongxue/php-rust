@@ -114,7 +114,7 @@ pub unsafe fn lxb_html_tokenizer_error_to_string(
     }
     return errors[id as usize].data;
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     unknown = lexbor_str_t {
         data: b"unknown error\0" as *const u8 as *const ::core::ffi::c_char
             as *mut lxb_char_t,

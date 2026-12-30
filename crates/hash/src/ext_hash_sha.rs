@@ -1450,7 +1450,7 @@ pub const PHP_SHA384_SPEC: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const PHP_SHA512_SPEC: [::core::ffi::c_char; 10] =
     { const __S: &[u8; 10] = b"q8q2b128.\0"; let mut __a = [0 as ::core::ffi::c_char; 10]; let mut __i = 0usize; while __i < 10 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

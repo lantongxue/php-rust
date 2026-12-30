@@ -912,7 +912,7 @@ pub unsafe fn lxb_html_encoding_meta_result_noi(
 ) -> *mut lexbor_array_obj_t {
     return lxb_html_encoding_meta_result(&mut *(em));
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
