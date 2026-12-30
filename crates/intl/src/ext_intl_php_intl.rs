@@ -1,3 +1,4 @@
+use php_zend_helpers::decl6::{u_cleanup_74, uloc_canonicalize_74, uloc_getDefault_74};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateStringUnempty, zend_ini_boolean_displayer_cb, zend_ini_parse_quantity_warn, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries_ex};
 use crate::ext_intl_collator_methods::zif_collator_compare;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_register_long_constant, zend_register_string_constant};
@@ -238,16 +239,8 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
-    fn uloc_getDefault_74() -> *const ::core::ffi::c_char;
-    fn uloc_canonicalize_74(
-        localeID: *const ::core::ffi::c_char,
-        name: *mut ::core::ffi::c_char,
-        nameCapacity: int32_t,
-        err: *mut UErrorCode,
-    ) -> int32_t;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn ucal_getTZDataVersion_74(status: *mut UErrorCode) -> *const ::core::ffi::c_char;
-    fn u_cleanup_74();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

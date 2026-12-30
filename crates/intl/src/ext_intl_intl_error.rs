@@ -10,7 +10,6 @@ extern "C" {
         status: *mut UErrorCode,
     ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
-    fn u_errorName_74(code: UErrorCode) -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -362,6 +361,7 @@ pub struct _zend_intl_globals {
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_helpers::decl6::{u_errorName_74};
 use php_zend_helpers::core_api3::{zend_is_executing};
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_string_concat3};
 use php_zend_helpers::zval_gc_flags;

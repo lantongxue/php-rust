@@ -1,21 +1,4 @@
-extern "C" {
-    fn u_strToUTF8_74(
-        dest: *mut ::core::ffi::c_char,
-        destCapacity: int32_t,
-        pDestLength: *mut int32_t,
-        src: *const UChar,
-        srcLength: int32_t,
-        pErrorCode: *mut UErrorCode,
-    ) -> *mut ::core::ffi::c_char;
-    fn u_strFromUTF8_74(
-        dest: *mut UChar,
-        destCapacity: int32_t,
-        pDestLength: *mut int32_t,
-        src: *const ::core::ffi::c_char,
-        srcLength: int32_t,
-        pErrorCode: *mut UErrorCode,
-    ) -> *mut UChar;
-}
+
 pub type size_t = usize;
 pub type __uint16_t = u16;
 pub type __int32_t = i32;
@@ -206,6 +189,7 @@ pub const GC_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const GC_STRING: ::core::ffi::c_int = IS_STRING
     | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
+use php_zend_helpers::decl6::{u_strFromUTF8_74, u_strToUTF8_74};
 use php_zend_helpers::zend_gc_set_refcount;
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 

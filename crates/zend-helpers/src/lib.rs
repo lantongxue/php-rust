@@ -9504,3 +9504,75 @@ pub mod decl5 {
         pub fn lo_unlink(conn: *mut PGconn, lobjId: Oid) -> c_int;
         pub fn lo_write( conn: *mut PGconn, fd: c_int, buf: *const c_char, len: size_t, ) -> c_int;}
 }
+
+/// Extension declaration isolation (round 168): canonical
+/// declarations defined once; TU copies replaced by `use`.
+pub mod decl6 {
+    use ::core::ffi::{c_char, c_double, c_float, c_int, c_long, c_uchar, c_uint, c_void};
+    pub type size_t = usize; pub type ssize_t = isize;
+    pub type uint8_t = u8; pub type uint16_t = u16; pub type uint32_t = u32; pub type uint64_t = u64; pub type int64_t = i64; pub type int8_t = i8; pub type uintptr_t = usize;
+    pub type VaList = ::core::ffi::VaList<'static>;
+    pub type OptRustFn0<R> = php_zend_layout::OptRustFn0<R>;
+    pub type OptRustFn2<A, B, R> = php_zend_layout::OptRustFn2<A, B, R>;
+    pub type UChar = u16;
+    pub type UErrorCode = ::core::ffi::c_int;
+    pub type bufferevent = php_zend_layout::Bufferevent;
+    pub type bufferevent_data_cb = c_void;
+    pub type bufferevent_event_cb = c_void;
+    pub type bufferevent_ssl_state = ::core::ffi::c_uint;
+    pub type c_short = i16;
+    pub type c_ulong = u64;
+    pub type c_ushort = u16;
+    pub type evbuffer = php_zend_layout::Evbuffer;
+    pub type evbuffer_eol_style = ::core::ffi::c_uint;
+    pub type evbuffer_ptr = c_void;
+    pub type evbuffer_ptr_how = ::core::ffi::c_uint;
+    pub type evdns_base = php_zend_layout::EvdnsBase;
+    pub type event_base = php_zend_layout::EventBase;
+    pub type evhttp = c_void;
+    pub type evhttp_cmd_type = ::core::ffi::c_uint;
+    pub type evhttp_connection = php_zend_layout::EvhttpConnection;
+    pub type evhttp_request = php_zend_layout::EvhttpRequest;
+    pub type evkeyvalq = c_void;
+    pub type fcgi_apply_func = php_zend_layout::FcgiApplyFunc;
+    pub type fcgi_request = php_zend_layout::FcgiRequest;
+    pub type fcgi_request_type = ::core::ffi::c_uint;
+    pub type int32_t = i32;
+    pub type iovec = php_zend_layout::Iovec;
+    pub type sa_family_t = ::core::ffi::c_ushort;
+    pub type sockaddr = php_zend_layout::Sockaddr<sa_family_t>;
+    pub type ssl_st = php_zend_layout::SslSt;
+    pub type timeval = php_zend_layout::Timeval;
+    pub type zval = php_zend_layout::NominalZval;
+    extern "C" {
+        pub fn bufferevent_get_input(bufev: *mut bufferevent) -> *mut evbuffer;
+        pub fn bufferevent_get_output(bufev: *mut bufferevent) -> *mut evbuffer;
+        pub fn bufferevent_getfd(bufev: *mut bufferevent) -> c_int;
+        pub fn bufferevent_openssl_get_allow_dirty_shutdown( bev: *mut bufferevent, ) -> c_int;
+        pub fn bufferevent_openssl_set_allow_dirty_shutdown( bev: *mut bufferevent, allow_dirty_shutdown: c_int, );
+        pub fn bufferevent_priority_set( bufev: *mut bufferevent, pri: c_int, ) -> c_int;
+        pub fn evbuffer_get_contiguous_space(buf: *const evbuffer) -> size_t;
+        pub fn evbuffer_get_length(buf: *const evbuffer) -> size_t;
+        pub fn fcgi_accept_request(req: *mut fcgi_request) -> c_int;
+        pub fn fcgi_close( req: *mut fcgi_request, force: c_int, destroy: c_int, );
+        pub fn fcgi_destroy_request(req: *mut fcgi_request);
+        pub fn fcgi_end(req: *mut fcgi_request) -> c_int;
+        pub fn fcgi_finish_request( req: *mut fcgi_request, force_close: c_int, ) -> c_int;
+        pub fn fcgi_flush(req: *mut fcgi_request, end: c_int) -> c_int;
+        pub fn fcgi_getenv( req: *mut fcgi_request, var: *const c_char, var_len: c_int, ) -> *mut c_char;
+        pub fn fcgi_init_request( listen_socket: c_int, on_accept: php_zend_layout::OptRustFn0<()>, on_read: php_zend_layout::OptRustFn0<()>, on_close: php_zend_layout::OptRustFn0<()>, ) -> *mut fcgi_request;
+        pub fn fcgi_is_closed(req: *mut fcgi_request) -> c_int;
+        pub fn fcgi_loadenv( req: *mut fcgi_request, load_func: fcgi_apply_func, array: *mut zval, );
+        pub fn fcgi_quick_getenv( req: *mut fcgi_request, var: *const c_char, var_len: c_int, hash_value: c_uint, ) -> *mut c_char;
+        pub fn fcgi_quick_putenv( req: *mut fcgi_request, var: *mut c_char, var_len: c_int, hash_value: c_uint, val: *mut c_char, ) -> *mut c_char;
+        pub fn fcgi_read( req: *mut fcgi_request, str: *mut c_char, len: c_int, ) -> c_int;
+        pub fn fcgi_request_set_keep(req: *mut fcgi_request, new_value: c_int);
+        pub fn fcgi_shutdown();
+        pub fn fcgi_write( req: *mut fcgi_request, type_0: fcgi_request_type, str: *const c_char, len: c_int, ) -> c_int;
+        pub fn u_cleanup_74();
+        pub fn u_errorName_74(code: UErrorCode) -> *const c_char;
+        pub fn u_strFromUTF8_74( dest: *mut UChar, destCapacity: int32_t, pDestLength: *mut int32_t, src: *const c_char, srcLength: int32_t, pErrorCode: *mut UErrorCode, ) -> *mut UChar;
+        pub fn u_strToUTF8_74( dest: *mut c_char, destCapacity: int32_t, pDestLength: *mut int32_t, src: *const UChar, srcLength: int32_t, pErrorCode: *mut UErrorCode, ) -> *mut c_char;
+        pub fn uloc_canonicalize_74( localeID: *const c_char, name: *mut c_char, nameCapacity: int32_t, err: *mut UErrorCode, ) -> int32_t;
+        pub fn uloc_getDefault_74() -> *const c_char;}
+}

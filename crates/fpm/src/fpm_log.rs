@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl6::{fcgi_getenv};
 use php_zend_helpers::core_api2::{zlog_ex};
 use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
 use php_zend_helpers::sys::{fcntl, open};
@@ -30,11 +31,6 @@ pub struct fpm_child_s {
 }
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
-    fn fcgi_getenv(
-        req: *mut fcgi_request,
-        var: *const ::core::ffi::c_char,
-        var_len: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);

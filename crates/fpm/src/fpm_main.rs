@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl6::{fcgi_accept_request, fcgi_close, fcgi_destroy_request, fcgi_end, fcgi_finish_request, fcgi_flush, fcgi_getenv, fcgi_init_request, fcgi_is_closed, fcgi_loadenv, fcgi_quick_getenv, fcgi_quick_putenv, fcgi_read, fcgi_request_set_keep, fcgi_shutdown, fcgi_write};
 use php_zend_helpers::decl4::{fpm_log_write, fpm_run, fpm_status_handle_request, sapi_get_request_time, sapi_header_op, sapi_send_headers, sapi_startup};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, php_output_end_all, php_output_write, tsrm_realpath, zend_ini_boolean_displayer_cb, zend_llist_copy, zend_llist_destroy, zend_register_ini_entries_ex, zend_str_tolower, zend_unregister_ini_entries_ex, zlog_ex};
 use php_c2rust_main::main_main::php_module_shutdown;
@@ -63,23 +64,6 @@ pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
     fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
     fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
-    fn fcgi_shutdown();
-    fn fcgi_request_set_keep(req: *mut fcgi_request, new_value: ::core::ffi::c_int);
-    fn fcgi_is_closed(req: *mut fcgi_request) -> ::core::ffi::c_int;
-    fn fcgi_init_request(
-        listen_socket: ::core::ffi::c_int,
-        on_accept: php_zend_layout::OptRustFn0<()>,
-        on_read: php_zend_layout::OptRustFn0<()>,
-        on_close: php_zend_layout::OptRustFn0<()>,
-    ) -> *mut fcgi_request;
-    fn fcgi_end(req: *mut fcgi_request) -> ::core::ffi::c_int;
-    fn fcgi_destroy_request(req: *mut fcgi_request);
-    fn fcgi_close(
-        req: *mut fcgi_request,
-        force: ::core::ffi::c_int,
-        destroy: ::core::ffi::c_int,
-    );
-    fn fcgi_accept_request(req: *mut fcgi_request) -> ::core::ffi::c_int;
     fn php_register_variable_safe(
         var: *const ::core::ffi::c_char,
         val: *const ::core::ffi::c_char,
@@ -89,45 +73,6 @@ extern "C" {
     fn php_ini_has_per_host_config() -> bool;
     fn php_ini_activate_per_dir_config(path: *mut ::core::ffi::c_char, path_len: size_t);
     fn php_handle_aborted_connection();
-    fn fcgi_write(
-        req: *mut fcgi_request,
-        type_0: fcgi_request_type,
-        str: *const ::core::ffi::c_char,
-        len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn fcgi_read(
-        req: *mut fcgi_request,
-        str: *mut ::core::ffi::c_char,
-        len: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn fcgi_quick_putenv(
-        req: *mut fcgi_request,
-        var: *mut ::core::ffi::c_char,
-        var_len: ::core::ffi::c_int,
-        hash_value: ::core::ffi::c_uint,
-        val: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn fcgi_quick_getenv(
-        req: *mut fcgi_request,
-        var: *const ::core::ffi::c_char,
-        var_len: ::core::ffi::c_int,
-        hash_value: ::core::ffi::c_uint,
-    ) -> *mut ::core::ffi::c_char;
-    fn fcgi_loadenv(
-        req: *mut fcgi_request,
-        load_func: fcgi_apply_func,
-        array: *mut zval,
-    );
-    fn fcgi_getenv(
-        req: *mut fcgi_request,
-        var: *const ::core::ffi::c_char,
-        var_len: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn fcgi_flush(req: *mut fcgi_request, end: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fcgi_finish_request(
-        req: *mut fcgi_request,
-        force_close: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut fpm_globals: fpm_globals_s;
     static mut stdout: *mut FILE;
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;

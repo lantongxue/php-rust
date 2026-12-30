@@ -3,7 +3,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn intl_error_get_message(err: *mut intl_error) -> *mut zend_string;
     fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
-    fn u_errorName_74(code: UErrorCode) -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -373,6 +372,7 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::decl6::{u_errorName_74};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{strlen};

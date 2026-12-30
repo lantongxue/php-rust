@@ -1,3 +1,4 @@
+use php_zend_helpers::decl6::{bufferevent_get_input, bufferevent_get_output, bufferevent_getfd, bufferevent_openssl_get_allow_dirty_shutdown, bufferevent_openssl_set_allow_dirty_shutdown, bufferevent_priority_set, evbuffer_get_contiguous_space, evbuffer_get_length};
 use php_zend_helpers::core_api2::{convert_to_boolean};
 use crate::ext_event_classes_ssl_context::_php_event_ssl_ctx_set_private_key;
 use php_zend_helpers::core_api::{object_init_ex, zend_hash_index_find, zval_ptr_dtor};
@@ -16,23 +17,7 @@ extern "C" {
         events: ::core::ffi::c_short,
         tv: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn bufferevent_priority_set(
-        bufev: *mut bufferevent,
-        pri: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn bufferevent_getfd(bufev: *mut bufferevent) -> ::core::ffi::c_int;
-    fn bufferevent_get_input(bufev: *mut bufferevent) -> *mut evbuffer;
-    fn bufferevent_get_output(bufev: *mut bufferevent) -> *mut evbuffer;
-    fn evbuffer_get_length(buf: *const evbuffer) -> size_t;
-    fn evbuffer_get_contiguous_space(buf: *const evbuffer) -> size_t;
     fn evconnlistener_get_fd(lev: *mut evconnlistener) -> ::core::ffi::c_int;
-    fn bufferevent_openssl_get_allow_dirty_shutdown(
-        bev: *mut bufferevent,
-    ) -> ::core::ffi::c_int;
-    fn bufferevent_openssl_set_allow_dirty_shutdown(
-        bev: *mut bufferevent,
-        allow_dirty_shutdown: ::core::ffi::c_int,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
