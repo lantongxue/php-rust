@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
+use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{ioctl};
 use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop, setsockopt};
 use php_zend_helpers::sys::{memcpy, strlen};
@@ -19,8 +20,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,

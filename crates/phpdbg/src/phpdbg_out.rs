@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_io::phpdbg_mixed_write;
+use php_zend_helpers::alloc::{_estrndup};
 use php_zend_helpers::sys::{gettimeofday};
 use php_zend_helpers::sys::{free, strdup, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -22,10 +23,6 @@ extern "C" {
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
     fn zend_strndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _estrndup(
         s: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;

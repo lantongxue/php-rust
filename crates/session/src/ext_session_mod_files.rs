@@ -1,4 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
+use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{fcntl, open};
 use php_zend_helpers::sys::{fstat, stat, strtoll};
 use php_zend_helpers::sys::{__errno_location, flock, ftruncate, geteuid, getuid, time};
@@ -9,8 +10,6 @@ use crate::ext_session_session::php_session_valid_key_ex;
 pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn pread(
         __fd: ::core::ffi::c_int,
         __buf: *mut ::core::ffi::c_void,

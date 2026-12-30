@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_url::php_url_free;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncasecmp, strncmp, strrchr};
 use php_c2rust_main::main_streams::_php_stream_tell;
@@ -72,12 +73,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,

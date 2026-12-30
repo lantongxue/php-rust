@@ -13,11 +13,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
     static mut phpdbg_globals: zend_phpdbg_globals;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -351,6 +346,7 @@ pub const PHPDBG_error: phpdbg_tokentype = 256;
 pub const END: phpdbg_tokentype = 0;
 pub const PHPDBG_EMPTY: phpdbg_tokentype = -2;
 use php_zend_helpers::atoi;
+use php_zend_helpers::alloc::{_estrdup, _estrndup};
 use php_zend_helpers::sys::{strtoul};
 use php_zend_helpers::sys::{strlen};
 #[no_mangle]

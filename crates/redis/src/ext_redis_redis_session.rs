@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_session_create_id;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup};
 use php_zend_helpers::sys::{__ctype_b_loc, gethostname};
 use php_zend_helpers::sys::{getpid, memcmp, memcpy, strcasecmp, strlen, strncasecmp, usleep};
 use php_c2rust_session::ext_session_session::php_session_valid_key;
@@ -141,13 +142,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         name_length: size_t,
         orig: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
     ) -> *mut ::core::ffi::c_char;
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,

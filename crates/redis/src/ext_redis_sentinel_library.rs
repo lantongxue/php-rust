@@ -30,7 +30,6 @@ extern "C" {
         object: *mut zend_object,
         class_type: *mut zend_class_entry,
     );
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
@@ -308,6 +307,7 @@ pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_e
 pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type redis_sentinel_object = redis_object;
 use php_zend_helpers::atoi;
+use php_zend_helpers::alloc::{_ecalloc};
 use crate::ext_redis_library::redis_free_socket;
 use crate::ext_redis_library::redis_sock_set_err;
 use php_zend_helpers::sys::{memcpy};

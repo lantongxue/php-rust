@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_zend_helpers::alloc::{_efree, _estrndup, _safe_emalloc};
 use php_zend_helpers::sys::{getgid, getgroups, getuid};
 use php_zend_helpers::sys::{memcmp, strlen, strstr};
 use php_c2rust_main::main_streams::_php_stream_opendir;
@@ -59,16 +60,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut compiler_globals: _zend_compiler_globals;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_fetch_resource_ex(

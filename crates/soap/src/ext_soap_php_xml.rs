@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_disable_entity_loader;
+use php_zend_helpers::alloc::{_estrndup};
 use php_zend_helpers::sys::{xmlResetLastError};
 use php_zend_helpers::sys::{strcmp, strrchr};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -15,10 +16,6 @@ pub type _xmlAutomataState = php_xml_layout::Xmlautomatastate;
 pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 extern "C" {
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
     fn xmlCharStrdup(cur: *const ::core::ffi::c_char) -> *mut xmlChar;
     fn xmlFreeDoc(cur: xmlDocPtr);
