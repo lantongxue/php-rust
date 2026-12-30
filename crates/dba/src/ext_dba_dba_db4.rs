@@ -325,21 +325,7 @@ pub const DBA_TRUNC: dba_mode_t = 3;
 pub const DBA_WRITER: dba_mode_t = 2;
 pub const DBA_READER: dba_mode_t = 1;
 pub type dba_lock = php_zend_layout::DbaLock<php_stream>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct dba_info {
-    pub dbf: *mut ::core::ffi::c_void,
-    pub path: *mut zend_string,
-    pub mode: dba_mode_t,
-    pub fp: *mut php_stream,
-    pub fd: ::core::ffi::c_int,
-    pub file_permission: ::core::ffi::c_int,
-    pub map_size: zend_long,
-    pub driver_flags: zend_long,
-    pub flags: ::core::ffi::c_int,
-    pub hnd: *const dba_handler,
-    pub lock: dba_lock,
-}
+pub type dba_info = php_zend_layout::NominalDbaInfo<zend_string, php_stream, zend_result>;
 pub type dba_handler = php_zend_layout::DbaHandler<zend_string, dba_info, zend_result>;
 pub type DB = __db;
 #[derive(Copy, Clone)]

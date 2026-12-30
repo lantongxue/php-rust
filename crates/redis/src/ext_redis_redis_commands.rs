@@ -519,15 +519,7 @@ pub const BYTE_OFFSET_POS_ERROR: hash_spec_result = -1000;
 pub const WRONG_CONTEXT_SIZE: hash_spec_result = -999;
 pub const HASH_SPEC_FAILURE: hash_spec_result = -1;
 pub const HASH_SPEC_SUCCESS: hash_spec_result = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_hashcontext_object {
-    pub ops: *const php_hash_ops,
-    pub context: *mut ::core::ffi::c_void,
-    pub options: zend_long,
-    pub key: *mut ::core::ffi::c_uchar,
-    pub std: zend_object,
-}
+pub type _php_hashcontext_object = php_zend_layout::NominalPhpHashcontextObject<HashTable, zval, hash_spec_result>;
 pub type php_hash_ops = _php_hash_ops;
 pub type _php_hash_ops = php_zend_layout::PhpHashOps<php_hash_init_func_t, php_hash_update_func_t, php_hash_final_func_t, php_hash_copy_func_t, php_hash_serialize_func_t, php_hash_unserialize_func_t>;
 // Hand-written bitfield accessors (round 525, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
@@ -573,48 +565,7 @@ pub const REDIS_SOCK_SENTINEL: RedisSockType = 3;
 pub const REDIS_SOCK_CLUSTER: RedisSockType = 2;
 pub const REDIS_SOCK_ARRAY: RedisSockType = 1;
 pub const REDIS_SOCK_STANDALONE: RedisSockType = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct RedisSock {
-    pub type_0: RedisSockType,
-    pub stream: *mut php_stream,
-    pub host: *mut zend_string,
-    pub port: ::core::ffi::c_int,
-    pub user: *mut zend_string,
-    pub pass: *mut zend_string,
-    pub context: *mut HashTable,
-    pub timeout: ::core::ffi::c_double,
-    pub read_timeout: ::core::ffi::c_double,
-    pub retry_interval: ::core::ffi::c_long,
-    pub max_retries: ::core::ffi::c_int,
-    pub backoff: RedisBackoff,
-    pub status: redis_sock_status,
-    pub persistent: zend_bool,
-    pub watching: zend_bool,
-    pub persistent_id: *mut zend_string,
-    pub subs: [*mut HashTable; 3],
-    pub serializer: redis_serializer,
-    pub pack_ignore_numbers: zend_bool,
-    pub compression: ::core::ffi::c_int,
-    pub compression_level: ::core::ffi::c_int,
-    pub dbNumber: ::core::ffi::c_long,
-    pub prefix: *mut zend_string,
-    pub hello: RedisHello,
-    pub mode: ::core::ffi::c_short,
-    pub reply_callback: *mut fold_item,
-    pub reply_callback_count: size_t,
-    pub reply_callback_capacity: size_t,
-    pub pipeline_cmd: smart_string,
-    pub err: *mut zend_string,
-    pub scan: ::core::ffi::c_int,
-    pub readonly: zend_bool,
-    pub reply_literal: zend_bool,
-    pub null_mbulk_as_null: zend_bool,
-    pub tcp_keepalive: zend_bool,
-    pub txBytes: size_t,
-    pub rxBytes: size_t,
-    pub flags: uint8_t,
-}
+pub type RedisSock = php_zend_layout::NominalRedisSock<zend_string, HashTable, php_stream, zend_execute_data, zval, RedisCmdCtx>;
 pub type fold_item = php_zend_layout::FoldItem<FailableResultCallback, RedisCmdCtx>;
 pub type RedisCmdCtx = php_zend_layout::Rediscmdctx<C2RustUnnamed_15, RedisCmdCtxDtor>;
 pub type RedisCmdCtxDtor = php_zend_layout::RedisCmdCtxDtor;

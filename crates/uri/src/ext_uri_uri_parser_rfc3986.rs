@@ -371,16 +371,7 @@ pub const PHP_URI_RECOMPOSITION_MODE_NORMALIZED_ASCII: php_uri_recomposition_mod
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_UNICODE: php_uri_recomposition_mode = 1;
 pub const PHP_URI_RECOMPOSITION_MODE_RAW_ASCII: php_uri_recomposition_mode = 0;
 pub type UriMemoryManager = UriMemoryManagerStruct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriMemoryManagerStruct {
-    pub malloc: UriFuncMalloc,
-    pub calloc: UriFuncCalloc,
-    pub realloc: UriFuncRealloc,
-    pub reallocarray: UriFuncReallocarray,
-    pub free: UriFuncFree,
-    pub userData: *mut ::core::ffi::c_void,
-}
+pub type UriMemoryManagerStruct = php_zend_layout::NominalUriMemoryManager;
 pub type UriFuncFree = php_zend_layout::UriFuncFree<UriMemoryManagerStruct>;
 pub type UriFuncReallocarray = php_zend_layout::UriFuncReallocarray<UriMemoryManagerStruct>;
 pub type UriFuncRealloc = php_zend_layout::UriFuncRealloc<UriMemoryManagerStruct>;

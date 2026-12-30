@@ -194,15 +194,7 @@ pub const BYTE_OFFSET_POS_ERROR: hash_spec_result = -1000;
 pub const WRONG_CONTEXT_SIZE: hash_spec_result = -999;
 pub const HASH_SPEC_FAILURE: hash_spec_result = -1;
 pub const HASH_SPEC_SUCCESS: hash_spec_result = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _php_hashcontext_object {
-    pub ops: *const php_hash_ops,
-    pub context: *mut ::core::ffi::c_void,
-    pub options: zend_long,
-    pub key: *mut ::core::ffi::c_uchar,
-    pub std: zend_object,
-}
+pub type _php_hashcontext_object = php_zend_layout::NominalPhpHashcontextObject<HashTable, zval, hash_spec_result>;
 pub type php_hash_ops = _php_hash_ops;
 pub type _php_hash_ops = php_zend_layout::PhpHashOps<php_hash_init_func_t, php_hash_update_func_t, php_hash_final_func_t, php_hash_copy_func_t, php_hash_serialize_func_t, php_hash_unserialize_func_t>;
 

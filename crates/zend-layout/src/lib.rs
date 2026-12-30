@@ -22335,3 +22335,85 @@ impl<Str, Zv, Un, DomObject, CacheTag, Dict, XmlNodePtr, Iter> Clone
     }
 }
 const _: () = assert!(core::mem::size_of::<NominalPhpDomObjMapHandler<ZendString, NominalZval, u64, u64, u64, *mut core::ffi::c_void, *mut core::ffi::c_void, u64>>() == 48);
+
+/// Nominal RedisSock (round 161): breaks RedisSock->fold_item->
+/// FailableResultCallback<RedisSock> alias cycle via Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalRedisSock<Str, Hash, Stream, Exec, Zval, Ctx> {
+    pub type_0: core::ffi::c_uint,
+    pub stream: *mut Stream,
+    pub host: *mut Str,
+    pub port: core::ffi::c_int,
+    pub user: *mut Str,
+    pub pass: *mut Str,
+    pub context: *mut Hash,
+    pub timeout: core::ffi::c_double,
+    pub read_timeout: core::ffi::c_double,
+    pub retry_interval: core::ffi::c_long,
+    pub max_retries: core::ffi::c_int,
+    pub backoff: Redisbackoff,
+    pub status: core::ffi::c_int,
+    pub persistent: bool,
+    pub watching: bool,
+    pub persistent_id: *mut Str,
+    pub subs: [*mut Hash; 3],
+    pub serializer: core::ffi::c_uint,
+    pub pack_ignore_numbers: bool,
+    pub compression: core::ffi::c_int,
+    pub compression_level: core::ffi::c_int,
+    pub dbNumber: core::ffi::c_long,
+    pub prefix: *mut Str,
+    pub hello: Redishello<Str>,
+    pub mode: core::ffi::c_short,
+    pub reply_callback: *mut FoldItem<FailableResultCallback<Exec, Zval, Self, Ctx>, Ctx>,
+    pub reply_callback_count: usize,
+    pub reply_callback_capacity: usize,
+    pub pipeline_cmd: SmartString,
+    pub err: *mut Str,
+    pub scan: core::ffi::c_int,
+    pub readonly: bool,
+    pub reply_literal: bool,
+    pub null_mbulk_as_null: bool,
+    pub tcp_keepalive: bool,
+    pub txBytes: usize,
+    pub rxBytes: usize,
+    pub flags: u8,
+}
+/// Nominal dba_info (round 161): breaks dba_info->dba_handler<dba_info> cycle.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalDbaInfo<Str, Stream, Result> {
+    pub dbf: *mut core::ffi::c_void,
+    pub path: *mut Str,
+    pub mode: core::ffi::c_uint,
+    pub fp: *mut Stream,
+    pub fd: core::ffi::c_int,
+    pub file_permission: core::ffi::c_int,
+    pub map_size: i64,
+    pub driver_flags: i64,
+    pub flags: core::ffi::c_int,
+    pub hnd: *const DbaHandler<Str, Self, Result>,
+    pub lock: DbaLock<Stream>,
+}
+/// Nominal UriMemoryManagerStruct (round 161): fn fields take Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalUriMemoryManager {
+    pub malloc: UriFuncMalloc<Self>,
+    pub calloc: UriFuncCalloc<Self>,
+    pub realloc: UriFuncRealloc<Self>,
+    pub reallocarray: UriFuncReallocarray<Self>,
+    pub free: UriFuncFree<Self>,
+    pub userData: *mut core::ffi::c_void,
+}
+/// Nominal _php_hashcontext_object (round 161): serialize fn takes Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalPhpHashcontextObject<Hash, Zval, Spec> {
+    pub ops: *const PhpHashOps<PhpHashInitFuncT<Hash>, PhpHashUpdateFuncT, PhpHashFinalFuncT, PhpHashCopyFuncT, PhpHashSerializeFuncT<Self, Zval, Spec>, PhpHashUnserializeFuncT<Self, Zval, Spec>>,
+    pub context: *mut core::ffi::c_void,
+    pub options: i64,
+    pub key: *mut core::ffi::c_uchar,
+    pub std: NominalObject,
+}

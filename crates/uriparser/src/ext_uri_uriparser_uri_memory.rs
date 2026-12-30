@@ -3,16 +3,7 @@ use php_zend_helpers::sys::{__errno_location};
 
 pub type size_t = usize;
 pub type UriBool = ::core::ffi::c_int;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriMemoryManagerStruct {
-    pub malloc: UriFuncMalloc,
-    pub calloc: UriFuncCalloc,
-    pub realloc: UriFuncRealloc,
-    pub reallocarray: UriFuncReallocarray,
-    pub free: UriFuncFree,
-    pub userData: *mut ::core::ffi::c_void,
-}
+pub type UriMemoryManagerStruct = php_zend_layout::NominalUriMemoryManager;
 pub type UriFuncFree = php_zend_layout::UriFuncFree<UriMemoryManagerStruct>;
 pub type UriFuncReallocarray = php_zend_layout::UriFuncReallocarray<UriMemoryManagerStruct>;
 pub type UriFuncRealloc = php_zend_layout::UriFuncRealloc<UriMemoryManagerStruct>;

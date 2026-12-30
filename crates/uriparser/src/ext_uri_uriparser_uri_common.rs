@@ -13,16 +13,7 @@ pub type UriIp4Struct = php_zend_layout::Uriip4struct;
 pub type UriIp4 = UriIp4Struct;
 pub type UriIp6Struct = php_zend_layout::Uriip6struct;
 pub type UriIp6 = UriIp6Struct;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct UriMemoryManagerStruct {
-    pub malloc: UriFuncMalloc,
-    pub calloc: UriFuncCalloc,
-    pub realloc: UriFuncRealloc,
-    pub reallocarray: UriFuncReallocarray,
-    pub free: UriFuncFree,
-    pub userData: *mut ::core::ffi::c_void,
-}
+pub type UriMemoryManagerStruct = php_zend_layout::NominalUriMemoryManager;
 pub type UriFuncFree = php_zend_layout::UriFuncFree<UriMemoryManagerStruct>;
 pub type UriFuncReallocarray = php_zend_layout::UriFuncReallocarray<UriMemoryManagerStruct>;
 pub type UriFuncRealloc = php_zend_layout::UriFuncRealloc<UriMemoryManagerStruct>;
