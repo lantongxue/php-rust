@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_dobject_free, lexbor_str_append, lexbor_str_init, lxb_dom_attr_data_by_local_name};
 use crate::ext_lexbor_html_token_attr::lxb_html_token_attr_create;
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_lexbor_html_token_attr::lxb_html_token_attr_destroy;
@@ -13,28 +14,7 @@ pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 extern "C" {
-    fn lxb_dom_attr_data_by_local_name(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_dom_attr_data_t;
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

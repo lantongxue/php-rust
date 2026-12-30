@@ -7,31 +7,9 @@
     unused_mut
 )]
 extern "C" {
-    fn lexbor_shs_entry_get_static(
-        tree: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        size: size_t,
-    ) -> *const lexbor_shs_entry_t;
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
     static mut lexbor_hash_search_lower: *const lexbor_hash_search_t;
-    fn lexbor_hash_search(
-        hash: *mut lexbor_hash_t,
-        search: *const lexbor_hash_search_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut lexbor_hash_insert_raw: *const lexbor_hash_insert_t;
     static mut lexbor_hash_insert_lower: *const lexbor_hash_insert_t;
-    fn lexbor_hash_insert(
-        hash: *mut lexbor_hash_t,
-        insert: *const lexbor_hash_insert_t,
-        key: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -276,6 +254,7 @@ pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
 fn lexbor_hash_mraw(hash: &lexbor_hash_t) -> *mut lexbor_mraw_t {
     return hash.mraw;
 }
+use php_lexbor_helpers::decl::{lexbor_hash_insert, lexbor_hash_search, lexbor_shs_entry_get_lower_static, lexbor_shs_entry_get_static};
 use php_lexbor_helpers::lexbor_hash_entry_str;
 
 #[inline]

@@ -6,35 +6,15 @@
     unused_assignments,
     unused_mut
 )]
+use php_lexbor_helpers::decl::{lexbor_realloc, lxb_html_tokenizer_attr_last_duplicate, lxb_html_tokenizer_error_add, lxb_html_tokenizer_state_data_before, lxb_html_tokenizer_validate_close_tag, lxb_tag_append_lower};
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_before_attribute_name;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_cr;
 use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_self_closing_start_tag;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 extern "C" {
-    fn lxb_tag_append_lower(
-        hash: *mut lexbor_hash_t,
-        name: *const lxb_char_t,
-        length: size_t,
-    ) -> *const lxb_tag_data_t;
     static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
     static lexbor_str_res_alpha_character: [size_t; 256];
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_tokenizer_validate_close_tag(tkz: *mut lxb_html_tokenizer_t);
-    fn lxb_html_tokenizer_state_data_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_error_add(
-        parse_errors: *mut lexbor_array_obj_t,
-        pos: *const lxb_char_t,
-        id: lxb_html_tokenizer_error_id_t,
-    ) -> *mut lxb_html_tokenizer_error_t;
-    fn lxb_html_tokenizer_attr_last_duplicate(tkz: *mut lxb_html_tokenizer_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

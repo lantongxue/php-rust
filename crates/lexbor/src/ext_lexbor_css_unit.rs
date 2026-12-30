@@ -6,13 +6,8 @@
     unused_assignments,
     unused_mut
 )]
-extern "C" {
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
-}
+
+use php_lexbor_helpers::decl::{lexbor_shs_entry_get_lower_static};
 pub type size_t = usize;
 pub type __uint32_t = u32;
 pub type uint32_t = __uint32_t;

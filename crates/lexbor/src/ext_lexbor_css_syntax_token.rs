@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_dobject_free, lexbor_free, lexbor_malloc, lexbor_mraw_alloc, lexbor_mraw_free, lexbor_shs_entry_get_lower_static, lexbor_str_append, lexbor_str_init, lexbor_str_realloc};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
 use php_zend_helpers::sys::{memcpy, memset};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_dec_to_hex;
@@ -13,44 +14,7 @@ use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_copy_cb;
 use crate::ext_lexbor_css_log::lxb_css_log_format;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_token;
-extern "C" {
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
-    fn lexbor_str_realloc(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        new_size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_append(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        data: *const lxb_char_t,
-        length: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_alloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __int8_t = i8;
 pub type __uint8_t = u8;

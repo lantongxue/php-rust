@@ -11,19 +11,7 @@ pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_document_fragment_interface_destroy(
-        document_fragment: *mut lxb_dom_document_fragment_t,
-    ) -> *mut lxb_dom_document_fragment_t;
-    fn lxb_dom_document_fragment_interface_create(
-        document: *mut lxb_dom_document_t,
-    ) -> *mut lxb_dom_document_fragment_t;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -136,6 +124,7 @@ pub type lxb_html_template_element_t = lxb_html_template_element;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
+use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_document_fragment_interface_create, lxb_dom_document_fragment_interface_destroy, lxb_dom_node_interface_destroy};
 use php_lexbor_helpers::lxb_html_document_original_ref;
 #[no_mangle]
 

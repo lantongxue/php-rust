@@ -15,22 +15,7 @@ pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
 pub struct lxb_html_option_element {
     pub _unused: [u8; 0],
 }
-extern "C" {
-    fn lxb_dom_node_replace_all_spec(
-        parent: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    ) -> lxb_dom_exception_code_t;
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lxb_dom_node_insert_child_wo_events(
-        to: *mut lxb_dom_node_t,
-        node: *mut lxb_dom_node_t,
-    );
-    fn lxb_dom_node_clone(node: *mut lxb_dom_node_t, deep: bool) -> *mut lxb_dom_node_t;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -175,6 +160,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_node_clone, lxb_dom_node_insert_child_wo_events, lxb_dom_node_interface_destroy, lxb_dom_node_replace_all_spec};
 use php_lexbor_helpers::lxb_html_document_original_ref;
 use php_zend_helpers::sys::{memset};
 #[no_mangle]

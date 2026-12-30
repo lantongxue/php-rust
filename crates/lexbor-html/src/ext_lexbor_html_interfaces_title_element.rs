@@ -11,33 +11,7 @@ pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lxb_dom_node_interface_destroy(node: *mut lxb_dom_node_t) -> *mut lxb_dom_node_t;
-    fn lexbor_str_strip_collapse_whitespace(target: *mut lexbor_str_t);
-    fn lexbor_str_realloc(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        new_size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_init(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut lxb_char_t;
-    fn lexbor_str_destroy(
-        str: *mut lexbor_str_t,
-        mraw: *mut lexbor_mraw_t,
-        destroy_obj: bool,
-    ) -> *mut lexbor_str_t;
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -157,6 +131,7 @@ unsafe fn lxb_dom_document_destroy_struct(
 ) -> *mut ::core::ffi::c_void {
     return lexbor_mraw_free((*document).mraw, structure);
 }
+use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lexbor_mraw_free, lexbor_str_destroy, lexbor_str_init, lexbor_str_realloc, lexbor_str_strip_collapse_whitespace, lxb_dom_node_interface_destroy};
 use php_lexbor_helpers::lxb_html_document_original_ref;
 use php_zend_helpers::sys::{memcpy};
 #[no_mangle]

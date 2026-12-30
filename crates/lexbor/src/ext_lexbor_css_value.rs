@@ -6,18 +6,13 @@
     unused_assignments,
     unused_mut
 )]
+use php_lexbor_helpers::decl::{lexbor_shs_entry_get_lower_static};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_long_to_data;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex_to_char_lowercase;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_char_to_two_hex_value_lowercase;
 use crate::ext_lexbor_css_unit::lxb_css_unit_by_id;
-extern "C" {
-    fn lexbor_shs_entry_get_lower_static(
-        root: *const lexbor_shs_entry_t,
-        key: *const lxb_char_t,
-        key_len: size_t,
-    ) -> *const lexbor_shs_entry_t;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint32_t = u32;
