@@ -6116,3 +6116,64 @@ standard offset 2880。php-test
   可并行分片：锚点按 crate（mysqlnd/lexbor）、
   src 环分析、dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第169轮（2026-12-31，src 依赖环拆解/zend-core
+  抽取）：主线仍 R630 无维护提交、零落后。
+  b1 新建 crates/zend-core（php-zend-core，依赖
+  helpers/layout/type-core/libc），迁入 zend_sort/
+  zend_sort_core/zend_stack/zend_ptr_stack/
+  zend_llist/zend_cpuinfo，根 re-export 保路径，
+  `488b0459` offset1240 双边同 40 过。冒烟差一行
+  bool 为 oracle 缺 PECL 在场差异。
+  b2 调用方 extern 声明/helpers canonical 声明
+  （删 27 处）改 use php_zend_core，12 crate 加
+  依赖，剥 llist/stack/ptr-stack 定义 no_mangle
+  27 处 + extern "C" 转 Rust ABI；zend_sort 保留
+  导出（helpers 内部声明引用，helpers 在 core
+  之下不能反依赖）。首验 main_ticks inner
+  attribute 位置、main_sapi cast 型手修。
+  `924f68b5` offset1280 双边同 31 过/9 跳。
+  b3 迁入 zend_call_stack/zend_gdb/
+  zend_multibyte/zend_vm_opcodes/ps_title 并
+  转换调用方、剥 no_mangle 13 处；gdb JIT
+  __jit_debug_* 保留导出。首验 ps_title 缺
+  libc 依赖、exif/mbstring/zend_test 缺
+  php-zend-core 依赖（转换脚本中途崩溃未加
+  依赖）手修。`d326c7ba` offset1320 双边同
+  32 过/8 跳。VPS 持锁 cargo clean：
+  剩 7.3G→16G（target 7.9G 清除）。
+  b4 迁入 zend_extensions/zend_observer 并
+  转换调用方（helpers canonical 删 33 处）、
+  剥 fn 定义 no_mangle 33 处 + extern；static
+  全局（zend_extensions/observer 4 个）保留
+  no_mangle（extern static 声明面未转）。
+  首验多次失败保留：core 内自引用 php_zend_core
+  改 crate::、zend_append_version_info/
+  zend_register_extension/zend_get_extension
+  锚点型 cast、xdebug fiber observer fn 型
+  transmute 包裹 2 处、zend_execute/fibers
+  observer 参数 cast 8 处。`8ab56750`
+  offset1360 双边同 35 过/5 跳，VPS 剩 15G。
+  docs offset1400。
+  度量拆分（git grep 口径）：unsafe 本身
+  27,397→27,399（+2 为 xdebug transmute 包裹
+  字面量，不冒充消除），extern "C" 5,623→5,557
+  （定义转 Rust ABI + 声明删除，ABI 内化），
+  no_mangle 3,686→3,613（导出面剥离 73 处），
+  *mut 252,905→252,688，static mut 3,910、
+  transmute_const 2,795、export_name 83 持平，
+  transmute 3,775→3,777，forbid 15+64、
+  crate 96→97（zend-core 非 forbid，unsafe
+  隔离层待内部 safe 化）。尚未真正纯 Rust。
+  登记：zend-core 已立、13 模块迁入，src 环
+  拆解路径验证（小模块先行、调用方改 use、
+  剥导出）；剩余 src 大模块（zend_execute/
+  scanner/compile 等）依赖环仍在，逐个按
+  crate:: 引用面评估迁入；static 全局导出面
+  待 extern static 声明转 use 后剥。
+  下一轮：zend-core 继续扩（zend_list/
+  zend_stream/zend_highlight 等评估）、锚点
+  整簇名义化（mysqlnd/lexbor）、剥 no_mangle
+  与解包；standard offset 1440 起。
+  可并行分片：src 模块 crate:: 引用普查、
+  锚点按 crate、dl 登记表；应用验证推送单线。
+  php-test 不刷新。
