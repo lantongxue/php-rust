@@ -312,13 +312,7 @@ pub type phpdbg_watchpoint_t = _phpdbg_watchpoint_t;
 pub type _phpdbg_watchpoint_t = php_zend_layout::PhpdbgWatchpoint<C2RustUnnamed_35, C2RustUnnamed_34, HashTable, phpdbg_watchtype, zend_refcounted, phpdbg_watch_collision>;
 pub type C2RustUnnamed_34 = php_zend_layout::C2rustunnamed34V7<zend_string, zval, HashTable, Bucket, zend_refcounted>;
 pub type phpdbg_watch_collision = _phpdbg_watch_collision;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_watch_collision {
-    pub ref_0: phpdbg_watchpoint_t,
-    pub reference: phpdbg_watchpoint_t,
-    pub parents: HashTable,
-}
+pub type _phpdbg_watch_collision = php_zend_layout::NominalPhpdbgWatchCollision<C2RustUnnamed_34, C2RustUnnamed_33, HashTable, phpdbg_watchtype, zend_refcounted>;
 pub type phpdbg_watchtype = ::core::ffi::c_uint;
 pub const WATCH_ON_BUCKET: phpdbg_watchtype = 5;
 pub const WATCH_ON_HASHDATA: phpdbg_watchtype = 4;

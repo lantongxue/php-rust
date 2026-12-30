@@ -1822,15 +1822,7 @@ pub type CLUSTER_REDIR_TYPE = ::core::ffi::c_uint;
 pub const REDIR_ASK: CLUSTER_REDIR_TYPE = 2;
 pub const REDIR_MOVED: CLUSTER_REDIR_TYPE = 1;
 pub const REDIR_NONE: CLUSTER_REDIR_TYPE = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct clusterFoldItem {
-    pub callback: cluster_cb,
-    pub slot: ::core::ffi::c_ushort,
-    pub ctx: RedisCmdCtx,
-    pub next: *mut clusterFoldItem,
-    pub flags: uint8_t,
-}
+pub type clusterFoldItem = php_zend_layout::NominalClusterFoldItem<zend_string, zval, HashTable, RedisSock, redisClusterNode, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object, zend_execute_data, RedisCmdCtx>;
 pub type cluster_cb = php_zend_layout::ClusterCb<zend_execute_data, zval, redisCluster, RedisCmdCtx>;
 pub type redisClusterNode = php_zend_layout::Redisclusternode<HashTable, RedisSock, zend_llist>;
 pub type redisCachedCluster = php_zend_layout::Rediscachedcluster<zend_string, redisCachedMaster>;

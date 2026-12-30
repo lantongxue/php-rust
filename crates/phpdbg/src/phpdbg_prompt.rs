@@ -831,13 +831,7 @@ pub const WATCH_ON_STR: phpdbg_watchtype = 3;
 pub const WATCH_ON_REFCOUNTED: phpdbg_watchtype = 2;
 pub const WATCH_ON_HASHTABLE: phpdbg_watchtype = 1;
 pub const WATCH_ON_ZVAL: phpdbg_watchtype = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _phpdbg_watch_collision {
-    pub ref_0: phpdbg_watchpoint_t,
-    pub reference: phpdbg_watchpoint_t,
-    pub parents: HashTable,
-}
+pub type _phpdbg_watch_collision = php_zend_layout::NominalPhpdbgWatchCollision<C2RustUnnamed_34, C2RustUnnamed_33, HashTable, phpdbg_watchtype, zend_refcounted>;
 pub type phpdbg_watchpoint_t = _phpdbg_watchpoint_t;
 pub type _phpdbg_watchpoint_t = php_zend_layout::PhpdbgWatchpoint<C2RustUnnamed_36, C2RustUnnamed_35, HashTable, phpdbg_watchtype, zend_refcounted, phpdbg_watch_collision>;
 pub type C2RustUnnamed_35 = php_zend_layout::C2rustunnamed35V7<zend_string, zval, HashTable, Bucket, zend_refcounted>;

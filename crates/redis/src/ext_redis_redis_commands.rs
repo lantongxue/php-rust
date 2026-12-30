@@ -606,15 +606,7 @@ pub const REDIR_ASK: CLUSTER_REDIR_TYPE = 2;
 pub const REDIR_MOVED: CLUSTER_REDIR_TYPE = 1;
 pub const REDIR_NONE: CLUSTER_REDIR_TYPE = 0;
 pub type redisClusterNode = php_zend_layout::Redisclusternode<HashTable, RedisSock, zend_llist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct clusterFoldItem {
-    pub callback: cluster_cb,
-    pub slot: ::core::ffi::c_ushort,
-    pub ctx: RedisCmdCtx,
-    pub next: *mut clusterFoldItem,
-    pub flags: uint8_t,
-}
+pub type clusterFoldItem = php_zend_layout::NominalClusterFoldItem<zend_string, zval, HashTable, RedisSock, redisClusterNode, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object, zend_execute_data, RedisCmdCtx>;
 pub type cluster_cb = php_zend_layout::ClusterCb<zend_execute_data, zval, redisCluster, RedisCmdCtx>;
 pub type redisCluster = php_zend_layout::Rediscluster<zend_string, zval, HashTable, RedisSock, redisClusterNode, clusterFoldItem, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object>;
 pub type subscribeCallback = php_zend_layout::Subscribecallback<zend_fcall_info, zend_fcall_info_cache>;

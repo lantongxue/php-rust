@@ -689,15 +689,7 @@ pub type redisCachedHost = php_zend_layout::Rediscachedhost<zend_string>;
 pub type redisCachedMaster = php_zend_layout::Rediscachedmaster<redisCachedHost, redisSlotRange>;
 pub type redisCachedCluster = php_zend_layout::Rediscachedcluster<zend_string, redisCachedMaster>;
 pub type redisClusterNode = php_zend_layout::Redisclusternode<HashTable, RedisSock, zend_llist>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct clusterFoldItem {
-    pub callback: cluster_cb,
-    pub slot: ::core::ffi::c_ushort,
-    pub ctx: RedisCmdCtx,
-    pub next: *mut clusterFoldItem,
-    pub flags: uint8_t,
-}
+pub type clusterFoldItem = php_zend_layout::NominalClusterFoldItem<zend_string, zval, HashTable, RedisSock, redisClusterNode, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object, zend_execute_data, RedisCmdCtx>;
 pub type cluster_cb = php_zend_layout::ClusterCb<zend_execute_data, zval, redisCluster, RedisCmdCtx>;
 pub type redisCluster = php_zend_layout::Rediscluster<zend_string, zval, HashTable, RedisSock, redisClusterNode, clusterFoldItem, REDIS_REPLY_TYPE, CLUSTER_REDIR_TYPE, zend_object>;
 #[derive(Copy, Clone)]

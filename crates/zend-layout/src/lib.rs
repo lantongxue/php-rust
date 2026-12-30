@@ -22417,3 +22417,27 @@ pub struct NominalPhpHashcontextObject<Hash, Zval, Spec> {
     pub key: *mut core::ffi::c_uchar,
     pub std: NominalObject,
 }
+
+/// Nominal phpdbg watch collision (round 161): breaks watchpoint<->collision alias cycle.
+#[repr(C)]
+pub struct NominalPhpdbgWatchCollision<U34, U33, Hash, Watchtype, Ref> {
+    pub ref_0: PhpdbgWatchpoint<U34, U33, Hash, Watchtype, Ref, Self>,
+    pub reference: PhpdbgWatchpoint<U34, U33, Hash, Watchtype, Ref, Self>,
+    pub parents: Hash,
+}
+
+impl<U34: Copy, U33: Copy, Hash: Copy, Watchtype: Copy, Ref: Copy> Copy for NominalPhpdbgWatchCollision<U34, U33, Hash, Watchtype, Ref> {}
+impl<U34: Copy, U33: Copy, Hash: Copy, Watchtype: Copy, Ref: Copy> Clone for NominalPhpdbgWatchCollision<U34, U33, Hash, Watchtype, Ref> {
+    fn clone(&self) -> Self { *self }
+}
+
+/// Nominal redis cluster fold item (round 161): breaks cluster<->fold alias cycle.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalClusterFoldItem<Str, Zv, Hash, Sock, Node, Reply, Redir, Obj, Exec, Ctx> {
+    pub callback: ClusterCb<Exec, Zv, Rediscluster<Str, Zv, Hash, Sock, Node, Self, Reply, Redir, Obj>, Ctx>,
+    pub slot: ::core::ffi::c_ushort,
+    pub ctx: Ctx,
+    pub next: *mut Self,
+    pub flags: u8,
+}
