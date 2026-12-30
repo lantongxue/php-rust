@@ -1,4 +1,5 @@
 use ::core::arch::asm;
+use php_zend_helpers::core_api::{php_error_docref, zend_throw_error};
 use php_zend_helpers::sys::{memcpy, memset};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
@@ -39,17 +40,6 @@ extern "C" {
         magic: *mut zend_long,
         zv: *mut zval,
     ) -> hash_spec_result;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;

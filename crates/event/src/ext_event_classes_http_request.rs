@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_bevent_ce;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_buffer_ce;
 use crate::ext_event_php_event::php_event_http_conn_ce;
@@ -10,17 +11,11 @@ pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evhttp_connection = php_zend_layout::EvhttpConnection;
 pub type evhttp_request = php_zend_layout::EvhttpRequest;
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_is_callable(
         callable: *mut zval,
         check_flags: uint32_t,
         callable_name: *mut *mut zend_string,
     ) -> bool;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_fcall_info_init(
         callable: *mut zval,
         check_flags: uint32_t,
@@ -33,16 +28,6 @@ extern "C" {
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn evhttp_send_error(
         req: *mut evhttp_request,
         error: ::core::ffi::c_int,
@@ -95,12 +80,6 @@ extern "C" {
         value: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn evhttp_clear_headers(headers: *mut evkeyvalq);
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

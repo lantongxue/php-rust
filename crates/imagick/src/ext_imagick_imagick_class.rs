@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_trim;
+use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, add_next_index_double, add_next_index_long, add_next_index_string, object_init_ex, zend_error, zend_parse_parameters, zend_spprintf, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup};
 use php_zend_helpers::sys::{AcquireAlignedMemory, MagickGetCopyright, MagickGetReleaseDate, MagickGetVersion, MagickQueryFonts, MagickQueryFormats, MagickRelinquishMemory, ceil, floor, sqrt, strtok_r};
 use php_zend_helpers::sys::{memcpy, strchr, strlen, strncmp};
@@ -79,35 +80,11 @@ extern "C" {
         filename_len: size_t,
     ) -> zend_bool;
     fn php_imagick_file_deinit(file: *mut php_imagick_file_t);
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_is_callable(
         callable: *mut zval,
         check_flags: uint32_t,
         callable_name: *mut *mut zend_string,
     ) -> bool;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_double(arg: *mut zval, d: ::core::ffi::c_double) -> zend_result;
-    fn add_next_index_string(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn _convert_to_string(op: *mut zval);
     fn convert_to_boolean(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_resource2_ex(
@@ -1433,17 +1410,6 @@ extern "C" {
         _: VirtualPixelMethod,
     ) -> VirtualPixelMethod;
     fn MagickGetImageVirtualPixelMethod(_: *mut MagickWand) -> VirtualPixelMethod;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

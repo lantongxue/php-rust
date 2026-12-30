@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, object_init_ex, object_properties_init, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_throw_error, zend_value_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memcpy, memset, strlen};
@@ -19,56 +20,14 @@ pub struct str_enchant_dict {
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn add_next_index_string(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn enchant_get_version() -> *const ::core::ffi::c_char;
     fn enchant_broker_init() -> *mut EnchantBroker;
     fn enchant_broker_free(broker: *mut EnchantBroker);

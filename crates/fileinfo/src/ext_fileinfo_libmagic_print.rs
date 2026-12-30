@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_fileinfo_libmagic_apprentice::file_nnames;
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{fputc, gmtime_r, localtime_r, strftime};
 use php_zend_helpers::sys::{__errno_location, strcspn, strlcpy, tzset};
@@ -25,18 +26,6 @@ extern "C" {
         __ptr: *mut *mut ::core::ffi::c_char,
         __f: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
-    ) -> ::core::ffi::c_int;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
     ) -> ::core::ffi::c_int;
     fn asctime_r(
         __tp: *const tm,

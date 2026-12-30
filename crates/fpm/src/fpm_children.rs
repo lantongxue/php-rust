@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{fcntl};
 use php_zend_helpers::sys::{__errno_location, dup, fork, waitpid};
 use php_zend_helpers::sys::{close, exit, free, getpid, malloc, memset};
@@ -45,12 +46,6 @@ extern "C" {
     static mut fpm_global_config: fpm_global_config_s;
     fn fpm_env_init_child(wp: *mut fpm_worker_pool_s) -> ::core::ffi::c_int;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

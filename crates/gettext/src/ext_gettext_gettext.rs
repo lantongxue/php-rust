@@ -4,27 +4,10 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn dcgettext(
         __domainname: *const ::core::ffi::c_char,
         __msgid: *const ::core::ffi::c_char,
@@ -247,6 +230,7 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::core_api::{php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::sys::{getcwd};
 use php_zend_helpers::sys::{strlen};
 

@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_addslashes;
+use php_zend_helpers::core_api::{zval_ptr_dtor};
 use php_zend_helpers::sys::{memset, strlen};
 use php_c2rust_standard::ext_standard_string::php_strip_tags_ex;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -8,7 +9,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut zend_empty_string: *mut zend_string;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn php_escape_html_entities_ex(
         old: *const ::core::ffi::c_uchar,

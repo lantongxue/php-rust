@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{strcmp, strlen, strncmp};
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{__ctype_b_loc, strlcpy};
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -9,12 +10,6 @@ pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
     static mut stderr: *mut FILE;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::core_api::{php_error_docref, zend_throw_exception, zend_throw_exception_ex, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::sys::{fileno};
 use php_zend_helpers::sys::{__errno_location, evutil_inet_ntop};
 use php_zend_helpers::sys::{strlen};
@@ -37,8 +38,6 @@ extern "C" {
         ref_0: *mut zend_reference,
         string: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_resource2(
         res: *mut zend_resource,
@@ -52,12 +51,6 @@ extern "C" {
         resource_type: ::core::ffi::c_int,
         resource_type2: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn getsockname(
@@ -67,17 +60,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn event_base_loopbreak(_: *mut event_base) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
 }
 pub type size_t = usize;

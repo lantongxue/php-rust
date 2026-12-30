@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_network_connect_socket;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, ap_php_snprintf, php_error_docref, zend_hash_str_update, zend_hash_update, zend_spprintf};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup, _safe_emalloc};
 use php_zend_helpers::sys::{clock_gettime, gmtime_r, mktime, poll};
 use php_zend_helpers::sys::{ERR_clear_error, ERR_error_string_n, ERR_get_error, __ctype_b_loc, __errno_location, inet_ntop, listen, recv, send, socket, strpbrk, strtoul, time};
@@ -67,42 +68,7 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn add_next_index_string(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-    ) -> zend_result;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_update(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

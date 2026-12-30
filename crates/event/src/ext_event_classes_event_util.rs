@@ -1,4 +1,5 @@
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_hash_str_find, zend_parse_parameters, zend_throw_exception};
 use php_zend_helpers::sys::{__errno_location, setsockopt};
 use php_zend_helpers::sys::{strerror, strlen};
 use php_c2rust_sockets::ext_sockets_sockets::socket_import_file_descriptor;
@@ -7,31 +8,9 @@ use crate::ext_event_src_util::_php_event_getsockname;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn convert_to_long(op: *mut zval);
     fn convert_to_array(op: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn RAND_poll() -> ::core::ffi::c_int;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_image::php_sig_gif;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_hash_real_init_packed, zend_hash_str_find, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_std_get_properties, zend_throw_error, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup, _safe_emalloc};
 use php_zend_helpers::sys::{fclose, fflush, fopen, fread, fseek};
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -58,14 +59,7 @@ extern "C" {
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,
         module_number: ::core::ffi::c_int,
@@ -84,45 +78,13 @@ extern "C" {
         ini_entry: *mut zend_ini_entry,
         type_0: ::core::ffi::c_int,
     );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_wrong_param_count();
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn add_index_double(arg: *mut zval, index: zend_ulong, d: ::core::ffi::c_double);
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     fn zend_parse_arg_long_slow(
         arg: *const zval,
         dest: *mut zend_long,
@@ -134,47 +96,15 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_real_init_packed(ht: *mut HashTable);
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
     fn zend_fetch_resource2_ex(
         res: *mut zval,
         resource_type_name: *const ::core::ffi::c_char,
         resource_type: ::core::ffi::c_int,
         resource_type2: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn _php_stream_free(
@@ -670,7 +600,6 @@ extern "C" {
         affine: *const ::core::ffi::c_double,
     ) -> ::core::ffi::c_int;
     fn gdVersionString() -> *const ::core::ffi::c_char;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     static mut gdFontTiny: gdFontPtr;
     static mut gdFontSmall: gdFontPtr;
     static mut gdFontMediumBold: gdFontPtr;

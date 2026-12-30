@@ -1,4 +1,5 @@
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use php_zend_helpers::core_api::{object_init_ex, zend_argument_type_error, zend_argument_value_error, zend_zval_type_name};
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_element::dom_get_prop_checked_offset;
@@ -20,18 +21,6 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static php_dom_obj_map_child_elements: php_dom_obj_map_handler;
     static mut dom_html_collection_class_entry: *mut zend_class_entry;
-    fn zend_zval_type_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn gc_possible_root(ref_0: *mut zend_refcounted);
     fn xmlNewDocTextLen(
         doc: xmlDocPtr,

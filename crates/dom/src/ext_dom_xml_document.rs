@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_tell;
+use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters, zend_throw_exception_ex};
 use php_zend_helpers::sys::{strlen, strncmp, strstr, xmlStrdup};
 use crate::ext_dom_document::dom_document_parser;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
@@ -31,16 +32,6 @@ extern "C" {
         require_well_formed: bool,
         private_data: *mut php_dom_private_data,
     ) -> ::core::ffi::c_int;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut executor_globals: zend_executor_globals;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlOutputBufferCreateFilename(
@@ -62,12 +53,6 @@ extern "C" {
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
     fn xmlSaveToIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,

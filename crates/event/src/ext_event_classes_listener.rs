@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_string, object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{evutil_closesocket, evutil_inet_ntop, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_base_ce;
@@ -11,22 +12,11 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_is_callable(
         callable: *mut zval,
         check_flags: uint32_t,
         callable_name: *mut *mut zend_string,
     ) -> bool;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_string(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-    ) -> zend_result;
     fn zend_fcall_info_init(
         callable: *mut zval,
         check_flags: uint32_t,
@@ -35,16 +25,6 @@ extern "C" {
         callable_name: *mut *mut zend_string,
         error: *mut *mut ::core::ffi::c_char,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn evconnlistener_new(
         base: *mut event_base,
         cb: evconnlistener_cb,
@@ -72,12 +52,6 @@ extern "C" {
         errorcb: evconnlistener_errorcb,
     );
     static mut zend_ce_exception: *mut zend_class_entry;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_ce;
+use php_zend_helpers::core_api::{php_error_docref, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_config_ce;
 use crate::ext_event_php_event::php_event_get_exception;
@@ -8,23 +9,6 @@ pub type event_base = php_zend_layout::EventBase;
 pub type event = php_zend_layout::Event;
 pub type event_config = php_zend_layout::EventConfig;
 extern "C" {
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn event_base_new() -> *mut event_base;
     fn event_reinit(base: *mut event_base) -> ::core::ffi::c_int;
     fn event_base_dispatch(_: *mut event_base) -> ::core::ffi::c_int;
@@ -53,12 +37,6 @@ extern "C" {
         tv: *mut timeval,
     ) -> ::core::ffi::c_int;
     fn event_base_update_cache_time(base: *mut event_base) -> ::core::ffi::c_int;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

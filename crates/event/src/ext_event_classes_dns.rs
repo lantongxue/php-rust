@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name};
 use php_zend_helpers::sys::{strlcpy};
 use crate::ext_event_php_event::php_event_get_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -6,32 +7,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evdns_base = php_zend_layout::EvdnsBase;
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_zval_type_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn evdns_base_new(
         event_base: *mut event_base,
         initialize_nameservers: ::core::ffi::c_int,
@@ -58,12 +33,6 @@ extern "C" {
     fn evdns_base_search_clear(base: *mut evdns_base);
     fn evdns_base_search_add(base: *mut evdns_base, domain: *const ::core::ffi::c_char);
     fn evdns_base_search_ndots_set(base: *mut evdns_base, ndots: ::core::ffi::c_int);
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

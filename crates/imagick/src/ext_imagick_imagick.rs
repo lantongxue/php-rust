@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageFile;
+use php_zend_helpers::core_api::{object_properties_init, php_info_print_table_header, php_info_print_table_row, zend_class_implements, zend_error, zend_object_std_dtor, zend_object_std_init, zend_spprintf};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -569,13 +570,6 @@ pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_unregister_ini_entries_ex(
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
@@ -603,24 +597,13 @@ extern "C" {
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_objects_clone_members(
         new_object: *mut zend_object,
         old_object: *mut zend_object,
     );
-    fn zend_object_std_dtor(object: *mut zend_object);
     fn CloneMagickWand(_: *const MagickWand) -> *mut MagickWand;
     fn NewMagickWand() -> *mut MagickWand;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
@@ -644,8 +627,6 @@ extern "C" {
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
-    fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }

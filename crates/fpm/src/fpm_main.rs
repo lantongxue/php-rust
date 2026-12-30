@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_array_destroy, zend_array_dup, zend_error, zend_hash_clean, zend_hash_copy, zend_hash_destroy, zend_spprintf, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{__sigsetjmp, fflush, stat};
@@ -139,13 +140,6 @@ extern "C" {
     fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut fpm_globals: fpm_globals_s;
     static mut stdout: *mut FILE;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     static mut module_registry: HashTable;
     fn zend_register_ini_entries_ex(
@@ -185,7 +179,6 @@ extern "C" {
         ini_parser_cb: zend_ini_parser_cb_t,
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
     fn zend_llist_destroy(l: *mut zend_llist);
     fn zend_llist_copy(dst: *mut zend_llist, src: *mut zend_llist);
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
@@ -198,23 +191,6 @@ extern "C" {
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_copy(
-        target: *mut HashTable,
-        source: *const HashTable,
-        pCopyConstructor: copy_ctor_func_t,
-    );
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
     fn zend_signal_startup();
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
@@ -239,9 +215,6 @@ extern "C" {
     fn php_request_startup() -> zend_result;
     fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);
     fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn php_header() -> bool;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

@@ -1,4 +1,5 @@
 use php_c2rust_session::ext_session_session::php_set_session_var;
+use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_array_destroy, zend_error, zend_hash_add, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_destroy, zend_hash_extend, zend_hash_find, zend_hash_index_del, zend_hash_index_lookup, zend_hash_lookup, zend_hash_str_find, zend_long_to_str, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_zval_value_name, zval_copy_ctor_func, zval_ptr_dtor, zval_update_constant_ex};
 use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{free, memcpy, strcasecmp, strcmp, strlen};
@@ -35,19 +36,10 @@ extern "C" {
         value: uint32_t,
     ) -> hash_si_result;
     fn hash_si_deinit(h: *mut hash_si);
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_get_properties_for(
         obj: *mut zval,
         purpose: zend_prop_purpose,
     ) -> *mut HashTable;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_mangle_property_name(
         src1: *const ::core::ffi::c_char,
         src1_length: size_t,
@@ -90,16 +82,9 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_separate_class_constants_table(
         class_type: *mut zend_class_entry,
     ) -> *mut HashTable;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn _call_user_function_impl(
         object: *mut zval,
         function_name: *mut zval,
@@ -111,43 +96,6 @@ extern "C" {
     static mut zend_string_init_existing_interned: zend_string_init_existing_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_extend(ht: *mut HashTable, nSize: uint32_t, packed: bool);
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_add_new(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_add_empty_element(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-    ) -> *mut zval;
-    fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_lookup(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_index_lookup(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn zval_copy_ctor_func(zvalue: *mut zval);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_is_valid_class_name(name: *mut zend_string) -> bool;
@@ -165,10 +113,6 @@ extern "C" {
         source_list: *mut zend_property_info_source_list,
         prop: *const zend_property_info,
     );
-    fn zval_update_constant_ex(
-        pp: *mut zval,
-        scope: *mut zend_class_entry,
-    ) -> zend_result;
     fn zend_get_property_info_for_slot_slow(
         obj: *mut zend_object,
         slot: *mut zval,
@@ -177,22 +121,7 @@ extern "C" {
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
     fn zend_get_constant(name: *mut zend_string) -> *mut zval;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut core_globals: _php_core_globals;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;

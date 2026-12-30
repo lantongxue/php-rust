@@ -1,15 +1,10 @@
 use php_zend_helpers::sys::{free};
+use php_zend_helpers::core_api::{_safe_erealloc};
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 extern "C" {
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,

@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::core_api::{ap_php_snprintf, zend_binary_strcasecmp, zend_spprintf};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{stat};
@@ -45,12 +46,6 @@ extern "C" {
     fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
     fn zend_parse_ini_string(
         str: *const ::core::ffi::c_char,
         unbuffered_errors: bool,
@@ -58,18 +53,6 @@ extern "C" {
         ini_parser_cb: zend_ini_parser_cb_t,
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,

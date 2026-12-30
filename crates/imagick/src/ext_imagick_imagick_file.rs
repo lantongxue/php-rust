@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::alloc::{_efree, _estrdup};
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{strlcpy};
@@ -32,12 +33,6 @@ extern "C" {
     );
     fn zend_restore_error_handling(saved: *mut zend_error_handling);
     static mut executor_globals: zend_executor_globals;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

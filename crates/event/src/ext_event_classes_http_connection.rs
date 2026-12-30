@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::core_api::{php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_dns_base_ce;
 use crate::ext_event_php_event::php_event_http_req_ce;
@@ -16,11 +17,6 @@ pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_fcall_info_init(
         callable: *mut zval,
         check_flags: uint32_t,
@@ -29,14 +25,6 @@ extern "C" {
         callable_name: *mut *mut zend_string,
         error: *mut *mut ::core::ffi::c_char,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn bufferevent_openssl_socket_new(
         base: *mut event_base,
         fd: ::core::ffi::c_int,
@@ -95,12 +83,6 @@ extern "C" {
         idx: ::core::ffi::c_int,
         data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

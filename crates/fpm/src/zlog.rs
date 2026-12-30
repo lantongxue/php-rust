@@ -3,18 +3,13 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use php_c2rust_main::main_php_syslog::php_syslog;
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{gettimeofday, localtime_r, strftime};
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, getpid, malloc, memcpy, memset, realloc, strerror, strlen, write};
 use php_c2rust_main::main_snprintf::ap_php_vsnprintf;
 extern "C" {
     static mut fpm_globals: fpm_globals_s;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

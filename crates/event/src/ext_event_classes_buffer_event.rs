@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, zend_parse_parameters, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{CRYPTO_free, evutil_closesocket, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
 use php_zend_helpers::sys::{strlen, strncasecmp};
@@ -22,17 +23,11 @@ pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_is_callable(
         callable: *mut zval,
         check_flags: uint32_t,
         callable_name: *mut *mut zend_string,
     ) -> bool;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_fcall_info_init(
         callable: *mut zval,
         check_flags: uint32_t,
@@ -41,17 +36,7 @@ extern "C" {
         callable_name: *mut *mut zend_string,
         error: *mut *mut ::core::ffi::c_char,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
     static mut zend_empty_string: *mut zend_string;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn evutil_parse_sockaddr_port(
         str: *const ::core::ffi::c_char,
         out: *mut sockaddr,
