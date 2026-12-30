@@ -611,36 +611,7 @@ pub type sapi_globals_struct = _sapi_globals_struct;
 pub type sapi_header_line = php_zend_layout::SapiHeaderLine<C2RustUnnamed_17>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V28;
 pub type php_ini_builder = php_zend_layout::PhpIniBuilder;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_extension {
-    pub name: *const ::core::ffi::c_char,
-    pub version: *const ::core::ffi::c_char,
-    pub author: *const ::core::ffi::c_char,
-    pub URL: *const ::core::ffi::c_char,
-    pub copyright: *const ::core::ffi::c_char,
-    pub startup: startup_func_t,
-    pub shutdown: shutdown_func_t,
-    pub activate: activate_func_t,
-    pub deactivate: deactivate_func_t,
-    pub message_handler: message_handler_func_t,
-    pub op_array_handler: op_array_handler_func_t,
-    pub statement_handler: statement_handler_func_t,
-    pub fcall_begin_handler: fcall_begin_handler_func_t,
-    pub fcall_end_handler: fcall_end_handler_func_t,
-    pub op_array_ctor: op_array_ctor_func_t,
-    pub op_array_dtor: op_array_dtor_func_t,
-    pub api_no_check: php_zend_layout::OptRustFn1<::core::ffi::c_int, ::core::ffi::c_int>,
-    pub build_id_check: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
-    pub op_array_persist_calc: op_array_persist_calc_func_t,
-    pub op_array_persist: op_array_persist_func_t,
-    pub reserved5: *mut ::core::ffi::c_void,
-    pub reserved6: *mut ::core::ffi::c_void,
-    pub reserved7: *mut ::core::ffi::c_void,
-    pub reserved8: *mut ::core::ffi::c_void,
-    pub handle: *mut ::core::ffi::c_void,
-    pub resource_number: ::core::ffi::c_int,
-}
+pub type _zend_extension = php_zend_layout::NominalZendExtension<zend_execute_data, zend_op_array>;
 pub type op_array_persist_func_t = php_zend_layout::OpArrayPersistFuncT<zend_op_array>;
 pub type op_array_persist_calc_func_t = php_zend_layout::OpArrayPersistCalcFuncT<zend_op_array>;
 pub type op_array_dtor_func_t = php_zend_layout::OpArrayDtorFuncT<zend_op_array>;

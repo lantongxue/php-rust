@@ -312,17 +312,7 @@ pub type lxb_css_selector_specificity_t = uint32_t;
 pub const LXB_STATUS_STOP: C2RustUnnamed_18 = 19;
 pub type lxb_selectors_cb_f = php_zend_layout::LxbSelectorsCbF<xmlNode, lxb_css_selector_specificity_t, lxb_status_t>;
 pub type lxb_css_selector_list_t = lxb_css_selector_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector_list {
-    pub first: *mut lxb_css_selector_t,
-    pub last: *mut lxb_css_selector_t,
-    pub parent: *mut lxb_css_selector_t,
-    pub next: *mut lxb_css_selector_list_t,
-    pub prev: *mut lxb_css_selector_list_t,
-    pub memory: *mut lxb_css_memory_t,
-    pub specificity: lxb_css_selector_specificity_t,
-}
+pub type lxb_css_selector_list = php_lexbor_layout::NominalLxbCssSelectorList<lxb_css_selector_t, lxb_css_memory_t>;
 pub type lxb_css_memory_t = lxb_css_memory;
 pub type lxb_css_memory = php_lexbor_layout::LxbCssMemory<lexbor_dobject_t, lexbor_mraw_t>;
 pub type lexbor_mraw_t = php_lexbor_layout::LexborMraw;
@@ -337,18 +327,7 @@ pub type lexbor_mem = php_lexbor_layout::LexborMem;
 pub type lexbor_mem_chunk_t = lexbor_mem_chunk;
 pub type lexbor_mem_chunk = php_lexbor_layout::LexborMemChunk;
 pub type lxb_css_selector_t = lxb_css_selector;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector {
-    pub type_0: lxb_css_selector_type_t,
-    pub combinator: lxb_css_selector_combinator_t,
-    pub name: lexbor_str_t,
-    pub ns: lexbor_str_t,
-    pub u: lxb_css_selector_u,
-    pub next: *mut lxb_css_selector_t,
-    pub prev: *mut lxb_css_selector_t,
-    pub list: *mut lxb_css_selector_list_t,
-}
+pub type lxb_css_selector = php_lexbor_layout::NominalLxbCssSelector<lexbor_str_t, lxb_css_selector_u, lxb_css_memory_t>;
 pub type lxb_css_selector_u = php_lexbor_layout::LxbCssSelectorU<lxb_css_selector_attribute_t, lxb_css_selector_pseudo_t>;
 pub type lxb_css_selector_pseudo_t = php_lexbor_layout::LxbCssSelectorPseudo;
 pub type lxb_css_selector_attribute_t = php_lexbor_layout::LxbCssSelectorAttribute<lxb_css_selector_match_t, lxb_css_selector_modifier_t, lexbor_str_t>;

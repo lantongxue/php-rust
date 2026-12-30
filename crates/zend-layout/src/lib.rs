@@ -22441,3 +22441,48 @@ pub struct NominalClusterFoldItem<Str, Zv, Hash, Sock, Node, Reply, Redir, Obj, 
     pub next: *mut Self,
     pub flags: u8,
 }
+
+/// Nominal _zend_fiber_context (round 162): cleanup fn takes Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalZendFiberContext<Stack, Zval, Exec> {
+    pub handle: *mut core::ffi::c_void,
+    pub kind: *mut core::ffi::c_void,
+    pub function: ZendFiberCoroutine<ZendFiberTransfer<Zval, Self>>,
+    pub cleanup: ZendFiberClean<Self>,
+    pub stack: *mut Stack,
+    pub status: core::ffi::c_uint,
+    pub top_observed_frame: *mut Exec,
+    pub reserved: [*mut core::ffi::c_void; 6],
+}
+/// Nominal _zend_extension (round 162): startup/shutdown fns take Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalZendExtension<Exec, OpArray> {
+    pub name: *const core::ffi::c_char,
+    pub version: *const core::ffi::c_char,
+    pub author: *const core::ffi::c_char,
+    pub URL: *const core::ffi::c_char,
+    pub copyright: *const core::ffi::c_char,
+    pub startup: StartupFuncT<Self>,
+    pub shutdown: ShutdownFuncT<Self>,
+    pub activate: ActivateFuncT,
+    pub deactivate: ActivateFuncT,
+    pub message_handler: MessageHandlerFuncT,
+    pub op_array_handler: OpArrayHandlerFuncT<OpArray>,
+    pub statement_handler: StatementHandlerFuncT<Exec>,
+    pub fcall_begin_handler: FcallBeginHandlerFuncT<Exec>,
+    pub fcall_end_handler: FcallBeginHandlerFuncT<Exec>,
+    pub op_array_ctor: OpArrayCtorFuncT<OpArray>,
+    pub op_array_dtor: OpArrayCtorFuncT<OpArray>,
+    pub api_no_check: OptRustFn1<core::ffi::c_int, core::ffi::c_int>,
+    pub build_id_check: OptRustFn1<*const core::ffi::c_char, core::ffi::c_int>,
+    pub op_array_persist_calc: OpArrayPersistCalcFuncT<OpArray>,
+    pub op_array_persist: OpArrayPersistFuncT<OpArray>,
+    pub reserved5: *mut core::ffi::c_void,
+    pub reserved6: *mut core::ffi::c_void,
+    pub reserved7: *mut core::ffi::c_void,
+    pub reserved8: *mut core::ffi::c_void,
+    pub handle: *mut core::ffi::c_void,
+    pub resource_number: core::ffi::c_int,
+}

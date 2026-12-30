@@ -338,18 +338,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiberFull<zval, zend_execute_data, z
 pub type zend_vm_stack = *mut _zend_vm_stack;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStack<zval>;
 pub type zend_fiber_context = _zend_fiber_context;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _zend_fiber_context {
-    pub handle: *mut ::core::ffi::c_void,
-    pub kind: *mut ::core::ffi::c_void,
-    pub function: zend_fiber_coroutine,
-    pub cleanup: zend_fiber_clean,
-    pub stack: *mut zend_fiber_stack,
-    pub status: zend_fiber_status,
-    pub top_observed_frame: *mut zend_execute_data,
-    pub reserved: [*mut ::core::ffi::c_void; 6],
-}
+pub type _zend_fiber_context = php_zend_layout::NominalZendFiberContext<zend_fiber_stack, zval, zend_execute_data>;
 pub type zend_fiber_status = ::core::ffi::c_uint;
 pub const ZEND_FIBER_STATUS_DEAD: zend_fiber_status = 3;
 pub const ZEND_FIBER_STATUS_SUSPENDED: zend_fiber_status = 2;

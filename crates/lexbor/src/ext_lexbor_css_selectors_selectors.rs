@@ -284,30 +284,9 @@ pub const LXB_CSS_SELECTOR_COMBINATOR_CHILD: lxb_css_selector_combinator_t = 2;
 pub const LXB_CSS_SELECTOR_COMBINATOR_CLOSE: lxb_css_selector_combinator_t = 1;
 pub const LXB_CSS_SELECTOR_COMBINATOR_DESCENDANT: lxb_css_selector_combinator_t = 0;
 pub type lxb_css_selector_t = lxb_css_selector;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector {
-    pub type_0: lxb_css_selector_type_t,
-    pub combinator: lxb_css_selector_combinator_t,
-    pub name: lexbor_str_t,
-    pub ns: lexbor_str_t,
-    pub u: lxb_css_selector_u,
-    pub next: *mut lxb_css_selector_t,
-    pub prev: *mut lxb_css_selector_t,
-    pub list: *mut lxb_css_selector_list_t,
-}
+pub type lxb_css_selector = php_lexbor_layout::NominalLxbCssSelector<lexbor_str_t, lxb_css_selector_u, lxb_css_memory_t>;
 pub type lxb_css_selector_list_t = lxb_css_selector_list;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_selector_list {
-    pub first: *mut lxb_css_selector_t,
-    pub last: *mut lxb_css_selector_t,
-    pub parent: *mut lxb_css_selector_t,
-    pub next: *mut lxb_css_selector_list_t,
-    pub prev: *mut lxb_css_selector_list_t,
-    pub memory: *mut lxb_css_memory_t,
-    pub specificity: lxb_css_selector_specificity_t,
-}
+pub type lxb_css_selector_list = php_lexbor_layout::NominalLxbCssSelectorList<lxb_css_selector_t, lxb_css_memory_t>;
 pub type lxb_css_selector_specificity_t = uint32_t;
 pub type lxb_css_selector_u = php_lexbor_layout::LxbCssSelectorU<lxb_css_selector_attribute_t, lxb_css_selector_pseudo_t>;
 pub type lxb_css_selector_pseudo_t = php_lexbor_layout::LxbCssSelectorPseudo;

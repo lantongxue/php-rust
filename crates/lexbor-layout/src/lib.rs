@@ -537,10 +537,10 @@ pub struct LxbHtmlTree<Tokenizer, Document, Node, Form, Token, Attr> {
     pub has_explicit_html_tag: bool,
     pub has_explicit_head_tag: bool,
     pub has_explicit_body_tag: bool,
-    pub mode: Option<unsafe extern "C" fn(*mut Self, *mut Token) -> bool>,
-    pub original_mode: Option<unsafe extern "C" fn(*mut Self, *mut Token) -> bool>,
+    pub mode: Option<unsafe fn(*mut Self, *mut Token) -> bool>,
+    pub original_mode: Option<unsafe fn(*mut Self, *mut Token) -> bool>,
     pub before_append_attr: Option<
-        unsafe extern "C" fn(*mut Self, *mut Attr, *mut core::ffi::c_void) -> core::ffi::c_uint,
+        unsafe fn(*mut Self, *mut Attr, *mut core::ffi::c_void) -> core::ffi::c_uint,
     >,
     pub status: core::ffi::c_uint,
     pub ref_count: usize,
@@ -3092,4 +3092,30 @@ impl<LxbCssRuleType: Copy, LxbCssRule, LxbCssMemory> Clone for LxbCssRuleV2<LxbC
     fn clone(&self) -> Self {
         *self
     }
+}
+
+/// Nominal lxb_css_selector_list (round 162).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbCssSelectorList<Selector, Memory> {
+    pub first: *mut Selector,
+    pub last: *mut Selector,
+    pub parent: *mut Selector,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+    pub memory: *mut Memory,
+    pub specificity: u32,
+}
+/// Nominal lxb_css_selector (round 162): list points back via Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbCssSelector<Str, U, Memory> {
+    pub type_0: core::ffi::c_uint,
+    pub combinator: core::ffi::c_uint,
+    pub name: Str,
+    pub ns: Str,
+    pub u: U,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+    pub list: *mut NominalLxbCssSelectorList<Self, Memory>,
 }
