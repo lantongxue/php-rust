@@ -1,16 +1,18 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_objects::zend_objects_new;
-use php_zend_core::zend_smart_str::smart_str_append_zval;
+extern "C" {
+    fn zend_get_object_type_case(ce: *const zend_class_entry, upper_case: bool) -> *const ::core::ffi::c_char;
+    fn zend_user_exception_handler();
+    fn zend_unset_property(scope: *const zend_class_entry, object: *mut zend_object, name: *const ::core::ffi::c_char, name_length: size_t);
+    fn zend_update_property_ex(scope: *const zend_class_entry, object: *mut zend_object, name: *mut zend_string, value: *mut zval);
+    fn zend_wrong_parameters_none_error();
+}
+use crate::zend_objects::zend_objects_new;
+use crate::zend_smart_str::smart_str_append_zval;
 use php_zend_helpers::core_api2::{zend_call_function, zend_get_executed_filename, zend_get_executed_lineno, zend_read_property_ex, zend_register_internal_class_with_flags, zend_register_internal_interface};
-use crate::zend_API::zend_get_object_type_case;
 use php_zend_helpers::core_api::{_zend_bailout, object_init_ex, object_properties_init, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_find, zend_hash_find_known_hash, zend_parse_parameters, zend_strpprintf_unchecked, zend_throw_error};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strstr};
-use crate::zend::zend_user_exception_handler;
-use crate::zend_API::zend_unset_property;
-use crate::zend_API::zend_update_property_ex;
-use crate::zend_API::zend_wrong_parameters_none_error;
 use crate::zend_builtin_functions::zend_fetch_debug_backtrace;
 use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_variables::zval_ptr_safe_dtor;
@@ -430,7 +432,7 @@ use php_zend_helpers::zend_call_known_instance_method;
 use php_zend_helpers::zend_call_known_instance_method_with_0_params;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_get_object_type_uc(
+pub unsafe extern "C" fn zend_get_object_type_uc(
     mut ce: *const zend_class_entry,
 ) -> *const ::core::ffi::c_char {
     return zend_get_object_type_case(ce, true_0 != 0);
@@ -2543,7 +2545,7 @@ pub unsafe extern "C" fn zend_throw_exception_ex(
     // ReflectionException message (e.g. `Class "%S" does not exist`)
     // is the literal format string with %S unsubstituted.
     let mut obj: *mut zend_object = ::core::ptr::null_mut::<zend_object>();
-    let mut va = crate::zend_API::VaListImpl::from_va_list(args.clone());
+    let mut va = crate::zend_va_list::VaListImpl::from_va_list(args.clone());
     let mut msg_str: *mut zend_string =
         zend_vstrpprintf(0 as size_t, format, va.as_va_list());
     obj = zend_throw_exception_zstr(exception_ce, msg_str, code);
@@ -2593,7 +2595,7 @@ unsafe extern "C" fn zend_error_va(
     // via VaListImpl, instead of using the raw format string as the
     // message (round-3 lossy version). Same root cause as
     // zend_throw_exception_ex above.
-    let mut va = crate::zend_API::VaListImpl::from_va_list(args.clone());
+    let mut va = crate::zend_va_list::VaListImpl::from_va_list(args.clone());
     let mut message: *mut zend_string =
         zend_vstrpprintf(0 as size_t, format, va.as_va_list());
     zend_observer_error_notify(type_0, file, lineno, message);
@@ -2831,7 +2833,7 @@ pub unsafe extern "C" fn zend_exception_uncaught_error(
     // printed literal %s in "During inheritance of %s ..." fatals
     // (Zend exception_during_variance_autoload{,_2},
     // variance/loading_exception{1,2}).
-    let mut args_impl = crate::zend_API::VaListImpl::from_va_list(args);
+    let mut args_impl = crate::zend_va_list::VaListImpl::from_va_list(args);
     let mut prefix: *mut zend_string =
         zend_vstrpprintf(0 as size_t, format, args_impl.as_va_list());
     let mut exception_zv: zval = _zval_struct {
@@ -6073,7 +6075,7 @@ use php_zend_helpers::smart_str_appendc;
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 #[inline]
-pub(crate) unsafe extern "C" fn zend_observer_error_notify(
+pub unsafe extern "C" fn zend_observer_error_notify(
     mut type_0: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,
     mut error_lineno: uint32_t,

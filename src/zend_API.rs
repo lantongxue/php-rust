@@ -1093,7 +1093,8 @@ pub unsafe extern "C" fn zend_get_parameters_array_ex(
     }
     return SUCCESS;
 }
-pub unsafe fn zend_copy_parameters_array(
+#[no_mangle]
+pub unsafe extern "C" fn zend_copy_parameters_array(
     mut param_count: uint32_t,
     mut argument_array: *mut zval,
 ) -> zend_result {
@@ -1528,7 +1529,8 @@ pub unsafe extern "C" fn zend_argument_must_not_be_empty_error(mut arg_num: uint
         crate::zend_type_core::must_not_be_empty_format().as_ptr() as *const ::core::ffi::c_char,
     );
 }
-pub unsafe fn zend_class_redeclaration_error_ex(
+#[no_mangle]
+pub unsafe extern "C" fn zend_class_redeclaration_error_ex(
     mut type_0: ::core::ffi::c_int,
     mut new_name: *mut zend_string,
     mut old_ce: *mut zend_class_entry,

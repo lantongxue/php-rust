@@ -9713,7 +9713,8 @@ pub unsafe extern "C" fn zend_fetch_function(mut name: *mut zend_string) -> *mut
     }
     return ::core::ptr::null_mut::<zend_function>();
 }
-pub unsafe fn zend_fetch_function_str(
+#[no_mangle]
+pub unsafe extern "C" fn zend_fetch_function_str(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_function {

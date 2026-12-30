@@ -2739,7 +2739,8 @@ unsafe fn lookup_cv(mut name: *mut zend_string) -> ::core::ffi::c_int {
         .wrapping_mul(::core::mem::size_of::<zval>() as usize) as uint32_t
         as ::core::ffi::c_int;
 }
-pub unsafe fn zval_make_interned_string(mut zv: *mut zval) -> *mut zend_string {
+#[no_mangle]
+pub unsafe extern "C" fn zval_make_interned_string(mut zv: *mut zval) -> *mut zend_string {
     (*zv).value.str_0 = zend_new_interned_string.expect("non-null function pointer")(
         (*zv).value.str_0 as *mut zend_string,
     ) as *mut zend_string;
@@ -11170,7 +11171,8 @@ unsafe fn zend_compile_break_continue(mut ast: *mut zend_ast) {
     (*opline).op1.num = compiler_globals.context.current_brk_cont as uint32_t;
     (*opline).op2.num = depth as uint32_t;
 }
-pub unsafe fn zend_resolve_goto_label(
+#[no_mangle]
+pub unsafe extern "C" fn zend_resolve_goto_label(
     mut op_array: *mut zend_op_array,
     mut opline: *mut zend_op,
 ) {

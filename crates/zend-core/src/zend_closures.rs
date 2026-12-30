@@ -1,22 +1,24 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_operators::zend_binary_strcasecmp;
-use php_zend_core::zend_object_handlers::zend_std_compare_objects;
-use php_zend_core::zend_object_handlers::zend_std_get_method;
-use php_zend_core::zend_alloc::_efree_huge;
-use php_zend_core::zend_alloc::_efree_large;
-use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_core::zend_objects::zend_object_std_init;
-use php_zend_core::zend_string::zend_string_concat3;
+extern "C" {
+    fn zend_copy_parameters_array(param_count: uint32_t, argument_array: *mut zval) -> zend_result;
+    fn zend_wrong_parameter_error(error_code: ::core::ffi::c_int, num: uint32_t, name: *mut ::core::ffi::c_char, expected_type: zend_expected_type, arg: *mut zval);
+    fn zend_wrong_parameters_none_error();
+}
+use crate::zend_operators::zend_binary_strcasecmp;
+use crate::zend_object_handlers::zend_std_compare_objects;
+use crate::zend_object_handlers::zend_std_get_method;
+use crate::zend_alloc::_efree_huge;
+use crate::zend_alloc::_efree_large;
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_objects::zend_object_std_init;
+use crate::zend_string::zend_string_concat3;
 use php_zend_helpers::core_api3::{zend_get_called_scope};
 use php_zend_helpers::core_api2::{zend_call_function, zend_is_callable_ex, zend_lookup_class, zend_register_internal_class_with_flags};
-use crate::zend_API::zend_copy_parameters_array;
 use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_array_dup, zend_error, zend_hash_add_new, zend_hash_str_update, zend_hash_update, zend_strpprintf, zend_throw_error, zend_type_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
-use crate::zend_API::zend_wrong_parameter_error;
-use crate::zend_API::zend_wrong_parameters_none_error;
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;
 use crate::zend_alloc::_efree_112;
