@@ -1,9 +1,11 @@
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_extensions::zend_get_resource_handle;
 use php_zend_core::zend_observer::zend_observer_fiber_switch_register;
 use php_zend_helpers::core_api2::{add_index_long};
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_zval_ex, add_next_index_long, zend_error, zend_parse_parameters, zend_register_long_constant, zend_strpprintf};
-use php_zend_helpers::alloc::{_ecalloc, _efree};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_zval_ex, add_next_index_long, zend_error, zend_parse_parameters, zend_register_long_constant, zend_strpprintf};
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{free, malloc, memcpy, memset, realloc, strdup, strlen};
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_add_path_for_level;
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_get_path_for_level;

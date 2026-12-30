@@ -212,7 +212,8 @@ pub type zend_expected_type = _zend_expected_type;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-use php_zend_helpers::core_api3::{zend_new_pair};
+
+use php_zend_core::zend_hash::zend_new_pair;
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 

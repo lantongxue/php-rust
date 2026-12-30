@@ -253,9 +253,11 @@ pub const ZEND_ACC_NOT_SERIALIZABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 29 as ::core::ffi::c_int;
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_objects::zend_object_std_dtor;
+use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::core_api2::{zend_objects_not_comparable, zend_register_internal_class_with_flags};
 use php_zend_helpers::zend_object_properties_size;
-use php_zend_helpers::core_api::{object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_throw_error};
+use php_zend_helpers::core_api::{object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_parse_parameters, zend_throw_error};
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{memcpy, memset, strerror, strlen};
 

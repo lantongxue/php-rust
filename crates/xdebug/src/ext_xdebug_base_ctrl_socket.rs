@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::zend_memory_usage;
 use php_zend_helpers::decl2::{xdebug_str_new, xdebug_xml_add_child, xdebug_xml_node_init_ex};
-use php_zend_helpers::core_api3::{zend_memory_usage};
+
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
 use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{__errno_location, listen, select, socket};

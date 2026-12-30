@@ -213,8 +213,9 @@ pub type zend_expected_type = _zend_expected_type;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+use php_zend_helpers::core_api::{_zend_new_array, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::sys::{memset};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
