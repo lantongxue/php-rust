@@ -6826,3 +6826,84 @@ pub mod sys {
         pub fn recvfrom(__fd: c_int, __buf: *mut c_void, __n: usize, __flags: c_int, __addr: SockaddrArg<Sockaddr<c_ushort>, SockaddrAt, SockaddrAx25, SockaddrDl, SockaddrEon, SockaddrIn<c_ushort, u16, InAddr<u32>>, SockaddrIn6<c_ushort, u16, In6Addr<[u8; 16]>>, SockaddrInarp, SockaddrIpx, SockaddrIso, SockaddrNs, SockaddrUn<c_ushort>, SockaddrX25>, __addr_len: *mut u32) -> isize;
     }
 }
+
+/// Internal allocator declaration isolation (round 163): canonical
+/// declarations for the src-defined _emalloc family, defined once.
+/// TU copies replaced by `use`; definitions remain in src.
+pub mod alloc {
+    use ::core::ffi::{c_char, c_void};
+    extern "C" {
+        pub fn __zend_malloc(len: usize) -> *mut c_void;
+        pub fn _ecalloc(nmemb: usize, size: usize) -> *mut c_void;
+        pub fn _efree(ptr: *mut c_void);
+        pub fn _efree_1024(_: *mut c_void);
+        pub fn _efree_112(_: *mut c_void);
+        pub fn _efree_128(_: *mut c_void);
+        pub fn _efree_1280(_: *mut c_void);
+        pub fn _efree_1536(_: *mut c_void);
+        pub fn _efree_16(_: *mut c_void);
+        pub fn _efree_160(_: *mut c_void);
+        pub fn _efree_1792(_: *mut c_void);
+        pub fn _efree_192(_: *mut c_void);
+        pub fn _efree_2048(_: *mut c_void);
+        pub fn _efree_224(_: *mut c_void);
+        pub fn _efree_24(_: *mut c_void);
+        pub fn _efree_256(_: *mut c_void);
+        pub fn _efree_2560(_: *mut c_void);
+        pub fn _efree_3072(_: *mut c_void);
+        pub fn _efree_32(_: *mut c_void);
+        pub fn _efree_320(_: *mut c_void);
+        pub fn _efree_384(_: *mut c_void);
+        pub fn _efree_40(_: *mut c_void);
+        pub fn _efree_448(_: *mut c_void);
+        pub fn _efree_48(_: *mut c_void);
+        pub fn _efree_512(_: *mut c_void);
+        pub fn _efree_56(_: *mut c_void);
+        pub fn _efree_64(_: *mut c_void);
+        pub fn _efree_640(_: *mut c_void);
+        pub fn _efree_768(_: *mut c_void);
+        pub fn _efree_8(_: *mut c_void);
+        pub fn _efree_80(_: *mut c_void);
+        pub fn _efree_896(_: *mut c_void);
+        pub fn _efree_96(_: *mut c_void);
+        pub fn _efree_huge(_: *mut c_void, size: usize);
+        pub fn _efree_large(_: *mut c_void, size: usize);
+        pub fn _emalloc(size: usize) -> *mut c_void;
+        pub fn _emalloc_1024() -> *mut c_void;
+        pub fn _emalloc_112() -> *mut c_void;
+        pub fn _emalloc_128() -> *mut c_void;
+        pub fn _emalloc_1280() -> *mut c_void;
+        pub fn _emalloc_1536() -> *mut c_void;
+        pub fn _emalloc_16() -> *mut c_void;
+        pub fn _emalloc_160() -> *mut c_void;
+        pub fn _emalloc_1792() -> *mut c_void;
+        pub fn _emalloc_192() -> *mut c_void;
+        pub fn _emalloc_2048() -> *mut c_void;
+        pub fn _emalloc_224() -> *mut c_void;
+        pub fn _emalloc_24() -> *mut c_void;
+        pub fn _emalloc_256() -> *mut c_void;
+        pub fn _emalloc_2560() -> *mut c_void;
+        pub fn _emalloc_3072() -> *mut c_void;
+        pub fn _emalloc_32() -> *mut c_void;
+        pub fn _emalloc_320() -> *mut c_void;
+        pub fn _emalloc_384() -> *mut c_void;
+        pub fn _emalloc_40() -> *mut c_void;
+        pub fn _emalloc_448() -> *mut c_void;
+        pub fn _emalloc_48() -> *mut c_void;
+        pub fn _emalloc_512() -> *mut c_void;
+        pub fn _emalloc_56() -> *mut c_void;
+        pub fn _emalloc_64() -> *mut c_void;
+        pub fn _emalloc_640() -> *mut c_void;
+        pub fn _emalloc_768() -> *mut c_void;
+        pub fn _emalloc_8() -> *mut c_void;
+        pub fn _emalloc_80() -> *mut c_void;
+        pub fn _emalloc_896() -> *mut c_void;
+        pub fn _emalloc_96() -> *mut c_void;
+        pub fn _emalloc_huge(size: usize) -> *mut c_void;
+        pub fn _emalloc_large(size: usize) -> *mut c_void;
+        pub fn _erealloc(ptr: *mut c_void, size: usize) -> *mut c_void;
+        pub fn _estrdup(s: *const c_char) -> *mut c_char;
+        pub fn _estrndup( s: *const c_char, length: usize, ) -> *mut c_char;
+        pub fn _safe_emalloc( nmemb: usize, size: usize, offset: usize, ) -> *mut c_void;
+    }
+}

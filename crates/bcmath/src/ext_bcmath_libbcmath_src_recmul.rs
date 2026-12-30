@@ -1,14 +1,8 @@
 use crate::ext_bcmath_libbcmath_src_init::_bc_new_num_nonzeroed_ex;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use crate::ext_bcmath_libbcmath_src_rmzero::_bc_rm_leading_zeros;
 use crate::ext_bcmath_libbcmath_src_zero::bc_is_zero;
-extern "C" {
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-}
+
 pub type size_t = usize;
 pub type sign = ::core::ffi::c_uint;
 pub const MINUS: sign = 1;

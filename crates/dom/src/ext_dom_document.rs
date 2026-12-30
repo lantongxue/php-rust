@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, __xmlSaveNoEmptyTags, getcwd, xmlInitParser, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrEqual, xmlStrdup, xmlStrlen, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
@@ -113,7 +114,6 @@ extern "C" {
         ...
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_empty_string: *mut zend_string;
     fn _zend_hash_init(
         ht: *mut HashTable,

@@ -1,4 +1,5 @@
 use crate::ext_curl_interface::curl_ce;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_curl_interface::curl_cast_object;
 use crate::ext_curl_interface::php_curl_get_long;
@@ -67,7 +68,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,

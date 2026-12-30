@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{evutil_make_socket_nonblocking};
 use crate::ext_event_php_event::php_event_http_req_ce;
 use crate::ext_event_php_event::php_event_ssl_context_ce;
@@ -36,8 +37,6 @@ extern "C" {
         callable_name: *mut *mut zend_string,
         error: *mut *mut ::core::ffi::c_char,
     ) -> zend_result;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

@@ -1,9 +1,6 @@
 use crate::ext_date_lib_unixtime2tm::timelib_unixtime2gmt;
-extern "C" {
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
-}
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup};
+
 pub type size_t = usize;
 pub type __int32_t = i32;
 pub type __uint32_t = u32;

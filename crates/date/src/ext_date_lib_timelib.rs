@@ -1,8 +1,5 @@
 extern "C" {
     fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __int32_t = i32;
@@ -845,6 +842,7 @@ pub unsafe fn timelib_dump_rel_time(mut d: *mut timelib_rel_time) {
     printf(b"\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
 use php_zend_helpers::toupper;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_zend_helpers::sys::{printf};
 use php_zend_helpers::sys::{__ctype_toupper_loc, fabs, floor};
 use php_zend_helpers::sys::{memcpy, strlen};

@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{CRYPTO_free, evutil_closesocket, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_bevent_ce;
@@ -41,12 +42,6 @@ extern "C" {
         error: *mut *mut ::core::ffi::c_char,
     ) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_empty_string: *mut zend_string;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;

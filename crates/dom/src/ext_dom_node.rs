@@ -2,6 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{memcpy, strcmp, strlen, xmlStrEqual};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
@@ -95,12 +96,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_hash_init(

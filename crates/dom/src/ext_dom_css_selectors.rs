@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{memset};
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_php_dom::dom_modern_nodelist_class_entry;
@@ -50,7 +51,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_hash_next_index_insert_new(
         ht: *mut HashTable,
         pData: *mut zval,
