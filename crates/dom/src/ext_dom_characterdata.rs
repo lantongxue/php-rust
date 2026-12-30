@@ -1,4 +1,5 @@
 use crate::ext_dom_domexception::php_dom_throw_error;
+use php_zend_helpers::core_api::{zend_parse_parameters, zend_throw_error};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_get_strict_error;
 use crate::ext_dom_php_dom::dom_object_get_node;
@@ -7,16 +8,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlUTF8Strndup(utf: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;

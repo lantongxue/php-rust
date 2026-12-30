@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_zend_helpers::core_api::{zend_parse_parameters};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_node::dom_node_child_nodes_read;
@@ -12,11 +13,6 @@ extern "C" {
     fn dom_modern_node_child_nodes_read(
         obj: *mut dom_object,
         retval: *mut zval,
-    ) -> zend_result;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
     ) -> zend_result;
     fn xmlValidateName(
         value: *const xmlChar,

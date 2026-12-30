@@ -1,4 +1,5 @@
 use php_calendar_algorithms::{gregorian_to_sdn, unix};
+use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters, zend_value_error};
 use php_zend_helpers::sys::{localtime_r};
 use php_zend_helpers::sys::{time};
 // Opaque forward declarations (c2rust emitted these as extern types,
@@ -6,19 +7,7 @@ use php_zend_helpers::sys::{time};
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

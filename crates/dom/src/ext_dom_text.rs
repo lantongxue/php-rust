@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -7,22 +8,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn xmlUTF8Strndup(utf: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
     fn xmlUTF8Strsub(
         utf: *const xmlChar,

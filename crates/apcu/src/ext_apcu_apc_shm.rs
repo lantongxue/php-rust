@@ -1,17 +1,7 @@
 use php_zend_helpers::sys::{strerror};
+use php_zend_helpers::core_api::{php_error_docref, zend_error_noreturn};
 use php_zend_helpers::sys::{__errno_location, shmat, shmdt};
 extern "C" {
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn shmctl(
         __shmid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,

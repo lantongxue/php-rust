@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_get_stream_context;
+use php_zend_helpers::core_api::{zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_value_error};
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, strstr, xmlStrEqual, xmlStrdup};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_pretend_ctx_error_ex;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
@@ -155,23 +156,6 @@ extern "C" {
         tree: *mut lxb_html_tree_t,
         observations: *mut lexbor_libxml2_bridge_extracted_observations,
     );
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn _php_stream_free(
@@ -193,12 +177,6 @@ extern "C" {
     fn xmlFreeNode(cur: xmlNodePtr);
     static mut xmlFree: xmlFreeFunc;
     fn xmlPathToURI(path: *const xmlChar) -> *mut xmlChar;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;

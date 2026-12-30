@@ -2,6 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{_zend_hash_init, object_init_ex, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_binary_strcasecmp, zend_hash_destroy, zend_parse_parameters, zend_throw_error, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{memcpy, strcmp, strlen, xmlStrEqual};
@@ -65,60 +66,10 @@ extern "C" {
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
     static php_dom_obj_map_attributes: php_dom_obj_map_handler;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_str_toupper(str: *mut ::core::ffi::c_char, length: size_t);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferCreateFilename(
         URI: *const ::core::ffi::c_char,
@@ -203,12 +154,6 @@ extern "C" {
         ns_uri: *const xmlChar,
     ) -> ::core::ffi::c_int;
     static mut dom_node_class_entry: *mut zend_class_entry;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
     static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;

@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{zend_std_get_properties, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
 use crate::ext_dom_attr::dom_compare_value;
 use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
@@ -17,29 +18,15 @@ extern "C" {
     fn dom_modern_nodelist_get_index(
         offset: *const zval,
     ) -> dom_nodelist_dimension_index;
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_gc(
         object: *mut zend_object,
         table: *mut *mut zval,
         n: *mut ::core::ffi::c_int,
     ) -> *mut HashTable;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_illegal_container_offset(
         container: *const zend_string,
         offset: *const zval,
         type_0: ::core::ffi::c_int,
-    );
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
     );
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     fn xmlHasNsProp(

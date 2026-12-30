@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_dba_libinifile_inifile::inifile_version;
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::alloc::{_efree, _estrdup};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_dba_libinifile_inifile::inifile_alloc;
@@ -38,12 +39,6 @@ extern "C" {
         key: *const key_type,
         val: *const val_type,
     ) -> ::core::ffi::c_int;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::apc_flip_hash;
+use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, object_properties_init, php_error_docref, zend_class_implements, zend_hash_add_new, zend_hash_destroy, zend_object_std_dtor, zend_object_std_init, zend_register_long_constant, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{__sigsetjmp, memcpy, memset, strlen};
 use crate::ext_apcu_apc_cache::apc_cache_entry_fetch_zval;
@@ -51,60 +52,12 @@ extern "C" {
     fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
     static std_object_handlers: zend_object_handlers;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_register_internal_class(
         class_entry: *mut zend_class_entry,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_signal_handler_unblock();
     static mut executor_globals: zend_executor_globals;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add_new(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     #[link_name = "pcre2_match_data_create_from_pattern_8"]
     fn php_pcre2_match_data_create_from_pattern(

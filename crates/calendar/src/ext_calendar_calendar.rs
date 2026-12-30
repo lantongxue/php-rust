@@ -1,4 +1,5 @@
 use crate::ext_calendar_cal_unix::zif_unixtojd;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_hash_real_init_packed, zend_parse_parameters, zend_register_long_constant, zend_strpprintf, zend_value_error};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_calendar_cal_unix::zif_jdtounix;
 use crate::ext_calendar_dow::DayNameShort;
@@ -23,40 +24,11 @@ use php_calendar_algorithms::{day_of_week, gregorian_to_sdn, sdn_to_gregorian};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn add_index_string(
         arg: *mut zval,
         index: zend_ulong,
         str: *const ::core::ffi::c_char,
     );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_hash_real_init_packed(ht: *mut HashTable);
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

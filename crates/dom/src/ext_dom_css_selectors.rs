@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_argument_value_error, zend_array_destroy, zend_hash_next_index_insert_new, zend_spprintf};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{memset};
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
@@ -39,25 +40,6 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
     ) -> lxb_status_t;
     fn lxb_selectors_destroy(selectors: *mut lxb_selectors_t);
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_hash_next_index_insert_new(
-        ht: *mut HashTable,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

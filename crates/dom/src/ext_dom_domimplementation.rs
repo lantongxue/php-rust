@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error};
 use php_zend_helpers::sys::{strstr, xmlStrdup, xmlStrlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
 use crate::ext_dom_document::php_dom_adopt_node;
@@ -30,29 +31,7 @@ extern "C" {
     fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     static mut zend_empty_string: *mut zend_string;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn xmlStrchr(str: *const xmlChar, val: xmlChar) -> *const xmlChar;
     fn xmlValidateQName(
         value: *const xmlChar,

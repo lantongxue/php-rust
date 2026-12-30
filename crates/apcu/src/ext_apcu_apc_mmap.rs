@@ -1,19 +1,8 @@
 use php_zend_helpers::sys::{close, strcmp, strlen, unlink};
+use php_zend_helpers::core_api::{php_error_docref, zend_error_noreturn};
 use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{ftruncate, madvise, mkstemp, mmap, munmap};
-extern "C" {
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-}
+
 pub type size_t = usize;
 pub type __int64_t = i64;
 pub type __off_t = ::core::ffi::c_long;

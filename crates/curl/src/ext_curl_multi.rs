@@ -1,4 +1,5 @@
 use crate::ext_curl_interface::curl_ce;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_real_init_packed, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_curl_interface::curl_cast_object;
@@ -22,11 +23,6 @@ extern "C" {
     fn _php_curl_cleanup_handle(_: *mut php_curl);
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_is_callable_ex(
         callable: *mut zval,
         object: *mut zend_object,
@@ -35,11 +31,6 @@ extern "C" {
         fcc: *mut zend_fcall_info_cache,
         error: *mut *mut ::core::ffi::c_char,
     ) -> bool;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
     fn add_index_string(
         arg: *mut zval,
         index: zend_ulong,
@@ -49,25 +40,6 @@ extern "C" {
         ref_0: *mut zend_reference,
         lval: zend_long,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,
@@ -91,22 +63,9 @@ extern "C" {
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_hash_real_init_packed(ht: *mut HashTable);
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_name() -> *const ::core::ffi::c_char;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn curl_multi_init() -> *mut ::core::ffi::c_void;
     fn curl_multi_add_handle(
         multi_handle: *mut ::core::ffi::c_void,

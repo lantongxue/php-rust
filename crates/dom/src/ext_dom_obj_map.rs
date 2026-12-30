@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{zend_hash_index_find};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 use crate::ext_dom_dom_iterators::create_notation;
 use crate::ext_dom_dom_iterators::php_dom_libxml_hash_iter;
@@ -12,7 +13,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
     fn xmlHasProp(node: *const xmlNode, name: *const xmlChar) -> xmlAttrPtr;
     fn xmlHasNsProp(

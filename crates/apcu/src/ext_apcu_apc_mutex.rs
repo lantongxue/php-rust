@@ -1,12 +1,7 @@
+use php_zend_helpers::core_api::{php_error_docref};
 extern "C" {
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_signal_handler_unblock();
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn pthread_mutex_init(
         __mutex: *mut pthread_mutex_t,
         __mutexattr: *const pthread_mutexattr_t,
