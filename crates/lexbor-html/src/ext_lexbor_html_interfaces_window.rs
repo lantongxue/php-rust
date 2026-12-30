@@ -12,16 +12,7 @@ pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
 pub type lxb_html_head_element = php_lexbor_layout::LxbHtmlHeadElementOpaque;
-extern "C" {
-    fn lexbor_mraw_free(
-        mraw: *mut lexbor_mraw_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_mraw_calloc(
-        mraw: *mut lexbor_mraw_t,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -112,6 +103,7 @@ pub type lxb_html_window_t = lxb_html_window;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
+use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lexbor_mraw_free};
 use php_lexbor_helpers::lxb_html_document_original_ref;
 
 pub unsafe fn lxb_html_window_create(

@@ -1,18 +1,11 @@
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_dobject_calloc, lexbor_dobject_free, lexbor_free};
 use crate::ext_lexbor_conv::lexbor_conv_int64_to_data;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_dobject::lexbor_dobject_create;
 use crate::ext_lexbor_dobject::lexbor_dobject_init;
 use crate::ext_lexbor_dobject::lexbor_dobject_clean;
 use crate::ext_lexbor_dobject::lexbor_dobject_destroy;
-extern "C" {
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_free(
-        dobject: *mut lexbor_dobject_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __int64_t = i64;

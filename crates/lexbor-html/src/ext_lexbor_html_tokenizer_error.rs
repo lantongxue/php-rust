@@ -6,9 +6,8 @@
     unused_assignments,
     unused_mut
 )]
-extern "C" {
-    fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
-}
+
+use php_lexbor_helpers::decl::{lexbor_array_obj_push};
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;

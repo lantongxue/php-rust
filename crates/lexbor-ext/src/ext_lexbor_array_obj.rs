@@ -1,12 +1,4 @@
-extern "C" {
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -46,6 +38,7 @@ unsafe fn lexbor_array_obj_erase(mut array: *mut lexbor_array_obj_t) {
         ::core::mem::size_of::<lexbor_array_obj_t>() as size_t,
     );
 }
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_malloc, lexbor_realloc};
 use php_lexbor_helpers::lexbor_array_obj_get;
 use php_zend_helpers::sys::{memmove, memset};
 

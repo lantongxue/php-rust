@@ -1,12 +1,4 @@
-extern "C" {
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type lxb_status_t = ::core::ffi::c_uint;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
@@ -36,6 +28,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const SIZE_MAX: size_t = size_t::MAX;
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_malloc, lexbor_realloc};
 use php_lexbor_helpers::lexbor_array_get;
 use php_zend_helpers::sys::{memmove, memset};
 

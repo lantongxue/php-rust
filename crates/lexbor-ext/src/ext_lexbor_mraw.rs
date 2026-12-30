@@ -1,3 +1,4 @@
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_realloc};
 use crate::ext_lexbor_bst::lexbor_bst_create;
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_lexbor_bst::lexbor_bst_init;
@@ -12,14 +13,7 @@ use crate::ext_lexbor_mem::lexbor_mem_destroy;
 use crate::ext_lexbor_mem::lexbor_mem_chunk_init;
 use crate::ext_lexbor_mem::lexbor_mem_chunk_make;
 use crate::ext_lexbor_mem::lexbor_mem_chunk_destroy;
-extern "C" {
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;

@@ -1,8 +1,4 @@
-extern "C" {
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type uint8_t = __uint8_t;
@@ -53,6 +49,7 @@ unsafe fn lexbor_mem_current_size(mut mem: *mut lexbor_mem_t) -> size_t {
 fn lexbor_mem_chunk_length(mem: &lexbor_mem_t) -> size_t {
     return mem.chunk_length;
 }
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_malloc};
 use php_lexbor_helpers::lexbor_mem_align;
 use php_zend_helpers::sys::{memset};
 
