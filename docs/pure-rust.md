@@ -6025,3 +6025,45 @@ standard offset 2880。php-test
   可并行分片：锚点按 crate（mysqlnd/lexbor）、
   声明去重按族、dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第 167 轮（2026-12-30，声明去重隔离 decl3/4/5，
+  b3 净 0 登记）：
+  b1 zend-helpers 新增 decl3 隔离模块（redis/sqlite/
+  openssl 族 canonical 声明，642 候选逐波恢复锚点
+  不匹配文件后净保留 3 TU 文件、未用 canonical
+  修剪），`25108035` offset920 双边同 27 过/13 跳，
+  Rust 独有失败 0。首验 helpers 别名大写 token/
+  Option/php_zend_layout 别名错误、ssh 断连部分
+  日志假绿、服务重启丢锁均如实保留，树完整重取
+  验 HELD 只续未推。
+  b2 zend-helpers 新增 decl4（dba/cluster/timelib/
+  ldap/zip/sapi/phpdbg/event/curl/mbfl/mysqlnd/ftp/
+  unum/apc/pthread/enchant/onig/fpm 族，770 候选
+  逐波恢复 date/mysqlnd/apcu/phpdbg 等锚点文件，
+  净 54 TU 文件、修剪未用 canonical），`4690f10a`
+  offset960 双边同 21 过/19 跳。
+  b3 strip no_mangle 仅剩 asm php_rust_interrupt_helper
+  与跨 src 环 zif_header_register_callback 恢复；
+  same-crate extern 改 use 403 处 + transmute_const
+  解包 33 处逐波恢复后净 diff 0 登记。
+  b4 zend-helpers 新增 decl5（cluster/file/PHP/isc/
+  get/lo/mdb/BZ2/PEM/OPENSSL/BIO 小族，235 候选
+  逐波恢复 fileinfo/redis 等，净 24 TU 文件、修剪
+  未用 canonical），`41472ace` offset1000 双边同
+  22 过/18 跳。docs offset1040。
+  度量拆分（git grep 口径）：unsafe 本身 27,397 持平
+  （声明去重不消 unsafe 定义，不冒充消除），
+  extern "C" 5,639→5,627、*mut 253,027→252,938
+  （声明副本文本删除），no_mangle 3,686、static mut
+  3,910、transmute 3,775、transmute_const 2,795、
+  export_name 83 持平，forbid 15+64、crate 96，
+  VPS 剩 9.0G/target 6.5G。尚未真正纯 Rust。
+  登记：剩余锚点 lxb_html_tree 31、mysqlnd st_* 24×10、
+  lxb_css_parser/cb_block 21、lxb_encoding_data/
+  dom_document_type 10；extern 声明大头 redis/EVP/
+  X509/SSL/crypto/sqlite 锚点型与 lexbor_mraw/dom_node。
+  下一轮：mysqlnd 整簇名义化、lexbor html_tree 锚点、
+  下一族声明去重隔离、剥 no_mangle 与解包；
+  standard offset 1080 起。
+  可并行分片：锚点按 crate（mysqlnd/lexbor）、
+  声明去重按族、dl 登记表；应用验证推送单线。
+  php-test 不刷新。
