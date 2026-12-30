@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_func, zend_hash_index_add, zend_hash_index_del, zend_hash_internal_pointer_end_ex, zend_hash_str_del, zend_hash_str_find_ptr_lc, zend_is_true};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{__sigsetjmp, fputs};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strlen};
@@ -38,7 +39,6 @@ extern "C" {
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
     fn zend_string_concat3(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,
@@ -47,33 +47,6 @@ extern "C" {
         str3: *const ::core::ffi::c_char,
         str3_len: size_t,
     ) -> *mut zend_string;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_index_add(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_str_del(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> zend_result;
-    fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_internal_pointer_end_ex(ht: *const HashTable, pos: *mut HashPosition);
-    fn zend_hash_str_find_ptr_lc(
-        ht: *const HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_is_true(op: *const zval) -> bool;
     fn zend_str_tolower_dup(
         source: *const ::core::ffi::c_char,
         length: size_t,

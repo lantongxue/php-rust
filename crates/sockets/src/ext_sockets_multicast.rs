@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_str_find, zend_is_true, zend_value_error, zend_zval_value_name, zval_try_get_string_func};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{ioctl};
 use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop, setsockopt};
@@ -8,32 +9,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn convert_to_long(op: *mut zval);
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn zend_is_true(op: *const zval) -> bool;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

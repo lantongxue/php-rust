@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_argument_error, zend_argument_value_error, zend_hash_destroy, zend_parse_parameters, zend_value_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{__errno_location, getsockopt, setsockopt};
 use php_zend_helpers::sys::{free};
@@ -91,37 +92,6 @@ extern "C" {
     fn err_msg_dispose(err: *mut err_s);
     static empty_key_value_list: [key_value; 0];
     fn calculate_scm_rights_space(arr: *const zval, ctx: *mut ser_context) -> size_t;
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_argument_error(
-        error_ce: *mut zend_class_entry,
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn sendmsg(
         __fd: ::core::ffi::c_int,
         __message: *const msghdr,

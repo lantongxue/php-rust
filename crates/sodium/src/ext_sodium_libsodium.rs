@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_sodium_sodium_pwhash::zm_startup_sodium_password_hash;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, add_next_index_stringl, php_info_print_table_row, zend_argument_error, zend_error, zend_error_noreturn, zend_hash_find, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_throw_exception, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{crypto_pwhash_str_needs_rehash, crypto_pwhash_str_verify};
@@ -14,17 +15,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -37,45 +27,12 @@ extern "C" {
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
-    fn add_next_index_stringl(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_argument_error(
-        error_ce: *mut zend_class_entry,
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_to_null(op: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn sodium_version_string() -> *const ::core::ffi::c_char;
     fn sodium_library_version_major() -> ::core::ffi::c_int;
     fn sodium_library_version_minor() -> ::core::ffi::c_int;
@@ -577,11 +534,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn zend_get_exception_base(object: *const zend_object) -> *mut zend_class_entry;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

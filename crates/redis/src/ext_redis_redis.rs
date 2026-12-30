@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_session_register_module;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_hash_get_current_data_ex, zend_hash_index_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_str_find, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_spprintf, zend_throw_error, zend_throw_exception, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _safe_emalloc};
 use php_zend_helpers::sys::{gettimeofday};
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -1296,29 +1297,11 @@ extern "C" {
     fn redis_add_reply_callback(redis_sock: *mut RedisSock) -> *mut fold_item;
     fn srand(__seed: ::core::ffi::c_uint);
     static std_object_handlers: zend_object_handlers;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
-    fn zend_wrong_param_count();
     fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -1326,13 +1309,6 @@ extern "C" {
         access_type: ::core::ffi::c_int,
         doc_comment: *mut zend_string,
     ) -> *mut zend_class_constant;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
     fn _call_user_function_impl(
         object: *mut zval,
         function_name: *mut zval,
@@ -1341,64 +1317,15 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn zend_llist_destroy(l: *mut zend_llist);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_hash_move_forward_ex(
-        ht: *const HashTable,
-        pos: *mut HashPosition,
-    ) -> zend_result;
-    fn zend_hash_get_current_data_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> *mut zval;
-    fn zend_hash_internal_pointer_reset_ex(ht: *const HashTable, pos: *mut HashPosition);
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
-    fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
     fn zend_register_list_destructors_ex(
         ld: rsrc_dtor_func_t,
         pld: rsrc_dtor_func_t,
         type_name: *const ::core::ffi::c_char,
         module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
     ) -> ::core::ffi::c_int;
     fn php_random_bytes(
         bytes: *mut ::core::ffi::c_void,
@@ -1408,14 +1335,7 @@ extern "C" {
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
     static mut zend_ce_iterator: *mut zend_class_entry;
-    fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn ZSTD_minCLevel() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

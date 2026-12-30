@@ -12,6 +12,7 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, zend_array_dup, zend_class_implements, zend_error, zend_hash_copy, zend_hash_del, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_get_current_key_ex, zend_hash_get_current_key_zval_ex, zend_hash_get_current_pos, zend_hash_index_del, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_reset_ex, zend_hash_iterator_add, zend_hash_iterator_del, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_hash_update, zend_hash_update_ind, zend_is_true, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_add_ref, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_spl_iterators::spl_ce_RecursiveIterator;
@@ -46,7 +47,6 @@ extern "C" {
         member: *mut zend_string,
         silent: ::core::ffi::c_int,
     ) -> *mut _zend_property_info;
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_property_ptr_ptr(
         object: *mut zend_object,
         member: *mut zend_string,
@@ -82,33 +82,17 @@ extern "C" {
         obj: *mut zend_object,
         purpose: zend_prop_purpose,
     ) -> *mut HashTable;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_illegal_container_offset(
         container: *const zend_string,
         offset: *const zval,
         type_0: ::core::ffi::c_int,
     );
     fn zend_lazy_object_init(obj: *mut zend_object) -> *mut zend_object;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
     fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -117,8 +101,6 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_class_constant;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(object: *mut zend_object, class_type: *mut zend_class_entry);
     fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
     fn zend_call_known_function(
         fn_0: *mut zend_function,
@@ -136,15 +118,6 @@ extern "C" {
         param1: *mut zval,
         param2: *mut zval,
     );
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn zend_parse_arg_class(
         arg: *mut zval,
         pce: *mut *mut zend_class_entry,
@@ -155,49 +128,8 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_update_ind(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_hash_get_current_pos(ht: *const HashTable) -> HashPosition;
-    fn zend_hash_move_forward_ex(ht: *const HashTable, pos: *mut HashPosition) -> zend_result;
-    fn zend_hash_get_current_key_ex(
-        ht: *const HashTable,
-        str_index: *mut *mut zend_string,
-        num_index: *mut zend_ulong,
-        pos: *const HashPosition,
-    ) -> zend_hash_key_type;
-    fn zend_hash_get_current_key_zval_ex(
-        ht: *const HashTable,
-        key: *mut zval,
-        pos: *const HashPosition,
-    );
-    fn zend_hash_get_current_data_ex(ht: *const HashTable, pos: *const HashPosition) -> *mut zval;
-    fn zend_hash_internal_pointer_reset_ex(ht: *const HashTable, pos: *mut HashPosition);
-    fn zend_hash_copy(
-        target: *mut HashTable,
-        source: *const HashTable,
-        pCopyConstructor: copy_ctor_func_t,
-    );
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
-    fn zend_hash_iterator_add(ht: *mut HashTable, pos: HashPosition) -> uint32_t;
-    fn zend_hash_iterator_del(idx: uint32_t);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_add_ref(p: *mut zval);
-    fn zend_is_true(op: *const zval) -> bool;
     fn zend_compare_symbol_tables(ht1: *mut HashTable, ht2: *mut HashTable) -> ::core::ffi::c_int;
-    fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_use_resource_as_offset(dim: *const zval);
@@ -205,15 +137,7 @@ extern "C" {
         source_list: *mut zend_property_info_source_list,
         prop: *mut zend_property_info,
     );
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_objects_clone_members(new_object: *mut zend_object, old_object: *mut zend_object);
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut zend_ce_aggregate: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_ce_arrayaccess: *mut zend_class_entry;
@@ -230,17 +154,6 @@ extern "C" {
         arg1: *mut zval,
         arg2: *mut zval,
     ) -> *mut zval;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

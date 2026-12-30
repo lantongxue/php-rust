@@ -1,4 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
+use php_zend_helpers::core_api::{_zend_bailout, php_error_docref, zend_throw_error, zend_type_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::sys::{__sigsetjmp, strlen};
 use crate::ext_session_session::php_session_validate_sid;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -8,14 +9,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn _call_user_function_impl(
         object: *mut zval,
         function_name: *mut zval,
@@ -24,14 +17,7 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;

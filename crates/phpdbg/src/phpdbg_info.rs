@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_bp::phpdbg_print_breakpoints;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_apply, zend_hash_destroy, zend_hash_update};
 use php_zend_helpers::sys::{__sigsetjmp};
 use crate::phpdbg_out::phpdbg_out_internal;
 use crate::phpdbg_sigsafe::phpdbg_original_heap_sigsafe_mem;
@@ -36,19 +37,6 @@ extern "C" {
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_update(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_apply(ht: *mut HashTable, apply_func: apply_func_t);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_rsrc_list_get_rsrc_type(

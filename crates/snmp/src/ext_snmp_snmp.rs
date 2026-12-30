@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_hash_destroy, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup, _safe_emalloc};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -23,7 +24,6 @@ extern "C" {
         member: *mut zend_string,
         silent: ::core::ffi::c_int,
     ) -> *mut _zend_property_info;
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_property_ptr_ptr(
         object: *mut zend_object,
         member: *mut zend_string,
@@ -49,18 +49,6 @@ extern "C" {
         has_set_exists: ::core::ffi::c_int,
         cache_slot: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -83,47 +71,13 @@ extern "C" {
         type_0: zend_type,
     ) -> *mut zend_class_constant;
     fn object_init(arg: *mut zval);
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
     fn add_property_zval_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
         key_len: size_t,
         value: *mut zval,
     );
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_update(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_to_boolean(op: *mut zval);
     fn zend_reset_lc_ctype_locale();
     static mut executor_globals: zend_executor_globals;
@@ -132,28 +86,6 @@ extern "C" {
         property: *mut zval,
         strict: bool,
     ) -> bool;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn snmp_add_null_var(
         pdu: *mut netsnmp_pdu,
         name: *const oid,
@@ -261,12 +193,6 @@ extern "C" {
         Ku: *mut u_char,
         kulen: *mut size_t,
     ) -> ::core::ffi::c_int;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

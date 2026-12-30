@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
+use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, zend_array_dup, zend_error, zend_hash_destroy, zend_hash_index_find, zend_hash_index_update, zend_hash_str_del, zend_hash_str_find, zend_is_true, zend_long_to_str, zend_value_error, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup, _safe_emalloc};
 use php_zend_helpers::sys::{__sigsetjmp, localtime_r, strftime, xmlStrEqual, xmlStrlen};
 use crate::ext_soap_php_xml::parse_namespace;
@@ -56,9 +57,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn zend_unmangle_property_name_ex(
         name: *const zend_string,
@@ -87,7 +85,6 @@ extern "C" {
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn array_set_zval_key(
         ht: *mut HashTable,
         key: *mut zval,
@@ -113,8 +110,6 @@ extern "C" {
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
     ) -> bool;
-    fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strncasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
@@ -122,46 +117,12 @@ extern "C" {
         len2: size_t,
         length: size_t,
     ) -> ::core::ffi::c_int;
-    fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_class(
         class_name: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
     static mut zend_empty_string: *mut zend_string;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_index_update(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_del(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn xmlCheckUTF8(utf: *const ::core::ffi::c_uchar) -> ::core::ffi::c_int;
     fn xmlBufferCreate() -> xmlBufferPtr;
     fn xmlBufferCreateStatic(

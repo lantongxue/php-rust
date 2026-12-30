@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_soap_php_encoding::whiteSpace_collapse;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_error, zend_hash_copy, zend_hash_destroy, zend_hash_get_current_data_ex, zend_hash_get_current_key_ex, zend_hash_get_current_key_type_ex, zend_hash_index_add, zend_hash_index_del, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_strpprintf};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{free, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncmp, strrchr, xmlStrlen};
 use crate::ext_soap_php_encoding::delete_encoder;
@@ -46,49 +47,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_index_add(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_move_forward_ex(
-        ht: *const HashTable,
-        pos: *mut HashPosition,
-    ) -> zend_result;
-    fn zend_hash_get_current_key_ex(
-        ht: *const HashTable,
-        str_index: *mut *mut zend_string,
-        num_index: *mut zend_ulong,
-        pos: *const HashPosition,
-    ) -> zend_hash_key_type;
-    fn zend_hash_get_current_key_type_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> zend_hash_key_type;
-    fn zend_hash_get_current_data_ex(
-        ht: *const HashTable,
-        pos: *const HashPosition,
-    ) -> *mut zval;
-    fn zend_hash_internal_pointer_reset_ex(ht: *const HashTable, pos: *mut HashPosition);
-    fn zend_hash_copy(
-        target: *mut HashTable,
-        source: *const HashTable,
-        pCopyConstructor: copy_ctor_func_t,
-    );
     fn xmlStrcmp(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlNewNs(
         node: xmlNodePtr,

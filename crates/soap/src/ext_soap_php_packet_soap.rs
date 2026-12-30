@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_soap_php_xml::soap_xmlParseMemory;
+use php_zend_helpers::core_api::{_convert_to_string, _zend_bailout, _zend_new_array, _zend_new_array_0, zend_array_destroy, zend_hash_str_find, zval_ptr_dtor};
 use php_zend_helpers::sys::{__sigsetjmp, strcmp, strlen};
 use crate::ext_soap_php_xml::attr_is_equal_ex;
 use crate::ext_soap_soap::soap_lang_en;
@@ -30,19 +31,8 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
     fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn _convert_to_string(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn xmlGetIntSubset(doc: *const xmlDoc) -> xmlDtdPtr;
     fn xmlFreeDoc(cur: xmlDocPtr);

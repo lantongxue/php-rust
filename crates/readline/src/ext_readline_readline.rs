@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, add_next_index_string, zend_array_dup, zend_binary_strcasecmp, zend_is_true, zend_parse_parameters, zend_register_string_constant, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{add_history, read_history, readline};
 use php_zend_helpers::sys::{calloc, free, memcpy, strdup, strlen, strncmp};
 use crate::ext_readline_readline_cli::zm_startup_cli_readline;
@@ -10,15 +11,6 @@ use crate::ext_readline_readline_cli::zm_info_cli_readline;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn add_next_index_string(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-    ) -> zend_result;
     fn _call_user_function_impl(
         object: *mut zval,
         function_name: *mut zval,
@@ -27,28 +19,8 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn zend_wrong_parameters_none_error();
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn _convert_to_string(op: *mut zval);
-    fn zend_is_true(op: *const zval) -> bool;
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
     fn rl_callback_handler_install(
         _: *const ::core::ffi::c_char,
         _: Option<rl_vcpfunc_t>,

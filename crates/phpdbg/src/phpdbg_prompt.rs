@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_output::php_output_activate;
+use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, add_next_index_stringl, zend_array_destroy, zend_hash_apply, zend_hash_clean, zend_hash_del, zend_hash_str_find_ptr_lc, zend_spprintf, zend_strpprintf, zend_throw_exception_internal, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrndup};
 use php_zend_helpers::sys::{__sigsetjmp, fclose, fgets, fopen, pclose, popen, stat};
 use php_zend_helpers::sys::{__ctype_b_loc, chdir, dlclose, dlerror, dlopen, dlsym, strtok};
@@ -112,18 +113,6 @@ extern "C" {
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
     fn zend_print_zval_r(expr: *mut zval, indent: ::core::ffi::c_int);
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
@@ -155,13 +144,6 @@ extern "C" {
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
-    fn add_next_index_stringl(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> zend_result;
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -175,18 +157,6 @@ extern "C" {
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_apply(ht: *mut HashTable, apply_func: apply_func_t);
-    fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn zend_hash_str_find_ptr_lc(
-        ht: *const HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
         filename: *const ::core::ffi::c_char,
@@ -216,7 +186,6 @@ extern "C" {
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_exception_restore();
-    fn zend_throw_exception_internal(exception: *mut zend_object);
     fn zend_get_exception_base(object: *const zend_object) -> *mut zend_class_entry;
     fn zend_clear_exception();
     fn zend_exception_error(

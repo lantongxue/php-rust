@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_password::php_password_algo_register;
+use php_zend_helpers::core_api::{zend_hash_str_find, zend_register_long_constant, zend_register_string_constant, zend_value_error};
 use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{crypto_pwhash_str_needs_rehash, crypto_pwhash_str_verify};
 use php_zend_helpers::sys::{memcmp, strlen};
@@ -9,26 +10,6 @@ use php_c2rust_standard::ext_standard_password::php_password_algo_find;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
     fn crypto_pwhash_str_alg(
         out: *mut ::core::ffi::c_char,
         passwd: *const ::core::ffi::c_char,

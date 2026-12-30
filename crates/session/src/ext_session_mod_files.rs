@@ -1,4 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
+use php_zend_helpers::core_api::{php_error_docref, zend_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{fcntl, open};
 use php_zend_helpers::sys::{fstat, stat, strtoll};
@@ -9,7 +10,6 @@ use php_c2rust_main::main_open_temporary_file::php_get_temporary_directory;
 use crate::ext_session_session::php_session_valid_key_ex;
 pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn pread(
         __fd: ::core::ffi::c_int,
         __buf: *mut ::core::ffi::c_void,
@@ -23,12 +23,6 @@ extern "C" {
         __offset: __off_t,
     ) -> ssize_t;
     static mut zend_empty_string: *mut zend_string;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn utime(
         __file: *const ::core::ffi::c_char,
         __file_times: *const utimbuf,

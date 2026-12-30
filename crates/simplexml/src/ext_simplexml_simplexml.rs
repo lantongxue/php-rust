@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
+use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, add_assoc_zval_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_class_implements, zend_hash_add_new, zend_hash_clean, zend_hash_lookup, zend_hash_next_index_insert, zend_hash_next_index_insert_new, zend_hash_real_finit_packed, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_throw_error, zend_throw_exception, zend_type_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor, zval_try_get_string_func};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -28,95 +29,22 @@ extern "C" {
         type_0: ::core::ffi::c_int,
     ) -> zend_result;
     fn zend_std_compare_objects(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
     fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn add_assoc_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
-    );
-    fn zend_wrong_parameters_none_error();
-    fn zend_argument_error(
-        error_ce: *mut zend_class_entry,
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     fn zend_iterator_init(iter: *mut zend_object_iterator);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_real_finit_packed(ht: *mut HashTable, fallible: bool) -> zend_result;
-    fn zend_hash_add_new(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_next_index_insert_new(
-        ht: *mut HashTable,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_lookup(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_scalar_to_number(op: *mut zval);
-    fn _convert_to_string(op: *mut zval);
     fn convert_to_long(op: *mut zval);
     fn convert_to_double(op: *mut zval);
-    fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn xmlSplitQName2(name: *const xmlChar, prefix: *mut *mut xmlChar) -> *mut xmlChar;
     fn xmlNewNs(
         node: xmlNodePtr,
@@ -192,11 +120,6 @@ extern "C" {
         ns_uri: *const xmlChar,
     ) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
     static mut zend_ce_countable: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);

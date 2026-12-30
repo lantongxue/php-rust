@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_session_create_id;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_binary_strcasecmp, zend_error_noreturn, zend_spprintf, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup};
 use php_zend_helpers::sys::{__ctype_b_loc, gethostname};
 use php_zend_helpers::sys::{getpid, memcmp, memcpy, strcasecmp, strlen, strncasecmp, usleep};
@@ -117,22 +118,6 @@ extern "C" {
         failover: ::core::ffi::c_int,
         persistent: ::core::ffi::c_int,
     ) -> *mut redisCluster;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     fn zend_ini_long(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -150,21 +135,6 @@ extern "C" {
         str2_len: size_t,
     ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn php_random_bytes(
         bytes: *mut ::core::ffi::c_void,
         size: size_t,

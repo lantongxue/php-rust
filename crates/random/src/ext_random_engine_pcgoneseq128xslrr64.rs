@@ -12,30 +12,14 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_random_random::php_random_range;
+use php_zend_helpers::core_api::{zend_argument_value_error, zend_hash_index_find, zend_hash_next_index_insert, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use crate::ext_random_random::random_ce_Random_RandomException;
 use crate::ext_random_random::php_random_bin2hex_le;
 use crate::ext_random_random::php_random_hex2bin_le;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
-}
+
 pub type __uint128_t = u128;
 pub type size_t = usize;
 pub type __uint8_t = u8;

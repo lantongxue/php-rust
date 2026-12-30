@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_random_random::random_ce_Random_RandomException;
+use php_zend_helpers::core_api::{ap_php_snprintf, zend_throw_exception};
 use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{fstat};
 use php_zend_helpers::sys::{__errno_location};
@@ -15,17 +16,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_sentinel_library::redis_sentinel_init_object_handlers;
+use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use crate::ext_redis_redis::redis_process_kw_cmd;
 use php_zend_helpers::sys::{memset, strlen};
 use crate::ext_redis_sentinel_library::create_sentinel_object;
@@ -95,14 +96,6 @@ extern "C" {
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;

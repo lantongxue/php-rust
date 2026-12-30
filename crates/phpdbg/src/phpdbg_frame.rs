@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_output::php_output_activate;
+use php_zend_helpers::core_api::{zend_hash_find};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__sigsetjmp, memset, strlen};
 use php_c2rust_main::main_output::php_output_deactivate;
@@ -33,7 +34,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_filename_ex() -> *mut zend_string;

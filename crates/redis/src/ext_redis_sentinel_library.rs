@@ -26,15 +26,6 @@ extern "C" {
         ctx: RedisCmdCtx,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -307,6 +298,7 @@ pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_e
 pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type redis_sentinel_object = redis_object;
 use php_zend_helpers::atoi;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_properties_init, zend_object_std_dtor, zend_object_std_init, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc};
 use crate::ext_redis_library::redis_free_socket;
 use crate::ext_redis_library::redis_sock_set_err;
