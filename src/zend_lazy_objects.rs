@@ -475,7 +475,8 @@ pub unsafe fn zend_lazy_object_get_flags(
 ) -> zend_lazy_object_flags_t {
     return (*zend_lazy_object_get_info(obj)).flags;
 }
-pub unsafe fn zend_lazy_object_del_info(mut obj: *const zend_object) {
+#[no_mangle]
+pub unsafe extern "C" fn zend_lazy_object_del_info(mut obj: *const zend_object) {
     let mut res: zend_result = zend_hash_index_del(
         &raw mut executor_globals.lazy_objects_store.infos,
         (*obj).handle as zend_ulong,
@@ -1359,7 +1360,8 @@ pub unsafe extern "C" fn zend_lazy_object_get_properties(
     object = tmp;
     return zend_std_get_properties_ex(object);
 }
-pub unsafe fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -> *mut zend_object {
+#[no_mangle]
+pub unsafe extern "C" fn zend_lazy_object_clone(mut old_obj: *mut zend_object) -> *mut zend_object {
     if (!zend_lazy_object_initialized(&*(old_obj)) && zend_lazy_object_init(old_obj).is_null())
     {
         let mut zv: zval = _zval_struct {

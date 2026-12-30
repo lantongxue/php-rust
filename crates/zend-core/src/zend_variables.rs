@@ -1,7 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use crate::zend_ast::zend_ast_ref_destroy;
+unsafe fn zend_ast_ref_destroy(ast: *mut zend_ast_ref) { extern "C" { fn zend_ast_ref_destroy(ast: *mut zend_ast_ref); } zend_ast_ref_destroy(ast) }
 use php_zend_helpers::core_api::{zend_array_dup, zend_error_noreturn};
 use php_zend_helpers::alloc::{_efree_huge, _efree_large};
 use php_zend_helpers::sys::{free};

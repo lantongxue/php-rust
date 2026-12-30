@@ -1,6 +1,6 @@
-use php_zend_core::zend_string::zend_hash_func;
-use php_zend_core::zend_string::zend_string_equal_val;
-use php_zend_core::zend_string::zend_string_hash_func;
+use crate::zend_string::zend_hash_func;
+use crate::zend_string::zend_string_equal_val;
+use crate::zend_string::zend_string_hash_func;
 use php_zend_helpers::core_api3::{__zend_realloc, _femalloc};
 use php_zend_helpers::core_api2::{zend_str_tolower_copy, zend_string_tolower_ex};
 use crate::zend_alloc::zend_mm_delayed_error_or_panic;

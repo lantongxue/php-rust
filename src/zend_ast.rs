@@ -3419,7 +3419,8 @@ pub unsafe extern "C" fn zend_ast_destroy(mut ast: *mut zend_ast) {
         }
     }
 }
-pub unsafe fn zend_ast_ref_destroy(mut ast: *mut zend_ast_ref) {
+#[no_mangle]
+pub unsafe extern "C" fn zend_ast_ref_destroy(mut ast: *mut zend_ast_ref) {
     zend_ast_destroy(
         (ast as *mut ::core::ffi::c_char)
             .offset(::core::mem::size_of::<zend_ast_ref>() as usize as isize)

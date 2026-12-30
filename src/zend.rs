@@ -2309,6 +2309,7 @@ pub unsafe extern "C" fn zend_get_configuration_directive(mut name: *mut zend_st
         return ::core::ptr::null_mut::<zval>();
     };
 }
+#[no_mangle]
 pub unsafe extern "C" fn zend_error_zstr_at(
     mut orig_type: ::core::ffi::c_int,
     mut error_filename: *mut zend_string,

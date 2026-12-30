@@ -4127,7 +4127,8 @@ pub unsafe fn add_assoc_array_ex(
         &raw mut tmp,
     );
 }
-pub unsafe fn add_assoc_object_ex(
+#[no_mangle]
+pub unsafe extern "C" fn add_assoc_object_ex(
     mut arg: *mut zval,
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,

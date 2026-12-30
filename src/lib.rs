@@ -29,7 +29,7 @@
 pub mod zend;
 pub mod zend_API;
 pub mod zend_ast;
-pub mod zend_alloc;
+pub use php_zend_core::zend_alloc; // pure-Rust line round 172: crates/zend-core
 pub mod zend_compile;
 pub mod zend_execute;
 pub mod zend_language_parser;
@@ -43,7 +43,7 @@ pub use php_zend_core::zend_ptr_stack; // pure-Rust line round 169: crates/zend-
 pub use php_zend_core::zend_llist; // pure-Rust line round 169: crates/zend-core
 pub mod zend_lazy_objects;
 pub use php_zend_core::zend_fibers; // pure-Rust line round 171: crates/zend-core
-pub mod zend_weakrefs;
+pub use php_zend_core::zend_weakrefs; // pure-Rust line round 172: crates/zend-core
 pub mod zend_constants;
 pub mod zend_attributes;
 pub mod zend_opcode;
@@ -58,7 +58,7 @@ pub mod zend_default_classes;
 pub mod zend_enum;
 pub use php_zend_core::zend_gdb; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_generators; // pure-Rust line round 170: crates/zend-core
-pub mod zend_hrtime;
+pub use php_zend_core::zend_hrtime; // pure-Rust line round 172: crates/zend-core
 pub mod zend_ini;
 pub use php_zend_core::zend_iterators; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_virtual_cwd; // pure-Rust line round 170: crates/zend-core
@@ -111,8 +111,8 @@ pub mod zend_dfg;
 pub mod pass1;
 pub mod optimize_func_calls;
 pub mod escape_analysis;
-pub mod compact_vars;
-pub mod optimize_temp_vars_5;
+pub use php_zend_core::compact_vars; // pure-Rust line round 172: crates/zend-core
+pub use php_zend_core::optimize_temp_vars_5; // pure-Rust line round 172: crates/zend-core
 pub mod pass3;
 pub mod zend_func_info;
 pub mod scdf;
@@ -154,7 +154,7 @@ pub mod zend_alloc_shim_generated;
 pub mod zend_exceptions;
 pub mod zend_execute_API;
 pub use php_zend_core::zend_float; // pure-Rust line round 170: crates/zend-core
-pub mod zend_gc;
+pub use php_zend_core::zend_gc; // pure-Rust line round 172: crates/zend-core
 pub mod harness;
 // Round 501: lexbor encoding/url/unicode/punycode live in their own
 // crates (generated data tables; see Cargo.toml). Nothing in Rust
@@ -175,12 +175,12 @@ pub mod cli_server;
 pub mod cgi;
 pub use php_zend_core::ps_title; // pure-Rust line round 169: crates/zend-core
 pub mod zend_object_handlers;
-pub mod zend_objects;
-pub mod zend_objects_API;
+pub use php_zend_core::zend_objects; // pure-Rust line round 172: crates/zend-core
+pub use php_zend_core::zend_objects_API; // pure-Rust line round 172: crates/zend-core
 pub mod zend_operators;
 pub use php_zend_core::zend_strtod; // pure-Rust line round 170: crates/zend-core
-pub mod zend_variables;
-pub mod zend_hash;
+pub use php_zend_core::zend_variables; // pure-Rust line round 172: crates/zend-core
+pub use php_zend_core::zend_hash; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::zend_string; // pure-Rust line round 171: crates/zend-core
 
 /// Test-harness helper: start the real Zend memory manager once per process

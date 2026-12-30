@@ -442,7 +442,7 @@ unsafe extern "C" fn zend_bitset_incl(mut set: zend_bitset, mut n: uint32_t) {
         as zend_ulong;
 }
 #[inline]
-pub(crate) unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
+pub unsafe extern "C" fn zend_bitset_excl(mut set: zend_bitset, mut n: uint32_t) {
     let ref mut fresh1 = *set.offset((n >> 6 as ::core::ffi::c_int) as isize);
     *fresh1 = (*fresh1 as ::core::ffi::c_ulong
         & !((1 as ::core::ffi::c_ulong) << (n as zend_ulong & 0x3f as zend_ulong)))

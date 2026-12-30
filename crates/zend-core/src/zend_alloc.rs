@@ -1,14 +1,14 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_fibers::zend_mmap_set_name;
+use crate::zend_fibers::zend_mmap_set_name;
 use php_zend_helpers::decl7::{_exit};
 use php_zend_helpers::core_api3::{zend_get_compiled_filename, zend_get_compiled_lineno, zend_is_compiling, zend_is_executing};
 use php_zend_helpers::core_api2::{zend_get_executed_filename_ex, zend_get_executed_lineno};
-use crate::zend::zend_error_zstr_at;
+extern "C" { fn zend_error_zstr_at(orig_type: ::core::ffi::c_int, error_filename: *mut zend_string, error_lineno: uint32_t, message: *mut zend_string); }
 use php_zend_helpers::core_api::{_zend_bailout, zend_hash_index_add_new, zend_hash_index_find};
 use php_zend_helpers::sys::{fprintf};
-use crate::zend_exceptions::zend_throw_unwind_exit;
+extern "C" { fn zend_throw_unwind_exit(); }
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_clean;
 use crate::zend_hash::zend_hash_del_bucket;
