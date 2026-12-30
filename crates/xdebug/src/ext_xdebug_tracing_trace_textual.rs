@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::zend_memory_usage;
 use php_zend_helpers::decl2::{xdebug_show_fname, xdebug_str_add_fmt};
-use php_zend_helpers::core_api3::{zend_memory_usage};
+
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, malloc};

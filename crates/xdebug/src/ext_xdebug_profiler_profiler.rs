@@ -1,6 +1,8 @@
+use php_zend_core::zend_alloc::zend_memory_peak_usage;
+use php_zend_core::zend_alloc::zend_memory_usage;
 use php_zend_helpers::decl4::{sapi_header_op};
 use php_zend_helpers::decl2::{xdebug_hash_add_or_update, xdebug_hash_extended_find, xdebug_show_fname};
-use php_zend_helpers::core_api3::{zend_memory_peak_usage, zend_memory_usage};
+
 use crate::ext_xdebug_lib_file::xdebug_file_init;
 use php_zend_helpers::sys::{free, malloc, memcpy, strlen};
 use crate::ext_xdebug_lib_file::xdebug_file_deinit;

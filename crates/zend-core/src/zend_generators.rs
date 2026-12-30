@@ -1,12 +1,18 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_gc::zend_get_gc_buffer_create;
+use crate::zend_hash::zend_hash_index_del;
+use crate::zend_objects::zend_object_std_dtor;
+use crate::zend_objects::zend_object_std_init;
 use crate::zend_string::zend_string_concat3;
 use crate::zend_iterators::zend_iterator_init;
 use crate::zend_observer::zend_observer_fcall_end_prechecked;
-use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use crate::zend_observer::zend_observer_generator_resume;
-use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, zend_class_implements, zend_hash_destroy, zend_hash_index_add_new, zend_hash_index_del, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_throw_exception, zend_throw_exception_internal, zend_throw_exception_object, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, zend_class_implements, zend_hash_destroy, zend_hash_index_add_new, zend_hash_update, zend_throw_error, zend_throw_exception, zend_throw_exception_internal, zend_throw_exception_object, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;

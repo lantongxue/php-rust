@@ -1,10 +1,15 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_hash::zend_hash_find_ptr_lc;
+use php_zend_core::zend_objects::zend_objects_new;
+use php_zend_core::zend_hash::zend_proptable_to_symtable;
+use php_zend_core::zend_hash::zend_symtable_to_proptable;
 use php_zend_helpers::decl5::{get_binary_op};
-use php_zend_helpers::core_api2::{zend_lookup_class, zend_objects_new, zend_read_property_ex, zend_symtable_to_proptable};
+use php_zend_helpers::core_api2::{zend_lookup_class, zend_read_property_ex};
 use crate::zend_API::zend_wrong_property_read;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_find_ptr_lc, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_std_get_properties, zend_throw_error, zval_get_double_func, zval_get_long_func, zval_get_string_func};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_std_get_properties, zend_throw_error, zval_get_double_func, zval_get_long_func, zval_get_string_func};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcpy};
 use crate::zend_alloc::_efree;
@@ -75,7 +80,6 @@ extern "C" {
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
     static zend_empty_array: HashTable;
-    fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
     fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;

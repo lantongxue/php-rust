@@ -1,6 +1,61 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree_1024;
+use php_zend_core::zend_alloc::_efree_112;
+use php_zend_core::zend_alloc::_efree_128;
+use php_zend_core::zend_alloc::_efree_1280;
+use php_zend_core::zend_alloc::_efree_1536;
+use php_zend_core::zend_alloc::_efree_16;
+use php_zend_core::zend_alloc::_efree_160;
+use php_zend_core::zend_alloc::_efree_1792;
+use php_zend_core::zend_alloc::_efree_192;
+use php_zend_core::zend_alloc::_efree_2048;
+use php_zend_core::zend_alloc::_efree_224;
+use php_zend_core::zend_alloc::_efree_24;
+use php_zend_core::zend_alloc::_efree_256;
+use php_zend_core::zend_alloc::_efree_2560;
+use php_zend_core::zend_alloc::_efree_3072;
+use php_zend_core::zend_alloc::_efree_32;
+use php_zend_core::zend_alloc::_efree_320;
+use php_zend_core::zend_alloc::_efree_384;
+use php_zend_core::zend_alloc::_efree_40;
+use php_zend_core::zend_alloc::_efree_448;
+use php_zend_core::zend_alloc::_efree_48;
+use php_zend_core::zend_alloc::_efree_512;
+use php_zend_core::zend_alloc::_efree_56;
+use php_zend_core::zend_alloc::_efree_64;
+use php_zend_core::zend_alloc::_efree_640;
+use php_zend_core::zend_alloc::_efree_768;
+use php_zend_core::zend_alloc::_efree_8;
+use php_zend_core::zend_alloc::_efree_80;
+use php_zend_core::zend_alloc::_efree_896;
+use php_zend_core::zend_alloc::_efree_96;
+use php_zend_core::zend_alloc::_efree_huge;
+use php_zend_core::zend_alloc::_efree_large;
+use php_zend_core::zend_alloc::_erealloc;
+use php_zend_core::zend_hash::_zend_hash_index_find;
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_alloc::zend_handle_delayed_oom;
+use php_zend_core::zend_hash::zend_hash_add_empty_element;
+use php_zend_core::zend_hash::zend_hash_copy;
+use php_zend_core::zend_hash::zend_hash_del;
+use php_zend_core::zend_hash::zend_hash_extend;
+use php_zend_core::zend_hash::zend_hash_index_del;
+use php_zend_core::zend_hash::zend_hash_index_lookup;
+use php_zend_core::zend_hash::zend_hash_iterator_add;
+use php_zend_core::zend_hash::zend_hash_iterator_del;
+use php_zend_core::zend_hash::zend_hash_iterator_pos;
+use php_zend_core::zend_hash::zend_hash_iterator_pos_ex;
+use php_zend_core::zend_hash::zend_hash_lookup;
+use php_zend_core::zend_hash::zend_hash_real_init_mixed;
+use php_zend_core::zend_hash::zend_hash_real_init_packed;
+use php_zend_core::zend_objects::zend_objects_new;
+use php_zend_core::zend_hash::zend_proptable_to_symtable;
+use php_zend_core::zend_hash::zend_symtable_to_proptable;
+use php_zend_core::zend_variables::zval_add_ref;
+use php_zend_core::zend_variables::zval_copy_ctor_func;
 use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_core::zend_stream::zend_stream_init_filename_ex;
@@ -20,8 +75,8 @@ use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_core::zend_llist::zend_llist_apply_with_argument;
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use crate::zend_API::zend_wrong_property_read;
-use php_zend_helpers::core_api::{_zend_hash_index_find, _zend_hash_init, _zend_new_array, _zend_new_array_0, object_init_ex, zend_argument_error, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_copy, zend_hash_del, zend_hash_destroy, zend_hash_extend, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_index_lookup, zend_hash_index_update, zend_hash_iterator_add, zend_hash_iterator_del, zend_hash_iterator_pos, zend_hash_iterator_pos_ex, zend_hash_lookup, zend_hash_next_index_insert, zend_hash_real_init_mixed, zend_hash_real_init_packed, zend_hash_str_find, zend_hash_update, zend_std_get_properties, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_zval_get_legacy_type, zend_zval_type_name, zend_zval_value_name, zval_add_ref, zval_copy_ctor_func, zval_get_long_func, zval_get_string_func, zval_ptr_dtor, zval_try_get_string_func, zval_update_constant_ex};
-use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_argument_error, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_std_get_properties, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_zval_get_legacy_type, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_get_string_func, zval_ptr_dtor, zval_try_get_string_func, zval_update_constant_ex};
+use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, memset, strlen};
 use crate::zend_API::zend_parse_arg_bool_weak;
 use crate::zend_API::zend_parse_arg_double_weak;
@@ -191,7 +246,6 @@ extern "C" {
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
     fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
-    fn zend_handle_delayed_oom();
     fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn sub_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
@@ -244,7 +298,6 @@ extern "C" {
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
     fn zend_objects_store_del(object: *mut zend_object);
-    fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     fn zend_register_constant(c: *mut zend_constant) -> *mut zend_constant;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
@@ -279,8 +332,6 @@ extern "C" {
     static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int;
     fn rc_dtor_func(p: *mut zend_refcounted);
     static zend_empty_array: HashTable;
-    fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
-    fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

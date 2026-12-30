@@ -1,8 +1,9 @@
+use php_zend_core::zend_hash::zend_hash_apply_with_arguments;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_helpers::core_api3::{zend_class_init_statics, zend_fetch_class, zend_get_constant_str};
 use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use php_c2rust_main::main_network::php_socket_strerror;
-use php_zend_helpers::core_api::{_zend_bailout, zend_binary_strcasecmp, zend_hash_apply_with_arguments, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_bailout, zend_binary_strcasecmp, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{__errno_location, log2, recv, strtol};

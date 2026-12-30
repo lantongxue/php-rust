@@ -1,6 +1,53 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree_1024;
+use php_zend_core::zend_alloc::_efree_112;
+use php_zend_core::zend_alloc::_efree_128;
+use php_zend_core::zend_alloc::_efree_1280;
+use php_zend_core::zend_alloc::_efree_1536;
+use php_zend_core::zend_alloc::_efree_16;
+use php_zend_core::zend_alloc::_efree_160;
+use php_zend_core::zend_alloc::_efree_1792;
+use php_zend_core::zend_alloc::_efree_192;
+use php_zend_core::zend_alloc::_efree_2048;
+use php_zend_core::zend_alloc::_efree_224;
+use php_zend_core::zend_alloc::_efree_24;
+use php_zend_core::zend_alloc::_efree_256;
+use php_zend_core::zend_alloc::_efree_2560;
+use php_zend_core::zend_alloc::_efree_3072;
+use php_zend_core::zend_alloc::_efree_32;
+use php_zend_core::zend_alloc::_efree_320;
+use php_zend_core::zend_alloc::_efree_384;
+use php_zend_core::zend_alloc::_efree_40;
+use php_zend_core::zend_alloc::_efree_448;
+use php_zend_core::zend_alloc::_efree_48;
+use php_zend_core::zend_alloc::_efree_512;
+use php_zend_core::zend_alloc::_efree_56;
+use php_zend_core::zend_alloc::_efree_64;
+use php_zend_core::zend_alloc::_efree_640;
+use php_zend_core::zend_alloc::_efree_768;
+use php_zend_core::zend_alloc::_efree_8;
+use php_zend_core::zend_alloc::_efree_80;
+use php_zend_core::zend_alloc::_efree_896;
+use php_zend_core::zend_alloc::_efree_96;
+use php_zend_core::zend_alloc::_efree_huge;
+use php_zend_core::zend_alloc::_efree_large;
+use php_zend_core::zend_hash::_zend_hash_init;
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_alloc::is_zend_mm;
+use php_zend_core::zend_alloc::zend_handle_delayed_oom;
+use php_zend_core::zend_hash::zend_hash_add_empty_element;
+use php_zend_core::zend_hash::zend_hash_del;
+use php_zend_core::zend_hash::zend_hash_discard;
+use php_zend_core::zend_hash::zend_hash_extend;
+use php_zend_core::zend_hash::zend_hash_graceful_reverse_destroy;
+use php_zend_core::zend_hash::zend_hash_index_add_empty_element;
+use php_zend_core::zend_hash::zend_hash_real_init_mixed;
+use php_zend_core::zend_hash::zend_hash_str_update_ind;
+use php_zend_core::zend_hash::zend_hash_update_ind;
+use php_zend_core::zend_objects_API::zend_objects_store_mark_destructed;
+use php_zend_core::zend_variables::zval_copy_ctor_func;
 use php_zend_core::zend_list::zend_close_rsrc_list;
 use php_zend_core::zend_string::zend_hash_func;
 use php_zend_core::zend_stream::zend_stream_shutdown;
@@ -13,8 +60,8 @@ use php_zend_core::zend_stack::zend_stack_destroy;
 use php_zend_core::zend_stack::zend_stack_init;
 use php_zend_helpers::core_api2::{zend_is_callable_ex, zend_release_fcall_info_cache, zend_str_tolower_copy};
 use crate::zend_API::zend_get_callable_name_ex;
-use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, zend_array_destroy, zend_error_noreturn, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_del, zend_hash_destroy, zend_hash_discard, zend_hash_extend, zend_hash_find, zend_hash_find_known_hash, zend_hash_graceful_reverse_destroy, zend_hash_index_add_empty_element, zend_hash_real_init_mixed, zend_hash_str_update, zend_hash_str_update_ind, zend_hash_update, zend_hash_update_ind, zend_throw_error, zend_throw_exception_internal, zval_copy_ctor_func, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
+use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, zend_array_destroy, zend_error_noreturn, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_str_update, zend_hash_update, zend_throw_error, zend_throw_exception_internal, zval_ptr_dtor};
+use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__sigsetjmp, free, memset, strlen, write};
 use crate::zend_ast::zend_ast_evaluate_ex;
@@ -107,8 +154,6 @@ extern "C" {
     fn destroy_zend_class(zv: *mut zval);
     fn zend_is_compiling() -> bool;
     static mut zend_flf_functions: *mut *mut zend_function;
-    fn is_zend_mm() -> bool;
-    fn zend_handle_delayed_oom();
     pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
@@ -117,7 +162,6 @@ extern "C" {
     fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
     fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;
-    fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
     fn zend_get_constant_ex(
         name: *mut zend_string,
         scope: *mut zend_class_entry,

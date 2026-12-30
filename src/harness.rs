@@ -36,9 +36,10 @@
 //! untranslated, and hook zend_compile_file).
 
 
+use php_zend_core::zend_objects_API::zend_objects_store_mark_destructed;
 use php_zend_core::zend_list::zend_close_rsrc_list;
 use php_zend_core::zend_list::zend_destroy_rsrc_list;
-use php_zend_helpers::core_api3::{zend_objects_store_mark_destructed};
+
 use crate::zend::zend_write;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
 use php_zend_helpers::sys::{__sigsetjmp};

@@ -1,3 +1,6 @@
+use php_zend_core::zend_gc::gc_enabled;
+use php_zend_core::zend_gc::zend_gc_get_status;
+use php_zend_core::zend_alloc::zend_memory_usage;
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
 use php_zend_helpers::core_api::{zend_error, zend_parse_parameters};
 use php_zend_helpers::sys::{fprintf};
@@ -24,10 +27,7 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn zend_memory_usage(real_usage: bool) -> size_t;
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
-    fn gc_enabled() -> bool;
-    fn zend_gc_get_status(status: *mut zend_gc_status);
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;

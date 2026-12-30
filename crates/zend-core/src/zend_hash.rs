@@ -1,11 +1,15 @@
+use crate::zend_alloc::__zend_realloc;
+use crate::zend_alloc::_efree_huge;
+use crate::zend_alloc::_efree_large;
+use crate::zend_alloc::_erealloc;
 use crate::zend_string::zend_hash_func;
 use crate::zend_string::zend_string_equal_val;
 use crate::zend_string::zend_string_hash_func;
-use php_zend_helpers::core_api3::{__zend_realloc, _femalloc};
+use php_zend_helpers::core_api3::{_femalloc};
 use php_zend_helpers::core_api2::{zend_str_tolower_copy, zend_string_tolower_ex};
 use crate::zend_alloc::zend_mm_delayed_error_or_panic;
 use php_zend_helpers::core_api::{zend_long_to_str, zend_throw_error};
-use php_zend_helpers::alloc::{__zend_malloc, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc};
+use php_zend_helpers::alloc::{__zend_malloc, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset};
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;

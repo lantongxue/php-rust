@@ -1,12 +1,17 @@
 
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_alloc::_estrdup;
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_objects_API::zend_objects_store_mark_destructed;
+use php_zend_core::zend_alloc::zend_set_memory_limit;
 use php_zend_core::zend_smart_str::_smart_string_alloc;
 use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_helpers::decl4::{sapi_header_op};
-use php_zend_helpers::core_api3::{zend_objects_store_mark_destructed, zend_rebuild_symbol_table, zend_set_memory_limit};
+use php_zend_helpers::core_api3::{zend_rebuild_symbol_table};
 use php_zend_helpers::core_api2::{add_index_null, add_index_stringl, zend_ini_string_ex, zend_read_property};
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
-use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_str_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, zend_error, zend_hash_str_find, zend_throw_error_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
+use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_str_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, zend_error, zend_hash_str_find, zend_throw_error_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fflush, fputs};
 use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{calloc, exit, free, strchr, strcmp, strdup, strlen, strncmp, strstr};

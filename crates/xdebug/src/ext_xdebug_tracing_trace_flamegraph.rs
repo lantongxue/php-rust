@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::zend_memory_usage;
 use php_zend_helpers::decl2::{xdebug_hash_add_or_update, xdebug_hash_extended_find, xdebug_show_fname, xdebug_str_add_fmt, xdebug_str_new};
-use php_zend_helpers::core_api3::{zend_memory_usage};
+
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, malloc};

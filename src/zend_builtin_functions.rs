@@ -1,14 +1,25 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_ecalloc;
+use php_zend_core::zend_hash::_zend_new_array_0;
+use php_zend_core::zend_gc::gc_enabled;
+use php_zend_core::zend_hash::zend_hash_del;
+use php_zend_core::zend_hash::zend_hash_fadd_new;
+use php_zend_core::zend_hash::zend_hash_next_index_finsert_new;
+use php_zend_core::zend_hash::zend_hash_next_index_insert_new;
+use php_zend_core::zend_hash::zend_hash_str_add_new;
+use php_zend_core::zend_alloc::zend_mm_gc;
+use php_zend_core::zend_alloc::zend_mm_get_heap;
+use php_zend_core::zend_hash::zend_proptable_to_symtable;
 use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
 use php_zend_core::zend_stack::zend_stack_push;
 use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_binary_strcmp, zend_binary_strncasecmp, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_get_executed_scope, zend_get_properties_no_lazy_init, zend_lookup_class, zend_lookup_class_ex, zend_read_property_ex, zend_register_class_alias_ex, zend_register_constant, zend_register_internal_class_with_flags, zend_str_tolower_copy, zend_unmangle_property_name_ex};
 use crate::zend::zend_error_zstr_at;
-use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_next_index_str, add_next_index_string, object_init_ex, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_hash_add_new, zend_hash_del, zend_hash_fadd_new, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_next_index_finsert_new, zend_hash_next_index_insert_new, zend_hash_real_finit, zend_hash_str_add_new, zend_long_to_str, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_update_constant_ex};
-use php_zend_helpers::alloc::{_ecalloc, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
+use php_zend_helpers::core_api::{_zend_new_array, add_assoc_bool_ex, add_next_index_str, add_next_index_string, object_init_ex, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_hash_add_new, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_real_finit, zend_long_to_str, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_update_constant_ex};
+use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memset, strlen, strncasecmp};
 use crate::zend_API::add_assoc_double_ex;
 use crate::zend_API::add_assoc_long_ex;
@@ -95,16 +106,12 @@ extern "C" {
     ) -> *mut zend_module_entry;
     fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_mm_get_heap() -> *mut zend_mm_heap;
-    fn zend_mm_gc(heap: *mut zend_mm_heap) -> size_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
     fn _zend_fnew_array_0() -> *mut HashTable;
     fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
-    fn gc_enabled() -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;

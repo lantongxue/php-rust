@@ -6,8 +6,19 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::decl7::{zend_mm_get_custom_handlers_ex, zend_mm_set_custom_handlers_ex};
-use php_zend_helpers::core_api3::{_zend_mm_alloc, _zend_mm_free, _zend_mm_realloc, zend_mm_gc, zend_mm_get_heap, zend_mm_is_custom_heap, zend_mm_set_heap, zend_mm_shutdown, zend_mm_startup};
+
+
+use php_zend_core::zend_alloc::_zend_mm_alloc;
+use php_zend_core::zend_alloc::_zend_mm_free;
+use php_zend_core::zend_alloc::_zend_mm_realloc;
+use php_zend_core::zend_alloc::zend_mm_gc;
+use php_zend_core::zend_alloc::zend_mm_get_custom_handlers_ex;
+use php_zend_core::zend_alloc::zend_mm_get_heap;
+use php_zend_core::zend_alloc::zend_mm_is_custom_heap;
+use php_zend_core::zend_alloc::zend_mm_set_custom_handlers_ex;
+use php_zend_core::zend_alloc::zend_mm_set_heap;
+use php_zend_core::zend_alloc::zend_mm_shutdown;
+use php_zend_core::zend_alloc::zend_mm_startup;
 use php_zend_helpers::core_api2::{OnUpdateBool, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex};
 use crate::test::zend_test_globals;
 use php_zend_helpers::sys::{printf};

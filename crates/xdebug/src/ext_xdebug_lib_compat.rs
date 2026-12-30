@@ -1,6 +1,7 @@
+use php_zend_core::zend_alloc::_estrndup;
 use php_zend_helpers::core_api3::{zend_get_compiled_variable_name};
 use php_c2rust_standard::ext_standard_head::php_setcookie;
-use php_zend_helpers::alloc::{_estrndup};
+
 use php_zend_helpers::sys::{free, getpid, malloc, memcpy};
 use php_c2rust_standard::ext_standard_string::php_str_to_str;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

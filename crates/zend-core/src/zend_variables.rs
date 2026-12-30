@@ -2,8 +2,10 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 unsafe fn zend_ast_ref_destroy(ast: *mut zend_ast_ref) { extern "C" { fn zend_ast_ref_destroy(ast: *mut zend_ast_ref); } zend_ast_ref_destroy(ast) }
+use crate::zend_alloc::_efree_huge;
+use crate::zend_alloc::_efree_large;
 use php_zend_helpers::core_api::{zend_array_dup, zend_error_noreturn};
-use php_zend_helpers::alloc::{_efree_huge, _efree_large};
+
 use php_zend_helpers::sys::{free};
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;
