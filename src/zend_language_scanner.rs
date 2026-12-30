@@ -2,6 +2,10 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_stream::zend_stream_fixup;
+use php_zend_core::zend_stream::zend_stream_init_filename;
+use php_zend_core::zend_stream::zend_stream_init_filename_ex;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_core::zend_multibyte::zend_multibyte_encoding_converter;
 use php_zend_core::zend_multibyte::zend_multibyte_encoding_detector;
@@ -118,17 +122,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    fn zend_stream_init_filename(
-        handle: *mut zend_file_handle,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
-    fn zend_stream_fixup(
-        file_handle: *mut zend_file_handle,
-        buf: *mut *mut ::core::ffi::c_char,
-        len: *mut size_t,
-    ) -> zend_result;
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut compiler_globals: _zend_compiler_globals;
     fn zendparse() -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
@@ -1319,7 +1312,7 @@ pub unsafe extern "C" fn open_file_for_scanning(
     let mut buf: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<::core::ffi::c_char>();
     let mut size: size_t = 0;
     let mut compiled_filename: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    if zend_stream_fixup(file_handle, &raw mut buf, &raw mut size) as ::core::ffi::c_int
+    if zend_stream_fixup(file_handle as *mut _, &raw mut buf, &raw mut size) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
     {
         zend_llist_add_element(
@@ -1741,7 +1734,7 @@ pub unsafe extern "C" fn compile_filename(
     };
     let mut retval: *mut zend_op_array = ::core::ptr::null_mut::<zend_op_array>();
     let mut opened_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    zend_stream_init_filename_ex(&raw mut file_handle, filename as *mut zend_string);
+    zend_stream_init_filename_ex((&raw mut file_handle) as *mut _, filename as *mut zend_string);
     retval = zend_compile_file.expect("non-null function pointer")(&raw mut file_handle, type_0);
     if crate::zend_type_core::ptr_is_present(retval.is_null()) && crate::zend_type_core::ptr_is_present(file_handle.handle.stream.handle.is_null()) {
         if crate::zend_type_core::ptr_is_absent(file_handle.opened_path.is_null()) {
@@ -1759,7 +1752,7 @@ pub unsafe extern "C" fn compile_filename(
             );
         }
     }
-    zend_destroy_file_handle(&raw mut file_handle);
+    zend_destroy_file_handle((&raw mut file_handle) as *mut _);
     return retval;
 }
 #[no_mangle]
@@ -2017,7 +2010,7 @@ pub unsafe extern "C" fn highlight_file(
         buf: ::core::ptr::null_mut::<::core::ffi::c_char>(),
         len: 0,
     };
-    zend_stream_init_filename(&raw mut file_handle, filename);
+    zend_stream_init_filename((&raw mut file_handle) as *mut _, filename);
     zend_save_lexical_state(&raw mut original_lex_state);
     if open_file_for_scanning(&raw mut file_handle) as ::core::ffi::c_int
         == FAILURE as ::core::ffi::c_int
@@ -2026,7 +2019,7 @@ pub unsafe extern "C" fn highlight_file(
             ZMSG_FAILED_HIGHLIGHT_FOPEN as zend_long,
             filename as *const ::core::ffi::c_void,
         );
-        zend_destroy_file_handle(&raw mut file_handle);
+        zend_destroy_file_handle((&raw mut file_handle) as *mut _);
         zend_restore_lexical_state(&raw mut original_lex_state);
         return FAILURE;
     }
@@ -2035,7 +2028,7 @@ pub unsafe extern "C" fn highlight_file(
         _efree(language_scanner_globals.script_filtered as *mut ::core::ffi::c_void);
         language_scanner_globals.script_filtered = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     }
-    zend_destroy_file_handle(&raw mut file_handle);
+    zend_destroy_file_handle((&raw mut file_handle) as *mut _);
     zend_restore_lexical_state(&raw mut original_lex_state);
     return SUCCESS;
 }
