@@ -242,11 +242,14 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
-use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_core::zend_gc::zend_get_gc_buffer_create;
-use php_zend_core::zend_hash::zend_hash_iterator_add;
-use php_zend_core::zend_hash::zend_hash_iterator_pos;
-use php_zend_core::zend_hash::zend_hash_lookup;
+extern "C" {
+    fn zend_ref_add_type_source(list: *mut zend_property_info_source_list, prop: *mut zend_property_info);
+}
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_gc::zend_get_gc_buffer_create;
+use crate::zend_hash::zend_hash_iterator_add;
+use crate::zend_hash::zend_hash_iterator_pos;
+use crate::zend_hash::zend_hash_lookup;
 use php_zend_helpers::core_api3::{zend_check_property_access, zend_lazy_object_init};
 use php_zend_helpers::core_api2::{zend_read_property_ex};
 use php_zend_helpers::zval_get_type;
@@ -254,7 +257,6 @@ use php_zend_helpers::core_api::{_zend_new_array, zend_hash_add_new, zend_throw_
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{strlen};
 use crate::zend_alloc::_efree;
-use crate::zend_execute::zend_ref_add_type_source;
 use crate::zend_hash::zend_hash_iterator_del;
 use crate::zend_hash::zend_hash_real_init_mixed;
 use crate::zend_iterators::zend_iterator_init;

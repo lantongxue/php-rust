@@ -1,10 +1,14 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_core::zend_gc::zend_get_gc_buffer_create;
-use php_zend_core::zend_hash::zend_hash_index_del;
-use php_zend_core::zend_objects::zend_objects_new;
+extern "C" {
+    fn zend_std_get_properties_ex(object: *mut zend_object) -> *mut HashTable;
+    fn zend_ref_add_type_source(list: *mut zend_property_info_source_list, prop: *mut zend_property_info);
+}
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_gc::zend_get_gc_buffer_create;
+use crate::zend_hash::zend_hash_index_del;
+use crate::zend_objects::zend_objects_new;
 use php_zend_helpers::core_api3::{zend_get_property_info_for_slot_slow, zend_update_class_constants};
 use php_zend_helpers::core_api2::{zend_get_properties_no_lazy_init};
 use crate::zend_hash::zend_hash_reverse_apply;
@@ -12,7 +16,6 @@ use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_array_dup
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{strlen};
 use crate::zend_alloc::_efree;
-use crate::zend_execute::zend_ref_add_type_source;
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_destroy;
 use crate::zend_objects::zend_objects_destroy_object;
@@ -344,7 +347,6 @@ pub const IS_PROP_UNINIT: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as
 pub const IS_PROP_REINITABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;
 pub const IS_PROP_LAZY: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
-use crate::zend_API::zend_std_get_properties_ex as zend_std_get_properties_ex;
 pub const ZEND_ACC_FINAL: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 pub const ZEND_ACC_READONLY: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 7 as ::core::ffi::c_int;

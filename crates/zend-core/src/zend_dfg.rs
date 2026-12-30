@@ -925,7 +925,7 @@ unsafe fn zend_bitset_equal(
     ) == 0 as ::core::ffi::c_int;
 }
 #[inline]
-pub(crate) unsafe fn zend_bitset_copy(
+pub unsafe fn zend_bitset_copy(
     mut set1: zend_bitset,
     mut set2: zend_bitset,
     mut len: uint32_t,

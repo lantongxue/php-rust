@@ -4692,7 +4692,8 @@ pub unsafe extern "C" fn zend_nodiscard_function(mut fbc: *const zend_function) 
     }
     zend_string_release(message_suffix as *mut zend_string);
 }
-pub unsafe fn zend_deprecated_class_constant(
+#[no_mangle]
+pub unsafe extern "C" fn zend_deprecated_class_constant(
     mut c: *const zend_class_constant,
     mut constant_name: *const zend_string,
 ) {

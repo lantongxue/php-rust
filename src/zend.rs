@@ -961,6 +961,7 @@ pub const ZEND_INI_STAGE_SHUTDOWN: ::core::ffi::c_int =
 pub const ZEND_MAX_ALLOWED_STACK_SIZE_UNCHECKED: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 static mut global_map_ptr_last: size_t = 0 as size_t;
 static mut startup_done: bool = false_0 != 0;
+#[no_mangle]
 pub static mut zend_uv: zend_utility_values = _zend_utility_values { html_errors: false };
 #[no_mangle]
 pub static zend_dtrace_enabled: bool = false;
@@ -2335,6 +2336,7 @@ pub unsafe extern "C" fn zend_message_dispatcher(
         zend_message_dispatcher_p.expect("non-null function pointer")(message, data);
     }
 }
+#[no_mangle]
 pub unsafe extern "C" fn zend_get_configuration_directive(mut name: *mut zend_string) -> *mut zval {
     if zend_get_configuration_directive_p.is_some() {
         return zend_get_configuration_directive_p.expect("non-null function pointer")(name)

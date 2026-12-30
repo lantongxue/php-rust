@@ -727,7 +727,8 @@ pub const IS_PROP_REINITABLE: ::core::ffi::c_int =
 pub const ZEND_WRONG_PROPERTY_INFO: *mut _zend_property_info =
     -(1 as ::core::ffi::c_int) as intptr_t as *mut _zend_property_info;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
+#[no_mangle]
+pub unsafe extern "C" fn zend_std_get_properties_ex(mut object: *mut zend_object) -> *mut HashTable {
     if zend_lazy_object_must_init(object) {
         return zend_lazy_object_get_properties(object);
     }
@@ -11261,7 +11262,8 @@ pub unsafe extern "C" fn zend_restore_error_handling(mut saved: *mut zend_error_
     executor_globals.error_handling = (*saved).handling;
     executor_globals.exception_class = (*saved).exception as *mut zend_class_entry;
 }
-pub unsafe fn zend_get_object_type_case(
+#[no_mangle]
+pub unsafe extern "C" fn zend_get_object_type_case(
     mut ce: *const zend_class_entry,
     mut upper_case: bool,
 ) -> *const ::core::ffi::c_char {

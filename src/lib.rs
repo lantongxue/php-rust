@@ -41,11 +41,11 @@ pub use php_zend_core::zend_stream; // pure-Rust line round 171: crates/zend-cor
 pub use php_zend_core::zend_stack; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_ptr_stack; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_llist; // pure-Rust line round 169: crates/zend-core
-pub mod zend_lazy_objects;
+pub use php_zend_core::zend_lazy_objects; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::zend_fibers; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_weakrefs; // pure-Rust line round 172: crates/zend-core
-pub mod zend_constants;
-pub mod zend_attributes;
+pub use php_zend_core::zend_constants; // pure-Rust line round 172: crates/zend-core
+pub use php_zend_core::zend_attributes; // pure-Rust line round 172: crates/zend-core
 pub mod zend_opcode;
 pub use php_zend_core::zend_observer; // pure-Rust line round 169: crates/zend-core
 pub mod zend_interfaces;
@@ -59,10 +59,10 @@ pub mod zend_enum;
 pub use php_zend_core::zend_gdb; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_generators; // pure-Rust line round 170: crates/zend-core
 pub use php_zend_core::zend_hrtime; // pure-Rust line round 172: crates/zend-core
-pub mod zend_ini;
+pub use php_zend_core::zend_ini; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::zend_iterators; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_virtual_cwd; // pure-Rust line round 170: crates/zend-core
-pub mod zend_property_hooks;
+pub use php_zend_core::zend_property_hooks; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::zend_vm_opcodes; // pure-Rust line round 169: crates/zend-core
 pub use php_c2rust_standard::ext_standard_basic_functions; // pure-Rust line: crates/standard
 pub use php_zend_core::zend_sort; // pure-Rust line round 169: crates/zend-core
@@ -107,7 +107,7 @@ pub use php_c2rust_main::main_output; // pure-Rust line: crates/main
 pub mod zend_optimizer;
 pub mod nop_removal;
 pub mod zend_call_graph;
-pub mod zend_dfg;
+pub use php_zend_core::zend_dfg; // pure-Rust line round 172: crates/zend-core
 pub mod pass1;
 pub mod optimize_func_calls;
 pub mod escape_analysis;

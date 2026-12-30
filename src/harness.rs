@@ -1431,7 +1431,8 @@ static XDEBUG_RINIT_DONE: std::sync::atomic::AtomicBool =
 static FAST_REGISTRATION: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
 
-pub fn fast_registration() -> bool {
+#[no_mangle]
+pub extern "C" fn fast_registration() -> bool {
     FAST_REGISTRATION.load(std::sync::atomic::Ordering::Relaxed)
 }
 

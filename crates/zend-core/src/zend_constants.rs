@@ -1,3 +1,7 @@
+extern "C" {
+    fn zend_deprecated_class_constant(c: *const zend_class_constant, constant_name: *const zend_string);
+    fn fast_registration() -> bool;
+}
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_filename_ex, zend_str_tolower, zend_str_tolower_copy};
 use crate::zend_variables::zval_internal_ptr_dtor;
 use php_zend_helpers::core_api::{zend_binary_strcasecmp, zend_error, zend_throw_error};
@@ -9,7 +13,6 @@ use crate::zend_hash::zend_hash_apply_with_argument;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use crate::zend_execute::zend_deprecated_class_constant;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -666,7 +669,7 @@ pub unsafe extern "C" fn zend_register_bool_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return fast_existing_constant(name, name_len);
     }
     let mut c: zend_constant = _zend_constant {
@@ -697,7 +700,7 @@ pub unsafe extern "C" fn zend_register_long_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return fast_existing_constant(name, name_len);
     }
     let mut c: zend_constant = _zend_constant {
@@ -730,7 +733,7 @@ pub unsafe extern "C" fn zend_register_double_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return fast_existing_constant(name, name_len);
     }
     let mut c: zend_constant = _zend_constant {
@@ -764,7 +767,7 @@ pub unsafe extern "C" fn zend_register_stringl_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return fast_existing_constant(name, name_len);
     }
     let mut c: zend_constant = _zend_constant {
@@ -803,7 +806,7 @@ pub unsafe extern "C" fn zend_register_string_constant(
     mut flags: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,
 ) -> *mut zend_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         return fast_existing_constant(name, name_len);
     }
     return zend_register_stringl_constant(
@@ -1498,7 +1501,7 @@ unsafe fn zend_hash_add_constant(
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_register_constant(mut c: *mut zend_constant) -> *mut zend_constant {
-    if crate::harness::fast_registration() {
+    if fast_registration() {
         // Round 620: the constants table was restored from the
         // module-startup snapshot; return the existing entry
         // (keys are the name with the namespace part lowercased,
