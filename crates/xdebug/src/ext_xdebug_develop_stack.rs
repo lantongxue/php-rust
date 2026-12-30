@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{calloc, exit, free, strchr, strcmp, strdup, strlen, strncmp, strstr};
 use php_c2rust_main::main_main::php_get_module_initialized;
 use php_c2rust_main::main_main::php_log_err_with_severity;
@@ -60,11 +61,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut stderr: *mut FILE;
     fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fputs(__s: *const ::core::ffi::c_char, __stream: *mut FILE) -> ::core::ffi::c_int;

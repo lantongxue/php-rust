@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_zend_helpers::sys::{strtok};
 use php_zend_helpers::sys::{free, strdup, strlen};
 use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
 use crate::ext_xdebug_lib_str::xdebug_str_addl;
@@ -17,10 +18,6 @@ extern "C" {
     fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
-    fn strtok(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;

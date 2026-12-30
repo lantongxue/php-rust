@@ -44,10 +44,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn rename(
-        __old: *const ::core::ffi::c_char,
-        __new: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
@@ -56,7 +52,6 @@ extern "C" {
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
     ) -> *mut FILE;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
     fn free(__ptr: *mut ::core::ffi::c_void);
     fn open(
@@ -65,7 +60,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
-    fn time(__timer: *mut time_t) -> time_t;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
@@ -104,22 +98,11 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn access(__name: *const ::core::ffi::c_char, __type: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
-    fn chown(
-        __file: *const ::core::ffi::c_char,
-        __owner: __uid_t,
-        __group: __gid_t,
-    ) -> ::core::ffi::c_int;
     fn lchown(
         __file: *const ::core::ffi::c_char,
         __owner: __uid_t,
         __group: __gid_t,
     ) -> ::core::ffi::c_int;
-    fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
-    fn readlink(
-        __path: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_char,
-        __len: size_t,
-    ) -> ssize_t;
     fn unlink(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn rmdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn opendir(__name: *const ::core::ffi::c_char) -> *mut DIR;
@@ -204,6 +187,7 @@ pub struct _realpath_cache_bucket {
 pub const O_CREAT: ::core::ffi::c_int = 0o100 as ::core::ffi::c_int;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_mempcpy;
+use php_zend_helpers::sys::{__errno_location, chown, getcwd, readlink, rename, time};
 
 pub const DEFAULT_SLASH: ::core::ffi::c_int = '/' as i32;
 pub const CWD_EXPAND: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

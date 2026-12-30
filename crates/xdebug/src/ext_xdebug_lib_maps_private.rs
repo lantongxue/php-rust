@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{calloc, free, malloc, strlen, strrchr};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
 use crate::ext_xdebug_lib_str::xdebug_str_copy;
@@ -17,12 +18,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *mut *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn __assert_fail(
-        __assertion: *const ::core::ffi::c_char,
-        __file: *const ::core::ffi::c_char,
-        __line: ::core::ffi::c_uint,
-        __function: *const ::core::ffi::c_char,
-    ) -> !;
 }
 pub type size_t = usize;
 pub type xdebug_llist_dtor = php_zend_layout::XdebugLlistDtor;

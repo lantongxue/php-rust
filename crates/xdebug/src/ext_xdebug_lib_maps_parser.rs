@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use php_zend_helpers::sys::{strtol};
 use php_zend_helpers::sys::{free, memset, strchr, strcmp, strdup, strlen, strncmp, strrchr};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
 use crate::ext_xdebug_lib_maps_private::xdebug_path_mapping_dtor;
@@ -62,11 +63,6 @@ extern "C" {
         __n: ::core::ffi::c_int,
         __stream: *mut FILE,
     ) -> *mut ::core::ffi::c_char;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
 }
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;

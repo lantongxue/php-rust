@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{__errno_location, kill};
 extern "C" {
     fn memcpy(
         __dest: *mut ::core::ffi::c_void,
@@ -16,7 +17,6 @@ extern "C" {
         ...
     ) -> !;
     fn getpid() -> __pid_t;
-    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaddset(__set: *mut sigset_t, __signo: ::core::ffi::c_int) -> ::core::ffi::c_int;
@@ -31,7 +31,6 @@ extern "C" {
         __act: *const sigaction,
         __oact: *mut sigaction,
     ) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

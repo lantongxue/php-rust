@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_uv;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use crate::zend::zend_printf;
 use crate::zend::zend_get_configuration_directive;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -134,7 +135,6 @@ extern "C" {
     fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

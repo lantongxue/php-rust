@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_error_zstr_at;
+use php_zend_helpers::sys::{__errno_location, madvise, mmap, munmap, sysconf};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -100,7 +101,6 @@ extern "C" {
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn zend_is_compiling() -> bool;
     fn _exit(__status: ::core::ffi::c_int) -> !;
-    fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -117,7 +117,6 @@ extern "C" {
     ) -> *mut zval;
     fn zend_hash_del_bucket(ht: *mut HashTable, p: *mut Bucket);
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,
@@ -128,20 +127,6 @@ extern "C" {
     fn zend_is_executing() -> bool;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn zend_throw_unwind_exit();
-    fn mmap(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-        __flags: ::core::ffi::c_int,
-        __fd: ::core::ffi::c_int,
-        __offset: __off_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
-    fn madvise(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __advice: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn mremap(
         __addr: *mut ::core::ffi::c_void,
         __old_len: size_t,

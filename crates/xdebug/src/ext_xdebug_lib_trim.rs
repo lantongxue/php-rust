@@ -1,7 +1,6 @@
 use php_zend_helpers::sys::{malloc, memcpy, strdup, strlen};
-extern "C" {
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-}
+use php_zend_helpers::sys::{__ctype_b_loc};
+
 pub type size_t = usize;
 pub type C2RustUnnamed = ::core::ffi::c_uint;
 pub const _ISalnum: C2RustUnnamed = 8;

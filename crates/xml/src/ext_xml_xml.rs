@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_html::php_next_utf8_char;
+use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{memcpy, memset, strcasecmp, strlen};
 use crate::ext_xml_compat::php_XML_ErrorString;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -59,11 +60,6 @@ extern "C" {
     fn php_XML_GetCurrentColumnNumber(_: XML_Parser) -> ::core::ffi::c_int;
     fn php_XML_GetCurrentByteIndex(_: XML_Parser) -> ::core::ffi::c_long;
     fn XML_GetUserData(_: XML_Parser) -> *mut ::core::ffi::c_void;
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;

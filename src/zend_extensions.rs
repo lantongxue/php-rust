@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_llist::zend_llist_apply_with_del;
+use php_zend_helpers::sys::{dlclose, dlerror, dlopen, dlsym};
 use crate::zend_llist::zend_llist_apply_with_arguments;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 
@@ -62,16 +63,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn dlopen(
-        __file: *const ::core::ffi::c_char,
-        __mode: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn dlclose(__handle: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
-    fn dlsym(
-        __handle: *mut ::core::ffi::c_void,
-        __name: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_void;
-    fn dlerror() -> *mut ::core::ffi::c_char;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_2048() -> *mut ::core::ffi::c_void;
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;

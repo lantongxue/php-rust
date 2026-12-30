@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_ast::zend_ast_process;
+use php_zend_helpers::sys::{__errno_location, strtoul};
 use crate::zend_ast::zend_ast_create_zval_with_lineno;
 use crate::zend_compile::zend_oparray_context_begin;
 use crate::zend_compile::zend_oparray_context_end;
@@ -80,12 +81,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn strtoul(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulong;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

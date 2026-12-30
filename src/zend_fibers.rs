@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_exceptions::zend_create_graceful_exit;
+use php_zend_helpers::sys::{__errno_location, madvise, mmap, mprotect, munmap};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -114,7 +115,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
@@ -146,25 +146,6 @@ extern "C" {
         severity: ::core::ffi::c_int,
     ) -> zend_result;
     fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
-    fn mmap(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-        __flags: ::core::ffi::c_int,
-        __fd: ::core::ffi::c_int,
-        __offset: __off_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
-    fn mprotect(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn madvise(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __advice: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

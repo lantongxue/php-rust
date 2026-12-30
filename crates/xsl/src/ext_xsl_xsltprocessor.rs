@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_node_list;
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_delayed_lib_registration;
@@ -185,15 +186,9 @@ extern "C" {
         recursive: ::core::ffi::c_int,
     ) -> xmlNodePtr;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
-    fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlKeepBlanksDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlPedanticParserDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlLineNumbersDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn xsltParseStylesheetDoc(doc: xmlDocPtr) -> xsltStylesheetPtr;
     static mut xmlMalloc: xmlMallocFunc;
     static mut xmlFree: xmlFreeFunc;
-    fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
-    fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
     fn xsltNewSecurityPrefs() -> xsltSecurityPrefsPtr;
     fn xsltFreeSecurityPrefs(sec: xsltSecurityPrefsPtr);
     fn xsltSetSecurityPrefs(

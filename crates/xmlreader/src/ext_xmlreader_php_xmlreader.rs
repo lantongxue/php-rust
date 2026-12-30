@@ -2,6 +2,7 @@
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, getcwd, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -126,10 +127,6 @@ extern "C" {
         ...
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn getcwd(
-        __buf: *mut ::core::ffi::c_char,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
@@ -196,10 +193,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
-    fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlKeepBlanksDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlPedanticParserDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlLineNumbersDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn xmlNewTextReader(
@@ -299,8 +292,6 @@ extern "C" {
         options: ::core::ffi::c_int,
     ) -> xmlTextReaderPtr;
     static mut xmlFree: xmlFreeFunc;
-    fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
-    fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
     fn xmlCreateURI() -> xmlURIPtr;
     fn xmlParseURIReference(
         uri: xmlURIPtr,

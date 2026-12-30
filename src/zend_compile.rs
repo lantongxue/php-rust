@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_error_noreturn_unchecked;
+use php_zend_helpers::sys::{getcwd};
 use crate::zend_API::zend_check_magic_method_implementation;
 use crate::zend_API::zend_add_magic_method;
 use crate::zend_API::zend_get_object_type_case;
@@ -278,7 +279,6 @@ extern "C" {
     fn zend_stack_base(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
     fn zend_stack_count(stack: *const zend_stack) -> ::core::ffi::c_int;
     fn zend_multibyte_fetch_encoding(name: *const ::core::ffi::c_char) -> *const zend_encoding;
-    fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     static zend_empty_array: HashTable;

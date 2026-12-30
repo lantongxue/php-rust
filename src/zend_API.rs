@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_alloc_shim_generated::zend_flf_capacity;
+use php_zend_helpers::sys::{dlclose};
 use crate::zend_alloc_shim_generated::zend_flf_count;
 use crate::zend_compile::zend_assert_valid_class_name;
 use crate::zend_compile::zend_file_context_begin;
@@ -74,7 +75,6 @@ extern "C" {
         __s1: *const ::core::ffi::c_char,
         __s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn dlclose(__handle: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn zend_class_init_statics(ce: *mut zend_class_entry);
     fn zend_std_get_static_method(
         ce: *mut zend_class_entry,

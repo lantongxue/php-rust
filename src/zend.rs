@@ -1,4 +1,5 @@
 use crate::zend_constants::free_zend_constant;
+use php_zend_helpers::sys::{sysconf};
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs);
 // round 8 lifts the zend_spprintf / zend_strpprintf lossy stubs
 // to real variadic forwarding through it.
@@ -323,7 +324,6 @@ extern "C" {
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_is_executing() -> bool;
-    fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
     fn zend_destroy_rsrc_list(ht: *mut HashTable);
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_type_error: *mut zend_class_entry;

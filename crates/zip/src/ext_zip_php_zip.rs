@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_basename;
+use php_zend_helpers::sys::{strcpy};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strcmp, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_streams::php_register_url_stream_wrapper;
@@ -60,10 +61,6 @@ extern "C" {
         mode: *const ::core::ffi::c_char,
         flags: zip_flags_t,
     ) -> *mut php_stream;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,

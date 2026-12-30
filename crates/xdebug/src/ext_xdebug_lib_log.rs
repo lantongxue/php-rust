@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
+use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, getenv, strcmp, strerror, strlen, strncmp, strstr};
 use php_c2rust_main::main_main::php_log_err_with_severity;
 use php_c2rust_main::main_php_ini::php_ini_opened_path;
@@ -27,7 +28,6 @@ extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fprintf(

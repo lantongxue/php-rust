@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::php_stream_context_get_option;
+use php_zend_helpers::sys::{__errno_location, dup};
 use php_zend_helpers::sys::{close, strchr, strerror, strncasecmp};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -55,8 +56,6 @@ extern "C" {
     fn _emalloc_56() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

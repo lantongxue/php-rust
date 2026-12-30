@@ -1,13 +1,7 @@
 use php_c2rust_main::main_snprintf::ap_php_vsnprintf;
+use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, realloc, strlen};
-extern "C" {
-    fn __assert_fail(
-        __assertion: *const ::core::ffi::c_char,
-        __file: *const ::core::ffi::c_char,
-        __line: ::core::ffi::c_uint,
-        __function: *const ::core::ffi::c_char,
-    ) -> !;
-}
+
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type va_list = __builtin_va_list;

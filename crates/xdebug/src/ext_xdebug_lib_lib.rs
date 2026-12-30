@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use php_zend_helpers::sys::{getcwd};
 use php_zend_helpers::sys::{abort, free, getenv, malloc, memset, strchr, strcmp, strdup, strlen, strncmp};
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
 use crate::ext_xdebug_lib_arg::xdebug_explode;
@@ -61,10 +62,6 @@ extern "C" {
         modify_type: ::core::ffi::c_int,
         stage: ::core::ffi::c_int,
     ) -> zend_result;
-    fn getcwd(
-        __buf: *mut ::core::ffi::c_char,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
     fn zend_set_user_opcode_handler(
         opcode: uint8_t,

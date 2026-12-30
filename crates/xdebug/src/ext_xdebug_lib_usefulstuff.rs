@@ -1,4 +1,5 @@
 use php_c2rust_random::ext_random_random::php_combined_lcg;
+use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, __errno_location, flock, getcwd, strpbrk};
 use php_zend_helpers::sys::{free, malloc, strdup, strlen, strrchr, strstr};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
@@ -22,19 +23,6 @@ extern "C" {
     fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn getcwd(
-        __buf: *mut ::core::ffi::c_char,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn flock(
-        __fd: ::core::ffi::c_int,
-        __operation: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -58,8 +46,6 @@ extern "C" {
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
     fn lstat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn __ctype_tolower_loc() -> *mut *const __int32_t;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,

@@ -1,4 +1,5 @@
 use crate::zend_object_handlers::zend_std_build_object_properties_array;
+use php_zend_helpers::sys::{__ctype_tolower_loc, pow, setlocale, strcoll};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi8, _mm_and_si128, _mm_cmpgt_epi8, _mm_cmplt_epi8,
@@ -58,7 +59,6 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 pub type __m128i_u = __m128i;
 
 extern "C" {
-    fn __ctype_tolower_loc() -> *mut *const __int32_t;
     fn __ctype_get_mb_cur_max() -> size_t;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
@@ -70,15 +70,7 @@ extern "C" {
         __src: *const ::core::ffi::c_void,
         __n: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn strcoll(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn pow(
-        __x: ::core::ffi::c_double,
-        __y: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
     static std_object_handlers: zend_object_handlers;
     static mut zend_ce_closure: *mut zend_class_entry;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
@@ -204,10 +196,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_object;
-    fn setlocale(
-        __category: ::core::ffi::c_int,
-        __locale: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;
 }
 pub type __uint8_t = u8;
