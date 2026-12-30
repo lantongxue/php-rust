@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{__zend_realloc, _safe_femalloc, zend_alter_ini_entry, zend_get_constant_str};
 use php_zend_helpers::core_api2::{OnUpdateString, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_quot_print::php_quot_print_decode;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_assoc_stringl_ex, add_next_index_stringl, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_array_destroy, zend_hash_str_find, zend_hash_str_update, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zval_try_get_string_func};
@@ -34,27 +35,8 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_alter_ini_entry(
-        name: *mut zend_string,
-        new_value: *mut zend_string,
-        modify_type: ::core::ffi::c_int,
-        stage: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn __zend_realloc(
-        p: *mut ::core::ffi::c_void,
-        len: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_constant_str(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> *mut zval;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,

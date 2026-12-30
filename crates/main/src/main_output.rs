@@ -41,46 +41,15 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut stdout: *mut FILE;
     static mut stderr: *mut FILE;
-    fn zend_get_compiled_filename() -> *mut zend_string;
-    fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn zend_is_compiling() -> bool;
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_stack_init(stack: *mut zend_stack, size: ::core::ffi::c_int);
-    fn zend_stack_push(
-        stack: *mut zend_stack,
-        element: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_del_top(stack: *mut zend_stack);
-    fn zend_stack_destroy(stack: *mut zend_stack);
-    fn zend_stack_base(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_count(stack: *const zend_stack) -> ::core::ffi::c_int;
     fn zend_stack_apply_with_argument(
         stack: *mut zend_stack,
         type_0: zend_stack_apply_direction,
         apply_function: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
         arg: *mut ::core::ffi::c_void,
     );
-    fn zend_is_executing() -> bool;
-    fn php_header() -> bool;
-    fn php_url_scanner_add_var(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        value: *const ::core::ffi::c_char,
-        value_len: size_t,
-        encode: bool,
-    ) -> zend_result;
-    fn php_url_scanner_reset_vars() -> zend_result;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_flush() -> ::core::ffi::c_int;
@@ -404,6 +373,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{php_header, php_url_scanner_add_var, php_url_scanner_reset_vars, zend_fcall_info_init, zend_get_compiled_filename, zend_get_compiled_lineno, zend_is_compiling, zend_is_executing, zend_stack_base, zend_stack_count, zend_stack_del_top, zend_stack_destroy, zend_stack_init, zend_stack_push, zend_stack_top};
 use php_zend_helpers::core_api2::{zend_call_function, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_convert_to_string, _safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_str, php_error_docref, zend_error_noreturn, zend_hash_destroy, zend_parse_parameters, zend_wrong_parameters_none_error, zval_ptr_dtor};

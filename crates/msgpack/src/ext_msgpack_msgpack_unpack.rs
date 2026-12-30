@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{object_init, zend_enum_get_case, zend_mangle_property_name, zend_separate_class_constants_table};
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_lookup_class, zend_unmangle_property_name_ex};
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_error, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_real_init_mixed, zend_hash_update_ind, zval_ptr_dtor};
@@ -12,25 +13,10 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_mangle_property_name(
-        src1: *const ::core::ffi::c_char,
-        src1_length: size_t,
-        src2: *const ::core::ffi::c_char,
-        src2_length: size_t,
-        internal: bool,
-    ) -> *mut zend_string;
-    fn zend_separate_class_constants_table(
-        class_type: *mut zend_class_entry,
-    ) -> *mut HashTable;
-    fn object_init(arg: *mut zval);
     static mut zend_empty_string: *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
-    fn zend_enum_get_case(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

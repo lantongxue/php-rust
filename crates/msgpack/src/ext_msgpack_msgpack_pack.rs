@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_mangle_property_name};
 use php_zend_helpers::core_api2::{_call_user_function_impl};
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_array_count, zend_array_destroy, zend_error, zend_hash_destroy, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_find, zend_throw_exception_ex, zend_type_error, zval_ptr_dtor};
@@ -11,13 +12,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_mangle_property_name(
-        src1: *const ::core::ffi::c_char,
-        src1_length: size_t,
-        src2: *const ::core::ffi::c_char,
-        src2_length: size_t,
-        internal: bool,
-    ) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;

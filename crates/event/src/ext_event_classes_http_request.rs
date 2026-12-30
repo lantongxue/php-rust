@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use php_zend_helpers::core_api2::{zend_call_function, zend_is_callable};
 use crate::ext_event_php_event::php_event_bevent_ce;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -12,14 +13,6 @@ pub type evbuffer = php_zend_layout::Evbuffer;
 pub type evhttp_connection = php_zend_layout::EvhttpConnection;
 pub type evhttp_request = php_zend_layout::EvhttpRequest;
 extern "C" {
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn evhttp_send_error(
         req: *mut evhttp_request,
         error: ::core::ffi::c_int,

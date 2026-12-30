@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_get_constant};
 use php_zend_helpers::core_api2::{OnUpdateBool, zend_ini_boolean_displayer_cb, zend_unregister_ini_entries_ex};
 use php_c2rust_session::ext_session_session::php_add_session_var;
 use php_zend_helpers::core_api::{php_info_print_table_row, zend_error, zend_parse_parameters, zend_register_long_constant, zval_ptr_dtor};
@@ -41,7 +42,6 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_get_constant(name: *mut zend_string) -> *mut zval;
     static mut core_globals: _php_core_globals;
 }
 pub type __uint128_t = u128;

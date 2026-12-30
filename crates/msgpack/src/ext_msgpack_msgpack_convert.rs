@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_mangle_property_name};
 use php_zend_helpers::core_api2::{zend_call_function, zend_get_executed_scope, zend_lookup_class, zend_std_write_property, zend_unmangle_property_name_ex, zend_update_property, zend_update_property_ex};
 use crate::ext_msgpack_msgpack::msgpack_globals;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, object_init_ex, zend_error, zend_hash_add, zend_hash_destroy, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_get_current_key_ex, zend_hash_index_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zval_ptr_dtor};
@@ -5,15 +6,7 @@ use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efre
 use php_zend_helpers::sys::{memset};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
-extern "C" {
-    fn zend_mangle_property_name(
-        src1: *const ::core::ffi::c_char,
-        src1_length: size_t,
-        src2: *const ::core::ffi::c_char,
-        src2_length: size_t,
-        internal: bool,
-    ) -> *mut zend_string;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

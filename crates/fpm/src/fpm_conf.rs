@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_parse_ini_string};
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_cleanup::fpm_cleanup_add;
 use php_zend_helpers::core_api::{ap_php_snprintf, zend_binary_strcasecmp, zend_spprintf};
@@ -40,13 +41,6 @@ extern "C" {
     fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
-    fn zend_parse_ini_string(
-        str: *const ::core::ffi::c_char,
-        unbuffered_errors: bool,
-        scanner_mode: ::core::ffi::c_int,
-        ini_parser_cb: zend_ini_parser_cb_t,
-        arg: *mut ::core::ffi::c_void,
-    ) -> zend_result;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,

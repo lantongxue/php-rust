@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_memory_peak_usage};
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_php_trace::fpm_php_trace;
 use php_zend_helpers::sys::{strlcpy, time};
@@ -37,7 +38,6 @@ extern "C" {
     fn fpm_php_auth_user() -> *mut ::core::ffi::c_char;
     fn fpm_pctl_kill(pid: pid_t, how: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     fn times(__buffer: *mut tms) -> clock_t;
 }
 pub type size_t = usize;

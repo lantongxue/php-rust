@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use php_zend_helpers::core_api2::{zend_is_callable};
 use crate::ext_event_php_event::php_event_base_ce;
 use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_parse_parameters, zend_throw_exception_ex, zval_ptr_dtor};
@@ -20,14 +21,6 @@ pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
 extern "C" {
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     fn bufferevent_openssl_socket_new(
         base: *mut event_base,
         fd: ::core::ffi::c_int,

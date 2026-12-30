@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{php_escape_html_entities_ex};
 use php_c2rust_standard::ext_standard_string::php_addslashes;
 use php_zend_helpers::core_api::{zval_ptr_dtor};
 use php_zend_helpers::sys::{memset, strlen};
@@ -10,15 +11,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn php_escape_html_entities_ex(
-        old: *const ::core::ffi::c_uchar,
-        oldlen: size_t,
-        all: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        hint_charset: *const ::core::ffi::c_char,
-        double_encode: bool,
-        quiet: bool,
-    ) -> *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

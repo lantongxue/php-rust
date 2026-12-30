@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_jit_check_support};
 use php_zend_helpers::sys::{calloc, strstr};
 use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen};
@@ -5,7 +6,6 @@ use php_zend_helpers::sys::{mmap, munmap};
 extern "C" {
     fn execute_ex(execute_data: *mut zend_execute_data);
     static mut jit_globals: zend_jit_globals;
-    fn zend_jit_check_support() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

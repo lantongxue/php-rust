@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_alter_ini_entry, zend_declare_typed_property, zend_new_pair, zend_parse_arg_long_slow, zend_readonly_property_modification_error_ex};
 use php_zend_helpers::core_api2::{zend_ini_parse_quantity_warn, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_cast_object_tostring, zend_std_read_property, zend_std_unset_property, zend_std_write_property, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_math::rounding_mode_ce;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_properties_init, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_hash_find, zend_hash_str_update, zend_hash_update, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -39,33 +40,9 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_alter_ini_entry(
-        name: *mut zend_string,
-        new_value: *mut zend_string,
-        modify_type: ::core::ffi::c_int,
-        stage: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn zend_readonly_property_modification_error_ex(
-        class_name: *const ::core::ffi::c_char,
-        prop_name: *const ::core::ffi::c_char,
-    );
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
 }

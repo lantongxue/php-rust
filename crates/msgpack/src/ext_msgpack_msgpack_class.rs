@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_nan_coerced_to_type_warning};
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_declare_class_constant_long, zend_register_internal_class, zend_std_cast_object_tostring};
 use crate::ext_msgpack_msgpack::php_msgpack_serialize;
 use php_zend_helpers::core_api::{object_init_ex, object_properties_init, zend_error, zend_object_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zval_ptr_dtor};
@@ -35,7 +36,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

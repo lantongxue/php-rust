@@ -1,7 +1,7 @@
+use php_zend_helpers::core_api3::{zend_signal_handler_unblock};
 use php_zend_helpers::core_api::{php_error_docref};
 extern "C" {
     static mut zend_signal_globals: zend_signal_globals_t;
-    fn zend_signal_handler_unblock();
     fn pthread_rwlock_init(
         __rwlock: *mut pthread_rwlock_t,
         __attr: *const pthread_rwlockattr_t,

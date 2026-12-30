@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_collect_module_handlers, zend_disable_functions, zend_interned_strings_switch_storage, zend_is_auto_global};
 use php_zend_helpers::core_api2::{zlog_ex};
 use php_c2rust_main::main_main::php_module_shutdown;
 use php_zend_helpers::core_api::{zend_hash_find};
@@ -31,10 +32,6 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
-    fn zend_is_auto_global(name: *mut zend_string) -> bool;
-    fn zend_collect_module_handlers();
-    fn zend_disable_functions(function_list: *const ::core::ffi::c_char);
-    fn zend_interned_strings_switch_storage(request: bool);
     static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
 }

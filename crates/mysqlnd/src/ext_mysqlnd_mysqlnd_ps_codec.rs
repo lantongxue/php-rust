@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_gcvt, zend_u64_to_str};
 use php_zend_helpers::core_api2::{convert_to_double, convert_to_long, zend_strtod};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 use php_zend_helpers::core_api::{_convert_to_string, ap_php_snprintf, php_error_docref, zend_strpprintf, zval_ptr_dtor};
@@ -6,14 +7,6 @@ use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_field_length;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_store_length;
 extern "C" {
-    fn zend_gcvt(
-        value: ::core::ffi::c_double,
-        ndigit: ::core::ffi::c_int,
-        dec_point: ::core::ffi::c_char,
-        exponent: ::core::ffi::c_char,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_u64_to_str(num: uint64_t) -> *mut zend_string;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type __int8_t = i8;

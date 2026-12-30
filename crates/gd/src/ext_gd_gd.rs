@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_new_pair, zend_parse_arg_long_slow};
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_eof, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, add_index_double, add_index_long, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex, zend_get_gc_buffer_create, zend_ini_boolean_displayer_cb, zend_ini_long, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_strndup, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_image::php_sig_gif;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_hash_real_init_packed, zend_hash_str_find, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_std_get_properties, zend_throw_error, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -32,14 +33,8 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     fn gdSetErrorMethod(_: gdErrorMethod);
     fn gdImageCreate(sx: ::core::ffi::c_int, sy: ::core::ffi::c_int) -> gdImagePtr;

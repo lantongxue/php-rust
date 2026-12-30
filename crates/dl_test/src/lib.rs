@@ -9,6 +9,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_declare_typed_property, zend_register_functions};
 use php_zend_helpers::core_api2::{OnUpdateLong, OnUpdateString, zend_register_ini_entries, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{php_info_print_table_row, zend_register_long_constant, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
@@ -25,20 +26,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut stderr: *mut FILE;
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_functions(
-        scope: *mut zend_class_entry,
-        functions: *const zend_function_entry,
-        function_table: *mut HashTable,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;

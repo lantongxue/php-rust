@@ -10,6 +10,7 @@
 // (udatpg_*/ubrk_*/utext_*/u_*); ext/intl C/C++ never
 // compiled/linked as-is.
 
+use php_zend_helpers::core_api3::{_femalloc, _safe_femalloc};
 use crate::ext_intl_stage2_common::*;
 use php_zend_helpers::alloc::{_safe_emalloc};
 use crate::ext_intl_stage3_common::*;
@@ -287,10 +288,7 @@ extern "C" {
 }
 
 
-extern "C" {
-    fn _femalloc(size: usize) -> *mut ::core::ffi::c_void;
-    fn _safe_femalloc(nmemb: usize, size: usize, offset: usize) -> *mut ::core::ffi::c_void;
-}
+
 /// safe_femalloc(nmemb, size, offset, fallible) inline
 pub unsafe fn safe_femalloc(
     nmemb: usize,

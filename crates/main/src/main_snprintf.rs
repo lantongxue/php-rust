@@ -1,6 +1,7 @@
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs)
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
+use php_zend_helpers::core_api3::{zend_dtoa, zend_freedtoa, zend_gcvt};
 use crate::zend_API::VaListImpl;
 use php_zend_helpers::core_api::{zend_error, zend_error_noreturn};
 use php_zend_helpers::sys::{__ctype_b_loc, strlcpy};
@@ -21,22 +22,6 @@ extern "C" {
         __f: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    fn zend_freedtoa(s: *mut ::core::ffi::c_char);
-    fn zend_dtoa(
-        _d: ::core::ffi::c_double,
-        mode: ::core::ffi::c_int,
-        ndigits: ::core::ffi::c_int,
-        decpt: *mut ::core::ffi::c_int,
-        sign: *mut bool,
-        rve: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_gcvt(
-        value: ::core::ffi::c_double,
-        ndigit: ::core::ffi::c_int,
-        dec_point: ::core::ffi::c_char,
-        exponent: ::core::ffi::c_char,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn localeconv() -> *mut lconv;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

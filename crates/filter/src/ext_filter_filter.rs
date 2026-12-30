@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{_femalloc, zend_call_stack_size_error, zend_is_auto_global, zend_parse_arg_long_slow};
 use php_zend_helpers::core_api2::{zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, add_assoc_null_ex, add_next_index_string, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_error, zend_hash_find, zend_hash_str_find, zend_hash_update, zend_parse_parameters, zend_register_long_constant, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -34,18 +35,10 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_is_auto_global(name: *mut zend_string) -> bool;
-    fn zend_parse_arg_long_slow(
-        arg: *const zval,
-        dest: *mut zend_long,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_call_stack_size_error();
     static mut core_globals: _php_core_globals;
     fn sapi_register_input_filter(
         input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,

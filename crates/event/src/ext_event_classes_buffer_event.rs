@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use php_zend_helpers::core_api2::{zend_is_callable};
 use crate::ext_event_php_event::php_event_base_ce;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, zend_parse_parameters, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -24,14 +25,6 @@ pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn zend_fcall_info_init(
-        callable: *mut zval,
-        check_flags: uint32_t,
-        fci: *mut zend_fcall_info,
-        fcc: *mut zend_fcall_info_cache,
-        callable_name: *mut *mut zend_string,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
     fn evutil_parse_sockaddr_port(
         str: *const ::core::ffi::c_char,

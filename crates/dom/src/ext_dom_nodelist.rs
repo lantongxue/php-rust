@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_illegal_container_offset};
 use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval};
 use crate::ext_dom_entityreference::dom_entity_reference_fetch_and_sync_declaration;
 use php_zend_helpers::core_api::{zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
@@ -7,13 +8,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
-extern "C" {
-    fn zend_illegal_container_offset(
-        container: *const zend_string,
-        offset: *const zval,
-        type_0: ::core::ffi::c_int,
-    );
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

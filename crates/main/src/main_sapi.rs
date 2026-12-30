@@ -11,6 +11,7 @@
 //! these now carry the real C behaviour. The php/php-cgi bins
 //! do not call them (harness path unchanged).
 
+use php_zend_helpers::core_api3::{php_register_extensions};
 use php_c2rust_calendar::ext_calendar_calendar::calendar_module_entry;
 use php_zend_helpers::core_api::{_zend_hash_init, add_assoc_stringl_ex, zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree};
@@ -30,7 +31,6 @@ use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 extern "C" {
     static mut uri_module_entry: ::core::ffi::c_void;
-    fn php_register_extensions(modules: *mut *mut c_void, count: c_int) -> c_int;
     fn zend_llist_destroy(l: *mut c_void);
     fn sapi_read_post_block(buffer: *mut c_char, buflen: usize) -> usize;
     // phpext_<name>_ptr statics (see php_register_internal_extensions).

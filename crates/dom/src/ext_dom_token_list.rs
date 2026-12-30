@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_illegal_container_offset, zend_use_resource_as_offset};
 use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval, zend_iterator_init, zend_str_tolower, zend_str_tolower_copy};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_node_ptr_ref;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_argument_type_error, zend_argument_value_error, zend_hash_add, zend_hash_del, zend_hash_del_bucket, zend_hash_destroy, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_get_current_key_ex, zend_hash_get_current_pos_ex, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_set_bucket_key, zend_hash_str_find, zend_is_true, zend_object_std_dtor, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -14,12 +15,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn zend_illegal_container_offset(
-        container: *const zend_string,
-        offset: *const zval,
-        type_0: ::core::ffi::c_int,
-    );
-    fn zend_use_resource_as_offset(dim: *const zval);
     fn xmlHasNsProp(
         node: *const xmlNode,
         name: *const xmlChar,

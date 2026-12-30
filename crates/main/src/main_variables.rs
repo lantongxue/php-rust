@@ -27,20 +27,11 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn zend_register_auto_global(
-        name: *mut zend_string,
-        jit: bool,
-        auto_global_callback: zend_auto_global_callback,
-    ) -> zend_result;
-    fn zend_activate_auto_globals();
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_new_array_singleton() -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
-    fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn php_raw_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
@@ -465,6 +456,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{php_raw_url_decode, php_url_decode, zend_activate_auto_globals, zend_new_array_singleton, zend_register_auto_global};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_array_destroy, zend_array_dup, zend_error, zend_hash_find, zend_hash_index_del, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_real_init_mixed, zend_hash_str_del, zend_hash_str_find, zend_hash_str_update, zend_hash_str_update_ind, zend_hash_update, zend_hash_update_ind, zend_throw_error};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};

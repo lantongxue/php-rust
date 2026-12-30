@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{_safe_ferealloc, _safe_realloc, zend_list_delete};
 use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_free, _php_stream_open_wrapper_ex, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2, zend_fetch_resource2_ex};
 use php_c2rust_standard::ext_standard_file::zif_fclose;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, _zend_new_array_0, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name};
@@ -28,20 +29,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut executor_globals: zend_executor_globals;
-    fn zend_list_delete(res: *mut zend_resource) -> zend_result;
     fn BZ2_bzDecompressInit(
         strm: *mut bz_stream,
         verbosity: ::core::ffi::c_int,
