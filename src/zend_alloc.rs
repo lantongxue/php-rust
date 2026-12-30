@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_error_zstr_at;
+use php_zend_helpers::sys::{fprintf};
 use crate::zend_exceptions::zend_throw_unwind_exit;
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_clean;
@@ -58,11 +59,6 @@ extern "C" {
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn vsnprintf(
         __s: *mut ::core::ffi::c_char,
         __maxlen: size_t,

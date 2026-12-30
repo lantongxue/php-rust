@@ -19,11 +19,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
@@ -148,6 +143,7 @@ pub struct _realpath_cache_bucket {
 pub const O_CREAT: ::core::ffi::c_int = 0o100 as ::core::ffi::c_int;
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_mempcpy;
+use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{access, chmod, fopen, free, lstat, malloc, memcmp, memcpy, memmove, memset, popen, stat, strdup, strlen, unlink};
 use crate::zend_alloc::_efree;
 use php_zend_helpers::sys::{__errno_location, chown, getcwd, readlink, rename, time};

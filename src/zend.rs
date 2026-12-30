@@ -1,4 +1,5 @@
 use crate::zend_constants::free_zend_constant;
+use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__sigsetjmp, abort, exit, fopen, free, malloc, memcpy, memset, realloc, siglongjmp, strdup, strlen};
 use php_zend_helpers::sys::{sysconf};
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs);
@@ -186,12 +187,6 @@ extern "C" {
         len: size_t,
         persistent: bool,
     ) -> *mut zend_string;
-    fn snprintf(
-        __s: *mut ::core::ffi::c_char,
-        __maxlen: size_t,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _emalloc_16() -> *mut ::core::ffi::c_void;
     fn _emalloc_56() -> *mut ::core::ffi::c_void;
     fn _emalloc_3072() -> *mut ::core::ffi::c_void;

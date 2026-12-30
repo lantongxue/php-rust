@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_API::zend_get_callable_name_ex;
+use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__sigsetjmp, free, memset, strlen, write};
 use crate::zend_ast::zend_ast_evaluate_ex;
 use crate::zend_compile::zend_create_member_string;
@@ -78,12 +79,6 @@ extern "C" {
         arg_num_ptr: *mut uint32_t,
         cache_slot: *mut *mut ::core::ffi::c_void,
     ) -> *mut zval;
-    fn snprintf(
-        __s: *mut ::core::ffi::c_char,
-        __maxlen: size_t,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _exit(__status: ::core::ffi::c_int) -> !;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_vspprintf(

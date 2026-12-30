@@ -54,11 +54,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
 extern "C" {
-    fn sscanf(
-        __s: *const ::core::ffi::c_char,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn gettid() -> __pid_t;
     static mut executor_globals: zend_executor_globals;
     fn getrlimit(__resource: __rlimit_resource_t, __rlimits: *mut rlimit) -> ::core::ffi::c_int;
@@ -334,6 +329,7 @@ fn zend_call_stack_default_size() -> size_t {
 // `zend_call_stack_init` (the stack-base fallback when
 // `zend_call_stack_get` fails to detect the stack).
 use php_zend_helpers::zend_call_stack_position;
+use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen, getpid};
 
 

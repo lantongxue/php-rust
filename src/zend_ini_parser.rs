@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_get_configuration_directive;
+use php_zend_helpers::sys::{fprintf, sprintf};
 use php_zend_helpers::sys::{free, getenv, malloc, memchr, memcpy, strlen};
 use crate::zend_alloc::_efree;
 use crate::zend_operators::_convert_to_string;
@@ -48,16 +49,6 @@ extern "C" {
         __src: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     static mut stderr: *mut FILE;
-    fn fprintf(
-        __stream: *mut FILE,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn sprintf(
-        __s: *mut ::core::ffi::c_char,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;

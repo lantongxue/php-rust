@@ -8,20 +8,9 @@
 )]
 #![feature(asm, raw_ref_op)]
 use ::core::arch::asm;
+use php_zend_helpers::sys::{open, snprintf};
 use php_zend_helpers::sys::{close, free, malloc, memcpy, read, readlink, strstr};
-extern "C" {
-    fn snprintf(
-        __s: *mut ::core::ffi::c_char,
-        __maxlen: size_t,
-        __format: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn open(
-        __file: *const ::core::ffi::c_char,
-        __oflag: ::core::ffi::c_int,
-        ...
-    ) -> ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint32_t = u32;
 pub type __uint64_t = u64;
