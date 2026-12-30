@@ -1,5 +1,5 @@
 use php_c2rust_main::main_network::php_network_gethostbyname;
-use php_zend_helpers::sys::{inet_pton};
+use php_zend_helpers::sys::{freeaddrinfo, getaddrinfo, inet_pton};
 use php_zend_helpers::sys::{memcpy, memset, strchr, strlen};
 use crate::ext_sockets_multicast::php_string_to_if_index;
 use crate::ext_sockets_sockets::sockets_globals;
@@ -15,13 +15,6 @@ extern "C" {
         ...
     );
     fn __h_errno_location() -> *mut ::core::ffi::c_int;
-    fn getaddrinfo(
-        __name: *const ::core::ffi::c_char,
-        __service: *const ::core::ffi::c_char,
-        __req: *const addrinfo,
-        __pai: *mut *mut addrinfo,
-    ) -> ::core::ffi::c_int;
-    fn freeaddrinfo(__ai: *mut addrinfo);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

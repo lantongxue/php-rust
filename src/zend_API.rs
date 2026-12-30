@@ -52,7 +52,7 @@ use crate::zend_operators::_convert_to_string;
 use crate::zend_variables::rc_dtor_func;
 use crate::zend_variables::zval_add_ref;
 use crate::zend_variables::zval_ptr_dtor;
-use php_zend_helpers::sys::{dlclose};
+use php_zend_helpers::sys::{__sigsetjmp, dlclose, exit, free, getenv, malloc, memcmp, memcpy, memset, realloc, strcasecmp, strchr, strcmp, strlen};
 use crate::zend_alloc_shim_generated::zend_flf_count;
 use crate::zend_compile::zend_assert_valid_class_name;
 use crate::zend_compile::zend_file_context_begin;
@@ -94,37 +94,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn exit(__status: ::core::ffi::c_int) -> !;
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strcasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_std_get_static_method(
         ce: *mut zend_class_entry,
         function_name_strval: *mut zend_string,
@@ -282,8 +251,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;

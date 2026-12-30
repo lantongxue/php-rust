@@ -17,10 +17,6 @@ extern "C" {
         ...
     ) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
@@ -256,6 +252,7 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zval_gc_flags;
+use php_zend_helpers::sys::{__sigsetjmp};
 
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
     << 6 as ::core::ffi::c_int;

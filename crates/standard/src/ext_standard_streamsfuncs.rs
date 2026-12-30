@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_string::php_addslashes;
-use php_zend_helpers::sys::{__errno_location, socketpair};
+use php_zend_helpers::sys::{__errno_location, select, socketpair};
 use php_zend_helpers::sys::{close, isatty, strchr, strerror, strlen};
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
 use php_c2rust_main::main_network::php_socket_strerror;
@@ -90,13 +90,6 @@ extern "C" {
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn select(
-        __nfds: ::core::ffi::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
-    ) -> ::core::ffi::c_int;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

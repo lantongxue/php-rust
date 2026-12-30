@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_compile::zend_create_member_string;
+use php_zend_helpers::sys::{memset};
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_clean;
 use crate::zend_hash::zend_hash_destroy;
@@ -19,11 +20,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,

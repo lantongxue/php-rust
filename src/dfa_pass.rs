@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::dce::dce_optimize_op_array;
+use php_zend_helpers::sys::{memmove, memset};
 use crate::zend_alloc::_efree;
 use crate::zend_cfg::zend_build_cfg;
 use crate::zend_dump::zend_dump_op_array;
@@ -36,16 +37,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn memmove(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_48() -> *mut ::core::ffi::c_void;
     fn _emalloc_448() -> *mut ::core::ffi::c_void;

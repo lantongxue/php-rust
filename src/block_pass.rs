@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_cfg::zend_cfg_remark_reachable_blocks;
+use php_zend_helpers::sys::{memcpy, memset};
 use crate::zend_alloc::_efree;
 use crate::zend_cfg::zend_build_cfg;
 use crate::zend_dump::zend_dump_op_array;
@@ -68,16 +69,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::block_pass::zend_optimizer_get_persistent_constant;
+use php_zend_helpers::sys::{memset};
 use crate::zend_operators::_convert_to_string;
 use crate::zend_variables::zval_copy_ctor_func;
 use crate::zend_optimizer::zend_optimizer_collect_constant;
@@ -42,11 +43,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,

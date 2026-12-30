@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_snprintf::php_conv_fp;
-use php_zend_helpers::sys::{__ctype_b_loc};
+use php_zend_helpers::sys::{__ctype_b_loc, strtoll};
 use php_zend_helpers::sys::{memchr, memcpy, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -48,11 +48,6 @@ extern "C" {
         buf: *const ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

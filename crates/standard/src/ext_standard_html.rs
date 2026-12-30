@@ -1,5 +1,5 @@
 use ::core::arch::asm;
-use php_zend_helpers::sys::{__ctype_b_loc};
+use php_zend_helpers::sys::{__ctype_b_loc, strtoll};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, strlen};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -27,11 +27,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn add_assoc_stringl_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,

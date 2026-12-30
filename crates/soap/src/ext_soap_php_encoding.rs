@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
-use php_zend_helpers::sys::{localtime_r};
+use php_zend_helpers::sys::{__sigsetjmp, localtime_r, strftime, xmlStrEqual, xmlStrlen};
 use crate::ext_soap_php_xml::parse_namespace;
 use php_zend_helpers::sys::{__errno_location, floor, strcat, strcpy};
 use php_zend_helpers::sys::{free, labs, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncasecmp, strncmp, strrchr};
@@ -55,12 +55,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn strftime(
-        __s: *mut ::core::ffi::c_char,
-        __maxsize: size_t,
-        __format: *const ::core::ffi::c_char,
-        __tp: *const tm,
-    ) -> size_t;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
@@ -176,10 +170,6 @@ extern "C" {
         length: size_t,
     ) -> ::core::ffi::c_int;
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_class(
         class_name: *mut zend_string,
@@ -219,8 +209,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlCheckUTF8(utf: *const ::core::ffi::c_uchar) -> ::core::ffi::c_int;
     fn xmlBufferCreate() -> xmlBufferPtr;
     fn xmlBufferCreateStatic(

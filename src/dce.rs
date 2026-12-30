@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_ssa::zend_ssa_remove_instr;
+use php_zend_helpers::sys::{memset};
 use crate::zend_ssa::zend_ssa_rename_var_uses;
 use crate::zend_ssa::zend_ssa_remove_phi;
 use crate::zend_ssa::zend_ssa_remove_uses_of_var;
@@ -23,11 +24,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_may_throw(
         opline: *const zend_op,
         ssa_op: *const zend_ssa_op,

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_API::zend_wrong_property_read;
+use php_zend_helpers::sys::{memcpy};
 use crate::zend_alloc::_efree;
 use crate::zend_closures::zend_create_fake_closure;
 use crate::zend_execute::zend_non_static_method_call;
@@ -65,11 +66,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;

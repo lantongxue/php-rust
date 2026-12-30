@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_output::php_output_get_level;
-use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, mblen, sysconf};
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, mblen, popen, sysconf};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -48,10 +48,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
-    fn popen(
-        __command: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn add_next_index_stringl(
         arg: *mut zval,

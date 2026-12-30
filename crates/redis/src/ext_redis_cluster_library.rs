@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_getc;
-use php_zend_helpers::sys::{gettimeofday};
+use php_zend_helpers::sys::{gettimeofday, strtoll};
 use php_zend_helpers::sys::{__errno_location, rand, strtod, strtol};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memset, strcasecmp, strchr, strcmp, strrchr};
 use crate::ext_redis_library::redis_empty_ctx;
@@ -174,11 +174,6 @@ extern "C" {
         str: *const ::core::ffi::c_char,
         len: size_t,
     );
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::sys::{fclose, fopen};
+use php_zend_helpers::sys::{chmod, fclose, fopen, getpwnam};
 use php_zend_helpers::sys::{__errno_location, chown, getgid, getgroups, getuid};
 use php_zend_helpers::sys::{access, memcpy, strerror, strlen, strncasecmp};
 use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
@@ -100,14 +100,12 @@ extern "C" {
     fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn getpwnam(__name: *const ::core::ffi::c_char) -> *mut passwd;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

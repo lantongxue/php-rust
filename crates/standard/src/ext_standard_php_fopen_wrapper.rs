@@ -1,4 +1,4 @@
-use php_zend_helpers::sys::{close, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp, strstr};
+use php_zend_helpers::sys::{close, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp, strstr, strtoll};
 use php_zend_helpers::sys::{fstat};
 use php_zend_helpers::sys::{__errno_location, dup, strtok_r};
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -115,11 +115,6 @@ extern "C" {
     static mut stdin: *mut FILE;
     static mut stdout: *mut FILE;
     static mut stderr: *mut FILE;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
-use php_zend_helpers::sys::{fputs};
+use php_zend_helpers::sys::{__sigsetjmp, fputs};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strlen};
 use crate::phpdbg_out::_phpdbg_asprintf;
 use crate::phpdbg_out::phpdbg_out_internal;
@@ -117,10 +117,6 @@ extern "C" {
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);

@@ -1,7 +1,7 @@
 use php_c2rust_main::main_network::php_set_sock_blocking;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
-use php_zend_helpers::sys::{__errno_location, getsockopt, if_indextoname, if_nametoindex, inet_ntop, listen, recv, send, setsockopt, shutdown, socket, socketpair};
+use php_zend_helpers::sys::{__errno_location, freeaddrinfo, getaddrinfo, getsockopt, if_indextoname, if_nametoindex, inet_ntop, listen, recv, select, send, setsockopt, shutdown, socket, socketpair};
 use php_zend_helpers::sys::{close, memcpy, memset, strerror, strlen, write};
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
 use php_c2rust_main::main_network::php_network_gethostbyname;
@@ -42,13 +42,6 @@ extern "C" {
         sin6: *mut sockaddr_in6,
         string: *mut zend_string,
         php_sock: *mut php_socket,
-    ) -> ::core::ffi::c_int;
-    fn select(
-        __nfds: ::core::ffi::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
@@ -244,13 +237,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn sockatmark(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn hstrerror(__err_num: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn getaddrinfo(
-        __name: *const ::core::ffi::c_char,
-        __service: *const ::core::ffi::c_char,
-        __req: *const addrinfo,
-        __pai: *mut *mut addrinfo,
-    ) -> ::core::ffi::c_int;
-    fn freeaddrinfo(__ai: *mut addrinfo);
     static mut file_globals: php_file_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn fcntl(

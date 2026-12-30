@@ -4,7 +4,7 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
-use php_zend_helpers::sys::{__errno_location, getcwd, geteuid, getgid, getgroups, getppid, getuid, initgroups, kill, setgid, setsid, setuid, sysconf};
+use php_zend_helpers::sys::{__errno_location, getcwd, geteuid, getgid, getgroups, getppid, getpwnam, getuid, initgroups, kill, setgid, setsid, setuid, sysconf};
 use php_zend_helpers::sys::{access, getpid, isatty, memcpy, strerror, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
@@ -141,7 +141,6 @@ extern "C" {
         ...
     );
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
-    fn getpwnam(__name: *const ::core::ffi::c_char) -> *mut passwd;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

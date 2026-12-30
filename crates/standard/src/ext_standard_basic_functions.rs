@@ -1,5 +1,5 @@
 use crate::ext_standard_file::zif_fclose;
-use php_zend_helpers::sys::{gettimeofday};
+use php_zend_helpers::sys::{__sigsetjmp, chmod, gettimeofday, umask};
 use crate::ext_standard_info::php_info_print_table_end;
 use crate::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, rename, setlocale, tzset, unsetenv};
@@ -888,8 +888,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn umask(__mask: __mode_t) -> __mode_t;
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
@@ -904,8 +902,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zend_update_current_locale();
     fn zend_reset_lc_ctype_locale();
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;

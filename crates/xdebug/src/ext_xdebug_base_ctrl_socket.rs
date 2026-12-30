@@ -1,5 +1,5 @@
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
-use php_zend_helpers::sys::{__errno_location, listen, socket};
+use php_zend_helpers::sys::{__errno_location, listen, select, socket};
 use php_zend_helpers::sys::{close, free, getpid, malloc, memcpy, memset, read, strcmp, strdup, strerror, strlen, write};
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_parse;
 use crate::ext_xdebug_lib_compat::xdebug_get_pid;
@@ -41,13 +41,6 @@ extern "C" {
         __stream: *mut FILE,
         __format: *const ::core::ffi::c_char,
         ...
-    ) -> ::core::ffi::c_int;
-    fn select(
-        __nfds: ::core::ffi::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,

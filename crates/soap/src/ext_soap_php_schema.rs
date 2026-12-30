@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_soap_php_encoding::whiteSpace_collapse;
-use php_zend_helpers::sys::{free, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncmp, strrchr};
+use php_zend_helpers::sys::{free, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncmp, strrchr, xmlStrlen};
 use crate::ext_soap_php_encoding::delete_encoder;
 use crate::ext_soap_php_xml::attr_is_equal_ex;
 use crate::ext_soap_php_xml::node_is_equal_ex_one_of;
@@ -128,7 +128,6 @@ extern "C" {
         pCopyConstructor: copy_ctor_func_t,
     );
     fn xmlStrcmp(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlNewNs(
         node: xmlNodePtr,
         href: *const xmlChar,

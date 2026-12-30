@@ -7,7 +7,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::test::zend_test_globals;
-use php_zend_helpers::sys::{memset, strlen};
+use php_zend_helpers::sys::{__sigsetjmp, memset, strlen};
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -74,10 +74,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     static zend_pass_function: zend_internal_function;
     fn zend_vm_stack_destroy();

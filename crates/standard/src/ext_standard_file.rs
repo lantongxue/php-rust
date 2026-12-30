@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_scanf::php_sscanf_internal;
-use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, mblen};
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, mblen, popen, umask};
 use php_zend_helpers::sys::{close, free, memchr, memcmp, memcpy, memmove, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp};
 use crate::ext_standard_string::php_basename;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -109,10 +109,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
     static mut basic_globals: php_basic_globals;
-    fn popen(
-        __command: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn zend_std_cast_object_tostring(
         object: *mut zend_object,
         writeobj: *mut zval,
@@ -217,7 +213,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn umask(__mask: __mode_t) -> __mode_t;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     fn _convert_to_string(op: *mut zval);

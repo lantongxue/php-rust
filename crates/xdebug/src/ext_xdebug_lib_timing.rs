@@ -1,4 +1,4 @@
-use php_zend_helpers::sys::{malloc, strcmp};
+use php_zend_helpers::sys::{malloc, strcmp, strftime};
 use php_zend_helpers::sys::{clock_gettime, fclose, fgets, fopen, gettimeofday};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -13,12 +13,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn strftime(
-        __s: *mut ::core::ffi::c_char,
-        __maxsize: size_t,
-        __format: *const ::core::ffi::c_char,
-        __tp: *const tm,
-    ) -> size_t;
     fn gmtime(__timer: *const time_t) -> *mut tm;
 }
 pub type size_t = usize;

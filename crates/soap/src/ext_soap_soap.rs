@@ -7,7 +7,7 @@ use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_uri::ext_uri_php_uri::php_uri_struct_free;
-use php_zend_helpers::sys::{free, memchr, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncmp};
+use php_zend_helpers::sys::{__sigsetjmp, free, memchr, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncmp};
 use php_c2rust_session::ext_session_session::php_get_session_var_str;
 use php_c2rust_session::ext_session_session::php_session_start;
 use php_c2rust_session::ext_session_session::php_get_session_status;
@@ -399,10 +399,6 @@ extern "C" {
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn _convert_to_string(op: *mut zval);
     fn convert_to_null(op: *mut zval);
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);

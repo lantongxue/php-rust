@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
-use php_zend_helpers::sys::{fclose, fflush, fileno, fstat, stat};
+use php_zend_helpers::sys::{__sigsetjmp, fclose, fflush, fileno, fstat, siglongjmp, stat};
 use crate::phpdbg_bp::phpdbg_set_breakpoint_symbol;
 use crate::phpdbg_watch::phpdbg_purge_watchpoint_tree;
 use php_zend_helpers::sys::{dup};
@@ -254,11 +254,6 @@ extern "C" {
         oldact: *mut sigaction,
     );
     fn zend_is_true(op: *const zval) -> bool;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;

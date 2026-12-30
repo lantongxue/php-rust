@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
-use php_zend_helpers::sys::{fileno};
+use php_zend_helpers::sys::{__sigsetjmp, fileno};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{free, getpid, memcmp, memcpy, strchr, strdup, strlen, strncasecmp};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -85,10 +85,6 @@ extern "C" {
         str: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;

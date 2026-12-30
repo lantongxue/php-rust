@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_dump::zend_dump_ht;
+use php_zend_helpers::sys::{memcmp, memset};
 use crate::zend_dump::zend_dump_const;
 use crate::zend_dump::zend_dump_op_array_name;
 use crate::zend_optimizer::zend_optimizer_eval_binary_op;
@@ -70,16 +71,6 @@ extern "C" {
         op_array: *mut zend_op_array,
         ssa: *mut zend_ssa,
     );
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,

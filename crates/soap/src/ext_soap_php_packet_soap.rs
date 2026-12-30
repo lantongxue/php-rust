@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_soap_php_xml::soap_xmlParseMemory;
-use php_zend_helpers::sys::{strcmp, strlen};
+use php_zend_helpers::sys::{__sigsetjmp, strcmp, strlen};
 use crate::ext_soap_php_xml::attr_is_equal_ex;
 use crate::ext_soap_soap::soap_lang_en;
 use crate::ext_soap_soap::add_soap_fault;
@@ -43,10 +43,6 @@ extern "C" {
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn _convert_to_string(op: *mut zval);
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn xmlGetIntSubset(doc: *const xmlDoc) -> xmlDtdPtr;
     fn xmlFreeDoc(cur: xmlDocPtr);

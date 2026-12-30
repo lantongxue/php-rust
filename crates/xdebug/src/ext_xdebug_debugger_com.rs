@@ -1,5 +1,5 @@
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
-use php_zend_helpers::sys::{poll};
+use php_zend_helpers::sys::{freeaddrinfo, getaddrinfo, poll};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__errno_location, setsockopt, socket, strncpy};
 use php_zend_helpers::sys::{close, free, getenv, memset, strchr, strcmp, strdup, strerror, strlen, strncmp, strstr};
@@ -75,13 +75,6 @@ extern "C" {
         __cmd: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn getaddrinfo(
-        __name: *const ::core::ffi::c_char,
-        __service: *const ::core::ffi::c_char,
-        __req: *const addrinfo,
-        __pai: *mut *mut addrinfo,
-    ) -> ::core::ffi::c_int;
-    fn freeaddrinfo(__ai: *mut addrinfo);
     static mut zend_extensions: zend_llist;
 }
 pub type size_t = usize;

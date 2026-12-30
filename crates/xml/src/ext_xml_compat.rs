@@ -56,9 +56,7 @@ extern "C" {
     fn _emalloc_40() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrndup(cur: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrncat(
         cur: *mut xmlChar,
         add: *const xmlChar,
@@ -1474,7 +1472,7 @@ pub unsafe extern "C" fn php_XML_ParserFree(mut parser: XML_Parser) {
     _efree(parser as *mut ::core::ffi::c_void);
 }
 use php_dom_helpers::php_libxml_sanitize_parse_ctxt_options;
-use php_zend_helpers::sys::{memcpy, memset, strlen};
+use php_zend_helpers::sys::{memcpy, memset, strlen, xmlStrdup, xmlStrlen};
 
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,

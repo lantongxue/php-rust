@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
-use php_zend_helpers::sys::{gettimeofday, poll};
+use php_zend_helpers::sys::{gettimeofday, poll, strtoll};
 use php_zend_helpers::sys::{ZSTD_maxCLevel, __errno_location, setsockopt, strcpy, strtod, strtok_r};
 use php_zend_helpers::sys::{memcmp, memcpy, strcasecmp, strchr, strlen, strstr, usleep};
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_unserialize;
@@ -84,11 +84,6 @@ extern "C" {
         kwlen: size_t,
     ) -> *mut RedisCmd;
     fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

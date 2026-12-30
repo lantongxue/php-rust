@@ -1,5 +1,5 @@
 use crate::zend_constants::free_zend_constant;
-use php_zend_helpers::sys::{fopen};
+use php_zend_helpers::sys::{__sigsetjmp, abort, exit, fopen, free, malloc, memcpy, memset, realloc, siglongjmp, strdup, strlen};
 use php_zend_helpers::sys::{sysconf};
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs);
 // round 8 lifts the zend_spprintf / zend_strpprintf lossy stubs
@@ -97,28 +97,11 @@ extern "C" {
         file_handle: *mut zend_file_handle,
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn realloc(__ptr: *mut ::core::ffi::c_void, __size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn abort() -> !;
-    fn exit(__status: ::core::ffi::c_int) -> !;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn strncat(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
         __n: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn strdup(__s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn strerror_r(
         __errnum: ::core::ffi::c_int,
         __buf: *mut ::core::ffi::c_char,
@@ -298,9 +281,6 @@ extern "C" {
         s2: *const ::core::ffi::c_char,
         len2: size_t,
     ) -> ::core::ffi::c_int;
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
-    fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;

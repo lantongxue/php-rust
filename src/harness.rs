@@ -36,6 +36,7 @@
 //! untranslated, and hook zend_compile_file).
 
 use crate::zend::zend_write;
+use php_zend_helpers::sys::{__sigsetjmp};
 use crate::zend as z;
 use crate::main_spprintf as sp;
 use crate::main_ticks as mt;
@@ -51,8 +52,6 @@ use php_c2rust_standard::ext_standard_php_fopen_wrapper as fw;
 // likewise declared here with ea::_zend_objects_store, the way
 // main_main.rs declares it with its own copy.
 extern "C" {
-    fn __sigsetjmp(__env: *mut ea::__jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     fn zend_objects_store_mark_destructed(objects: *mut ea::_zend_objects_store);
     // Round 18: _zend_hash_init / zend_hash_destroy with
     // basic_functions' HashTable type (each module's struct copies

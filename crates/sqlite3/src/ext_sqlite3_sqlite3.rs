@@ -2,7 +2,7 @@ use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
-use php_zend_helpers::sys::{sqlite3_free, sqlite3_libversion};
+use php_zend_helpers::sys::{__sigsetjmp, sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
@@ -198,8 +198,6 @@ extern "C" {
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     fn convert_to_long(op: *mut zval);
     fn convert_to_double(op: *mut zval);
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);

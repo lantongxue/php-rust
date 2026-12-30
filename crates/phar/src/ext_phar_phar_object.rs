@@ -1,5 +1,5 @@
 use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
-use php_zend_helpers::sys::{__errno_location};
+use php_zend_helpers::sys::{__errno_location, __sigsetjmp, chmod, umask};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strcmp, strlen, strncmp, strrchr, strstr, unlink};
 use php_c2rust_spl::ext_spl_directory::spl_ce_RecursiveDirectoryIterator;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_BadMethodCallException;
@@ -245,10 +245,6 @@ extern "C" {
         filename: *const ::core::ffi::c_char,
     );
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn get_active_function_or_method_name() -> *mut zend_string;
@@ -309,8 +305,6 @@ extern "C" {
     ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn umask(__mask: __mode_t) -> __mode_t;
     static mut core_globals: _php_core_globals;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,

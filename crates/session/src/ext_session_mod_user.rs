@@ -1,5 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
-use php_zend_helpers::sys::{strlen};
+use php_zend_helpers::sys::{__sigsetjmp, strlen};
 use crate::ext_session_session::php_session_validate_sid;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -25,10 +25,6 @@ extern "C" {
         named_params: *mut HashTable,
     ) -> zend_result;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

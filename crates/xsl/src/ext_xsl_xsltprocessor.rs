@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::sys::{fclose, fopen};
+use php_zend_helpers::sys::{fclose, fopen, xmlStrEqual, xmlStrdup};
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_node_list;
@@ -172,8 +172,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlFreeDoc(cur: xmlDocPtr);
     fn xmlCopyDoc(doc: xmlDocPtr, recursive: ::core::ffi::c_int) -> xmlDocPtr;
     fn xmlDocCopyNode(

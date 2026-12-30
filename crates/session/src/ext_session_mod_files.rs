@@ -1,5 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
-use php_zend_helpers::sys::{fstat, stat};
+use php_zend_helpers::sys::{fstat, stat, strtoll};
 use php_zend_helpers::sys::{__errno_location, flock, ftruncate, geteuid, getuid, time};
 use php_zend_helpers::sys::{access, close, memcpy, strchr, strerror, strlen, strncmp, unlink};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -7,11 +7,6 @@ use php_c2rust_main::main_open_temporary_file::php_get_temporary_directory;
 use crate::ext_session_session::php_session_valid_key_ex;
 pub type __dirstream = php_zend_layout::Dirstream;
 extern "C" {
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;

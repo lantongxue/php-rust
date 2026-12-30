@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_switch_context;
-use php_zend_helpers::sys::{fstat};
+use php_zend_helpers::sys::{__sigsetjmp, fstat, xmlStrlen};
 use php_zend_helpers::sys::{rename, time};
 use php_zend_helpers::sys::{close, free, malloc, memcmp, memcpy, memset, read, strchr, strcmp, strdup, strlen, strncasecmp, strncmp, strrchr, strstr, unlink, write};
 use php_c2rust_standard::ext_standard_md5::make_digest;
@@ -167,10 +167,6 @@ extern "C" {
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_resource_ex(
         res: *mut zval,
@@ -183,7 +179,6 @@ extern "C" {
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     static mut file_globals: php_file_globals;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlFreeDoc(cur: xmlDocPtr);
     fn xmlSearchNs(
         doc: xmlDocPtr,

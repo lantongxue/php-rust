@@ -2,7 +2,7 @@ use php_c2rust_main::main_printf::php_printf;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
-use php_zend_helpers::sys::{free, getenv, malloc, realloc, strcmp, strdup, strlen};
+use php_zend_helpers::sys::{__sigsetjmp, free, getenv, malloc, realloc, strcmp, strdup, strlen};
 use crate::ext_xdebug_debugger_com::xdebug_close_socket;
 use crate::ext_xdebug_debugger_com::xdebug_restart_debugger;
 use crate::ext_xdebug_debugger_com::xdebug_mark_debug_connection_not_active;
@@ -69,10 +69,6 @@ extern "C" {
     ) -> *mut zval;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_eval_string(

@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_bp::phpdbg_print_breakpoints;
+use php_zend_helpers::sys::{__sigsetjmp};
 use crate::phpdbg_out::phpdbg_out_internal;
 use crate::phpdbg_sigsafe::phpdbg_original_heap_sigsafe_mem;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -48,10 +49,6 @@ extern "C" {
         pData: *mut zval,
     ) -> *mut zval;
     fn zend_hash_apply(ht: *mut HashTable, apply_func: apply_func_t);
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_rsrc_list_get_rsrc_type(

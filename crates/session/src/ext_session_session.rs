@@ -1,5 +1,5 @@
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_pcgoneseq128xslrr64_seed128;
-use php_zend_helpers::sys::{gettimeofday, gmtime_r, stat};
+use php_zend_helpers::sys::{__sigsetjmp, gettimeofday, gmtime_r, stat, strtoll};
 use php_zend_helpers::sys::{strpbrk, time};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strcasecmp, strchr, strlen, strstr};
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
@@ -68,11 +68,6 @@ extern "C" {
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     static std_object_handlers: zend_object_handlers;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
@@ -338,10 +333,6 @@ extern "C" {
         len2: size_t,
     ) -> ::core::ffi::c_int;
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_name() -> *const ::core::ffi::c_char;

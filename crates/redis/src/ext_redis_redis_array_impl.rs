@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_library::redis_hash_str_find_type;
-use php_zend_helpers::sys::{__ctype_toupper_loc};
+use php_zend_helpers::sys::{__ctype_toupper_loc, qsort};
 use php_zend_helpers::sys::{memcpy, strchr, strcmp, strlen, strrchr};
 use crate::ext_redis_library::redis_conf_double;
 use crate::ext_redis_library::redis_conf_zend_bool;
@@ -42,12 +42,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         retry_interval: ::core::ffi::c_long,
     ) -> *mut RedisSock;
-    fn qsort(
-        __base: *mut ::core::ffi::c_void,
-        __nmemb: size_t,
-        __size: size_t,
-        __compar: __compar_fn_t,
-    );
     fn zend_ini_string(
         name: *const ::core::ffi::c_char,
         name_length: size_t,

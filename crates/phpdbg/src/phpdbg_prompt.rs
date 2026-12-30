@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_output::php_output_activate;
-use php_zend_helpers::sys::{fclose, fgets, fopen, pclose, stat};
+use php_zend_helpers::sys::{__sigsetjmp, fclose, fgets, fopen, pclose, popen, stat};
 use php_zend_helpers::sys::{__ctype_b_loc, chdir, dlclose, dlerror, dlopen, dlsym, strtok};
 use php_zend_helpers::sys::{free, getenv, malloc, memcmp, memcpy, memmove, memset, realloc, strchr, strcmp, strdup, strlen};
 use php_c2rust_main::main_output::php_output_deactivate;
@@ -111,10 +111,6 @@ extern "C" {
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn popen(
-        __command: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
@@ -246,10 +242,6 @@ extern "C" {
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;

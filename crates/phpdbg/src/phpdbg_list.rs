@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_bp::phpdbg_resolve_pending_file_break;
-use php_zend_helpers::sys::{strlen};
+use php_zend_helpers::sys::{__sigsetjmp, strlen};
 use crate::phpdbg_out::phpdbg_out_internal;
 use crate::phpdbg_utils::phpdbg_current_file;
 use crate::phpdbg_utils::phpdbg_safe_class_lookup;
@@ -88,10 +88,6 @@ extern "C" {
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_lineno() -> uint32_t;
     fn zend_get_executed_scope() -> *mut zend_class_entry;
