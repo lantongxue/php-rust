@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_socket_strerror;
+use php_zend_helpers::sys::{__errno_location, log2, recv, strtol};
 use php_zend_helpers::sys::{calloc, free, getenv, malloc, memchr, memcmp, memcpy, read, realloc, strcmp, strdup, strerror, strlen, strncmp, strstr, write};
 use php_c2rust_main::main_streams::_php_stream_stat;
 use crate::ext_xdebug_debugger_com::xdebug_abort_debugger;
@@ -136,13 +137,6 @@ extern "C" {
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn log2(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_class_init_statics(ce: *mut zend_class_entry);
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -175,12 +169,6 @@ extern "C" {
         _: ::core::ffi::c_int,
         ...
     );
-    fn recv(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,

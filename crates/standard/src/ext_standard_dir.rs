@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{__errno_location, chdir, chroot, getcwd};
 use php_zend_helpers::sys::{memcpy, memset, strerror, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_c2rust_main::main_streams::_php_stream_opendir;
@@ -99,9 +100,6 @@ extern "C" {
     fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn chdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
-    fn chroot(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
@@ -110,7 +108,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_name() -> *const ::core::ffi::c_char;
     fn zend_list_delete(res: *mut zend_resource) -> zend_result;

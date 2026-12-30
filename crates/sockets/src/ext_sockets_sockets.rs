@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_set_sock_blocking;
+use php_zend_helpers::sys::{__errno_location, getsockopt, if_indextoname, if_nametoindex, inet_ntop, listen, recv, send, setsockopt, shutdown, socket, socketpair};
 use php_zend_helpers::sys::{close, memcpy, memset, strerror, strlen, write};
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
 use php_c2rust_main::main_network::php_network_gethostbyname;
@@ -163,7 +164,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zval_try_get_long(op: *const zval, failed: *mut bool) -> zend_long;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
@@ -198,17 +198,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn socketpair(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-        __fds: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
@@ -229,18 +218,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn send(
-        __fd: ::core::ffi::c_int,
-        __buf: *const ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
-    fn recv(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
     fn sendto(
         __fd: ::core::ffi::c_int,
         __buf: *const ::core::ffi::c_void,
@@ -257,30 +234,11 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
     ) -> ssize_t;
-    fn getsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *mut ::core::ffi::c_void,
-        __optlen: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn listen(__fd: ::core::ffi::c_int, __n: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn accept4(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
         __flags: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn shutdown(
-        __fd: ::core::ffi::c_int,
-        __how: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn sockatmark(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn hstrerror(__err_num: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
@@ -295,22 +253,11 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
     fn fcntl(
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn if_nametoindex(__ifname: *const ::core::ffi::c_char) -> ::core::ffi::c_uint;
-    fn if_indextoname(
-        __ifindex: ::core::ffi::c_uint,
-        __ifname: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

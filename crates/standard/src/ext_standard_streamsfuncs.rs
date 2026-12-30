@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_string::php_addslashes;
+use php_zend_helpers::sys::{__errno_location, socketpair};
 use php_zend_helpers::sys::{close, isatty, strchr, strerror, strlen};
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
 use php_c2rust_main::main_network::php_socket_strerror;
@@ -191,7 +192,6 @@ extern "C" {
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     fn zval_add_ref(p: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_list_close(res: *mut zend_resource);
     fn zend_register_resource(
@@ -232,12 +232,6 @@ extern "C" {
         path_for_open: *mut *const ::core::ffi::c_char,
         options: ::core::ffi::c_int,
     ) -> *mut php_stream_wrapper;
-    fn socketpair(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-        __fds: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut file_globals: php_file_globals;
 }

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_snprintf::php_conv_fp;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memchr, memcpy, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -83,7 +84,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn localeconv() -> *mut lconv;
 }
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
+use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop, setsockopt};
 use php_zend_helpers::sys::{memcpy, strlen};
 use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -24,7 +25,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn convert_to_long(op: *mut zval);
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
     fn zend_is_true(op: *const zval) -> bool;
@@ -34,25 +34,11 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
-    ) -> ::core::ffi::c_int;
     fn ioctl(
         __fd: ::core::ffi::c_int,
         __request: ::core::ffi::c_ulong,
         ...
     ) -> ::core::ffi::c_int;
-    fn if_nametoindex(__ifname: *const ::core::ffi::c_char) -> ::core::ffi::c_uint;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

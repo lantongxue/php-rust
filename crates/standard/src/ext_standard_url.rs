@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::php_stream_context_alloc;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{strchr, strlen};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
@@ -50,7 +51,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn add_assoc_stringl_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,

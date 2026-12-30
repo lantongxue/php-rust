@@ -67,7 +67,6 @@ extern "C" {
     fn zend_rsrc_list_get_rsrc_type(
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -379,6 +378,7 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{strlen};
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;

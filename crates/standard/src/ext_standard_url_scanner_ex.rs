@@ -1,4 +1,5 @@
 use crate::ext_standard_url::php_url_free;
+use php_zend_helpers::sys::{__ctype_tolower_loc, strtok_r};
 use php_zend_helpers::sys::{free, malloc, memcmp, memmove, memset, strcasecmp, strchr, strlen, strncasecmp};
 use crate::ext_standard_url::php_url_parse_ex;
 use php_c2rust_main::main_output::php_output_start_internal;
@@ -55,11 +56,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn strtok_r(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-        __save_ptr: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,
         module_number: ::core::ffi::c_int,
@@ -100,7 +96,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_tolower_loc() -> *mut *const __int32_t;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn php_escape_html_entities_ex(

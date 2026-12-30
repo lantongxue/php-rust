@@ -1,4 +1,5 @@
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
+use php_zend_helpers::sys::{__errno_location, setsockopt, socket, strncpy};
 use php_zend_helpers::sys::{close, free, getenv, memset, strchr, strcmp, strdup, strerror, strlen, strncmp, strstr};
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_private_nameserver;
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
@@ -41,11 +42,6 @@ extern "C" {
     static mut xdebug_handler_dbgp: xdebug_remote_handler;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn sprintf(
         __s: *mut ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
@@ -57,16 +53,10 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn _convert_to_string(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
     fn zend_unset_timeout();
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn connect(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
@@ -76,13 +66,6 @@ extern "C" {
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_sodium_sodium_pwhash::zm_startup_sodium_password_hash;
+use php_zend_helpers::sys::{crypto_pwhash_str_needs_rehash, crypto_pwhash_str_verify};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -279,16 +280,6 @@ extern "C" {
         out: *mut ::core::ffi::c_char,
         passwd: *const ::core::ffi::c_char,
         passwdlen: ::core::ffi::c_ulonglong,
-        opslimit: ::core::ffi::c_ulonglong,
-        memlimit: size_t,
-    ) -> ::core::ffi::c_int;
-    fn crypto_pwhash_str_verify(
-        str: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        passwdlen: ::core::ffi::c_ulonglong,
-    ) -> ::core::ffi::c_int;
-    fn crypto_pwhash_str_needs_rehash(
-        str: *const ::core::ffi::c_char,
         opslimit: ::core::ffi::c_ulonglong,
         memlimit: size_t,
     ) -> ::core::ffi::c_int;

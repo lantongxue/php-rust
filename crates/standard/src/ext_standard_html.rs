@@ -1,4 +1,5 @@
 use ::core::arch::asm;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, strlen};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -61,7 +62,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
 }

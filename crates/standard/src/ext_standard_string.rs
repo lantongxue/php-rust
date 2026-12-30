@@ -1,4 +1,5 @@
 use crate::ext_standard_file::php_bc_fgetcsv_empty_line;
+use php_zend_helpers::sys::{__ctype_b_loc, mblen, setlocale, strcoll};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, strlen};
 use crate::ext_standard_html::php_next_utf8_char;
 use crate::ext_standard_scanf::php_sscanf_internal;
@@ -89,11 +90,6 @@ extern "C" {
         arg_num: uint32_t,
     ) -> ::core::ffi::c_int;
     static mut basic_globals: php_basic_globals;
-    fn mblen(__s: *const ::core::ffi::c_char, __n: size_t) -> ::core::ffi::c_int;
-    fn strcoll(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn zend_wrong_param_count();
@@ -224,11 +220,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn setlocale(
-        __category: ::core::ffi::c_int,
-        __locale: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn localeconv() -> *mut lconv;
     static mut sapi_module: sapi_module_struct;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{__errno_location, readlink};
 use php_zend_helpers::sys::{memcpy, strerror, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -45,13 +46,7 @@ extern "C" {
         __from: *const ::core::ffi::c_char,
         __to: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn readlink(
-        __path: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_char,
-        __len: size_t,
-    ) -> ssize_t;
     fn lstat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

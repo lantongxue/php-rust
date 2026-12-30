@@ -1,4 +1,5 @@
 use crate::ext_standard_exec::php_escape_shell_cmd;
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, time};
 use php_zend_helpers::sys::{strcmp, strerror, strlen};
 use crate::ext_standard_string::php_trim;
 use crate::ext_standard_string::php_basename;
@@ -57,7 +58,6 @@ extern "C" {
         opened_path: *mut *mut zend_string,
         context: *mut php_stream_context,
     ) -> *mut php_stream;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn fprintf(
         __stream: *mut FILE,
         __format: *const ::core::ffi::c_char,
@@ -68,7 +68,6 @@ extern "C" {
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
     ) -> *mut FILE;
-    fn time(__timer: *mut time_t) -> time_t;
     fn strsignal(__sig: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
@@ -135,7 +134,6 @@ extern "C" {
     fn _emalloc_24() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,

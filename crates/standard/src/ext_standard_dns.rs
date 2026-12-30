@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_network_gethostbyname;
+use php_zend_helpers::sys::{__errno_location, gethostname, inet_ntop, inet_pton};
 use php_zend_helpers::sys::{free, memcpy, memset, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
@@ -29,12 +30,10 @@ extern "C" {
     );
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn gethostname(__name: *mut ::core::ffi::c_char, __len: size_t) -> ::core::ffi::c_int;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -56,17 +55,6 @@ extern "C" {
         __servlen: socklen_t,
         __flags: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn inet_pton(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
     fn dn_skipname(
         _: *const ::core::ffi::c_uchar,
         _: *const ::core::ffi::c_uchar,

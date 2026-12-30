@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strlen};
 use crate::ext_sockets_sockets::socket_import_file_descriptor;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
@@ -134,7 +135,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn convert_to_long(op: *mut zval);
     fn zend_fetch_resource2_ex(
         res: *mut zval,
@@ -156,13 +156,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
-    fn if_nametoindex(__ifname: *const ::core::ffi::c_char) -> ::core::ffi::c_uint;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

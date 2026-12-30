@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_socket_error_str;
+use php_zend_helpers::sys::{__errno_location, dup, kill, pipe, socketpair, waitpid};
 use php_zend_helpers::sys::{close, memset, strerror, strlen};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -133,8 +134,6 @@ extern "C" {
     fn _efree_112(_: *mut ::core::ffi::c_void);
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
-    fn pipe(__pipedes: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_hash_init(
@@ -147,8 +146,6 @@ extern "C" {
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_register_list_destructors_ex(
         ld: rsrc_dtor_func_t,
         pld: rsrc_dtor_func_t,
@@ -173,18 +170,7 @@ extern "C" {
         ...
     );
     fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn socketpair(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-        __fds: *mut ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
-    fn waitpid(
-        __pid: __pid_t,
-        __stat_loc: *mut ::core::ffi::c_int,
-        __options: ::core::ffi::c_int,
-    ) -> __pid_t;
     fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn open(
         __file: *const ::core::ffi::c_char,

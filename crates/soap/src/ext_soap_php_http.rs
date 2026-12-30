@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_md5::make_digest;
+use php_zend_helpers::sys::{strcat, strcpy, strncpy};
 use php_zend_helpers::sys::{strcasecmp, strchr, strcmp, strlen, strncasecmp, strncmp, strrchr, strstr};
 use php_c2rust_main::main_streams::_php_stream_getc;
 use php_c2rust_main::main_streams::php_stream_context_alloc;
@@ -55,19 +56,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn strcat(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn sscanf(
         __s: *const ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,

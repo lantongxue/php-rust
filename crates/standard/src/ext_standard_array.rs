@@ -1,4 +1,5 @@
 use php_c2rust_main::main_main::php_error_docref_unchecked;
+use php_zend_helpers::sys::{strcoll};
 use php_zend_helpers::sys::{free, memcpy, memset};
 use crate::ext_standard_math::_php_math_round;
 use crate::ext_standard_strnatcmp::strnatcmp_ex;
@@ -39,10 +40,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn strcoll(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn imaxabs(__n: intmax_t) -> intmax_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_throw_error(

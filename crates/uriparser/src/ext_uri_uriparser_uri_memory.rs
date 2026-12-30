@@ -1,7 +1,6 @@
 use php_zend_helpers::sys::{calloc, free, malloc, memcpy, memset, realloc};
-extern "C" {
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-}
+use php_zend_helpers::sys::{__errno_location};
+
 pub type size_t = usize;
 pub type UriBool = ::core::ffi::c_int;
 #[derive(Copy, Clone)]

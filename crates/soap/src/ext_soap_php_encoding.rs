@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
+use php_zend_helpers::sys::{__errno_location, floor, strcat, strcpy};
 use php_zend_helpers::sys::{free, labs, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncasecmp, strncmp, strrchr};
 use php_c2rust_standard::ext_standard_basic_functions::php_get_inf;
 use crate::ext_soap_php_xml::soap_xmlParseMemory;
@@ -64,15 +65,6 @@ extern "C" {
         __tp: *const tm,
     ) -> size_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strcat(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
@@ -166,7 +158,6 @@ extern "C" {
     fn _emalloc_112() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,

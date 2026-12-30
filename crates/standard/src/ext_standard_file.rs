@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_standard_scanf::php_sscanf_internal;
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, mblen};
 use php_zend_helpers::sys::{close, free, memchr, memcmp, memcpy, memmove, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp};
 use crate::ext_standard_string::php_basename;
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -108,7 +109,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
     static mut basic_globals: php_basic_globals;
-    fn mblen(__s: *const ::core::ffi::c_char, __n: size_t) -> ::core::ffi::c_int;
     fn popen(
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
@@ -220,7 +220,6 @@ extern "C" {
     fn umask(__mask: __mode_t) -> __mode_t;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn _convert_to_string(op: *mut zval);
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
@@ -261,7 +260,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn _php_stream_free(

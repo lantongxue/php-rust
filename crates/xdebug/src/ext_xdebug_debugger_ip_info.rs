@@ -1,12 +1,9 @@
 use php_zend_helpers::sys::{calloc, free, malloc, memset, strcmp, strdup};
+use php_zend_helpers::sys::{if_indextoname, inet_ntop, socket, strcpy};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
         __filename: *const ::core::ffi::c_char,
@@ -28,11 +25,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn sendmsg(
         __fd: ::core::ffi::c_int,
         __message: *const msghdr,
@@ -43,16 +35,6 @@ extern "C" {
         __message: *mut msghdr,
         __flags: ::core::ffi::c_int,
     ) -> ssize_t;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
-    fn if_indextoname(
-        __ifindex: ::core::ffi::c_uint,
-        __ifname: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn __res_ninit(_: res_state) -> ::core::ffi::c_int;
     fn __res_nclose(_: res_state);
 }

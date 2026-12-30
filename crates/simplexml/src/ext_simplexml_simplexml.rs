@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_register_export;
+use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_import_node;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
@@ -206,10 +207,6 @@ extern "C" {
         inLine: ::core::ffi::c_int,
     ) -> *mut xmlChar;
     fn xmlNodeSetContent(cur: xmlNodePtr, content: *const xmlChar);
-    fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlKeepBlanksDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlPedanticParserDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlLineNumbersDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn xmlReadFile(
         URL: *const ::core::ffi::c_char,
         encoding: *const ::core::ffi::c_char,
@@ -224,8 +221,6 @@ extern "C" {
     ) -> xmlDocPtr;
     fn xmlEncodeEntitiesReentrant(doc: xmlDocPtr, input: *const xmlChar) -> *mut xmlChar;
     static mut xmlFree: xmlFreeFunc;
-    fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
-    fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
     fn xmlXPathRegisterNs(
         ctxt: xmlXPathContextPtr,
         prefix: *const xmlChar,

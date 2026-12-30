@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_php_ini::cfg_get_long;
+use php_zend_helpers::sys::{__errno_location, shmat, shmdt, strcpy};
 use php_zend_helpers::sys::{free, memcpy, memmove, memset, strcmp, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -23,10 +24,6 @@ extern "C" {
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
     fn zend_throw_error(
@@ -56,7 +53,6 @@ extern "C" {
     );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
     fn php_error_docref(
@@ -75,12 +71,6 @@ extern "C" {
         __size: size_t,
         __shmflg: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn shmat(
-        __shmid: ::core::ffi::c_int,
-        __shmaddr: *const ::core::ffi::c_void,
-        __shmflg: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn shmdt(__shmaddr: *const ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();

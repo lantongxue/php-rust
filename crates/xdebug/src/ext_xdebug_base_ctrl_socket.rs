@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
+use php_zend_helpers::sys::{__errno_location, listen, socket};
 use php_zend_helpers::sys::{close, free, getpid, malloc, memcpy, memset, read, strcmp, strdup, strerror, strlen, write};
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_parse;
 use crate::ext_xdebug_lib_compat::xdebug_get_pid;
@@ -48,23 +49,16 @@ extern "C" {
         __exceptfds: *mut fd_set,
         __timeout: *mut timeval,
     ) -> ::core::ffi::c_int;
-    fn socket(
-        __domain: ::core::ffi::c_int,
-        __type: ::core::ffi::c_int,
-        __protocol: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
         __len: socklen_t,
     ) -> ::core::ffi::c_int;
-    fn listen(__fd: ::core::ffi::c_int, __n: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn accept(
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,

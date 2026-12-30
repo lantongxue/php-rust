@@ -1,4 +1,5 @@
 use crate::ext_standard_crypt_freesec::_crypt_extended_init;
+use php_zend_helpers::sys::{explicit_bzero, strcat, strlcpy};
 use php_zend_helpers::sys::{memcpy, strlen, strncmp};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -18,16 +19,6 @@ extern "C" {
     );
     fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
     fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
-    fn strcat(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

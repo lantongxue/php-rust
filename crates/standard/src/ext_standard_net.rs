@@ -24,7 +24,6 @@ extern "C" {
     ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn getnameinfo(
         __sa: *const sockaddr,
         __salen: socklen_t,
@@ -34,12 +33,6 @@ extern "C" {
         __servlen: socklen_t,
         __flags: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
     fn getifaddrs(__ifap: *mut *mut ifaddrs) -> ::core::ffi::c_int;
     fn freeifaddrs(__ifa: *mut ifaddrs);
 }
@@ -257,6 +250,7 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
+use php_zend_helpers::sys::{__errno_location, inet_ntop};
 use php_zend_helpers::sys::{strchr, strerror, strlen};
 
 use php_zend_helpers::add_assoc_long;

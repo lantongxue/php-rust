@@ -1,12 +1,11 @@
 use core::cmp::Ordering;
+use php_zend_helpers::sys::{isdigit, isspace};
 use core::ffi::{c_char, c_int};
 
 #[path = "natural_compare_core.rs"]
 mod natural_compare_core;
 
 extern "C" {
-    fn isdigit(c: c_int) -> c_int;
-    fn isspace(c: c_int) -> c_int;
     fn toupper(c: c_int) -> c_int;
 }
 

@@ -9,16 +9,9 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn acos(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn asin(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn atan(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn atan2(__y: ::core::ffi::c_double, __x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn cos(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn sin(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn tan(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn cosh(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn sinh(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
@@ -31,14 +24,7 @@ extern "C" {
     fn log10(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn expm1(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn log1p(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn log2(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn pow(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn sqrt(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn hypot(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn ceil(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn fmod(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -79,7 +65,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
@@ -314,6 +299,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{__ctype_b_loc, acos, ceil, cos, fabs, floor, fmod, log2, pow, sin, sqrt, strpbrk};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

@@ -27,7 +27,6 @@ extern "C" {
         class_type: *mut zend_class_entry,
     );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
     fn zend_object_std_dtor(object: *mut zend_object);
     fn php_error_docref(
@@ -287,6 +286,7 @@ pub const ZEND_ACC_NOT_SERIALIZABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_i
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_properties_size;
+use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{memcpy, memset, strerror, strlen};
 
 use php_zend_helpers::zend_object_alloc;

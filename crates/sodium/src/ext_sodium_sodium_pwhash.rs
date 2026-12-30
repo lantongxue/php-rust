@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_password::php_password_algo_register;
+use php_zend_helpers::sys::{crypto_pwhash_str_needs_rehash, crypto_pwhash_str_verify};
 use php_zend_helpers::sys::{memcmp, strlen};
 use php_c2rust_standard::ext_standard_password::php_password_algo_find;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -39,16 +40,6 @@ extern "C" {
         opslimit: ::core::ffi::c_ulonglong,
         memlimit: size_t,
         alg: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn crypto_pwhash_str_verify(
-        str: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        passwdlen: ::core::ffi::c_ulonglong,
-    ) -> ::core::ffi::c_int;
-    fn crypto_pwhash_str_needs_rehash(
-        str: *const ::core::ffi::c_char,
-        opslimit: ::core::ffi::c_ulonglong,
-        memlimit: size_t,
     ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

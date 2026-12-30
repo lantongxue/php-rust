@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
@@ -233,7 +234,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn sqlite3_libversion() -> *const ::core::ffi::c_char;
     fn sqlite3_libversion_number() -> ::core::ffi::c_int;
     fn sqlite3_close(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;
@@ -253,7 +253,6 @@ extern "C" {
     fn sqlite3_changes(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_busy_timeout(_: *mut sqlite3, ms: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn sqlite3_mprintf(_: *const ::core::ffi::c_char, ...) -> *mut ::core::ffi::c_char;
-    fn sqlite3_free(_: *mut ::core::ffi::c_void);
     fn sqlite3_set_authorizer(
         _: *mut sqlite3,
         xAuth: php_zend_layout::OptRustFn6<*mut ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, *const ::core::ffi::c_char, ::core::ffi::c_int>,

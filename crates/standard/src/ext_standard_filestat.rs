@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{__errno_location, chown, getgid, getgroups, getuid};
 use php_zend_helpers::sys::{access, memcpy, strerror, strlen, strncasecmp};
 use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -82,19 +83,11 @@ extern "C" {
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn chown(
-        __file: *const ::core::ffi::c_char,
-        __owner: __uid_t,
-        __group: __gid_t,
-    ) -> ::core::ffi::c_int;
     fn lchown(
         __file: *const ::core::ffi::c_char,
         __owner: __uid_t,
         __group: __gid_t,
     ) -> ::core::ffi::c_int;
-    fn getuid() -> __uid_t;
-    fn getgid() -> __gid_t;
-    fn getgroups(__size: ::core::ffi::c_int, __list: *mut __gid_t) -> ::core::ffi::c_int;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_str_update(
         ht: *mut HashTable,
@@ -112,7 +105,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

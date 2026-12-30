@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_getc;
+use php_zend_helpers::sys::{__errno_location, strtol};
 use php_zend_helpers::sys::{memcmp, memcpy, strcmp, strlen, strncmp, strrchr};
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
 use crate::ext_standard_libavifinfo_avifinfo::AvifInfoIdentifyStream;
@@ -74,11 +75,6 @@ extern "C" {
         skip: skip_stream_t,
         features: *mut AvifInfoFeatures,
     ) -> AvifInfoStatus;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn sscanf(
         __s: *const ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
@@ -147,7 +143,6 @@ extern "C" {
     ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
     fn zend_register_long_constant(

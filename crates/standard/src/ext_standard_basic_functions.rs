@@ -1,4 +1,5 @@
 use crate::ext_standard_file::zif_fclose;
+use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, rename, setlocale, tzset, unsetenv};
 use php_zend_helpers::sys::{free, getenv, memcpy, memset, sleep, strchr, strerror, strlen, strncmp, unlink, usleep};
 use crate::ext_standard_file::zif_feof;
 use crate::ext_standard_file::zif_fgets;
@@ -636,14 +637,9 @@ extern "C" {
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
     fn putenv(__string: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn unsetenv(__name: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn getloadavg(
         __loadavg: *mut ::core::ffi::c_double,
         __nelem: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn rename(
-        __old: *const ::core::ffi::c_char,
-        __new: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn __msan_unpoison(a: *const ::core::ffi::c_void, size: size_t);
     fn __msan_unpoison_string(a: *const ::core::ffi::c_char);
@@ -894,7 +890,6 @@ extern "C" {
     fn zval_copy_ctor_func(zvalue: *mut zval);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     fn convert_to_array(op: *mut zval);
@@ -948,7 +943,6 @@ extern "C" {
     fn sapi_flush() -> ::core::ffi::c_int;
     fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
-    fn tzset();
     fn nanosleep(
         __requested_time: *const timespec,
         __remaining: *mut timespec,
@@ -963,10 +957,6 @@ extern "C" {
         syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
         str_name: *const ::core::ffi::c_char,
     );
-    fn setlocale(
-        __category: ::core::ffi::c_int,
-        __locale: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zm_startup_base64_intrin(
         type_0: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
@@ -997,17 +987,6 @@ extern "C" {
     );
     fn zend_save_lexical_state(lex_state: *mut zend_lex_state);
     fn zend_restore_lexical_state(lex_state: *mut zend_lex_state);
-    fn inet_pton(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn inet_ntop(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_void,
-        __buf: *mut ::core::ffi::c_char,
-        __len: socklen_t,
-    ) -> *const ::core::ffi::c_char;
 }
 
 unsafe fn zif_header_register_callback(execute_data: *mut zend_execute_data, return_value: *mut zval) { zif_header_register_callback_extern(execute_data, return_value) }

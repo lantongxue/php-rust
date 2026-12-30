@@ -1,6 +1,6 @@
+use php_zend_helpers::sys::{__errno_location};
 
 extern "C" {
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
 }
 pub type __off_t = ::core::ffi::c_long;

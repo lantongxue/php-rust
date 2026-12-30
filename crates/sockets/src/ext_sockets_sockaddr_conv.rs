@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_network_gethostbyname;
+use php_zend_helpers::sys::{inet_pton};
 use php_zend_helpers::sys::{memcpy, memset, strchr, strlen};
 use crate::ext_sockets_multicast::php_string_to_if_index;
 use crate::ext_sockets_sockets::sockets_globals;
@@ -21,11 +22,6 @@ extern "C" {
         __pai: *mut *mut addrinfo,
     ) -> ::core::ffi::c_int;
     fn freeaddrinfo(__ai: *mut addrinfo);
-    fn inet_pton(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

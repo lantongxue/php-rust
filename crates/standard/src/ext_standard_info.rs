@@ -1,4 +1,5 @@
 use crate::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{free, strcasecmp, strchr, strlen};
 use crate::ext_standard_url::php_url_encode;
 use php_c2rust_main::main_main::php_build_date;
@@ -117,7 +118,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut sapi_module: sapi_module_struct;
-    fn time(__timer: *mut time_t) -> time_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     fn uname(__name: *mut utsname) -> ::core::ffi::c_int;

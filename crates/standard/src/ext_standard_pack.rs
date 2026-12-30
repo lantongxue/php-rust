@@ -24,11 +24,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     fn zend_wrong_parameter_error(
@@ -65,7 +60,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
@@ -352,6 +346,7 @@ pub union Copy64_0 {
     pub i: uint64_t,
 }
 use php_zend_helpers::atoi;
+use php_zend_helpers::sys::{__errno_location, strtol};
 use php_zend_helpers::sys::{memcpy, memset};
 
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
