@@ -164,8 +164,7 @@ pub unsafe extern "C" fn grapheme_get_break_iterator(
 }
 
 /// grapheme_substr_ascii f='from', l='length'
-#[no_mangle]
-pub unsafe extern "C" fn grapheme_substr_ascii(
+pub unsafe fn grapheme_substr_ascii(
     str_: *mut ::core::ffi::c_char,
     str_len: usize,
     mut f: i32,

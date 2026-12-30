@@ -1228,8 +1228,7 @@ pub unsafe fn lxb_css_selector_destroy_chain(
         selector = next;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
+pub unsafe fn lxb_css_selector_remove(mut selector: *mut lxb_css_selector_t) {
     if php_zend_type_core::ptr_is_present((*selector).next.is_null()) {
         (*(*selector).next).prev = (*selector).prev;
     }
@@ -2283,8 +2282,7 @@ pub unsafe fn lxb_css_selector_list_append(
     }
     (*list).last = selector;
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_append_next(
+pub unsafe fn lxb_css_selector_append_next(
     mut dist: *mut lxb_css_selector_t,
     mut src: *mut lxb_css_selector_t,
 ) {
@@ -2295,8 +2293,7 @@ pub unsafe extern "C" fn lxb_css_selector_append_next(
     (*src).next = (*dist).next;
     (*dist).next = src;
 }
-#[no_mangle]
-pub unsafe extern "C" fn lxb_css_selector_list_append_next(
+pub unsafe fn lxb_css_selector_list_append_next(
     mut dist: *mut lxb_css_selector_list_t,
     mut src: *mut lxb_css_selector_list_t,
 ) {

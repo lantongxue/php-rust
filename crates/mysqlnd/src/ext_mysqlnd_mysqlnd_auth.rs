@@ -2270,8 +2270,7 @@ static mut mysqlnd_pam_authentication_plugin: st_mysqlnd_authentication_plugin =
         },
     }
 };
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_register_builtin_authentication_plugins() {
+pub unsafe fn mysqlnd_register_builtin_authentication_plugins() {
     mysqlnd_plugin_register_ex(
         &raw mut mysqlnd_native_auth_plugin as *mut st_mysqlnd_plugin_header,
     );

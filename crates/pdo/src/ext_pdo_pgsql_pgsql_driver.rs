@@ -1308,8 +1308,7 @@ pub unsafe fn pdo_pgsql_create_lob_stream(
     _efree(self_0 as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<php_stream>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn pdo_pgsql_close_lob_streams(mut dbh: *mut pdo_dbh_t) {
+pub unsafe fn pdo_pgsql_close_lob_streams(mut dbh: *mut pdo_dbh_t) {
     let mut res: *mut zend_resource = ::core::ptr::null_mut::<zend_resource>();
     let mut H: *mut pdo_pgsql_db_handle = (*dbh).driver_data as *mut pdo_pgsql_db_handle;
     if php_zend_type_core::ptr_is_present((*H).lob_streams.is_null()) {

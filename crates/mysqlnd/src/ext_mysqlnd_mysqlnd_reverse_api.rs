@@ -901,8 +901,7 @@ static mut mysqlnd_api_ext_ht: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_reverse_api_init() {
+pub unsafe fn mysqlnd_reverse_api_init() {
     _zend_hash_init(
         &raw mut mysqlnd_api_ext_ht,
         3 as uint32_t,
@@ -910,8 +909,7 @@ pub unsafe extern "C" fn mysqlnd_reverse_api_init() {
         true,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_reverse_api_end() {
+pub unsafe fn mysqlnd_reverse_api_end() {
     zend_hash_destroy(&raw mut mysqlnd_api_ext_ht);
 }
 pub fn mysqlnd_reverse_api_get_api_list() -> *mut HashTable {

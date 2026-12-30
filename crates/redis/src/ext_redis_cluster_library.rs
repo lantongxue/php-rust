@@ -3518,8 +3518,7 @@ pub unsafe extern "C" fn cluster_disconnect(
         _count = _count.wrapping_sub(1);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn cluster_set_read_timeout(mut c: *mut redisCluster) {
+pub unsafe fn cluster_set_read_timeout(mut c: *mut redisCluster) {
     let mut node: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut slave: *const redisClusterNode = ::core::ptr::null::<redisClusterNode>();
     let mut seed: *mut RedisSock = ::core::ptr::null_mut::<RedisSock>();

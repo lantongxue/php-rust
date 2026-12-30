@@ -4548,8 +4548,7 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
         ),
     }
 };
-#[no_mangle]
-pub unsafe extern "C" fn _mysqlnd_init_ps_subsystem() {
+pub unsafe fn _mysqlnd_init_ps_subsystem() {
     mysqlnd_plugin_methods_xetters
         .statement
         .set

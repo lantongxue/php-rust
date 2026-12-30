@@ -943,8 +943,7 @@ pub unsafe fn php_dom_get_nodelist_length(
     }
     return count;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_dom_create_obj_map(
+pub unsafe fn php_dom_create_obj_map(
     mut basenode: *mut dom_object,
     mut intern: *mut dom_object,
     mut ht: xmlHashTablePtr,
@@ -1009,8 +1008,7 @@ pub unsafe extern "C" fn php_dom_create_obj_map(
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_dom_obj_map_get_item_into_zval(
+pub unsafe fn php_dom_obj_map_get_item_into_zval(
     mut objmap: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -1026,8 +1024,7 @@ pub unsafe extern "C" fn php_dom_obj_map_get_item_into_zval(
         return;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_dom_obj_map_get_ns_named_item_into_zval(
+pub unsafe fn php_dom_obj_map_get_ns_named_item_into_zval(
     mut objmap: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,

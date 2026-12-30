@@ -1969,8 +1969,7 @@ unsafe fn ps_fetch_bit(
     }
     ps_fetch_from_1_to_8_bytes(zv, field, pack_len, row, length as ::core::ffi::c_uint);
 }
-#[no_mangle]
-pub unsafe extern "C" fn _mysqlnd_init_ps_fetch_subsystem() {
+pub unsafe fn _mysqlnd_init_ps_fetch_subsystem() {
     memset(
         &raw mut mysqlnd_ps_fetch_functions as *mut st_mysqlnd_perm_bind
             as *mut ::core::ffi::c_void,

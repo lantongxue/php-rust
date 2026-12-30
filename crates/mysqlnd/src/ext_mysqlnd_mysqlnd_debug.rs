@@ -1519,8 +1519,7 @@ static mut mysqlnd_plugin_trace_log_plugin: st_mysqlnd_plugin_trace_log = {
         },
     }
 };
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_debug_trace_plugin_register() {
+pub unsafe fn mysqlnd_debug_trace_plugin_register() {
     mysqlnd_plugin_register_ex(
         &raw mut mysqlnd_plugin_trace_log_plugin as *mut st_mysqlnd_plugin_header,
     );

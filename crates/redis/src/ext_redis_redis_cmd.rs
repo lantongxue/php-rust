@@ -1012,8 +1012,7 @@ pub unsafe fn redis_cmd_cat_ulong(
         .offset_from(res) as ::core::ffi::c_long as ::core::ffi::c_int;
     redis_cmd_cat_str(cmd, res, len as size_t);
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_u64(mut cmd: *mut RedisCmd, mut u64: uint64_t) {
+pub unsafe fn redis_cmd_cat_u64(mut cmd: *mut RedisCmd, mut u64: uint64_t) {
     let mut buf: [::core::ffi::c_char; 21] = [0; 21];
     let mut res: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
         ::core::ffi::c_char,
@@ -1099,8 +1098,7 @@ pub unsafe extern "C" fn redis_cmd_cat_zval_zstr(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_cat_zval(mut cmd: *mut RedisCmd, mut zv: *mut zval) {
+pub unsafe fn redis_cmd_cat_zval(mut cmd: *mut RedisCmd, mut zv: *mut zval) {
     let mut valfree: ::core::ffi::c_int = 0;
     let mut len: size_t = 0;
     let mut str: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
@@ -1184,8 +1182,7 @@ pub unsafe extern "C" fn redis_cmd_fmt_ex(
 ) -> *mut RedisCmd {
     redis_cmd_vfmt(redis_sock, kw, kw_len, fmt, args.clone())
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_set_ctx_ex(
+pub unsafe fn redis_cmd_set_ctx_ex(
     mut cmd: *mut RedisCmd,
     mut ctx: *mut ::core::ffi::c_void,
     mut dtor: Option<RedisCmdCtxDtor>,
@@ -1210,8 +1207,7 @@ pub unsafe extern "C" fn redis_cmd_len(mut cmd: *mut RedisCmd) -> size_t {
             (*cmd).head.offset_from((*cmd).s.c) as ::core::ffi::c_long as size_t,
         );
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_cmd_randslot(mut cmd: *mut RedisCmd) {
+pub unsafe fn redis_cmd_randslot(mut cmd: *mut RedisCmd) {
     if php_zend_type_core::ptr_is_present((*cmd).redis_sock.is_null())
         && (*(*cmd).redis_sock).type_0 as ::core::ffi::c_uint
             == REDIS_SOCK_CLUSTER as ::core::ffi::c_int as ::core::ffi::c_uint

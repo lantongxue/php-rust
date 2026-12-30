@@ -223,8 +223,7 @@ pub unsafe fn mbfl_memory_device_realloc(
         64 as size_t
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_device) {
+pub unsafe fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_device) {
     if php_zend_type_core::ptr_is_present((*device).buffer.is_null()) {
         _efree((*device).buffer as *mut ::core::ffi::c_void);
     }

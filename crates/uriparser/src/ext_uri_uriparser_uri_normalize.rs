@@ -79,8 +79,7 @@ pub const URI_ERROR_MALLOC: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const SIZE_MAX: usize = usize::MAX;
-#[no_mangle]
-pub unsafe extern "C" fn uriPreventLeakageA(
+pub unsafe fn uriPreventLeakageA(
     mut uri: *mut UriUriA,
     mut revertMask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
@@ -1127,8 +1126,7 @@ pub unsafe extern "C" fn uriMakeOwnerMmA(
 pub unsafe fn uriMakeOwnerA(mut uri: *mut UriUriA) -> ::core::ffi::c_int {
     return uriMakeOwnerMmA(uri, ::core::ptr::null_mut::<UriMemoryManager>());
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriPreventLeakageW(
+pub unsafe fn uriPreventLeakageW(
     mut uri: *mut UriUriW,
     mut revertMask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,

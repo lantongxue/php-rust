@@ -120,8 +120,7 @@ pub unsafe fn mbfl_string_init_set(
     (*string).val = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
     (*string).len = 0 as size_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mbfl_string_init(mut string: *mut mbfl_string) {
+pub unsafe fn mbfl_string_init(mut string: *mut mbfl_string) {
     mbfl_string_init_set(string, &raw const mbfl_encoding_pass);
 }
 pub unsafe fn mbfl_string_clear(mut string: *mut mbfl_string) {

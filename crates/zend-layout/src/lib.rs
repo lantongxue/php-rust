@@ -22864,3 +22864,70 @@ pub struct NominalMysqlndAuthenticationPlugin<Header, Methods> {
     pub plugin_header: Header,
     pub methods: Methods,
 }
+
+/// Nominal mysqlnd st_* anchors (round 165): embedded types
+/// as generic params, breaking per-TU alias cycles.
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndVioData<Stream, Options, Methods> {
+    pub stream: *mut Stream, pub ssl: bool, pub options: Options,
+    pub unused_pad1: u8, pub persistent: bool, pub m: Methods,
+}
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndProtocolFrameCodecData<Stream, ReadBuffer, Methods> {
+    pub stream: *mut Stream, pub compressed: bool, pub ssl: bool, pub flags: u64,
+    pub sha256_server_public_key: *mut core::ffi::c_char,
+    pub uncompressed_data: *mut ReadBuffer, pub packet_no: u8,
+    pub compressed_envelope_packet_no: u8, pub persistent: bool, pub m: Methods,
+}
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndRes<Conn, ResType, Zval, Meta, Buffered, Unbuffered, Pool, Methods> {
+    pub conn: *mut Conn, pub type_0: ResType, pub field_count: core::ffi::c_uint,
+    pub row_data: *mut Zval, pub free_row_data: bool, pub meta: *mut Meta,
+    pub stored_data: *mut Buffered, pub unbuf: *mut Unbuffered,
+    pub memory_pool: *mut Pool, pub m: Methods,
+}
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndUnbufferedResult<Methods, RowBuffer, Pool, PacketRow, StmtData> {
+    pub m: Methods, pub row_count: u64, pub last_row_buffer: RowBuffer,
+    pub lengths: *mut usize, pub result_set_memory_pool: *mut Pool,
+    pub row_packet: *mut PacketRow, pub field_count: core::ffi::c_uint,
+    pub eof_reached: bool, pub stmt: *mut StmtData,
+}
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndBufferedResult<Methods, RowBuffer, Pool, ErrorInfo, StmtData> {
+    pub m: Methods, pub row_buffers: *mut RowBuffer, pub row_count: u64,
+    pub lengths: *mut usize, pub result_set_memory_pool: *mut Pool,
+    pub references: core::ffi::c_uint, pub error_info: ErrorInfo,
+    pub field_count: core::ffi::c_uint, pub stmt: *mut StmtData,
+    pub current_row: u64, pub unused1: *mut core::ffi::c_void,
+    pub unused2: *mut core::ffi::c_void, pub unused3: *mut core::ffi::c_void,
+}
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndObjectFactoryMethods<F1, F2, F3, F4, F5, F6> {
+    pub get_connection: F1, pub clone_connection_object: F2,
+    pub get_prepared_statement: F3, pub get_protocol_frame_codec: F4,
+    pub get_vio: F5, pub get_protocol_payload_decoder_factory: F6,
+}
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndProtocolPayloadDecoderFactory<Conn, Methods> {
+    pub conn: *mut Conn, pub persistent: bool, pub m: Methods,
+}
+#[derive(Copy, Clone)] #[repr(C)]
+pub struct NominalMysqlndConnectionData<Pfc, Vio, Factory, Str, Charset, Infile, Upsert, ErrorInfo, State, QueryType, Res, Options, Stats, Zval, ObjFactory, Command, Methods> {
+    pub protocol_frame_codec: *mut Pfc, pub vio: *mut Vio,
+    pub payload_decoder_factory: *mut Factory, pub scheme: Str, pub thread_id: u64,
+    pub server_version: *mut core::ffi::c_char, pub host_info: *mut core::ffi::c_char,
+    pub authentication_plugin_data: Str, pub charset: *const Charset,
+    pub greet_charset: *const Charset, pub infile: Infile,
+    pub protocol_version: core::ffi::c_uint, pub port: core::ffi::c_uint,
+    pub server_capabilities: u64, pub upsert_status: *mut Upsert,
+    pub upsert_status_impl: Upsert, pub last_message: Str,
+    pub error_info: *mut ErrorInfo, pub error_info_impl: ErrorInfo,
+    pub state: State, pub last_query_type: QueryType, pub current_result: *mut Res,
+    pub refcount: core::ffi::c_uint, pub field_count: core::ffi::c_uint,
+    pub options: *mut Options, pub options_impl: Options, pub stats: *mut Stats,
+    pub client_api_capabilities: usize, pub async_read_cb: Zval, pub async_err_cb: Zval,
+    pub in_async_read_cb: bool, pub in_async_err_cb: bool,
+    pub object_factory: ObjFactory, pub command: *mut Command, pub m: *mut Methods,
+    pub persistent: bool,
+}

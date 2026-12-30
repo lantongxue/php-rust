@@ -47,8 +47,7 @@ pub static mut uriConstPwdA: *const ::core::ffi::c_char = b".\0" as *const u8
     as *const ::core::ffi::c_char;
 pub static mut uriConstParentA: *const ::core::ffi::c_char = b"..\0" as *const u8
     as *const ::core::ffi::c_char;
-#[no_mangle]
-pub unsafe extern "C" fn uriResetUriA(mut uri: *mut UriUriA) {
+pub unsafe fn uriResetUriA(mut uri: *mut UriUriA) {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return;
     }
@@ -847,8 +846,7 @@ pub static uriConstPwdW: php_zend_helpers::SyncStatic<*const wchar_t> = php_zend
 pub static uriConstParentW: php_zend_helpers::SyncStatic<*const wchar_t> = php_zend_helpers::SyncStatic({
     (b".\0\0\0.\0\0\0\0\0\0\0" as *const u8 as *const [u8; 12]) as *const wchar_t
 });
-#[no_mangle]
-pub unsafe extern "C" fn uriResetUriW(mut uri: *mut UriUriW) {
+pub unsafe fn uriResetUriW(mut uri: *mut UriUriW) {
     if php_zend_type_core::ptr_is_absent(uri.is_null()) {
         return;
     }

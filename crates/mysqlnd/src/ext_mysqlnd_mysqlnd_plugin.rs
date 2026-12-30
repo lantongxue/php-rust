@@ -209,8 +209,7 @@ static mut mysqlnd_registered_plugins: HashTable = _zend_array {
     pDestructor: None,
 };
 static mut mysqlnd_plugins_counter: ::core::ffi::c_uint = 0 as ::core::ffi::c_uint;
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_plugin_subsystem_init() {
+pub unsafe fn mysqlnd_plugin_subsystem_init() {
     _zend_hash_init(
         &raw mut mysqlnd_registered_plugins,
         4 as uint32_t,

@@ -964,8 +964,7 @@ pub unsafe extern "C" fn redis_sock_set_auth_zval(
         zend_string_release(pass as *mut zend_string);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_sock_free_auth(mut redis_sock: *mut RedisSock) {
+pub unsafe fn redis_sock_free_auth(mut redis_sock: *mut RedisSock) {
     if php_zend_type_core::ptr_is_present((*redis_sock).user.is_null()) {
         zend_string_release((*redis_sock).user as *mut zend_string);
         (*redis_sock).user = ::core::ptr::null_mut::<zend_string>();
@@ -979,8 +978,7 @@ pub unsafe extern "C" fn redis_sock_free_auth(mut redis_sock: *mut RedisSock) {
 unsafe fn redis_array_release(mut ht: *mut HashTable) {
     zend_array_release(ht as *mut zend_array);
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_sock_free_context(mut redis_sock: *mut RedisSock) {
+pub unsafe fn redis_sock_free_context(mut redis_sock: *mut RedisSock) {
     if php_zend_type_core::ptr_is_absent((*redis_sock).context.is_null()) {
         return;
     }
@@ -8857,8 +8855,7 @@ unsafe fn redis_sock_apply_read_timeout(mut redis_sock: *mut RedisSock) {
         &raw mut tv as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_sock_set_read_timeout(
+pub unsafe fn redis_sock_set_read_timeout(
     mut redis_sock: *mut RedisSock,
     mut read_timeout: ::core::ffi::c_double,
 ) {
@@ -9225,8 +9222,7 @@ pub unsafe extern "C" fn redis_sock_disconnect(
     (*redis_sock).readonly = false;
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_sock_set_err(
+pub unsafe fn redis_sock_set_err(
     mut redis_sock: *mut RedisSock,
     mut msg: *const ::core::ffi::c_char,
     mut msg_len: ::core::ffi::c_int,
@@ -10106,8 +10102,7 @@ pub unsafe extern "C" fn redis_free_fold_items(
     }
     _efree(items as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_free_reply_callbacks(mut redis_sock: *mut RedisSock) {
+pub unsafe fn redis_free_reply_callbacks(mut redis_sock: *mut RedisSock) {
     if php_zend_type_core::ptr_is_present((*redis_sock).reply_callback.is_null()) {
         redis_free_fold_items(
             (*redis_sock).reply_callback as *mut fold_item,
@@ -11577,8 +11572,7 @@ pub unsafe extern "C" fn redis_sock_gets(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_reply_depth_exceeded(mut redis_sock: *mut RedisSock) {
+pub unsafe fn redis_reply_depth_exceeded(mut redis_sock: *mut RedisSock) {
     redis_sock_disconnect(redis_sock, 1 as ::core::ffi::c_int, 1 as ::core::ffi::c_int);
     zend_throw_exception(
         redis_exception_ce,

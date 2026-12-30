@@ -1268,8 +1268,7 @@ pub static mut mysqlnd_mysqlnd_upsert_status_methods: st_mysqlnd_upsert_status_m
         ),
     }
 };
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_UPSERT_STATUS) {
+pub unsafe fn mysqlnd_upsert_status_init(upsert_status: *mut MYSQLND_UPSERT_STATUS) {
     (*upsert_status).m = &raw mut mysqlnd_mysqlnd_upsert_status_methods;
     (*(*upsert_status).m)
         .reset
@@ -1360,8 +1359,7 @@ pub static mut mysqlnd_mysqlnd_error_info_methods: st_mysqlnd_error_info_methods
         ),
     }
 };
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool) {
+pub unsafe fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, persistent: bool) {
     DBG_ENTER(b"mysqlnd_error_info_init\0" as *const u8 as *const ::core::ffi::c_char);
     (*info).m = mysqlnd_plugin_methods_xetters
         .error_info
@@ -1381,8 +1379,7 @@ pub unsafe extern "C" fn mysqlnd_error_info_init(info: *mut MYSQLND_ERROR_INFO, 
     );
     (*info).persistent = persistent;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO) {
+pub unsafe fn mysqlnd_error_info_free_contents(info: *mut MYSQLND_ERROR_INFO) {
     DBG_ENTER(b"mysqlnd_error_info_free_contents\0" as *const u8 as *const ::core::ffi::c_char);
     (*(*info).m).reset.expect("non-null function pointer")(info);
 }
@@ -1419,8 +1416,7 @@ pub static mut mysqlnd_mysqlnd_connection_state_methods: st_mysqlnd_connection_s
         ),
     }
 };
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state) {
+pub unsafe fn mysqlnd_connection_state_init(state: *mut st_mysqlnd_connection_state) {
     DBG_ENTER(b"mysqlnd_connection_state_init\0" as *const u8 as *const ::core::ffi::c_char);
     (*state).m = &raw mut mysqlnd_mysqlnd_connection_state_methods;
     (*state).state = CONN_ALLOCED;

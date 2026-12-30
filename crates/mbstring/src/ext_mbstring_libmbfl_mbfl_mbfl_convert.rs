@@ -638,8 +638,7 @@ pub unsafe fn mbfl_convert_filter_new2(
     );
     return filter;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mbfl_convert_filter_delete(mut filter: *mut mbfl_convert_filter) {
+pub unsafe fn mbfl_convert_filter_delete(mut filter: *mut mbfl_convert_filter) {
     if (*filter).filter_dtor.is_some() {
         Some((*filter).filter_dtor.expect("non-null function pointer"))
             .expect("non-null function pointer")(filter);

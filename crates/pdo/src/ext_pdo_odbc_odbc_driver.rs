@@ -649,8 +649,7 @@ unsafe fn pdo_odbc_fetch_error_func(
         &raw mut (*einfo).last_state as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn pdo_odbc_error(
+pub unsafe fn pdo_odbc_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut statement: HSTMT,

@@ -3781,8 +3781,7 @@ unsafe fn redis_process_cmd(
         return;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_process_kw_cmd(
+pub unsafe fn redis_process_kw_cmd(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
     mut kw: *const ::core::ffi::c_char,

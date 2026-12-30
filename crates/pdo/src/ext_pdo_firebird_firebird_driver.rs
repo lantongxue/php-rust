@@ -1162,8 +1162,7 @@ unsafe fn php_firebird_preprocess(
     *sql_out_len = sql_out_p.offset_from(sql_out) as ::core::ffi::c_long as size_t;
     return 1 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_firebird_set_error(
+pub unsafe fn php_firebird_set_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut state: *const ::core::ffi::c_char,

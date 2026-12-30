@@ -3261,8 +3261,7 @@ pub unsafe extern "C" fn redis_scan_cmd_create(
         keywords[type_0 as usize].len,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn redis_scan_cmd_append(
+pub unsafe fn redis_scan_cmd_append(
     mut cmd: *mut RedisCmd,
     mut cursor: uint64_t,
     mut pat: *const ::core::ffi::c_char,

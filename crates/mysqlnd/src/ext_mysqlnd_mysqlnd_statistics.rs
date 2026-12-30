@@ -1191,8 +1191,7 @@ pub unsafe fn mysqlnd_fill_stats_hash(
         i = i.wrapping_add(1);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_stats_init(
+pub unsafe fn mysqlnd_stats_init(
     mut stats: *mut *mut MYSQLND_STATS,
     statistic_count: size_t,
     persistent: bool,
