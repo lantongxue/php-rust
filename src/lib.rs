@@ -42,7 +42,7 @@ pub use php_zend_core::zend_stack; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_ptr_stack; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_llist; // pure-Rust line round 169: crates/zend-core
 pub mod zend_lazy_objects;
-pub mod zend_fibers;
+pub use php_zend_core::zend_fibers; // pure-Rust line round 171: crates/zend-core
 pub mod zend_weakrefs;
 pub mod zend_constants;
 pub mod zend_attributes;
@@ -60,7 +60,7 @@ pub use php_zend_core::zend_gdb; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_generators; // pure-Rust line round 170: crates/zend-core
 pub mod zend_hrtime;
 pub mod zend_ini;
-pub mod zend_iterators;
+pub use php_zend_core::zend_iterators; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_virtual_cwd; // pure-Rust line round 170: crates/zend-core
 pub mod zend_property_hooks;
 pub use php_zend_core::zend_vm_opcodes; // pure-Rust line round 169: crates/zend-core
@@ -78,7 +78,7 @@ pub use php_zend_core::zend_arith_core; // pure-Rust line round 171: crates/zend
 pub mod zend_type_core;
 pub use php_zend_core::zend_print_core; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_call_stack; // pure-Rust line round 169: crates/zend-core
-pub mod zend_smart_str;
+pub use php_zend_core::zend_smart_str; // pure-Rust line round 171: crates/zend-core
 pub use php_zend_core::zend_multibyte; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_highlight_core; // pure-Rust line round 171: crates/zend-core
 pub mod zend_highlight;

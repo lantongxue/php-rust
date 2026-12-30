@@ -6902,6 +6902,8 @@ pub mod alloc {
         pub fn _emalloc_huge(size: usize) -> *mut c_void;
         pub fn _emalloc_large(size: usize) -> *mut c_void;
         pub fn _erealloc(ptr: *mut c_void, size: usize) -> *mut c_void;
+        pub fn _erealloc2(ptr: *mut c_void, size: usize, copy_size: usize) -> *mut c_void;
+        pub fn _ferealloc2(ptr: *mut c_void, size: usize, copy_size: usize) -> *mut c_void;
         pub fn _estrdup(s: *const c_char) -> *mut c_char;
         pub fn _estrndup( s: *const c_char, length: usize, ) -> *mut c_char;
         pub fn _safe_emalloc( nmemb: usize, size: usize, offset: usize, ) -> *mut c_void;
@@ -7257,6 +7259,7 @@ pub mod core_api2 {
         pub fn zend_objects_clone_members(new_object: *mut zend_object, old_object: *mut zend_object);
         pub fn zend_objects_destroy_object(object: *mut zend_object);
         pub fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
+        pub fn zend_create_graceful_exit() -> *mut zend_object;
         pub fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> c_int;
         pub fn zend_objects_store_del(obj: *mut c_void);
         pub fn zend_objects_store_put(object: *mut zend_object);

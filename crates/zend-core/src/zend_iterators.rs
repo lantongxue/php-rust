@@ -174,7 +174,7 @@ pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInter
 use php_zend_helpers::zend_gc_delref;
 use php_zend_helpers::core_api::{zend_object_std_init};
 use php_zend_helpers::sys::{memset, strlen};
-use crate::zend_objects_API::zend_objects_store_del;
+use php_zend_helpers::core_api2::zend_objects_store_del;
 
 static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {
     type_0: 0,
@@ -395,7 +395,7 @@ pub unsafe extern "C" fn zend_iterator_dtor(mut iter: *mut zend_object_iterator)
     if zend_gc_delref(&mut (*iter).std.gc) > 0 as uint32_t {
         return;
     }
-    zend_objects_store_del(&raw mut (*iter).std);
+    zend_objects_store_del((&raw mut (*iter).std) as *mut _);
 }
 pub unsafe fn zend_iterator_unwrap(
     mut array_ptr: *mut zval,

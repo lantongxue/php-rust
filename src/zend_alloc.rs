@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_fibers::zend_mmap_set_name;
 use php_zend_helpers::decl7::{_exit};
 use php_zend_helpers::core_api3::{zend_get_compiled_filename, zend_get_compiled_lineno, zend_is_compiling, zend_is_executing};
 use php_zend_helpers::core_api2::{zend_get_executed_filename_ex, zend_get_executed_lineno};
@@ -4463,7 +4464,8 @@ pub unsafe extern "C" fn _erealloc(
         size,
     );
 }
-pub unsafe fn _erealloc2(
+#[no_mangle]
+pub unsafe extern "C" fn _erealloc2(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut copy_size: size_t,
@@ -4749,7 +4751,8 @@ pub unsafe extern "C" fn _ferealloc(
     (*alloc_globals.mm_heap).fallible = __was_fallible;
     return __result;
 }
-pub unsafe fn _ferealloc2(
+#[no_mangle]
+pub unsafe extern "C" fn _ferealloc2(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
     mut copy_size: size_t,
@@ -5906,20 +5909,6 @@ use php_zend_helpers::zend_ulong_ntz;
 
 pub const PR_SET_VMA: ::core::ffi::c_int = 0x53564d41 as ::core::ffi::c_int;
 pub const PR_SET_VMA_ANON_NAME: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[inline(always)]
-pub(crate) unsafe extern "C" fn zend_mmap_set_name(
-    mut start: *const ::core::ffi::c_void,
-    mut len: size_t,
-    mut name: *const ::core::ffi::c_char,
-) {
-    prctl(
-        PR_SET_VMA,
-        PR_SET_VMA_ANON_NAME,
-        start as ::core::ffi::c_ulong,
-        len,
-        name as ::core::ffi::c_ulong,
-    );
-}
 pub const ZEND_MM_ALIGNMENT: size_t = 8 as ::core::ffi::c_int as size_t;
 pub const ZEND_MM_ALIGNMENT_LOG2: size_t = 3 as ::core::ffi::c_int as size_t;
 pub const MAP_FAILED: *mut ::core::ffi::c_void = -(1 as ::core::ffi::c_int)

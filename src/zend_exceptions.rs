@@ -2891,7 +2891,8 @@ pub unsafe extern "C" fn zend_throw_exception_object(mut exception: *mut zval) {
 pub unsafe fn zend_create_unwind_exit() -> *mut zend_object {
     return zend_objects_new(&raw mut zend_ce_unwind_exit);
 }
-pub unsafe fn zend_create_graceful_exit() -> *mut zend_object {
+#[no_mangle]
+pub unsafe extern "C" fn zend_create_graceful_exit() -> *mut zend_object {
     return zend_objects_new(&raw mut zend_ce_graceful_exit);
 }
 #[no_mangle]

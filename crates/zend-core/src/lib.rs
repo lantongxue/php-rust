@@ -45,3 +45,7 @@ pub mod zend_numeric_string_core;
 pub mod zend_print_core;
 #[forbid(unsafe_code)]
 pub mod zend_smart_str_core;
+pub mod zend_va_list;
+pub mod zend_smart_str;
+pub mod zend_iterators;
+pub mod zend_fibers;
