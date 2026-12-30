@@ -2113,7 +2113,7 @@ unsafe fn gc_collect_white(
                 if crate::zend_type_core::flags_are_clear(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t)
                     && ((*(*obj).handlers).dtor_obj
                         != Some(
-                            php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ())
+                            zend_objects_destroy_object
                                ,
                         )
                         || !(*(*obj).ce).destructor.is_null())
@@ -2832,7 +2832,7 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
                                 let mut obj: *mut zend_object = p as *mut zend_object;
                                 if (*(*obj).handlers).dtor_obj
                                     != Some(
-                                        php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ())
+                                        zend_objects_destroy_object
                                            ,
                                     )
                                     || !(*(*obj).ce).destructor.is_null()

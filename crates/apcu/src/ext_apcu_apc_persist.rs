@@ -504,7 +504,7 @@ unsafe fn apc_persist_calc_serialize(
     >();
     let mut buf_len: size_t = 0 as size_t;
     let mut serialize: apc_serialize_t = Some(
-        php_zend_helpers::transmute_const(php_apc_serializer as *const ())
+        php_apc_serializer
            ,
     );
     let mut config: *mut ::core::ffi::c_void = NULL_0;
@@ -1127,7 +1127,7 @@ unsafe fn apc_unpersist_serialized(
     mut serializer: *mut apc_serializer_t,
 ) -> zend_bool {
     let mut unserialize: apc_unserialize_t = Some(
-        php_zend_helpers::transmute_const(php_apc_unserializer as *const ())
+        php_apc_unserializer
            ,
     );
     let mut config: *mut ::core::ffi::c_void = NULL_0;

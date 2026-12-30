@@ -3762,7 +3762,7 @@ static spl_array_it_funcs: php_zend_helpers::SyncStatic<zend_object_iterator_fun
         rewind: Some(spl_array_it_rewind),
         invalidate_current: None,
         get_gc: Some(
-            php_zend_helpers::transmute_const(spl_array_it_get_gc as *const ())
+            spl_array_it_get_gc
                ,
         ),
     }

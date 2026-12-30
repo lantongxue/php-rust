@@ -3059,7 +3059,7 @@ pub unsafe fn phpdbg_do_ev(
                 &raw mut executor_globals.symbol_table,
                 0 as size_t,
                 Some(
-                    php_zend_helpers::transmute_const(phpdbg_output_ev_variable as *const ())
+                    phpdbg_output_ev_variable
                        ,
                 ),
                 false,
@@ -5063,7 +5063,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'e' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_exec as *const ())
+                phpdbg_do_exec
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5081,7 +5081,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 0 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_stdin as *const ())
+                phpdbg_do_stdin
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5099,7 +5099,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 's' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_step as *const ())
+                phpdbg_do_step
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5116,7 +5116,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_continue as *const ())
+                phpdbg_do_continue
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5133,7 +5133,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'r' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_run as *const ())
+                phpdbg_do_run
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5151,7 +5151,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 0 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_ev as *const ())
+                phpdbg_do_ev
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5170,7 +5170,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'u' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_until as *const ())
+                phpdbg_do_until
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5188,7 +5188,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'F' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_finish as *const ())
+                phpdbg_do_finish
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5206,7 +5206,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'L' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_leave as *const ())
+                phpdbg_do_leave
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5224,7 +5224,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'g' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_generator as *const ())
+                phpdbg_do_generator
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5242,7 +5242,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'p' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_print as *const ())
+                phpdbg_do_print
                    ,
             ),
             subs: &raw const phpdbg_print_commands as *const phpdbg_command_t,
@@ -5260,7 +5260,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'b' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_break as *const ())
+                phpdbg_do_break
                    ,
             ),
             subs: &raw const phpdbg_break_commands as *const phpdbg_command_t,
@@ -5278,7 +5278,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 't' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_back as *const ())
+                phpdbg_do_back
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5296,7 +5296,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_frame as *const ())
+                phpdbg_do_frame
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5314,7 +5314,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_list as *const ())
+                phpdbg_do_list
                    ,
             ),
             subs: &raw const phpdbg_list_commands as *const phpdbg_command_t,
@@ -5333,7 +5333,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'i' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info as *const ())
+                phpdbg_do_info
                    ,
             ),
             subs: &raw const phpdbg_info_commands as *const phpdbg_command_t,
@@ -5352,7 +5352,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'X' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_clean as *const ())
+                phpdbg_do_clean
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5369,7 +5369,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'C' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_clear as *const ())
+                phpdbg_do_clear
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5405,7 +5405,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'S' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set as *const ())
+                phpdbg_do_set
                    ,
             ),
             subs: &raw const phpdbg_set_commands as *const phpdbg_command_t,
@@ -5424,7 +5424,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'R' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_register as *const ())
+                phpdbg_do_register
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5442,7 +5442,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: '<' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_source as *const ())
+                phpdbg_do_source
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5461,7 +5461,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: '>' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_export as *const ())
+                phpdbg_do_export
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5479,7 +5479,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 0 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_sh as *const ())
+                phpdbg_do_sh
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5497,7 +5497,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'q' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_quit as *const ())
+                phpdbg_do_quit
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -5514,7 +5514,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'w' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_watch as *const ())
+                phpdbg_do_watch
                    ,
             ),
             subs: &raw const phpdbg_watch_commands as *const phpdbg_command_t,
@@ -5532,7 +5532,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'n' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_next as *const ())
+                phpdbg_do_next
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

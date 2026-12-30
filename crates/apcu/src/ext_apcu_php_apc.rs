@@ -1055,11 +1055,11 @@ pub unsafe fn zm_startup_apcu(
             _apc_register_serializer(
                 b"php\0" as *const u8 as *const ::core::ffi::c_char,
                 Some(
-                    php_zend_helpers::transmute_const(php_apc_serializer as *const ())
+                    php_apc_serializer
                        ,
                 ),
                 Some(
-                    php_zend_helpers::transmute_const(php_apc_unserializer as *const ())
+                    php_apc_unserializer
                        ,
                 ),
                 NULL_0,
@@ -1997,7 +1997,7 @@ pub unsafe fn zif_apcu_inc(
     if php_apc_update(
         key,
         Some(
-            php_zend_helpers::transmute_const(php_inc_updater as *const ())
+            php_inc_updater
                ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
@@ -2245,7 +2245,7 @@ pub unsafe fn zif_apcu_dec(
     if php_apc_update(
         key,
         Some(
-            php_zend_helpers::transmute_const(php_inc_updater as *const ())
+            php_inc_updater
                ,
         ),
         &raw mut args as *mut ::core::ffi::c_void,
@@ -2477,7 +2477,7 @@ pub unsafe fn zif_apcu_cas(
         apc_user_cache,
         key,
         Some(
-            php_zend_helpers::transmute_const(php_cas_updater as *const ())
+            php_cas_updater
                ,
         ),
         &raw mut vals as *mut ::core::ffi::c_void,

@@ -4645,7 +4645,7 @@ unsafe extern "C" fn php_zlib_output_handler_init(
             php_zend_helpers::transmute_const(h as *const ()),
             php_zlib_output_handler_context_init() as *mut ::core::ffi::c_void,
             Some(
-                php_zend_helpers::transmute_const(php_zlib_output_handler_context_dtor as *const ())
+                php_zlib_output_handler_context_dtor
                    ,
             ),
         );

@@ -3216,7 +3216,7 @@ pub unsafe fn request_startup() {
                 false,
             )),
             true,
-            Some(php_zend_helpers::transmute_const(php_auto_globals_create_globals as *const ())),
+            Some(php_auto_globals_create_globals),
         );
     }
     // Round 12: the 19 math constants (M_E/M_PI/.../INF/NAN) are

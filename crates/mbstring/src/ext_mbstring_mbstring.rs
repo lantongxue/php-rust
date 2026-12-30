@@ -3197,7 +3197,7 @@ pub unsafe fn zm_startup_mbstring(
     php_rfc1867_set_multibyte_callbacks(
         Some(php_zend_helpers::transmute_const(php_mb_encoding_translation as *const ())),
         Some(
-            php_zend_helpers::transmute_const(php_mb_gpc_get_detect_order as *const ())
+            php_mb_gpc_get_detect_order
                ,
         ),
         Some(php_mb_gpc_set_input_encoding),

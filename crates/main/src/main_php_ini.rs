@@ -826,7 +826,7 @@ unsafe fn php_ini_parser_cb(
                     _zend_hash_init(
                         option_arr.value.arr as *mut HashTable,
                         8 as uint32_t,
-                        Some(php_zend_helpers::transmute_const(config_zval_dtor as *const ())),
+                        Some(config_zval_dtor),
                         true,
                     );
                     find_arr = zend_hash_update(
@@ -928,7 +928,7 @@ unsafe fn php_ini_parser_cb(
                             php_zend_layout::OptRustFn1<*mut zval, ()>,
                             dtor_func_t,
                         >(Some(
-                            php_zend_helpers::transmute_const(config_zval_dtor as *const ()),
+                            config_zval_dtor,
                         )),
                         true,
                     );
@@ -1087,7 +1087,7 @@ pub unsafe extern "C" fn php_init_config() {
     _zend_hash_init(
         &raw mut configuration_hash,
         8 as uint32_t,
-        Some(php_zend_helpers::transmute_const(config_zval_dtor as *const ())),
+        Some(config_zval_dtor),
         true,
     );
     if sapi_module.ini_defaults.is_some() {

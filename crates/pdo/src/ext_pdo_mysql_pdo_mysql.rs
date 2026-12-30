@@ -1534,7 +1534,7 @@ static pdo_mysql_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> 
     st_mysqlnd_reverse_api {
         module: &raw const pdo_mysql_module_entry as *mut zend_module_entry,
         conversion_cb: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_convert_zv_to_mysqlnd as *const ()),
+            pdo_mysql_convert_zv_to_mysqlnd,
         ),
     }
 });

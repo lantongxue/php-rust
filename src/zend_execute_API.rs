@@ -1367,7 +1367,7 @@ pub unsafe extern "C" fn zend_shutdown_executor_values(mut fast_shutdown: bool) 
             zend_hash_reverse_apply(
                 executor_globals.zend_constants,
                 Some(
-                    php_zend_helpers::transmute_const(clean_non_persistent_constant_full as *const ())
+                    clean_non_persistent_constant_full
                        ,
                 ),
             );
@@ -1872,14 +1872,14 @@ pub unsafe extern "C" fn shutdown_executor() {
             zend_hash_reverse_apply(
                 executor_globals.function_table,
                 Some(
-                    php_zend_helpers::transmute_const(clean_non_persistent_function_full as *const ())
+                    clean_non_persistent_function_full
                        ,
                 ),
             );
             zend_hash_reverse_apply(
                 executor_globals.class_table,
                 Some(
-                    php_zend_helpers::transmute_const(clean_non_persistent_class_full as *const ())
+                    clean_non_persistent_class_full
                        ,
                 ),
             );

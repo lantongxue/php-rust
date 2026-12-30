@@ -1645,7 +1645,7 @@ pub unsafe fn lxb_css_selector_serialize_chain_char(
     status = lxb_css_selector_serialize_chain(
         selector,
         Some(
-            php_zend_helpers::transmute_const(lexbor_serialize_length_cb as *const ())
+            lexbor_serialize_length_cb
                ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
@@ -1657,7 +1657,7 @@ pub unsafe fn lxb_css_selector_serialize_chain_char(
             status = lxb_css_selector_serialize_chain(
                 selector,
                 Some(
-                    php_zend_helpers::transmute_const(lexbor_serialize_copy_cb as *const ())
+                    lexbor_serialize_copy_cb
                        ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
@@ -1701,7 +1701,7 @@ pub unsafe fn lxb_css_selector_serialize_list_char(
     status = lxb_css_selector_serialize_list_chain(
         list,
         Some(
-            php_zend_helpers::transmute_const(lexbor_serialize_length_cb as *const ())
+            lexbor_serialize_length_cb
                ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
@@ -1713,7 +1713,7 @@ pub unsafe fn lxb_css_selector_serialize_list_char(
             status = lxb_css_selector_serialize_list_chain(
                 list,
                 Some(
-                    php_zend_helpers::transmute_const(lexbor_serialize_copy_cb as *const ())
+                    lexbor_serialize_copy_cb
                        ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
@@ -1782,7 +1782,7 @@ pub unsafe fn lxb_css_selector_serialize_list_chain_char(
     status = lxb_css_selector_serialize_list_chain(
         list,
         Some(
-            php_zend_helpers::transmute_const(lexbor_serialize_length_cb as *const ())
+            lexbor_serialize_length_cb
                ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
@@ -1794,7 +1794,7 @@ pub unsafe fn lxb_css_selector_serialize_list_chain_char(
             status = lxb_css_selector_serialize_list_chain(
                 list,
                 Some(
-                    php_zend_helpers::transmute_const(lexbor_serialize_copy_cb as *const ())
+                    lexbor_serialize_copy_cb
                        ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,

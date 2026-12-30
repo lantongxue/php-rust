@@ -3013,7 +3013,7 @@ pub unsafe fn zm_startup_tidy(
         (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
             .wrapping_sub(1 as size_t),
         Some(
-            php_zend_helpers::transmute_const(php_tidy_output_handler_init as *const ())
+            php_tidy_output_handler_init
                ,
         ),
     );

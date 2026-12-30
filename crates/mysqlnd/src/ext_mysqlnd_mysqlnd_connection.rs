@@ -4706,7 +4706,7 @@ pub static mut mysqlnd_mysqlnd_conn_methods: st_mysqlnd_conn_methods = {
         ),
         dtor: Some(mysqlnd_mysqlnd_conn_dtor_priv),
         close: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_conn_close_pub as *const ())
+            mysqlnd_mysqlnd_conn_close_pub
                ,
         ),
     }

@@ -5344,7 +5344,7 @@ unsafe fn php_event_add_property(
            
     } else {
         Some(
-            php_zend_helpers::transmute_const(read_property_default as *const ())
+            read_property_default
                ,
         )
     });
@@ -5353,7 +5353,7 @@ unsafe fn php_event_add_property(
            
     } else {
         Some(
-            php_zend_helpers::transmute_const(write_property_default as *const ())
+            write_property_default
                ,
         )
     });
@@ -7707,7 +7707,7 @@ pub unsafe fn zm_startup_event(
     event_event_object_handlers.offset = 104 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_event_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_event_object_handlers.clone_obj = None;
@@ -7748,7 +7748,7 @@ pub unsafe fn zm_startup_event(
     );
     event_base_object_handlers.offset = 32 as ::core::ffi::c_ulong as ::core::ffi::c_int;
     event_base_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_base_object_handlers.clone_obj = None;
@@ -7790,7 +7790,7 @@ pub unsafe fn zm_startup_event(
     event_config_object_handlers.offset = 16 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_config_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_config_object_handlers.clone_obj = None;
@@ -7832,7 +7832,7 @@ pub unsafe fn zm_startup_event(
     event_bevent_object_handlers.offset = 272 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_bevent_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_bevent_object_handlers.clone_obj = None;
@@ -7874,7 +7874,7 @@ pub unsafe fn zm_startup_event(
     event_buffer_object_handlers.offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_buffer_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_buffer_object_handlers.clone_obj = None;
@@ -7916,7 +7916,7 @@ pub unsafe fn zm_startup_event(
     event_dns_base_object_handlers.offset = 24 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_dns_base_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_dns_base_object_handlers.clone_obj = None;
@@ -7958,7 +7958,7 @@ pub unsafe fn zm_startup_event(
     event_listener_object_handlers.offset = 168 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_listener_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_listener_object_handlers.clone_obj = None;
@@ -8000,7 +8000,7 @@ pub unsafe fn zm_startup_event(
     event_http_conn_object_handlers.offset = 144 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_http_conn_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_http_conn_object_handlers.clone_obj = None;
@@ -8042,7 +8042,7 @@ pub unsafe fn zm_startup_event(
     event_http_object_handlers.offset = 112 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_http_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_http_object_handlers.clone_obj = None;
@@ -8084,7 +8084,7 @@ pub unsafe fn zm_startup_event(
     event_http_req_object_handlers.offset = 112 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_http_req_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_http_req_object_handlers.clone_obj = None;
@@ -8132,7 +8132,7 @@ pub unsafe fn zm_startup_event(
     event_ssl_context_object_handlers.offset = 32 as ::core::ffi::c_ulong
         as ::core::ffi::c_int;
     event_ssl_context_object_handlers.get_gc = Some(
-        php_zend_helpers::transmute_const(get_gc as *const ())
+        get_gc
            ,
     );
     event_ssl_context_object_handlers.clone_obj = None;

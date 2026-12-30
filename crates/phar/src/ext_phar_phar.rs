@@ -983,7 +983,7 @@ pub unsafe fn phar_ini_modify_handler(
             zend_hash_apply_with_argument(
                 &raw mut phar_globals.phar_fname_map,
                 Some(
-                    php_zend_helpers::transmute_const(phar_set_writeable_bit as *const ())
+                    phar_set_writeable_bit
                        ,
                 ),
                 &raw mut ini as *mut ::core::ffi::c_void,
@@ -1469,7 +1469,7 @@ unsafe fn destroy_phar_data(mut zv: *mut zval) {
         zend_hash_apply(
             &raw mut (*phar_data).manifest,
             Some(
-                php_zend_helpers::transmute_const(phar_tmpclose_apply as *const ())
+                phar_tmpclose_apply
                    ,
             ),
         );
@@ -1479,7 +1479,7 @@ unsafe fn destroy_phar_data(mut zv: *mut zval) {
     zend_hash_apply_with_argument(
         &raw mut phar_globals.phar_alias_map,
         Some(
-            php_zend_helpers::transmute_const(phar_unalias_apply as *const ())
+            phar_unalias_apply
                ,
         ),
         phar_data as *mut ::core::ffi::c_void,
@@ -6231,7 +6231,7 @@ pub unsafe fn phar_flush_ex(
     zend_hash_apply(
         &raw mut (*phar).manifest,
         Some(
-            php_zend_helpers::transmute_const(phar_flush_clean_deleted_apply as *const ())
+            phar_flush_clean_deleted_apply
                ,
         ),
     );

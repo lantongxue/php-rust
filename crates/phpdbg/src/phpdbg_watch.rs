@@ -4958,7 +4958,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'a' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_watch_array as *const ())
+                phpdbg_do_watch_array
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
@@ -4977,7 +4977,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'd' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_watch_delete as *const ())
+                phpdbg_do_watch_delete
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)
@@ -4997,7 +4997,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'r' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_watch_recursive as *const ())
+                phpdbg_do_watch_recursive
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)

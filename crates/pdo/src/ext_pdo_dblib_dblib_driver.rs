@@ -1316,7 +1316,7 @@ unsafe extern "C" fn dblib_get_attribute(
 }
 static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(php_zend_helpers::transmute_const(dblib_handle_closer as *const ())),
+        closer: Some(dblib_handle_closer),
         preparer: Some(
             php_zend_helpers::transmute_const(dblib_handle_preparer as *const ())
                ,
@@ -1334,18 +1334,18 @@ static dblib_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_h
             php_zend_helpers::transmute_const(dblib_handle_commit as *const ()),
         ),
         rollback: Some(
-            php_zend_helpers::transmute_const(dblib_handle_rollback as *const ()),
+            dblib_handle_rollback,
         ),
         set_attribute: Some(
-            php_zend_helpers::transmute_const(dblib_set_attr as *const ())
+            dblib_set_attr
                ,
         ),
         last_id: Some(
-            php_zend_helpers::transmute_const(dblib_handle_last_id as *const ())
+            dblib_handle_last_id
                ,
         ),
         fetch_err: Some(
-            php_zend_helpers::transmute_const(dblib_fetch_error as *const ())
+            dblib_fetch_error
                ,
         ),
         get_attribute: Some(
@@ -1570,7 +1570,7 @@ unsafe fn pdo_dblib_handle_factory(
                 EHANDLEFUNC,
             >(
                 Some(
-                    php_zend_helpers::transmute_const(pdo_dblib_error_handler as *const ())
+                    pdo_dblib_error_handler
                        ,
                 ),
             ),

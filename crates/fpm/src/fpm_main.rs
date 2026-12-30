@@ -1409,7 +1409,7 @@ unsafe fn print_extensions() {
     zend_llist_sort(
         &raw mut sorted_exts,
         Some(
-            php_zend_helpers::transmute_const(extension_name_cmp as *const ())
+            extension_name_cmp
                ,
         ),
     );
@@ -2325,7 +2325,7 @@ unsafe fn php_cgi_ini_activate_user_config(
         _zend_hash_init(
             (*entry).user_config,
             0 as uint32_t,
-            Some(php_zend_helpers::transmute_const(config_zval_dtor as *const ())),
+            Some(config_zval_dtor),
             true,
         );
         zend_hash_str_update_ptr(
@@ -5277,7 +5277,7 @@ pub unsafe fn zif_apache_request_headers(
         fcgi_loadenv(
             request,
             Some(
-                php_zend_helpers::transmute_const(sapi_add_request_header as *const ())
+                sapi_add_request_header
                    ,
             ),
             return_value,

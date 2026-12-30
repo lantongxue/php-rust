@@ -2295,7 +2295,7 @@ static mysqli_reverse_api: php_zend_helpers::SyncStatic<MYSQLND_REVERSE_API> = p
     st_mysqlnd_reverse_api {
         module: &raw const mysqli_module_entry as *mut zend_module_entry,
         conversion_cb: Some(
-            php_zend_helpers::transmute_const(mysqli_convert_zv_to_mysqlnd as *const ()),
+            mysqli_convert_zv_to_mysqlnd,
         ),
     }
 });
@@ -2413,7 +2413,7 @@ pub unsafe fn zm_startup_mysqli(
     );
     le_pmysqli = zend_register_list_destructors_ex(
         None,
-        Some(php_zend_helpers::transmute_const(php_mysqli_dtor as *const ())),
+        Some(php_mysqli_dtor),
         b"MySqli persistent connection\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );

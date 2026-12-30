@@ -659,7 +659,7 @@ unsafe fn is_allocation_def(
                         )
                     && (*(*ce).default_object_handlers).dtor_obj
                         == Some(
-                            php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ())
+                            zend_objects_destroy_object
                                ,
                         )
                     && crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null())
@@ -768,7 +768,7 @@ unsafe fn is_local_def(
                         )
                     && (*(*ce).default_object_handlers).dtor_obj
                         == Some(
-                            php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ())
+                            zend_objects_destroy_object
                                ,
                         )
                     && crate::zend_type_core::ptr_is_absent((*ce).constructor.is_null())

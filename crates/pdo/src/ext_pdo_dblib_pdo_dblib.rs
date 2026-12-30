@@ -900,7 +900,7 @@ pub unsafe fn zm_startup_pdo_dblib(
             EHANDLEFUNC,
         >(
             Some(
-                php_zend_helpers::transmute_const(pdo_dblib_error_handler as *const ())
+                pdo_dblib_error_handler
                    ,
             ),
         ),
@@ -911,7 +911,7 @@ pub unsafe fn zm_startup_pdo_dblib(
             MHANDLEFUNC,
         >(
             Some(
-                php_zend_helpers::transmute_const(pdo_dblib_msg_handler as *const ())
+                pdo_dblib_msg_handler
                    ,
             ),
         ),

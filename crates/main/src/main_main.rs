@@ -3521,7 +3521,7 @@ pub unsafe extern "C" fn php_stream_open_for_zend_ex(
             php_zend_layout::OptRustFn3<*mut php_stream, *mut ::core::ffi::c_char, size_t, ssize_t>,
             zend_stream_reader_t,
         >(Some(
-            php_zend_helpers::transmute_const(_php_stream_read as *const ())
+            _php_stream_read
                ,
         ));
         (*handle).handle.stream.fsizer = Some(
@@ -4045,14 +4045,14 @@ pub unsafe extern "C" fn php_module_startup(
     )
        ;
     zuf.printf_function =
-        Some(php_zend_helpers::transmute_const(php_printf as *const ()))
+        Some(php_printf)
            ;
     zuf.write_function = Some(
         php_zend_helpers::transmute_const(php_output_write as *const ()),
     )
        ;
     zuf.fopen_function = Some(
-        php_zend_helpers::transmute_const(php_fopen_wrapper_for_zend as *const ())
+        php_fopen_wrapper_for_zend
            ,
     )
        ;
@@ -4066,7 +4066,7 @@ pub unsafe extern "C" fn php_module_startup(
            ,
     )
        ;
-    zuf.ticks_function = Some(php_zend_helpers::transmute_const(php_run_ticks as *const ()))
+    zuf.ticks_function = Some(php_run_ticks)
        ;
     zuf.on_timeout = Some(php_zend_helpers::transmute_const(php_on_timeout as *const ()))
        ;
@@ -4075,12 +4075,12 @@ pub unsafe extern "C" fn php_module_startup(
     )
        ;
     zuf.printf_to_smart_string_function = Some(
-        php_zend_helpers::transmute_const(php_printf_to_smart_string as *const ())
+        php_printf_to_smart_string
            ,
     )
        ;
     zuf.printf_to_smart_str_function = Some(
-        php_zend_helpers::transmute_const(php_printf_to_smart_str as *const ())
+        php_printf_to_smart_str
            ,
     )
        ;
@@ -4090,7 +4090,7 @@ pub unsafe extern "C" fn php_module_startup(
     )
        ;
     zuf.resolve_path_function = Some(
-        php_zend_helpers::transmute_const(php_resolve_path_for_zend as *const ()),
+        php_resolve_path_for_zend,
     )
        ;
     zuf.random_bytes_function = Some(

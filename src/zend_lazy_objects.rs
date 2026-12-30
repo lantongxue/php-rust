@@ -699,7 +699,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             {
                 if (*(*obj).handlers).dtor_obj
                     != Some(
-                        php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ()),
+                        zend_objects_destroy_object,
                     )
                     || !(*(*obj).ce).destructor.is_null()
                 {
@@ -730,7 +730,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
             zend_hash_reverse_apply(
                 (*obj).properties,
                 Some(
-                    php_zend_helpers::transmute_const(zlo_hash_remove_dyn_props_func as *const ())
+                    zlo_hash_remove_dyn_props_func
                        ,
                 ),
             );

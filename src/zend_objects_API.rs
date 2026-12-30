@@ -522,7 +522,7 @@ pub unsafe fn zend_objects_store_call_destructors(mut objects: *mut zend_objects
                     (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 8).bits();
                     if (*(*obj).handlers).dtor_obj
                         != Some(
-                            php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ())
+                            zend_objects_destroy_object
                                ,
                         )
                         || !(*(*obj).ce).destructor.is_null()
@@ -582,7 +582,7 @@ pub unsafe fn zend_objects_store_free_object_storage(
                     (*obj).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*obj).gc.u.type_info).with_bits_set(1 << 9).bits();
                     if (*(*obj).handlers).free_obj
                         != Some(
-                            php_zend_helpers::transmute_const(zend_object_std_dtor as *const ()),
+                            zend_object_std_dtor,
                         )
                         || crate::zend_type_core::flags_any_set(zval_gc_flags((*obj).gc.u.type_info), IS_OBJ_WEAKLY_REFERENCED as uint32_t)
                     {
@@ -675,7 +675,7 @@ pub unsafe fn zend_objects_store_del(mut object: *mut zend_object) {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*object).gc.u.type_info), IS_OBJ_DESTRUCTOR_CALLED as uint32_t) {
         (*object).gc.u.type_info = crate::zend_type_core::TypeInfo::new((*object).gc.u.type_info).with_gc_flags_set(1 << 8).bits();
         if (*(*object).handlers).dtor_obj
-            != Some(php_zend_helpers::transmute_const(zend_objects_destroy_object as *const ()))
+            != Some(zend_objects_destroy_object)
             || !(*(*object).ce).destructor.is_null()
         {
             zend_gc_set_refcount(&mut (*object).gc, 1 as uint32_t);

@@ -3668,11 +3668,11 @@ pub unsafe fn zif_xml_set_element_handler(
     php_XML_SetElementHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_startElementHandler as *const ())
+            xml_startElementHandler
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(xml_endElementHandler as *const ())
+            xml_endElementHandler
                ,
         ),
     );
@@ -3809,7 +3809,7 @@ pub unsafe fn zif_xml_set_character_data_handler(
     php_XML_SetCharacterDataHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_characterDataHandler as *const ())
+            xml_characterDataHandler
                ,
         ),
     );
@@ -3852,7 +3852,7 @@ pub unsafe fn zif_xml_set_processing_instruction_handler(
     php_XML_SetProcessingInstructionHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_processingInstructionHandler as *const ())
+            xml_processingInstructionHandler
                ,
         ),
     );
@@ -3892,7 +3892,7 @@ pub unsafe fn zif_xml_set_default_handler(
     php_XML_SetDefaultHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_defaultHandler as *const ())
+            xml_defaultHandler
                ,
         ),
     );
@@ -3932,7 +3932,7 @@ pub unsafe fn zif_xml_set_unparsed_entity_decl_handler(
     php_XML_SetUnparsedEntityDeclHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_unparsedEntityDeclHandler as *const ())
+            xml_unparsedEntityDeclHandler
                ,
         ),
     );
@@ -3972,7 +3972,7 @@ pub unsafe fn zif_xml_set_notation_decl_handler(
     php_XML_SetNotationDeclHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_notationDeclHandler as *const ())
+            xml_notationDeclHandler
                ,
         ),
     );
@@ -4012,7 +4012,7 @@ pub unsafe fn zif_xml_set_external_entity_ref_handler(
     php_XML_SetExternalEntityRefHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_externalEntityRefHandler as *const ())
+            xml_externalEntityRefHandler
                ,
         ),
     );
@@ -4052,7 +4052,7 @@ pub unsafe fn zif_xml_set_start_namespace_decl_handler(
     php_XML_SetStartNamespaceDeclHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_startNamespaceDeclHandler as *const ())
+            xml_startNamespaceDeclHandler
                ,
         ),
     );
@@ -4092,7 +4092,7 @@ pub unsafe fn zif_xml_set_end_namespace_decl_handler(
     php_XML_SetEndNamespaceDeclHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_endNamespaceDeclHandler as *const ())
+            xml_endNamespaceDeclHandler
                ,
         ),
     );
@@ -4209,18 +4209,18 @@ pub unsafe fn zif_xml_parse_into_struct(
     php_XML_SetElementHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_startElementHandler as *const ())
+            xml_startElementHandler
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(xml_endElementHandler as *const ())
+            xml_endElementHandler
                ,
         ),
     );
     php_XML_SetCharacterDataHandler(
         (*parser).parser,
         Some(
-            php_zend_helpers::transmute_const(xml_characterDataHandler as *const ())
+            xml_characterDataHandler
                ,
         ),
     );

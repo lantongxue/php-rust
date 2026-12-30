@@ -2229,7 +2229,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
             true,
         ) as *mut zend_string,
         true,
-        Some(php_zend_helpers::transmute_const(php_auto_globals_create_globals as *const ())),
+        Some(php_auto_globals_create_globals),
     );
     zend_init_rsrc_plist();
     zend_init_exception_op();

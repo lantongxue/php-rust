@@ -8895,7 +8895,7 @@ unsafe fn zend_lazy_class_load(
         }
     }
     (*ce).function_table.pDestructor =
-        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ()));
+        Some(zend_function_dtor);
     if crate::zend_type_core::flags_are_clear((*ce).function_table.u.flags, HASH_FLAG_UNINITIALIZED as uint32_t) {
         let mut p: *mut Bucket = (if false {
             if ((*ce).function_table.nTableSize as size_t)
