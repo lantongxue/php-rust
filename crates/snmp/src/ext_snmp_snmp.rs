@@ -6745,7 +6745,7 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_info as *const ())
+                php_snmp_read_info
                    ,
             ),
             write_func: None,
@@ -6755,11 +6755,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_max_oids as *const ())
+                php_snmp_read_max_oids
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_write_max_oids as *const ())
+                php_snmp_write_max_oids
                    ,
             ),
         },
@@ -6768,11 +6768,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_valueretrieval as *const ())
+                php_snmp_read_valueretrieval
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_write_valueretrieval as *const ())
+                php_snmp_write_valueretrieval
                    ,
             ),
         },
@@ -6781,11 +6781,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_quick_print as *const ())
+                php_snmp_read_quick_print
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_write_quick_print as *const ())
+                php_snmp_write_quick_print
                    ,
             ),
         },
@@ -6794,11 +6794,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_enum_print as *const ())
+                php_snmp_read_enum_print
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_write_enum_print as *const ())
+                php_snmp_write_enum_print
                    ,
             ),
         },
@@ -6807,11 +6807,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_oid_output_format as *const ())
+                php_snmp_read_oid_output_format
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_write_oid_output_format as *const ())
+                php_snmp_write_oid_output_format
                    ,
             ),
         },
@@ -6820,11 +6820,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_oid_increasing_check as *const ())
+                php_snmp_read_oid_increasing_check
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_write_oid_increasing_check as *const ())
+                php_snmp_write_oid_increasing_check
                    ,
             ),
         },
@@ -6833,11 +6833,11 @@ pub static php_snmp_property_entries: php_zend_helpers::SyncStatic<[php_snmp_pro
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_read_exceptions_enabled as *const ())
+                php_snmp_read_exceptions_enabled
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(php_snmp_write_exceptions_enabled as *const ())
+                php_snmp_write_exceptions_enabled
                    ,
             ),
         },

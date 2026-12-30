@@ -2268,7 +2268,7 @@ unsafe fn mysqlnd_mysqlnd_vio_close_stream_pub(
             .expect("non-null function pointer")(net, ::core::ptr::null_mut::<php_stream>());
     }
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_vio_init_pub(
+unsafe fn mysqlnd_mysqlnd_vio_init_pub(
     net: *mut MYSQLND_VIO,
     stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
@@ -2367,7 +2367,7 @@ unsafe fn mysqlnd_mysqlnd_vio_has_valid_stream_pub(vio: *const MYSQLND_VIO) -> b
 pub static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods = {
     st_mysqlnd_vio_methods {
         init: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_vio_init_pub as *const ())
+            mysqlnd_mysqlnd_vio_init_pub
                ,
         ),
         dtor: Some(

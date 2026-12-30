@@ -3428,46 +3428,46 @@ unsafe fn odbc_stmt_close_cursor(
 pub static odbc_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_dtor as *const ()),
+            odbc_stmt_dtor,
         ),
         executer: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_execute as *const ())
+            odbc_stmt_execute
                ,
         ),
         fetcher: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_fetch as *const ())
+            odbc_stmt_fetch
                ,
         ),
         describer: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_describe as *const ())
+            odbc_stmt_describe
                ,
         ),
         get_col: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_get_col as *const ())
+            odbc_stmt_get_col
                ,
         ),
         param_hook: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_param_hook as *const ())
+            odbc_stmt_param_hook
                ,
         ),
         set_attribute: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_set_param as *const ())
+            odbc_stmt_set_param
                ,
         ),
         get_attribute: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_get_attr as *const ())
+            odbc_stmt_get_attr
                ,
         ),
         get_column_meta: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_get_column_meta as *const ())
+            odbc_stmt_get_column_meta
                ,
         ),
         next_rowset: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_next_rowset as *const ())
+            odbc_stmt_next_rowset
                ,
         ),
         cursor_closer: Some(
-            php_zend_helpers::transmute_const(odbc_stmt_close_cursor as *const ())
+            odbc_stmt_close_cursor
                ,
         ),
     }

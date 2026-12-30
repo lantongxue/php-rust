@@ -2870,7 +2870,7 @@ unsafe fn php_sapi_phpdbg_ub_write(
         length as ::core::ffi::c_int,
     ) as size_t;
 }
-unsafe extern "C" fn phpdbg_stdiop_write(
+unsafe fn phpdbg_stdiop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -3537,7 +3537,7 @@ unsafe fn main_0(
         sa_restorer: None,
     };
     signal_struct.__sigaction_handler.sa_sigaction = Some(
-        php_zend_helpers::transmute_const(phpdbg_signal_handler as *const ())
+        phpdbg_signal_handler
            ,
     )
        ;
@@ -3831,7 +3831,7 @@ unsafe fn main_0(
                     && _free.is_none();
                 phpdbg_globals.original_free_function = php_zend_helpers::transmute_const(_free);
                 _free = Some(
-                    php_zend_helpers::transmute_const(phpdbg_watch_efree as *const ())
+                    phpdbg_watch_efree
                        ,
                 );
                 if use_mm_wrappers {
@@ -4186,7 +4186,7 @@ unsafe fn main_0(
                     phpdbg_globals.io[PHPDBG_STDERR as usize].fd = fileno(stderr);
                     phpdbg_globals.php_stdiop_write = php_zend_helpers::transmute_const(php_stream_stdio_ops.write);
                     php_stream_stdio_ops.write = Some(
-                        php_zend_helpers::transmute_const(phpdbg_stdiop_write as *const ())
+                        phpdbg_stdiop_write
                            ,
                     )
                        ;

@@ -442,11 +442,11 @@ pub unsafe fn phpdbg_set_sigsafe_mem(mut buffer: *mut ::core::ffi::c_char) {
     let mut mem: *mut phpdbg_signal_safe_mem = &raw mut phpdbg_globals.sigsafe_mem;
     let phpdbg_handlers: zend_mm_handlers = _zend_mm_handlers {
         chunk_alloc: Some(
-            php_zend_helpers::transmute_const(zend_mm_mem_alloc as *const ())
+            zend_mm_mem_alloc
                ,
         ),
         chunk_free: Some(
-            php_zend_helpers::transmute_const(zend_mm_mem_free as *const ())
+            zend_mm_mem_free
                ,
         ),
         chunk_truncate: None,

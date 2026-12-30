@@ -1537,38 +1537,38 @@ unsafe fn pdo_dblib_stmt_get_column_meta(
 pub static dblib_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_dtor as *const ())
+            pdo_dblib_stmt_dtor
                ,
         ),
         executer: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_execute as *const ())
+            pdo_dblib_stmt_execute
                ,
         ),
         fetcher: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_fetch as *const ())
+            pdo_dblib_stmt_fetch
                ,
         ),
         describer: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_describe as *const ())
+            pdo_dblib_stmt_describe
                ,
         ),
         get_col: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_get_col as *const ())
+            pdo_dblib_stmt_get_col
                ,
         ),
         param_hook: None,
         set_attribute: None,
         get_attribute: None,
         get_column_meta: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_get_column_meta as *const ())
+            pdo_dblib_stmt_get_column_meta
                ,
         ),
         next_rowset: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_next_rowset as *const ())
+            pdo_dblib_stmt_next_rowset
                ,
         ),
         cursor_closer: Some(
-            php_zend_helpers::transmute_const(pdo_dblib_stmt_cursor_closer as *const ())
+            pdo_dblib_stmt_cursor_closer
                ,
         ),
     }

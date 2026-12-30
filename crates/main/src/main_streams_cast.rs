@@ -385,19 +385,19 @@ unsafe extern "C" fn stream_cookie_closer(
 static stream_cookie_functions: php_zend_helpers::SyncStatic<cookie_io_functions_t> = php_zend_helpers::SyncStatic({
     _IO_cookie_io_functions_t {
         read: Some(
-            php_zend_helpers::transmute_const(stream_cookie_reader as *const ())
+            stream_cookie_reader
                ,
         ),
         write: Some(
-            php_zend_helpers::transmute_const(stream_cookie_writer as *const ())
+            stream_cookie_writer
                ,
         ),
         seek: Some(
-            php_zend_helpers::transmute_const(stream_cookie_seeker as *const ())
+            stream_cookie_seeker
                ,
         ),
         close: Some(
-            php_zend_helpers::transmute_const(stream_cookie_closer as *const ())
+            stream_cookie_closer
                ,
         ),
     }

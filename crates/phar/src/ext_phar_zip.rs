@@ -5658,7 +5658,7 @@ pub unsafe fn phar_zip_flush(
             zend_hash_apply_with_argument(
                 &raw mut (*phar).manifest,
                 Some(
-                    php_zend_helpers::transmute_const(phar_zip_changed_apply as *const ())
+                    phar_zip_changed_apply
                        ,
                 ),
                 &raw mut pass as *mut ::core::ffi::c_void,

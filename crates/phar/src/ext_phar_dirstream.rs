@@ -936,7 +936,7 @@ unsafe fn phar_make_dirstream(
         zend_hash_sort(
             data,
             Some(
-                php_zend_helpers::transmute_const(phar_compare_dir_name as *const ())
+                phar_compare_dir_name
                    ,
             ),
             false,

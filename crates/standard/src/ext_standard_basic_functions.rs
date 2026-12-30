@@ -2878,7 +2878,7 @@ pub unsafe fn zm_activate_basic(
     _zend_hash_init(
         &raw mut basic_globals.putenv_ht,
         1 as uint32_t,
-        Some(php_zend_helpers::transmute_const(php_putenv_destructor as *const ())),
+        Some(php_putenv_destructor),
         false,
     );
     basic_globals.user_shutdown_function_names = ::core::ptr::null_mut::<HashTable>();

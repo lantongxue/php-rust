@@ -37,7 +37,7 @@ pub const SHM_R: ::core::ffi::c_int = 0o400 as ::core::ffi::c_int;
 pub const SHM_W: ::core::ffi::c_int = 0o200 as ::core::ffi::c_int;
 pub const SEG_ALLOC_SIZE_MIN: ::core::ffi::c_int =
     2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int;
-unsafe extern "C" fn create_segments(
+unsafe fn create_segments(
     mut requested_size: size_t,
     mut shared_segments_p: *mut *mut *mut zend_shared_segment_shm,
     mut shared_segments_count: *mut ::core::ffi::c_int,
@@ -169,13 +169,13 @@ unsafe extern "C" fn create_segments(
     }
     return ALLOC_SUCCESS;
 }
-unsafe extern "C" fn detach_segment(
+unsafe fn detach_segment(
     mut shared_segment: *mut zend_shared_segment_shm,
 ) -> ::core::ffi::c_int {
     shmdt((*shared_segment).common.p);
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn segment_type_size() -> size_t {
+fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment_shm>() as size_t;
 }
 pub static mut zend_alloc_shm_handlers: zend_shared_memory_handlers = unsafe {
@@ -184,17 +184,17 @@ pub static mut zend_alloc_shm_handlers: zend_shared_memory_handlers = unsafe {
             php_zend_layout::OptRustFn4<size_t, *mut *mut *mut zend_shared_segment_shm, *mut ::core::ffi::c_int, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
             create_segments_t,
         >(Some(
-            php_zend_helpers::transmute_const(create_segments as *const ())
+            create_segments
                ,
         )),
         detach_segment: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_shared_segment_shm, ::core::ffi::c_int>,
             detach_segment_t,
         >(Some(
-            php_zend_helpers::transmute_const(detach_segment as *const ())
+            detach_segment
                ,
         )),
-        segment_type_size: Some(php_zend_helpers::transmute_const(segment_type_size as *const ())),
+        segment_type_size: Some(segment_type_size),
     }
 };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

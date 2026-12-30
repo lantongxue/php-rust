@@ -1970,7 +1970,7 @@ pub unsafe extern "C" fn _php_stream_fill_read_buffer(
     return retval;
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_read(
+pub unsafe fn _php_stream_read(
     mut stream: *mut php_stream,
     mut buf: *mut ::core::ffi::c_char,
     mut size: size_t,
@@ -3929,7 +3929,7 @@ pub unsafe fn _php_stream_readdir(
     return ::core::ptr::null_mut::<php_stream_dirent>();
 }
 #[no_mangle]
-pub unsafe extern "C" fn _php_stream_open_wrapper_ex(
+pub unsafe fn _php_stream_open_wrapper_ex(
     mut path: *const ::core::ffi::c_char,
     mut mode: *const ::core::ffi::c_char,
     mut options: ::core::ffi::c_int,
@@ -4388,7 +4388,7 @@ pub unsafe fn php_stream_context_get_uri_parser(
     return php_uri_get_parser((*uri_parser_name).value.str_0 as *mut zend_string)
         as *const php_uri_parser;
 }
-pub unsafe extern "C" fn php_stream_dirent_alphasort(
+pub unsafe fn php_stream_dirent_alphasort(
     mut a: *mut *const zend_string,
     mut b: *mut *const zend_string,
 ) -> ::core::ffi::c_int {
@@ -4397,7 +4397,7 @@ pub unsafe extern "C" fn php_stream_dirent_alphasort(
         &raw const (**b).val as *const ::core::ffi::c_char,
     );
 }
-pub unsafe extern "C" fn php_stream_dirent_alphasortr(
+pub unsafe fn php_stream_dirent_alphasortr(
     mut a: *mut *const zend_string,
     mut b: *mut *const zend_string,
 ) -> ::core::ffi::c_int {

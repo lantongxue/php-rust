@@ -4350,7 +4350,7 @@ unsafe fn phar_update_cached_entry(
     phar_metadata_tracker_clone(&raw mut (*entry).metadata_tracker);
     return ZEND_HASH_APPLY_KEEP;
 }
-unsafe extern "C" fn phar_manifest_copy_ctor(mut zv: *mut zval) {
+unsafe fn phar_manifest_copy_ctor(mut zv: *mut zval) {
     let mut info: *mut phar_entry_info = (if false {
         if ::core::mem::size_of::<phar_entry_info>() as usize <= 8 as usize {
             _emalloc_8()
@@ -4549,18 +4549,18 @@ unsafe fn phar_copy_cached_phar(mut pphar: *mut *mut phar_archive_data) {
     _zend_hash_init(
         &raw mut newmanifest,
         ::core::mem::size_of::<phar_entry_info>() as uint32_t,
-        Some(php_zend_helpers::transmute_const(destroy_phar_manifest_entry as *const ())),
+        Some(destroy_phar_manifest_entry),
         false,
     );
     zend_hash_copy(
         &raw mut newmanifest,
         &raw mut (**pphar).manifest,
-        Some(php_zend_helpers::transmute_const(phar_manifest_copy_ctor as *const ())),
+        Some(phar_manifest_copy_ctor),
     );
     zend_hash_apply_with_argument(
         &raw mut newmanifest,
         Some(
-            php_zend_helpers::transmute_const(phar_update_cached_entry as *const ())
+            phar_update_cached_entry
                ,
         ),
         phar as *mut ::core::ffi::c_void,

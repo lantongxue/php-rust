@@ -80,7 +80,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: '@' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_break_at as *const ())
+                phpdbg_do_break_at
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -100,7 +100,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: '~' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_break_del as *const ())
+                phpdbg_do_break_del
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

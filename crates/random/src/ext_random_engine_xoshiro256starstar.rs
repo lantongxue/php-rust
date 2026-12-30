@@ -406,10 +406,10 @@ pub static php_random_algo_xoshiro256starstar: php_random_algo = {
                ,
         ),
         serialize: Some(
-            php_zend_helpers::transmute_const(serialize as *const ()),
+            serialize,
         ),
         unserialize: Some(
-            php_zend_helpers::transmute_const(unserialize as *const ()),
+            unserialize,
         ),
     }
 };

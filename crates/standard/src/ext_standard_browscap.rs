@@ -653,7 +653,7 @@ unsafe fn browscap_entry_dtor(mut zvalue: *mut zval) {
     }
     _efree(entry as *mut ::core::ffi::c_void);
 }
-unsafe extern "C" fn browscap_entry_dtor_persistent(mut zvalue: *mut zval) {
+unsafe fn browscap_entry_dtor_persistent(mut zvalue: *mut zval) {
     let mut entry: *mut browscap_entry = (*zvalue).value.ptr as *mut browscap_entry;
     zend_string_release_ex(
         (*entry).pattern as *mut zend_string,
@@ -1668,7 +1668,7 @@ unsafe fn browscap_read_file(
         (*browdata).htab,
         0 as uint32_t,
         if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
-            Some(php_zend_helpers::transmute_const(browscap_entry_dtor_persistent as *const ()))
+            Some(browscap_entry_dtor_persistent)
         } else {
             Some(browscap_entry_dtor)
         },
@@ -1902,7 +1902,7 @@ unsafe fn browscap_bdata_dtor(mut bdata: *mut browser_data, mut persistent: bool
     (*bdata).filename[0 as ::core::ffi::c_int as usize] = '\0' as i32 as ::core::ffi::c_char;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnChangeBrowscap(
+pub unsafe fn OnChangeBrowscap(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,

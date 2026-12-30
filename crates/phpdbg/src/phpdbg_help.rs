@@ -1112,7 +1112,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'a' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_help_aliases as *const ())
+                phpdbg_do_help_aliases
                    ,
             ),
             subs: (&raw const phpdbg_prompt_commands as *const phpdbg_command_t)

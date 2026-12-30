@@ -2232,41 +2232,41 @@ unsafe fn pgsql_stmt_get_attr(
 pub static pgsql_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_dtor as *const ())
+            pgsql_stmt_dtor
                ,
         ),
         executer: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_execute as *const ())
+            pgsql_stmt_execute
                ,
         ),
         fetcher: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_fetch as *const ())
+            pgsql_stmt_fetch
                ,
         ),
         describer: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_describe as *const ())
+            pgsql_stmt_describe
                ,
         ),
         get_col: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_get_col as *const ())
+            pgsql_stmt_get_col
                ,
         ),
         param_hook: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_param_hook as *const ())
+            pgsql_stmt_param_hook
                ,
         ),
         set_attribute: None,
         get_attribute: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_get_attr as *const ())
+            pgsql_stmt_get_attr
                ,
         ),
         get_column_meta: Some(
-            php_zend_helpers::transmute_const(pgsql_stmt_get_column_meta as *const ())
+            pgsql_stmt_get_column_meta
                ,
         ),
         next_rowset: None,
         cursor_closer: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_stmt_cursor_closer as *const ())
+            pdo_pgsql_stmt_cursor_closer
                ,
         ),
     }

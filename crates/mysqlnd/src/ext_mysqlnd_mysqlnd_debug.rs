@@ -1136,7 +1136,7 @@ unsafe fn mysqlnd_mysqlnd_debug_func_leave_pub(
     zend_stack_del_top(&raw mut (*self_0).call_stack);
     return PASS;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_debug_close_pub(
+unsafe fn mysqlnd_mysqlnd_debug_close_pub(
     mut self_0: *mut MYSQLND_DEBUG,
 ) -> enum_func_status {
     if php_zend_type_core::ptr_is_present((*self_0).stream.is_null()) {
@@ -1545,7 +1545,7 @@ pub static mut mysqlnd_mysqlnd_debug_methods: st_mysqlnd_debug_methods = {
                ,
         ),
         close: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_debug_close_pub as *const ())
+            mysqlnd_mysqlnd_debug_close_pub
                ,
         ),
         free_handle: Some(

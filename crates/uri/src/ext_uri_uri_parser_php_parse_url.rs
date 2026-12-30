@@ -243,7 +243,7 @@ unsafe fn decode_component(
         }
     };
 }
-unsafe extern "C" fn uri_parser_php_parse_url_scheme_read(
+unsafe fn uri_parser_php_parse_url_scheme_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -264,7 +264,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_scheme_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_username_read(
+unsafe fn uri_parser_php_parse_url_username_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -285,7 +285,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_username_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_password_read(
+unsafe fn uri_parser_php_parse_url_password_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -306,7 +306,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_password_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_host_read(
+unsafe fn uri_parser_php_parse_url_host_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -327,7 +327,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_host_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_port_read(
+unsafe fn uri_parser_php_parse_url_port_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -342,7 +342,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_port_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_path_read(
+unsafe fn uri_parser_php_parse_url_path_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -363,7 +363,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_path_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_query_read(
+unsafe fn uri_parser_php_parse_url_query_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -384,7 +384,7 @@ unsafe extern "C" fn uri_parser_php_parse_url_query_read(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn uri_parser_php_parse_url_fragment_read(
+unsafe fn uri_parser_php_parse_url_fragment_read(
     mut uri: *mut ::core::ffi::c_void,
     mut read_mode: php_uri_component_read_mode,
     mut retval: *mut zval,
@@ -446,56 +446,56 @@ pub static php_uri_parser_php_parse_url: php_zend_helpers::SyncStatic<php_uri_pa
         property_handler: C2RustUnnamed_15 {
             scheme: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_scheme_read as *const ())
+                    uri_parser_php_parse_url_scheme_read
                        ,
                 ),
                 write: None,
             },
             username: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_username_read as *const ())
+                    uri_parser_php_parse_url_username_read
                        ,
                 ),
                 write: None,
             },
             password: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_password_read as *const ())
+                    uri_parser_php_parse_url_password_read
                        ,
                 ),
                 write: None,
             },
             host: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_host_read as *const ())
+                    uri_parser_php_parse_url_host_read
                        ,
                 ),
                 write: None,
             },
             port: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_port_read as *const ())
+                    uri_parser_php_parse_url_port_read
                        ,
                 ),
                 write: None,
             },
             path: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_path_read as *const ())
+                    uri_parser_php_parse_url_path_read
                        ,
                 ),
                 write: None,
             },
             query: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_query_read as *const ())
+                    uri_parser_php_parse_url_query_read
                        ,
                 ),
                 write: None,
             },
             fragment: php_uri_property_handler {
                 read: Some(
-                    php_zend_helpers::transmute_const(uri_parser_php_parse_url_fragment_read as *const ())
+                    uri_parser_php_parse_url_fragment_read
                        ,
                 ),
                 write: None,

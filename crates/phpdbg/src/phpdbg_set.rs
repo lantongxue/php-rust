@@ -843,7 +843,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'p' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_prompt as *const ())
+                phpdbg_do_set_prompt
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -863,7 +863,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'P' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_pagination as *const ())
+                phpdbg_do_set_pagination
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -883,7 +883,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_color as *const ())
+                phpdbg_do_set_color
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -903,7 +903,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'C' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_colors as *const ())
+                phpdbg_do_set_colors
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -923,7 +923,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'b' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_break as *const ())
+                phpdbg_do_set_break
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -943,7 +943,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'B' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_breaks as *const ())
+                phpdbg_do_set_breaks
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -963,7 +963,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'q' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_quiet as *const ())
+                phpdbg_do_set_quiet
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -983,7 +983,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 's' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_stepping as *const ())
+                phpdbg_do_set_stepping
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1003,7 +1003,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'r' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_refcount as *const ())
+                phpdbg_do_set_refcount
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1023,7 +1023,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_set_lines as *const ())
+                phpdbg_do_set_lines
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

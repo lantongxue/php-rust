@@ -3425,7 +3425,7 @@ pub unsafe fn zif_set_time_limit(
     zend_string_release_ex(key as *mut zend_string, false_0 != 0);
     zend_string_release_ex(time_0 as *mut zend_string, false_0 != 0);
 }
-pub unsafe extern "C" fn php_fopen_wrapper_for_zend(
+pub unsafe fn php_fopen_wrapper_for_zend(
     mut filename: *mut zend_string,
     mut opened_path: *mut *mut zend_string,
 ) -> *mut FILE {
@@ -3541,7 +3541,7 @@ pub unsafe extern "C" fn php_stream_open_for_zend_ex(
     }
     return FAILURE;
 }
-pub unsafe extern "C" fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut zend_string {
+pub unsafe fn php_resolve_path_for_zend(mut filename: *mut zend_string) -> *mut zend_string {
     return php_resolve_path(
         &raw mut (*filename).val as *mut ::core::ffi::c_char,
         (*filename).len,

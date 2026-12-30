@@ -2921,12 +2921,12 @@ pub unsafe fn redis_config_response(
         == REDIS_CTX_BOOL as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         )
     } else {
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_raw as *const ())
+            redis_mbulk_reply_zipped_raw
                ,
         )
     });
@@ -2948,12 +2948,12 @@ pub unsafe fn redis_zrange_response(
         == REDIS_CTX_WITHSCORES as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_keys_dbl as *const ())
+            redis_mbulk_reply_zipped_keys_dbl
                ,
         )
     } else {
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         )
     });
@@ -2975,12 +2975,12 @@ pub unsafe fn redis_randmember_response(
         == REDIS_CTX_COUNT as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         )
     } else {
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         )
     });
@@ -3368,12 +3368,12 @@ pub unsafe fn redis_zadd_response(
         == REDIS_CTX_INCR as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_double_response as *const ())
+            redis_bulk_double_response
                ,
         )
     } else {
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         )
     });
@@ -3395,12 +3395,12 @@ pub unsafe fn redis_increx_response(
         == REDIS_CTX_INCR as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_double as *const ())
+            redis_mbulk_reply_double
                ,
         )
     } else {
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         )
     });

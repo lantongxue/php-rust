@@ -14,7 +14,7 @@ use php_zend_helpers::sys::{memcpy};
 unsafe fn mysqlnd_read_buffer_is_empty(buffer: *const MYSQLND_READ_BUFFER) -> bool {
     return if php_zend_type_core::value_is_nonzero((*buffer).len) { FALSE } else { TRUE } != 0;
 }
-unsafe extern "C" fn mysqlnd_read_buffer_read(
+unsafe fn mysqlnd_read_buffer_read(
     mut buffer: *mut MYSQLND_READ_BUFFER,
     count: size_t,
     mut dest: *mut zend_uchar,
@@ -57,7 +57,7 @@ pub unsafe extern "C" fn mysqlnd_create_read_buffer(count: size_t) -> *mut MYSQL
         mysqlnd_read_buffer_is_empty,
     );
     (*ret).read = Some(
-        php_zend_helpers::transmute_const(mysqlnd_read_buffer_read as *const ())
+        mysqlnd_read_buffer_read
            ,
     )
        ;

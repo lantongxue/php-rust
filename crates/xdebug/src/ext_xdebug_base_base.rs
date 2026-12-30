@@ -1247,7 +1247,7 @@ unsafe fn collect_params_internal(
         }
     }
 }
-unsafe extern "C" fn collect_params(
+unsafe fn collect_params(
     mut fse: *mut function_stack_entry,
     mut zdata: *mut zend_execute_data,
     mut op_array: *mut zend_op_array,
@@ -1872,7 +1872,7 @@ unsafe fn should_run_user_handler_wrapper(
     }
     return !should_run_user_handler(execute_data);
 }
-pub unsafe extern "C" fn xdebug_execute_ex(mut execute_data: *mut zend_execute_data) {
+pub unsafe fn xdebug_execute_ex(mut execute_data: *mut zend_execute_data) {
     let mut run_user_handler: bool = should_run_user_handler_wrapper(execute_data);
     if run_user_handler {
         xdebug_execute_user_code_begin(execute_data);
@@ -2348,7 +2348,7 @@ pub unsafe extern "C" fn xdebug_base_minit(
     );
     xdebug_old_execute_ex = zend_execute_ex;
     zend_execute_ex = Some(
-        php_zend_helpers::transmute_const(xdebug_execute_ex as *const ()),
+        xdebug_execute_ex,
     );
     xdebug_globals.globals.base.error_reporting_override = 0 as zend_long;
     xdebug_globals.globals.base.error_reporting_overridden = 0 as ::core::ffi::c_int
@@ -2720,7 +2720,7 @@ unsafe fn xdebug_throw_exception_hook(mut exception: *mut zend_object) {
 }
 pub unsafe fn xdebug_base_use_xdebug_throw_exception_hook() {
     zend_throw_exception_hook = Some(
-        php_zend_helpers::transmute_const(xdebug_throw_exception_hook as *const ()),
+        xdebug_throw_exception_hook,
     );
 }
 pub unsafe fn zif_xdebug_set_time_limit(

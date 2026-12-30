@@ -1621,7 +1621,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_read_compressed_packet_from_stream_and_fill_read_b
     }
     return retval;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_pfc_decode_pub(
+unsafe fn mysqlnd_mysqlnd_pfc_decode_pub(
     uncompressed_data: *mut zend_uchar,
     uncompressed_data_len: size_t,
     compressed_data: *const zend_uchar,
@@ -1683,7 +1683,7 @@ unsafe extern "C" fn mysqlnd_mysqlnd_pfc_decode_pub(
         FAIL as ::core::ffi::c_int
     }) as enum_func_status;
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_pfc_encode_pub(
+unsafe fn mysqlnd_mysqlnd_pfc_encode_pub(
     mut compress_buffer: *mut zend_uchar,
     mut compress_buffer_len: *mut size_t,
     uncompressed_data: *const zend_uchar,
@@ -1939,7 +1939,7 @@ unsafe fn mysqlnd_mysqlnd_pfc_free_contents_pub(mut pfc: *mut MYSQLND_PFC) {
         (*(*pfc).data).sha256_server_public_key = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-unsafe extern "C" fn mysqlnd_mysqlnd_pfc_init_pub(
+unsafe fn mysqlnd_mysqlnd_pfc_init_pub(
     pfc: *mut MYSQLND_PFC,
     stats: *mut MYSQLND_STATS,
     error_info: *mut MYSQLND_ERROR_INFO,
@@ -1990,7 +1990,7 @@ pub static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
     st_mysqlnd_protocol_packet_frame_codec_methods = {
     st_mysqlnd_protocol_packet_frame_codec_methods {
         init: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_pfc_init_pub as *const ())
+            mysqlnd_mysqlnd_pfc_init_pub
                ,
         ),
         dtor: Some(
@@ -2006,11 +2006,11 @@ pub static mut mysqlnd_mysqlnd_protocol_packet_frame_codec_methods:
                ,
         ),
         decode: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_pfc_decode_pub as *const ())
+            mysqlnd_mysqlnd_pfc_decode_pub
                ,
         ),
         encode: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_pfc_encode_pub as *const ())
+            mysqlnd_mysqlnd_pfc_encode_pub
                ,
         ),
         send: Some(

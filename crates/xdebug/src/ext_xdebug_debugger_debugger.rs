@@ -702,13 +702,13 @@ pub unsafe fn xdebug_init_debugger_globals(
     (*xg).suppress_return_value_step = 0 as ::core::ffi::c_int != 0;
     if sapi_module.ub_write
         != Some(
-            php_zend_helpers::transmute_const(xdebug_ub_write as *const ())
+            xdebug_ub_write
                ,
         )
     {
         xdebug_orig_ub_write = sapi_module.ub_write;
         sapi_module.ub_write = Some(
-            php_zend_helpers::transmute_const(xdebug_ub_write as *const ())
+            xdebug_ub_write
                ,
         );
     }
@@ -1888,7 +1888,7 @@ pub unsafe extern "C" fn xdebug_debugger_handle_breakpoints(
         }
     }
 }
-unsafe extern "C" fn xdebug_ub_write(
+unsafe fn xdebug_ub_write(
     mut string: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> size_t {
@@ -1909,7 +1909,7 @@ unsafe fn xdebug_hook_output_handlers() {
     if xdebug_orig_ub_write.is_none() {
         xdebug_orig_ub_write = sapi_module.ub_write;
         sapi_module.ub_write = Some(
-            php_zend_helpers::transmute_const(xdebug_ub_write as *const ())
+            xdebug_ub_write
                ,
         );
     }

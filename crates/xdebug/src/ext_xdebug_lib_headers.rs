@@ -344,7 +344,7 @@ unsafe fn xdebug_header_remove_with_prefix(
         }
     }
 }
-unsafe extern "C" fn xdebug_header_handler(
+unsafe fn xdebug_header_handler(
     mut h: *mut sapi_header_struct,
     mut op: sapi_header_op_enum,
     mut s: *mut sapi_headers_struct,
@@ -396,7 +396,7 @@ pub unsafe fn xdebug_lib_zend_startup_overload_sapi_headers() {
     }
     xdebug_orig_header_handler = sapi_module.header_handler;
     sapi_module.header_handler = Some(
-        php_zend_helpers::transmute_const(xdebug_header_handler as *const ())
+        xdebug_header_handler
            ,
     )
        ;

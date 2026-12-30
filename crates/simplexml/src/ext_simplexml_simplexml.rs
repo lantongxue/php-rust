@@ -4159,7 +4159,7 @@ pub unsafe fn zim_SimpleXMLElement_addAttribute(
         xmlFree.expect("non-null function pointer")(prefix as *mut ::core::ffi::c_void);
     }
 }
-unsafe extern "C" fn cast_object(
+unsafe fn cast_object(
     mut object: *mut zval,
     mut type_0: ::core::ffi::c_int,
     mut contents: *mut ::core::ffi::c_char,
@@ -5685,7 +5685,7 @@ pub unsafe fn zm_startup_simplexml(
     php_libxml_register_export(
         ce_SimpleXMLElement,
         Some(
-            php_zend_helpers::transmute_const(simplexml_export_node as *const ())
+            simplexml_export_node
                ,
         ),
     );

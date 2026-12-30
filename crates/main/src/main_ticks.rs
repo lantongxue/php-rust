@@ -266,7 +266,7 @@ unsafe fn php_tick_iterator(
         (*data).arg,
     );
 }
-pub unsafe extern "C" fn php_run_ticks(mut count: ::core::ffi::c_int) {
+pub unsafe fn php_run_ticks(mut count: ::core::ffi::c_int) {
     zend_llist_apply_with_argument(
         &raw mut core_globals.tick_functions,
         ::core::mem::transmute::<

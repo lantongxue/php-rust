@@ -1924,7 +1924,7 @@ pub unsafe fn pdo_sqlite_create_function_internal(
                 (flags | SQLITE_UTF8 as zend_long) as ::core::ffi::c_int,
                 func as *mut ::core::ffi::c_void,
                 Some(
-                    php_zend_helpers::transmute_const(php_sqlite3_func_callback as *const ())
+                    php_sqlite3_func_callback
                        ,
                 ),
                 None,
@@ -2180,11 +2180,11 @@ pub unsafe fn pdo_sqlite_create_aggregate_internal(
                 func as *mut ::core::ffi::c_void,
                 None,
                 Some(
-                    php_zend_helpers::transmute_const(php_sqlite3_func_step_callback as *const ())
+                    php_sqlite3_func_step_callback
                        ,
                 ),
                 Some(
-                    php_zend_helpers::transmute_const(php_sqlite3_func_final_callback as *const ())
+                    php_sqlite3_func_final_callback
                        ,
                 ),
             );
@@ -2382,7 +2382,7 @@ pub unsafe fn zim_PDO_SQLite_Ext_sqliteCreateCollation(
         ),
     );
 }
-extern "C" fn get_driver_methods(
+fn get_driver_methods(
     mut dbh: *mut pdo_dbh_t,
     mut kind: ::core::ffi::c_int,
 ) -> *const zend_function_entry {
@@ -2428,55 +2428,55 @@ unsafe fn pdo_sqlite_get_gc(
 }
 static sqlite_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(php_zend_helpers::transmute_const(sqlite_handle_closer as *const ())),
+        closer: Some(sqlite_handle_closer),
         preparer: Some(
-            php_zend_helpers::transmute_const(sqlite_handle_preparer as *const ())
+            sqlite_handle_preparer
                ,
         ),
         doer: Some(
-            php_zend_helpers::transmute_const(sqlite_handle_doer as *const ())
+            sqlite_handle_doer
                ,
         ),
         quoter: Some(
-            php_zend_helpers::transmute_const(sqlite_handle_quoter as *const ())
+            sqlite_handle_quoter
                ,
         ),
-        begin: Some(php_zend_helpers::transmute_const(sqlite_handle_begin as *const ())),
-        commit: Some(php_zend_helpers::transmute_const(sqlite_handle_commit as *const ())),
-        rollback: Some(php_zend_helpers::transmute_const(sqlite_handle_rollback as *const ())),
+        begin: Some(sqlite_handle_begin),
+        commit: Some(sqlite_handle_commit),
+        rollback: Some(sqlite_handle_rollback),
         set_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_set_attr as *const ())
+            pdo_sqlite_set_attr
                ,
         ),
         last_id: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_last_insert_id as *const ())
+            pdo_sqlite_last_insert_id
                ,
         ),
         fetch_err: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_fetch_error_func as *const ())
+            pdo_sqlite_fetch_error_func
                ,
         ),
         get_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_get_attribute as *const ())
+            pdo_sqlite_get_attribute
                ,
         ),
         check_liveness: None,
         get_driver_methods: Some(
-            php_zend_helpers::transmute_const(get_driver_methods as *const ())
+            get_driver_methods
                ,
         ),
         persistent_shutdown: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_request_shutdown as *const ()),
+            pdo_sqlite_request_shutdown,
         ),
         in_transaction: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_in_transaction as *const ()),
+            pdo_sqlite_in_transaction,
         ),
         get_gc: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_get_gc as *const ())
+            pdo_sqlite_get_gc
                ,
         ),
         scanner: Some(
-            php_zend_helpers::transmute_const(pdo_sqlite_scanner as *const ()),
+            pdo_sqlite_scanner,
         ),
     }
 });
@@ -2719,7 +2719,7 @@ unsafe fn pdo_sqlite_handle_factory(
             sqlite3_set_authorizer(
                 (*H).db,
                 Some(
-                    php_zend_helpers::transmute_const(authorizer as *const ())
+                    authorizer
                        ,
                 ),
                 H as *mut ::core::ffi::c_void,

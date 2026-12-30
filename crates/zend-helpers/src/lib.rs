@@ -86,7 +86,7 @@ pub unsafe fn zval_get_type(mut pz: *const zval) -> u8 {
 }
 
 #[inline(always)]
-pub extern "C" fn zval_gc_flags(gc_type_info: u32) -> u32 {
+pub fn zval_gc_flags(gc_type_info: u32) -> u32 {
     gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as u32
 }
 
@@ -3408,7 +3408,7 @@ pub unsafe fn zend_ast_get_constant_name(mut ast: *mut zend_ast) -> *mut zend_st
     return (*(ast as *mut zend_ast_zval)).val.value.str_0 as *mut zend_string;
 }
 
-pub extern "C" fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
+pub fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 

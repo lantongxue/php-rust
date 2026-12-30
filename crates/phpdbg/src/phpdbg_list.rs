@@ -864,7 +864,7 @@ pub unsafe extern "C" fn phpdbg_list_function_byname(
     phpdbg_globals.sigsegv_bailout = __orig_bailout;
     _efree(func_name as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn phpdbg_compile_file(
+pub unsafe fn phpdbg_compile_file(
     mut file: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
@@ -1233,7 +1233,7 @@ pub unsafe extern "C" fn phpdbg_compile_file(
     );
     return ret;
 }
-pub unsafe extern "C" fn phpdbg_init_compile_file(
+pub unsafe fn phpdbg_init_compile_file(
     mut file: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
@@ -1282,7 +1282,7 @@ pub unsafe extern "C" fn phpdbg_init_compile_file(
     }
     return op_array;
 }
-pub unsafe extern "C" fn phpdbg_compile_string(
+pub unsafe fn phpdbg_compile_string(
     mut source_string: *mut zend_string,
     mut filename: *const ::core::ffi::c_char,
     mut position: zend_compile_position,
@@ -1612,12 +1612,12 @@ pub unsafe fn phpdbg_init_list() {
        ;
     phpdbg_globals.compile_string = php_zend_helpers::transmute_const(zend_compile_string);
     zend_compile_file = Some(
-        php_zend_helpers::transmute_const(phpdbg_compile_file as *const ())
+        phpdbg_compile_file
            ,
     )
        ;
     zend_compile_string = Some(
-        php_zend_helpers::transmute_const(phpdbg_compile_string as *const ())
+        phpdbg_compile_string
            ,
     )
        ;
@@ -1626,7 +1626,7 @@ pub unsafe fn phpdbg_list_update() {
     phpdbg_globals.init_compile_file = php_zend_helpers::transmute_const(zend_compile_file)
        ;
     zend_compile_file = Some(
-        php_zend_helpers::transmute_const(phpdbg_init_compile_file as *const ())
+        phpdbg_init_compile_file
            ,
     )
        ;
@@ -1657,7 +1657,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_list_lines as *const ())
+                phpdbg_do_list_lines
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1677,7 +1677,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_list_class as *const ())
+                phpdbg_do_list_class
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1697,7 +1697,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_list_method as *const ())
+                phpdbg_do_list_method
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1717,7 +1717,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_list_func as *const ())
+                phpdbg_do_list_func
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

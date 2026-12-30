@@ -821,7 +821,7 @@ pub static mut pdo_module_entry: zend_module_entry = {
     }
 };
 #[no_mangle]
-pub unsafe extern "C" fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_result {
+pub unsafe fn php_pdo_register_driver(mut driver: *const pdo_driver_t) -> zend_result {
     if (*driver).api_version != PDO_DRIVER_API as zend_ulong {
         zend_error_noreturn(
             E_ERROR,
@@ -877,7 +877,7 @@ pub unsafe extern "C" fn php_pdo_unregister_driver(mut driver: *const pdo_driver
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn php_pdo_register_driver_specific_ce(
+pub unsafe fn php_pdo_register_driver_specific_ce(
     mut driver: *const pdo_driver_t,
     mut ce: *mut zend_class_entry,
 ) -> zend_result {
@@ -1183,7 +1183,7 @@ pub unsafe fn zm_startup_pdo(
     );
     le_ppdo = zend_register_list_destructors_ex(
         None,
-        Some(php_zend_helpers::transmute_const(php_pdo_pdbh_dtor as *const ())),
+        Some(php_pdo_pdbh_dtor),
         b"PDO persistent database\0" as *const u8 as *const ::core::ffi::c_char,
         module_number,
     );

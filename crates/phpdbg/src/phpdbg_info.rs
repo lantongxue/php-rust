@@ -2040,7 +2040,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'b' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_break as *const ())
+                phpdbg_do_info_break
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2058,7 +2058,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'F' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_files as *const ())
+                phpdbg_do_info_files
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2076,7 +2076,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_classes as *const ())
+                phpdbg_do_info_classes
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2094,7 +2094,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_funcs as *const ())
+                phpdbg_do_info_funcs
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2112,7 +2112,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'e' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_error as *const ())
+                phpdbg_do_info_error
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2131,7 +2131,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'd' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_constants as *const ())
+                phpdbg_do_info_constants
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2149,7 +2149,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'v' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_vars as *const ())
+                phpdbg_do_info_vars
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2167,7 +2167,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'g' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_globals as *const ())
+                phpdbg_do_info_globals
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2186,7 +2186,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'l' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_literal as *const ())
+                phpdbg_do_info_literal
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -2205,7 +2205,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_info_memory as *const ())
+                phpdbg_do_info_memory
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

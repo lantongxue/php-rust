@@ -4358,62 +4358,62 @@ unsafe fn pdo_pgsql_get_gc(
 }
 static pgsql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(php_zend_helpers::transmute_const(pgsql_handle_closer as *const ())),
+        closer: Some(pgsql_handle_closer),
         preparer: Some(
-            php_zend_helpers::transmute_const(pgsql_handle_preparer as *const ())
+            pgsql_handle_preparer
                ,
         ),
         doer: Some(
-            php_zend_helpers::transmute_const(pgsql_handle_doer as *const ())
+            pgsql_handle_doer
                ,
         ),
         quoter: Some(
-            php_zend_helpers::transmute_const(pgsql_handle_quoter as *const ())
+            pgsql_handle_quoter
                ,
         ),
-        begin: Some(php_zend_helpers::transmute_const(pgsql_handle_begin as *const ())),
+        begin: Some(pgsql_handle_begin),
         commit: Some(
-            php_zend_helpers::transmute_const(pgsql_handle_commit as *const ()),
+            pgsql_handle_commit,
         ),
         rollback: Some(
-            php_zend_helpers::transmute_const(pgsql_handle_rollback as *const ()),
+            pgsql_handle_rollback,
         ),
         set_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_set_attr as *const ())
+            pdo_pgsql_set_attr
                ,
         ),
         last_id: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_last_insert_id as *const ())
+            pdo_pgsql_last_insert_id
                ,
         ),
         fetch_err: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_fetch_error_func as *const ())
+            pdo_pgsql_fetch_error_func
                ,
         ),
         get_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_get_attribute as *const ())
+            pdo_pgsql_get_attribute
                ,
         ),
         check_liveness: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_check_liveness as *const ())
+            pdo_pgsql_check_liveness
                ,
         ),
         get_driver_methods: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_get_driver_methods as *const ())
+            pdo_pgsql_get_driver_methods
                ,
         ),
         persistent_shutdown: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_request_shutdown as *const ()),
+            pdo_pgsql_request_shutdown,
         ),
         in_transaction: Some(
-            php_zend_helpers::transmute_const(pgsql_handle_in_transaction as *const ()),
+            pgsql_handle_in_transaction,
         ),
         get_gc: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_get_gc as *const ())
+            pdo_pgsql_get_gc
                ,
         ),
         scanner: Some(
-            php_zend_helpers::transmute_const(pdo_pgsql_scanner as *const ())
+            pdo_pgsql_scanner
                ,
         ),
     }
@@ -4615,7 +4615,7 @@ unsafe fn pdo_pgsql_handle_factory(
         PQsetNoticeProcessor(
             (*H).server,
             Some(
-                php_zend_helpers::transmute_const(_pdo_pgsql_notice as *const ())
+                _pdo_pgsql_notice
                    ,
             ),
             dbh as *mut ::core::ffi::c_void,

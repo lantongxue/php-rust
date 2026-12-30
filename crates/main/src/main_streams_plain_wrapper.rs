@@ -1052,7 +1052,7 @@ pub unsafe extern "C" fn _php_stream_fopen_from_pipe(
     (*stream).flags |= PHP_STREAM_FLAG_NO_SEEK as uint32_t;
     return stream;
 }
-unsafe extern "C" fn php_stdiop_write(
+unsafe fn php_stdiop_write(
     mut stream: *mut php_stream,
     mut buf: *const ::core::ffi::c_char,
     mut count: size_t,
@@ -1614,7 +1614,7 @@ unsafe fn php_stdiop_set_option(
 pub static mut php_stream_stdio_ops: php_stream_ops = {
     _php_stream_ops {
         write: Some(
-            php_zend_helpers::transmute_const(php_stdiop_write as *const ())
+            php_stdiop_write
                ,
         ),
         read: Some(

@@ -2988,44 +2988,44 @@ unsafe fn pdo_firebird_stmt_cursor_closer(
 pub static firebird_stmt_methods: pdo_stmt_methods = {
     pdo_stmt_methods {
         dtor: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_dtor as *const ())
+            pdo_firebird_stmt_dtor
                ,
         ),
         executer: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_execute as *const ())
+            pdo_firebird_stmt_execute
                ,
         ),
         fetcher: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_fetch as *const ())
+            pdo_firebird_stmt_fetch
                ,
         ),
         describer: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_describe as *const ())
+            pdo_firebird_stmt_describe
                ,
         ),
         get_col: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_get_col as *const ())
+            pdo_firebird_stmt_get_col
                ,
         ),
         param_hook: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_param_hook as *const ())
+            pdo_firebird_stmt_param_hook
                ,
         ),
         set_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_set_attribute as *const ())
+            pdo_firebird_stmt_set_attribute
                ,
         ),
         get_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_get_attribute as *const ())
+            pdo_firebird_stmt_get_attribute
                ,
         ),
         get_column_meta: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_get_column_meta as *const ())
+            pdo_firebird_stmt_get_column_meta
                ,
         ),
         next_rowset: None,
         cursor_closer: Some(
-            php_zend_helpers::transmute_const(pdo_firebird_stmt_cursor_closer as *const ())
+            pdo_firebird_stmt_cursor_closer
                ,
         ),
     }

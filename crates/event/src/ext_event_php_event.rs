@@ -2041,7 +2041,7 @@ unsafe fn read_property(
     }
     return retval;
 }
-unsafe extern "C" fn write_property(
+unsafe fn write_property(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut value: *mut zval,
@@ -2298,7 +2298,7 @@ unsafe fn object_get_debug_info(
     }
     return retval;
 }
-unsafe extern "C" fn get_property_ptr_ptr(
+unsafe fn get_property_ptr_ptr(
     mut object: *mut zend_object,
     mut member: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -2328,7 +2328,7 @@ unsafe extern "C" fn get_property_ptr_ptr(
     }
     return retval;
 }
-unsafe extern "C" fn get_properties(
+unsafe fn get_properties(
     mut object: *mut zend_object,
     mut obj: *mut ::core::ffi::c_void,
     mut prop_handler: *mut HashTable,
@@ -2398,7 +2398,7 @@ unsafe extern "C" fn get_properties(
     }
     return props;
 }
-unsafe extern "C" fn get_gc(
+unsafe fn get_gc(
     mut object: *mut zend_object,
     mut gc_data: *mut *mut zval,
     mut gc_count: *mut ::core::ffi::c_int,

@@ -1052,7 +1052,7 @@ use php_zend_helpers::DBG_ERR_FMT;
 
 use php_zend_helpers::DBG_ENTER;
 
-unsafe extern "C" fn mysqlnd_mysqlnd_command_set_option_pub(
+unsafe fn mysqlnd_mysqlnd_command_set_option_pub(
     conn: *mut MYSQLND_CONN_DATA,
     option: enum_mysqlnd_server_option,
 ) -> enum_func_status {
@@ -2230,7 +2230,7 @@ unsafe fn mysqlnd_mysqlnd_command_handshake_pub(
 pub static mut mysqlnd_mysqlnd_command_methods: st_mysqlnd_command_methods = {
     st_mysqlnd_command_methods {
         set_option: Some(
-            php_zend_helpers::transmute_const(mysqlnd_mysqlnd_command_set_option_pub as *const ())
+            mysqlnd_mysqlnd_command_set_option_pub
                ,
         ),
         debug: Some(

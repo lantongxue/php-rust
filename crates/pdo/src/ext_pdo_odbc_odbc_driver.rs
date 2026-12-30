@@ -1503,36 +1503,36 @@ unsafe fn odbc_handle_check_liveness(mut dbh: *mut pdo_dbh_t) -> zend_result {
 }
 static odbc_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(php_zend_helpers::transmute_const(odbc_handle_closer as *const ())),
+        closer: Some(odbc_handle_closer),
         preparer: Some(
-            php_zend_helpers::transmute_const(odbc_handle_preparer as *const ())
+            odbc_handle_preparer
                ,
         ),
         doer: Some(
-            php_zend_helpers::transmute_const(odbc_handle_doer as *const ())
+            odbc_handle_doer
                ,
         ),
         quoter: None,
-        begin: Some(php_zend_helpers::transmute_const(odbc_handle_begin as *const ())),
-        commit: Some(php_zend_helpers::transmute_const(odbc_handle_commit as *const ())),
+        begin: Some(odbc_handle_begin),
+        commit: Some(odbc_handle_commit),
         rollback: Some(
-            php_zend_helpers::transmute_const(odbc_handle_rollback as *const ()),
+            odbc_handle_rollback,
         ),
         set_attribute: Some(
-            php_zend_helpers::transmute_const(odbc_handle_set_attr as *const ())
+            odbc_handle_set_attr
                ,
         ),
         last_id: None,
         fetch_err: Some(
-            php_zend_helpers::transmute_const(pdo_odbc_fetch_error_func as *const ())
+            pdo_odbc_fetch_error_func
                ,
         ),
         get_attribute: Some(
-            php_zend_helpers::transmute_const(odbc_handle_get_attr as *const ())
+            odbc_handle_get_attr
                ,
         ),
         check_liveness: Some(
-            php_zend_helpers::transmute_const(odbc_handle_check_liveness as *const ())
+            odbc_handle_check_liveness
                ,
         ),
         get_driver_methods: None,

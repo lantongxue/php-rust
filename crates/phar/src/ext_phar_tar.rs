@@ -2781,7 +2781,7 @@ pub unsafe fn phar_tar_flush(
     zend_hash_apply_with_argument(
         &raw mut (*phar).manifest,
         Some(
-            php_zend_helpers::transmute_const(phar_tar_setupmetadata as *const ())
+            phar_tar_setupmetadata
                ,
         ),
         &raw mut pass as *mut ::core::ffi::c_void,
@@ -2796,7 +2796,7 @@ pub unsafe fn phar_tar_flush(
     zend_hash_apply_with_argument(
         &raw mut (*phar).manifest,
         Some(
-            php_zend_helpers::transmute_const(phar_tar_writeheaders as *const ())
+            phar_tar_writeheaders
                ,
         ),
         &raw mut pass as *mut ::core::ffi::c_void,

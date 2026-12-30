@@ -37,7 +37,7 @@ pub const MAP_FAILED: *mut ::core::ffi::c_void =
 pub const O_RDWR: ::core::ffi::c_int = 0o2 as ::core::ffi::c_int;
 pub const O_CREAT: ::core::ffi::c_int = 0o100 as ::core::ffi::c_int;
 pub const O_TRUNC: ::core::ffi::c_int = 0o1000 as ::core::ffi::c_int;
-unsafe extern "C" fn create_segments(
+unsafe fn create_segments(
     mut requested_size: size_t,
     mut shared_segments_p: *mut *mut *mut zend_shared_segment_posix,
     mut shared_segments_count: *mut ::core::ffi::c_int,
@@ -101,14 +101,14 @@ unsafe extern "C" fn create_segments(
     (*shared_segment).common.size = requested_size;
     return ALLOC_SUCCESS;
 }
-unsafe extern "C" fn detach_segment(
+unsafe fn detach_segment(
     mut shared_segment: *mut zend_shared_segment_posix,
 ) -> ::core::ffi::c_int {
     munmap((*shared_segment).common.p, (*shared_segment).common.size);
     close((*shared_segment).shm_fd);
     return 0 as ::core::ffi::c_int;
 }
-extern "C" fn segment_type_size() -> size_t {
+fn segment_type_size() -> size_t {
     return ::core::mem::size_of::<zend_shared_segment_posix>() as size_t;
 }
 pub static mut zend_alloc_posix_handlers: zend_shared_memory_handlers = unsafe {
@@ -117,17 +117,17 @@ pub static mut zend_alloc_posix_handlers: zend_shared_memory_handlers = unsafe {
             php_zend_layout::OptRustFn4<size_t, *mut *mut *mut zend_shared_segment_posix, *mut ::core::ffi::c_int, *mut *const ::core::ffi::c_char, ::core::ffi::c_int>,
             create_segments_t,
         >(Some(
-            php_zend_helpers::transmute_const(create_segments as *const ())
+            create_segments
                ,
         )),
         detach_segment: ::core::mem::transmute::<
             php_zend_layout::OptRustFn1<*mut zend_shared_segment_posix, ::core::ffi::c_int>,
             detach_segment_t,
         >(Some(
-            php_zend_helpers::transmute_const(detach_segment as *const ())
+            detach_segment
                ,
         )),
-        segment_type_size: Some(php_zend_helpers::transmute_const(segment_type_size as *const ())),
+        segment_type_size: Some(segment_type_size),
     }
 };
 pub const PROT_READ: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;

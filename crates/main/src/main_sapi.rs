@@ -111,7 +111,7 @@ unsafe fn efree(ptr: *mut c_void) {
 }
 
 // main/SAPI.c:48-63 (_type_dtor, sapi_globals_ctor/dtor).
-unsafe extern "C" fn type_dtor(zv: *mut zval) {
+unsafe fn type_dtor(zv: *mut zval) {
     libc::free((*zv).value.ptr);
 }
 
@@ -120,7 +120,7 @@ unsafe fn sapi_globals_ctor(globals: *mut sapi_globals_struct) {
     _zend_hash_init(
         &raw mut (*globals).known_post_content_types,
         8,
-        Some(php_zend_helpers::transmute_const(type_dtor as *const ())),
+        Some(type_dtor),
         true,
     );
     php_setup_sapi_content_types();

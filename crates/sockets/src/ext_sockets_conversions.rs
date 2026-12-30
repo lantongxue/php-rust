@@ -1494,7 +1494,7 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_sa_family as *const ())
+                to_zval_read_sa_family
                    ,
             ),
         },
@@ -1509,7 +1509,7 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_sin_addr as *const ())
+                to_zval_read_sin_addr
                    ,
             ),
         },
@@ -1524,7 +1524,7 @@ static mut descriptors_sockaddr_in: [field_descriptor; 4] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_net_uint16 as *const ())
+                to_zval_read_net_uint16
                    ,
             ),
         },
@@ -1662,7 +1662,7 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_sa_family as *const ())
+                to_zval_read_sa_family
                    ,
             ),
         },
@@ -1677,7 +1677,7 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_sin6_addr as *const ())
+                to_zval_read_sin6_addr
                    ,
             ),
         },
@@ -1692,7 +1692,7 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_net_uint16 as *const ())
+                to_zval_read_net_uint16
                    ,
             ),
         },
@@ -1707,7 +1707,7 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_uint32 as *const ())
+                to_zval_read_uint32
                    ,
             ),
         },
@@ -1722,7 +1722,7 @@ static mut descriptors_sockaddr_in6: [field_descriptor; 6] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_uint32 as *const ())
+                to_zval_read_uint32
                    ,
             ),
         },
@@ -1843,7 +1843,7 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_sa_family as *const ())
+                to_zval_read_sa_family
                    ,
             ),
         },
@@ -1858,7 +1858,7 @@ static mut descriptors_sockaddr_un: [field_descriptor; 3] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_sun_path as *const ())
+                to_zval_read_sun_path
                    ,
             ),
         },
@@ -2488,7 +2488,7 @@ unsafe fn to_zval_read_control(
                 field_offset: 8 as size_t,
                 from_zval: None,
                 to_zval: Some(
-                    php_zend_helpers::transmute_const(to_zval_read_int as *const ())
+                    to_zval_read_int
                        ,
                 ),
             },
@@ -2500,7 +2500,7 @@ unsafe fn to_zval_read_control(
                 field_offset: 12 as size_t,
                 from_zval: None,
                 to_zval: Some(
-                    php_zend_helpers::transmute_const(to_zval_read_int as *const ())
+                    to_zval_read_int
                        ,
                 ),
             },
@@ -2512,7 +2512,7 @@ unsafe fn to_zval_read_control(
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
-                    php_zend_helpers::transmute_const(to_zval_read_cmsg_data as *const ())
+                    to_zval_read_cmsg_data
                        ,
                 ),
             },
@@ -3015,7 +3015,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
-                    php_zend_helpers::transmute_const(to_zval_read_name as *const ())
+                    to_zval_read_name
                        ,
                 ),
             },
@@ -3027,7 +3027,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
-                    php_zend_helpers::transmute_const(to_zval_read_control_array as *const ())
+                    to_zval_read_control_array
                        ,
                 ),
             },
@@ -3039,7 +3039,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 field_offset: 0 as size_t,
                 from_zval: None,
                 to_zval: Some(
-                    php_zend_helpers::transmute_const(to_zval_read_iov as *const ())
+                    to_zval_read_iov
                        ,
                 ),
             },
@@ -3051,7 +3051,7 @@ pub unsafe extern "C" fn to_zval_read_msghdr(
                 field_offset: 48 as size_t,
                 from_zval: None,
                 to_zval: Some(
-                    php_zend_helpers::transmute_const(to_zval_read_int as *const ())
+                    to_zval_read_int
                        ,
                 ),
             },
@@ -3140,7 +3140,7 @@ static mut descriptors_in6_pktinfo: [field_descriptor; 3] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_sin6_addr as *const ())
+                to_zval_read_sin6_addr
                    ,
             ),
         },
@@ -3155,7 +3155,7 @@ static mut descriptors_in6_pktinfo: [field_descriptor; 3] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_unsigned as *const ())
+                to_zval_read_unsigned
                    ,
             ),
         },
@@ -3220,7 +3220,7 @@ static mut descriptors_ucred: [field_descriptor; 4] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_pid_t as *const ())
+                to_zval_read_pid_t
                    ,
             ),
         },
@@ -3235,7 +3235,7 @@ static mut descriptors_ucred: [field_descriptor; 4] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_uid_t as *const ())
+                to_zval_read_uid_t
                    ,
             ),
         },
@@ -3250,7 +3250,7 @@ static mut descriptors_ucred: [field_descriptor; 4] = {
                    ,
             ),
             to_zval: Some(
-                php_zend_helpers::transmute_const(to_zval_read_uid_t as *const ())
+                to_zval_read_uid_t
                    ,
             ),
         },

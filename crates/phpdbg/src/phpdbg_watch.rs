@@ -4019,7 +4019,7 @@ pub unsafe fn phpdbg_print_changed_zvals() -> ::core::ffi::c_int {
     phpdbg_globals.watchpoint_hit = false;
     return ret;
 }
-pub unsafe extern "C" fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
+pub unsafe fn phpdbg_watch_efree(mut ptr: *mut ::core::ffi::c_void) {
     let mut result: *mut phpdbg_btree_result = ::core::ptr::null_mut::<
         phpdbg_btree_result,
     >();

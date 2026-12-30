@@ -1247,7 +1247,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'e' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_print_exec as *const ())
+                phpdbg_do_print_exec
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1266,7 +1266,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'o' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_print_opline as *const ())
+                phpdbg_do_print_opline
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1285,7 +1285,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'c' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_print_class as *const ())
+                phpdbg_do_print_class
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1305,7 +1305,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'm' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_print_method as *const ())
+                phpdbg_do_print_method
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1325,7 +1325,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 'f' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_print_func as *const ())
+                phpdbg_do_print_func
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),
@@ -1345,7 +1345,7 @@ unsafe fn run_static_initializers() {
                 .wrapping_sub(1 as size_t),
             alias: 's' as i32 as ::core::ffi::c_char,
             handler: Some(
-                php_zend_helpers::transmute_const(phpdbg_do_print_stack as *const ())
+                phpdbg_do_print_stack
                    ,
             ),
             subs: ::core::ptr::null::<phpdbg_command_t>(),

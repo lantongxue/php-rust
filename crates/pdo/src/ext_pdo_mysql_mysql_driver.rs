@@ -2355,51 +2355,51 @@ unsafe fn pdo_mysql_in_transaction(mut dbh: *mut pdo_dbh_t) -> bool {
 }
 static mysql_methods: php_zend_helpers::SyncStatic<pdo_dbh_methods> = php_zend_helpers::SyncStatic({
     pdo_dbh_methods {
-        closer: Some(php_zend_helpers::transmute_const(mysql_handle_closer as *const ())),
+        closer: Some(mysql_handle_closer),
         preparer: Some(
-            php_zend_helpers::transmute_const(mysql_handle_preparer as *const ())
+            mysql_handle_preparer
                ,
         ),
         doer: Some(
-            php_zend_helpers::transmute_const(mysql_handle_doer as *const ())
+            mysql_handle_doer
                ,
         ),
         quoter: Some(
-            php_zend_helpers::transmute_const(mysql_handle_quoter as *const ())
+            mysql_handle_quoter
                ,
         ),
-        begin: Some(php_zend_helpers::transmute_const(mysql_handle_begin as *const ())),
-        commit: Some(php_zend_helpers::transmute_const(mysql_handle_commit as *const ())),
-        rollback: Some(php_zend_helpers::transmute_const(mysql_handle_rollback as *const ())),
+        begin: Some(mysql_handle_begin),
+        commit: Some(mysql_handle_commit),
+        rollback: Some(mysql_handle_rollback),
         set_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_set_attribute as *const ())
+            pdo_mysql_set_attribute
                ,
         ),
         last_id: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_last_insert_id as *const ())
+            pdo_mysql_last_insert_id
                ,
         ),
         fetch_err: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_fetch_error_func as *const ())
+            pdo_mysql_fetch_error_func
                ,
         ),
         get_attribute: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_get_attribute as *const ())
+            pdo_mysql_get_attribute
                ,
         ),
         check_liveness: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_check_liveness as *const ()),
+            pdo_mysql_check_liveness,
         ),
         get_driver_methods: None,
         persistent_shutdown: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_request_shutdown as *const ()),
+            pdo_mysql_request_shutdown,
         ),
         in_transaction: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_in_transaction as *const ()),
+            pdo_mysql_in_transaction,
         ),
         get_gc: None,
         scanner: Some(
-            php_zend_helpers::transmute_const(pdo_mysql_scanner as *const ()),
+            pdo_mysql_scanner,
         ),
     }
 });

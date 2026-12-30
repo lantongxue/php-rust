@@ -1285,7 +1285,7 @@ pub unsafe fn zif_spl_classes(
         0 as ::core::ffi::c_int,
     );
 }
-unsafe extern "C" fn spl_autoload(
+unsafe fn spl_autoload(
     mut class_name: *mut zend_string,
     mut lc_name: *mut zend_string,
     mut ext: *const ::core::ffi::c_char,
@@ -1648,7 +1648,7 @@ unsafe fn autoload_func_info_equals(
         && (*alfi1).ce == (*alfi2).ce
         && (*alfi1).closure == (*alfi2).closure;
 }
-pub unsafe extern "C" fn spl_perform_autoload(
+pub unsafe fn spl_perform_autoload(
     mut class_name: *mut zend_string,
     mut lc_name: *mut zend_string,
 ) -> *mut zend_class_entry {
@@ -3630,7 +3630,7 @@ pub unsafe fn zm_startup_spl(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     zend_autoload = Some(
-        php_zend_helpers::transmute_const(spl_perform_autoload as *const ())
+        spl_perform_autoload
            ,
     )
        ;
