@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
+use crate::ext_pdo_pdo_dbh::pdo_handle_error;
 use php_zend_helpers::sys::{poll};
 use php_zend_helpers::sys::{PQfreemem, PQlibVersion, __errno_location, strcpy, strpbrk, strtoul};
 use php_zend_helpers::sys::{free, memchr, memcpy, strcmp, strlen, strstr};
@@ -48,7 +49,6 @@ extern "C" {
         inquery: *mut zend_string,
         outquery: *mut *mut zend_string,
     ) -> ::core::ffi::c_int;
-    fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
     fn zend_spprintf(

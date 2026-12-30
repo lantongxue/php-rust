@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_err_dtor;
+use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -11,12 +12,6 @@ pub struct tds_dblib_loginrec {
 }
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

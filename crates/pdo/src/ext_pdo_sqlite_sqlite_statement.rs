@@ -5,12 +5,6 @@ extern "C" {
         persistent: bool,
     ) -> *mut zend_string;
     fn php_pdo_stmt_set_column_count(stmt: *mut pdo_stmt_t, new_count: ::core::ffi::c_int);
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
     fn _pdo_sqlite_error(
         dbh: *mut pdo_dbh_t,
         stmt: *mut pdo_stmt_t,
@@ -594,6 +588,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
+use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{__sigsetjmp, strlen};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

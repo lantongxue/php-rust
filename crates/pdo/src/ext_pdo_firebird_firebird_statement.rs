@@ -13,21 +13,7 @@ extern "C" {
         persistent: bool,
     ) -> *mut zend_string;
     fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
-    fn php_firebird_set_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        state: *const ::core::ffi::c_char,
-        state_len: size_t,
-        msg: *const ::core::ffi::c_char,
-        msg_len: size_t,
-    );
     fn php_firebird_commit_transaction(dbh: *mut pdo_dbh_t, retain: bool) -> bool;
-    fn pdo_raise_impl_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        sqlstate: *mut ::core::ffi::c_char,
-        supp: *const ::core::ffi::c_char,
-    );
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -702,6 +688,8 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
+use crate::ext_pdo_firebird_firebird_driver::php_firebird_set_error;
+use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{memcpy, memmove, strftime, strlen, strncasecmp};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

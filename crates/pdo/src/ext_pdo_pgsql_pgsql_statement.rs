@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
+use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_close_lob_streams;
 use php_zend_helpers::sys::{PQfreemem, strtoul};
 use php_zend_helpers::sys::{strcmp, strlen, strncmp};
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_lob_stream_ops;
@@ -24,7 +25,6 @@ extern "C" {
         persistent: bool,
     ) -> *mut zend_string;
     fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
-    fn pdo_pgsql_close_lob_streams(dbh: *mut pdo_dbh_t);
     fn _pdo_pgsql_error(
         dbh: *mut pdo_dbh_t,
         stmt: *mut pdo_stmt_t,

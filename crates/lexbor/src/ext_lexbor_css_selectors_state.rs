@@ -7,6 +7,10 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_clean_all;
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_append_next;
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_append_next;
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_selectors_remove;
+use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_remove;
 use crate::ext_lexbor_css_log::lxb_css_log_format;
 use crate::ext_lexbor_css_log::lxb_css_log_not_supported;
 use crate::ext_lexbor_css_selectors_pseudo::lxb_css_selector_pseudo_class_by_name;
@@ -37,7 +41,6 @@ extern "C" {
         back: lxb_css_parser_state_f,
         ctx: *mut ::core::ffi::c_void,
     ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_selector_remove(selector: *mut lxb_css_selector_t);
     fn lxb_css_selector_pseudo_function_by_id(
         id: ::core::ffi::c_uint,
         is_class: bool,
@@ -56,27 +59,15 @@ extern "C" {
     fn lxb_css_selector_pseudo_class_function_by_id(
         id: ::core::ffi::c_uint,
     ) -> *const lxb_css_selectors_pseudo_data_func_t;
-    fn lxb_css_selector_list_selectors_remove(
-        selectors: *mut lxb_css_selectors_t,
-        list: *mut lxb_css_selector_list_t,
-    );
     fn lxb_css_selector_list_destroy_chain(list: *mut lxb_css_selector_list_t);
     fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
     fn lxb_css_selector_list_create(
         mem: *mut lxb_css_memory_t,
     ) -> *mut lxb_css_selector_list_t;
-    fn lxb_css_selector_list_append_next(
-        dist: *mut lxb_css_selector_list_t,
-        src: *mut lxb_css_selector_list_t,
-    );
     fn lxb_css_selector_destroy(selector: *mut lxb_css_selector_t);
     fn lxb_css_selector_create(
         list: *mut lxb_css_selector_list_t,
     ) -> *mut lxb_css_selector_t;
-    fn lxb_css_selector_append_next(
-        dist: *mut lxb_css_selector_t,
-        src: *mut lxb_css_selector_t,
-    );
     fn lxb_css_parser_unexpected_status(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_parser_unexpected(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
