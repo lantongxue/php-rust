@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl4::{phpdbg_print};
 use php_zend_helpers::core_api3::{zend_fetch_debug_backtrace, zend_generator_freeze_call_stack, zend_generator_restore_call_stack};
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use php_c2rust_main::main_output::php_output_activate;
@@ -28,12 +29,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut output_globals: zend_output_globals;
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;

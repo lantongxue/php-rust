@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{bufferevent_openssl_socket_new, evhttp_connection_base_bufferevent_new, evhttp_connection_get_base, evhttp_connection_get_peer, evhttp_connection_set_closecb, evhttp_connection_set_local_address, evhttp_connection_set_local_port, evhttp_connection_set_max_body_size, evhttp_connection_set_max_headers_size, evhttp_connection_set_retries, evhttp_connection_set_timeout, evhttp_make_request};
 use php_zend_helpers::decl3::{SSL_new, SSL_set_ex_data};
 use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use crate::ext_event_php_event::php_event_base_ce;
@@ -18,60 +19,7 @@ pub type evhttp_connection = php_zend_layout::EvhttpConnection;
 pub type evhttp_request = php_zend_layout::EvhttpRequest;
 pub type ssl_st = php_zend_layout::SslSt;
 pub type ssl_ctx_st = php_zend_layout::SslCtxSt;
-extern "C" {
-    fn bufferevent_openssl_socket_new(
-        base: *mut event_base,
-        fd: ::core::ffi::c_int,
-        ssl: *mut ssl_st,
-        state: bufferevent_ssl_state,
-        options: ::core::ffi::c_int,
-    ) -> *mut bufferevent;
-    fn evhttp_connection_base_bufferevent_new(
-        base: *mut event_base,
-        dnsbase: *mut evdns_base,
-        bev: *mut bufferevent,
-        address: *const ::core::ffi::c_char,
-        port: uint16_t,
-    ) -> *mut evhttp_connection;
-    fn evhttp_connection_get_base(req: *mut evhttp_connection) -> *mut event_base;
-    fn evhttp_connection_set_max_headers_size(
-        evcon: *mut evhttp_connection,
-        new_max_headers_size: ssize_t,
-    );
-    fn evhttp_connection_set_max_body_size(
-        evcon: *mut evhttp_connection,
-        new_max_body_size: ssize_t,
-    );
-    fn evhttp_connection_set_local_address(
-        evcon: *mut evhttp_connection,
-        address: *const ::core::ffi::c_char,
-    );
-    fn evhttp_connection_set_local_port(evcon: *mut evhttp_connection, port: uint16_t);
-    fn evhttp_connection_set_timeout(
-        evcon: *mut evhttp_connection,
-        timeout_in_secs: ::core::ffi::c_int,
-    );
-    fn evhttp_connection_set_retries(
-        evcon: *mut evhttp_connection,
-        retry_max: ::core::ffi::c_int,
-    );
-    fn evhttp_connection_set_closecb(
-        evcon: *mut evhttp_connection,
-        _: php_zend_layout::OptRustFn2<*mut evhttp_connection, *mut ::core::ffi::c_void, ()>,
-        _: *mut ::core::ffi::c_void,
-    );
-    fn evhttp_connection_get_peer(
-        evcon: *mut evhttp_connection,
-        address: *mut *mut ::core::ffi::c_char,
-        port: *mut uint16_t,
-    );
-    fn evhttp_make_request(
-        evcon: *mut evhttp_connection,
-        req: *mut evhttp_request,
-        type_0: evhttp_cmd_type,
-        uri: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

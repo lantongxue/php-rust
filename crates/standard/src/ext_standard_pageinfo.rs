@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_get_stat};
 use php_zend_helpers::sys::{getpid};
 use php_zend_helpers::core_api::{zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{getgid, getuid};
@@ -23,7 +24,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn sapi_get_stat() -> *mut zend_stat_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

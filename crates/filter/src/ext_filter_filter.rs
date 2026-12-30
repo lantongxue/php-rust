@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_register_input_filter};
 use php_zend_helpers::core_api3::{_femalloc, zend_call_stack_size_error, zend_is_auto_global, zend_parse_arg_long_slow};
 use php_zend_helpers::core_api2::{zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
@@ -40,10 +41,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
-    fn sapi_register_input_filter(
-        input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
-        input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
-    ) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;

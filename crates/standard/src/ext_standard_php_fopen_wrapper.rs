@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_read_post_block};
 use php_zend_helpers::sys::{close, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp, strstr, strtoll};
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_value_error, zend_throw_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup};
@@ -127,7 +128,6 @@ extern "C" {
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_read_post_block(buffer: *mut ::core::ffi::c_char, buflen: size_t) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

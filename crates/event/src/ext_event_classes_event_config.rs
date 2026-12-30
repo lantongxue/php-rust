@@ -1,29 +1,10 @@
+use php_zend_helpers::decl4::{event_config_avoid_method, event_config_new, event_config_require_features, event_config_set_flag, event_config_set_max_dispatch_interval};
 use crate::ext_event_php_event::php_event_get_exception;
 use php_zend_helpers::core_api::{zend_parse_parameters, zend_throw_exception_ex, zend_wrong_parameters_none_error};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_config = php_zend_layout::EventConfig;
-extern "C" {
-    fn event_config_new() -> *mut event_config;
-    fn event_config_avoid_method(
-        cfg: *mut event_config,
-        method: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn event_config_require_features(
-        cfg: *mut event_config,
-        feature: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn event_config_set_flag(
-        cfg: *mut event_config,
-        flag: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn event_config_set_max_dispatch_interval(
-        cfg: *mut event_config,
-        max_interval: *const timeval,
-        max_callbacks: ::core::ffi::c_int,
-        min_priority: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

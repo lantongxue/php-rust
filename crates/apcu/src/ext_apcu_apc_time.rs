@@ -1,8 +1,7 @@
+use php_zend_helpers::decl4::{sapi_get_request_time};
 use crate::ext_apcu_php_apc::apcu_globals;
 use php_zend_helpers::sys::{time};
-extern "C" {
-    fn sapi_get_request_time() -> ::core::ffi::c_double;
-}
+
 pub type __int64_t = i64;
 pub type __time_t = ::core::ffi::c_long;
 pub type time_t = __time_t;

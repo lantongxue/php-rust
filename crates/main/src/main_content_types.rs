@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_helpers::decl4::{sapi_read_standard_form_data, sapi_register_default_post_reader, sapi_register_input_filter, sapi_register_post_entries, sapi_register_treat_data};
 use crate::main_rfc1867::rfc1867_post_handler;
 use php_zend_helpers::sys::{strcmp};
 use crate::main_variables::php_std_post_handler;
@@ -19,18 +20,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int;
-    fn sapi_register_default_post_reader(
-        default_post_reader: php_zend_layout::OptRustFn0<()>,
-    ) -> ::core::ffi::c_int;
-    fn sapi_register_treat_data(
-        treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
-    ) -> ::core::ffi::c_int;
-    fn sapi_register_input_filter(
-        input_filter: php_zend_layout::OptRustFn5<::core::ffi::c_int, *const ::core::ffi::c_char, *mut *mut ::core::ffi::c_char, size_t, *mut size_t, ::core::ffi::c_uint>,
-        input_filter_init: php_zend_layout::OptRustFn0<::core::ffi::c_uint>,
-    ) -> ::core::ffi::c_int;
-    fn sapi_read_standard_form_data();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

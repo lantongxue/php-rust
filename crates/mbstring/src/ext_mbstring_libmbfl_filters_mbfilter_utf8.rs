@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{mbfl_filt_conv_common_flush, mbfl_filt_conv_illegal_output, mbfl_filt_conv_sjis_mobile_flush};
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfl_bisec_srch2;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_kddi2unicode;
@@ -5,12 +6,6 @@ use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_docomo
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_sb2unicode;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
 extern "C" {
-    fn mbfl_filt_conv_sjis_mobile_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_illegal_output(
-        c: ::core::ffi::c_int,
-        filter: *mut mbfl_convert_filter,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
     fn mbfilter_unicode2sjis_emoji_sb(
         c: ::core::ffi::c_int,
         s1: *mut ::core::ffi::c_int,

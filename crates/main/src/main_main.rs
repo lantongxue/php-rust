@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, tsrm_realpath, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_stream_init, zend_stream_shutdown, zend_unregister_ini_entries_ex};
 use crate::main_streams::_php_stream_read;
 use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_error_zstr, zend_hash_add_empty_element, zend_long_to_str, zend_parse_parameters, zend_register_bool_constant, zend_register_double_constant, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
@@ -212,18 +213,6 @@ extern "C" {
     fn zend_init_internal_run_time_cache();
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_activate();
-    fn sapi_header_op(op: sapi_header_op_enum, arg: *mut ::core::ffi::c_void)
-        -> ::core::ffi::c_int;
-    fn sapi_add_header_ex(
-        header_line: *const ::core::ffi::c_char,
-        header_line_len: size_t,
-        duplicate: bool,
-        replace: bool,
-    ) -> ::core::ffi::c_int;
-    fn sapi_flush() -> ::core::ffi::c_int;
-    fn sapi_get_stat() -> *mut zend_stat_t;
-    fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char;
     fn asctime_r(__tp: *const tm, __buf: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn php_clear_stat_cache(
         clear_realpath_cache: bool,

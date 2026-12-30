@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl4::{sapi_handle_post, sapi_read_post_data};
 use php_zend_helpers::core_api3::{_zend_mem_block_size, _zend_mm_alloc, _zend_mm_free, _zend_mm_realloc, destroy_op_array, object_init_with_constructor, php_uri_get_parser, php_uri_parse_to_struct, zend_add_attribute, zend_add_system_entropy, zend_alloc_ce_cache, zend_ast_destroy, zend_ast_export, zend_call_method, zend_call_method_if_exists, zend_call_stack_get, zend_compile_string_to_ast, zend_declare_class_constant_ex, zend_declare_typed_class_constant, zend_declare_typed_property, zend_enum_add_case_cstr, zend_enum_get_case_cstr, zend_execute, zend_get_called_scope, zend_is_auto_global_str, zend_mark_internal_attribute, zend_mm_gc, zend_mm_get_heap, zend_mm_set_heap, zend_mm_shutdown, zend_mm_startup, zend_new_array_singleton, zend_new_pair, zend_optimizer_register_pass, zend_parse_arg_class, zend_parse_arg_number_or_str_slow, zend_register_functions, zend_register_internal_enum, zend_register_list_destructors_ex, zend_set_local_var, zend_std_get_method, zend_std_get_static_method, zend_type_to_string, zend_vspprintf, zend_weakrefs_hash_add, zend_weakrefs_hash_clean, zend_weakrefs_hash_del};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateStr, OnUpdateStrNotEmpty, _call_user_function_impl, _php_stream_free, _php_stream_read, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, zend_call_function, zend_fetch_resource2_ex, zend_ini_boolean_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity, zend_ini_parse_uquantity, zend_lookup_class, zend_objects_new, zend_register_class_alias_ex, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_register_resource, zend_strndup, zend_unregister_ini_entries_ex, zend_update_property_ex};
 use php_c2rust_opcache::ext_opcache_zend_accelerator_api::opcache_preloading;
@@ -83,8 +84,6 @@ extern "C" {
     static mut zend_ce_countable: *mut zend_class_entry;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
-    fn sapi_read_post_data();
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

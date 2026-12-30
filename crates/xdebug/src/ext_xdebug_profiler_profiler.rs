@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_header_op};
 use php_zend_helpers::decl2::{xdebug_hash_add_or_update, xdebug_hash_extended_find, xdebug_show_fname};
 use php_zend_helpers::core_api3::{zend_memory_peak_usage, zend_memory_usage};
 use crate::ext_xdebug_lib_file::xdebug_file_init;
@@ -37,10 +38,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_header_op(
-        op: sapi_header_op_enum,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

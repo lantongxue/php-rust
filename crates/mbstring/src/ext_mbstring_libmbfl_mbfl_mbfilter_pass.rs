@@ -1,7 +1,6 @@
+use php_zend_helpers::decl4::{mbfl_filt_conv_common_flush};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
-extern "C" {
-    fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-}
+
 pub type size_t = usize;
 pub type __uint32_t = u32;
 pub type __uint64_t = u64;

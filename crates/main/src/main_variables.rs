@@ -34,8 +34,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
-    fn sapi_get_request_time() -> ::core::ffi::c_double;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -456,6 +454,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
+use php_zend_helpers::decl4::{sapi_get_request_time, sapi_handle_post};
 use php_zend_helpers::core_api3::{php_raw_url_decode, php_url_decode, zend_activate_auto_globals, zend_new_array_singleton, zend_register_auto_global};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_array_destroy, zend_array_dup, zend_error, zend_hash_find, zend_hash_index_del, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_real_init_mixed, zend_hash_str_del, zend_hash_str_find, zend_hash_str_update, zend_hash_str_update_ind, zend_hash_update, zend_hash_update_ind, zend_throw_error};

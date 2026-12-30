@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_activate, sapi_get_request_time};
 use php_zend_helpers::core_api2::{php_output_end_all, php_output_set_status, zend_get_executed_filename_ex, zend_lookup_class_ex};
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, zend_error, zend_error_at, zend_hash_add_empty_element, zend_hash_del, zend_hash_del_bucket, zend_hash_destroy, zend_hash_extend, zend_hash_index_del, zend_hash_set_bucket_key, zend_hash_sort_ex, zval_ptr_dtor, zval_update_constant_ex};
@@ -168,8 +169,6 @@ extern "C" {
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_activate();
-    fn sapi_get_request_time() -> ::core::ffi::c_double;
     fn php_child_init();
     fn php_request_startup() -> zend_result;
     fn php_request_shutdown(dummy: *mut ::core::ffi::c_void);

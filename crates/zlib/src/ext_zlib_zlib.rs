@@ -1,4 +1,5 @@
 // The format strings below need a static, NUL-terminated status message.
+use php_zend_helpers::decl4::{sapi_add_header_ex};
 use php_zend_helpers::core_api3::{_safe_ferealloc, php_le_stream_context, zend_is_auto_global};
 use php_zend_helpers::core_api2::{OnUpdateLong, OnUpdateString, _php_stream_free, _php_stream_get_line, add_index_string, zend_fetch_resource_ex, zend_ini_boolean_displayer_cb, zend_ini_parse_quantity_warn, zend_ini_string, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_file::zif_fclose;
@@ -62,12 +63,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_add_header_ex(
-        header_line: *const ::core::ffi::c_char,
-        header_line_len: size_t,
-        duplicate: bool,
-        replace: bool,
-    ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
     fn zlibVersion() -> *const ::core::ffi::c_char;

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_handle_post, sapi_read_post_data};
 use php_zend_helpers::core_api3::{zend_check_property_access, zend_double_to_str, zend_new_pair};
 use php_zend_helpers::core_api2::{zend_ini_parse_quantity, zend_string_concat2, zend_string_concat3, zend_unmangle_property_name_ex};
 use crate::ext_standard_url::php_url_encode;
@@ -62,8 +63,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
-    fn sapi_read_post_data();
     static mut zend_ce_request_parse_body_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;

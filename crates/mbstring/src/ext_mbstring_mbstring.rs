@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{mbfl_encoding_preferred_mime_name, mbfl_get_supported_encodings, mbfl_name2encoding, mbfl_name2encoding_ex, mbfl_no2encoding, mbfl_no2language, mbfl_strcut, sapi_add_header_ex, sapi_read_standard_form_data, sapi_register_post_entries, sapi_register_treat_data, sapi_unregister_post_entry};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, zend_ini_boolean_displayer_cb, zend_ini_str, zend_ini_str_ex, zend_register_ini_entries_ex, zend_str_tolower, zend_string_concat2, zend_unregister_ini_entries_ex};
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_header, php_info_print_table_row, php_info_print_table_start, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_hash_add, zend_hash_destroy, zend_hash_index_add, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_try_get_long};
@@ -101,29 +102,12 @@ extern "C" {
     fn php_mb_regex_set_mbctype(enc: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn php_mb_regex_set_default_mbctype(encname: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn php_mb_regex_globals_free(pglobals: *mut zend_mb_regex_globals);
-    fn mbfl_strcut(
-        string: *mut mbfl_string,
-        result: *mut mbfl_string,
-        from: size_t,
-        length: size_t,
-    ) -> *mut mbfl_string;
-    fn mbfl_no2language(no_language: mbfl_no_language) -> *const mbfl_language;
-    fn mbfl_no2encoding(no_encoding: mbfl_no_encoding) -> *const mbfl_encoding;
-    fn mbfl_name2encoding_ex(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> *const mbfl_encoding;
-    fn mbfl_name2encoding(name: *const ::core::ffi::c_char) -> *const mbfl_encoding;
-    fn mbfl_get_supported_encodings() -> *mut *const mbfl_encoding;
     static mbfl_encoding_uuencode: mbfl_encoding;
     static mbfl_encoding_utf16le: mbfl_encoding;
     static mbfl_encoding_utf16be: mbfl_encoding;
     static mbfl_encoding_ucs4be: mbfl_encoding;
     static mbfl_encoding_sjis_mac: mbfl_encoding;
     static mbfl_encoding_qprint: mbfl_encoding;
-    fn mbfl_encoding_preferred_mime_name(
-        encoding: *const mbfl_encoding,
-    ) -> *const ::core::ffi::c_char;
     static mbfl_encoding_pass: mbfl_encoding;
     static mbfl_encoding_html_ent: mbfl_encoding;
     static mbfl_encoding_base64: mbfl_encoding;
@@ -177,18 +161,6 @@ extern "C" {
     );
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_add_header_ex(
-        header_line: *const ::core::ffi::c_char,
-        header_line_len: size_t,
-        duplicate: bool,
-        replace: bool,
-    ) -> ::core::ffi::c_int;
-    fn sapi_register_post_entries(post_entry: *const sapi_post_entry) -> ::core::ffi::c_int;
-    fn sapi_unregister_post_entry(post_entry: *const sapi_post_entry);
-    fn sapi_register_treat_data(
-        treat_data: php_zend_layout::OptRustFn3<::core::ffi::c_int, *mut ::core::ffi::c_char, *mut zval, ()>,
-    ) -> ::core::ffi::c_int;
-    fn sapi_read_standard_form_data();
     static mbfl_encoding_utf8: mbfl_encoding;
     #[link_name = "pcre2_compile_8"]
     fn php_pcre2_compile(

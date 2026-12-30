@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_flush, sapi_getenv};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, add_index_double, convert_to_array, zend_call_function, zend_get_executed_scope, zend_ini_get_value, zend_ini_parse_quantity, zend_ini_sort_entries, zend_ini_str, zend_ini_string, zend_ini_string_ex, zend_llist_add_element, zend_llist_destroy, zend_llist_init, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_strip, zend_strndup, zend_try_assign_typed_ref_long};
 use crate::ext_standard_file::zif_fclose;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_long_ex, add_assoc_zval_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_binary_strcasecmp, zend_error, zend_hash_add_new, zend_hash_apply, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_del, zend_hash_str_find, zend_hash_update, zend_parse_parameters, zend_register_double_constant, zend_register_long_constant, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_copy_ctor_func, zval_ptr_dtor, zval_ptr_safe_dtor, zval_update_constant_ex};
@@ -705,8 +706,6 @@ extern "C" {
     ) -> *mut zval;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_flush() -> ::core::ffi::c_int;
-    fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
     fn nanosleep(
         __requested_time: *const timespec,

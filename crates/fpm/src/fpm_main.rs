@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl4::{fpm_log_write, fpm_run, fpm_status_handle_request, sapi_get_request_time, sapi_header_op, sapi_send_headers, sapi_startup};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, php_output_end_all, php_output_write, tsrm_realpath, zend_ini_boolean_displayer_cb, zend_llist_copy, zend_llist_destroy, zend_register_ini_entries_ex, zend_str_tolower, zend_unregister_ini_entries_ex, zlog_ex};
 use php_c2rust_main::main_main::php_module_shutdown;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_array_destroy, zend_array_dup, zend_error, zend_hash_clean, zend_hash_copy, zend_hash_destroy, zend_spprintf, zend_wrong_parameters_none_error};
@@ -60,7 +61,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
-    fn sapi_startup(sf: *mut sapi_module_struct);
     fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
     fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
     fn fcgi_shutdown();
@@ -128,9 +128,6 @@ extern "C" {
         req: *mut fcgi_request,
         force_close: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn fpm_status_handle_request() -> ::core::ffi::c_int;
-    fn fpm_run(max_requests: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut fpm_globals: fpm_globals_s;
     static mut stdout: *mut FILE;
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
@@ -160,12 +157,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_header_op(
-        op: sapi_header_op_enum,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn sapi_send_headers() -> ::core::ffi::c_int;
-    fn sapi_get_request_time() -> ::core::ffi::c_double;
     static mut core_globals: _php_core_globals;
     static mut zend_extensions: zend_llist;
     fn php_request_startup() -> zend_result;

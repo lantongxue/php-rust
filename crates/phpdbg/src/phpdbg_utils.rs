@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl4::{phpdbg_print};
 use php_zend_helpers::core_api3::{zend_fetch_class_by_name, zend_is_auto_global_str, zend_rebuild_symbol_table};
 use php_zend_helpers::core_api2::{expand_filepath, zend_get_executed_filename, zend_lookup_class};
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
@@ -24,12 +25,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn phpdbg_print(
-        severity: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-        strfmt: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
     static mut stdout: *mut FILE;
     fn asprintf(

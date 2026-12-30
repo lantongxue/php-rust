@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_getenv, sapi_header_op, sapi_send_headers};
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, expand_filepath, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_call_function, zend_fetch_resource2_ex, zend_get_executed_filename_ex, zend_register_internal_class_with_flags, zend_strndup};
 use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_stringl, object_init_ex, zend_argument_value_error, zend_class_implements, zend_error, zend_hash_apply_with_argument, zend_hash_destroy, zend_hash_str_add, zend_hash_str_del, zend_hash_str_find, zend_hash_str_update, zend_parse_parameters, zend_parse_parameters_ex, zend_spprintf, zend_strpprintf, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -142,15 +143,6 @@ extern "C" {
     ) -> zend_result;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_header_op(
-        op: sapi_header_op_enum,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn sapi_send_headers() -> ::core::ffi::c_int;
-    fn sapi_getenv(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_arrayaccess: *mut zend_class_entry;

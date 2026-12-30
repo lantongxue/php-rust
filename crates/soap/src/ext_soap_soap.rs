@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl4::{sapi_add_header_ex};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, _call_user_function_impl, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, add_index_str, convert_to_null, zend_fetch_resource_ex, zend_ini_boolean_displayer_cb, zend_ini_long, zend_objects_not_comparable, zend_read_property, zend_read_property_ex, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_cast_object_tostring, zend_unregister_ini_entries_ex, zend_update_property_ex};
 use php_c2rust_session::ext_session_session::php_set_session_var;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_long_ex, add_next_index_str, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_error, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_find_ptr_lc, zend_hash_get_current_data_ex, zend_hash_index_add, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_str_find_ptr_lc, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf, zend_throw_error, zend_throw_exception_object, zend_type_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -129,12 +130,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_add_header_ex(
-        header_line: *const ::core::ffi::c_char,
-        header_line_len: size_t,
-        duplicate: bool,
-        replace: bool,
-    ) -> ::core::ffi::c_int;
     fn xmlCharStrdup(cur: *const ::core::ffi::c_char) -> *mut xmlChar;
     fn xmlBuildQName(
         ncname: *const xmlChar,

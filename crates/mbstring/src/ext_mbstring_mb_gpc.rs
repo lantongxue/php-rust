@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_handle_post};
 use php_zend_helpers::core_api3::{php_url_decode};
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_seek};
 use php_c2rust_main::main_variables::php_default_treat_data;
@@ -32,7 +33,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{mbfl_convert_filter_copy, mbfl_convert_filter_new, mbfl_filter_output_null, mbfl_memory_device_output, mbfl_memory_device_result};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_init;
 use php_zend_helpers::alloc::{_ecalloc};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_convert_filter_delete;
@@ -5,27 +6,7 @@ use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_clea
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_string::mbfl_string_init;
 use php_zend_helpers::sys::{memcpy};
 extern "C" {
-    fn mbfl_memory_device_result(
-        device: *mut mbfl_memory_device,
-        result: *mut mbfl_string,
-    ) -> *mut mbfl_string;
-    fn mbfl_memory_device_output(
-        c: ::core::ffi::c_int,
-        data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn mbfl_filter_output_null(
-        c: ::core::ffi::c_int,
-        data: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
     static mbfl_encoding_wchar: mbfl_encoding;
-    fn mbfl_convert_filter_new(
-        from: *const mbfl_encoding,
-        to: *const mbfl_encoding,
-        output_function: output_function_t,
-        flush_function: flush_function_t,
-        data: *mut ::core::ffi::c_void,
-    ) -> *mut mbfl_convert_filter;
-    fn mbfl_convert_filter_copy(src: *mut mbfl_convert_filter, dist: *mut mbfl_convert_filter);
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

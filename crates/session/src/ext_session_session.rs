@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_add_header_ex, sapi_get_request_time, sapi_header_op};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateReal, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, get_active_function_name, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_string, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_register_stringl_constant, zend_unregister_ini_entries_ex};
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_pcgoneseq128xslrr64_seed128;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_assoc_zval_ex, add_next_index_str, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_hash_clean, zend_hash_del, zend_hash_find, zend_hash_str_find, zend_hash_update, zend_hash_update_ind, zend_is_true, zend_long_to_str, zend_parse_parameters, zend_register_long_constant, zend_spprintf, zend_throw_error, zend_type_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -121,17 +122,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_header_op(
-        op: sapi_header_op_enum,
-        arg: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn sapi_add_header_ex(
-        header_line: *const ::core::ffi::c_char,
-        header_line_len: size_t,
-        duplicate: bool,
-        replace: bool,
-    ) -> ::core::ffi::c_int;
-    fn sapi_get_request_time() -> ::core::ffi::c_double;
     fn php_random_generate_fallback_seed() -> uint64_t;
     fn php_format_date(
         format: *const ::core::ffi::c_char,

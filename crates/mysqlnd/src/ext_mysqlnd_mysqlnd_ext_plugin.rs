@@ -1,26 +1,4 @@
 extern "C" {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
     static mut mysqlnd_mysqlnd_vio_methods: st_mysqlnd_vio_methods;
     static mut mysqlnd_mysqlnd_result_unbuffered_methods: st_mysqlnd_result_unbuffered_methods;
     static mut mysqlnd_mysqlnd_result_buffered_methods: st_mysqlnd_result_buffered_methods;
@@ -927,6 +905,7 @@ pub type st_mnd_result_xetters = php_zend_layout::StMndResultXetters<st_mysqlnd_
 pub type st_mnd_connection_data_xetters = php_zend_layout::StMndConnectionDataXetters<st_mysqlnd_conn_data_methods>;
 pub type st_mnd_connection_xetters = php_zend_layout::StMndConnectionXetters<st_mysqlnd_conn_methods>;
 pub type st_mnd_object_factory_xetters = php_zend_layout::StMndObjectFactoryXetters<st_mysqlnd_object_factory_methods>;
+use php_zend_helpers::decl4::{mysqlnd_plugin_count};
 use php_zend_helpers::DBG_INF_FMT;
 
 use php_zend_helpers::DBG_ENTER;

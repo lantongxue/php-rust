@@ -1,3 +1,4 @@
+use php_zend_helpers::decl4::{sapi_header_op, sapi_send_headers};
 use php_zend_helpers::core_api3::{php_format_date, php_time, zend_llist_apply_with_argument, zend_parse_arg_long_slow};
 use php_zend_helpers::core_api2::{get_active_function_name, zend_try_assign_typed_ref_empty_string, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string};
 use php_c2rust_main::main_output::php_output_get_start_filename;
@@ -35,9 +36,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
     static mut sapi_globals: sapi_globals_struct;
-    fn sapi_header_op(op: sapi_header_op_enum, arg: *mut ::core::ffi::c_void)
-        -> ::core::ffi::c_int;
-    fn sapi_send_headers() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
