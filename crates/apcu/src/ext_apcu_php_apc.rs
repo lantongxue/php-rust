@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::_apc_register_serializer;
+use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{strcmp};
 use crate::ext_apcu_apc::apc_get_serializers;
 use crate::ext_apcu_apc::apc_find_serializer;
@@ -39,12 +40,6 @@ extern "C" {
     fn apc_sma_get_avail_mem(sma: *mut apc_sma_t) -> size_t;
     fn apc_sma_free_info(sma: *mut apc_sma_t, info: *mut apc_sma_info_t);
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
-    fn __assert_fail(
-        __assertion: *const ::core::ffi::c_char,
-        __file: *const ::core::ffi::c_char,
-        __line: ::core::ffi::c_uint,
-        __function: *const ::core::ffi::c_char,
-    ) -> !;
     fn zend_unregister_ini_entries_ex(
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,

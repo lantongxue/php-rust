@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_fileinfo_libmagic_apprentice::file_nnames;
+use php_zend_helpers::sys::{__errno_location, strcspn, strlcpy, tzset};
 use php_zend_helpers::sys::{free, memset};
 use crate::ext_fileinfo_libmagic_apprentice::file_showstr;
 use crate::ext_fileinfo_libmagic_apprentice::file_varint2uintmax_t;
@@ -17,15 +18,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn strcspn(
-        __s: *const ::core::ffi::c_char,
-        __reject: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_ulong;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
@@ -38,7 +30,6 @@ extern "C" {
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
     fn fputc(__c: ::core::ffi::c_int, __stream: *mut FILE) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -63,7 +54,6 @@ extern "C" {
         __tp: *const tm,
         __buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn tzset();
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

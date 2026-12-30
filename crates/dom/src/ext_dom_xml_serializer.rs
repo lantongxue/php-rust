@@ -2,6 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_private_data::php_dom_retrieve_templated_content;
+use php_zend_helpers::sys::{__xmlSaveNoEmptyTags, strcspn};
 use php_zend_helpers::sys::{memcpy, strcasecmp, strchr, strcmp, strlen, strstr};
 use php_zend_helpers::zend_call_stack_position;
 
@@ -23,10 +24,6 @@ extern "C" {
     ) -> bool;
     static mut php_dom_ns_is_xml_magic_token: *const php_dom_ns_magic_token;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    fn strcspn(
-        __s: *const ::core::ffi::c_char,
-        __reject: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_ulong;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
@@ -122,7 +119,6 @@ extern "C" {
         value: *const xmlChar,
         space: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn __xmlSaveNoEmptyTags() -> *mut ::core::ffi::c_int;
     fn xmlSaveDoc(ctxt: xmlSaveCtxtPtr, doc: xmlDocPtr) -> ::core::ffi::c_long;
     fn xmlSaveTree(ctxt: xmlSaveCtxtPtr, node: xmlNodePtr) -> ::core::ffi::c_long;
     fn xmlSaveFlush(ctxt: xmlSaveCtxtPtr) -> ::core::ffi::c_int;

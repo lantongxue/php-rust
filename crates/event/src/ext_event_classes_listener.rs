@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_network_parse_network_address_with_port;
+use php_zend_helpers::sys::{evutil_closesocket, evutil_inet_ntop, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_base_ce;
 use crate::ext_event_php_event::php_event_get_exception;
@@ -10,12 +11,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evconnlistener = php_zend_layout::Evconnlistener;
 extern "C" {
-    fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -50,14 +45,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn evutil_make_socket_nonblocking(sock: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn evutil_closesocket(sock: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn evutil_inet_ntop(
-        af: ::core::ffi::c_int,
-        src: *const ::core::ffi::c_void,
-        dst: *mut ::core::ffi::c_char,
-        len: size_t,
-    ) -> *const ::core::ffi::c_char;
     fn evconnlistener_new(
         base: *mut event_base,
         cb: evconnlistener_cb,

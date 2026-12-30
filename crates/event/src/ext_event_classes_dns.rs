@@ -1,15 +1,11 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::sys::{strlcpy};
 use crate::ext_event_php_event::php_event_get_exception;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type event_base = php_zend_layout::EventBase;
 pub type evdns_base = php_zend_layout::EvdnsBase;
 extern "C" {
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

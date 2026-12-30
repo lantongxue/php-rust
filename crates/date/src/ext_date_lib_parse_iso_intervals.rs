@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{memcpy, memset};
+use php_zend_helpers::sys::{__ctype_b_loc};
 extern "C" {
     fn timelib_time_dtor(t: *mut timelib_time);
     fn timelib_time_ctor() -> *mut timelib_time;
@@ -47,7 +48,6 @@ extern "C" {
     fn _emalloc_32() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

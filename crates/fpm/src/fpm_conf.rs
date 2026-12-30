@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::sys::{__ctype_b_loc, geteuid, strcpy, strtok};
 use php_zend_helpers::sys::{close, free, malloc, memset, read, realloc, strcasecmp, strcmp, strdup, strlen, strstr, unlink, write};
 use crate::fpm_events::fpm_event_support_edge_trigger;
 use crate::fpm_sockets::fpm_sockets_domain_from_address;
@@ -39,14 +40,6 @@ extern "C" {
     static mut fpm_globals: fpm_globals_s;
     fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strtok(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn open(
         __file: *const ::core::ffi::c_char,
@@ -54,7 +47,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;
-    fn geteuid() -> __uid_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -75,7 +67,6 @@ extern "C" {
         s2: *const ::core::ffi::c_char,
         len2: size_t,
     ) -> ::core::ffi::c_int;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

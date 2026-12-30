@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{lseek, memcpy, memset, read, strlen};
+use php_zend_helpers::sys::{__errno_location};
 extern "C" {
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
@@ -62,7 +63,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

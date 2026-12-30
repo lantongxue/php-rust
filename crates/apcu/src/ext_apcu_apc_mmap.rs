@@ -1,7 +1,6 @@
 use php_zend_helpers::sys::{close, strcmp, strlen, unlink};
+use php_zend_helpers::sys::{ftruncate, madvise, mkstemp, mmap, munmap};
 extern "C" {
-    fn mkstemp(__template: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn ftruncate(__fd: ::core::ffi::c_int, __length: __off_t) -> ::core::ffi::c_int;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
@@ -17,20 +16,6 @@ extern "C" {
         __file: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,
         ...
-    ) -> ::core::ffi::c_int;
-    fn mmap(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-        __flags: ::core::ffi::c_int,
-        __fd: ::core::ffi::c_int,
-        __offset: __off_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
-    fn madvise(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __advice: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -1,4 +1,5 @@
 use crate::ext_date_lib_dow::timelib_date_from_isodate;
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, pow, strtol};
 use php_zend_helpers::sys::{memcpy, memset, strchr};
 use crate::ext_date_lib_dow::timelib_valid_time;
 use crate::ext_date_lib_dow::timelib_valid_date;
@@ -18,20 +19,11 @@ extern "C" {
         tz_wrapper: timelib_tz_get_wrapper,
     ) -> timelib_long;
     fn timelib_error_container_dtor(errors: *mut timelib_error_container);
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn pow(
-        __x: ::core::ffi::c_double,
-        __y: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
@@ -72,12 +64,10 @@ extern "C" {
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn timelib_strcasecmp(
         s1: *const ::core::ffi::c_char,
         s2: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

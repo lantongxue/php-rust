@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{time};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -14,7 +15,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn time(__timer: *mut time_t) -> time_t;
     fn mktime(__tp: *mut tm) -> time_t;
     fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
 }

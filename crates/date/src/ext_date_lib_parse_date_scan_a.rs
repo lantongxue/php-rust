@@ -1,24 +1,11 @@
 use crate::ext_date_lib_parse_date_scan_b::timelib_scan_b;
+use php_zend_helpers::sys::{__ctype_b_loc, pow, strtod, strtol};
 use php_zend_helpers::sys::{memcpy, strchr, strcmp};
 use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
 use crate::ext_date_lib_timelib::timelib_strncasecmp;
 extern "C" {
-    fn strtod(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn pow(
-        __x: ::core::ffi::c_double,
-        __y: ::core::ffi::c_double,
-    ) -> ::core::ffi::c_double;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

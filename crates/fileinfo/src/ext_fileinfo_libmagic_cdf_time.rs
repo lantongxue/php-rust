@@ -1,5 +1,5 @@
+use php_zend_helpers::sys::{__errno_location};
 extern "C" {
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{acos, cos, sin};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -12,9 +13,6 @@ extern "C" {
     fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
     fn timelib_time_dtor(t: *mut timelib_time);
     fn timelib_time_ctor() -> *mut timelib_time;
-    fn acos(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn cos(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn sin(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
 }
 pub type __uint32_t = u32;
 pub type __int64_t = i64;

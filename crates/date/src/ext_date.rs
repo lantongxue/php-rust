@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_versioning::php_version_compare;
+use php_zend_helpers::sys::{floor, fmod, time, trunc};
 use php_zend_helpers::sys::{abs, memcmp, memcpy, memset, strcmp, strlen, strncasecmp};
 use php_c2rust_main::main_php_ini::cfg_get_entry;
 use php_c2rust_main::main_snprintf::ap_php_slprintf;
@@ -136,10 +137,7 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn fmod(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn round(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn trunc(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_debug_info(
@@ -478,7 +476,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn time(__timer: *mut time_t) -> time_t;
     fn strftime(
         __s: *mut ::core::ffi::c_char,
         __maxsize: size_t,

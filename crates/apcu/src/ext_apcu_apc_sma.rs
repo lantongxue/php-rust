@@ -1,4 +1,5 @@
 use crate::ext_apcu_apc_mmap::apc_unmap;
+use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memmove};
 extern "C" {
     fn apc_mutex_unlock(lock: *mut apc_mutex_t) -> zend_bool;
@@ -9,12 +10,6 @@ extern "C" {
         size: size_t,
         hugepage_size: zend_long,
     ) -> *mut ::core::ffi::c_void;
-    fn __assert_fail(
-        __assertion: *const ::core::ffi::c_char,
-        __file: *const ::core::ffi::c_char,
-        __line: ::core::ffi::c_uint,
-        __function: *const ::core::ffi::c_char,
-    ) -> !;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;

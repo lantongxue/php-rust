@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location};
 use php_zend_helpers::sys::{memcpy, strchr, strcmp, strerror, strlen};
 use crate::ext_fileinfo_php_libmagic::convert_libmagic_pattern;
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -125,8 +126,6 @@ extern "C" {
     fn _emalloc_320() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

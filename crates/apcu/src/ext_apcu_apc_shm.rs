@@ -1,6 +1,6 @@
 use php_zend_helpers::sys::{strerror};
+use php_zend_helpers::sys::{__errno_location, shmat, shmdt};
 extern "C" {
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
@@ -22,12 +22,6 @@ extern "C" {
         __size: size_t,
         __shmflg: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn shmat(
-        __shmid: ::core::ffi::c_int,
-        __shmaddr: *const ::core::ffi::c_void,
-        __shmflg: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn shmdt(__shmaddr: *const ::core::ffi::c_void) -> ::core::ffi::c_int;
 }
 pub type __int64_t = i64;
 pub type __uid_t = ::core::ffi::c_uint;

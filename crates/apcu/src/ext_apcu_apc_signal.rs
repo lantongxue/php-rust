@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc_sma::apc_sma_detach;
+use php_zend_helpers::sys::{kill};
 use php_zend_helpers::sys::{free, getpid};
 use crate::ext_apcu_php_apc::apcu_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -50,7 +51,6 @@ extern "C" {
         p: *mut ::core::ffi::c_void,
         len: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaction(
         __sig: ::core::ffi::c_int,

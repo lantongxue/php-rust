@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::sys::{setenv, strncpy};
 use php_zend_helpers::sys::{free, getenv, malloc, memset, strcmp, strdup, strlen};
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
@@ -16,17 +17,7 @@ pub struct fpm_child_s {
 extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     static mut fpm_globals: fpm_globals_s;
-    fn setenv(
-        __name: *const ::core::ffi::c_char,
-        __value: *const ::core::ffi::c_char,
-        __replace: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn clearenv() -> ::core::ffi::c_int;
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

@@ -1,4 +1,5 @@
 use crate::ext_fileinfo_libmagic_cdf::cdf_tole2;
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location};
 use php_zend_helpers::sys::{memcmp, memset, strchr, strlen, strstr};
 use crate::ext_fileinfo_libmagic_cdf_time::cdf_timestamp_to_timespec;
 use crate::ext_fileinfo_libmagic_cdf_time::cdf_ctime;
@@ -96,12 +97,10 @@ extern "C" {
         _: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_str_tolower_dup(
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

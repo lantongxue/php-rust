@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::events_epoll::fpm_event_epoll_module;
+use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, getpid, malloc, memset, read, strcasecmp};
 use crate::events_kqueue::fpm_event_kqueue_module;
 use crate::events_poll::fpm_event_poll_module;
@@ -34,7 +35,6 @@ extern "C" {
     fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut fpm_globals: fpm_globals_s;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

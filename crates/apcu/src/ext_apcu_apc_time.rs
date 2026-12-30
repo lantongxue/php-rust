@@ -1,6 +1,6 @@
 use crate::ext_apcu_php_apc::apcu_globals;
+use php_zend_helpers::sys::{time};
 extern "C" {
-    fn time(__timer: *mut time_t) -> time_t;
     fn sapi_get_request_time() -> ::core::ffi::c_double;
 }
 pub type __int64_t = i64;

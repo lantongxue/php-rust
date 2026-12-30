@@ -1,4 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
+use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_php_dom::dom_node_is_read_only;
@@ -23,10 +24,6 @@ extern "C" {
     fn zend_wrong_parameters_none_error();
     fn xmlNewDocFragment(doc: xmlDocPtr) -> xmlNodePtr;
     fn xmlAddChildList(parent: xmlNodePtr, cur: xmlNodePtr) -> xmlNodePtr;
-    fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlKeepBlanksDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlPedanticParserDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlLineNumbersDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn xmlParseBalancedChunkMemory(
         doc: xmlDocPtr,
         sax: xmlSAXHandlerPtr,
@@ -35,8 +32,6 @@ extern "C" {
         string: *const xmlChar,
         lst: *mut xmlNodePtr,
     ) -> ::core::ffi::c_int;
-    fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
-    fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

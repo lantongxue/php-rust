@@ -1,4 +1,5 @@
 use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
+use php_zend_helpers::sys::{fabs, floor};
 use php_zend_helpers::sys::{memcpy, memset, strcmp};
 use crate::ext_date_lib_parse_tz::timelib_same_timezone;
 use crate::ext_date_lib_timelib::timelib_hmsf_to_decimal_hour;
@@ -16,8 +17,6 @@ extern "C" {
     fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
     fn timelib_rel_time_clone(tz: *mut timelib_rel_time) -> *mut timelib_rel_time;
     fn llabs(__x: ::core::ffi::c_longlong) -> ::core::ffi::c_longlong;
-    fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
-    fn floor(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

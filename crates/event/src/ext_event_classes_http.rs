@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::sys::{evutil_make_socket_nonblocking};
 use crate::ext_event_php_event::php_event_http_req_ce;
 use crate::ext_event_php_event::php_event_ssl_context_ce;
 use crate::ext_event_php_event::php_event_get_exception;
@@ -44,7 +45,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn evutil_make_socket_nonblocking(sock: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn bufferevent_openssl_socket_new(
         base: *mut event_base,
         fd: ::core::ffi::c_int,

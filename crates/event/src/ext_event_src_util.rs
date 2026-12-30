@@ -1,4 +1,5 @@
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{__errno_location, evutil_inet_ntop};
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use php_c2rust_main::main_streams_memory::php_stream_memory_ops;
@@ -38,7 +39,6 @@ extern "C" {
     ) -> zend_result;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_resource2(
         res: *mut zend_resource,
@@ -65,12 +65,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn evutil_inet_ntop(
-        af: ::core::ffi::c_int,
-        src: *const ::core::ffi::c_void,
-        dst: *mut ::core::ffi::c_char,
-        len: size_t,
-    ) -> *const ::core::ffi::c_char;
     fn event_base_loopbreak(_: *mut event_base) -> ::core::ffi::c_int;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn zend_throw_exception(

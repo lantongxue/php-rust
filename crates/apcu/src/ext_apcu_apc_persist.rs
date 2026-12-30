@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc_cache::php_apc_serializer;
+use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_apcu_apc_cache::php_apc_unserializer;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -12,12 +13,6 @@ extern "C" {
         size: size_t,
         init_callback: apc_sma_malloc_init_f,
     ) -> *mut ::core::ffi::c_void;
-    fn __assert_fail(
-        __assertion: *const ::core::ffi::c_char,
-        __file: *const ::core::ffi::c_char,
-        __line: ::core::ffi::c_uint,
-        __function: *const ::core::ffi::c_char,
-    ) -> !;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_384() -> *mut ::core::ffi::c_void;

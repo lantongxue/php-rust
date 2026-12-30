@@ -1,4 +1,5 @@
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{__errno_location, setsockopt};
 use php_zend_helpers::sys::{strerror, strlen};
 use php_c2rust_sockets::ext_sockets_sockets::socket_import_file_descriptor;
 use crate::ext_event_src_util::php_event_zval_to_fd;
@@ -17,7 +18,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn convert_to_long(op: *mut zval);
     fn convert_to_array(op: *mut zval);
     fn php_error_docref(
@@ -26,13 +26,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
-    ) -> ::core::ffi::c_int;
     fn RAND_poll() -> ::core::ffi::c_int;
     fn zend_throw_exception(
         exception_ce: *mut zend_class_entry,

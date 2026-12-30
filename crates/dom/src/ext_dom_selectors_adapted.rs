@@ -1,4 +1,5 @@
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
+use php_zend_helpers::sys::{trunc};
 use php_zend_helpers::sys::{strcmp, strlen};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_clean;
@@ -35,7 +36,6 @@ extern "C" {
     fn lexbor_dobject_calloc(dobject: *mut lexbor_dobject_t) -> *mut ::core::ffi::c_void;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn trunc(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static mut executor_globals: zend_executor_globals;
     fn xmlHasProp(node: *const xmlNode, name: *const xmlChar) -> xmlAttrPtr;

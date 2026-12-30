@@ -24,18 +24,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn isalnum(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isalpha(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn iscntrl(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isdigit(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn islower(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isgraph(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isprint(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn ispunct(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isspace(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isupper(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn isxdigit(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
@@ -254,6 +242,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{__ctype_b_loc, isalnum, isalpha, iscntrl, isdigit, isgraph, islower, isprint, ispunct, isspace, isupper, isxdigit};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;

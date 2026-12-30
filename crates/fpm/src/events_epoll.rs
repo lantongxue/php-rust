@@ -3,6 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_events::fpm_event_fire;
+use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{close, free, getpid, malloc, memset};
 extern "C" {
     fn zlog_ex(
@@ -26,7 +27,6 @@ extern "C" {
         __maxevents: ::core::ffi::c_int,
         __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

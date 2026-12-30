@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_stat;
+use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, __errno_location, strlcpy, strtod, strtol, strtoul};
 use php_zend_helpers::sys::{access, free, getenv, memcmp, memcpy, memset, strchr, strcmp, strlen, strncmp, strrchr, strstr};
 use php_c2rust_main::main_streams::_php_stream_opendir;
 use php_c2rust_main::main_streams::_php_stream_readdir;
@@ -61,20 +62,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     );
-    fn strtod(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn strtol(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_long;
-    fn strtoul(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulong;
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -86,11 +73,6 @@ extern "C" {
         __size: size_t,
         __compar: __compar_fn_t,
     );
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
@@ -155,9 +137,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn __ctype_tolower_loc() -> *mut *const __int32_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

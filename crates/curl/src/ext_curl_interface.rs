@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strlen};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_c2rust_main::main_streams::_php_stream_stat;
@@ -67,11 +68,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut stderr: *mut FILE;
     fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fread(

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::apc_find_serializer;
+use php_zend_helpers::sys::{strlcpy, time};
 use php_zend_helpers::sys::{free, getpid, malloc, memcmp, memset, strcmp, strlen, strrchr};
 use crate::ext_apcu_apc_lock::apc_lock_create;
 use crate::ext_apcu_apc_lock::apc_lock_wunlock;
@@ -74,12 +75,6 @@ extern "C" {
         __n: size_t,
         __stream: *mut FILE,
     ) -> ::core::ffi::c_ulong;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
-    fn time(__timer: *mut time_t) -> time_t;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_error_noreturn(

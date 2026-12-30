@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{strerror};
+use php_zend_helpers::sys::{__errno_location};
 extern "C" {
     fn file_printf(
         _: *mut magic_set,
@@ -12,7 +13,6 @@ extern "C" {
         ...
     );
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

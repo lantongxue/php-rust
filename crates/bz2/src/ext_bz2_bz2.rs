@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_file::zif_fclose;
+use php_zend_helpers::sys::{dup};
 use php_zend_helpers::sys::{close, memcpy, strchr, strlen, strncasecmp, unlink};
 use php_c2rust_standard::ext_standard_file::zif_fwrite;
 use php_c2rust_standard::ext_standard_file::zif_fflush;
@@ -112,7 +113,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;

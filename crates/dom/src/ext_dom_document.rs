@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, __xmlSaveNoEmptyTags, getcwd, xmlInitParser, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
@@ -113,10 +114,6 @@ extern "C" {
     );
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn getcwd(
-        __buf: *mut ::core::ffi::c_char,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_empty_string: *mut zend_string;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -229,11 +226,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
-    fn xmlInitParser();
-    fn xmlSubstituteEntitiesDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlKeepBlanksDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlPedanticParserDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn xmlLineNumbersDefault(val: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn xmlParseDocument(ctxt: xmlParserCtxtPtr) -> ::core::ffi::c_int;
     fn xmlFreeParserCtxt(ctxt: xmlParserCtxtPtr);
     fn xmlCtxtUseOptions(
@@ -251,9 +243,6 @@ extern "C" {
     fn xmlFreeValidCtxt(_: xmlValidCtxtPtr);
     fn xmlValidateDocument(ctxt: xmlValidCtxtPtr, doc: xmlDocPtr) -> ::core::ffi::c_int;
     static mut xmlFree: xmlFreeFunc;
-    fn __xmlDoValidityCheckingDefaultValue() -> *mut ::core::ffi::c_int;
-    fn __xmlLoadExtDtdDefaultValue() -> *mut ::core::ffi::c_int;
-    fn __xmlSaveNoEmptyTags() -> *mut ::core::ffi::c_int;
     fn xmlCreateURI() -> xmlURIPtr;
     fn xmlParseURIReference(
         uri: xmlURIPtr,

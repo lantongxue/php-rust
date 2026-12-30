@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_fileinfo_libmagic_apprentice::file_magic_strength;
+use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, __ctype_toupper_loc, __errno_location, strcspn};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, memset, strchr, strlen, strstr};
 use crate::ext_fileinfo_libmagic_apprentice::file_showstr;
 use crate::ext_fileinfo_libmagic_apprentice::file_pstring_length_size;
@@ -90,10 +91,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn strcspn(
-        __s: *const ::core::ffi::c_char,
-        __reject: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_ulong;
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
@@ -141,10 +138,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
-    fn __ctype_tolower_loc() -> *mut *const __int32_t;
-    fn __ctype_toupper_loc() -> *mut *const __int32_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

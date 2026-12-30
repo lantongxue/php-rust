@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_image::php_image_type_to_mime_type;
+use php_zend_helpers::sys::{strnlen};
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, memmove, memset, strcmp, strlen, strncmp, strstr};
 use php_c2rust_standard::ext_standard_image::php_getimagetype;
 use php_c2rust_standard::ext_standard_string::php_basename;
@@ -37,7 +38,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn strnlen(__string: *const ::core::ffi::c_char, __maxlen: size_t) -> size_t;
     fn expf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
     fn logf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
     fn zend_vspprintf(

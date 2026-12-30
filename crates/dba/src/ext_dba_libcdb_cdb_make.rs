@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_flush;
+use php_zend_helpers::sys::{__errno_location};
 use php_c2rust_main::main_streams::_php_stream_tell;
 use crate::ext_dba_libcdb_cdb::cdb_hash;
 use crate::ext_dba_libcdb_uint32::uint32_pack;
@@ -60,7 +61,6 @@ extern "C" {
     fn _emalloc_32() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_ssl_data_index;
+use php_zend_helpers::sys::{SSL_get_ex_data_X509_STORE_CTX_idx};
 use php_zend_helpers::sys::{memcpy};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -130,7 +131,6 @@ extern "C" {
         ssl: *const SSL,
         idx: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn SSL_get_ex_data_X509_STORE_CTX_idx() -> ::core::ffi::c_int;
     fn X509_STORE_CTX_get_ex_data(
         ctx: *const X509_STORE_CTX,
         idx: ::core::ffi::c_int,

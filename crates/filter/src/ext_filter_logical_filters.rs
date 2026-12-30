@@ -1,4 +1,5 @@
 use crate::ext_filter_sanitizing_filters::php_filter_url;
+use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, strpbrk};
 use php_zend_helpers::sys::{memchr, strcmp};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -28,11 +29,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn __ctype_tolower_loc() -> *mut *const ::core::ffi::c_int;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
@@ -74,7 +70,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_name() -> *const ::core::ffi::c_char;
     // Round 508: bundled-pcre2 rename, mapped like ext_pcre (build.rs).

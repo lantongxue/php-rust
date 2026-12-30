@@ -1,4 +1,5 @@
 use crate::ext_event_php_event::php_event_base_ce;
+use php_zend_helpers::sys::{CRYPTO_free, evutil_closesocket, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_bevent_ce;
 use crate::ext_event_php_event::php_event_buffer_ce;
@@ -20,12 +21,6 @@ pub struct ssl_cipher_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn explicit_bzero(__s: *mut ::core::ffi::c_void, __n: size_t);
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,
@@ -62,8 +57,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn evutil_make_socket_nonblocking(sock: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn evutil_closesocket(sock: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn evutil_parse_sockaddr_port(
         str: *const ::core::ffi::c_char,
         out: *mut sockaddr,
@@ -167,11 +160,6 @@ extern "C" {
         e: ::core::ffi::c_ulong,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn CRYPTO_free(
-        ptr: *mut ::core::ffi::c_void,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    );
     fn SSL_get_current_cipher(s: *const SSL) -> *const SSL_CIPHER;
     fn SSL_CIPHER_get_version(c: *const SSL_CIPHER) -> *const ::core::ffi::c_char;
     fn SSL_CIPHER_get_name(c: *const SSL_CIPHER) -> *const ::core::ffi::c_char;

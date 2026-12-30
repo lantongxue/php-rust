@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use php_zend_helpers::sys::{dlclose, dlerror, dlopen, dlsym};
 use php_zend_helpers::sys::{close, free, malloc, memchr, memcmp, memcpy, memset, read, strcmp, strlen, strncmp};
 use crate::ext_ffi_ffi_parser::zend_ffi_parse_decl;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -27,16 +28,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn dlopen(
-        __file: *const ::core::ffi::c_char,
-        __mode: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn dlclose(__handle: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
-    fn dlsym(
-        __handle: *mut ::core::ffi::c_void,
-        __name: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_void;
-    fn dlerror() -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
