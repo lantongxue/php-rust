@@ -7209,7 +7209,6 @@ pub mod core_api2 {
         pub fn php_output_end_all();
         pub fn php_output_set_status(status: c_int);
         pub fn php_output_write(str: *const c_char, len: size_t) -> size_t;
-        pub fn tsrm_realpath( path: *const c_char, real_path: *mut c_char, ) -> *mut c_char;
         pub fn zend_binary_strcmp( s1: *const c_char, len1: size_t, s2: *const c_char, len2: size_t, ) -> c_int;
         pub fn zend_binary_strncasecmp( s1: *const c_char, len1: size_t, s2: *const c_char, len2: size_t, length: size_t, ) -> c_int;
         pub fn zend_call_function( fci: *mut zend_fcall_info, fci_cache: *mut zend_fcall_info_cache, ) -> zend_result;
@@ -7312,7 +7311,6 @@ pub mod core_api2 {
         pub fn zend_string_truncate( s: *mut zend_string, len: usize, persistent: bool, ) -> *mut zend_string;
         pub fn zend_strip();
         pub fn zend_strndup( s: *const c_char, length: size_t, ) -> *mut c_char;
-        pub fn zend_strtod( s00: *const c_char, se: *mut *const c_char, ) -> c_double;
         pub fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
         pub fn zend_try_assign_typed_ref( ref_0: *mut zend_reference, zv: *mut zval, ) -> zend_result;
         pub fn zend_try_assign_typed_ref_bool( ref_0: *mut zend_reference, val: bool, ) -> zend_result;
@@ -7835,11 +7833,6 @@ pub mod core_api3 {
         pub fn zend_disable_functions(function_list: *const c_char);
         pub fn zend_do_link_class( ce: *mut zend_class_entry, lc_parent_name: *mut zend_string, key: *const zend_string, ) -> *mut zend_class_entry;
         pub fn zend_double_to_str(num: c_double) -> *mut zend_string;
-        pub fn zend_dtoa( _d: c_double, mode: c_int, ndigits: c_int, decpt: *mut c_int, sign: *mut bool, rve: *mut *mut c_char, ) -> *mut c_char;
-        pub fn zend_dump_op_array( op_array: *const zend_op_array, dump_flags: uint32_t, msg: *const c_char, data: *const c_void, );
-        pub fn zend_dump_op_line( op_array: *const zend_op_array, b: *const zend_basic_block, opline: *const zend_op, dump_flags: uint32_t, data: *const c_void, );
-        pub fn zend_dump_ssa_var( op_array: *const zend_op_array, ssa: *const zend_ssa, ssa_var_num: c_int, var_type: u8, var_num: u32, dump_flags: u32, );
-        // definition in src/zend_dump.rs. fn zend_dump_var( op_array: *const zend_op_array, var_type: u8, var_num: u32, );
         pub fn zend_dval_to_lval_slow(d: f64) -> zend_long;
         pub fn zend_emit_recorded_errors();
         pub fn zend_emit_recorded_errors_ex(num_errors: uint32_t, errors: *mut *mut zend_error_info);
@@ -7936,18 +7929,8 @@ pub mod core_api3 {
         pub fn zend_free_compiled_variables(execute_data: *mut c_void);
         pub fn zend_free_extra_named_params(extra_named_params: *mut zend_array);
         pub fn zend_free_recorded_errors();
-        pub fn zend_freedtoa(s: *mut c_char);
         pub fn zend_function_dtor(zv: *mut zval);
         pub fn zend_gc_get_status(status: *mut zend_gc_status);
-        pub fn zend_gcvt( value: c_double, ndigit: c_int, dec_point: c_char, exponent: c_char, buf: *mut c_char, ) -> *mut c_char;
-        pub fn zend_generator_check_placeholder_frame( ptr: *mut zend_execute_data, ) -> *mut zend_execute_data;
-        pub fn zend_generator_close(generator: *mut zend_generator, finished_execution: bool);
-        pub fn zend_generator_frame_gc( gc_buffer: *mut zend_get_gc_buffer, generator: *mut zend_generator, ) -> *mut HashTable;
-        pub fn zend_generator_freeze_call_stack( execute_data: *mut zend_execute_data, ) -> *mut zend_execute_data;
-        pub fn zend_generator_restore_call_stack(generator: *mut zend_generator);
-        pub fn zend_generator_update_current(generator: *mut zend_generator) -> *mut zend_generator;
-        pub fn zend_generator_update_root(generator: *mut zend_generator) -> *mut zend_generator;
-        pub fn zend_generator_yield_from(generator: *mut zend_generator, from: *mut zend_generator);
         pub fn zend_get_attribute_object( out: *mut zval, attribute_ce: *mut zend_class_entry, attribute_data: *mut zend_attribute, scope: *mut zend_class_entry, filename: *mut zend_string, ) -> zend_result;
         pub fn zend_get_attribute_str( attributes: *mut HashTable, str: *const c_char, len: size_t, ) -> *mut zend_attribute;
         pub fn zend_get_attribute_target_names(targets: uint32_t) -> *mut zend_string;
@@ -8130,12 +8113,6 @@ pub mod core_api3 {
         pub fn zend_set_utility_values(utility_values: *mut zend_utility_values);
         pub fn zend_shutdown();
         pub fn zend_shutdown_executor_values(fast_shutdown: bool);
-        pub fn zend_sigaction( signo: c_int, act: *const sigaction, oldact: *mut sigaction, );
-        pub fn zend_signal_activate();
-        pub fn zend_signal_deactivate();
-        pub fn zend_signal_handler_unblock();
-        pub fn zend_signal_init();
-        pub fn zend_signal_startup();
         pub fn zend_sort( base: *mut c_void, nmemb: size_t, siz: size_t, cmp: compare_func_t, swp: swap_func_t, );
         pub fn zend_ssa_compute_use_def_chains( arena: *mut *mut zend_arena, op_array: *const zend_op_array, ssa: *mut zend_ssa, );
         // Zend/Optimizer/zend_inference.h:220-222 // (ZEND_API; the upstream arena parameter of // zend_ssa_inference is spelled "raena"). fn zend_ssa_find_false_dependencies( op_array: *const zend_op_array, ssa: *mut zend_ssa, );
@@ -10198,7 +10175,6 @@ pub mod decl7 {
         pub fn zend_close_rsrc_list(ht: *mut HashTable);
         pub fn zend_cpu_supports(feature: c_int) -> c_int;
         pub fn zend_destroy_rsrc_list(ht: *mut HashTable);
-        pub fn zend_dump_var(op_array: *const zend_op_array, var_type: uint8_t, var_num: uint32_t);
         pub fn zend_fetch_static_property( ex: *mut c_void, fetch_type: c_int, ) -> *mut zval;
         pub fn zend_frameless_observed_call(execute_data: *mut c_void);
         pub fn zend_handle_undef_args(call: *mut c_void) -> c_int;

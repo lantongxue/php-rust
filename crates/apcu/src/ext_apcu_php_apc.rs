@@ -1,7 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, OnUpdateStringUnempty, zend_ini_boolean_displayer_cb, zend_ini_parse_quantity_warn, zend_strtod, zend_try_assign_typed_ref_bool, zend_unregister_ini_entries_ex};
+use php_zend_core::zend_strtod::zend_strtod;
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, OnUpdateStringUnempty, zend_ini_boolean_displayer_cb, zend_ini_parse_quantity_warn, zend_try_assign_typed_ref_bool, zend_unregister_ini_entries_ex};
 use crate::ext_apcu_apc::_apc_register_serializer;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, php_error_docref, php_info_print_table_row, zend_hash_add_new, zend_hash_index_add_new, zend_hash_update, zend_long_to_str, zend_register_long_constant, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_safe_dtor};
 use php_c2rust_main::main_php_ini::display_ini_entries;

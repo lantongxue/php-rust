@@ -1,3 +1,4 @@
+use php_zend_core::zend_virtual_cwd::virtual_file_ex;
 use php_zend_helpers::decl4::{sapi_getenv, sapi_header_op, sapi_send_headers};
 use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, expand_filepath, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_call_function, zend_fetch_resource2_ex, zend_get_executed_filename_ex, zend_register_internal_class_with_flags, zend_strndup};
 use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
@@ -130,12 +131,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn virtual_file_ex(
-        state: *mut cwd_state,
-        path: *const ::core::ffi::c_char,
-        verify_path: verify_path_func,
-        use_realpath: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut phar_globals: zend_phar_globals;
     fn highlight_file(
         filename: *const ::core::ffi::c_char,

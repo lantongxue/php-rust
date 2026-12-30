@@ -5,6 +5,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_virtual_cwd::virtual_chdir_file;
+use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
+use php_zend_core::zend_generators::zend_generator_update_current;
+use php_zend_core::zend_generators::zend_generator_update_root;
 use php_zend_core::zend_extensions::zend_register_extension;
 use php_zend_core::zend_llist::zend_llist_apply;
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_lineno, zend_ini_string_ex, zend_read_property_ex, zend_str_tolower_dup, zend_update_property_string};
@@ -171,18 +175,7 @@ extern "C" {
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
     fn zend_vm_call_opcode_handler(ex: *mut zend_execute_data) -> ::core::ffi::c_int;
     static mut zend_ce_generator: *mut zend_class_entry;
-    fn zend_generator_check_placeholder_frame(
-        ptr: *mut zend_execute_data,
-    ) -> *mut zend_execute_data;
-    fn zend_generator_update_current(
-        generator: *mut zend_generator,
-    ) -> *mut zend_generator;
-    fn zend_generator_update_root(generator: *mut zend_generator) -> *mut zend_generator;
     static mut core_globals: _php_core_globals;
-    fn virtual_chdir_file(
-        path: *const ::core::ffi::c_char,
-        p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
-    ) -> ::core::ffi::c_int;
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_extensions: zend_llist;
     fn zend_append_version_info(extension: *const zend_extension);

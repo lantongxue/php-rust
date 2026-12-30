@@ -1,5 +1,7 @@
-use php_zend_helpers::core_api3::{zend_gcvt, zend_u64_to_str};
-use php_zend_helpers::core_api2::{convert_to_double, convert_to_long, zend_strtod};
+use php_zend_core::zend_strtod::zend_gcvt;
+use php_zend_core::zend_strtod::zend_strtod;
+use php_zend_helpers::core_api3::{zend_u64_to_str};
+use php_zend_helpers::core_api2::{convert_to_double, convert_to_long};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 use php_zend_helpers::core_api::{_convert_to_string, ap_php_snprintf, php_error_docref, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::sys::{pow};

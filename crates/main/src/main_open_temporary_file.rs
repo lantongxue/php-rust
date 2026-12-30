@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_virtual_cwd::virtual_file_ex;
 use php_zend_helpers::core_api3::{php_random_generate_fallback_seed};
 use crate::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref};
@@ -20,12 +21,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn virtual_file_ex(
-        state: *mut cwd_state,
-        path: *const ::core::ffi::c_char,
-        verify_path: verify_path_func,
-        use_realpath: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

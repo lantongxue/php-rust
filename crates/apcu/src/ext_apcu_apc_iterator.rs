@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_signal::zend_signal_handler_unblock;
 use php_zend_helpers::core_api2::{zend_register_internal_class};
 use crate::ext_apcu_apc::apc_flip_hash;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, object_properties_init, php_error_docref, zend_class_implements, zend_hash_add_new, zend_hash_destroy, zend_object_std_dtor, zend_object_std_init, zend_register_long_constant, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -54,7 +55,6 @@ extern "C" {
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
     static std_object_handlers: zend_object_handlers;
     static mut zend_signal_globals: zend_signal_globals_t;
-    fn zend_signal_handler_unblock();
     static mut executor_globals: zend_executor_globals;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     #[link_name = "pcre2_match_data_create_from_pattern_8"]

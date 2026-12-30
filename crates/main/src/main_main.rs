@@ -1,3 +1,9 @@
+use php_zend_core::zend_virtual_cwd::tsrm_realpath;
+use php_zend_core::zend_virtual_cwd::virtual_chdir_file;
+use php_zend_core::zend_virtual_cwd::virtual_cwd_activate;
+use php_zend_core::zend_virtual_cwd::virtual_cwd_deactivate;
+use php_zend_core::zend_signal::zend_signal_activate;
+use php_zend_core::zend_signal::zend_signal_deactivate;
 use php_zend_core::zend_extensions::zend_init_internal_run_time_cache;
 use php_zend_core::zend_observer::zend_observer_fcall_end_all;
 use php_zend_core::zend_observer::zend_observer_post_startup;
@@ -6,7 +12,7 @@ use php_zend_core::zend_observer::zend_observer_startup;
 use php_zend_core::zend_extensions::zend_startup_extensions;
 use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, tsrm_realpath, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_stream_init, zend_stream_shutdown, zend_unregister_ini_entries_ex};
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_stream_init, zend_stream_shutdown, zend_unregister_ini_entries_ex};
 use crate::main_streams::_php_stream_read;
 use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_error_zstr, zend_hash_add_empty_element, zend_long_to_str, zend_parse_parameters, zend_register_bool_constant, zend_register_double_constant, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
@@ -177,8 +183,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     fn gc_globals_ctor();
     fn gc_globals_dtor();
-    fn zend_signal_activate();
-    fn zend_signal_deactivate();
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
         filename: *const ::core::ffi::c_char,
@@ -207,12 +211,6 @@ extern "C" {
         mh_arg2: *mut ::core::ffi::c_void,
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn virtual_cwd_activate();
-    fn virtual_cwd_deactivate();
-    fn virtual_chdir_file(
-        path: *const ::core::ffi::c_char,
-        p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     static mut cwd_globals: virtual_cwd_globals;
     static mut sapi_module: sapi_module_struct;

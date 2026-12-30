@@ -5,6 +5,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_signal::zend_sigaction;
+use php_zend_core::zend_signal::zend_signal;
+use php_zend_core::zend_signal::zend_signal_activate;
+use php_zend_core::zend_signal::zend_signal_startup;
 use php_zend_helpers::core_api2::{_php_stream_fopen_from_fd, _php_stream_free, _php_stream_open_wrapper_ex, php_output_write, zend_get_executed_filename, zend_get_executed_lineno, zend_register_constant, zend_strndup};
 use php_c2rust_main::main_main::php_module_shutdown;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, zend_argument_value_error, zend_error, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_str_find, zend_is_true, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf, zend_wrong_parameters_none_error};
@@ -127,17 +131,6 @@ extern "C" {
         _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    fn zend_signal_activate();
-    fn zend_signal_startup();
-    fn zend_signal(
-        signo: ::core::ffi::c_int,
-        handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
-    );
-    fn zend_sigaction(
-        signo: ::core::ffi::c_int,
-        act: *const sigaction,
-        oldact: *mut sigaction,
-    );
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
@@ -3218,8 +3211,8 @@ unsafe fn phpdbg_signal_handler(
                 }
                 zend_sigaction(
                     sig,
-                    &raw mut phpdbg_globals.old_sigsegv_signal,
-                    ::core::ptr::null_mut::<sigaction>(),
+                    &raw mut phpdbg_globals.old_sigsegv_signal as *const _,
+                    ::core::ptr::null_mut::<sigaction>() as *mut _,
                 );
             }
         }
@@ -3973,8 +3966,8 @@ unsafe fn main_0(
                         {
                             zend_sigaction(
                                 SIGSEGV,
-                                &raw mut signal_struct,
-                                &raw mut phpdbg_globals.old_sigsegv_signal,
+                                &raw mut signal_struct as *const _,
+                                &raw mut phpdbg_globals.old_sigsegv_signal as *mut _,
                             );
                         }
                         executor_globals.bailout = __orig_bailout_0;
@@ -3993,8 +3986,8 @@ unsafe fn main_0(
                         {
                             zend_sigaction(
                                 SIGBUS,
-                                &raw mut signal_struct,
-                                &raw mut phpdbg_globals.old_sigsegv_signal,
+                                &raw mut signal_struct as *const _,
+                                &raw mut phpdbg_globals.old_sigsegv_signal as *mut _,
                             );
                         }
                         executor_globals.bailout = __orig_bailout_1;

@@ -1,7 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api3::{zend_gcvt};
+
+use php_zend_core::zend_strtod::zend_gcvt;
 use crate::ext_redis_cluster_library::cluster_hash_key;
 use php_zend_helpers::core_api::{zend_error_noreturn};
 use php_zend_helpers::alloc::{_ecalloc, _efree};

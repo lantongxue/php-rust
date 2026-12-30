@@ -1,4 +1,5 @@
-use php_zend_helpers::core_api3::{zend_signal_handler_unblock};
+
+use php_zend_core::zend_signal::zend_signal_handler_unblock;
 use php_zend_helpers::core_api::{php_error_docref};
 extern "C" {
     static mut zend_signal_globals: zend_signal_globals_t;

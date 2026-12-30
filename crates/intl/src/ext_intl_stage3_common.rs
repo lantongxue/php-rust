@@ -17,6 +17,7 @@
 //   create_object@384, info.internal.builtin_functions@504.
 // - zend_object_handlers: offset(i32)@0 then 25 fn pointers.
 
+pub use php_zend_core::zend_strtod::zend_strtod;
 use crate::ext_intl_stage2_common::*;
 
 pub const IS_DOUBLE: u32 = 5;
@@ -282,10 +283,6 @@ extern "C" {
         size: usize,
         offset: usize,
     ) -> *mut ::core::ffi::c_void;
-    pub fn zend_strtod(
-        str_: *const ::core::ffi::c_char,
-        endptr: *mut *mut ::core::ffi::c_char,
-    ) -> f64;
 }
 
 pub unsafe fn interned(name: &[u8]) -> *mut zend_string {

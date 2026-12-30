@@ -2,7 +2,8 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
-use php_zend_helpers::core_api3::{zend_signal_init};
+
+use php_zend_core::zend_signal::zend_signal_init;
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_php::fpm_php_soft_quit;
 use php_zend_helpers::sys::{fcntl};

@@ -5,8 +5,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_generators::zend_generator_freeze_call_stack;
+use php_zend_core::zend_generators::zend_generator_restore_call_stack;
 use php_zend_helpers::decl4::{phpdbg_print};
-use php_zend_helpers::core_api3::{zend_fetch_debug_backtrace, zend_generator_freeze_call_stack, zend_generator_restore_call_stack};
+use php_zend_helpers::core_api3::{zend_fetch_debug_backtrace};
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use php_c2rust_main::main_output::php_output_activate;
 use php_zend_helpers::core_api::{zend_hash_find};

@@ -1,7 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api3::{zend_gcvt};
+
+use php_zend_core::zend_strtod::zend_gcvt;
 use php_zend_helpers::core_api2::{_php_stream_write, php_output_write};
 use php_c2rust_main::main_snprintf::php_conv_fp;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_count_error, zend_error_noreturn, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};

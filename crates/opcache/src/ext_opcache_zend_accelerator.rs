@@ -1,4 +1,6 @@
 
+use php_zend_core::zend_virtual_cwd::realpath_cache_clean;
+use php_zend_core::zend_signal::zend_signal_handler_unblock;
 use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
 use php_zend_core::zend_extensions::zend_register_extension;
 use php_zend_core::zend_llist::zend_llist_del_element;
@@ -125,7 +127,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     fn gc_enable(enable: bool) -> bool;
     static mut zend_signal_globals: zend_signal_globals_t;
-    fn zend_signal_handler_unblock();
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
         filename: *const ::core::ffi::c_char,
@@ -138,7 +139,6 @@ extern "C" {
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
     fn php_stream_xport_get_hash() -> *mut HashTable;
-    fn realpath_cache_clean();
     static mut zend_extensions: zend_llist;
     fn zend_optimize_script(
         script: *mut zend_script,

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_strtod::zend_gcvt;
 use php_zend_helpers::core_api2::{zend_read_property_ex};
 use crate::ext_json::php_json_serializable_ce;
 use php_zend_helpers::core_api::{zend_std_get_properties, zval_ptr_dtor};
@@ -40,13 +41,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zend_gcvt(
-        value: ::core::ffi::c_double,
-        ndigit: ::core::ffi::c_int,
-        dec_point: ::core::ffi::c_char,
-        exponent: ::core::ffi::c_char,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }

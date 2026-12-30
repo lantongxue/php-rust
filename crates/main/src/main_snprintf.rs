@@ -1,7 +1,10 @@
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs)
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
-use php_zend_helpers::core_api3::{zend_dtoa, zend_freedtoa, zend_gcvt};
+
+use php_zend_core::zend_strtod::zend_dtoa;
+use php_zend_core::zend_strtod::zend_freedtoa;
+use php_zend_core::zend_strtod::zend_gcvt;
 use crate::zend_API::VaListImpl;
 use php_zend_helpers::core_api::{zend_error, zend_error_noreturn};
 use php_zend_helpers::sys::{__ctype_b_loc, strlcpy};

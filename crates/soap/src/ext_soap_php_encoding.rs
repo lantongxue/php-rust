@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_strtod::zend_gcvt;
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_binary_strncasecmp, zend_read_property, zend_unmangle_property_name_ex, zend_update_property};
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, zend_array_dup, zend_error, zend_hash_destroy, zend_hash_index_find, zend_hash_index_update, zend_hash_str_del, zend_hash_str_find, zend_is_true, zend_long_to_str, zend_value_error, zval_get_string_func, zval_ptr_dtor};
@@ -70,13 +71,6 @@ extern "C" {
         key: *mut zval,
         value: *mut zval,
     ) -> zend_result;
-    fn zend_gcvt(
-        value: ::core::ffi::c_double,
-        ndigit: ::core::ffi::c_int,
-        dec_point: ::core::ffi::c_char,
-        exponent: ::core::ffi::c_char,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn instanceof_function_slow(
         instance_ce: *const zend_class_entry,
