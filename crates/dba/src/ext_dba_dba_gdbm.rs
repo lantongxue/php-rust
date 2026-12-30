@@ -335,7 +335,7 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe extern "C" fn dba_open_gdbm(
+pub unsafe fn dba_open_gdbm(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
@@ -458,7 +458,7 @@ pub unsafe extern "C" fn dba_open_gdbm(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_close_gdbm(mut info: *mut dba_info) {
+pub unsafe fn dba_close_gdbm(mut info: *mut dba_info) {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         free((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
@@ -471,7 +471,7 @@ pub unsafe extern "C" fn dba_close_gdbm(mut info: *mut dba_info) {
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_fetch_gdbm(
+pub unsafe fn dba_fetch_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
@@ -497,7 +497,7 @@ pub unsafe extern "C" fn dba_fetch_gdbm(
     return fetched_val;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_update_gdbm(
+pub unsafe fn dba_update_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -544,7 +544,7 @@ pub unsafe extern "C" fn dba_update_gdbm(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_exists_gdbm(
+pub unsafe fn dba_exists_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -562,7 +562,7 @@ pub unsafe extern "C" fn dba_exists_gdbm(
     }) as zend_result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_delete_gdbm(
+pub unsafe fn dba_delete_gdbm(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -580,7 +580,7 @@ pub unsafe extern "C" fn dba_delete_gdbm(
     }) as zend_result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_firstkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
+pub unsafe fn dba_firstkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut gkey: datum = datum {
         dptr: ::core::ptr::null_mut::<::core::ffi::c_char>(),
@@ -601,7 +601,7 @@ pub unsafe extern "C" fn dba_firstkey_gdbm(mut info: *mut dba_info) -> *mut zend
     return key;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_nextkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
+pub unsafe fn dba_nextkey_gdbm(mut info: *mut dba_info) -> *mut zend_string {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut gkey: datum = datum {
@@ -623,19 +623,19 @@ pub unsafe extern "C" fn dba_nextkey_gdbm(mut info: *mut dba_info) -> *mut zend_
     return key;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_optimize_gdbm(mut info: *mut dba_info) -> zend_result {
+pub unsafe fn dba_optimize_gdbm(mut info: *mut dba_info) -> zend_result {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     gdbm_reorganize((*dba).dbf);
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_sync_gdbm(mut info: *mut dba_info) -> zend_result {
+pub unsafe fn dba_sync_gdbm(mut info: *mut dba_info) -> zend_result {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     gdbm_sync((*dba).dbf);
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_info_gdbm(
+pub unsafe fn dba_info_gdbm(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {

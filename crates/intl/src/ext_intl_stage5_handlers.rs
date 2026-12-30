@@ -94,7 +94,7 @@ unsafe fn timezone_free_obj(object: *mut ::core::ffi::c_void) {
     zend_object_std_dtor(object);
 }
 
-unsafe extern "C" fn timezone_create_object(
+unsafe fn timezone_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(TIMEZONE_OBJECT_SIZE, TIMEZONE_ZO_OFFSET, ce);
@@ -243,7 +243,7 @@ pub unsafe fn timezone_register_IntlTimeZone_class() {
     ] {
         declare_long_const(ce, name, value);
     }
-    (*ce).create_object = Some(php_zend_helpers::transmute_const(timezone_create_object as *const ()));
+    (*ce).create_object = Some(timezone_create_object);
     (*ce).default_object_handlers =
         &raw const TIMEZONE_HANDLERS as *const ::core::ffi::c_void;
     init_handlers(
@@ -1403,7 +1403,7 @@ static STRING_ENUM_FUNCS: zend_object_iterator_funcs_layout =
         move_forward: Some(string_enum_move_forward),
         rewind: Some(string_enum_rewind),
         invalidate_current: Some(zoi_with_current_invalidate_current),
-        get_gc: Some(php_zend_helpers::transmute_const(zoi_with_current_get_gc as *const ())),
+        get_gc: Some(zoi_with_current_get_gc),
     };
 
 /// IntlIterator_from_StringEnumeration
@@ -1425,7 +1425,7 @@ pub unsafe fn intl_iterator_from_strings(items: Vec<String>, object: *mut zval) 
     (*ii).handle = iter as *mut ::core::ffi::c_void;
 }
 
-unsafe extern "C" fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
     let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_present((*ii).handle.is_null()) {
         // OBJ_RELEASE(&ii->iterator->std)
@@ -1444,7 +1444,7 @@ unsafe extern "C" fn intliterator_dtor_obj(object: *mut ::core::ffi::c_void) {
         (*ii).handle = ::core::ptr::null_mut();
     }
 }
-unsafe extern "C" fn intliterator_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn intliterator_free_obj(object: *mut ::core::ffi::c_void) {
     let ii = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     intl_error_reset(&raw mut (*ii).err as *mut intl_error);
     zend_object_std_dtor(object);
@@ -1468,7 +1468,7 @@ unsafe extern "C" fn intliterator_get_gc(
         n,
     )
 }
-pub unsafe extern "C" fn intliterator_create_object(
+pub unsafe fn intliterator_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
@@ -1479,7 +1479,7 @@ pub unsafe extern "C" fn intliterator_create_object(
     set_handlers(zo, &raw const INTLITERATOR_HANDLERS);
     zo as *mut ::core::ffi::c_void
 }
-unsafe extern "C" fn intliterator_get_iterator(
+unsafe fn intliterator_get_iterator(
     _ce: *mut zend_class_entry,
     object: *mut zval,
     by_ref: i32,
@@ -1524,17 +1524,17 @@ pub unsafe fn intl_register_intliterator_class() {
     );
     zend_class_implements(class_entry, 1, zend_ce_iterator);
     IntlIterator_ce_ptr = class_entry;
-    (*class_entry).create_object = Some(php_zend_helpers::transmute_const(intliterator_create_object as *const ()));
+    (*class_entry).create_object = Some(intliterator_create_object);
     (*class_entry).default_object_handlers =
         &raw const INTLITERATOR_HANDLERS as *const ::core::ffi::c_void;
     // ce->get_iterator @392
     *((class_entry as *mut u8).add(392)
-        as *mut php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(php_zend_helpers::transmute_const(intliterator_get_iterator as *const ()));
+        as *mut php_zend_layout::OptRustFn3<*mut zend_class_entry, *mut zval, i32, *mut ::core::ffi::c_void>) = Some(intliterator_get_iterator);
     init_handlers(
         &raw mut INTLITERATOR_HANDLERS,
         INTL_OBJECT_ZO_OFFSET as i32,
-        Some(php_zend_helpers::transmute_const(intliterator_free_obj as *const ())),
-        Some(php_zend_helpers::transmute_const(intliterator_dtor_obj as *const ())),
+        Some(intliterator_free_obj),
+        Some(intliterator_dtor_obj),
         None,
     );
     handler_set_get_gc(&mut INTLITERATOR_HANDLERS, intliterator_get_gc);

@@ -882,7 +882,7 @@ unsafe fn php_cgi_ini_activate_user_config(
             (*new_entry).user_config,
             8,
             Some(std::mem::transmute::<
-                unsafe extern "C" fn(*mut crate::main_php_ini::zval),
+                unsafe fn(*mut crate::main_php_ini::zval),
                 unsafe fn(*mut crate::zend_hash::zval),
             >(crate::main_php_ini::config_zval_dtor)),
             true,

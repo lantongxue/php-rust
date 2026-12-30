@@ -444,7 +444,7 @@ unsafe fn dom_matches_class_name(
     }
     return ret;
 }
-unsafe extern "C" fn dom_map_get_xmlht_length(
+unsafe fn dom_map_get_xmlht_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     return (if php_zend_type_core::ptr_is_present((*map).c2rust_unnamed.ht.is_null()) {
@@ -453,12 +453,12 @@ unsafe extern "C" fn dom_map_get_xmlht_length(
         0 as ::core::ffi::c_int
     }) as zend_long;
 }
-unsafe extern "C" fn dom_map_get_nodeset_length(
+unsafe fn dom_map_get_nodeset_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     return zend_hash_num_elements(&*((*map).c2rust_unnamed.array)) as zend_long;
 }
-unsafe extern "C" fn dom_map_get_prop_length(
+unsafe fn dom_map_get_prop_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     let mut count: zend_long = 0 as zend_long;
@@ -472,7 +472,7 @@ unsafe extern "C" fn dom_map_get_prop_length(
     }
     return count;
 }
-unsafe extern "C" fn dom_map_get_nodes_length(
+unsafe fn dom_map_get_nodes_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     let mut count: zend_long = 0 as zend_long;
@@ -486,7 +486,7 @@ unsafe extern "C" fn dom_map_get_nodes_length(
     }
     return count;
 }
-unsafe extern "C" fn dom_map_get_elements_length(
+unsafe fn dom_map_get_elements_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     let mut count: zend_long = 0 as zend_long;
@@ -504,7 +504,7 @@ unsafe extern "C" fn dom_map_get_elements_length(
     }
     return count;
 }
-unsafe extern "C" fn dom_map_get_by_tag_name_length(
+unsafe fn dom_map_get_by_tag_name_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
@@ -524,7 +524,7 @@ unsafe extern "C" fn dom_map_get_by_tag_name_length(
     }
     return count;
 }
-unsafe extern "C" fn dom_map_get_by_class_name_length(
+unsafe fn dom_map_get_by_class_name_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     let mut nodep: xmlNodePtr = dom_object_get_node((*map).baseobj);
@@ -544,7 +544,7 @@ unsafe extern "C" fn dom_map_get_by_class_name_length(
     }
     return count;
 }
-extern "C" fn dom_map_get_zero_length(
+fn dom_map_get_zero_length(
     mut map: *mut dom_nnodemap_object,
 ) -> zend_long {
     return 0 as zend_long;
@@ -561,7 +561,7 @@ unsafe fn dom_ret_node_to_zobj(
         return;
     };
 }
-unsafe extern "C" fn dom_map_get_entity_item(
+unsafe fn dom_map_get_entity_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -574,7 +574,7 @@ unsafe extern "C" fn dom_map_get_entity_item(
     };
     dom_ret_node_to_zobj(map, node, return_value);
 }
-unsafe extern "C" fn dom_map_get_notation_item(
+unsafe fn dom_map_get_notation_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -595,7 +595,7 @@ unsafe extern "C" fn dom_map_get_notation_item(
     }
     dom_ret_node_to_zobj(map, node, return_value);
 }
-unsafe extern "C" fn dom_map_get_nodeset_item(
+unsafe fn dom_map_get_nodeset_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -680,7 +680,7 @@ unsafe fn dom_map_cache_obj(
     (*map).cached_obj_index = index;
     (*map).cached_obj = cached_obj;
 }
-unsafe extern "C" fn dom_map_get_attributes_item(
+unsafe fn dom_map_get_attributes_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -696,7 +696,7 @@ unsafe extern "C" fn dom_map_get_attributes_item(
     }
     dom_ret_node_to_zobj(map, itemnode, return_value);
 }
-unsafe extern "C" fn dom_map_get_nodes_item(
+unsafe fn dom_map_get_nodes_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -724,7 +724,7 @@ unsafe extern "C" fn dom_map_get_nodes_item(
         dom_map_cache_obj(map, itemnode, index, return_value);
     }
 }
-unsafe extern "C" fn dom_map_get_elements_item(
+unsafe fn dom_map_get_elements_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -772,7 +772,7 @@ unsafe extern "C" fn dom_map_get_elements_item(
         dom_map_cache_obj(map, itemnode, index, return_value);
     }
 }
-unsafe extern "C" fn dom_map_collection_named_item_elements_iter(
+unsafe fn dom_map_collection_named_item_elements_iter(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,
 ) {
@@ -788,11 +788,11 @@ unsafe extern "C" fn dom_map_collection_named_item_elements_iter(
         (*iter).candidate = (*(*iter).candidate).next as xmlNodePtr;
     }
 }
-extern "C" fn dom_map_collection_named_item_null(
+fn dom_map_collection_named_item_null(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,
 ) {}
-unsafe extern "C" fn dom_map_get_by_tag_name_item(
+unsafe fn dom_map_get_by_tag_name_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -826,7 +826,7 @@ unsafe extern "C" fn dom_map_get_by_tag_name_item(
         dom_map_cache_obj(map, itemnode, index, return_value);
     }
 }
-unsafe extern "C" fn dom_map_get_by_class_name_item(
+unsafe fn dom_map_get_by_class_name_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -873,7 +873,7 @@ unsafe extern "C" fn dom_map_get_by_class_name_item(
         dom_map_cache_obj(map, itemnode, index, return_value);
     }
 }
-unsafe extern "C" fn dom_map_collection_named_item_by_tag_name_iter(
+unsafe fn dom_map_collection_named_item_by_tag_name_iter(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,
 ) {
@@ -893,7 +893,7 @@ unsafe extern "C" fn dom_map_collection_named_item_by_tag_name_iter(
     ) as xmlNodePtr;
     (*iter).next = (*iter).cur + 1 as zend_long;
 }
-unsafe extern "C" fn dom_map_collection_named_item_by_class_name_iter(
+unsafe fn dom_map_collection_named_item_by_class_name_iter(
     mut map: *mut dom_nnodemap_object,
     mut iter: *mut php_dom_obj_map_collection_iter,
 ) {
@@ -914,7 +914,7 @@ unsafe extern "C" fn dom_map_collection_named_item_by_class_name_iter(
     }
     (*iter).candidate = nodep;
 }
-unsafe extern "C" fn dom_map_get_null_item(
+unsafe fn dom_map_get_null_item(
     mut map: *mut dom_nnodemap_object,
     mut index: zend_long,
     mut return_value: *mut zval,
@@ -1055,7 +1055,7 @@ pub unsafe extern "C" fn php_dom_obj_map_get_ns_named_item_into_zval(
         return;
     };
 }
-unsafe extern "C" fn dom_map_get_ns_named_item_entity(
+unsafe fn dom_map_get_ns_named_item_entity(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
@@ -1065,14 +1065,14 @@ unsafe extern "C" fn dom_map_get_ns_named_item_entity(
         &raw const (*named).val as *const ::core::ffi::c_char as *mut xmlChar,
     ) as xmlNodePtr;
 }
-unsafe extern "C" fn dom_map_has_ns_named_item_xmlht(
+unsafe fn dom_map_has_ns_named_item_xmlht(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
 ) -> bool {
     return !dom_map_get_ns_named_item_entity(map, named, ns).is_null();
 }
-unsafe extern "C" fn dom_map_get_ns_named_item_notation(
+unsafe fn dom_map_get_ns_named_item_notation(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
@@ -1090,7 +1090,7 @@ unsafe extern "C" fn dom_map_get_ns_named_item_notation(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-unsafe extern "C" fn dom_map_get_ns_named_item_prop(
+unsafe fn dom_map_get_ns_named_item_prop(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
@@ -1125,21 +1125,21 @@ unsafe extern "C" fn dom_map_get_ns_named_item_prop(
     }
     return ::core::ptr::null_mut::<xmlNode>();
 }
-unsafe extern "C" fn dom_map_has_ns_named_item_prop(
+unsafe fn dom_map_has_ns_named_item_prop(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
 ) -> bool {
     return !dom_map_get_ns_named_item_prop(map, named, ns).is_null();
 }
-extern "C" fn dom_map_get_ns_named_item_null(
+fn dom_map_get_ns_named_item_null(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
 ) -> xmlNodePtr {
     return ::core::ptr::null_mut::<xmlNode>();
 }
-extern "C" fn dom_map_has_ns_named_item_null(
+fn dom_map_has_ns_named_item_null(
     mut map: *mut dom_nnodemap_object,
     mut named: *const zend_string,
     mut ns: *const ::core::ffi::c_char,
@@ -1150,19 +1150,19 @@ extern "C" fn dom_map_has_ns_named_item_null(
 pub static php_dom_obj_map_attributes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_prop_length as *const ())
+            dom_map_get_prop_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_attributes_item as *const ())
+            dom_map_get_attributes_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_prop as *const ())
+            dom_map_get_ns_named_item_prop
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_prop as *const ())
+            dom_map_has_ns_named_item_prop
                ,
         ),
         collection_named_item_iter: None,
@@ -1174,23 +1174,23 @@ pub static php_dom_obj_map_attributes: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_by_tag_name_length as *const ())
+            dom_map_get_by_tag_name_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_by_tag_name_item as *const ())
+            dom_map_get_by_tag_name_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
+            dom_map_get_ns_named_item_null
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
+            dom_map_has_ns_named_item_null
                ,
         ),
         collection_named_item_iter: Some(
-            php_zend_helpers::transmute_const(dom_map_collection_named_item_by_tag_name_iter as *const ())
+            dom_map_collection_named_item_by_tag_name_iter
                ,
         ),
         use_cache: true_0 != 0,
@@ -1201,23 +1201,23 @@ pub static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_by_class_name: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_by_class_name_length as *const ())
+            dom_map_get_by_class_name_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_by_class_name_item as *const ())
+            dom_map_get_by_class_name_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
+            dom_map_get_ns_named_item_null
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
+            dom_map_has_ns_named_item_null
                ,
         ),
         collection_named_item_iter: Some(
-            php_zend_helpers::transmute_const(dom_map_collection_named_item_by_class_name_iter as *const ())
+            dom_map_collection_named_item_by_class_name_iter
                ,
         ),
         use_cache: true_0 != 0,
@@ -1228,19 +1228,19 @@ pub static php_dom_obj_map_by_class_name: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_child_nodes: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_nodes_length as *const ())
+            dom_map_get_nodes_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_nodes_item as *const ())
+            dom_map_get_nodes_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
+            dom_map_get_ns_named_item_null
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
+            dom_map_has_ns_named_item_null
                ,
         ),
         collection_named_item_iter: None,
@@ -1252,19 +1252,19 @@ pub static php_dom_obj_map_child_nodes: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_nodeset: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_nodeset_length as *const ())
+            dom_map_get_nodeset_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_nodeset_item as *const ())
+            dom_map_get_nodeset_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
+            dom_map_get_ns_named_item_null
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
+            dom_map_has_ns_named_item_null
                ,
         ),
         collection_named_item_iter: None,
@@ -1276,19 +1276,19 @@ pub static php_dom_obj_map_nodeset: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_entities: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_xmlht_length as *const ())
+            dom_map_get_xmlht_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_entity_item as *const ())
+            dom_map_get_entity_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_entity as *const ())
+            dom_map_get_ns_named_item_entity
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_xmlht as *const ())
+            dom_map_has_ns_named_item_xmlht
                ,
         ),
         collection_named_item_iter: None,
@@ -1300,19 +1300,19 @@ pub static php_dom_obj_map_entities: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_notations: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_xmlht_length as *const ())
+            dom_map_get_xmlht_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_notation_item as *const ())
+            dom_map_get_notation_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_notation as *const ())
+            dom_map_get_ns_named_item_notation
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_xmlht as *const ())
+            dom_map_has_ns_named_item_xmlht
                ,
         ),
         collection_named_item_iter: None,
@@ -1324,23 +1324,23 @@ pub static php_dom_obj_map_notations: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_child_elements: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_elements_length as *const ())
+            dom_map_get_elements_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_elements_item as *const ())
+            dom_map_get_elements_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
+            dom_map_get_ns_named_item_null
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
+            dom_map_has_ns_named_item_null
                ,
         ),
         collection_named_item_iter: Some(
-            php_zend_helpers::transmute_const(dom_map_collection_named_item_elements_iter as *const ())
+            dom_map_collection_named_item_elements_iter
                ,
         ),
         use_cache: true_0 != 0,
@@ -1351,23 +1351,23 @@ pub static php_dom_obj_map_child_elements: php_dom_obj_map_handler = {
 pub static php_dom_obj_map_noop: php_dom_obj_map_handler = {
     php_dom_obj_map_handler {
         length: Some(
-            php_zend_helpers::transmute_const(dom_map_get_zero_length as *const ())
+            dom_map_get_zero_length
                ,
         ),
         get_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_null_item as *const ())
+            dom_map_get_null_item
                ,
         ),
         get_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_get_ns_named_item_null as *const ())
+            dom_map_get_ns_named_item_null
                ,
         ),
         has_ns_named_item: Some(
-            php_zend_helpers::transmute_const(dom_map_has_ns_named_item_null as *const ())
+            dom_map_has_ns_named_item_null
                ,
         ),
         collection_named_item_iter: Some(
-            php_zend_helpers::transmute_const(dom_map_collection_named_item_null as *const ())
+            dom_map_collection_named_item_null
                ,
         ),
         use_cache: false_0 != 0,

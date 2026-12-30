@@ -324,7 +324,7 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_init;
 #[no_mangle]
 
-pub unsafe extern "C" fn dba_open_flatfile(
+pub unsafe fn dba_open_flatfile(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
@@ -409,7 +409,7 @@ pub unsafe extern "C" fn dba_open_flatfile(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_close_flatfile(mut info: *mut dba_info) {
+pub unsafe fn dba_close_flatfile(mut info: *mut dba_info) {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
     if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {
         _efree((*dba).nextkey.dptr as *mut ::core::ffi::c_void);
@@ -421,7 +421,7 @@ pub unsafe extern "C" fn dba_close_flatfile(mut info: *mut dba_info) {
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_fetch_flatfile(
+pub unsafe fn dba_fetch_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
@@ -447,7 +447,7 @@ pub unsafe extern "C" fn dba_fetch_flatfile(
     return fetched_val;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_update_flatfile(
+pub unsafe fn dba_update_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -493,7 +493,7 @@ pub unsafe extern "C" fn dba_update_flatfile(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_exists_flatfile(
+pub unsafe fn dba_exists_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -516,7 +516,7 @@ pub unsafe extern "C" fn dba_exists_flatfile(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_delete_flatfile(
+pub unsafe fn dba_delete_flatfile(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -534,7 +534,7 @@ pub unsafe extern "C" fn dba_delete_flatfile(
     }) as zend_result;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_firstkey_flatfile(
+pub unsafe fn dba_firstkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
@@ -549,7 +549,7 @@ pub unsafe extern "C" fn dba_firstkey_flatfile(
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_nextkey_flatfile(
+pub unsafe fn dba_nextkey_flatfile(
     mut info: *mut dba_info,
 ) -> *mut zend_string {
     let mut dba: *mut flatfile = (*info).dbf as *mut flatfile;
@@ -567,15 +567,15 @@ pub unsafe extern "C" fn dba_nextkey_flatfile(
     return ::core::ptr::null_mut::<zend_string>();
 }
 #[no_mangle]
-pub extern "C" fn dba_optimize_flatfile(mut info: *mut dba_info) -> zend_result {
+pub fn dba_optimize_flatfile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub extern "C" fn dba_sync_flatfile(mut info: *mut dba_info) -> zend_result {
+pub fn dba_sync_flatfile(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_info_flatfile(
+pub unsafe fn dba_info_flatfile(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {

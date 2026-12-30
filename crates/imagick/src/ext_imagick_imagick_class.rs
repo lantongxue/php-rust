@@ -23594,7 +23594,7 @@ pub unsafe fn zim_Imagick_setImageProgressMonitor(
     MagickSetImageProgressMonitor(
         (*intern).magick_wand,
         Some(
-            php_zend_helpers::transmute_const(php_imagick_progress_monitor as *const ())
+            php_imagick_progress_monitor
                ,
         ),
         intern as *mut ::core::ffi::c_void,
@@ -23770,7 +23770,7 @@ pub unsafe fn zim_Imagick_setProgressMonitor(
     MagickSetImageProgressMonitor(
         (*intern).magick_wand,
         Some(
-            php_zend_helpers::transmute_const(php_imagick_progress_monitor_callable as *const ())
+            php_imagick_progress_monitor_callable
                ,
         ),
         callback as *mut ::core::ffi::c_void,

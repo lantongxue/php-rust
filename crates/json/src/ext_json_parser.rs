@@ -1677,7 +1677,7 @@ unsafe fn php_json_parser_object_create(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-unsafe extern "C" fn php_json_parser_object_update(
+unsafe fn php_json_parser_object_update(
     mut parser: *mut php_json_parser,
     mut object: *mut zval,
     mut key: *mut zend_string,
@@ -1814,7 +1814,7 @@ static default_parser_methods: php_zend_helpers::SyncStatic<php_json_parser_meth
                ,
         ),
         object_update: Some(
-            php_zend_helpers::transmute_const(php_json_parser_object_update as *const ())
+            php_json_parser_object_update
                ,
         ),
         object_start: None,

@@ -260,7 +260,7 @@ fn lxb_encoding_multi_jis0208_index(
     return UINT16_MAX as uint16_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_default(
+pub unsafe fn lxb_encoding_encode_default(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -268,7 +268,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_default(
     return lxb_encoding_encode_utf_8(ctx, cps, end);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_auto(
+pub unsafe fn lxb_encoding_encode_auto(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -277,7 +277,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_auto(
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_undefined(
+pub unsafe fn lxb_encoding_encode_undefined(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -286,7 +286,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_undefined(
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_big5(
+pub unsafe fn lxb_encoding_encode_big5(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -351,7 +351,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_big5(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_euc_jp(
+pub unsafe fn lxb_encoding_encode_euc_jp(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -440,7 +440,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_euc_jp(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_euc_kr(
+pub unsafe fn lxb_encoding_encode_euc_kr(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -495,7 +495,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_euc_kr(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_gbk(
+pub unsafe fn lxb_encoding_encode_gbk(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -583,7 +583,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_gbk(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_ibm866(
+pub unsafe fn lxb_encoding_encode_ibm866(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -641,7 +641,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_ibm866(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp(
+pub unsafe fn lxb_encoding_encode_iso_2022_jp(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -960,7 +960,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_2022_jp_eof(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_10(
+pub unsafe fn lxb_encoding_encode_iso_8859_10(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1019,7 +1019,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_10(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_13(
+pub unsafe fn lxb_encoding_encode_iso_8859_13(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1078,7 +1078,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_13(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_14(
+pub unsafe fn lxb_encoding_encode_iso_8859_14(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1137,7 +1137,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_14(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_15(
+pub unsafe fn lxb_encoding_encode_iso_8859_15(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1196,7 +1196,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_15(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_16(
+pub unsafe fn lxb_encoding_encode_iso_8859_16(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1255,7 +1255,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_16(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_2(
+pub unsafe fn lxb_encoding_encode_iso_8859_2(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1314,7 +1314,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_2(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_3(
+pub unsafe fn lxb_encoding_encode_iso_8859_3(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1373,7 +1373,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_3(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_4(
+pub unsafe fn lxb_encoding_encode_iso_8859_4(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1432,7 +1432,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_4(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_5(
+pub unsafe fn lxb_encoding_encode_iso_8859_5(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1491,7 +1491,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_5(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_6(
+pub unsafe fn lxb_encoding_encode_iso_8859_6(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1550,7 +1550,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_6(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_7(
+pub unsafe fn lxb_encoding_encode_iso_8859_7(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1609,7 +1609,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_7(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8(
+pub unsafe fn lxb_encoding_encode_iso_8859_8(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1668,7 +1668,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8_i(
+pub unsafe fn lxb_encoding_encode_iso_8859_8_i(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1727,7 +1727,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_iso_8859_8_i(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_koi8_r(
+pub unsafe fn lxb_encoding_encode_koi8_r(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1785,7 +1785,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_koi8_r(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_koi8_u(
+pub unsafe fn lxb_encoding_encode_koi8_u(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -1857,7 +1857,7 @@ fn lxb_encoding_encode_shift_jis_index(
     }) as uint16_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_shift_jis(
+pub unsafe fn lxb_encoding_encode_shift_jis(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2037,7 +2037,7 @@ unsafe fn lxb_encoding_encode_utf_16(
     return LXB_STATUS_OK as ::core::ffi::c_int as int8_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_utf_16be(
+pub unsafe fn lxb_encoding_encode_utf_16be(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2045,7 +2045,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_utf_16be(
     return lxb_encoding_encode_utf_16(ctx, true_0 != 0, cps, end) as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_utf_16le(
+pub unsafe fn lxb_encoding_encode_utf_16le(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2053,7 +2053,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_utf_16le(
     return lxb_encoding_encode_utf_16(ctx, false_0 != 0, cps, end) as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_utf_8(
+pub unsafe fn lxb_encoding_encode_utf_8(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2187,7 +2187,7 @@ unsafe fn lxb_encoding_encode_gb18030_range(
         .wrapping_sub((*range.offset(mid as isize)).codepoint as uint32_t);
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_gb18030(
+pub unsafe fn lxb_encoding_encode_gb18030(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2293,7 +2293,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_gb18030(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_macintosh(
+pub unsafe fn lxb_encoding_encode_macintosh(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2352,7 +2352,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_macintosh(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_replacement(
+pub unsafe fn lxb_encoding_encode_replacement(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2361,7 +2361,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_replacement(
     return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1250(
+pub unsafe fn lxb_encoding_encode_windows_1250(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2420,7 +2420,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1250(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1251(
+pub unsafe fn lxb_encoding_encode_windows_1251(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2479,7 +2479,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1251(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1252(
+pub unsafe fn lxb_encoding_encode_windows_1252(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2538,7 +2538,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1252(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1253(
+pub unsafe fn lxb_encoding_encode_windows_1253(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2597,7 +2597,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1253(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1254(
+pub unsafe fn lxb_encoding_encode_windows_1254(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2656,7 +2656,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1254(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1255(
+pub unsafe fn lxb_encoding_encode_windows_1255(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2715,7 +2715,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1255(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1256(
+pub unsafe fn lxb_encoding_encode_windows_1256(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2774,7 +2774,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1256(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1257(
+pub unsafe fn lxb_encoding_encode_windows_1257(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2833,7 +2833,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1257(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_1258(
+pub unsafe fn lxb_encoding_encode_windows_1258(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2892,7 +2892,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_1258(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_windows_874(
+pub unsafe fn lxb_encoding_encode_windows_874(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -2951,7 +2951,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_windows_874(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_x_mac_cyrillic(
+pub unsafe fn lxb_encoding_encode_x_mac_cyrillic(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,
@@ -3010,7 +3010,7 @@ pub unsafe extern "C" fn lxb_encoding_encode_x_mac_cyrillic(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 #[no_mangle]
-pub unsafe extern "C" fn lxb_encoding_encode_x_user_defined(
+pub unsafe fn lxb_encoding_encode_x_user_defined(
     mut ctx: *mut lxb_encoding_encode_t,
     mut cps: *mut *const lxb_codepoint_t,
     mut end: *const lxb_codepoint_t,

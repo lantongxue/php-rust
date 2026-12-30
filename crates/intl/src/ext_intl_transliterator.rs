@@ -124,12 +124,12 @@ unsafe fn transliterator_object_destroy(to: *mut intl_object_layout) {
     }
     intl_error_reset(err_ptr(&mut *(to)) as *mut intl_error);
 }
-unsafe extern "C" fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
+unsafe fn transliterator_objects_free(object: *mut ::core::ffi::c_void) {
     let to = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(to));
     transliterator_object_destroy(to);
 }
-unsafe extern "C" fn transliterator_object_create(
+unsafe fn transliterator_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
@@ -138,7 +138,7 @@ unsafe extern "C" fn transliterator_object_create(
     transliterator_object_init(intern);
     zo_ptr(intern)
 }
-unsafe extern "C" fn transliterator_clone_obj(
+unsafe fn transliterator_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let to_orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -1120,7 +1120,7 @@ unsafe fn register_class_transliterator() -> *mut zend_class_entry {
 /// transliterator_register_Transliterator_class()
 pub unsafe fn transliterator_register_Transliterator_class() {
     Transliterator_ce_ptr = register_class_transliterator();
-    (*Transliterator_ce_ptr).create_object = Some(php_zend_helpers::transmute_const(transliterator_object_create as *const ()));
+    (*Transliterator_ce_ptr).create_object = Some(transliterator_object_create);
     (*Transliterator_ce_ptr).default_object_handlers =
         &raw const Transliterator_handlers as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
@@ -1129,6 +1129,6 @@ pub unsafe fn transliterator_register_Transliterator_class() {
         1,
     );
     Transliterator_handlers.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    Transliterator_handlers.free_obj = Some(php_zend_helpers::transmute_const(transliterator_objects_free as *const ()));
-    Transliterator_handlers.clone_obj = Some(php_zend_helpers::transmute_const(transliterator_clone_obj as *const ()));
+    Transliterator_handlers.free_obj = Some(transliterator_objects_free);
+    Transliterator_handlers.clone_obj = Some(transliterator_clone_obj);
 }

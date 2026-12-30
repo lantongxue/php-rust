@@ -354,7 +354,7 @@ pub unsafe extern "C" fn fpm_signals_init_main() -> ::core::ffi::c_int {
         ::core::mem::size_of::<sigaction>() as size_t,
     );
     act.__sigaction_handler.sa_handler = Some(
-        php_zend_helpers::transmute_const(sig_handler as *const ()),
+        sig_handler,
     );
     sigfillset(&raw mut act.sa_mask);
     if 0 as ::core::ffi::c_int
@@ -419,7 +419,7 @@ pub unsafe extern "C" fn fpm_signals_init_child() -> ::core::ffi::c_int {
         ::core::mem::size_of::<sigaction>() as size_t,
     );
     act.__sigaction_handler.sa_handler = Some(
-        php_zend_helpers::transmute_const(sig_soft_quit as *const ()),
+        sig_soft_quit,
     );
     act.sa_flags |= SA_RESTART;
     act_dfl.__sigaction_handler.sa_handler = SIG_DFL;

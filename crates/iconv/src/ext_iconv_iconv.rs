@@ -889,7 +889,7 @@ pub unsafe fn zm_startup_miconv(
         (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
             .wrapping_sub(1 as size_t),
         Some(
-            php_zend_helpers::transmute_const(php_iconv_output_handler_init as *const ())
+            php_iconv_output_handler_init
                ,
         ),
     );

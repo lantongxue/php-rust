@@ -82,7 +82,7 @@ unsafe fn dateformatter_free_obj(object: *mut ::core::ffi::c_void) {
     intl_error_reset(&raw mut (*dfo).err as *mut intl_error);
 }
 
-unsafe extern "C" fn dateformatter_create_object(
+unsafe fn dateformatter_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(DATEFORMATTER_OBJECT_SIZE, DATEFORMATTER_ZO_OFFSET, ce);
@@ -157,7 +157,7 @@ pub unsafe fn dateformat_register_IntlDateFormatter_class() {
     ] {
         declare_long_const(ce, name, value);
     }
-    (*ce).create_object = Some(php_zend_helpers::transmute_const(dateformatter_create_object as *const ()));
+    (*ce).create_object = Some(dateformatter_create_object);
     (*ce).default_object_handlers =
         &raw const DATEFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     // dtor_obj stays std (memcpy'd in init_handlers copy);

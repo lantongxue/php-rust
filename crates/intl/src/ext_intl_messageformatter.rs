@@ -281,7 +281,7 @@ unsafe fn msgformat_data_free(mfo: *mut msg_object_layout) {
 
 // ---- msgformat_class.cpp ----
 
-unsafe extern "C" fn messageformatter_object_free(object: *mut ::core::ffi::c_void) {
+unsafe fn messageformatter_object_free(object: *mut ::core::ffi::c_void) {
     let mfo = (object as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout;
     zend_object_std_dtor(object);
     msgformat_data_free(mfo);
@@ -294,13 +294,13 @@ unsafe fn msg_alloc_object(ce: *mut zend_class_entry) -> *mut msg_object_layout 
     object_properties_init(zo, ce);
     intern
 }
-unsafe extern "C" fn messageformatter_object_create(
+unsafe fn messageformatter_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let intern = msg_alloc_object(ce);
     (intern as *mut u8).add(MSG_OBJECT_ZO_OFFSET) as *mut ::core::ffi::c_void
 }
-unsafe extern "C" fn messageformatter_object_clone(
+unsafe fn messageformatter_object_clone(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let mfo = (object as *mut u8).sub(MSG_OBJECT_ZO_OFFSET) as *mut msg_object_layout;
@@ -2391,7 +2391,7 @@ pub unsafe fn msgformat_register_class() {
         ZEND_ACC_NOT_SERIALIZABLE,
     );
     MessageFormatter_ce_ptr = ce;
-    (*ce).create_object = Some(php_zend_helpers::transmute_const(messageformatter_object_create as *const ()));
+    (*ce).create_object = Some(messageformatter_object_create);
     (*ce).default_object_handlers =
         &raw const MESSAGEFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
@@ -2400,8 +2400,8 @@ pub unsafe fn msgformat_register_class() {
         1,
     );
     MESSAGEFORMATTER_HANDLERS.offset = MSG_OBJECT_ZO_OFFSET as i32;
-    MESSAGEFORMATTER_HANDLERS.clone_obj = Some(php_zend_helpers::transmute_const(messageformatter_object_clone as *const ()));
-    MESSAGEFORMATTER_HANDLERS.free_obj = Some(php_zend_helpers::transmute_const(messageformatter_object_free as *const ()));
+    MESSAGEFORMATTER_HANDLERS.clone_obj = Some(messageformatter_object_clone);
+    MESSAGEFORMATTER_HANDLERS.free_obj = Some(messageformatter_object_free);
 }
 pub static ARGINFO_CLASS_MESSAGEFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 3]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

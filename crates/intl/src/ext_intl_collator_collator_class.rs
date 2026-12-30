@@ -26,12 +26,12 @@ static mut COLLATOR_HANDLERS: zend_object_handlers = zend_object_handlers {
     rest: [::core::ptr::null_mut(); 22],
 };
 
-unsafe extern "C" fn collator_objects_free(object: *mut ::core::ffi::c_void) {
+unsafe fn collator_objects_free(object: *mut ::core::ffi::c_void) {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(co));
     collator_object_destroy(co);
 }
-unsafe extern "C" fn collator_object_create(
+unsafe fn collator_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
@@ -258,7 +258,7 @@ pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_i
         module_number,
     );
     Collator_ce_ptr = register_class_collator();
-    (*Collator_ce_ptr).create_object = Some(php_zend_helpers::transmute_const(collator_object_create as *const ()));
+    (*Collator_ce_ptr).create_object = Some(collator_object_create);
     (*Collator_ce_ptr).default_object_handlers =
         &raw const COLLATOR_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
@@ -269,5 +269,5 @@ pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_i
     // Collator has no usable clone semantics
     COLLATOR_HANDLERS.offset = INTL_OBJECT_ZO_OFFSET as i32;
     COLLATOR_HANDLERS.clone_obj = None;
-    COLLATOR_HANDLERS.free_obj = Some(php_zend_helpers::transmute_const(collator_objects_free as *const ()));
+    COLLATOR_HANDLERS.free_obj = Some(collator_objects_free);
 }

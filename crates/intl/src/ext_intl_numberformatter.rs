@@ -208,12 +208,12 @@ unsafe fn formatter_data_free(nfo: *mut intl_object_layout) {
     (*nfo).handle = ::core::ptr::null_mut();
     intl_error_reset(err_ptr(&mut *(nfo)) as *mut intl_error);
 }
-unsafe extern "C" fn numberformatter_object_free(object: *mut ::core::ffi::c_void) {
+unsafe fn numberformatter_object_free(object: *mut ::core::ffi::c_void) {
     let nfo = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     zend_object_std_dtor(zo_ptr(nfo));
     formatter_data_free(nfo);
 }
-unsafe extern "C" fn numberformatter_object_create(
+unsafe fn numberformatter_object_create(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let intern = zend_object_alloc(INTL_OBJECT_SIZE, ce);
@@ -222,7 +222,7 @@ unsafe extern "C" fn numberformatter_object_create(
     object_properties_init(zo_ptr(intern), ce);
     zo_ptr(intern)
 }
-unsafe extern "C" fn numberformatter_object_clone(
+unsafe fn numberformatter_object_clone(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let nfo = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
@@ -1120,7 +1120,7 @@ pub unsafe fn formatter_register_class() {
         ZEND_ACC_PUBLIC | ZEND_ACC_DEPRECATED,
     );
     add_deprecated_since_83(type_currency);
-    (*ce).create_object = Some(php_zend_helpers::transmute_const(numberformatter_object_create as *const ()));
+    (*ce).create_object = Some(numberformatter_object_create);
     (*ce).default_object_handlers =
         &raw const NUMBERFORMATTER_HANDLERS as *const ::core::ffi::c_void;
     ::core::ptr::copy_nonoverlapping(
@@ -1129,8 +1129,8 @@ pub unsafe fn formatter_register_class() {
         1,
     );
     NUMBERFORMATTER_HANDLERS.offset = INTL_OBJECT_ZO_OFFSET as i32;
-    NUMBERFORMATTER_HANDLERS.clone_obj = Some(php_zend_helpers::transmute_const(numberformatter_object_clone as *const ()));
-    NUMBERFORMATTER_HANDLERS.free_obj = Some(php_zend_helpers::transmute_const(numberformatter_object_free as *const ()));
+    NUMBERFORMATTER_HANDLERS.clone_obj = Some(numberformatter_object_clone);
+    NUMBERFORMATTER_HANDLERS.free_obj = Some(numberformatter_object_free);
 }
 pub static ARGINFO_CLASS_NUMBERFORMATTER___CONSTRUCT: php_zend_helpers::SyncStatic<[zend_internal_arg_info; 4]> = php_zend_helpers::SyncStatic([
     arg_info(2usize as *const ::core::ffi::c_char, 0, ::core::ptr::null()),

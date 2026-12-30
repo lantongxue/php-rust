@@ -968,7 +968,7 @@ fn apc_iterator_check_expiry(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn apc_iterator_fetch_active(
+unsafe fn apc_iterator_fetch_active(
     mut iterator: *mut apc_iterator_t,
 ) -> size_t {
     let mut cache: *mut apc_cache_t = apc_user_cache as *mut apc_cache_t;
@@ -1075,7 +1075,7 @@ unsafe extern "C" fn apc_iterator_fetch_active(
     }
     return count;
 }
-unsafe extern "C" fn apc_iterator_fetch_deleted(
+unsafe fn apc_iterator_fetch_deleted(
     mut iterator: *mut apc_iterator_t,
 ) -> size_t {
     let mut cache: *mut apc_cache_t = apc_user_cache as *mut apc_cache_t;
@@ -1252,12 +1252,12 @@ pub unsafe fn apc_iterator_obj_init(
     }
     if list == APC_LIST_ACTIVE as zend_long {
         (*iterator).fetch = Some(
-            php_zend_helpers::transmute_const(apc_iterator_fetch_active as *const ())
+            apc_iterator_fetch_active
                ,
         );
     } else if list == APC_LIST_DELETED as zend_long {
         (*iterator).fetch = Some(
-            php_zend_helpers::transmute_const(apc_iterator_fetch_deleted as *const ())
+            apc_iterator_fetch_deleted
                ,
         );
     } else {

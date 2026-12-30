@@ -725,7 +725,7 @@ pub unsafe extern "C" fn display_ini_entries(mut module: *mut zend_module_entry)
         php_info_print_table_end();
     }
 }
-pub unsafe extern "C" fn config_zval_dtor(mut zvalue: *mut zval) {
+pub unsafe fn config_zval_dtor(mut zvalue: *mut zval) {
     if zval_get_type(zvalue) as ::core::ffi::c_int == IS_ARRAY {
         zend_hash_destroy((*zvalue).value.arr as *mut HashTable);
         free((*zvalue).value.arr as *mut ::core::ffi::c_void);

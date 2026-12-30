@@ -390,7 +390,7 @@ use php_zend_helpers::zend_string_alloc;
 use php_zend_helpers::zend_string_release_ex;
 #[no_mangle]
 
-pub unsafe extern "C" fn dba_open_cdb(
+pub unsafe fn dba_open_cdb(
     mut info: *mut dba_info,
     mut error: *mut *const ::core::ffi::c_char,
 ) -> zend_result {
@@ -505,7 +505,7 @@ pub unsafe extern "C" fn dba_open_cdb(
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_close_cdb(mut info: *mut dba_info) {
+pub unsafe fn dba_close_cdb(mut info: *mut dba_info) {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
     if php_zend_type_core::value_is_nonzero((*cdb).make) {
         cdb_make_finish(&raw mut (*cdb).m);
@@ -519,7 +519,7 @@ pub unsafe extern "C" fn dba_close_cdb(mut info: *mut dba_info) {
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_fetch_cdb(
+pub unsafe fn dba_fetch_cdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut skip: ::core::ffi::c_int,
@@ -569,7 +569,7 @@ pub unsafe extern "C" fn dba_fetch_cdb(
     return fetched_val;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_update_cdb(
+pub unsafe fn dba_update_cdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
     mut val: *mut zend_string,
@@ -595,7 +595,7 @@ pub unsafe extern "C" fn dba_update_cdb(
     return FAILURE;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_exists_cdb(
+pub unsafe fn dba_exists_cdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -614,7 +614,7 @@ pub unsafe extern "C" fn dba_exists_cdb(
     return FAILURE;
 }
 #[no_mangle]
-pub extern "C" fn dba_delete_cdb(
+pub fn dba_delete_cdb(
     mut info: *mut dba_info,
     mut key: *mut zend_string,
 ) -> zend_result {
@@ -629,7 +629,7 @@ pub unsafe fn cdb_file_lseek(
     return _php_stream_tell(fp);
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_firstkey_cdb(mut info: *mut dba_info) -> *mut zend_string {
+pub unsafe fn dba_firstkey_cdb(mut info: *mut dba_info) -> *mut zend_string {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
     let mut klen: uint32 = 0;
     let mut dlen: uint32 = 0;
@@ -698,7 +698,7 @@ pub unsafe extern "C" fn dba_firstkey_cdb(mut info: *mut dba_info) -> *mut zend_
     return key;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_nextkey_cdb(mut info: *mut dba_info) -> *mut zend_string {
+pub unsafe fn dba_nextkey_cdb(mut info: *mut dba_info) -> *mut zend_string {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
     let mut klen: uint32 = 0;
     let mut dlen: uint32 = 0;
@@ -748,15 +748,15 @@ pub unsafe extern "C" fn dba_nextkey_cdb(mut info: *mut dba_info) -> *mut zend_s
     return key;
 }
 #[no_mangle]
-pub extern "C" fn dba_optimize_cdb(mut info: *mut dba_info) -> zend_result {
+pub fn dba_optimize_cdb(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub extern "C" fn dba_sync_cdb(mut info: *mut dba_info) -> zend_result {
+pub fn dba_sync_cdb(mut info: *mut dba_info) -> zend_result {
     return SUCCESS;
 }
 #[no_mangle]
-pub unsafe extern "C" fn dba_info_cdb(
+pub unsafe fn dba_info_cdb(
     mut hnd: *const dba_handler,
     mut info: *mut dba_info,
 ) -> *mut ::core::ffi::c_char {

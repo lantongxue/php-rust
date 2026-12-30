@@ -717,7 +717,7 @@ pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_prope
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_pending_prop_read as *const ())
+                event_pending_prop_read
                    ,
             ),
             write_func: None,
@@ -728,15 +728,15 @@ pub static event_property_entries: php_zend_helpers::SyncStatic<[php_event_prope
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_data_prop_read as *const ())
+                event_data_prop_read
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(event_data_prop_write as *const ())
+                event_data_prop_write
                    ,
             ),
             get_ptr_ptr_func: Some(
-                php_zend_helpers::transmute_const(event_data_prop_get_ptr_ptr as *const ())
+                event_data_prop_get_ptr_ptr
                    ,
             ),
         },
@@ -754,11 +754,11 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_priority_prop_read as *const ())
+                event_bevent_priority_prop_read
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_priority_prop_write as *const ())
+                event_bevent_priority_prop_write
                    ,
             ),
             get_ptr_ptr_func: None,
@@ -768,7 +768,7 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_fd_prop_read as *const ())
+                event_bevent_fd_prop_read
                    ,
             ),
             write_func: None,
@@ -779,12 +779,12 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_input_prop_read as *const ())
+                event_bevent_input_prop_read
                    ,
             ),
             write_func: None,
             get_ptr_ptr_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_input_prop_ptr_ptr as *const ())
+                event_bevent_input_prop_ptr_ptr
                    ,
             ),
         },
@@ -793,12 +793,12 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_output_prop_read as *const ())
+                event_bevent_output_prop_read
                    ,
             ),
             write_func: None,
             get_ptr_ptr_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_output_prop_ptr_ptr as *const ())
+                event_bevent_output_prop_ptr_ptr
                    ,
             ),
         },
@@ -808,11 +808,11 @@ pub static event_bevent_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_allow_ssl_dirty_shutdown_prop_read as *const ())
+                event_bevent_allow_ssl_dirty_shutdown_prop_read
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(event_bevent_allow_ssl_dirty_shutdown_prop_write as *const ())
+                event_bevent_allow_ssl_dirty_shutdown_prop_write
                    ,
             ),
             get_ptr_ptr_func: None,
@@ -831,7 +831,7 @@ pub static event_buffer_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_buffer_length_prop_read as *const ())
+                event_buffer_length_prop_read
                    ,
             ),
             write_func: None,
@@ -842,7 +842,7 @@ pub static event_buffer_property_entries: php_zend_helpers::SyncStatic<[php_even
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_buffer_contiguous_space_prop_read as *const ())
+                event_buffer_contiguous_space_prop_read
                    ,
             ),
             write_func: None,
@@ -862,7 +862,7 @@ pub static event_listener_property_entries: php_zend_helpers::SyncStatic<[php_ev
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 3]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_listener_fd_prop_read as *const ())
+                event_listener_fd_prop_read
                    ,
             ),
             write_func: None,
@@ -882,11 +882,11 @@ pub static event_ssl_context_property_entries: php_zend_helpers::SyncStatic<[php
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_ssl_context_local_cert_prop_read as *const ())
+                event_ssl_context_local_cert_prop_read
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(event_ssl_context_local_cert_prop_write as *const ())
+                event_ssl_context_local_cert_prop_write
                    ,
             ),
             get_ptr_ptr_func: None,
@@ -896,11 +896,11 @@ pub static event_ssl_context_property_entries: php_zend_helpers::SyncStatic<[php
             name_length: (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
                 .wrapping_sub(1 as size_t),
             read_func: Some(
-                php_zend_helpers::transmute_const(event_ssl_context_local_pk_prop_read as *const ())
+                event_ssl_context_local_pk_prop_read
                    ,
             ),
             write_func: Some(
-                php_zend_helpers::transmute_const(event_ssl_context_local_pk_prop_write as *const ())
+                event_ssl_context_local_pk_prop_write
                    ,
             ),
             get_ptr_ptr_func: None,

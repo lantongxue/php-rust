@@ -2019,7 +2019,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"dl_test.long\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -2038,7 +2038,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"dl_test.string\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateString as *const ())
+                OnUpdateString
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

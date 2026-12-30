@@ -495,7 +495,7 @@ pub unsafe fn lxb_css_serialize_char_handler(
         )(
         style,
         Some(
-            php_zend_helpers::transmute_const(lexbor_serialize_length_cb as *const ())
+            lexbor_serialize_length_cb
                ,
         ),
         &raw mut length as *mut ::core::ffi::c_void,
@@ -510,7 +510,7 @@ pub unsafe fn lxb_css_serialize_char_handler(
                 )(
                 style,
                 Some(
-                    php_zend_helpers::transmute_const(lexbor_serialize_copy_cb as *const ())
+                    lexbor_serialize_copy_cb
                        ,
                 ),
                 &raw mut str as *mut ::core::ffi::c_void,
