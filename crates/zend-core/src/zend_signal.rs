@@ -55,7 +55,6 @@ pub const SA_ONSTACK: ::core::ffi::c_int = 0x8000000 as ::core::ffi::c_int;
 pub const SA_NODEFER: ::core::ffi::c_int = 0x40000000 as ::core::ffi::c_int;
 pub const SA_RESETHAND: ::core::ffi::c_uint = 0x80000000 as ::core::ffi::c_uint;
 pub const NSIG: ::core::ffi::c_int = _NSIG;
-#[no_mangle]
 pub static mut zend_signal_globals: zend_signal_globals_t = _zend_signal_globals_t {
     depth: 0,
     blocked: 0,

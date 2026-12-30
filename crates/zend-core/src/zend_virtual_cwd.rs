@@ -121,7 +121,6 @@ pub const CWD_REALPATH: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const REALPATH_CACHE_TTL: ::core::ffi::c_int =
     2 as ::core::ffi::c_int * 60 as ::core::ffi::c_int;
 pub const REALPATH_CACHE_SIZE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut cwd_globals: virtual_cwd_globals = _virtual_cwd_globals {
     cwd: _cwd_state {
         cwd: ::core::ptr::null::<::core::ffi::c_char>() as *mut ::core::ffi::c_char,

@@ -24,3 +24,4 @@ pub mod zend_strtod;
 pub mod zend_dump;
 pub mod zend_virtual_cwd;
 pub mod zend_generators;
+pub mod zend_ini_scanner;

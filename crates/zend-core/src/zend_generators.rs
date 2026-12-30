@@ -595,7 +595,6 @@ use php_zend_helpers::zend_object_release;
 
 use php_zend_helpers::zend_rethrow_exception;
 
-#[no_mangle]
 pub static mut zend_ce_generator: *mut zend_class_entry =
     ::core::ptr::null::<zend_class_entry>() as *mut zend_class_entry;
 pub static mut zend_ce_ClosedGeneratorException: *mut zend_class_entry =

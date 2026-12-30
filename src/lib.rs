@@ -35,7 +35,7 @@ pub mod zend_execute;
 pub mod zend_language_parser;
 pub mod zend_language_scanner;
 pub mod zend_ini_parser;
-pub mod zend_ini_scanner;
+pub use php_zend_core::zend_ini_scanner; // pure-Rust line round 170: crates/zend-core
 pub mod zend_list;
 pub mod zend_stream;
 pub use php_zend_core::zend_stack; // pure-Rust line round 169: crates/zend-core
