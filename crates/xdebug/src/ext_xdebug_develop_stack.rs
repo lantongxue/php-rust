@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::sys::{fflush, fputs};
 use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{calloc, exit, free, strchr, strcmp, strdup, strlen, strncmp, strstr};
 use php_c2rust_main::main_main::php_get_module_initialized;
@@ -62,8 +63,6 @@ extern "C" {
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     static mut stderr: *mut FILE;
-    fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fputs(__s: *const ::core::ffi::c_char, __stream: *mut FILE) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_ini_string_ex(

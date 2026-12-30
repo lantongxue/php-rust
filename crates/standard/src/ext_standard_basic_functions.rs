@@ -1,4 +1,5 @@
 use crate::ext_standard_file::zif_fclose;
+use php_zend_helpers::sys::{gettimeofday};
 use crate::ext_standard_info::php_info_print_table_end;
 use crate::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, rename, setlocale, tzset, unsetenv};
@@ -939,7 +940,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_flush() -> ::core::ffi::c_int;

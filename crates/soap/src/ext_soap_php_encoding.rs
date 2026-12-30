@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
+use php_zend_helpers::sys::{localtime_r};
 use crate::ext_soap_php_xml::parse_namespace;
 use php_zend_helpers::sys::{__errno_location, floor, strcat, strcpy};
 use php_zend_helpers::sys::{free, labs, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncasecmp, strncmp, strrchr};
@@ -60,7 +61,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         __tp: *const tm,
     ) -> size_t;
-    fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);

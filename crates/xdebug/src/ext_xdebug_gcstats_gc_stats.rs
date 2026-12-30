@@ -1,4 +1,5 @@
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
+use php_zend_helpers::sys::{fclose, fflush};
 use php_zend_helpers::sys::{free, malloc, strdup, strlen};
 use crate::ext_xdebug_base_base::xdebug_build_fname;
 use crate::ext_xdebug_lib_lib::xdebug_lib_start_with_request;
@@ -21,8 +22,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fprintf(
         __stream: *mut FILE,
         __format: *const ::core::ffi::c_char,

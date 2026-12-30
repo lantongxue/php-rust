@@ -1,4 +1,5 @@
 use crate::zend_constants::free_zend_constant;
+use php_zend_helpers::sys::{fopen};
 use php_zend_helpers::sys::{sysconf};
 // Reuse round 4's hand-written SysV VaListImpl (zend_API.rs);
 // round 8 lifts the zend_spprintf / zend_strpprintf lossy stubs
@@ -123,10 +124,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __buflen: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn zend_get_recursion_guard(zobj: *mut zend_object) -> *mut uint32_t;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     fn shutdown_compiler();

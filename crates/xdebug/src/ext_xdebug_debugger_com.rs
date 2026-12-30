@@ -1,4 +1,5 @@
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
+use php_zend_helpers::sys::{poll};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__errno_location, setsockopt, socket, strncpy};
 use php_zend_helpers::sys::{close, free, getenv, memset, strchr, strcmp, strdup, strerror, strlen, strncmp, strstr};
@@ -73,11 +74,6 @@ extern "C" {
         __fd: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
         ...
-    ) -> ::core::ffi::c_int;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn getaddrinfo(
         __name: *const ::core::ffi::c_char,

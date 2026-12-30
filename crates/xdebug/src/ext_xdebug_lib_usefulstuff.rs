@@ -1,4 +1,5 @@
 use php_c2rust_random::ext_random_random::php_combined_lcg;
+use php_zend_helpers::sys::{fclose, fileno, fopen, lstat};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, __errno_location, flock, getcwd, strpbrk};
 use php_zend_helpers::sys::{free, malloc, strdup, strlen, strrchr, strstr};
@@ -23,17 +24,11 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn freopen(
         __filename: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
         __stream: *mut FILE,
     ) -> *mut FILE;
-    fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn zend_ini_string(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -45,7 +40,6 @@ extern "C" {
         s: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn lstat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,

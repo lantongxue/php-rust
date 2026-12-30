@@ -1,4 +1,5 @@
 use crate::ext_standard_exec::php_escape_shell_cmd;
+use php_zend_helpers::sys::{pclose};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, time};
 use php_zend_helpers::sys::{strcmp, strerror, strlen};
 use crate::ext_standard_string::php_trim;
@@ -63,7 +64,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn pclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn popen(
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,

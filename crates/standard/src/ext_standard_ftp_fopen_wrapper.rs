@@ -1,4 +1,5 @@
 use crate::ext_standard_string::php_basename;
+use php_zend_helpers::sys::{gmtime_r, mktime};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, strpbrk, strtol, strtoul, time};
 use php_zend_helpers::sys::{memcpy, strchr, strlen, strrchr};
 use crate::ext_standard_url::php_raw_url_decode_ex;
@@ -135,8 +136,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn mktime(__tp: *mut tm) -> time_t;
-    fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

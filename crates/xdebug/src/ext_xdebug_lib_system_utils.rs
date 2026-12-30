@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use php_zend_helpers::sys::{fclose, fopen, fread};
 use php_zend_helpers::sys::{memrchr};
 use php_zend_helpers::sys::{free, getpid, strchr, strstr};
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
@@ -13,17 +14,6 @@ extern "C" {
         s: *const ::core::ffi::c_char,
         length: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn fread(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __stream: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
 }
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;

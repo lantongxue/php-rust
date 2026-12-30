@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::sys::{fclose, fopen};
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_node_list;
@@ -81,11 +82,6 @@ extern "C" {
     ) -> bool;
     fn xsl_free_sheet(intern: *mut xsl_object);
     fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn zend_std_read_property(
         object: *mut zend_object,
         member: *mut zend_string,

@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{strtol};
 use php_zend_helpers::sys::{free, memset, strchr, strcmp, strdup, strlen, strncmp, strrchr};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
@@ -53,16 +54,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn fgets(
-        __s: *mut ::core::ffi::c_char,
-        __n: ::core::ffi::c_int,
-        __stream: *mut FILE,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __off_t = ::core::ffi::c_long;

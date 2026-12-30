@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_basename;
+use php_zend_helpers::sys::{fclose, fopen, stat};
 use php_zend_helpers::sys::{strcpy};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strcmp, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -61,11 +62,6 @@ extern "C" {
         mode: *const ::core::ffi::c_char,
         flags: zip_flags_t,
     ) -> *mut php_stream;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_property_ptr_ptr(
@@ -238,7 +234,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     fn zval_try_get_long(op: *const zval, failed: *mut bool) -> zend_long;

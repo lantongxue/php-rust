@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_fopen;
+use php_zend_helpers::sys::{fclose, fileno, fread, fstat};
 use crate::zend_alloc::_efree;
 use crate::zend_llist::zend_llist_del_element;
 use crate::zend_llist::zend_llist_destroy;
@@ -56,14 +57,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut stdin: *mut FILE;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fread(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __stream: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
-    fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     static mut zend_stream_open_function:
         php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
@@ -108,7 +101,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn isatty(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;

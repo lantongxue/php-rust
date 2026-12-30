@@ -1,4 +1,5 @@
 use crate::ext_sockets_sockets::socket_ce;
+use php_zend_helpers::sys::{fstat};
 use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strlen};
 use crate::ext_sockets_sockets::socket_import_file_descriptor;
@@ -133,7 +134,6 @@ extern "C" {
     ) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_to_long(op: *mut zval);
     fn zend_fetch_resource2_ex(

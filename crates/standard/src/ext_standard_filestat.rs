@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{fclose, fopen};
 use php_zend_helpers::sys::{__errno_location, chown, getgid, getgroups, getuid};
 use php_zend_helpers::sys::{access, memcpy, strerror, strlen, strncasecmp};
 use php_c2rust_main::main_streams_plain_wrapper::php_plain_files_wrapper;
@@ -46,11 +47,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> *mut php_stream;
     static mut basic_globals: php_basic_globals;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn add_assoc_long_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,

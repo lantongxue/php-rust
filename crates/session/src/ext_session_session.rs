@@ -1,4 +1,5 @@
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_pcgoneseq128xslrr64_seed128;
+use php_zend_helpers::sys::{gettimeofday, gmtime_r, stat};
 use php_zend_helpers::sys::{strpbrk, time};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strcasecmp, strchr, strlen, strstr};
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
@@ -323,7 +324,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn is_numeric_str_function(
         str: *const zend_string,
@@ -378,10 +378,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn gettimeofday(
-        __tv: *mut timeval,
-        __tz: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
@@ -396,7 +392,6 @@ extern "C" {
         replace: bool,
     ) -> ::core::ffi::c_int;
     fn sapi_get_request_time() -> ::core::ffi::c_double;
-    fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn php_random_generate_fallback_seed() -> uint64_t;
     fn php_format_date(
         format: *const ::core::ffi::c_char,

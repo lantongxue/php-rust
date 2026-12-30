@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_log::xdebug_log_ex;
+use php_zend_helpers::sys::{fclose, fflush, fileno, fwrite};
 use php_zend_helpers::sys::{free, malloc, strcmp, strdup};
 use crate::ext_xdebug_lib_str::xdebug_str_add_va_fmt;
 use crate::ext_xdebug_lib_str::xdebug_sprintf;
@@ -11,20 +12,11 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn vfprintf(
         __s: *mut FILE,
         __format: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    fn fwrite(
-        __ptr: *const ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __s: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
-    fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn gzdopen(fd: ::core::ffi::c_int, mode: *const ::core::ffi::c_char) -> gzFile;
     fn gzwrite(
         file: gzFile,

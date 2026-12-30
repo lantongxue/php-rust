@@ -1,4 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
+use php_zend_helpers::sys::{fstat, stat};
 use php_zend_helpers::sys::{__errno_location, flock, ftruncate, geteuid, getuid, time};
 use php_zend_helpers::sys::{access, close, memcpy, strchr, strerror, strlen, strncmp, unlink};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
@@ -27,8 +28,6 @@ extern "C" {
         __offset: __off_t,
     ) -> ssize_t;
     static mut zend_empty_string: *mut zend_string;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

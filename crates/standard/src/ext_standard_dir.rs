@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{stat};
 use crate::ext_standard_filestat::php_clear_stat_cache;
 use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{__errno_location, chdir, chroot, getcwd};
@@ -109,7 +110,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_name() -> *const ::core::ffi::c_char;
     fn zend_list_delete(res: *mut zend_resource) -> zend_result;

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{fclose, fgetc, fileno, fopen, fstat, getc};
 use php_zend_helpers::sys::{memset, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -27,14 +28,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn fgetc(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn getc(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn add_next_index_stringl(
         arg: *mut zval,
         str: *const ::core::ffi::c_char,
@@ -61,7 +54,6 @@ extern "C" {
         len: size_t,
     ) -> *mut zval;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
