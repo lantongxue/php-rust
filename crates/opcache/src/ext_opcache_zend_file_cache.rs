@@ -1,3 +1,4 @@
+use php_zend_core::zend_property_hooks::zend_hooked_object_get_iterator;
 use php_zend_helpers::decl7::{__msan_unpoison};
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
 use php_zend_helpers::core_api::{zval_ptr_dtor};
@@ -38,11 +39,6 @@ extern "C" {
     fn zend_map_ptr_extend(last: size_t);
     fn zend_alloc_ce_cache(type_name: *mut zend_string);
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn zend_hooked_object_get_iterator(
-        ce: *mut zend_class_entry,
-        object: *mut zval,
-        by_ref: ::core::ffi::c_int,
-    ) -> *mut zend_object_iterator;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_serialize_opcode_handler(op: *mut zend_op);

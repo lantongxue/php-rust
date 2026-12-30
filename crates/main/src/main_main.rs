@@ -1,3 +1,25 @@
+use php_zend_core::zend_ini::OnUpdateBool;
+use php_zend_core::zend_ini::OnUpdateLong;
+use php_zend_core::zend_ini::OnUpdateLongGEZero;
+use php_zend_core::zend_ini::OnUpdateStr;
+use php_zend_core::zend_ini::OnUpdateStrNotEmpty;
+use php_zend_core::zend_ini::OnUpdateString;
+use php_zend_core::zend_ini::OnUpdateStringUnempty;
+use php_zend_core::zend_ini::zend_alter_ini_entry_ex;
+use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
+use php_zend_core::zend_ini::zend_ini_color_displayer_cb;
+use php_zend_core::zend_ini::zend_ini_long;
+use php_zend_core::zend_ini::zend_ini_parse_bool;
+use php_zend_core::zend_ini::zend_ini_parse_quantity_warn;
+use php_zend_core::zend_ini::zend_ini_parse_uquantity_warn;
+use php_zend_core::zend_ini::zend_ini_shutdown;
+use php_zend_core::zend_ini::zend_ini_string_ex;
+use php_zend_core::zend_constants::zend_register_bool_constant;
+use php_zend_core::zend_constants::zend_register_double_constant;
+use php_zend_core::zend_ini::zend_register_ini_entries_ex;
+use php_zend_core::zend_constants::zend_register_long_constant;
+use php_zend_core::zend_constants::zend_register_string_constant;
+use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_gc::gc_globals_ctor;
@@ -38,9 +60,9 @@ use php_zend_core::zend_observer::zend_observer_startup;
 use php_zend_core::zend_extensions::zend_startup_extensions;
 use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_unregister_ini_entries_ex};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, zend_binary_strncasecmp, zend_register_standard_ini_entries, zend_str_tolower};
 use crate::main_streams::_php_stream_read;
-use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_error_zstr, zend_long_to_str, zend_parse_parameters, zend_register_bool_constant, zend_register_double_constant, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_error_zstr, zend_long_to_str, zend_parse_parameters, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{fprintf, open};
 use php_zend_helpers::sys::{__sigsetjmp, fwrite, localtime_r, stat};
@@ -174,13 +196,6 @@ extern "C" {
     ) -> zend_result;
     fn destroy_op_array(op_array: *mut zend_op_array);
     static mut module_registry: HashTable;
-    fn zend_alter_ini_entry_ex(
-        name: *mut zend_string,
-        new_value: *mut zend_string,
-        modify_type: ::core::ffi::c_int,
-        stage: ::core::ffi::c_int,
-        force_change: bool,
-    ) -> zend_result;
     fn zend_register_functions(
         scope: *mut zend_class_entry,
         functions: *const zend_function_entry,

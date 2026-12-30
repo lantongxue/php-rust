@@ -1,3 +1,4 @@
+use php_zend_core::zend_ini::zend_alter_ini_entry;
 use php_zend_helpers::sys::{free};
 // Round 519 stage 2: shared Zend-inline equivalents for the
 // grapheme/idn/locale hand translations (zend_string_alloc /
@@ -139,12 +140,6 @@ extern "C" {
     pub fn zend_try_assign_typed_ref_arr(
         ref_: *mut zend_reference,
         arr: *mut zend_array,
-    ) -> i32;
-    pub fn zend_alter_ini_entry(
-        name: *mut zend_string,
-        value: *mut zend_string,
-        modify_type: i32,
-        stage: i32,
     ) -> i32;
     pub fn zend_str_tolower(s: *mut ::core::ffi::c_char, len: usize) -> *mut ::core::ffi::c_char;
     static mut executor_globals: [u8; 4096];

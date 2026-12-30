@@ -1,3 +1,4 @@
+use php_zend_core::zend_constants::zend_get_constant_str;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_gc::gc_remove_from_buffer;
 use php_zend_core::zend_hash::zend_hash_index_lookup;
@@ -31,7 +32,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
     static mut zend_ce_aggregate: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_func_info_rid: ::core::ffi::c_int;

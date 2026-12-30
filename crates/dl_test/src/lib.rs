@@ -9,10 +9,17 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_ini::OnUpdateLong;
+use php_zend_core::zend_ini::OnUpdateString;
+use php_zend_core::zend_ini::zend_register_ini_entries;
+use php_zend_core::zend_ini::zend_register_ini_entries_ex;
+use php_zend_core::zend_constants::zend_register_long_constant;
+use php_zend_core::zend_ini::zend_unregister_ini_entries;
+use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_helpers::core_api3::{zend_declare_typed_property, zend_register_functions};
-use php_zend_helpers::core_api2::{OnUpdateLong, OnUpdateString, zend_register_ini_entries, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries, zend_unregister_ini_entries_ex};
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_c2rust_main::main_printf::php_printf;
-use php_zend_helpers::core_api::{php_info_print_table_row, zend_register_long_constant, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{php_info_print_table_row, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{fprintf};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

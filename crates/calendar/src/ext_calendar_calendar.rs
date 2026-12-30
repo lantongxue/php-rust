@@ -1,8 +1,9 @@
+use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_real_init_packed;
 use php_zend_helpers::core_api2::{add_index_string};
 use crate::ext_calendar_cal_unix::zif_unixtojd;
-use php_zend_helpers::core_api::{_zend_new_array, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_parse_parameters, zend_register_long_constant, zend_strpprintf, zend_value_error};
+use php_zend_helpers::core_api::{_zend_new_array, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_parse_parameters, zend_strpprintf, zend_value_error};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_calendar_cal_unix::zif_jdtounix;
 use crate::ext_calendar_dow::DayNameShort;

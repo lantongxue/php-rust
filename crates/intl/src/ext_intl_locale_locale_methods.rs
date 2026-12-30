@@ -6,6 +6,7 @@
 // mirror upstream.
 
 use crate::ext_intl_stage2_common::*;
+extern "C" { fn zend_alter_ini_entry(name: *mut zend_string, new_value: *mut zend_string, modify_type: ::core::ffi::c_int, stage: ::core::ffi::c_int) -> ::core::ffi::c_int; }
 
 pub type UEnumeration = php_zend_layout::Uenumeration;
 

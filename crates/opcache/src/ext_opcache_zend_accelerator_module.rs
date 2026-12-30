@@ -1,8 +1,19 @@
+use php_zend_core::zend_ini::OnUpdateBool;
+use php_zend_core::zend_ini::OnUpdateLong;
+use php_zend_core::zend_ini::OnUpdateReal;
+use php_zend_core::zend_ini::OnUpdateString;
+use php_zend_core::zend_ini::OnUpdateStringUnempty;
+use php_zend_core::zend_constants::zend_get_constant_str;
+use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
+use php_zend_core::zend_ini::zend_ini_parse_bool;
+use php_zend_core::zend_ini::zend_ini_parse_quantity_warn;
+use php_zend_core::zend_ini::zend_register_ini_entries_ex;
+use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_str_find_ptr_lc;
 use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_stream::zend_stream_init_filename_ex;
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateReal, OnUpdateString, OnUpdateStringUnempty, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
+
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
 use php_zend_helpers::core_api::{_zend_new_array, add_next_index_str, add_next_index_stringl, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_error, zend_hash_update, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
@@ -48,7 +59,6 @@ extern "C" {
     fn display_ini_entries(module: *mut zend_module_entry);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
     fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

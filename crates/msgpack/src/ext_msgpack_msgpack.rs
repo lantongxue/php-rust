@@ -1,3 +1,8 @@
+use php_zend_core::zend_ini::OnUpdateBool;
+use php_zend_core::zend_constants::zend_get_constant;
+use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
+use php_zend_core::zend_constants::zend_register_long_constant;
+use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_core::zend_alloc::_efree_1024;
 use php_zend_core::zend_alloc::_efree_112;
 use php_zend_core::zend_alloc::_efree_128;
@@ -31,10 +36,10 @@ use php_zend_core::zend_alloc::_efree_96;
 use php_zend_core::zend_alloc::_efree_huge;
 use php_zend_core::zend_alloc::_efree_large;
 use php_zend_core::zend_alloc::_estrndup;
-use php_zend_helpers::core_api3::{zend_get_constant};
-use php_zend_helpers::core_api2::{OnUpdateBool, zend_ini_boolean_displayer_cb, zend_unregister_ini_entries_ex};
+
+
 use php_c2rust_session::ext_session_session::php_add_session_var;
-use php_zend_helpers::core_api::{php_info_print_table_row, zend_error, zend_parse_parameters, zend_register_long_constant, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_info_print_table_row, zend_error, zend_parse_parameters, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

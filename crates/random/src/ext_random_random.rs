@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_objects::zend_object_std_dtor;
@@ -20,7 +21,7 @@ use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1InitArgs, PHP_SHA1Update};
 use php_zend_helpers::core_api3::{zend_declare_typed_property, zend_enum_add_case_cstr, zend_register_internal_enum};
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags, zend_register_internal_interface};
 use crate::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
-use php_zend_helpers::core_api::{object_properties_init, zend_argument_value_error, zend_class_implements, zend_error, zend_register_long_constant, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{object_properties_init, zend_argument_value_error, zend_class_implements, zend_error, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{gettimeofday};
 use php_zend_helpers::sys::{gethostname, getppid};

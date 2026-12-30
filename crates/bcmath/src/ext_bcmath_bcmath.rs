@@ -1,12 +1,16 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_ini::zend_alter_ini_entry;
+use php_zend_core::zend_ini::zend_ini_parse_quantity_warn;
+use php_zend_core::zend_ini::zend_register_ini_entries_ex;
+use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_new_pair;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
-use php_zend_helpers::core_api3::{zend_alter_ini_entry, zend_declare_typed_property, zend_parse_arg_long_slow, zend_readonly_property_modification_error_ex};
-use php_zend_helpers::core_api2::{zend_ini_parse_quantity_warn, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_cast_object_tostring, zend_std_read_property, zend_std_unset_property, zend_std_write_property, zend_unregister_ini_entries_ex};
+use php_zend_helpers::core_api3::{zend_declare_typed_property, zend_parse_arg_long_slow, zend_readonly_property_modification_error_ex};
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags, zend_std_cast_object_tostring, zend_std_read_property, zend_std_unset_property, zend_std_write_property};
 use php_c2rust_standard::ext_standard_math::rounding_mode_ce;
 use php_zend_helpers::core_api::{_zend_new_array, object_properties_init, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_class_implements, zend_hash_find, zend_hash_str_update, zend_hash_update, zend_long_to_str, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_c2rust_main::main_php_ini::display_ini_entries;

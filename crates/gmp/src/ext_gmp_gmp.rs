@@ -449,6 +449,8 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const _IS_NUMBER: ::core::ffi::c_int = 19;
+use php_zend_core::zend_constants::zend_register_long_constant;
+use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_copy;
@@ -460,7 +462,7 @@ use php_zend_core::zend_hash::zend_proptable_to_symtable;
 use php_zend_core::zend_variables::zval_add_ref;
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_new_array, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_update, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_update, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_ptr_dtor};
 
 use php_zend_helpers::sys::{abs, memcpy, memset, strlen};
 

@@ -6,7 +6,8 @@
 // C/C++ never compiled/linked as-is. ULOC_ACTUAL_LOCALE /
 // ULOC_VALID_LOCALE global constants registered as before.
 
-use php_zend_helpers::core_api::{zend_register_long_constant};
+
+use php_zend_core::zend_constants::zend_register_long_constant;
 use crate::ext_intl_collator_methods::{
     collator_object_destroy, collator_object_init, zim_Collator___construct,
     zif_collator_asort, zif_collator_compare, zif_collator_create, zif_collator_get_attribute,

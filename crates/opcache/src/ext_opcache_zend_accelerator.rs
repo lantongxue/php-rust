@@ -1,4 +1,6 @@
 
+use php_zend_core::zend_ini::zend_alter_ini_entry_chars;
+use php_zend_core::zend_constants::zend_get_constant_str;
 use php_zend_core::zend_alloc::__zend_realloc;
 use php_zend_core::zend_alloc::_efree_1024;
 use php_zend_core::zend_alloc::_efree_112;
@@ -148,13 +150,6 @@ extern "C" {
     fn zend_emit_recorded_errors_ex(num_errors: uint32_t, errors: *mut *mut zend_error_info);
     fn zend_free_recorded_errors();
     static mut module_registry: HashTable;
-    fn zend_alter_ini_entry_chars(
-        name: *mut zend_string,
-        value: *const ::core::ffi::c_char,
-        value_length: size_t,
-        modify_type: ::core::ffi::c_int,
-        stage: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_update_class_constant(
         c: *mut zend_class_constant,
         name: *const zend_string,
@@ -171,7 +166,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn zend_shutdown_executor_values(fast_shutdown: bool);
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut zend_extensions: zend_llist;
     fn zend_optimize_script(
