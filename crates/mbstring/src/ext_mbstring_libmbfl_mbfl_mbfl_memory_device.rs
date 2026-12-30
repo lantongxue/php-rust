@@ -468,7 +468,4 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-#[repr(C)]
-pub struct _mbfl_convert_filter {
-    _private: [u8; 0],
-}
+pub type _mbfl_convert_filter = php_zend_layout::NominalMbflConvertFilter<mbfl_no_encoding, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;

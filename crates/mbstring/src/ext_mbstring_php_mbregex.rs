@@ -493,26 +493,7 @@ pub type mb_from_wchar_fn = php_zend_layout::MbFromWcharFn<mb_convert_buf>;
 pub type mb_convert_buf = php_zend_layout::MbConvertBuf<zend_string>;
 pub type mb_to_wchar_fn = php_zend_layout::MbToWcharFn;
 pub type mbfl_convert_vtbl = php_zend_layout::MbflConvertVtbl<mbfl_no_encoding, _mbfl_convert_filter>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _mbfl_convert_filter {
-    pub filter_dtor: php_zend_layout::OptRustFn1<*mut mbfl_convert_filter, ()>,
-    pub filter_copy:
-        php_zend_layout::OptRustFn2<*mut mbfl_convert_filter, *mut mbfl_convert_filter, ()>,
-    pub filter_function: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut mbfl_convert_filter, ::core::ffi::c_int>,
-    pub filter_flush: filter_flush_t,
-    pub output_function: output_function_t,
-    pub flush_function: flush_function_t,
-    pub data: *mut ::core::ffi::c_void,
-    pub status: ::core::ffi::c_int,
-    pub cache: ::core::ffi::c_int,
-    pub from: *const mbfl_encoding,
-    pub to: *const mbfl_encoding,
-    pub illegal_mode: ::core::ffi::c_int,
-    pub illegal_substchar: uint32_t,
-    pub num_illegalchar: size_t,
-    pub opaque: *mut ::core::ffi::c_void,
-}
+pub type _mbfl_convert_filter = php_zend_layout::NominalMbflConvertFilter<mbfl_no_encoding, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
 pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;

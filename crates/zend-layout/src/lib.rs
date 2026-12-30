@@ -22276,3 +22276,37 @@ pub type ZendAstApplyFunc<ZendAst> = OptRustFn2<*mut *mut ZendAst, *mut core::ff
 pub type ZendOpArrayFuncT<ZendOpArray> = OptRustFn2<*mut ZendOpArray, *mut core::ffi::c_void, ()>;
 pub type LlistApplyWithArgsFuncT = Option<unsafe extern "C" fn(*mut core::ffi::c_void, core::ffi::c_int, ::core::ffi::VaList) -> ()>;
 pub type ZendNeedsLiveRangeCb<ZendOpArray, ZendOp> = OptRustFn2<*mut ZendOpArray, *mut ZendOp, bool>;
+
+/// Nominal _mbfl_convert_filter (round 160): breaks the alias cycle
+/// filter -> encoding -> vtbl -> filter, which only passes through
+/// pointers and fn pointers, by making the filter node a real struct.
+#[repr(C)]
+pub struct NominalMbflConvertFilter<NoEnc, ToWchar, FromWchar, Check, Cut> {
+    pub filter_dtor: OptRustFn1<*mut Self, ()>,
+    pub filter_copy: OptRustFn2<*mut Self, *mut Self, ()>,
+    pub filter_function: OptRustFn2<core::ffi::c_int, *mut Self, core::ffi::c_int>,
+    pub filter_flush: FilterFlushT<Self>,
+    pub output_function: OutputFunctionT,
+    pub flush_function: FlushFunctionT,
+    pub data: *mut core::ffi::c_void,
+    pub status: core::ffi::c_int,
+    pub cache: core::ffi::c_int,
+    pub from: *const MbflEncoding<NoEnc, MbflConvertVtbl<NoEnc, Self>, ToWchar, FromWchar, Check, Cut>,
+    pub to: *const MbflEncoding<NoEnc, MbflConvertVtbl<NoEnc, Self>, ToWchar, FromWchar, Check, Cut>,
+    pub illegal_mode: core::ffi::c_int,
+    pub illegal_substchar: u32,
+    pub num_illegalchar: usize,
+    pub opaque: *mut core::ffi::c_void,
+}
+impl<NoEnc, ToWchar, FromWchar, Check, Cut> Copy
+    for NominalMbflConvertFilter<NoEnc, ToWchar, FromWchar, Check, Cut>
+{
+}
+impl<NoEnc, ToWchar, FromWchar, Check, Cut> Clone
+    for NominalMbflConvertFilter<NoEnc, ToWchar, FromWchar, Check, Cut>
+{
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+const _: () = assert!(core::mem::size_of::<NominalMbflConvertFilter<core::ffi::c_int, MbToWcharFn, MbFromWcharFn<MbConvertBuf<ZendString>>, MbCheckFn, MbCutFn<ZendString>>>() == 104);
