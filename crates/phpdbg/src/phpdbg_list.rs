@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stream::zend_stream_fixup;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_helpers::core_api2::{zend_get_executed_lineno, zend_get_executed_scope, zend_str_tolower_dup};
 use crate::phpdbg_bp::phpdbg_resolve_pending_file_break;
@@ -36,11 +37,6 @@ extern "C" {
     fn zend_message_dispatcher(message: zend_long, data: *const ::core::ffi::c_void);
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
-    fn zend_stream_fixup(
-        file_handle: *mut zend_file_handle,
-        buf: *mut *mut ::core::ffi::c_char,
-        len: *mut size_t,
-    ) -> zend_result;
     static mut executor_globals: zend_executor_globals;
     fn zend_is_executing() -> bool;
 }
@@ -858,7 +854,7 @@ pub unsafe fn phpdbg_compile_file(
         ::core::ffi::c_char,
     >();
     let mut len: size_t = 0;
-    if zend_stream_fixup(file as *mut zend_file_handle, &raw mut bufptr, &raw mut len)
+    if zend_stream_fixup(file as *mut _, &raw mut bufptr, &raw mut len)
         as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int
     {
         if type_0 == ZEND_REQUIRE {

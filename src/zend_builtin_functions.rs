@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
 use php_zend_core::zend_stack::zend_stack_push;
 use php_zend_core::zend_stack::zend_stack_top;
@@ -113,7 +114,6 @@ extern "C" {
         node: *const znode_op,
         execute_data: *const zend_execute_data,
     ) -> *mut zval;
-    fn zend_rsrc_list_get_rsrc_type(res: *mut zend_resource) -> *const ::core::ffi::c_char;
     fn zend_get_constant_ex(
         name: *mut zend_string,
         scope: *mut zend_class_entry,

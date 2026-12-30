@@ -416,8 +416,7 @@ pub unsafe extern "C" fn zend_html_putc(mut c: ::core::ffi::c_char) {
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_html_puts(mut s: *const ::core::ffi::c_char, mut len: size_t) {
+pub unsafe fn zend_html_puts(mut s: *const ::core::ffi::c_char, mut len: size_t) {
     let mut ptr: *const ::core::ffi::c_uchar = s as *const ::core::ffi::c_uchar;
     let mut end: *const ::core::ffi::c_uchar = ptr.offset(len as isize);
     let mut filtered: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<::core::ffi::c_uchar>();
@@ -540,8 +539,7 @@ pub unsafe extern "C" fn zend_highlight(
     );
     zend_clear_exception();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_strip() {
+pub unsafe fn zend_strip() {
     let mut token: zval = _zval_struct {
         value: _zend_value { lval: 0 },
         u1: C2RustUnnamed_0 { type_info: 0 },

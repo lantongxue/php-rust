@@ -5,8 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_helpers::decl4::{phpdbg_print};
-use php_zend_helpers::core_api3::{zend_get_type_by_const, zend_is_auto_global, zend_memory_peak_usage, zend_memory_usage, zend_mm_set_heap, zend_print_zval, zend_rebuild_symbol_table, zend_rsrc_list_get_rsrc_type};
+use php_zend_helpers::core_api3::{zend_get_type_by_const, zend_is_auto_global, zend_memory_peak_usage, zend_memory_usage, zend_mm_set_heap, zend_print_zval, zend_rebuild_symbol_table};
 use crate::phpdbg_bp::phpdbg_print_breakpoints;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_apply, zend_hash_destroy, zend_hash_update};
 use php_zend_helpers::sys::{__sigsetjmp};

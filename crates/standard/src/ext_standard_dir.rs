@@ -1,9 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_list::zend_fetch_resource_ex;
+use php_zend_core::zend_list::zend_list_close;
+use php_zend_core::zend_list::zend_list_delete;
 use php_zend_helpers::decl7::{php_glob};
-use php_zend_helpers::core_api3::{php_le_stream_context, zend_declare_typed_property, zend_list_close, zend_list_delete};
-use php_zend_helpers::core_api2::{_php_stream_seek, get_active_function_name, php_file_le_stream, zend_fetch_resource_ex, zend_objects_not_comparable, zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api3::{php_le_stream_context, zend_declare_typed_property};
+use php_zend_helpers::core_api2::{_php_stream_seek, get_active_function_name, php_file_le_stream, zend_objects_not_comparable, zend_register_internal_class_with_flags};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_str, object_init_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_array_destroy, zend_hash_next_index_insert_new, zend_register_long_constant, zend_register_string_constant, zend_throw_error, zend_type_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};

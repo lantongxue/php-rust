@@ -35,7 +35,9 @@
 //! call zend_jit_init, an abort stub while the JIT TUs are
 //! untranslated, and hook zend_compile_file).
 
-use php_zend_helpers::decl7::{zend_close_rsrc_list};
+
+use php_zend_core::zend_list::zend_close_rsrc_list;
+use php_zend_core::zend_list::zend_destroy_rsrc_list;
 use php_zend_helpers::core_api3::{zend_objects_store_mark_destructed};
 use crate::zend::zend_write;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
@@ -55,10 +57,6 @@ use php_c2rust_standard::ext_standard_php_fopen_wrapper as fw;
 // likewise declared here with ea::_zend_objects_store, the way
 // main_main.rs declares it with its own copy.
 extern "C" {
-    // Round 18: zend_destroy_rsrc_list / zend_close_rsrc_list with
-    // zend_execute_API's HashTable type (see the _zend_hash_init
-    // note above).
-    fn zend_destroy_rsrc_list(ht: *mut ea::HashTable);
 }
 
 // Round 18: request_tail() runs at most once per request. The

@@ -1,5 +1,6 @@
+use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_helpers::decl2::{xdebug_str_add_fmt, xdebug_str_new};
-use php_zend_helpers::core_api3::{zend_get_closure_method_def, zend_rsrc_list_get_rsrc_type};
+use php_zend_helpers::core_api3::{zend_get_closure_method_def};
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
 use php_zend_helpers::alloc::{_efree};

@@ -1,7 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api2::{zend_string_concat2, zend_string_concat3, zend_string_hash_func};
+
+use php_zend_core::zend_string::zend_string_concat2;
+use php_zend_core::zend_string::zend_string_concat3;
+use php_zend_core::zend_string::zend_string_hash_func;
 use crate::zend_compile::zend_create_member_string;
 use php_zend_helpers::core_api::{zend_hash_add, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find};
 use php_zend_helpers::sys::{memset};

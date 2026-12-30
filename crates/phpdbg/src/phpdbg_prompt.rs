@@ -5,6 +5,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_stream::zend_stream_fixup;
+use php_zend_core::zend_stream::zend_stream_init_filename;
 use php_zend_core::zend_generators::zend_ce_generator;
 use php_zend_core::zend_virtual_cwd::virtual_chdir_file;
 use php_zend_core::zend_generators::zend_generator_check_placeholder_frame;
@@ -144,16 +147,6 @@ extern "C" {
     fn zend_rebuild_symbol_table() -> *mut zend_array;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_stream_init_filename(
-        handle: *mut zend_file_handle,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_stream_fixup(
-        file_handle: *mut zend_file_handle,
-        buf: *mut *mut ::core::ffi::c_char,
-        len: *mut size_t,
-    ) -> zend_result;
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
@@ -1796,16 +1789,16 @@ pub unsafe fn phpdbg_compile() -> ::core::ffi::c_int {
         );
         return FAILURE as ::core::ffi::c_int;
     }
-    zend_stream_init_filename(&raw mut fh, phpdbg_globals.exec);
+    zend_stream_init_filename((&raw mut fh) as *mut _, phpdbg_globals.exec);
     if php_stream_open_for_zend_ex(&raw mut fh, USE_PATH | STREAM_OPEN_FOR_INCLUDE)
         as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
-        && zend_stream_fixup(&raw mut fh, &raw mut buf, &raw mut len)
+        && zend_stream_fixup((&raw mut fh) as *mut _, &raw mut buf, &raw mut len)
             as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
     {
         compiler_globals.skip_shebang = true;
         phpdbg_globals.ops = zend_compile_file
             .expect("non-null function pointer")(&raw mut fh, ZEND_INCLUDE);
-        zend_destroy_file_handle(&raw mut fh);
+        zend_destroy_file_handle((&raw mut fh) as *mut _);
         if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
             zend_exception_error(executor_globals.exception, E_ERROR);
             _zend_bailout(
@@ -1829,7 +1822,7 @@ pub unsafe fn phpdbg_compile() -> ::core::ffi::c_int {
             phpdbg_globals.exec,
         );
     }
-    zend_destroy_file_handle(&raw mut fh);
+    zend_destroy_file_handle((&raw mut fh) as *mut _);
     return FAILURE as ::core::ffi::c_int;
 }
 pub unsafe fn phpdbg_do_step(

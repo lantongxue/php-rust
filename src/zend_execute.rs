@@ -1,6 +1,10 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
+use php_zend_core::zend_stream::zend_stream_init_filename_ex;
+use php_zend_core::zend_stream::zend_stream_open;
 use php_zend_core::zend_smart_str::smart_str_append_zval;
 use php_zend_core::zend_fibers::zend_fiber_switch_block;
 use php_zend_core::zend_fibers::zend_fiber_switch_unblock;
@@ -188,9 +192,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
     fn zend_handle_delayed_oom();
-    fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
-    fn zend_stream_open(handle: *mut zend_file_handle) -> zend_result;
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn sub_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
@@ -249,7 +250,6 @@ extern "C" {
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     fn gc_possible_root(ref_0: *mut zend_refcounted);
-    fn zend_rsrc_list_get_rsrc_type(res: *mut zend_resource) -> *const ::core::ffi::c_char;
     static mut zend_extensions: zend_llist;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
@@ -11056,12 +11056,11 @@ unsafe fn zend_include_or_eval(
             match current_block_30 {
                 6417057564578538666 => {}
                 _ => {
-                    zend_stream_init_filename_ex(
-                        &raw mut file_handle,
+                    zend_stream_init_filename_ex((&raw mut file_handle) as *mut _,
                         resolved_path as *mut zend_string,
                     );
                     if SUCCESS as ::core::ffi::c_int
-                        == zend_stream_open(&raw mut file_handle) as ::core::ffi::c_int
+                        == zend_stream_open((&raw mut file_handle) as *mut _) as ::core::ffi::c_int
                     {
                         if crate::zend_type_core::ptr_is_absent(file_handle.opened_path.is_null()) {
                             file_handle.opened_path =
@@ -11095,7 +11094,7 @@ unsafe fn zend_include_or_eval(
                                 as *const ::core::ffi::c_void,
                         );
                     }
-                    zend_destroy_file_handle(&raw mut file_handle);
+                    zend_destroy_file_handle((&raw mut file_handle) as *mut _);
                     zend_string_release_ex(
                         resolved_path as *mut zend_string,
                         crate::zend_type_core::c_bool_is_true(0),

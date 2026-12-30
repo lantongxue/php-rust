@@ -1,3 +1,4 @@
+use php_zend_core::zend_highlight::zend_html_puts;
 use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
 use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::core_api2::{php_output_write, zend_ini_sort_entries, zend_str_tolower};
@@ -73,7 +74,6 @@ extern "C" {
     static mut executor_globals: zend_executor_globals;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut sapi_module: sapi_module_struct;
-    fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     fn uname(__name: *mut utsname) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

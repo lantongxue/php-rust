@@ -5,12 +5,14 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_hash_func;
+use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
 use php_zend_helpers::core_api3::{_php_stream_stat_path, zend_execute, zend_rebuild_symbol_table};
-use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_lineno, zend_str_tolower_dup, zend_string_concat3};
+use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_lineno, zend_str_tolower_dup};
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
-use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_func, zend_hash_index_add, zend_hash_index_del, zend_hash_internal_pointer_end_ex, zend_hash_str_del, zend_hash_str_find_ptr_lc, zend_is_true};
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_index_add, zend_hash_index_del, zend_hash_internal_pointer_end_ex, zend_hash_str_del, zend_hash_str_find_ptr_lc, zend_is_true};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{__sigsetjmp, fputs};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strlen};

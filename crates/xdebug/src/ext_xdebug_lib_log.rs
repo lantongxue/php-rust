@@ -1,3 +1,4 @@
+use php_zend_core::zend_highlight::zend_html_puts;
 use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_stringl, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
@@ -42,7 +43,6 @@ extern "C" {
     ) -> size_t;
     static mut module_registry: HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     static mut sapi_module: sapi_module_struct;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

@@ -448,8 +448,7 @@ pub unsafe fn zend_list_insert(
         &raw mut zv,
     ) as *mut zval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_list_delete(mut res: *mut zend_resource) -> zend_result {
+pub unsafe fn zend_list_delete(mut res: *mut zend_resource) -> zend_result {
     if zend_gc_delref(&mut (*res).gc) <= 0 as uint32_t {
         return zend_hash_index_del(
             &raw mut executor_globals.regular_list,
@@ -477,16 +476,14 @@ unsafe fn zend_resource_dtor(mut res: *mut zend_resource) {
         (*ld).list_dtor_ex.expect("non-null function pointer")(&raw mut r);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_list_close(mut res: *mut zend_resource) {
+pub unsafe fn zend_list_close(mut res: *mut zend_resource) {
     if zend_gc_refcount(&*(&(*res).gc)) <= 0 as uint32_t {
         zend_list_free(res);
     } else if (*res).type_0 >= 0 as ::core::ffi::c_int {
         zend_resource_dtor(res);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_register_resource(
+pub unsafe fn zend_register_resource(
     mut rsrc_pointer: *mut ::core::ffi::c_void,
     mut rsrc_type: ::core::ffi::c_int,
 ) -> *mut zend_resource {
@@ -494,8 +491,7 @@ pub unsafe extern "C" fn zend_register_resource(
     zv = zend_list_insert(rsrc_pointer, rsrc_type);
     return (*zv).value.res;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fetch_resource2(
+pub unsafe fn zend_fetch_resource2(
     mut res: *mut zend_resource,
     mut resource_type_name: *const ::core::ffi::c_char,
     mut resource_type1: ::core::ffi::c_int,
@@ -523,8 +519,7 @@ pub unsafe extern "C" fn zend_fetch_resource2(
     }
     return NULL;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fetch_resource(
+pub unsafe fn zend_fetch_resource(
     mut res: *mut zend_resource,
     mut resource_type_name: *const ::core::ffi::c_char,
     mut resource_type: ::core::ffi::c_int,
@@ -546,8 +541,7 @@ pub unsafe extern "C" fn zend_fetch_resource(
     }
     return NULL;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fetch_resource_ex(
+pub unsafe fn zend_fetch_resource_ex(
     mut res: *mut zval,
     mut resource_type_name: *const ::core::ffi::c_char,
     mut resource_type: ::core::ffi::c_int,
@@ -583,8 +577,7 @@ pub unsafe extern "C" fn zend_fetch_resource_ex(
     }
     return zend_fetch_resource((*res).value.res, resource_type_name, resource_type);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_fetch_resource2_ex(
+pub unsafe fn zend_fetch_resource2_ex(
     mut res: *mut zval,
     mut resource_type_name: *const ::core::ffi::c_char,
     mut resource_type1: ::core::ffi::c_int,
@@ -721,8 +714,7 @@ pub unsafe fn plist_entry_destructor(mut zv: *mut zval) {
     }
     free(res as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_init_rsrc_list() {
+pub unsafe fn zend_init_rsrc_list() {
     _zend_hash_init(
         &raw mut executor_globals.regular_list,
         8 as uint32_t,
@@ -739,8 +731,7 @@ pub unsafe fn zend_init_rsrc_plist() {
         true,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_close_rsrc_list(mut ht: *mut HashTable) {
+pub unsafe fn zend_close_rsrc_list(mut ht: *mut HashTable) {
     let mut i: uint32_t = (*ht).nNumUsed;
     let mut num: uint32_t = (*ht).nNumUsed;
     let mut __orig_bailout: *mut sigjmp_buf = ::core::ptr::null_mut::<sigjmp_buf>();
@@ -805,8 +796,7 @@ pub unsafe extern "C" fn zend_close_rsrc_list(mut ht: *mut HashTable) {
     }
     executor_globals.bailout = __orig_bailout;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_destroy_rsrc_list(mut ht: *mut HashTable) {
+pub unsafe fn zend_destroy_rsrc_list(mut ht: *mut HashTable) {
     zend_hash_graceful_reverse_destroy(ht);
 }
 unsafe fn clean_module_resource(
@@ -847,7 +837,6 @@ pub unsafe fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
 pub unsafe fn zend_register_list_destructors_ex(
     mut ld: rsrc_dtor_func_t,
     mut pld: rsrc_dtor_func_t,
@@ -909,8 +898,7 @@ pub unsafe fn zend_fetch_list_dtor_id(
 unsafe fn list_destructors_dtor(mut zv: *mut zval) {
     free((*zv).value.ptr);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_init_rsrc_list_dtors() {
+pub unsafe fn zend_init_rsrc_list_dtors() {
     _zend_hash_init(
         &raw mut list_destructors,
         64 as uint32_t,
@@ -922,8 +910,7 @@ pub unsafe extern "C" fn zend_init_rsrc_list_dtors() {
 pub unsafe fn zend_destroy_rsrc_list_dtors() {
     zend_hash_destroy(&raw mut list_destructors);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_rsrc_list_get_rsrc_type(
+pub unsafe fn zend_rsrc_list_get_rsrc_type(
     mut res: *mut zend_resource,
 ) -> *const ::core::ffi::c_char {
     let mut lde: *mut zend_rsrc_list_dtors_entry =
@@ -936,8 +923,7 @@ pub unsafe extern "C" fn zend_rsrc_list_get_rsrc_type(
         return ::core::ptr::null::<::core::ffi::c_char>();
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_register_persistent_resource_ex(
+pub unsafe fn zend_register_persistent_resource_ex(
     mut key: *mut zend_string,
     mut rsrc_pointer: *mut ::core::ffi::c_void,
     mut rsrc_type: ::core::ffi::c_int,
@@ -966,8 +952,7 @@ pub unsafe extern "C" fn zend_register_persistent_resource_ex(
     ) as *mut zval;
     return (*zv).value.res;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_register_persistent_resource(
+pub unsafe fn zend_register_persistent_resource(
     mut key: *const ::core::ffi::c_char,
     mut key_len: size_t,
     mut rsrc_pointer: *mut ::core::ffi::c_void,

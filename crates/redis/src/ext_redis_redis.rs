@@ -1,10 +1,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_smart_str::_smart_string_alloc;
 use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_core::zend_llist::zend_llist_destroy;
-use php_zend_helpers::core_api3::{php_random_bytes, zend_declare_class_constant_ex, zend_register_list_destructors_ex};
+use php_zend_helpers::core_api3::{php_random_bytes, zend_declare_class_constant_ex};
 use crate::ext_redis_library::redis_free_reply_callbacks;
 use crate::ext_redis_library::redis_free_socket;
 use crate::ext_redis_library::redis_sock_clear_err;

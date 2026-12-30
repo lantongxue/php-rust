@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_stream::zend_stream_init_filename;
 use php_zend_helpers::core_api2::{OnUpdateString, zend_lookup_class, zend_register_ini_entries_ex, zend_str_tolower_copy, zend_str_tolower_dup, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_main::php_write;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_row, zend_error, zend_hash_get_current_key_ex, zend_spprintf};
@@ -37,11 +39,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
         force_change: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zend_stream_init_filename(
-        handle: *mut zend_file_handle,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_eval_stringl(
@@ -1099,14 +1096,14 @@ unsafe fn readline_shell_run() -> ::core::ffi::c_int {
             buf: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             len: 0,
         };
-        zend_stream_init_filename(&raw mut prepend_file, core_globals.auto_prepend_file);
+        zend_stream_init_filename((&raw mut prepend_file) as *mut _, core_globals.auto_prepend_file);
         zend_execute_scripts(
             ZEND_REQUIRE,
             ::core::ptr::null_mut::<zval>(),
             1 as ::core::ffi::c_int,
             &raw mut prepend_file,
         );
-        zend_destroy_file_handle(&raw mut prepend_file);
+        zend_destroy_file_handle((&raw mut prepend_file) as *mut _);
     }
     let mut histfile_env_name: *const ::core::ffi::c_char = b"PHP_HISTFILE\0"
         as *const u8 as *const ::core::ffi::c_char;

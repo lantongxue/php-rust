@@ -891,14 +891,12 @@ pub unsafe fn zend_interned_strings_init() {
         i_0 = i_0.wrapping_add(1);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_interned_strings_dtor() {
+pub unsafe fn zend_interned_strings_dtor() {
     zend_hash_destroy(&raw mut interned_strings_permanent);
     free(zend_known_strings as *mut ::core::ffi::c_void);
     zend_known_strings = ::core::ptr::null_mut::<*mut zend_string>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_string_finit_existing_interned(
+pub unsafe fn zend_string_finit_existing_interned(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut permanent: bool,
@@ -1153,18 +1151,15 @@ pub unsafe fn zend_string_init_existing_interned_request(
     (*ret).h = h;
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_interned_strings_activate() {
+pub unsafe fn zend_interned_strings_activate() {
     zend_init_interned_strings_ht(
         &raw mut compiler_globals.interned_strings,
         false,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_interned_strings_deactivate() {
+pub unsafe fn zend_interned_strings_deactivate() {
     zend_hash_destroy(&raw mut compiler_globals.interned_strings);
 }
-#[no_mangle]
 pub unsafe fn zend_interned_strings_set_request_storage_handlers(
     mut handler: zend_new_interned_string_func_t,
     mut init_handler: zend_string_init_interned_func_t,
@@ -1174,7 +1169,6 @@ pub unsafe fn zend_interned_strings_set_request_storage_handlers(
     interned_string_init_request_handler = init_handler;
     interned_string_init_existing_request_handler = init_existing_handler;
 }
-#[no_mangle]
 pub unsafe fn zend_interned_strings_switch_storage(mut request: bool) {
     if request {
         zend_new_interned_string = interned_string_request_handler;
@@ -1221,8 +1215,7 @@ pub unsafe extern "C" fn zend_string_equal_val(
         (*s1).len,
     ) == 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_string_concat2(
+pub unsafe fn zend_string_concat2(
     mut str1: *const ::core::ffi::c_char,
     mut str1_len: size_t,
     mut str2: *const ::core::ffi::c_char,
@@ -1246,8 +1239,7 @@ pub unsafe extern "C" fn zend_string_concat2(
         '\0' as i32 as ::core::ffi::c_char;
     return res as *mut zend_string;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_string_concat3(
+pub unsafe fn zend_string_concat3(
     mut str1: *const ::core::ffi::c_char,
     mut str1_len: size_t,
     mut str2: *const ::core::ffi::c_char,

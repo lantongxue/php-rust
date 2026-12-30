@@ -369,8 +369,7 @@ unsafe fn zend_stream_fsize(mut file_handle: *mut zend_file_handle) -> size_t {
         .fsizer
         .expect("non-null function pointer")((*file_handle).handle.stream.handle);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stream_init_fp(
+pub unsafe fn zend_stream_init_fp(
     mut handle: *mut zend_file_handle,
     mut fp: *mut FILE,
     mut filename: *const ::core::ffi::c_char,
@@ -388,8 +387,7 @@ pub unsafe extern "C" fn zend_stream_init_fp(
         ::core::ptr::null_mut::<zend_string>()
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stream_init_filename(
+pub unsafe fn zend_stream_init_filename(
     mut handle: *mut zend_file_handle,
     mut filename: *const ::core::ffi::c_char,
 ) {
@@ -405,8 +403,7 @@ pub unsafe extern "C" fn zend_stream_init_filename(
         ::core::ptr::null_mut::<zend_string>()
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stream_init_filename_ex(
+pub unsafe fn zend_stream_init_filename_ex(
     mut handle: *mut zend_file_handle,
     mut filename: *mut zend_string,
 ) {
@@ -418,8 +415,7 @@ pub unsafe extern "C" fn zend_stream_init_filename_ex(
     (*handle).type_0 = ZEND_HANDLE_FILENAME as ::core::ffi::c_int as uint8_t;
     (*handle).filename = zend_string_copy(filename as *mut zend_string);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stream_open(mut handle: *mut zend_file_handle) -> zend_result {
+pub unsafe fn zend_stream_open(mut handle: *mut zend_file_handle) -> zend_result {
     let mut opened_path: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     if zend_stream_open_function.is_some() {
         return zend_stream_open_function.expect("non-null function pointer")(handle);
@@ -747,8 +743,7 @@ unsafe fn zend_compare_file_handles(
         _ => return 0 as ::core::ffi::c_int,
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
+pub unsafe fn zend_destroy_file_handle(mut file_handle: *mut zend_file_handle) {
     if (*file_handle).in_list {
         zend_llist_del_element(
             &raw mut compiler_globals.open_files,
@@ -767,8 +762,7 @@ pub unsafe extern "C" fn zend_destroy_file_handle(mut file_handle: *mut zend_fil
         zend_file_handle_dtor(file_handle);
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stream_init() {
+pub unsafe fn zend_stream_init() {
     zend_llist_init(
         &raw mut compiler_globals.open_files,
         ::core::mem::size_of::<zend_file_handle>() as size_t,
@@ -781,8 +775,7 @@ pub unsafe extern "C" fn zend_stream_init() {
         0 as ::core::ffi::c_uchar,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stream_shutdown() {
+pub unsafe fn zend_stream_shutdown() {
     zend_llist_destroy(&raw mut compiler_globals.open_files);
 }
 pub const ZEND_MMAP_AHEAD: ::core::ffi::c_int = 32 as ::core::ffi::c_int;

@@ -11,6 +11,8 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_stream::zend_stream_init_filename_ex;
 use php_zend_helpers::core_api2::{zend_is_callable_ex, zend_lookup_class_ex, zend_str_tolower_copy};
 use crate::ext_spl_directory::spl_ce_SplFileInfo;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_object, add_next_index_str, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_hash_add, zend_hash_clean, zend_hash_del_bucket, zend_hash_destroy, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_real_init_mixed, zend_hash_rehash, zend_parse_parameters, zend_spprintf, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -114,8 +116,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_autoload:
@@ -1199,7 +1199,7 @@ unsafe fn spl_autoload(
         }
         *ptr = DEFAULT_SLASH as ::core::ffi::c_char;
     }
-    zend_stream_init_filename_ex(&raw mut file_handle, class_file as *mut zend_string);
+    zend_stream_init_filename_ex((&raw mut file_handle) as *mut _, class_file as *mut zend_string);
     ret = php_stream_open_for_zend_ex(&raw mut file_handle, USE_PATH | STREAM_OPEN_FOR_INCLUDE)
         as ::core::ffi::c_int;
     if ret == SUCCESS as ::core::ffi::c_int {
@@ -1238,13 +1238,13 @@ unsafe fn spl_autoload(
             if php_zend_type_core::ptr_is_absent(executor_globals.exception.is_null()) {
                 zval_ptr_dtor(&raw mut result);
             }
-            zend_destroy_file_handle(&raw mut file_handle);
+            zend_destroy_file_handle((&raw mut file_handle) as *mut _);
             zend_string_release(class_file as *mut zend_string);
             return zend_hash_exists(executor_globals.class_table, lc_name as *mut zend_string)
                 as ::core::ffi::c_int;
         }
     }
-    zend_destroy_file_handle(&raw mut file_handle);
+    zend_destroy_file_handle((&raw mut file_handle) as *mut _);
     zend_string_release(class_file as *mut zend_string);
     return 0 as ::core::ffi::c_int;
 }

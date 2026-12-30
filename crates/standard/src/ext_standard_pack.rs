@@ -303,7 +303,8 @@ pub union Copy64_0 {
     pub d: ::core::ffi::c_double,
     pub i: uint64_t,
 }
-use php_zend_helpers::core_api2::{zend_string_concat2};
+
+use php_zend_core::zend_string::zend_string_concat2;
 use php_zend_helpers::atoi;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_value_error, zend_array_destroy, zend_hash_index_update, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};

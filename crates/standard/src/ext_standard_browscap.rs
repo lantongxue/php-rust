@@ -48,12 +48,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_stream_init_fp(
-        handle: *mut zend_file_handle,
-        fp: *mut FILE,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static mut core_globals: _php_core_globals;
 }
@@ -414,6 +408,8 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_stream::zend_stream_init_fp;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_helpers::core_api2::{zend_ini_string_ex, zend_str_tolower_copy};
 use php_zend_helpers::zval_get_type;
@@ -1500,7 +1496,7 @@ unsafe fn browscap_read_file(
         );
         return FAILURE;
     }
-    zend_stream_init_fp(&raw mut fh, fp, filename);
+    zend_stream_init_fp((&raw mut fh) as *mut _, fp, filename);
     (*browdata).htab = (if php_zend_type_core::value_is_nonzero(persistent as ::core::ffi::c_int) {
         __zend_malloc(::core::mem::size_of::<HashTable>() as size_t)
     } else if false {
@@ -1781,7 +1777,7 @@ unsafe fn browscap_read_file(
         zend_string_release(ctx.current_section_name as *mut zend_string);
     }
     zend_hash_destroy(&raw mut ctx.str_interned);
-    zend_destroy_file_handle(&raw mut fh);
+    zend_destroy_file_handle((&raw mut fh) as *mut _);
     return SUCCESS;
 }
 unsafe fn browscap_bdata_dtor(mut bdata: *mut browser_data, mut persistent: bool) {
