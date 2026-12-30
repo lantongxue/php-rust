@@ -5807,3 +5807,42 @@ standard offset 2880。php-test
   （lexbor/fiber/mysqlnd/pdo 分片）、extern 改
   use 后再解包、sys 剩余声明去重；standard
   offset 3920 起。php-test 不刷新。
+
+- 第 162 轮（2026-12-30）：b1 名义结构体节点
+  NominalZendFiberContext（transfer 内构 Self）、
+  NominalZendExtension（startup/shutdown 内构
+  Self）、NominalLxbCssSelector/List 入 layout，
+  LxbHtmlTree mode fn 改 Rust ABI，删副本净
+  84 份/49 文件（html_tree 多数文件因 tokenizer
+  别名环恢复、fiber 部分文件环恢复，如实保留；
+  validate 首跑多次构建失败逐波暴露增量假绿，
+  直构建日志为准），`480a0be5` offset0 双边同
+  39 过/1 跳。b2 NominalPdoDbh/Stmt 互构
+  （dbh 内构 stmt、methods/driver 内构 Self，
+  bitfield impl 44 份移入 layout），删副本
+  46 份（zend-helpers 一份环恢复），`520eb1d0`
+  offset40 双边 40/40。b3 名义化后 extern
+  声明改 use 候选 142 处 + transmute_const
+  解包 33 处，逐波恢复 lexbor-html/lexbor/
+  xdebug/dom/pdo/src 锚点不匹配文件，净保留
+  12 文件，`31104463` offset80 双边 40/40。
+  b4 NominalMysqlndConnection/ConnMethods
+  （methods 内构 Self）删副本 48 份/24 文件，
+  `7092378f` offset120 双边 40/40。度量拆分：
+  extern "C" 5,884→5,881、*mut
+  270,145→269,356（副本文本删除），unsafe
+  本身 27,398、no_mangle 3,731、static mut
+  3,910、transmute 3,775、export_name 83
+  持平（不冒充 unsafe 消除），forbid 15+64、
+  crate 96，VPS 剩 10G/target 5.9G。尚未真正
+  纯 Rust。登记：剩余锚点 lxb_html_tree 31
+  （tokenizer 别名环）、mysqlnd st_* 24-25、
+  lxb_css_parser/syntax 21、fpm_child_s 16
+  两变体、lxb_encoding_data/dom_document_type
+  10；extern 声明剩余大头为 src 定义
+  （_emalloc 族 237-288、php_error_docref
+  182 等），须 zend-core 抽取/依赖环拆解。
+  下一轮：mysqlnd st_* 名义化续、lexbor
+  css parser/syntax 锚点、extern 改 use 后
+  再解包、sys 剩余声明去重；standard
+  offset 160 起。php-test 不刷新。
