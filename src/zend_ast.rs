@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{get_binary_op};
 use php_zend_helpers::core_api2::{zend_lookup_class, zend_objects_new, zend_read_property_ex, zend_symtable_to_proptable};
 use crate::zend_API::zend_wrong_property_read;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_find_ptr_lc, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_std_get_properties, zend_throw_error, zval_get_double_func, zval_get_long_func, zval_get_string_func};
@@ -72,7 +73,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn get_binary_op(opcode: ::core::ffi::c_int) -> binary_op_type;
     fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
     static zend_empty_array: HashTable;
     fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;

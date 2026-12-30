@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{PHP_MD5Final, PHP_MD5InitArgs, PHP_MD5Update, get_attribute_ex, get_node_ex};
 use php_zend_helpers::decl2::{xmlFreeDoc, xmlGetLastError, xmlSearchNs};
 use php_zend_helpers::core_api2::{tsrm_realpath, zend_fetch_resource_ex, zend_str_tolower_dup, zend_strndup};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_switch_context;
@@ -45,13 +46,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
     static mut soap_globals: zend_soap_globals;
     fn sdl_guess_convert_zval(
@@ -77,16 +71,6 @@ extern "C" {
         ns: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
     fn load_schema(ctx: *mut sdlCtx, schema: xmlNodePtr) -> ::core::ffi::c_int;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
     static mut executor_globals: zend_executor_globals;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;

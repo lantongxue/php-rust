@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{get_binary_op};
 use php_zend_helpers::core_api2::{zend_str_tolower};
 use crate::block_pass::zend_optimizer_get_persistent_constant;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_hash_init, zend_binary_strcasecmp, zend_hash_add, zend_hash_destroy, zend_hash_find, zend_is_true, zval_ptr_dtor};
@@ -57,7 +58,6 @@ extern "C" {
         member: *mut zend_string,
         silent: ::core::ffi::c_int,
     ) -> *mut _zend_property_info;
-    fn get_binary_op(opcode: ::core::ffi::c_int) -> binary_op_type;
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     static mut module_registry: HashTable;
     static mut zend_empty_string: *mut zend_string;

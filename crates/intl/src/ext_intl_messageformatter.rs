@@ -29,6 +29,7 @@
 // orig_format@24, orig_format_len@32, arg_types@40,
 // tz_set@48, zo@56, sizeof 112.
 
+use php_zend_helpers::decl5::{get_timezone_info};
 use crate::ext_intl_intl_convert::intl_convert_utf16_offset_to_utf8;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
@@ -107,8 +108,7 @@ extern "C" {
     fn instanceof_function_slow(
         instance_ce: *mut zend_class_entry,
         ce: *mut zend_class_entry,
-    ) -> bool;
-    fn get_timezone_info() -> *mut ::core::ffi::c_void; // timelib_tzinfo*, name@0
+    ) -> bool; // timelib_tzinfo*, name@0
     fn zend_call_known_function(
         fn_: *mut ::core::ffi::c_void,
         object: *mut ::core::ffi::c_void,

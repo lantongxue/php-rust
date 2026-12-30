@@ -1,3 +1,4 @@
+use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::core_api2::{php_output_write, zend_ini_sort_entries, zend_str_tolower};
 use crate::ext_standard_html::php_escape_html_entities;
 use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, zend_argument_value_error, zend_hash_copy, zend_hash_destroy, zend_hash_str_find, zend_spprintf, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
@@ -59,7 +60,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    fn get_zend_version() -> *const ::core::ffi::c_char;
     fn zend_print_zval_r(expr: *mut zval, indent: ::core::ffi::c_int);
     fn zend_print_zval_r_to_str(expr: *mut zval, indent: ::core::ffi::c_int) -> *mut zend_string;
     fn zend_is_auto_global(name: *mut zend_string) -> bool;

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl5::{BIO_free, BIO_new, BIO_new_file, BIO_new_mem_buf, BIO_puts, BIO_s_mem, BIO_write, OPENSSL_sk_free, OPENSSL_sk_new_null, OPENSSL_sk_num, OPENSSL_sk_pop, OPENSSL_sk_pop_free, OPENSSL_sk_push, OPENSSL_sk_value, PEM_write_bio_PUBKEY};
 use php_zend_helpers::core_api2::{zend_ini_string, zend_try_assign_typed_ref_null, zend_try_assign_typed_ref_str};
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_argument_value_error, zend_hash_index_find, zend_hash_str_find, zend_hash_str_update, zend_throw_exception, zend_value_error, zval_ptr_dtor, zval_ptr_safe_dtor};
@@ -94,22 +95,6 @@ pub struct stack_st_X509_INFO {
 extern "C" {
     fn php_openssl_pem_read_bio_x509_info(in_0: *mut BIO) -> *mut stack_st_X509_INFO;
     fn php_openssl_nconf_new() -> *mut CONF;
-    fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
-    fn OPENSSL_sk_value(
-        _: *const OPENSSL_STACK,
-        _: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn OPENSSL_sk_new_null() -> *mut OPENSSL_STACK;
-    fn OPENSSL_sk_free(_: *mut OPENSSL_STACK);
-    fn OPENSSL_sk_pop_free(
-        st: *mut OPENSSL_STACK,
-        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-    );
-    fn OPENSSL_sk_push(
-        st: *mut OPENSSL_STACK,
-        data: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn OPENSSL_sk_pop(st: *mut OPENSSL_STACK) -> *mut ::core::ffi::c_void;
     fn ASN1_STRING_length(x: *const ASN1_STRING) -> ::core::ffi::c_int;
     fn ASN1_STRING_type(x: *const ASN1_STRING) -> ::core::ffi::c_int;
     fn ASN1_STRING_get0_data(x: *const ASN1_STRING) -> *const ::core::ffi::c_uchar;
@@ -298,7 +283,6 @@ extern "C" {
         ctx: *mut X509_STORE_CTX,
         purpose: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn PEM_write_bio_PUBKEY(out: *mut BIO, x: *const EVP_PKEY) -> ::core::ffi::c_int;
     fn EVP_PKEY_CTX_set_ec_paramgen_curve_nid(
         ctx: *mut EVP_PKEY_CTX,
         nid: ::core::ffi::c_int,
@@ -307,23 +291,6 @@ extern "C" {
         ctx: *mut EVP_PKEY_CTX,
         param_enc: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn BIO_new_file(
-        filename: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut BIO;
-    fn BIO_new(type_0: *const BIO_METHOD) -> *mut BIO;
-    fn BIO_free(a: *mut BIO) -> ::core::ffi::c_int;
-    fn BIO_write(
-        b: *mut BIO,
-        data: *const ::core::ffi::c_void,
-        dlen: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn BIO_puts(bp: *mut BIO, buf: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn BIO_s_mem() -> *const BIO_METHOD;
-    fn BIO_new_mem_buf(
-        buf: *const ::core::ffi::c_void,
-        len: ::core::ffi::c_int,
-    ) -> *mut BIO;
     static mut zend_ce_exception: *mut zend_class_entry;
     fn EVP_CIPHER_get_nid(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;
     fn EVP_CIPHER_get_block_size(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;

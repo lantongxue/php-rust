@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{get_binary_op, get_function_or_method_name};
 use php_zend_helpers::core_api2::{convert_to_array, convert_to_double, zend_lookup_class_ex, zend_str_tolower, zend_str_tolower_copy, zend_stream_init, zend_string_concat2, zend_string_concat3, zend_string_tolower_ex};
 use crate::zend::zend_error_noreturn_unchecked;
 use php_zend_helpers::core_api::{_convert_to_string, _safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, zend_array_destroy, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_find_ptr_lc, zend_hash_index_add, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_set_bucket_key, zend_hash_str_find_ptr_lc, zend_hash_update, zend_is_true, zend_register_long_constant, zend_strpprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zend_zval_value_name, zval_copy_ctor_func, zval_get_string_func, zval_ptr_dtor};
@@ -103,7 +104,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
     fn lex_scan(zendlval: *mut zval, elem: *mut zend_parser_stack_elem) -> ::core::ffi::c_int;
-    fn get_binary_op(opcode: ::core::ffi::c_int) -> binary_op_type;
     fn init_op_array(
         op_array: *mut zend_op_array,
         type_0: uint8_t,
@@ -210,7 +210,6 @@ extern "C" {
         php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn execute_ex(execute_data: *mut zend_execute_data);
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
-    fn get_function_or_method_name(func: *const zend_function) -> *mut zend_string;
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];

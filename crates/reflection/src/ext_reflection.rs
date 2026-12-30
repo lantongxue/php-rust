@@ -10,6 +10,7 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1InitArgs, PHP_SHA1Update};
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_get_properties_no_lazy_init, zend_is_callable_ex, zend_lookup_class, zend_lookup_class_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_release_fcall_info_cache, zend_std_get_static_property, zend_std_write_property, zend_str_tolower_copy, zend_str_tolower_dup, zend_string_concat2, zend_string_concat3, zend_unmangle_property_name_ex};
 use php_c2rust_standard::ext_standard_info::php_info_print_module;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_str_ex, add_next_index_str, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_error, zend_hash_add_new, zend_hash_copy, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_next_index_insert_new, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_parse_parameters_ex, zend_std_get_properties, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_add_ref, zval_copy_ctor_func, zval_get_string_func, zval_ptr_dtor, zval_update_constant_ex};
@@ -23,9 +24,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
-    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
-    fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
-    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     static std_object_handlers: zend_object_handlers;
     fn zend_class_init_statics(ce: *mut zend_class_entry);
     fn zend_std_get_static_property_with_info(

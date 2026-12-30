@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{PHP_MD5Final, PHP_MD5InitArgs, PHP_MD5Update};
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_call_function, zend_ini_string, zend_is_callable_ex};
 use crate::ext_redis_library::redis_hash_str_find_type;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, php_error_docref, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add_empty_element, zend_hash_str_find, zval_ptr_dtor};
@@ -22,13 +23,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn php_hash_fetch_ops(algo: *mut zend_string) -> *const php_hash_ops;
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
     fn redis_sock_create(
         type_0: RedisSockType,

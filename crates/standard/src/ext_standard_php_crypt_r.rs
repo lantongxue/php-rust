@@ -1,3 +1,4 @@
+use php_zend_helpers::decl5::{PHP_MD5Final, PHP_MD5InitArgs, PHP_MD5Update};
 use crate::ext_standard_crypt_freesec::_crypt_extended_init;
 use php_zend_helpers::sys::{explicit_bzero, strcat, strlcpy};
 use php_zend_helpers::sys::{memcpy, strlen, strncmp};
@@ -11,15 +12,7 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
-extern "C" {
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

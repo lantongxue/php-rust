@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1Update};
 use crate::ext_hash_sha_sse2::SHA256_Transform_sse2;
 use php_c2rust_standard::ext_standard_sha1::PHP_SHA1InitArgs;
 use php_zend_helpers::sys::{explicit_bzero};
@@ -13,8 +14,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn PHP_SHA1Update(_: *mut PHP_SHA1_CTX, _: *const ::core::ffi::c_uchar, _: size_t);
-    fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     fn php_hash_unserialize(
         context: *mut php_hashcontext_object,
         magic: zend_long,

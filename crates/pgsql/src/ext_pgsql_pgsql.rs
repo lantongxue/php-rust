@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{lo_close, lo_creat, lo_create, lo_export, lo_import, lo_import_with_oid, lo_lseek, lo_lseek64, lo_open, lo_read, lo_tell, lo_truncate, lo_unlink, lo_write};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, _php_stream_alloc, _php_stream_free, _php_stream_open_wrapper_ex, add_index_long, add_index_null, add_index_string, add_index_stringl, convert_to_long, get_active_function_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_ini_boolean_displayer_cb, zend_iterator_dtor, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_persistent_resource, zend_string_concat3, zend_strtod, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_assoc_long_ex, add_assoc_string_ex, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_apply, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_internal_pointer_end_ex, zend_hash_next_index_insert, zend_hash_real_init_packed, zend_hash_str_find, zend_hash_update, zend_is_true, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters_ex, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor};
@@ -294,56 +295,6 @@ extern "C" {
         from_length: size_t,
         to_length: *mut size_t,
     ) -> *mut ::core::ffi::c_uchar;
-    fn lo_open(
-        conn: *mut PGconn,
-        lobjId: Oid,
-        mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn lo_close(conn: *mut PGconn, fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn lo_read(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn lo_write(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        buf: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn lo_lseek(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        offset: ::core::ffi::c_int,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn lo_lseek64(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        offset: pg_int64,
-        whence: ::core::ffi::c_int,
-    ) -> pg_int64;
-    fn lo_creat(conn: *mut PGconn, mode: ::core::ffi::c_int) -> Oid;
-    fn lo_create(conn: *mut PGconn, lobjId: Oid) -> Oid;
-    fn lo_tell(conn: *mut PGconn, fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn lo_truncate(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn lo_unlink(conn: *mut PGconn, lobjId: Oid) -> ::core::ffi::c_int;
-    fn lo_import(conn: *mut PGconn, filename: *const ::core::ffi::c_char) -> Oid;
-    fn lo_import_with_oid(
-        conn: *mut PGconn,
-        filename: *const ::core::ffi::c_char,
-        lobjId: Oid,
-    ) -> Oid;
-    fn lo_export(
-        conn: *mut PGconn,
-        lobjId: Oid,
-        filename: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
     fn PQencryptPasswordConn(
         conn: *mut PGconn,
         passwd: *const ::core::ffi::c_char,

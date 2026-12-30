@@ -26,7 +26,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut zend_signal_globals: zend_signal_globals_t;
-    fn isc_get_client_version(_: *mut ISC_SCHAR);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -408,6 +407,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_helpers::decl5::{isc_get_client_version};
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_zend_helpers::zval_gc_flags;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_row, zend_wrong_parameters_none_error};

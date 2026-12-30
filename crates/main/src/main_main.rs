@@ -1,3 +1,4 @@
+use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, tsrm_realpath, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_stream_init, zend_stream_shutdown, zend_unregister_ini_entries_ex};
 use crate::main_streams::_php_stream_read;
@@ -112,7 +113,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> *mut zend_string;
-    fn get_zend_version() -> *const ::core::ffi::c_char;
     fn zend_activate();
     fn zend_deactivate();
     fn zend_call_destructors();

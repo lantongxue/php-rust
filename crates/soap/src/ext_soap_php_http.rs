@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{PHP_MD5Final, PHP_MD5InitArgs, PHP_MD5Update};
 use php_zend_helpers::core_api2::{_call_user_function_impl, _php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_write, add_index_bool, add_index_str, add_index_stringl, convert_to_null, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex, zend_fetch_resource_ex};
 use php_c2rust_standard::ext_standard_md5::make_digest;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, zend_argument_value_error, zend_array_dup, zend_hash_index_find, zend_hash_str_find, zend_spprintf, zval_ptr_dtor};
@@ -27,13 +28,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn PHP_MD5Update(
-        ctx: *mut PHP_MD5_CTX,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    );
-    fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
-    fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
     fn php_uri_struct_free(uri: *mut php_uri);
     fn php_uri_parse_to_struct(
         uri_parser: *const php_uri_parser,

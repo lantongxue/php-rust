@@ -1,3 +1,4 @@
+use php_zend_helpers::decl5::{BIO_free, BIO_new, BIO_new_file, BIO_puts, BIO_s_mem, OPENSSL_sk_num, OPENSSL_sk_pop_free, OPENSSL_sk_value, PEM_read_bio_Parameters};
 use php_zend_helpers::core_api3::{__zend_strdup, _safe_malloc};
 use php_zend_helpers::core_api2::{_call_user_function_impl, _php_stream_alloc, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, get_active_function_name, zend_ini_string, zend_strndup};
 use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
@@ -63,15 +64,6 @@ pub struct ssl_cipher_st {
 extern "C" {
     static php_stream_socket_ops: php_stream_ops;
     static mut file_globals: php_file_globals;
-    fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
-    fn OPENSSL_sk_value(
-        _: *const OPENSSL_STACK,
-        _: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn OPENSSL_sk_pop_free(
-        st: *mut OPENSSL_STACK,
-        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-    );
     fn ERR_peek_error() -> ::core::ffi::c_ulong;
     fn X509_verify_cert_error_string(
         n: ::core::ffi::c_long,
@@ -110,15 +102,6 @@ extern "C" {
     fn X509_STORE_CTX_get_error(ctx: *const X509_STORE_CTX) -> ::core::ffi::c_int;
     fn X509_STORE_CTX_set_error(ctx: *mut X509_STORE_CTX, s: ::core::ffi::c_int);
     fn X509_STORE_CTX_get_error_depth(ctx: *const X509_STORE_CTX) -> ::core::ffi::c_int;
-    fn PEM_read_bio_Parameters(bp: *mut BIO, x: *mut *mut EVP_PKEY) -> *mut EVP_PKEY;
-    fn BIO_new_file(
-        filename: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut BIO;
-    fn BIO_new(type_0: *const BIO_METHOD) -> *mut BIO;
-    fn BIO_free(a: *mut BIO) -> ::core::ffi::c_int;
-    fn BIO_puts(bp: *mut BIO, buf: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn BIO_s_mem() -> *const BIO_METHOD;
     fn SSL_CTX_get_options(ctx: *const SSL_CTX) -> uint64_t;
     fn SSL_CTX_set_options(ctx: *mut SSL_CTX, op: uint64_t) -> uint64_t;
     fn SSL_select_next_proto(

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl5::{lo_close, lo_creat, lo_lseek64, lo_open, lo_read, lo_unlink, lo_write};
 use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, _php_stream_write, add_index_long, add_index_string, zend_iterator_dtor};
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_argument_value_error, zend_hash_destroy, zend_hash_index_add, zend_hash_index_del, zend_hash_index_find, zend_parse_parameters, zend_spprintf, zend_strpprintf, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -111,32 +112,6 @@ extern "C" {
         from_length: size_t,
         to_length: *mut size_t,
     ) -> *mut ::core::ffi::c_uchar;
-    fn lo_open(
-        conn: *mut PGconn,
-        lobjId: Oid,
-        mode: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn lo_close(conn: *mut PGconn, fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn lo_read(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn lo_write(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        buf: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> ::core::ffi::c_int;
-    fn lo_lseek64(
-        conn: *mut PGconn,
-        fd: ::core::ffi::c_int,
-        offset: pg_int64,
-        whence: ::core::ffi::c_int,
-    ) -> pg_int64;
-    fn lo_creat(conn: *mut PGconn, mode: ::core::ffi::c_int) -> Oid;
-    fn lo_unlink(conn: *mut PGconn, lobjId: Oid) -> ::core::ffi::c_int;
     fn smart_str_append_printf(
         dest: *mut smart_str,
         format: *const ::core::ffi::c_char,
