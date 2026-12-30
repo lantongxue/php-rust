@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_network_connect_socket;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup, _safe_emalloc};
 use php_zend_helpers::sys::{clock_gettime, gmtime_r, mktime, poll};
 use php_zend_helpers::sys::{ERR_clear_error, ERR_error_string_n, ERR_get_error, __ctype_b_loc, __errno_location, inet_ntop, listen, recv, send, socket, strpbrk, strtoul, time};
 use php_zend_helpers::sys::{close, memchr, memmove, memset, strchr, strerror, strlen, strrchr};
@@ -76,18 +77,6 @@ extern "C" {
         arg: *mut zval,
         str: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_update(
         ht: *mut HashTable,

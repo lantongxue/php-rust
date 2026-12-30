@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_json::ext_json::php_json_encode_string;
+use php_zend_helpers::alloc::{_efree};
 use crate::fpm_request::fpm_request_executing;
 use php_zend_helpers::sys::{localtime, strftime, time};
 use php_zend_helpers::sys::{strcmp, strdup, strlen};
@@ -50,7 +51,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> size_t;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut sapi_globals: sapi_globals_struct;

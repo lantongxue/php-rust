@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{open};
 use php_zend_helpers::sys::{stat};
 use php_c2rust_main::main_php_glob::php_globfree;
@@ -57,7 +58,6 @@ extern "C" {
         ini_parser_cb: zend_ini_parser_cb_t,
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,

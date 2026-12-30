@@ -14,7 +14,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> *mut zend_string;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn closelog();
     fn openlog(
         __ident: *const ::core::ffi::c_char,
@@ -197,6 +196,7 @@ pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zval_gc_flags;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{free};
 
 pub const GC_IMMUTABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 6 as ::core::ffi::c_int;

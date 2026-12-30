@@ -78,10 +78,6 @@ extern "C" {
         dest: *mut zend_long,
         arg_num: uint32_t,
     ) -> bool;
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     fn zend_hash_str_update(
@@ -560,6 +556,7 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const _IS_NUMBER: ::core::ffi::c_int = 19;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::alloc::{_estrndup};
 use php_zend_helpers::sys::{abs, memcpy, memset, strlen};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

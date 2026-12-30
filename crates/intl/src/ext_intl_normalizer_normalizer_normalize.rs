@@ -1,3 +1,4 @@
+use php_zend_helpers::alloc::{_efree};
 // Round 518 stage 1: hand translation of
 // ext/intl/normalizer/normalizer_normalize.cpp (C++ has no c2rust
 // path; user decision: translate C/C++ to Rust, bind ICU via its
@@ -69,7 +70,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _safe_femalloc(
         nmemb: usize,
         size: usize,

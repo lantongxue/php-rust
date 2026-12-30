@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup, _safe_emalloc};
 use crate::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{memcpy, strlen, strncmp, strrchr};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -33,10 +34,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         mode: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,

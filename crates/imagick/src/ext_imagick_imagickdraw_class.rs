@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
+use php_zend_helpers::alloc::{_efree};
 use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_helpers::sys::{MagickRelinquishMemory};
 use php_zend_helpers::sys::{strcmp, strlen};
@@ -58,7 +59,6 @@ extern "C" {
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn add_next_index_double(arg: *mut zval, d: ::core::ffi::c_double) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,

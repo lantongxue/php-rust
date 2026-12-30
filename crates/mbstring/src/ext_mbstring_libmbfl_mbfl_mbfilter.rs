@@ -1,4 +1,5 @@
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_init;
+use php_zend_helpers::alloc::{_ecalloc};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_convert_filter_delete;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_clear;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_string::mbfl_string_init;
@@ -25,7 +26,6 @@ extern "C" {
         data: *mut ::core::ffi::c_void,
     ) -> *mut mbfl_convert_filter;
     fn mbfl_convert_filter_copy(src: *mut mbfl_convert_filter, dist: *mut mbfl_convert_filter);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

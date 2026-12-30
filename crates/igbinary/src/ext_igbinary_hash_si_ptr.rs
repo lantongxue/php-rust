@@ -1,7 +1,4 @@
-extern "C" {
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-}
+
 pub type __uint32_t = u32;
 pub type __uint64_t = u64;
 pub type uint32_t = __uint32_t;
@@ -23,6 +20,7 @@ pub struct hash_si_ptr {
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 use php_zend_helpers::__bswap_64;
+use php_zend_helpers::alloc::{_ecalloc, _efree};
 
 pub const HASH_PTR_KEY_INVALID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]

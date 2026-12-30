@@ -11,6 +11,7 @@
 // compiled/linked as-is.
 
 use crate::ext_intl_stage2_common::*;
+use php_zend_helpers::alloc::{_safe_emalloc};
 use crate::ext_intl_stage3_common::*;
 use crate::ext_intl_stage4_common::*;
 use crate::ext_intl_stage5_common::*;
@@ -289,7 +290,6 @@ extern "C" {
 extern "C" {
     fn _femalloc(size: usize) -> *mut ::core::ffi::c_void;
     fn _safe_femalloc(nmemb: usize, size: usize, offset: usize) -> *mut ::core::ffi::c_void;
-    fn _safe_emalloc(nmemb: usize, size: usize, offset: usize) -> *mut ::core::ffi::c_void;
 }
 /// safe_femalloc(nmemb, size, offset, fallible) inline
 pub unsafe fn safe_femalloc(

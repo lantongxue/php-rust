@@ -12,6 +12,7 @@
 //! do not call them (harness path unchanged).
 
 use php_c2rust_calendar::ext_calendar_calendar::calendar_module_entry;
+use php_zend_helpers::alloc::{_efree};
 use php_c2rust_ctype::ext_ctype::ctype_module_entry;
 use php_c2rust_gettext::ext_gettext_gettext::php_gettext_module_entry;
 use php_c2rust_shmop::ext_shmop_shmop::shmop_module_entry;
@@ -38,7 +39,6 @@ extern "C" {
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_llist_destroy(l: *mut c_void);
     fn sapi_read_post_block(buffer: *mut c_char, buflen: usize) -> usize;
-    fn _efree(ptr: *mut c_void);
     fn add_assoc_stringl_ex(
         arg: *mut zval,
         key: *const c_char,

@@ -1,4 +1,5 @@
 use crate::ext_intl_collator_methods::zif_collator_compare;
+use php_zend_helpers::alloc::{_estrdup};
 use crate::ext_intl_intl_error::intl_error_init;
 use crate::ext_intl_intl_error::intl_error_reset;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -270,7 +271,6 @@ extern "C" {
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams::php_stream_from_persistent_id;
+use php_zend_helpers::alloc::{_estrdup};
 use php_zend_helpers::sys::{__ctype_b_loc, __sigsetjmp};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strncmp};
 use crate::main_streams::_php_stream_set_option;
@@ -51,7 +52,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zend_hash_str_del(

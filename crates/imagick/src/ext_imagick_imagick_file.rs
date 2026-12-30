@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_zend_helpers::alloc::{_efree, _estrdup};
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{strlcpy};
 use php_zend_helpers::sys::{memset, strcasecmp, strlen};
@@ -30,8 +31,6 @@ extern "C" {
         current: *mut zend_error_handling,
     );
     fn zend_restore_error_handling(saved: *mut zend_error_handling);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
