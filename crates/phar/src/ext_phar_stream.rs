@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_url::php_url_free;
+use php_zend_helpers::core_api::{php_error_docref, zend_binary_strcasecmp, zend_hash_del, zend_hash_rehash, zend_spprintf, zend_strpprintf, zend_strpprintf_unchecked};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncasecmp, strncmp, strrchr};
@@ -57,34 +58,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_strpprintf_unchecked(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut zend_empty_string: *mut zend_string;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
@@ -92,8 +65,6 @@ extern "C" {
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_rehash(ht: *mut HashTable);
     static mut phar_globals: zend_phar_globals;
 }
 pub type size_t = usize;

@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_zend_helpers::core_api::{_convert_to_string, ap_php_snprintf, php_info_print_table_row};
 use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_library_init;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -41,14 +42,6 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _convert_to_string(op: *mut zval);
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

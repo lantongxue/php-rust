@@ -1,4 +1,5 @@
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_throw_error, zend_wrong_parameters_none_error};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -17,11 +18,6 @@ extern "C" {
     fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut pdo_dbh_ce: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,
         module_number: ::core::ffi::c_int,
@@ -59,16 +55,8 @@ extern "C" {
         access_type: ::core::ffi::c_int,
         doc_comment: *mut zend_string,
     ) -> *mut zend_class_constant;
-    fn zend_wrong_parameters_none_error();
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

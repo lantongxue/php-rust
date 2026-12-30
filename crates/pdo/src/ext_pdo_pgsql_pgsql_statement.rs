@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
+use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, ap_php_snprintf, zend_is_true, zend_spprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_close_lob_streams;
 use php_zend_helpers::sys::{PQfreemem, strtoul};
@@ -35,34 +36,17 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
     static mut zend_empty_string: *mut zend_string;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_strtod(
         s00: *const ::core::ffi::c_char,
         se: *mut *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_double;
-    fn _convert_to_string(op: *mut zval);
-    fn zend_is_true(op: *const zval) -> bool;
     fn zend_fetch_resource2_ex(
         res: *mut zval,
         resource_type_name: *const ::core::ffi::c_char,
         resource_type: ::core::ffi::c_int,
         resource_type2: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn PQgetCancel(conn: *mut PGconn) -> *mut PGcancel;

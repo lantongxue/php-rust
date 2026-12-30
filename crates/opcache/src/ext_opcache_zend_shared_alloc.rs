@@ -1,4 +1,5 @@
 use crate::ext_opcache_shared_alloc_mmap::zend_alloc_mmap_handlers;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_destroy, zend_hash_discard};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fcntl, open, snprintf};
 use php_zend_helpers::sys::{__errno_location, mkstemp, mprotect};
@@ -13,15 +14,6 @@ extern "C" {
         __name: *const ::core::ffi::c_char,
         __flags: ::core::ffi::c_uint,
     ) -> ::core::ffi::c_int;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_discard(ht: *mut HashTable, nNumUsed: uint32_t);
     fn fchmod(__fd: ::core::ffi::c_int, __mode: __mode_t) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, php_error_docref, zend_hash_index_add, zend_hash_index_update, zend_hash_update};
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_destroy;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_restore_state;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_save_state;
@@ -23,18 +24,6 @@ extern "C" {
         is_warning: *mut bool,
     ) -> enum_func_status;
     static mut mysqlnd_globals: zend_mysqlnd_globals;
-    fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_add(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn _convert_to_string(op: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

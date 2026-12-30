@@ -1,4 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_passthru;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_value_error, zend_hash_next_index_insert, zend_hash_str_update, zend_parse_parameters, zend_parse_parameters_ex, zend_spprintf, zend_strpprintf};
 use php_zend_helpers::alloc::{_efree, _estrndup, _safe_emalloc};
 use php_zend_helpers::sys::{getgid, getgroups, getuid};
 use php_zend_helpers::sys::{memcmp, strlen, strstr};
@@ -33,33 +34,6 @@ extern "C" {
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_parse_parameters_ex(
-        flags: ::core::ffi::c_int,
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut compiler_globals: _zend_compiler_globals;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_fetch_resource_ex(
@@ -67,12 +41,6 @@ extern "C" {
         resource_type_name: *const ::core::ffi::c_char,
         resource_type: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_string_concat3(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,
@@ -87,15 +55,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut phar_globals: zend_phar_globals;
     static mut file_globals: php_file_globals;
 }

@@ -1,15 +1,10 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
+use php_zend_helpers::core_api::{_convert_to_string, ap_php_snprintf, php_error_docref, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::sys::{pow};
 use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_field_length;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_net_store_length;
 extern "C" {
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,
@@ -21,22 +16,9 @@ extern "C" {
         s00: *const ::core::ffi::c_char,
         se: *mut *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_double;
-    fn _convert_to_string(op: *mut zval);
     fn convert_to_long(op: *mut zval);
     fn convert_to_double(op: *mut zval);
     fn zend_u64_to_str(num: uint64_t) -> *mut zend_string;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type __int8_t = i8;

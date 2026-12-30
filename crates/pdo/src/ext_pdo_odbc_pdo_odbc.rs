@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_php_ini::cfg_get_string;
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_register_string_constant};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memset, strcasecmp, strcmp, strlen};
@@ -34,20 +35,6 @@ extern "C" {
     ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn SQLSetEnvAttr(
         EnvironmentHandle: SQLHENV,
         Attribute: SQLINTEGER,

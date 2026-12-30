@@ -11,21 +11,8 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn add_next_index_string(arg: *mut zval, str: *const ::core::ffi::c_char) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_to_long(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_resource2_ex(
@@ -587,6 +574,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_next_index_string, zend_throw_error, zend_type_error, zend_value_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{__sigsetjmp, strlen};

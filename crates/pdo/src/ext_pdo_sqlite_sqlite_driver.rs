@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::core_api::{__zend_calloc, add_next_index_long, add_next_index_string, php_error_docref, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _safe_emalloc};
 use php_zend_helpers::sys::{sqlite3_libversion, strncpy};
 use php_zend_helpers::sys::{free, strcmp, strlen, strncasecmp};
@@ -8,37 +9,11 @@ extern "C" {
     static sqlite_stmt_methods: pdo_stmt_methods;
     fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_string(arg: *mut zval, str: *const ::core::ffi::c_char) -> zend_result;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_i64_to_str(num: int64_t) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_or_method_name() -> *mut zend_string;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut core_globals: _php_core_globals;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
@@ -127,12 +102,6 @@ extern "C" {
         xCompare: php_zend_layout::OptRustFn5<*mut ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_void, ::core::ffi::c_int, *const ::core::ffi::c_void, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn sqlite3_get_autocommit(_: *mut sqlite3) -> ::core::ffi::c_int;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::core_api::{zend_hash_del_bucket, zend_hash_index_del, zend_hash_str_del, zend_spprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{setsockopt};
 use php_zend_helpers::sys::{free, memcmp, strlen};
@@ -29,20 +30,6 @@ extern "C" {
     ) -> ssize_t;
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     static mut mysqlnd_globals: zend_mysqlnd_globals;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_hash_str_del(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> zend_result;
-    fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_del_bucket(ht: *mut HashTable, p: *mut Bucket);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn _php_stream_free(
         stream: *mut php_stream,

@@ -1,4 +1,5 @@
 use crate::ext_openssl_openssl::openssl_globals;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_str, php_error_docref, zend_hash_str_find};
 use crate::ext_openssl_openssl::php_openssl_pkey_object_init;
 use crate::ext_openssl_openssl::php_openssl_store_errors;
 use php_zend_helpers::sys::{CRYPTO_free, EVP_PKEY_type, OBJ_sn2nid, OBJ_txt2nid};
@@ -67,26 +68,12 @@ pub struct CMS_ContentInfo_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn string_compare_function(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
     fn zend_str_tolower_copy(
         dest: *mut ::core::ffi::c_char,
         source: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn ASN1_OBJECT_free(a: *mut ASN1_OBJECT);
     fn X509_REQ_free(a: *mut X509_REQ);
     fn X509_REQ_new_ex(

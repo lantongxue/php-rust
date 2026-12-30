@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_pdo_dblib_pdo_dblib::dblib_globals;
+use php_zend_helpers::core_api::{__zend_calloc, add_next_index_long, add_next_index_string, zend_spprintf, zend_throw_exception_ex};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use crate::ext_pdo_pdo_dbh::pdo_raise_impl_error;
 use php_zend_helpers::sys::{free, strcmp, strlen};
@@ -30,18 +31,6 @@ extern "C" {
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static dblib_stmt_methods: pdo_stmt_methods;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn add_next_index_string(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn dbcancel(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbcanquery(dbproc: *mut DBPROCESS) -> RETCODE;
@@ -93,12 +82,6 @@ extern "C" {
         which: ::core::ffi::c_int,
     ) -> RETCODE;
     fn dbsetlversion(login: *mut LOGINREC, version: BYTE) -> RETCODE;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

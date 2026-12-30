@@ -1,4 +1,5 @@
 use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
+use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_stringl, object_init_ex, zend_argument_value_error, zend_class_implements, zend_error, zend_hash_apply_with_argument, zend_hash_destroy, zend_hash_str_add, zend_hash_str_del, zend_hash_str_find, zend_hash_str_update, zend_parse_parameters, zend_parse_parameters_ex, zend_spprintf, zend_strpprintf, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{__errno_location, __sigsetjmp, chmod, umask};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strcmp, strlen, strncmp, strrchr, strstr, unlink};
@@ -115,42 +116,13 @@ extern "C" {
     ) -> ssize_t;
     static mut basic_globals: php_basic_globals;
     static std_object_handlers: zend_object_handlers;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn destroy_op_array(op_array: *mut zend_op_array);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_parse_parameters_ex(
-        flags: ::core::ffi::c_int,
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
     fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -159,18 +131,12 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_class_constant;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn object_init_with_constructor(
         arg: *mut zval,
         class_type: *mut zend_class_entry,
         param_count: uint32_t,
         params: *mut zval,
         named_params: *mut HashTable,
-    ) -> zend_result;
-    fn add_next_index_stringl(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
     ) -> zend_result;
     fn zend_call_function(
         fci: *mut zend_fcall_info,
@@ -182,20 +148,6 @@ extern "C" {
         retval_ptr: *mut zval,
         param1: *mut zval,
         param2: *mut zval,
-    );
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
     );
     fn zend_strndup(
         s: *const ::core::ffi::c_char,
@@ -230,42 +182,6 @@ extern "C" {
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_add(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_apply_with_argument(
-        ht: *mut HashTable,
-        apply_func: apply_func_arg_t,
-        _: *mut ::core::ffi::c_void,
-    );
-    fn zend_hash_str_del(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut core_globals: _php_core_globals;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
@@ -278,7 +194,6 @@ extern "C" {
         use_realpath: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut phar_globals: zend_phar_globals;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn highlight_file(
         filename: *const ::core::ffi::c_char,
         syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
@@ -295,12 +210,6 @@ extern "C" {
         name_len: size_t,
     ) -> *mut ::core::ffi::c_char;
     static mut zend_ce_exception: *mut zend_class_entry;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_arrayaccess: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;

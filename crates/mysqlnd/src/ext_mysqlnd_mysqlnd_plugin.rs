@@ -1,19 +1,4 @@
-extern "C" {
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_apply(ht: *mut HashTable, apply_func: apply_func_t);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -187,6 +172,7 @@ pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V20<MYSQLND_STATS, M
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_hash_apply, zend_hash_destroy};
 use php_zend_helpers::sys::{strlen};
 
 pub const ZEND_HASH_APPLY_REMOVE: ::core::ffi::c_int =

@@ -31,7 +31,6 @@ extern "C" {
     ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn dberrhandle(handler: EHANDLEFUNC) -> EHANDLEFUNC;
     fn dbexit();
     fn dbgetuserdata(dbproc: *mut DBPROCESS) -> *mut BYTE;
@@ -407,6 +406,7 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zval_gc_flags;
+use php_zend_helpers::core_api::{php_info_print_table_row};
 use php_zend_helpers::alloc::{_efree, _estrdup};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

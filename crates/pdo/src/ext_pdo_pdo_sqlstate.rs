@@ -1,14 +1,4 @@
-extern "C" {
 
-
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-}
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -174,6 +164,7 @@ pub struct pdo_sqlstate_info {
 }
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_str_add_ptr;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
 
 use php_zend_helpers::zend_hash_str_find_ptr;
 

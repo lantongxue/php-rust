@@ -1,14 +1,9 @@
 use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_ps_fetch_functions;
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{free, memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_empty_string;
 extern "C" {
     fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
