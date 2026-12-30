@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_read_property, zend_update_property_long, zend_update_property_string};
 use crate::ext_mysqli_mysqli::mysqli_exception_class_entry;
 use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_throw_exception_object, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
@@ -11,28 +12,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    fn zend_update_property_long(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: zend_long,
-    );
-    fn zend_update_property_string(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: *const ::core::ffi::c_char,
-    );
-    fn zend_read_property(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

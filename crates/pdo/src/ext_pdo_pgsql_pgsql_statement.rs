@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex, zend_strtod};
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_new_array, _zend_new_array_0, ap_php_snprintf, zend_is_true, zend_spprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
@@ -21,11 +22,6 @@ pub struct pg_cancel {
     _private: [u8; 0],
 }
 extern "C" {
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn _pdo_pgsql_error(
         dbh: *mut pdo_dbh_t,
@@ -37,18 +33,6 @@ extern "C" {
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_strtod(
-        s00: *const ::core::ffi::c_char,
-        se: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn zend_fetch_resource2_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn PQgetCancel(conn: *mut PGconn) -> *mut PGcancel;
     fn PQfreeCancel(cancel: *mut PGcancel);
     fn PQcancel(

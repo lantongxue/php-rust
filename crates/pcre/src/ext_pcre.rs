@@ -26,59 +26,13 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_ini_boolean_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    fn zend_is_callable_ex(
-        callable: *mut zval,
-        object: *mut zend_object,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-        fcc: *mut zend_fcall_info_cache,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> bool;
-    fn zend_call_function(
-        fci: *mut zend_fcall_info,
-        fci_cache: *mut zend_fcall_info_cache,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_long(ref_0: *mut zend_reference, lval: zend_long) -> zend_result;
     fn zend_flf_parse_arg_str_slow(
         arg: *mut zval,
         dest: *mut *mut zend_string,
         arg_num: uint32_t,
     ) -> bool;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_string_concat2(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;
@@ -524,6 +478,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, zend_call_function, zend_ini_boolean_displayer_cb, zend_is_callable_ex, zend_register_ini_entries_ex, zend_release_fcall_info_cache, zend_string_concat2, zend_try_assign_typed_ref_long, zend_unregister_ini_entries_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_hash_add, zend_hash_add_new, zend_hash_apply_with_argument, zend_hash_clean, zend_hash_destroy, zend_hash_find, zend_hash_index_add_new, zend_hash_index_update, zend_hash_next_index_insert_new, zend_hash_str_add_new, zend_hash_str_update, zend_hash_update, zend_register_bool_constant, zend_register_long_constant, zend_register_string_constant, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_ptr_safe_dtor, zval_try_get_string_func};
 use php_zend_helpers::alloc::{__zend_malloc, _ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup, _safe_emalloc};

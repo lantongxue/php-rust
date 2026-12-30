@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, expand_filepath, php_output_write, zend_get_executed_filename_ex, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex, zend_strndup, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_long_ex, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_array_destroy, zend_hash_apply, zend_hash_apply_with_argument, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_graceful_reverse_destroy, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_str_del, zend_spprintf, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup};
@@ -55,7 +56,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_var_serialize_init() -> php_serialize_data_t;
     fn php_var_serialize_destroy(d: php_serialize_data_t);
     fn php_var_serialize(
@@ -68,83 +68,33 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn _php_stream_filter_append(
         chain: *mut php_stream_filter_chain,
         filter: *mut php_stream_filter,
     );
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     static mut zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
     static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn zend_strndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_stream_init_filename_ex(
         handle: *mut zend_file_handle,
         filename: *mut zend_string,
     );
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_init_rsrc_list();
     fn zend_get_constant_str(
         name: *const ::core::ffi::c_char,
         name_len: size_t,
     ) -> *mut zval;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
         ssb: *mut php_stream_statbuf,
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
-    fn expand_filepath(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

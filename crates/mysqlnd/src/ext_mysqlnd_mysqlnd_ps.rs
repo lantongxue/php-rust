@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_llist_clean, zend_try_assign_typed_ref_zval_ex};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use php_zend_helpers::core_api::{zend_spprintf, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -29,12 +30,6 @@ extern "C" {
     fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
     fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;
     static mut mysqlnd_globals: zend_mysqlnd_globals;
-    fn zend_try_assign_typed_ref_zval_ex(
-        ref_0: *mut zend_reference,
-        zv: *mut zval,
-        strict: bool,
-    ) -> zend_result;
-    fn zend_llist_clean(l: *mut zend_llist);
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

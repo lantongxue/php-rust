@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, expand_filepath, zend_get_executed_filename_ex};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_add_empty_element, zend_hash_apply_with_argument, zend_hash_copy, zend_hash_str_add, zend_hash_str_del, zend_spprintf, zend_strpprintf};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup, _safe_emalloc};
@@ -56,22 +57,10 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn _php_stream_filter_append(
         chain: *mut php_stream_filter_chain,
         filter: *mut php_stream_filter,
     );
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn PHP_MD5Update(
         ctx: *mut PHP_MD5_CTX,
         data: *const ::core::ffi::c_void,
@@ -79,28 +68,13 @@ extern "C" {
     );
     fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
     fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn _safe_malloc(
         nmemb: size_t,
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_is_executing() -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
@@ -108,10 +82,6 @@ extern "C" {
         context: *mut php_stream_context,
     ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
-    fn expand_filepath(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut phar_globals: zend_phar_globals;
     fn PEM_read_bio_PrivateKey(
         out: *mut BIO,

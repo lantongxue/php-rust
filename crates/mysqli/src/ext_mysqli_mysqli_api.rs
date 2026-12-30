@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{add_index_long, convert_to_long, zend_llist_clean};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
@@ -29,7 +30,6 @@ extern "C" {
         ...
     ) -> zend_result;
     fn object_init(arg: *mut zval);
-    fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn add_property_str_ex(
         arg: *mut zval,
         key: *const ::core::ffi::c_char,
@@ -49,8 +49,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_llist_clean(l: *mut zend_llist);
-    fn convert_to_long(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
 }
 pub type __uint8_t = u8;

@@ -1,16 +1,4 @@
 extern "C" {
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
@@ -27,10 +15,6 @@ extern "C" {
     fn zend_stack_del_top(stack: *mut zend_stack);
     fn zend_stack_destroy(stack: *mut zend_stack);
     fn zend_stack_count(stack: *const zend_stack) -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -291,6 +275,7 @@ pub const PARSER_WAIT_COLON: mysqlnd_debug_parser_state = 1;
 pub type mysqlnd_debug_parser_state = ::core::ffi::c_uint;
 pub const PARSER_WAIT_VALUE: mysqlnd_debug_parser_state = 2;
 pub const PARSER_WAIT_MODIFIER: mysqlnd_debug_parser_state = 0;
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write};
 use php_zend_helpers::atoi;
 use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, php_error_docref, zend_hash_destroy, zend_hash_str_add, zend_hash_str_add_empty_element, zend_spprintf};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup};

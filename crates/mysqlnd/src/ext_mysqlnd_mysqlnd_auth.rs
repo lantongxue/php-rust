@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_strndup};
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
 use php_zend_helpers::core_api::{zend_spprintf};
 use php_zend_helpers::alloc::{_efree};
@@ -10,7 +11,6 @@ extern "C" {
     fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
-    fn zend_strndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

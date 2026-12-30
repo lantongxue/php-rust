@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_c2rust_main::main_php_ini::cfg_get_string;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_register_string_constant};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -20,11 +21,6 @@ extern "C" {
     fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut pdo_dbh_ce: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_class_constant(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

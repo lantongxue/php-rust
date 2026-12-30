@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, zend_fetch_resource_ex, zend_get_executed_filename_ex, zend_string_concat3};
 use php_c2rust_main::main_streams::_php_stream_passthru;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_value_error, zend_hash_next_index_insert, zend_hash_str_update, zend_parse_parameters, zend_parse_parameters_ex, zend_spprintf, zend_strpprintf};
 use php_zend_helpers::alloc::{_efree, _estrndup, _safe_emalloc};
@@ -17,44 +18,9 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_fetch_resource_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_string_concat3(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-        str3: *const ::core::ffi::c_char,
-        str3_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut phar_globals: zend_phar_globals;
     static mut file_globals: php_file_globals;
 }

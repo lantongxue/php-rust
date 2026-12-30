@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_stringl, php_info_print_table_row, zend_error_noreturn, zend_hash_destroy, zend_hash_str_del, zend_spprintf, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
@@ -13,11 +14,6 @@ use crate::ext_pdo_pdo_stmt::pdo_stmt_init;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut module_registry: HashTable;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

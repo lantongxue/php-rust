@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{convert_to_double, convert_to_long, zend_strtod};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 use php_zend_helpers::core_api::{_convert_to_string, ap_php_snprintf, php_error_docref, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::sys::{pow};
@@ -12,12 +13,6 @@ extern "C" {
         exponent: ::core::ffi::c_char,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_strtod(
-        s00: *const ::core::ffi::c_char,
-        se: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn convert_to_long(op: *mut zval);
-    fn convert_to_double(op: *mut zval);
     fn zend_u64_to_str(num: uint64_t) -> *mut zend_string;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }

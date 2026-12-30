@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_write};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use php_zend_helpers::core_api::{zend_hash_del_bucket, zend_hash_index_del, zend_hash_str_del, zend_spprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -11,30 +12,9 @@ use php_c2rust_main::main_streams_transports::_php_stream_xport_create;
 use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_setup;
 use php_c2rust_main::main_streams_transports::php_stream_xport_crypto_enable;
 extern "C" {
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     static mut mysqlnd_globals: zend_mysqlnd_globals;
     static mut executor_globals: zend_executor_globals;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

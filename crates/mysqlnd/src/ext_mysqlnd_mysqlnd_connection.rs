@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_llist_add_element, zend_llist_clean, zend_llist_init};
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
 use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_hash_clean, zend_hash_destroy, zend_hash_str_del, zend_hash_update, zend_spprintf, zval_internal_ptr_dtor, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -59,14 +60,6 @@ extern "C" {
         escapestr: *const ::core::ffi::c_char,
         escapestr_len: size_t,
     ) -> zend_ulong;
-    fn zend_llist_init(
-        l: *mut zend_llist,
-        size: size_t,
-        dtor: llist_dtor_func_t,
-        persistent: ::core::ffi::c_uchar,
-    );
-    fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
-    fn zend_llist_clean(l: *mut zend_llist);
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

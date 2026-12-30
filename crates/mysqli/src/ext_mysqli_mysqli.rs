@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, OnUpdateStringUnempty, zend_create_internal_iterator_zval, zend_ini_boolean_displayer_cb, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_has_property, zend_std_read_property, zend_std_write_property, zend_symtable_to_proptable, zend_unregister_ini_entries_ex};
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_destroy, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_bool_constant, zend_register_long_constant, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -137,80 +138,14 @@ extern "C" {
         member: *mut zend_string,
         silent: ::core::ffi::c_int,
     ) -> *mut _zend_property_info;
-    fn zend_std_read_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn zend_std_write_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        value: *mut zval,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
-    fn zend_std_has_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        has_set_exists: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn zend_ini_boolean_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
     fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStringUnempty(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn zend_parse_method_parameters(
         num_args: uint32_t,
         this_ptr: *mut zval,
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> zend_result;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -250,9 +185,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
     static mut zend_ce_aggregate: *mut zend_class_entry;
-    fn zend_create_internal_iterator_zval(return_value: *mut zval, obj: *mut zval) -> zend_result;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

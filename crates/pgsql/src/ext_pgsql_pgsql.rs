@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, _php_stream_alloc, _php_stream_free, _php_stream_open_wrapper_ex, add_index_long, add_index_null, add_index_string, add_index_stringl, convert_to_long, get_active_function_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_ini_boolean_displayer_cb, zend_iterator_dtor, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_persistent_resource, zend_string_concat3, zend_strtod, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{_convert_to_string, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_assoc_long_ex, add_assoc_string_ex, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_apply, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_internal_pointer_end_ex, zend_hash_next_index_insert, zend_hash_real_init_packed, zend_hash_str_find, zend_hash_update, zend_is_true, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters_ex, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _estrdup, _estrndup, _safe_emalloc};
@@ -29,24 +30,10 @@ pub struct pg_cancel {
     _private: [u8; 0],
 }
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn php_pcre_pce_re(_: *mut pcre_cache_entry) -> *mut pcre2_code_8;
     fn php_pcre_pce_incref(_: *mut pcre_cache_entry);
     fn php_pcre_pce_decref(_: *mut pcre_cache_entry);
     fn pcre_get_compiled_regex_cache(regex: *mut zend_string) -> *mut pcre_cache_entry;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     fn php_pcre_mctx() -> *mut pcre2_match_context_8;
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
     fn php_pcre_create_match_data(
@@ -54,58 +41,10 @@ extern "C" {
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
     static std_object_handlers: zend_object_handlers;
-    fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
     fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_merge_properties(obj: *mut zval, properties: *mut HashTable);
-    fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
-    fn add_index_null(arg: *mut zval, index: zend_ulong);
-    fn add_index_string(
-        arg: *mut zval,
-        index: zend_ulong,
-        str: *const ::core::ffi::c_char,
-    );
-    fn add_index_stringl(
-        arg: *mut zval,
-        index: zend_ulong,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -121,45 +60,18 @@ extern "C" {
         num: uint32_t,
         check_null: bool,
     ) -> bool;
-    fn zend_iterator_dtor(iter: *mut zend_object_iterator);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_string_concat3(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-        str3: *const ::core::ffi::c_char,
-        str3_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_strtod(
-        s00: *const ::core::ffi::c_char,
-        se: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn convert_to_long(op: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn get_active_function_name() -> *const ::core::ffi::c_char;
     fn zend_register_list_destructors_ex(
         ld: rsrc_dtor_func_t,
         pld: rsrc_dtor_func_t,
         type_name: *const ::core::ffi::c_char,
         module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_persistent_resource(
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        rsrc_pointer: *mut ::core::ffi::c_void,
-        rsrc_type: ::core::ffi::c_int,
-    ) -> *mut zend_resource;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     #[link_name = "pcre2_match_8"]
     fn php_pcre2_match(

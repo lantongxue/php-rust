@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_read, _php_stream_seek, _php_stream_write};
 use php_c2rust_standard::ext_standard_url::php_url_free;
 use php_zend_helpers::core_api::{php_error_docref, zend_binary_strcasecmp, zend_hash_del, zend_hash_rehash, zend_spprintf, zend_strpprintf, zend_strpprintf_unchecked};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup};
@@ -31,33 +32,12 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn php_stream_wrapper_log_error(
         wrapper: *const php_stream_wrapper,
         options: ::core::ffi::c_int,
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     static mut zend_empty_string: *mut zend_string;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,

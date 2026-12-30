@@ -1,9 +1,4 @@
 extern "C" {
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
     fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn php_pdo_stmt_set_column_count(stmt: *mut pdo_stmt_t, new_count: ::core::ffi::c_int);
     fn _pdo_mysql_error(
@@ -13,14 +8,6 @@ extern "C" {
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_fetch_resource2_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -1023,6 +1010,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};

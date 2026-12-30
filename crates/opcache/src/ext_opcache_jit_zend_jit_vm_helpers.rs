@@ -55,6 +55,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_helpers::core_api2::{zend_objects_store_del};
 use ::core::ffi::{c_char, c_int, c_void};
 use php_zend_helpers::alloc::{_efree};
 
@@ -146,7 +147,6 @@ extern "C" {
         length: usize,
         idx: *mut zend_ulong,
     ) -> bool;
-    fn zend_objects_store_del(obj: *mut c_void);
     fn gc_possible_root(p: *mut c_void);
     fn rc_dtor_func(p: *mut c_void);
 }

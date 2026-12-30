@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{expand_filepath, expand_filepath_ex, tsrm_realpath, zend_strndup};
 use php_c2rust_pcre::ext_pcre::pcre_globals;
 use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{calloc, free, malloc, memcpy, memset, realloc, strlen};
@@ -9,21 +10,6 @@ extern "C" {
     fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn zend_strndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
-    fn expand_filepath(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn expand_filepath_ex(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-        relative_to: *const ::core::ffi::c_char,
-        relative_to_len: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     #[link_name = "pcre2_code_free_8"]
     fn php_pcre2_code_free(_: *mut pcre2_code_8);
     #[link_name = "pcre2_get_error_message_8"]

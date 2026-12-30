@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_str_tolower_copy};
 use crate::ext_openssl_openssl::openssl_globals;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_str, php_error_docref, zend_hash_str_find};
 use crate::ext_openssl_openssl::php_openssl_pkey_object_init;
@@ -69,11 +70,6 @@ pub struct CMS_ContentInfo_st {
 }
 extern "C" {
     fn string_compare_function(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_str_tolower_copy(
-        dest: *mut ::core::ffi::c_char,
-        source: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn ASN1_OBJECT_free(a: *mut ASN1_OBJECT);
     fn X509_REQ_free(a: *mut X509_REQ);
     fn X509_REQ_new_ex(
