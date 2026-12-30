@@ -47,10 +47,10 @@ pub mod zend_weakrefs;
 pub mod zend_constants;
 pub mod zend_attributes;
 pub mod zend_opcode;
-pub mod zend_observer;
+pub use php_zend_core::zend_observer; // pure-Rust line round 169: crates/zend-core
 pub mod zend_interfaces;
 pub mod zend_inheritance;
-pub mod zend_extensions;
+pub use php_zend_core::zend_extensions; // pure-Rust line round 169: crates/zend-core
 pub mod zend_builtin_functions;
 pub mod zend_closures;
 pub use php_zend_core::zend_cpuinfo; // pure-Rust line round 169: crates/zend-core

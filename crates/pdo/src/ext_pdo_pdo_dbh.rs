@@ -1,3 +1,4 @@
+use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, zend_get_gc_buffer_create, zend_lookup_class, zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_register_persistent_resource, zend_std_write_property, zend_str_tolower_copy, zend_update_property, zend_update_property_long, zend_update_property_str, zend_update_property_string};
 use php_c2rust_main::main_php_ini::cfg_get_string;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_null, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_error, zend_hash_del, zend_hash_destroy, zend_hash_index_find, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_spprintf, zend_std_get_properties, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -74,7 +75,6 @@ extern "C" {
     ) -> *mut zend_attribute;
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    fn zend_internal_run_time_cache_reserved_size() -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

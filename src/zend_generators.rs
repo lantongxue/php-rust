@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_iterator_init, zend_register_internal_class_with_flags, zend_string_concat3};
 use crate::zend_observer::zend_observer_generator_resume;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, zend_class_implements, zend_hash_destroy, zend_hash_index_add_new, zend_hash_index_del, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_throw_exception, zend_throw_exception_internal, zend_throw_exception_object, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -64,10 +65,6 @@ extern "C" {
     static mut zend_ce_exception: *mut zend_class_entry;
     fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    fn zend_observer_fcall_end_prechecked(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

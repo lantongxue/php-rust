@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_observer::_zend_observer_class_linked_notify;
+use php_zend_core::zend_extensions::zend_get_extension;
+use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
 use php_zend_helpers::decl7::{_exit, zend_assign_to_typed_ref};
 use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_lookup_class, zend_objects_new, zend_std_get_static_property, zend_str_tolower_copy, zend_string_concat2, zend_string_concat3, zend_string_tolower_ex, zend_unmangle_property_name_ex};
 use crate::zend_alloc_shim_generated::zend_flf_capacity;
@@ -175,8 +178,6 @@ extern "C" {
         dval: *mut ::core::ffi::c_double,
     ) -> uint8_t;
     fn zend_rsrc_list_get_rsrc_type(res: *mut zend_resource) -> *const ::core::ffi::c_char;
-    fn zend_internal_run_time_cache_reserved_size() -> size_t;
-    fn zend_get_extension(extension_name: *const ::core::ffi::c_char) -> *mut zend_extension;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;
@@ -185,7 +186,6 @@ extern "C" {
     fn zend_get_closure_method_def(obj: *mut zend_object) -> *const zend_function;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut zend_observer_class_linked_observed: bool;
-    fn _zend_observer_class_linked_notify(ce: *mut zend_class_entry, name: *mut zend_string);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

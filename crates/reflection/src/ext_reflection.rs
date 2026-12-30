@@ -10,6 +10,7 @@
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
+use php_zend_core::zend_extensions::zend_get_extension;
 use php_zend_helpers::decl7::{zend_assign_to_typed_ref};
 use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1InitArgs, PHP_SHA1Update};
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_get_properties_no_lazy_init, zend_is_callable_ex, zend_lookup_class, zend_lookup_class_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_release_fcall_info_cache, zend_std_get_static_property, zend_std_write_property, zend_str_tolower_copy, zend_str_tolower_dup, zend_string_concat2, zend_string_concat3, zend_unmangle_property_name_ex};
@@ -182,7 +183,6 @@ extern "C" {
     static mut zend_ce_generator: *mut zend_class_entry;
     fn zend_generator_update_current(generator: *mut zend_generator) -> *mut zend_generator;
     fn zend_generator_update_root(generator: *mut zend_generator) -> *mut zend_generator;
-    fn zend_get_extension(extension_name: *const ::core::ffi::c_char) -> *mut zend_extension;
     fn zend_fetch_debug_backtrace(
         return_value: *mut zval,
         skip_last: ::core::ffi::c_int,
@@ -17930,7 +17930,7 @@ pub unsafe fn zim_ReflectionZendExtension___construct(
     }
     object = &raw mut (*execute_data).This as *mut zval;
     intern = reflection_object_from_obj((*object).value.obj as *mut zend_object);
-    extension = zend_get_extension(&raw mut (*name_zstr).val as *mut ::core::ffi::c_char);
+    extension = zend_get_extension(&raw mut (*name_zstr).val as *mut ::core::ffi::c_char) as *mut _;
     if php_zend_type_core::ptr_is_absent(extension.is_null()) {
         let mut format: *const ::core::ffi::c_char =
             b"Zend Extension \"%S\" does not exist\0" as *const u8 as *const ::core::ffi::c_char;

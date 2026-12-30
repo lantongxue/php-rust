@@ -732,6 +732,7 @@ dependencies = [
  "php-c2rust-odbc",
  "php-c2rust-spl",
  "php-c2rust-standard",
+ "php-zend-core",
  "php-zend-helpers",
  "php-zend-layout",
  "php-zend-type-core",
@@ -834,6 +835,7 @@ name = "php-c2rust-reflection"
 version = "0.1.0"
 dependencies = [
  "php-c2rust-standard",
+ "php-zend-core",
  "php-zend-helpers",
  "php-zend-layout",
  "php-zend-numeric-core",
@@ -1065,6 +1067,7 @@ dependencies = [
  "php-c2rust-main",
  "php-c2rust-random",
  "php-c2rust-standard",
+ "php-zend-core",
  "php-zend-helpers",
  "php-zend-layout",
  "php-zend-type-core",

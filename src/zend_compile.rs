@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_observer::_zend_observer_function_declared_notify;
 use php_zend_core::zend_multibyte::zend_multibyte_fetch_encoding;
 use php_zend_core::zend_stack::zend_stack_base;
 use php_zend_core::zend_stack::zend_stack_count;
@@ -213,10 +214,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut language_scanner_globals: zend_php_scanner_globals;
     static mut zend_observer_function_declared_observed: bool;
-    fn _zend_observer_function_declared_notify(
-        op_array: *mut zend_op_array,
-        name: *mut zend_string,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

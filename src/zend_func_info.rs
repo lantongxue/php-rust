@@ -1,7 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api3::{zend_get_resource_handle};
+
+use php_zend_core::zend_extensions::zend_get_resource_handle;
 use crate::zend_inference::zend_get_return_info_from_signature_only;
 use php_zend_helpers::core_api::{zend_hash_find_known_hash};
 use php_zend_helpers::sys::{fprintf};

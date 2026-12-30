@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_observer::zend_observer_fcall_begin;
+use php_zend_core::zend_observer::zend_observer_fcall_begin_prechecked;
+use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_core::zend_llist::zend_llist_apply_with_argument;
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use crate::zend_API::zend_wrong_property_read;
@@ -72,7 +75,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     static mut zend_ticks_function: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
-    fn zend_observer_fcall_begin(execute_data: *mut zend_execute_data);
     fn zend_generator_yield_from(generator: *mut zend_generator, from: *mut zend_generator);
     fn zend_generator_close(generator: *mut zend_generator, finished_execution: bool);
     fn zend_detach_symbol_table(execute_data: *mut zend_execute_data);
@@ -274,14 +276,6 @@ extern "C" {
     fn zend_generator_update_root(generator: *mut zend_generator) -> *mut zend_generator;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     static mut zend_observer_fcall_internal_function_extension: ::core::ffi::c_int;
-    fn zend_observer_fcall_begin_prechecked(
-        execute_data: *mut zend_execute_data,
-        observer_data: *mut zend_observer_fcall_begin_handler,
-    );
-    fn zend_observer_fcall_end_prechecked(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
     fn rc_dtor_func(p: *mut zend_refcounted);
     static zend_empty_array: HashTable;
     fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
@@ -4040,7 +4034,7 @@ pub unsafe extern "C" fn zend_frameless_observed_call(mut execute_data: *mut zen
     }
     executor_globals.current_execute_data = call as *mut _zend_execute_data;
     zend_observer_fcall_begin_prechecked(
-        call,
+        call as *mut _,
         ((if (*fbc).common.run_time_cache__ptr as uintptr_t & 1 as ::core::ffi::c_long as uintptr_t
             != 0
         {
@@ -4056,7 +4050,7 @@ pub unsafe extern "C" fn zend_frameless_observed_call(mut execute_data: *mut zen
                 } else {
                     zend_observer_fcall_internal_function_extension
                 }) as isize,
-            ) as *mut *mut ::core::ffi::c_void as *mut zend_observer_fcall_begin_handler,
+            ) as *mut *mut ::core::ffi::c_void as *mut zend_observer_fcall_begin_handler as *mut _,
     );
     (*fbc)
         .internal_function
@@ -162203,7 +162197,7 @@ pub unsafe extern "C" fn zend_execute(
     if crate::zend_type_core::observer_extension_active(
         zend_observer_fcall_op_array_extension,
     ) {
-        zend_observer_fcall_begin(execute_data);
+        zend_observer_fcall_begin(execute_data as *mut _);
     }
     zend_execute_ex.expect("non-null function pointer")(execute_data as *mut zend_execute_data);
     zend_vm_stack_free_call_frame(execute_data as *mut zend_execute_data);
@@ -177265,7 +177259,7 @@ unsafe extern "C" fn zend_observer_fcall_begin_specialized(
     let mut handler: *mut zend_observer_fcall_begin_handler =
         ::core::ptr::null_mut::<zend_observer_fcall_begin_handler>();
     if !zend_observer_fcall_has_no_observers(execute_data, allow_generator, &raw mut handler) {
-        zend_observer_fcall_begin_prechecked(execute_data, handler);
+        zend_observer_fcall_begin_prechecked(execute_data as *mut _, handler as *mut _);
     }
 }
 #[inline(always)]
@@ -177274,7 +177268,7 @@ unsafe extern "C" fn zend_observer_fcall_end(
     mut return_value: *mut zval,
 ) {
     if execute_data == executor_globals.current_observed_frame {
-        zend_observer_fcall_end_prechecked(execute_data, return_value);
+        zend_observer_fcall_end_prechecked(execute_data as *mut _, return_value);
     }
 }
 use php_zend_helpers::zval_ptr_dtor_nogc;

@@ -1,3 +1,5 @@
+use php_zend_core::zend_observer::zend_observer_fcall_register;
+use php_zend_core::zend_observer::zend_observer_fiber_switch_register;
 use php_zend_helpers::core_api2::{convert_to_long, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_read_property};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_setup;
 use php_zend_helpers::core_api::{_convert_to_string, zend_array_dup, zend_hash_str_find, zend_strpprintf, zend_throw_exception_ex, zval_ptr_dtor};
@@ -122,8 +124,6 @@ extern "C" {
         len: size_t,
         offset: uint32_t,
     ) -> *mut zend_attribute;
-    fn zend_observer_fcall_register(_: zend_observer_fcall_init);
-    fn zend_observer_fiber_switch_register(handler: zend_observer_fiber_switch_handler);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -2327,10 +2327,7 @@ pub unsafe extern "C" fn xdebug_base_minit(
         != 0;
     xdebug_globals.globals.base.output_is_tty = OUTPUT_NOT_CHECKED;
     zend_observer_fiber_switch_register(
-        Some(
-            xdebug_fiber_switch_observer
-               ,
-        ),
+        Some(unsafe { ::core::mem::transmute::<*const (), _>(xdebug_fiber_switch_observer as *const ()) }),
     );
     xdebug_globals.globals.base.private_tmp = ::core::ptr::null_mut::<
         ::core::ffi::c_char,

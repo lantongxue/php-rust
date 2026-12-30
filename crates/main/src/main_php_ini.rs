@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_extensions::zend_load_extension;
+use php_zend_core::zend_extensions::zend_load_extension_handle;
 use php_zend_core::zend_llist::zend_llist_add_element;
 use php_zend_core::zend_llist::zend_llist_apply;
 use php_zend_core::zend_llist::zend_llist_destroy;
@@ -98,11 +100,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         errp: *mut *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_load_extension(path: *const ::core::ffi::c_char) -> zend_result;
-    fn zend_load_extension_handle(
-        handle: *mut ::core::ffi::c_void,
-        path: *const ::core::ffi::c_char,
-    ) -> zend_result;
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

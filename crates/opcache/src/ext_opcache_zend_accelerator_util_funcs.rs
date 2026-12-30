@@ -1,4 +1,6 @@
-use php_zend_helpers::core_api3::{_zend_observer_class_linked_notify, _zend_observer_function_declared_notify, destroy_op_array, destroy_zend_class, zend_bind_class_in_slot, zend_class_redeclaration_error, zend_function_dtor, zend_mangle_property_name, zend_map_ptr_extend, zend_set_compiled_filename, zend_try_early_bind};
+use php_zend_core::zend_observer::_zend_observer_class_linked_notify;
+use php_zend_core::zend_observer::_zend_observer_function_declared_notify;
+use php_zend_helpers::core_api3::{destroy_op_array, destroy_zend_class, zend_bind_class_in_slot, zend_class_redeclaration_error, zend_function_dtor, zend_mangle_property_name, zend_map_ptr_extend, zend_set_compiled_filename, zend_try_early_bind};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_error_noreturn, zend_hash_del_bucket, zend_hash_destroy, zend_hash_extend, zend_hash_find_known_hash, zend_register_long_constant};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};

@@ -16,3 +16,5 @@ pub mod zend_gdb;
 pub mod zend_multibyte;
 pub mod zend_vm_opcodes;
 pub mod ps_title;
+pub mod zend_extensions;
+pub mod zend_observer;

@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_observer::zend_observer_fiber_destroy_notify;
+use php_zend_core::zend_observer::zend_observer_fiber_init_notify;
+use php_zend_core::zend_observer::zend_observer_fiber_switch_notify;
 use php_zend_helpers::core_api2::{zend_call_function, zend_get_gc_buffer_create, zend_ini_long, zend_ini_string_ex, zend_register_internal_class_with_flags};
 use crate::zend_exceptions::zend_create_graceful_exit;
 use php_zend_helpers::core_api::{_zend_bailout, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_throw_exception_ex, zend_throw_exception_internal, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -25,12 +28,6 @@ extern "C" {
         gc_buffer: *mut zend_get_gc_buffer,
         suspended_by_yield: bool,
     ) -> *mut HashTable;
-    fn zend_observer_fiber_switch_notify(
-        from: *mut zend_fiber_context,
-        to: *mut zend_fiber_context,
-    );
-    fn zend_observer_fiber_init_notify(initializing: *mut zend_fiber_context);
-    fn zend_observer_fiber_destroy_notify(destroying: *mut zend_fiber_context);
     fn zend_generator_frame_gc(
         gc_buffer: *mut zend_get_gc_buffer,
         generator: *mut zend_generator,
@@ -747,11 +744,11 @@ pub unsafe fn zend_fiber_init_context(
     (*context).kind = kind;
     (*context).function = coroutine;
     (*context).status = ZEND_FIBER_STATUS_INIT;
-    zend_observer_fiber_init_notify(context);
+    zend_observer_fiber_init_notify(context as *mut _);
     return SUCCESS;
 }
 pub unsafe fn zend_fiber_destroy_context(mut context: *mut zend_fiber_context) {
-    zend_observer_fiber_destroy_notify(context);
+    zend_observer_fiber_destroy_notify(context as *mut _);
     if (*context).cleanup.is_some() {
         (*context).cleanup.expect("non-null function pointer")(context);
     }
@@ -774,7 +771,7 @@ pub unsafe extern "C" fn zend_fiber_switch_context(mut transfer: *mut zend_fiber
         stack_base: ::core::ptr::null_mut::<::core::ffi::c_void>(),
         stack_limit: ::core::ptr::null_mut::<::core::ffi::c_void>(),
     };
-    zend_observer_fiber_switch_notify(from, to);
+    zend_observer_fiber_switch_notify(from as *mut _, to as *mut _);
     zend_fiber_capture_vm_state(&raw mut state);
     (*to).status = ZEND_FIBER_STATUS_RUNNING;
     if ((*from).status as ::core::ffi::c_uint

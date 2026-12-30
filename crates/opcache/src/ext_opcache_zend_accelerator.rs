@@ -1,4 +1,6 @@
 
+use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
+use php_zend_core::zend_extensions::zend_register_extension;
 use php_zend_core::zend_llist::zend_llist_del_element;
 use php_zend_helpers::decl4::{sapi_activate, sapi_get_request_time};
 use php_zend_helpers::core_api2::{php_output_end_all, php_output_set_status, zend_get_executed_filename_ex, zend_lookup_class_ex};
@@ -138,11 +140,6 @@ extern "C" {
     fn php_stream_xport_get_hash() -> *mut HashTable;
     fn realpath_cache_clean();
     static mut zend_extensions: zend_llist;
-    fn zend_internal_run_time_cache_reserved_size() -> size_t;
-    fn zend_register_extension(
-        new_extension: *mut zend_extension,
-        handle: *mut ::core::ffi::c_void,
-    );
     fn zend_optimize_script(
         script: *mut zend_script,
         optimization_level: zend_long,
@@ -5454,7 +5451,7 @@ unsafe fn accel_move_code_to_huge_pages() {
     }
 }
 pub unsafe extern "C" fn start_accel_extension() {
-    zend_register_extension(&raw mut opcache_extension_entry, NULL_0);
+    zend_register_extension(&raw mut opcache_extension_entry as *mut _, NULL_0);
 }
 unsafe extern "C" fn accel_startup(mut extension: *mut zend_extension) -> ::core::ffi::c_int {
     accel_globals_ctor(&raw mut accel_globals);

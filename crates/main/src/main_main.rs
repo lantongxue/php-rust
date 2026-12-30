@@ -1,3 +1,9 @@
+use php_zend_core::zend_extensions::zend_init_internal_run_time_cache;
+use php_zend_core::zend_observer::zend_observer_fcall_end_all;
+use php_zend_core::zend_observer::zend_observer_post_startup;
+use php_zend_core::zend_observer::zend_observer_shutdown;
+use php_zend_core::zend_observer::zend_observer_startup;
+use php_zend_core::zend_extensions::zend_startup_extensions;
 use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, tsrm_realpath, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_stream_init, zend_stream_shutdown, zend_unregister_ini_entries_ex};
@@ -209,8 +215,6 @@ extern "C" {
         p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     static mut cwd_globals: virtual_cwd_globals;
-    fn zend_startup_extensions();
-    fn zend_init_internal_run_time_cache();
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn asctime_r(__tp: *const tm, __buf: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
@@ -255,10 +259,6 @@ extern "C" {
     ) -> zend_result;
     fn zend_trace_to_string(trace: *const HashTable, include_main: bool) -> *mut zend_string;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    fn zend_observer_startup();
-    fn zend_observer_post_startup();
-    fn zend_observer_shutdown();
-    fn zend_observer_fcall_end_all();
     fn zend_startup_system_id();
     fn zend_finalize_system_id();
     fn smart_string_append_printf(dest: *mut smart_string, format: *const ::core::ffi::c_char, ...);

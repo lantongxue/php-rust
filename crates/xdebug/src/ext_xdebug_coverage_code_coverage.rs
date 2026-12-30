@@ -1,3 +1,5 @@
+use php_zend_core::zend_extensions::zend_get_resource_handle;
+use php_zend_core::zend_observer::zend_observer_fiber_switch_register;
 use php_zend_helpers::core_api2::{add_index_long};
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_zval_ex, add_next_index_long, zend_error, zend_parse_parameters, zend_register_long_constant, zend_strpprintf};
@@ -86,10 +88,6 @@ extern "C" {
     fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_resource_handle(
-        module_name: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn zend_observer_fiber_switch_register(handler: zend_observer_fiber_switch_handler);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -3133,10 +3131,7 @@ pub unsafe fn xdebug_coverage_minit(
         i += 1;
     }
     zend_observer_fiber_switch_register(
-        Some(
-            xdebug_fiber_switch_coverage_observer
-               ,
-        ),
+        Some(unsafe { ::core::mem::transmute::<*const (), _>(xdebug_fiber_switch_coverage_observer as *const ()) }),
     );
 }
 pub unsafe fn xdebug_coverage_register_constants(

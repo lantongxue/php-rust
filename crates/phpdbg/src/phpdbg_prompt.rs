@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_extensions::zend_register_extension;
 use php_zend_core::zend_llist::zend_llist_apply;
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_lineno, zend_ini_string_ex, zend_read_property_ex, zend_str_tolower_dup, zend_update_property_string};
 use php_c2rust_main::main_output::php_output_activate;
@@ -185,10 +186,6 @@ extern "C" {
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_extensions: zend_llist;
     fn zend_append_version_info(extension: *const zend_extension);
-    fn zend_register_extension(
-        new_extension: *mut zend_extension,
-        handle: *mut ::core::ffi::c_void,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

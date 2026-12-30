@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_observer::zend_observer_fcall_begin;
+use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_core::zend_llist::zend_llist_apply;
 use php_zend_core::zend_stack::zend_stack_destroy;
 use php_zend_core::zend_stack::zend_stack_init;
@@ -73,7 +75,6 @@ extern "C" {
         additional_args: uint32_t,
     ) -> *mut zend_execute_data;
     static mut zend_on_timeout: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>;
-    fn zend_observer_fcall_begin(execute_data: *mut zend_execute_data);
     fn zend_init_func_execute_data(
         execute_data: *mut zend_execute_data,
         op_array: *mut zend_op_array,
@@ -124,10 +125,6 @@ extern "C" {
     fn zend_close_rsrc_list(ht: *mut HashTable);
     static mut zend_extensions: zend_llist;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
-    fn zend_observer_fcall_end_prechecked(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-    );
     fn rc_dtor_func(p: *mut zend_refcounted);
     fn zend_exception_restore();
     fn zend_exception_error(

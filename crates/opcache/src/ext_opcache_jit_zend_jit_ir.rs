@@ -70,6 +70,9 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_extensions::zend_get_op_array_extension_handle;
+use php_zend_core::zend_observer::zend_observer_fcall_begin_prechecked;
+use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_helpers::decl7::{_Unwind_Backtrace, _Unwind_GetCFA, zend_cpu_supports, zend_fetch_static_property, zend_frameless_observed_call, zend_handle_undef_args};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
 use php_zend_helpers::alloc::{_efree, _efree_32, _emalloc, _emalloc_32, _erealloc};
@@ -6576,8 +6579,6 @@ extern "C" {
     static mut compiler_globals: [u8; 616];
     static mut zend_observer_fcall_op_array_extension: c_int;
     static mut zend_observer_fcall_internal_function_extension: c_int;
-    fn zend_observer_fcall_begin_prechecked();
-    fn zend_observer_fcall_end_prechecked();
     fn increment_function();
     fn decrement_function();
 }
@@ -68944,10 +68945,6 @@ extern "C" {
     // zend_vm.h:34-35.
     fn zend_get_halt_op() -> *const zend_op;
     fn zend_get_interrupt_op() -> *const zend_op;
-    // zend_extensions.h:117.
-    fn zend_get_op_array_extension_handle(
-        module_name: *const c_char,
-    ) -> c_int;
     // sys/mman.h (HAVE_MPROTECT branch).
     // Optimizer/zend_optimizer.h:102-103
     // (definition in zend_optimizer.rs).
