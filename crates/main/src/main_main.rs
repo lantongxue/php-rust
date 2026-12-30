@@ -1,5 +1,5 @@
 use crate::main_streams::_php_stream_read;
-use php_zend_helpers::sys::{fwrite, localtime_r, stat};
+use php_zend_helpers::sys::{__sigsetjmp, fwrite, localtime_r, stat};
 use crate::main_output::php_output_end_all;
 use crate::main_output::php_output_set_status;
 use crate::main_php_ini::display_ini_entries;
@@ -357,8 +357,6 @@ extern "C" {
     fn zend_update_current_locale();
     fn zend_reset_lc_ctype_locale();
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;

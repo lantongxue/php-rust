@@ -1,5 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
-use php_zend_helpers::sys::{__errno_location, flock};
+use php_zend_helpers::sys::{__errno_location, __sigsetjmp, flock, siglongjmp};
 use php_zend_helpers::sys::{close, memcmp, memcpy, read, strerror, strlen, unlink};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::file_cache_only;
@@ -75,9 +75,6 @@ extern "C" {
         object: *mut zval,
         by_ref: ::core::ffi::c_int,
     ) -> *mut zend_object_iterator;
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
-    fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_serialize_opcode_handler(op: *mut zend_op);

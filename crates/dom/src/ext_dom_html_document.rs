@@ -1,5 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_get_stream_context;
-use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, strstr};
+use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, strstr, xmlStrEqual, xmlStrdup};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_pretend_ctx_error_ex;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_uses_internal_errors;
@@ -178,8 +178,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlNewDocNode(
         doc: xmlDocPtr,

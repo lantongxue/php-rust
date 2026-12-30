@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams_transports::_php_stream_xport_create;
-use php_zend_helpers::sys::{gettimeofday, poll};
+use php_zend_helpers::sys::{freeaddrinfo, getaddrinfo, gettimeofday, poll, strtoll};
 use php_zend_helpers::sys::{__errno_location, gai_strerror, getsockopt, inet_ntop, inet_pton, setsockopt, socket};
 use php_zend_helpers::sys::{close, free, malloc, memchr, memcpy, memset, realloc, strchr, strcmp, strerror, strlen};
 use crate::main_streams_xp_socket::php_stream_generic_socket_ops;
@@ -80,11 +80,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         mode: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn strerror_r(
         __errnum: ::core::ffi::c_int,
         __buf: *mut ::core::ffi::c_char,
@@ -180,13 +175,6 @@ extern "C" {
         __result: *mut *mut hostent,
         __h_errnop: *mut ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn getaddrinfo(
-        __name: *const ::core::ffi::c_char,
-        __service: *const ::core::ffi::c_char,
-        __req: *const addrinfo,
-        __pai: *mut *mut addrinfo,
-    ) -> ::core::ffi::c_int;
-    fn freeaddrinfo(__ai: *mut addrinfo);
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

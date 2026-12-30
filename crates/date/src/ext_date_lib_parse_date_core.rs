@@ -1,7 +1,7 @@
 use crate::ext_date_lib_dow::timelib_date_from_isodate;
 use crate::ext_date_lib_timelib::timelib_error_container_dtor;
 use crate::ext_date_lib_unixtime2tm::timelib_update_from_sse;
-use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, pow, strtol};
+use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, pow, strtol, strtoll};
 use php_zend_helpers::sys::{memcpy, memset, strchr};
 use crate::ext_date_lib_dow::timelib_valid_time;
 use crate::ext_date_lib_dow::timelib_valid_date;
@@ -19,11 +19,6 @@ extern "C" {
         tzdb: *const timelib_tzdb,
         tz_wrapper: timelib_tz_get_wrapper,
     ) -> timelib_long;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;

@@ -1,5 +1,5 @@
 use crate::zend_API::VaListImpl;
-use php_zend_helpers::sys::{asctime, fclose, fflush, fopen};
+use php_zend_helpers::sys::{asctime, fclose, fflush, fopen, localtime};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{abort, exit, getpid, strcmp};
 extern "C" {
@@ -21,7 +21,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    fn localtime(__timer: *const time_t) -> *mut tm;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

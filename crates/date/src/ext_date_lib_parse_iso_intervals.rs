@@ -1,4 +1,4 @@
-use php_zend_helpers::sys::{memcpy, memset};
+use php_zend_helpers::sys::{memcpy, memset, strtoll};
 use crate::ext_date_lib_timelib::timelib_error_container_dtor;
 use crate::ext_date_lib_timelib::timelib_rel_time_dtor;
 use crate::ext_date_lib_timelib::timelib_time_dtor;
@@ -6,11 +6,6 @@ use php_zend_helpers::sys::{__ctype_b_loc};
 extern "C" {
     fn timelib_time_ctor() -> *mut timelib_time;
     fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;

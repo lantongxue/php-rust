@@ -210,12 +210,6 @@ extern "C" {
         _: *const ISC_SCHAR,
     ) -> ISC_STATUS;
     fn isc_vax_integer(_: *const ISC_SCHAR, _: ::core::ffi::c_short) -> ISC_LONG;
-    fn strftime(
-        __s: *mut ::core::ffi::c_char,
-        __maxsize: size_t,
-        __format: *const ::core::ffi::c_char,
-        __tp: *const tm,
-    ) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -869,7 +863,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::sys::{memcpy, memmove, strlen, strncasecmp};
+use php_zend_helpers::sys::{memcpy, memmove, strftime, strlen, strncasecmp};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

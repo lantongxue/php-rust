@@ -3,7 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_events::fpm_event_fire;
-use php_zend_helpers::sys::{__errno_location};
+use php_zend_helpers::sys::{__errno_location, select};
 use php_zend_helpers::sys::{getpid};
 extern "C" {
     fn zlog_ex(
@@ -14,13 +14,6 @@ extern "C" {
         ...
     );
     static mut fpm_globals: fpm_globals_s;
-    fn select(
-        __nfds: ::core::ffi::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
-    ) -> ::core::ffi::c_int;
 }
 pub type __pid_t = ::core::ffi::c_int;
 pub type __time_t = ::core::ffi::c_long;

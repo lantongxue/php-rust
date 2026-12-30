@@ -34,8 +34,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_to_long(op: *mut zval);
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_resource2_ex(
         res: *mut zval,
@@ -745,7 +743,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::sys::{strlen};
+use php_zend_helpers::sys::{__sigsetjmp, strlen};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;

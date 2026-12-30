@@ -6629,8 +6629,8 @@ pub type OutputFunctionT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, 
 /// extern declarations are replaced by `use` of this module;
 /// unsafe remains only at the call sites and here.
 pub mod sys {
-    use php_zend_layout::{IoFile, Pollfd, Stat, Timespec, Timeval, Tm};
-    use ::core::ffi::{c_char, c_double, c_float, c_int, c_long, c_longlong, c_short, c_uint, c_ulong, c_ulonglong, c_ushort, c_void};
+    use php_zend_layout::{Addrinfo, ComparFnT, FdSet, IoFile, JmpBufTag, Passwd, Pollfd, Sigset, Sockaddr, Stat, Timespec, Timeval, Tm};
+    use ::core::ffi::{c_char, c_double, c_float, c_int, c_long, c_longlong, c_short, c_uint, c_ulong, c_ulonglong, c_uchar, c_ushort, c_void};
     extern "C" {
         pub fn memcpy(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
         pub fn memmove(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
@@ -6833,5 +6833,22 @@ pub mod sys {
         pub fn poll( __fds: *mut Pollfd, __nfds: u64, __timeout: c_int, ) -> c_int;
         pub fn fgetc(__stream: *mut IoFile) -> c_int;
         pub fn feof(__stream: *mut IoFile) -> c_int;
+        pub fn __sigsetjmp(__env: *mut JmpBufTag, __savemask: c_int) -> c_int;
+        pub fn siglongjmp(__env: *mut JmpBufTag, __val: c_int) -> !;
+        pub fn strtoll(__nptr: *const c_char, __endptr: *mut *mut c_char, __base: c_int) -> c_longlong;
+        pub fn strftime(__s: *mut c_char, __maxsize: usize, __format: *const c_char, __tp: *const Tm) -> usize;
+        pub fn popen(__command: *const c_char, __modes: *const c_char) -> *mut IoFile;
+        pub fn localtime(__timer: *const i64) -> *mut Tm;
+        pub fn sigemptyset(__set: *mut Sigset) -> c_int;
+        pub fn select(__nfds: c_int, __readfds: *mut FdSet<c_long>, __writefds: *mut FdSet<c_long>, __exceptfds: *mut FdSet<c_long>, __timeout: *mut Timeval) -> c_int;
+        pub fn qsort(__base: *mut c_void, __nmemb: usize, __size: usize, __compar: ComparFnT);
+        pub fn chmod(__file: *const c_char, __mode: c_uint) -> c_int;
+        pub fn umask(__mask: c_uint) -> c_uint;
+        pub fn getpwnam(__name: *const c_char) -> *mut Passwd<c_uint, c_uint>;
+        pub fn getaddrinfo(__name: *const c_char, __service: *const c_char, __req: *const Addrinfo<c_uint, Sockaddr<c_ushort>>, __pai: *mut *mut Addrinfo<c_uint, Sockaddr<c_ushort>>) -> c_int;
+        pub fn freeaddrinfo(__ai: *mut Addrinfo<c_uint, Sockaddr<c_ushort>>);
+        pub fn xmlStrEqual(str1: *const c_uchar, str2: *const c_uchar) -> c_int;
+        pub fn xmlStrlen(str: *const c_uchar) -> c_int;
+        pub fn xmlStrdup(cur: *const c_uchar) -> *mut c_uchar;
     }
 }

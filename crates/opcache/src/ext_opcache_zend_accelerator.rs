@@ -1,5 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
-use php_zend_helpers::sys::{fclose, fflush, fileno, fopen, fread, fseek, fstat, fwrite, stat};
+use php_zend_helpers::sys::{__sigsetjmp, fclose, fflush, fileno, fopen, fread, fseek, fstat, fwrite, getpwnam, stat};
 use crate::ext_opcache_zend_shared_alloc::zend_accel_shared_protect;
 use php_zend_helpers::sys::{__errno_location, fork, getcwd, geteuid, initgroups, kill, madvise, mmap, mprotect, munmap, setgid, setuid, time, waitpid};
 use php_zend_helpers::sys::{access, calloc, exit, free, getpid, memcmp, memcpy, memset, strcmp, strerror, strlen, strstr, usleep};
@@ -230,8 +230,6 @@ extern "C" {
     );
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_shutdown_executor_values(fast_shutdown: bool);
@@ -244,7 +242,6 @@ extern "C" {
     fn zval_update_constant_ex(pp: *mut zval, scope: *mut zend_class_entry) -> zend_result;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
-    fn getpwnam(__name: *const ::core::ffi::c_char) -> *mut passwd;
     fn php_output_set_status(status: ::core::ffi::c_int);
     fn php_output_end_all();
     fn php_stream_xport_get_hash() -> *mut HashTable;

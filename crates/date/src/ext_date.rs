@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_versioning::php_version_compare;
-use php_zend_helpers::sys::{gettimeofday};
+use php_zend_helpers::sys::{gettimeofday, strftime, strtoll};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -136,11 +136,6 @@ extern "C" {
     fn timelib_add_wall(t: *mut timelib_time, interval: *mut timelib_rel_time)
         -> *mut timelib_time;
     fn timelib_add(t: *mut timelib_time, interval: *mut timelib_rel_time) -> *mut timelib_time;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
     fn round(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
@@ -476,12 +471,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn strftime(
-        __s: *mut ::core::ffi::c_char,
-        __maxsize: size_t,
-        __format: *const ::core::ffi::c_char,
-        __tp: *const tm,
-    ) -> size_t;
     fn timelib_get_time_zone_info(
         ts: timelib_sll,
         tz: *mut timelib_tzinfo,

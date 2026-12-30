@@ -2,7 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_private_data::php_dom_retrieve_templated_content;
-use php_zend_helpers::sys::{__xmlSaveNoEmptyTags, strcspn};
+use php_zend_helpers::sys::{__xmlSaveNoEmptyTags, strcspn, xmlStrEqual};
 use php_zend_helpers::sys::{memcpy, strcasecmp, strchr, strcmp, strlen, strstr};
 use php_zend_helpers::zend_call_stack_position;
 
@@ -99,7 +99,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlGetUTF8Char(
         utf: *const ::core::ffi::c_uchar,
         len: *mut ::core::ffi::c_int,

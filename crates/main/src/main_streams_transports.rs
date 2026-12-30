@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams::php_stream_from_persistent_id;
-use php_zend_helpers::sys::{__ctype_b_loc};
+use php_zend_helpers::sys::{__ctype_b_loc, __sigsetjmp};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strncmp};
 use crate::main_streams::_php_stream_set_option;
 use crate::main_streams::php_stream_context_set;
@@ -59,8 +59,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

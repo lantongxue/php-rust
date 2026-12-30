@@ -1,5 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::sys::{strlen, strncmp};
+use php_zend_helpers::sys::{strlen, strncmp, xmlStrEqual, xmlStrdup, xmlStrlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
@@ -223,10 +223,7 @@ extern "C" {
         s2: *const ::core::ffi::c_char,
         len2: size_t,
     ) -> ::core::ffi::c_int;
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrndup(cur: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlValidateName(
         value: *const xmlChar,
         space: ::core::ffi::c_int,

@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::main_network::php_network_gethostbyname;
-use php_zend_helpers::sys::{poll};
+use php_zend_helpers::sys::{chmod, poll, sigemptyset};
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, listen, recv, setsockopt, shutdown, socket, strncpy};
 use php_zend_helpers::sys::{calloc, close, free, getenv, malloc, memcmp, memcpy, memset, read, strchr, strdup, strerror, strlen, strncmp, unlink, write};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -48,8 +48,6 @@ extern "C" {
         key: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zval;
-    fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaction(
         __sig: ::core::ffi::c_int,
         __act: *const sigaction,

@@ -1,5 +1,5 @@
+use php_zend_helpers::sys::{sigemptyset};
 extern "C" {
-    fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn zend_sigaction(
         signo: ::core::ffi::c_int,

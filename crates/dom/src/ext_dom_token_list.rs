@@ -1,5 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_node_ptr_ref;
-use php_zend_helpers::sys::{strcspn, strpbrk, strspn};
+use php_zend_helpers::sys::{strcspn, strpbrk, strspn, xmlStrEqual};
 use php_zend_helpers::sys::{memcpy, strlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_decrement_doc_ref;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
@@ -132,7 +132,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zend_use_resource_as_offset(dim: *const zval);
     fn zend_object_std_dtor(object: *mut zend_object);
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlHasNsProp(
         node: *const xmlNode,
         name: *const xmlChar,

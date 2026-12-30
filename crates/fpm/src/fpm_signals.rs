@@ -3,7 +3,7 @@
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
 use crate::fpm_php::fpm_php_soft_quit;
-use php_zend_helpers::sys::{__errno_location, socket, socketpair};
+use php_zend_helpers::sys::{__errno_location, sigemptyset, socket, socketpair};
 use php_zend_helpers::sys::{close, getpid, memset, write};
 extern "C" {
     fn zlog_ex(
@@ -14,7 +14,6 @@ extern "C" {
         ...
     );
     static mut fpm_globals: fpm_globals_s;
-    fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaddset(
         __set: *mut sigset_t,

@@ -5,7 +5,7 @@ use php_c2rust_main::main_ticks::php_add_tick_function;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_main::php_child_init;
-use php_zend_helpers::sys::{__errno_location, fork, sysconf, waitpid};
+use php_zend_helpers::sys::{__errno_location, fork, sigemptyset, sysconf, waitpid};
 use php_zend_helpers::sys::{close, getpid, memcpy, memset, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -148,7 +148,6 @@ extern "C" {
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
-    fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaddset(
         __set: *mut sigset_t,

@@ -1,5 +1,5 @@
 use php_c2rust_lexbor::ext_lexbor_ns::lxb_ns_data_by_link;
-use php_zend_helpers::sys::{memset, strlen};
+use php_zend_helpers::sys::{memset, strlen, xmlStrEqual, xmlStrlen};
 use php_c2rust_lexbor::ext_lexbor_tag::lxb_tag_data_by_name;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -95,8 +95,6 @@ extern "C" {
         node: *const xmlNode,
     ) -> zend_result;
     static mut executor_globals: zend_executor_globals;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlOutputBufferCreateIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,

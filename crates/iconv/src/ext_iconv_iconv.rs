@@ -2,7 +2,7 @@ use php_c2rust_standard::ext_standard_quot_print::php_quot_print_decode;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
-use php_zend_helpers::sys::{__errno_location, strpbrk};
+use php_zend_helpers::sys::{__errno_location, __sigsetjmp, strpbrk};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memmove, strchr, strlen, strncasecmp, strstr};
 use php_c2rust_main::main_main::php_get_internal_encoding;
 use php_c2rust_main::main_main::php_get_input_encoding;
@@ -156,10 +156,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_destroy(ht: *mut HashTable);
     fn zval_try_get_string_func(op: *mut zval) -> *mut zend_string;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_constant_str(
         name: *const ::core::ffi::c_char,

@@ -1,7 +1,7 @@
 use php_c2rust_main::main_streams::php_stream_context_alloc;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
-use php_zend_helpers::sys::{xmlInitParser, xmlResetLastError};
+use php_zend_helpers::sys::{xmlInitParser, xmlResetLastError, xmlStrdup};
 use php_zend_helpers::sys::{memset, strcmp, strdup, strlen, strstr};
 use crate::ext_libxml_image_svg::php_libxml_register_image_svg_handler;
 use crate::ext_libxml_image_svg::php_libxml_unregister_image_svg_handler;
@@ -242,7 +242,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrncmp(
         str1: *const xmlChar,
         str2: *const xmlChar,

@@ -8,7 +8,7 @@
 use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
 use crate::fpm_process_ctl::fpm_pctl_kill_all;
 use crate::zlog::zlog_stream_init_ex;
-use php_zend_helpers::sys::{dup2, getppid, time};
+use php_zend_helpers::sys::{dup2, getppid, localtime, strftime, time};
 use php_zend_helpers::sys::{calloc, close, getpid, memcpy, memset, strcasecmp, strcmp, strdup, strlen, strstr};
 use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
 use crate::zlog::zlog_stream_start;
@@ -68,13 +68,6 @@ extern "C" {
         __oflag: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn strftime(
-        __s: *mut ::core::ffi::c_char,
-        __maxsize: size_t,
-        __format: *const ::core::ffi::c_char,
-        __tp: *const tm,
-    ) -> size_t;
-    fn localtime(__timer: *const time_t) -> *mut tm;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

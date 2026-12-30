@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_stat;
-use php_zend_helpers::sys::{fputc, stat};
+use php_zend_helpers::sys::{fputc, qsort, stat};
 use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, __errno_location, strlcpy, strtod, strtol, strtoul};
 use php_zend_helpers::sys::{access, free, getenv, memcmp, memcpy, memset, strchr, strcmp, strlen, strncmp, strrchr, strstr};
 use php_c2rust_main::main_streams::_php_stream_opendir;
@@ -68,12 +68,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn qsort(
-        __base: *mut ::core::ffi::c_void,
-        __nmemb: size_t,
-        __size: size_t,
-        __compar: __compar_fn_t,
-    );
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,

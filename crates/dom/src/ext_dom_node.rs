@@ -2,7 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::sys::{memcpy, strcmp, strlen};
+use php_zend_helpers::sys::{memcpy, strcmp, strlen, xmlStrEqual};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
 use crate::ext_dom_attr::dom_attr_value_will_change;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
@@ -131,7 +131,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferCreateFilename(
         URI: *const ::core::ffi::c_char,

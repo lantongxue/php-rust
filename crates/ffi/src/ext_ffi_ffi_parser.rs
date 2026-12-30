@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_ffi_ffi::zend_ffi_parser_error;
+use php_zend_helpers::sys::{__sigsetjmp};
 use crate::ext_ffi_ffi::zend_ffi_is_typedef_name;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -157,10 +158,6 @@ extern "C" {
         field_dcl: *mut zend_ffi_dcl,
     );
     static mut ffi_globals: zend_ffi_globals;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

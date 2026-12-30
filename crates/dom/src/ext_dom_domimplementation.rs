@@ -1,5 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::sys::{strstr};
+use php_zend_helpers::sys::{strstr, xmlStrdup, xmlStrlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
 use crate::ext_dom_document::php_dom_adopt_node;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -53,9 +53,7 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrchr(str: *const xmlChar, val: xmlChar) -> *const xmlChar;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlValidateQName(
         value: *const xmlChar,
         space: ::core::ffi::c_int,

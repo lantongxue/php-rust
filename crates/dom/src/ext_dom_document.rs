@@ -1,5 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, __xmlSaveNoEmptyTags, getcwd, xmlInitParser, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
+use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, __xmlSaveNoEmptyTags, getcwd, xmlInitParser, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrEqual, xmlStrdup, xmlStrlen, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_ctx_error;
@@ -142,9 +142,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlOutputBufferCreateBuffer(
         buffer: xmlBufferPtr,
         encoder: xmlCharEncodingHandlerPtr,

@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
-use php_zend_helpers::sys::{gai_strerror, getsockopt, inet_ntop, listen, setenv, setsockopt, socket, strcpy, strlcpy, strspn, unsetenv};
+use php_zend_helpers::sys::{freeaddrinfo, gai_strerror, getaddrinfo, getsockopt, inet_ntop, listen, setenv, setsockopt, socket, strcpy, strlcpy, strspn, umask, unsetenv};
 use php_zend_helpers::sys::{calloc, close, free, getenv, malloc, memcpy, memset, realloc, strchr, strcmp, strdup, strlen, strrchr, unlink};
 use crate::zlog::zlog_set_level;
 pub type sockaddr_x25 = php_zend_layout::SockaddrX25;
@@ -61,14 +61,6 @@ extern "C" {
         __addr: __CONST_SOCKADDR_ARG,
         __len: socklen_t,
     ) -> ::core::ffi::c_int;
-    fn umask(__mask: __mode_t) -> __mode_t;
-    fn getaddrinfo(
-        __name: *const ::core::ffi::c_char,
-        __service: *const ::core::ffi::c_char,
-        __req: *const addrinfo,
-        __pai: *mut *mut addrinfo,
-    ) -> ::core::ffi::c_int;
-    fn freeaddrinfo(__ai: *mut addrinfo);
     fn sprintf(
         __s: *mut ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,

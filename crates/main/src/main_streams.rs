@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_resolve_path;
-use php_zend_helpers::sys::{fclose, fflush};
+use php_zend_helpers::sys::{fclose, fflush, qsort};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, strcat, strcoll, strlcpy};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memmove, memset, strchr, strlen, strncasecmp, strncmp};
 use crate::main_fopen_wrappers::php_strip_url_passwd;
@@ -70,12 +70,6 @@ use crate::zend_API::VaListImpl;
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn qsort(
-        __base: *mut ::core::ffi::c_void,
-        __nmemb: size_t,
-        __size: size_t,
-        __compar: __compar_fn_t,
-    );
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

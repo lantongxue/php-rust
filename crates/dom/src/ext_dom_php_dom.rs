@@ -1,7 +1,7 @@
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagName;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
-use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp};
+use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, xmlStrEqual, xmlStrdup};
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagNameNS;
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
@@ -582,8 +582,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         value: *mut zval,
     );
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlValidateQName(
         value: *const xmlChar,

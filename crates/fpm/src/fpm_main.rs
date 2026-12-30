@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
-use php_zend_helpers::sys::{fflush, stat};
+use php_zend_helpers::sys::{__sigsetjmp, fflush, stat};
 use crate::fpm_request::fpm_request_end;
 use crate::fpm_request::fpm_request_executing;
 use crate::fpm_request::fpm_request_info;
@@ -257,10 +257,6 @@ extern "C" {
     fn zend_signal_startup();
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn php_output_end_all();

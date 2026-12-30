@@ -1,5 +1,5 @@
 use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
-use php_zend_helpers::sys::{strtok_r, time};
+use php_zend_helpers::sys::{__sigsetjmp, strtok_r, time};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memmove, memset, strchr, strlen, strncasecmp, strncmp, strrchr, strstr};
 use php_c2rust_standard::ext_standard_info::php_info_print_box_start;
 use php_c2rust_standard::ext_standard_info::php_info_print_box_end;
@@ -215,10 +215,6 @@ extern "C" {
         handle: *mut zend_file_handle,
         filename: *mut zend_string,
     );
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename_ex() -> *mut zend_string;

@@ -1,5 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
-use php_zend_helpers::sys::{asctime};
+use php_zend_helpers::sys::{__sigsetjmp, asctime, localtime};
 use php_zend_helpers::sys::{memcmp, strcmp, strlen};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::accel_startup_ok;
@@ -34,20 +34,6 @@ extern "C" {
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
     static mut accel_globals: zend_accel_globals;
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn localtime(__timer: *const time_t) -> *mut tm;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
@@ -132,8 +118,6 @@ extern "C" {
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;

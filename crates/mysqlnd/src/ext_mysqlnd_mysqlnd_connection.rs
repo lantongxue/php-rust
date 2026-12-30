@@ -1,5 +1,5 @@
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
-use php_zend_helpers::sys::{__errno_location, strlcpy};
+use php_zend_helpers::sys::{__errno_location, select, strlcpy, strtoll};
 use php_zend_helpers::sys::{getpid, memset, strchr, strerror, strlen, strncasecmp};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
@@ -57,23 +57,6 @@ extern "C" {
         escapestr: *const ::core::ffi::c_char,
         escapestr_len: size_t,
     ) -> zend_ulong;
-
-
-
-
-
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
-    fn select(
-        __nfds: ::core::ffi::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
-    ) -> ::core::ffi::c_int;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

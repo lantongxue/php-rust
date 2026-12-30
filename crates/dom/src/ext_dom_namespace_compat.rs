@@ -1,5 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
-use php_zend_helpers::sys::{memset, strlen};
+use php_zend_helpers::sys::{memset, strlen, xmlStrEqual, xmlStrdup, xmlStrlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -67,9 +67,6 @@ extern "C" {
     ) -> *mut zval;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_index_lookup(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlFreeNs(cur: xmlNsPtr);
     fn xmlSearchNs(
         doc: xmlDocPtr,

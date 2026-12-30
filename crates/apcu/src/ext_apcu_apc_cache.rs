@@ -2,7 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::apc_find_serializer;
-use php_zend_helpers::sys::{fclose, fopen, fread, stat};
+use php_zend_helpers::sys::{__sigsetjmp, fclose, fopen, fread, stat};
 use crate::ext_apcu_apc_sma::apc_sma_defrag;
 use php_zend_helpers::sys::{strlcpy, time};
 use php_zend_helpers::sys::{free, getpid, malloc, memcmp, memset, strcmp, strlen, strrchr};
@@ -114,10 +114,6 @@ extern "C" {
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_signal_handler_unblock();
     static mut executor_globals: zend_executor_globals;
-    fn __sigsetjmp(
-        __env: *mut __jmp_buf_tag,
-        __savemask: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn zend_hash_add_new(
         ht: *mut HashTable,
         key: *mut zend_string,

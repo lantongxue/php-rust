@@ -1,5 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
-use php_zend_helpers::sys::{strlen};
+use php_zend_helpers::sys::{strlen, xmlStrEqual};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_attr_value;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -23,7 +23,6 @@ extern "C" {
         ...
     ) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlValidateName(
         value: *const xmlChar,
         space: ::core::ffi::c_int,

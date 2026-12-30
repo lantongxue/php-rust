@@ -6,7 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanups_run;
-use php_zend_helpers::sys::{__errno_location, chdir, chown, chroot, fork, geteuid, getuid, initgroups, pipe, setgid, setsid, setuid, strspn, strtoul};
+use php_zend_helpers::sys::{__errno_location, chdir, chown, chroot, fork, geteuid, getpwnam, getuid, initgroups, pipe, select, setgid, setsid, setuid, strspn, strtoul};
 use php_zend_helpers::sys::{close, exit, getpid, read, strdup, strlen};
 use crate::fpm_clock::fpm_clock_init;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
@@ -26,13 +26,6 @@ extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     static mut fpm_globals: fpm_globals_s;
     static mut fpm_global_config: fpm_global_config_s;
-    fn select(
-        __nfds: ::core::ffi::c_int,
-        __readfds: *mut fd_set,
-        __writefds: *mut fd_set,
-        __exceptfds: *mut fd_set,
-        __timeout: *mut timeval,
-    ) -> ::core::ffi::c_int;
     fn strtoumax(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -49,7 +42,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn getpagesize() -> ::core::ffi::c_int;
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
-    fn getpwnam(__name: *const ::core::ffi::c_char) -> *mut passwd;
     fn getgrnam(__name: *const ::core::ffi::c_char) -> *mut group;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
 }

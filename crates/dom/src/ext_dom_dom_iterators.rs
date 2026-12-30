@@ -1,5 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::sys::{memset};
+use php_zend_helpers::sys::{memset, xmlStrdup, xmlStrlen};
 use crate::ext_dom_node::dom_node_get_node_name_attribute_or_element;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -48,8 +48,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
-    fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlHashSize(table: xmlHashTablePtr) -> ::core::ffi::c_int;
     fn xmlHashScan(
         table: xmlHashTablePtr,

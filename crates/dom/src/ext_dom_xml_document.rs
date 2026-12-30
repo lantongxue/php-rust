@@ -1,5 +1,5 @@
 use php_c2rust_main::main_streams::_php_stream_tell;
-use php_zend_helpers::sys::{strlen, strncmp, strstr};
+use php_zend_helpers::sys::{strlen, strncmp, strstr, xmlStrdup};
 use crate::ext_dom_document::dom_document_parser;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -42,7 +42,6 @@ extern "C" {
         ...
     );
     static mut executor_globals: zend_executor_globals;
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlOutputBufferCreateFilename(
         URI: *const ::core::ffi::c_char,

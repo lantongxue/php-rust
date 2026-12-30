@@ -1,5 +1,5 @@
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
-use php_zend_helpers::sys::{memset};
+use php_zend_helpers::sys::{memset, xmlStrdup};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
@@ -82,7 +82,6 @@ extern "C" {
     fn zend_hash_del_bucket(ht: *mut HashTable, p: *mut Bucket);
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlNewDocFragment(doc: xmlDocPtr) -> xmlNodePtr;
     fn xmlFreeNode(cur: xmlNodePtr);
 }
