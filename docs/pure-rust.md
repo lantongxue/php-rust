@@ -5712,3 +5712,42 @@ standard offset 2880。php-test
   别名环拆解（dom/mbfl/phpdbg）、sys 声明按库
   续、extern 改 use 后再解包；standard offset
   3520 起。php-test 不刷新。
+- 第 160 轮（2026-12-30，锚点别名环拆解 + sys 声明
+  去重 + extern 改 use 解包）：b1 名义结构体
+  NominalMbflConvertFilter 入 zend-layout 破
+  filter→encoding→vtbl→filter 别名环（只经指针/
+  fn 指针），删 _mbfl_convert_filter 副本 27 份改
+  别名，`83976861` offset3560 双边同 31 过/2 失败/
+  7 跳 Rust 独有失败 0；首验 size 断言 112 写错
+  （实 104）致 layout 被恢复脚本回退、修正重加
+  如实保留。b2 NominalPhpDomObjMapHandler 破
+  handler→dom_nnodemap_object→handler 环，删副本
+  12 份，`788c6bed` offset3600 双边同 38/2。
+  b3 sys 隔离新增 17 个 canonical 声明
+  （__sigsetjmp/siglongjmp/strtoll/strftime/popen/
+  localtime/sigemptyset/select/qsort/chmod/umask/
+  getpwnam/getaddrinfo/freeaddrinfo/xmlStrEqual/
+  xmlStrlen/xmlStrdup，结构体型用 layout 正名），
+  删 TU 副本声明 377 处/174 文件改 use sys
+  （含已有 canonical 的 memset/memcpy/strlen 等
+  src 副本），首验 20 错误恢复 3 文件（opcache
+  jit_ir FILE 型不匹配等），`ff506192` offset3640
+  双边同 39/1。b4 mbstring/dom 同 crate extern
+  声明改 use 20 处 + transmute_const 解包候选
+  202 处，首验 validate 构建失败（root 增量假绿
+  如实保留）逐波恢复 9 文件净保留 25 文件，
+  `6f775086` offset3680 双边 40/40。度量拆分：
+  transmute 3,944→3,789（-155 包装回收）、
+  transmute_const 2,964→2,809、*mut
+  271,013→270,386（声明/副本文本删除）、extern
+  "C" 5,889→5,887，unsafe 本身 27,398、no_mangle
+  3,731、static mut 3,910、export_name 83 持平
+  （不冒充 unsafe 消除），forbid 15+64、crate 96，
+  VPS 剩 11G。尚未真正纯 Rust。登记：phpdbg
+  watch collision 环仅 1 文件未做；剩余锚点型
+  lexbor/redis/intl 等；sys 变参声明
+  （fprintf/snprintf/open/fcntl 等）与 sockaddr
+  union 型声明未隔离。下一轮：锚点型名义化续
+  （lexbor/redis/intl 分片）、sys 变参/sockaddr
+  声明隔离评估、extern 改 use 后再解包；
+  standard offset 3720 起。php-test 不刷新。
