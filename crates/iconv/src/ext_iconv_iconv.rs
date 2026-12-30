@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{iconv, iconv_close, iconv_open};
 use php_zend_helpers::decl4::{sapi_add_header_ex};
 use php_zend_helpers::core_api3::{__zend_realloc, _safe_femalloc, zend_alter_ini_entry, zend_get_constant_str};
 use php_zend_helpers::core_api2::{OnUpdateString, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
@@ -39,18 +40,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
-    fn iconv_close(__cd: iconv_t) -> ::core::ffi::c_int;
-    fn iconv_open(
-        __tocode: *const ::core::ffi::c_char,
-        __fromcode: *const ::core::ffi::c_char,
-    ) -> iconv_t;
-    fn iconv(
-        __cd: iconv_t,
-        __inbuf: *mut *mut ::core::ffi::c_char,
-        __inbytesleft: *mut size_t,
-        __outbuf: *mut *mut ::core::ffi::c_char,
-        __outbytesleft: *mut size_t,
-    ) -> size_t;
     fn gnu_get_libc_version() -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;

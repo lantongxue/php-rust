@@ -10281,3 +10281,103 @@ pub mod decl7 {
         pub fn zend_ssa_find_false_dependencies(op_array: *const zend_op_array, ssa: *mut zend_ssa);
         pub fn zend_stack_apply_with_argument( stack: *mut zend_stack, type_0: zend_stack_apply_direction, apply_function: php_zend_layout::OptRustFn2<*mut c_void, *mut c_void, c_int>, arg: *mut c_void, );}
 }
+
+/// Extension declaration isolation (round 168): canonical
+/// declarations defined once; TU copies replaced by `use`.
+pub mod decl8 {
+    use ::core::ffi::{c_char, c_double, c_float, c_int, c_long, c_uchar, c_uint, c_void};
+    pub type size_t = usize; pub type ssize_t = isize;
+    pub type uint8_t = u8; pub type uint16_t = u16; pub type uint32_t = u32; pub type uint64_t = u64; pub type int64_t = i64; pub type int8_t = i8; pub type uintptr_t = usize;
+    pub type VaList = ::core::ffi::VaList<'static>;
+    pub type BIO = php_zend_layout::BioSt;
+    pub type CMS_ContentInfo = c_void;
+    pub type ISC_LONG = ::core::ffi::c_int;
+    pub type ISC_SCHAR = ::core::ffi::c_char;
+    pub type ISC_STATUS = isize;
+    pub type PKCS7 = pkcs7_st;
+    pub type __pid_t = ::core::ffi::c_int;
+    pub type _mbfl_convert_filter = php_zend_layout::NominalMbflConvertFilter<mbfl_no_encoding, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
+    pub type _scdf_ctx = c_void;
+    pub type buffer = php_zend_layout::Buffer<zend_stat_t, zend_off_t>;
+    pub type c_ulong = u64;
+    pub type cpu_set_t = c_void;
+    pub type epoll_event = c_void;
+    pub type iconv_t = *mut ::core::ffi::c_void;
+    pub type isc_db_handle = ::core::ffi::c_uint;
+    pub type magic_set = c_void;
+    pub type magic_t = *mut magic_set;
+    pub type mb_check_fn = php_zend_layout::MbCheckFn;
+    pub type mb_convert_buf = php_zend_layout::MbConvertBuf<zend_string>;
+    pub type mb_cut_fn = php_zend_layout::MbCutFn<zend_string>;
+    pub type mb_from_wchar_fn = php_zend_layout::MbFromWcharFn<mb_convert_buf>;
+    pub type mb_to_wchar_fn = php_zend_layout::MbToWcharFn;
+    pub type mbfl_convert_vtbl = php_zend_layout::MbflConvertVtbl<mbfl_no_encoding, _mbfl_convert_filter>;
+    pub type mbfl_encoding = php_zend_layout::MbflEncoding<mbfl_no_encoding, mbfl_convert_vtbl, mb_to_wchar_fn, mb_from_wchar_fn, mb_check_fn, mb_cut_fn>;
+    pub type mbfl_no_encoding = ::core::ffi::c_int;
+    pub type netsnmp_pdu = c_void;
+    pub type netsnmp_session = c_void;
+    pub type netsnmp_variable_list = c_void;
+    pub type oid = c_void;
+    pub type php_stream = php_zend_layout::PhpStream<zval, zend_resource, zend_string, ssize_t>;
+    pub type pkcs7_st = c_void;
+    pub type scdf_ctx = _scdf_ctx;
+    pub type u_char = c_void;
+    pub type zend_arena = php_zend_layout::ZendArena;
+    pub type zend_basic_block = php_zend_layout::ZendBasicBlock;
+    pub type zend_cfg = php_zend_layout::ZendCfg<zend_basic_block>;
+    pub type zend_class_entry = php_zend_layout::NominalClassEntry;
+    pub type zend_compile_position = ::core::ffi::c_uint;
+    pub type zend_file_handle = c_void;
+    pub type zend_module_entry = php_zend_layout::NominalModuleEntry;
+    pub type zend_off_t = i64;
+    pub type zend_op_array = php_zend_layout::NominalOpArray;
+    pub type zend_optimizer_ctx = c_void;
+    pub type zend_resource = php_zend_layout::ZendResource;
+    pub type zend_result = ::core::ffi::c_int;
+    pub type zend_script = c_void;
+    pub type zend_ssa = php_zend_layout::ZendSsa<zend_cfg, zend_ssa_block, zend_ssa_op, zend_ssa_var, zend_ssa_var_info>;
+    pub type zend_ssa_block = php_zend_layout::ZendSsaBlock<zend_ssa_phi>;
+    pub type zend_ssa_negative_lat = ::core::ffi::c_uint;
+    pub type zend_ssa_op = php_zend_layout::ZendSsaOp;
+    pub type zend_ssa_phi = php_zend_layout::ZendSsaPhi<zend_ssa_pi_constraint>;
+    pub type zend_ssa_pi_constraint = php_zend_layout::ZendSsaPiConstraint<zend_ssa_range_constraint, zend_ssa_type_constraint>;
+    pub type zend_ssa_range = php_zend_layout::ZendSsaRange;
+    pub type zend_ssa_range_constraint = php_zend_layout::ZendSsaRangeConstraint<zend_ssa_range, zend_ssa_negative_lat>;
+    pub type zend_ssa_type_constraint = php_zend_layout::ZendSsaTypeConstraint<zend_class_entry>;
+    pub type zend_ssa_var = php_zend_layout::ZendSsaVar<zend_ssa_phi>;
+    pub type zend_ssa_var_info = php_zend_layout::ZendSsaVarInfo<zend_ssa_range, zend_class_entry>;
+    pub type zend_stat_t = php_zend_layout::Stat;
+    pub type zend_string = php_zend_layout::ZendString;
+    pub type zval = php_zend_layout::NominalZval;
+    extern "C" {
+        pub fn ERR_error_string( e: c_ulong, buf: *mut c_char, ) -> *mut c_char;
+        pub fn ERR_peek_error() -> c_ulong;
+        pub fn ERR_pop_to_mark() -> c_int;
+        pub fn ERR_set_mark() -> c_int;
+        pub fn LZ4_compressBound(inputSize: c_int) -> c_int;
+        pub fn LZ4_compress_HC( src: *const c_char, dst: *mut c_char, srcSize: c_int, dstCapacity: c_int, compressionLevel: c_int, ) -> c_int;
+        pub fn LZ4_compress_default( src: *const c_char, dst: *mut c_char, srcSize: c_int, dstCapacity: c_int, ) -> c_int;
+        pub fn LZ4_decompress_safe( src: *const c_char, dst: *mut c_char, compressedSize: c_int, dstCapacity: c_int, ) -> c_int;
+        pub fn buffer_fini(_: *mut buffer);
+        pub fn buffer_init( _: *mut buffer, _: c_int, _: *const zend_stat_t, _: *const c_void, _: size_t, );
+        pub fn compile_file( file_handle: *mut zend_file_handle, type_0: c_int, ) -> *mut zend_op_array;
+        pub fn compile_string( source_string: *mut zend_string, filename: *const c_char, position: zend_compile_position, ) -> *mut zend_op_array;
+        pub fn fb_get_master_interface() -> *mut c_void;
+        pub fn fb_interpret( _: *mut ISC_SCHAR, _: c_uint, _: *mut *const ISC_STATUS, ) -> ISC_LONG;
+        pub fn fb_ping(_: *mut ISC_STATUS, _: *mut isc_db_handle) -> ISC_STATUS;
+        pub fn fb_sqlstate(_: *mut c_char, _: *const ISC_STATUS);
+        pub fn iconv( __cd: iconv_t, __inbuf: *mut *mut c_char, __inbytesleft: *mut size_t, __outbuf: *mut *mut c_char, __outbytesleft: *mut size_t, ) -> size_t;
+        pub fn iconv_close(__cd: iconv_t) -> c_int;
+        pub fn iconv_open( __tocode: *const c_char, __fromcode: *const c_char, ) -> iconv_t;
+        pub fn mb_convert_kana_codepoint( c: uint32_t, next: uint32_t, consumed: *mut bool, second: *mut uint32_t, mode: c_int, ) -> uint32_t;
+        pub fn mb_fast_convert( in_0: *mut c_uchar, in_len: size_t, from: *const mbfl_encoding, to: *const mbfl_encoding, replacement_char: uint32_t, error_mode: c_uint, num_errors: *mut c_uint, ) -> *mut zend_string;
+        pub fn mb_guess_encoding_for_strings( strings: *mut *const c_uchar, str_lengths: *mut size_t, n: size_t, elist: *mut *const mbfl_encoding, elist_size: c_uint, strict: bool, order_significant: bool, ) -> *const mbfl_encoding;
+        pub fn sched_yield() -> c_int;
+        pub fn string_case_compare_function(op1: *mut zval, op2: *mut zval) -> c_int;
+        pub fn string_compare_function(op1: *mut zval, op2: *mut zval) -> c_int;
+        pub fn string_locale_compare_function(op1: *mut zval, op2: *mut zval) -> c_int;
+        pub fn zm_activate_mb_regex( type_0: c_int, module_number: c_int, ) -> zend_result;
+        pub fn zm_deactivate_mb_regex( type_0: c_int, module_number: c_int, ) -> zend_result;
+        pub fn zm_info_mb_regex(zend_module: *mut zend_module_entry);
+        pub fn zm_startup_base64_intrin( type_0: c_int, module_number: c_int, ) -> zend_result;}
+}

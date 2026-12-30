@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{mb_fast_convert, mb_guess_encoding_for_strings};
 use php_zend_helpers::decl7::{_fecalloc};
 use php_zend_helpers::decl4::{sapi_handle_post};
 use php_zend_helpers::core_api3::{php_url_decode};
@@ -11,24 +12,6 @@ use php_zend_helpers::sys::{strchr, strlen};
 extern "C" {
     static mut mbstring_globals: zend_mbstring_globals;
     static mbfl_encoding_pass: mbfl_encoding;
-    fn mb_guess_encoding_for_strings(
-        strings: *mut *const ::core::ffi::c_uchar,
-        str_lengths: *mut size_t,
-        n: size_t,
-        elist: *mut *const mbfl_encoding,
-        elist_size: ::core::ffi::c_uint,
-        strict: bool,
-        order_significant: bool,
-    ) -> *const mbfl_encoding;
-    fn mb_fast_convert(
-        in_0: *mut ::core::ffi::c_uchar,
-        in_len: size_t,
-        from: *const mbfl_encoding,
-        to: *const mbfl_encoding,
-        replacement_char: uint32_t,
-        error_mode: ::core::ffi::c_uint,
-        num_errors: *mut ::core::ffi::c_uint,
-    ) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;

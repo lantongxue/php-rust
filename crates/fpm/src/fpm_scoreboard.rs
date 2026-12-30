@@ -2,6 +2,7 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use php_zend_helpers::decl8::{sched_yield};
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_shm::fpm_shm_alloc;
 use php_zend_helpers::sys::{strlcpy, sysconf, time};
@@ -9,7 +10,6 @@ use php_zend_helpers::sys::{free, getpid, malloc, memset};
 use crate::fpm_shm::fpm_shm_free;
 extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    fn sched_yield() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{zm_startup_base64_intrin};
 use php_zend_helpers::decl7::{__msan_unpoison, __msan_unpoison_string, zend_llist_del_element};
 use php_zend_helpers::decl4::{sapi_flush, sapi_getenv};
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, add_index_double, convert_to_array, zend_call_function, zend_get_executed_scope, zend_ini_get_value, zend_ini_parse_quantity, zend_ini_sort_entries, zend_ini_str, zend_ini_string, zend_ini_string_ex, zend_llist_add_element, zend_llist_destroy, zend_llist_init, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_strip, zend_strndup, zend_try_assign_typed_ref_long};
@@ -714,10 +715,6 @@ extern "C" {
         syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
         str_name: *const ::core::ffi::c_char,
     );
-    fn zm_startup_base64_intrin(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn getservbyname(
         __name: *const ::core::ffi::c_char,
         __proto: *const ::core::ffi::c_char,

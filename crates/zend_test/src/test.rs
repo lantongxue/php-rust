@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl8::{compile_string};
 use php_zend_helpers::decl7::{zend_mm_set_custom_handlers};
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use php_zend_helpers::decl4::{sapi_handle_post, sapi_read_post_data};
@@ -60,11 +61,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn compile_string(
-        source_string: *mut zend_string,
-        filename: *const ::core::ffi::c_char,
-        position: zend_compile_position,
-    ) -> *mut zend_op_array;
     fn is_zend_ptr(ptr: *const ::core::ffi::c_void) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;

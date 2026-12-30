@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{string_case_compare_function, string_compare_function, string_locale_compare_function};
 use php_zend_helpers::core_api2::{convert_to_array, get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_binary_strcmp, zend_call_function, zend_compare, zend_is_identical, zend_string_toupper_ex, zend_strtod, zend_try_assign_typed_ref_zval_ex};
 use php_c2rust_main::main_main::php_error_docref_unchecked;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_hash_iterators_update, _zend_new_array, _zend_new_array_0, add_next_index_null, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_array_sort_ex, zend_array_to_list, zend_binary_strcasecmp, zend_error, zend_hash_add, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_bucket_swap, zend_hash_del, zend_hash_del_bucket, zend_hash_destroy, zend_hash_extend, zend_hash_fadd_new, zend_hash_find, zend_hash_find_known_hash, zend_hash_get_current_data_ex, zend_hash_get_current_key_zval_ex, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_end_ex, zend_hash_internal_pointer_reset_ex, zend_hash_iterator_add, zend_hash_iterator_del, zend_hash_iterator_pos, zend_hash_iterator_pos_ex, zend_hash_iterators_advance, zend_hash_iterators_lower_pos, zend_hash_merge, zend_hash_minmax, zend_hash_move_backwards_ex, zend_hash_move_forward_ex, zend_hash_next_index_finsert_new, zend_hash_next_index_insert, zend_hash_next_index_insert_new, zend_hash_packed_del_val, zend_hash_real_finit_packed, zend_hash_real_init_mixed, zend_hash_real_init_packed, zend_hash_rehash, zend_hash_to_packed, zend_hash_update, zend_is_true, zend_long_to_str, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_zval_type_name, zend_zval_value_name, zval_add_ref, zval_get_long_func, zval_ptr_dtor, zval_ptr_safe_dtor};
@@ -70,9 +71,6 @@ extern "C" {
         dval: *mut ::core::ffi::c_double,
     ) -> uint8_t;
     fn numeric_compare_function(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
-    fn string_compare_function(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
-    fn string_case_compare_function(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
-    fn string_locale_compare_function(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
     fn zendi_smart_streq(s1: *mut zend_string, s2: *mut zend_string) -> bool;
     fn zendi_smart_strcmp(s1: *mut zend_string, s2: *mut zend_string) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;

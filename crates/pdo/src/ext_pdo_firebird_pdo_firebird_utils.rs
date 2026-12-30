@@ -28,14 +28,13 @@
 // encodeDate (index 2 + 7 = 9), encodeTime (10), formatStatus,
 // getClientVersion (12), ...
 
+use php_zend_helpers::decl8::{fb_get_master_interface};
 use ::core::ffi::{c_uint, c_void};
 
 pub type ISC_TIME = c_uint;
 pub type ISC_DATE = c_uint;
 
-extern "C" {
-    fn fb_get_master_interface() -> *mut c_void;
-}
+
 
 /// `master->getUtilInterface()` from the C++ TU.
 unsafe fn fb_util_interface() -> *mut c_void {

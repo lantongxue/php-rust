@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{ERR_error_string};
 use php_zend_helpers::core_api3::{zend_fcall_info_init};
 use php_zend_helpers::core_api2::{zend_is_callable};
 use crate::ext_event_php_event::php_event_base_ce;
@@ -125,10 +126,6 @@ extern "C" {
     fn bufferevent_openssl_get_ssl(bufev: *mut bufferevent) -> *mut ssl_st;
     fn bufferevent_ssl_renegotiate(bev: *mut bufferevent) -> ::core::ffi::c_int;
     fn bufferevent_get_openssl_error(bev: *mut bufferevent) -> ::core::ffi::c_ulong;
-    fn ERR_error_string(
-        e: ::core::ffi::c_ulong,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn SSL_get_current_cipher(s: *const SSL) -> *const SSL_CIPHER;
     fn SSL_CIPHER_get_version(c: *const SSL_CIPHER) -> *const ::core::ffi::c_char;
     fn SSL_CIPHER_get_name(c: *const SSL_CIPHER) -> *const ::core::ffi::c_char;

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{mb_convert_kana_codepoint, mb_fast_convert, zm_activate_mb_regex, zm_deactivate_mb_regex, zm_info_mb_regex};
 use php_zend_helpers::decl4::{mbfl_encoding_preferred_mime_name, mbfl_get_supported_encodings, mbfl_name2encoding, mbfl_name2encoding_ex, mbfl_no2encoding, mbfl_no2language, mbfl_strcut, sapi_add_header_ex, sapi_read_standard_form_data, sapi_register_post_entries, sapi_register_treat_data, sapi_unregister_post_entry};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, zend_ini_boolean_displayer_cb, zend_ini_str, zend_ini_str_ex, zend_register_ini_entries_ex, zend_str_tolower, zend_string_concat2, zend_unregister_ini_entries_ex};
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search;
@@ -81,15 +82,6 @@ extern "C" {
     fn php_pcre_free_match_data(_: *mut pcre2_match_data_8);
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
-    fn zm_info_mb_regex(zend_module: *mut zend_module_entry);
-    fn zm_deactivate_mb_regex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zm_activate_mb_regex(
-        type_0: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> zend_result;
     fn php_unicode_convert_case(
         case_mode: php_case_mode,
         srcstr: *const ::core::ffi::c_char,
@@ -113,22 +105,6 @@ extern "C" {
     static mbfl_encoding_base64: mbfl_encoding;
     static mbfl_encoding_ascii: mbfl_encoding;
     static mbfl_encoding_8bit: mbfl_encoding;
-    fn mb_fast_convert(
-        in_0: *mut ::core::ffi::c_uchar,
-        in_len: size_t,
-        from: *const mbfl_encoding,
-        to: *const mbfl_encoding,
-        replacement_char: uint32_t,
-        error_mode: ::core::ffi::c_uint,
-        num_errors: *mut ::core::ffi::c_uint,
-    ) -> *mut zend_string;
-    fn mb_convert_kana_codepoint(
-        c: uint32_t,
-        next: uint32_t,
-        consumed: *mut bool,
-        second: *mut uint32_t,
-        mode: ::core::ffi::c_int,
-    ) -> uint32_t;
     fn _php_mb_encoding_handler_ex(
         info: *const php_mb_encoding_handler_info_t,
         arg: *mut zval,

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{compile_file, compile_string};
 use php_zend_helpers::decl7::{zend_destroy_rsrc_list};
 use php_zend_helpers::core_api2::{OnUpdateBool, _call_user_function_impl, zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_register_ini_entries_ex, zend_string_init, zend_unmangle_property_name_ex};
 use crate::zend_constants::free_zend_constant;
@@ -98,10 +99,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     fn zend_init_rsrc_list_dtors();
     static mut ini_scanner_globals: zend_ini_scanner_globals;
-    fn compile_file(
-        file_handle: *mut zend_file_handle,
-        type_0: ::core::ffi::c_int,
-    ) -> *mut zend_op_array;
     fn strncat(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
@@ -119,11 +116,6 @@ extern "C" {
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn compile_string(
-        source_string: *mut zend_string,
-        filename: *const ::core::ffi::c_char,
-        position: zend_compile_position,
-    ) -> *mut zend_op_array;
     fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_destroy_static_vars(op_array: *mut zend_op_array);
     fn zend_function_dtor(zv: *mut zval);

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl8::{fb_interpret, fb_ping, fb_sqlstate};
 use php_zend_helpers::decl7::{pdo_get_bool_param, pdo_get_long_param};
 use php_zend_helpers::core_api3::{__zend_strdup, php_pdo_get_exception};
 use php_zend_helpers::core_api2::{zend_strndup};
@@ -78,11 +79,6 @@ extern "C" {
         _: ::core::ffi::c_short,
         _: *mut ISC_SCHAR,
     ) -> ISC_STATUS;
-    fn fb_interpret(
-        _: *mut ISC_SCHAR,
-        _: ::core::ffi::c_uint,
-        _: *mut *const ISC_STATUS,
-    ) -> ISC_LONG;
     fn isc_rollback_transaction(_: *mut ISC_STATUS, _: *mut isc_tr_handle) -> ISC_STATUS;
     fn isc_start_transaction(
         _: *mut ISC_STATUS,
@@ -91,14 +87,12 @@ extern "C" {
         ...
     ) -> ISC_STATUS;
     fn isc_sqlcode(_: *const ISC_STATUS) -> ISC_LONG;
-    fn fb_sqlstate(_: *mut ::core::ffi::c_char, _: *const ISC_STATUS);
     fn isc_vax_integer(_: *const ISC_SCHAR, _: ::core::ffi::c_short) -> ISC_LONG;
     fn isc_version(
         _: *mut isc_db_handle,
         _: ISC_VERSION_CALLBACK,
         _: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn fb_ping(_: *mut ISC_STATUS, _: *mut isc_db_handle) -> ISC_STATUS;
     fn isc_get_client_version(_: *mut ISC_SCHAR);
 }
 pub type size_t = usize;

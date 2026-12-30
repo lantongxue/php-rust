@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::decl8::{LZ4_compressBound, LZ4_compress_HC, LZ4_compress_default, LZ4_decompress_safe};
 use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_seek, _php_stream_write, convert_to_double, convert_to_long, zend_call_function, zend_ini_long, zend_ini_string, zend_llist_count, zend_llist_init, zend_llist_prepend_element, zend_llist_remove_tail, zend_register_persistent_resource, zend_string_concat2};
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
 use php_zend_helpers::core_api::{__zend_calloc, _safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, add_next_index_bool, add_next_index_double, add_next_index_long, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_array_to_list, zend_binary_strcasecmp, zend_error_noreturn, zend_hash_destroy, zend_hash_index_del, zend_hash_index_find, zend_hash_next_index_insert_new, zend_hash_str_del, zend_hash_str_find, zend_is_true, zend_spprintf, zend_strpprintf, zend_throw_exception, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
@@ -78,19 +79,6 @@ extern "C" {
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
     fn zend_list_delete(res: *mut zend_resource) -> zend_result;
-    fn LZ4_compress_default(
-        src: *const ::core::ffi::c_char,
-        dst: *mut ::core::ffi::c_char,
-        srcSize: ::core::ffi::c_int,
-        dstCapacity: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn LZ4_decompress_safe(
-        src: *const ::core::ffi::c_char,
-        dst: *mut ::core::ffi::c_char,
-        compressedSize: ::core::ffi::c_int,
-        dstCapacity: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn LZ4_compressBound(inputSize: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn ZSTD_compress(
         dst: *mut ::core::ffi::c_void,
         dstCapacity: size_t,
@@ -110,13 +98,6 @@ extern "C" {
     ) -> ::core::ffi::c_ulonglong;
     fn ZSTD_compressBound(srcSize: size_t) -> size_t;
     fn ZSTD_isError(code: size_t) -> ::core::ffi::c_uint;
-    fn LZ4_compress_HC(
-        src: *const ::core::ffi::c_char,
-        dst: *mut ::core::ffi::c_char,
-        srcSize: ::core::ffi::c_int,
-        dstCapacity: ::core::ffi::c_int,
-        compressionLevel: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     // Round 623: HAVE_REDIS_IGBINARY / HAVE_REDIS_MSGPACK (library.c
     // includes igbinary/igbinary.h and msgpack/php_msgpack.h);

@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{ERR_peek_error};
 use php_zend_helpers::decl5::{BIO_free, BIO_new, BIO_new_file, BIO_puts, BIO_s_mem, OPENSSL_sk_num, OPENSSL_sk_pop_free, OPENSSL_sk_value, PEM_read_bio_Parameters};
 use php_zend_helpers::core_api3::{__zend_strdup, _safe_malloc};
 use php_zend_helpers::core_api2::{_call_user_function_impl, _php_stream_alloc, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, get_active_function_name, zend_ini_string, zend_strndup};
@@ -64,7 +65,6 @@ pub struct ssl_cipher_st {
 extern "C" {
     static php_stream_socket_ops: php_stream_ops;
     static mut file_globals: php_file_globals;
-    fn ERR_peek_error() -> ::core::ffi::c_ulong;
     fn X509_verify_cert_error_string(
         n: ::core::ffi::c_long,
     ) -> *const ::core::ffi::c_char;

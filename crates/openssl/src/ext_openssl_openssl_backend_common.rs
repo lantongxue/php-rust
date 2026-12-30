@@ -1,3 +1,4 @@
+use php_zend_helpers::decl8::{ERR_pop_to_mark, ERR_set_mark};
 use php_zend_helpers::decl5::{BIO_free, BIO_new, BIO_new_file, BIO_new_mem_buf, BIO_puts, BIO_s_mem, BIO_write, OPENSSL_sk_free, OPENSSL_sk_new_null, OPENSSL_sk_num, OPENSSL_sk_pop, OPENSSL_sk_pop_free, OPENSSL_sk_push, OPENSSL_sk_value, PEM_write_bio_PUBKEY};
 use php_zend_helpers::core_api2::{zend_ini_string, zend_try_assign_typed_ref_null, zend_try_assign_typed_ref_str};
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
@@ -111,8 +112,6 @@ extern "C" {
         len: ::core::ffi::c_long,
         it: *const ASN1_ITEM,
     ) -> *mut ASN1_VALUE;
-    fn ERR_set_mark() -> ::core::ffi::c_int;
-    fn ERR_pop_to_mark() -> ::core::ffi::c_int;
     fn EVP_PKEY_CTX_set_rsa_keygen_bits(
         ctx: *mut EVP_PKEY_CTX,
         bits: ::core::ffi::c_int,
