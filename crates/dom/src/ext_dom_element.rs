@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{strlen, strncmp, xmlStrEqual, xmlStrdup, xmlStrlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_set_old_ns;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
@@ -69,14 +70,6 @@ extern "C" {
     static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler;
     static php_dom_obj_map_by_class_name: php_dom_obj_map_handler;
     static mut dom_html_collection_class_entry: *mut zend_class_entry;
-    fn php_dom_create_obj_map(
-        basenode: *mut dom_object,
-        intern: *mut dom_object,
-        ht: xmlHashTablePtr,
-        local: *mut zend_string,
-        ns: *mut zend_string,
-        handler: *const php_dom_obj_map_handler,
-    );
     fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
         mapper: *mut php_dom_libxml_ns_mapper,
         prefix: *const ::core::ffi::c_char,

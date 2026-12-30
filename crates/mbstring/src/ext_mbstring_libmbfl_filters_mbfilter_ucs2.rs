@@ -211,7 +211,7 @@ pub static vtbl_ucs2_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_ucs2,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -230,7 +230,7 @@ pub static vtbl_wchar_ucs2: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs2,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -249,7 +249,7 @@ pub static vtbl_ucs2be_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_ucs2be,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -268,7 +268,7 @@ pub static vtbl_wchar_ucs2be: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs2be,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -287,7 +287,7 @@ pub static vtbl_ucs2le_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_ucs2le,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -306,7 +306,7 @@ pub static vtbl_wchar_ucs2le: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_ucs2le,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(

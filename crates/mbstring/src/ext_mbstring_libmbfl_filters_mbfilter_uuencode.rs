@@ -165,7 +165,7 @@ pub static vtbl_uuencode_8bit: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_uuencode,
         to: mbfl_no_encoding_8bit,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(

@@ -9605,7 +9605,7 @@ static vtbl_jis_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_jis,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9624,7 +9624,7 @@ static vtbl_wchar_jis: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_jis,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9669,7 +9669,7 @@ static vtbl_2022jp_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_2022jp,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9688,7 +9688,7 @@ static vtbl_wchar_2022jp: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9737,7 +9737,7 @@ static vtbl_2022jp_kddi_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_2022jp_kddi,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9756,7 +9756,7 @@ static vtbl_wchar_2022jp_kddi: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp_kddi,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9798,7 +9798,7 @@ static vtbl_2022jp_2004_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_2022jp_2004,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9817,7 +9817,7 @@ static vtbl_wchar_2022jp_2004: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jp_2004,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9866,7 +9866,7 @@ static vtbl_cp50220_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_cp50220,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9885,7 +9885,7 @@ static vtbl_wchar_cp50220: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50220,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9904,7 +9904,7 @@ static vtbl_cp50221_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_cp50221,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9923,7 +9923,7 @@ static vtbl_wchar_cp50221: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50221,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9942,7 +9942,7 @@ static vtbl_cp50222_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_cp50222,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -9961,7 +9961,7 @@ static vtbl_wchar_cp50222: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp50222,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -10055,7 +10055,7 @@ static vtbl_2022jpms_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_2022jpms,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -10074,7 +10074,7 @@ static vtbl_wchar_2022jpms: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022jpms,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -10116,7 +10116,7 @@ static vtbl_wchar_2022kr: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_2022kr,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -10135,7 +10135,7 @@ static vtbl_2022kr_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_2022kr,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18011,7 +18011,7 @@ static vtbl_sjis_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_sjis,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18030,7 +18030,7 @@ static vtbl_wchar_sjis: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18077,7 +18077,7 @@ static vtbl_sjis_mac_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_sjis_mac,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18096,7 +18096,7 @@ static vtbl_wchar_sjis_mac: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_mac,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18156,7 +18156,7 @@ static vtbl_sjis_docomo_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_sjis_docomo,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18175,7 +18175,7 @@ static vtbl_wchar_sjis_docomo: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_docomo,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18217,7 +18217,7 @@ static vtbl_sjis_kddi_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_sjis_kddi,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18236,7 +18236,7 @@ static vtbl_wchar_sjis_kddi: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_kddi,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18278,7 +18278,7 @@ static vtbl_sjis_sb_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_sjis_sb,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18297,7 +18297,7 @@ static vtbl_wchar_sjis_sb: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis_sb,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18344,7 +18344,7 @@ static vtbl_sjis2004_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_sjis2004,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18363,7 +18363,7 @@ static vtbl_wchar_sjis2004: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjis2004,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18674,7 +18674,7 @@ static vtbl_cp932_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_cp932,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18693,7 +18693,7 @@ static vtbl_wchar_cp932: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp932,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18735,7 +18735,7 @@ static vtbl_sjiswin_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_sjiswin,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -18754,7 +18754,7 @@ static vtbl_wchar_sjiswin: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_sjiswin,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23023,7 +23023,7 @@ static vtbl_eucjp_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_euc_jp,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23042,7 +23042,7 @@ static vtbl_wchar_eucjp: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_jp,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23088,7 +23088,7 @@ static vtbl_eucjp2004_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_eucjp2004,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23107,7 +23107,7 @@ static vtbl_wchar_eucjp2004: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_eucjp2004,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23154,7 +23154,7 @@ static vtbl_eucjpwin_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_eucjp_win,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23173,7 +23173,7 @@ static vtbl_wchar_eucjpwin: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_eucjp_win,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23219,7 +23219,7 @@ static vtbl_cp51932_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_cp51932,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23238,7 +23238,7 @@ static vtbl_wchar_cp51932: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp51932,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23546,7 +23546,7 @@ static vtbl_euccn_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_euc_cn,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23565,7 +23565,7 @@ static vtbl_wchar_euccn: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_cn,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23613,7 +23613,7 @@ static vtbl_euctw_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_euc_tw,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23632,7 +23632,7 @@ static vtbl_wchar_euctw: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_tw,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23680,7 +23680,7 @@ static vtbl_euckr_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_euc_kr,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -23699,7 +23699,7 @@ static vtbl_wchar_euckr: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_euc_kr,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -24003,7 +24003,7 @@ static vtbl_uhc_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_uhc,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -24022,7 +24022,7 @@ static vtbl_wchar_uhc: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_uhc,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -26621,7 +26621,7 @@ static vtbl_gb18030_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_gb18030,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -26640,7 +26640,7 @@ static vtbl_wchar_gb18030: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_gb18030,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -26690,7 +26690,7 @@ static vtbl_cp936_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_cp936,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -26709,7 +26709,7 @@ static vtbl_wchar_cp936: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp936,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -27704,7 +27704,7 @@ static vtbl_big5_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_big5,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -27723,7 +27723,7 @@ static vtbl_wchar_big5: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_big5,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -27765,7 +27765,7 @@ static vtbl_cp950_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_cp950,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -27784,7 +27784,7 @@ static vtbl_wchar_cp950: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_cp950,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -28556,7 +28556,7 @@ static vtbl_hz_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_hz,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -28575,7 +28575,7 @@ static vtbl_wchar_hz: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_hz,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(

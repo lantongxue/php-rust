@@ -1,4 +1,5 @@
 use crate::ext_dom_domexception::php_dom_throw_error;
+use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_namednodemap_class_entry;
 use crate::ext_dom_php_dom::dom_modern_dtd_namednodemap_class_entry;
@@ -13,14 +14,6 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static php_dom_obj_map_notations: php_dom_obj_map_handler;
     static php_dom_obj_map_entities: php_dom_obj_map_handler;
-    fn php_dom_create_obj_map(
-        basenode: *mut dom_object,
-        intern: *mut dom_object,
-        ht: xmlHashTablePtr,
-        local: *mut zend_string,
-        ns: *mut zend_string,
-        handler: *const php_dom_obj_map_handler,
-    );
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;

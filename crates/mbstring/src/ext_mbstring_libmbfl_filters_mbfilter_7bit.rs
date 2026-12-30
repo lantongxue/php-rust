@@ -128,7 +128,7 @@ pub static vtbl_7bit_wchar: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_7bit,
         to: mbfl_no_encoding_wchar,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -147,7 +147,7 @@ pub static vtbl_wchar_7bit: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_wchar,
         to: mbfl_no_encoding_7bit,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(

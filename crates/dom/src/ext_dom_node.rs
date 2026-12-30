@@ -2,6 +2,7 @@
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
 use crate::ext_dom_php_dom::php_dom_create_object;
+use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{memcpy, strcmp, strlen, xmlStrEqual};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_free_resource;
 use crate::ext_dom_attr::dom_attr_value_will_change;
@@ -60,14 +61,6 @@ pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
     static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_create_obj_map(
-        basenode: *mut dom_object,
-        intern: *mut dom_object,
-        ht: xmlHashTablePtr,
-        local: *mut zend_string,
-        ns: *mut zend_string,
-        handler: *const php_dom_obj_map_handler,
-    );
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
     static php_dom_obj_map_attributes: php_dom_obj_map_handler;

@@ -1,4 +1,6 @@
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagName;
+use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
+use crate::ext_dom_obj_map::php_dom_obj_map_get_ns_named_item_into_zval;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen, strncmp, xmlStrEqual, xmlStrdup};
@@ -355,17 +357,6 @@ extern "C" {
     fn php_dom_private_data_create() -> *mut php_dom_private_data;
     static php_dom_obj_map_noop: php_dom_obj_map_handler;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_obj_map_get_ns_named_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        named: *const zend_string,
-        ns: *const ::core::ffi::c_char,
-        return_value: *mut zval,
-    );
-    fn php_dom_obj_map_get_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        index: zend_long,
-        return_value: *mut zval,
-    );
     static std_object_handlers: zend_object_handlers;
     fn zend_get_property_info(
         ce: *const zend_class_entry,

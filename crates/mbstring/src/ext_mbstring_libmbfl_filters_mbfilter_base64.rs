@@ -172,7 +172,7 @@ pub static vtbl_8bit_b64: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_8bit,
         to: mbfl_no_encoding_base64,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(
@@ -192,7 +192,7 @@ pub static vtbl_b64_8bit: mbfl_convert_vtbl = {
         from: mbfl_no_encoding_base64,
         to: mbfl_no_encoding_8bit,
         filter_ctor: Some(
-            php_zend_helpers::transmute_const(mbfl_filt_conv_common_ctor as *const ()),
+            mbfl_filt_conv_common_ctor,
         ),
         filter_dtor: None,
         filter_function: Some(

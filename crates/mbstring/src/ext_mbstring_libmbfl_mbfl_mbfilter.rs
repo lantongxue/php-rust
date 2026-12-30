@@ -1,7 +1,9 @@
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_init;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_convert_filter_delete;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_clear;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_string::mbfl_string_init;
 use php_zend_helpers::sys::{memcpy};
 extern "C" {
-    fn mbfl_string_init(string: *mut mbfl_string);
     fn mbfl_memory_device_result(
         device: *mut mbfl_memory_device,
         result: *mut mbfl_string,
@@ -10,7 +12,6 @@ extern "C" {
         c: ::core::ffi::c_int,
         data: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn mbfl_memory_device_clear(device: *mut mbfl_memory_device);
     fn mbfl_filter_output_null(
         c: ::core::ffi::c_int,
         data: *mut ::core::ffi::c_void,
@@ -23,7 +24,6 @@ extern "C" {
         flush_function: flush_function_t,
         data: *mut ::core::ffi::c_void,
     ) -> *mut mbfl_convert_filter;
-    fn mbfl_convert_filter_delete(filter: *mut mbfl_convert_filter);
     fn mbfl_convert_filter_copy(src: *mut mbfl_convert_filter, dist: *mut mbfl_convert_filter);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
 }

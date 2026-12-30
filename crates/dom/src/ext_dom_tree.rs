@@ -1,4 +1,5 @@
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
+use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_element::dom_get_prop_checked_offset;
 use crate::ext_dom_php_dom::dom_node_is_read_only;
@@ -19,14 +20,6 @@ pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
     static php_dom_obj_map_child_elements: php_dom_obj_map_handler;
     static mut dom_html_collection_class_entry: *mut zend_class_entry;
-    fn php_dom_create_obj_map(
-        basenode: *mut dom_object,
-        intern: *mut dom_object,
-        ht: xmlHashTablePtr,
-        local: *mut zend_string,
-        ns: *mut zend_string,
-        handler: *const php_dom_obj_map_handler,
-    );
     fn zend_zval_type_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_argument_type_error(

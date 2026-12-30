@@ -1,15 +1,11 @@
 use crate::ext_dom_entityreference::dom_entity_reference_fetch_and_sync_declaration;
+use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
 use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    fn php_dom_obj_map_get_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        index: zend_long,
-        return_value: *mut zval,
-    );
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

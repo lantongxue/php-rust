@@ -1,4 +1,5 @@
 use crate::ext_dom_php_dom::php_dom_create_object;
+use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
 use crate::ext_dom_attr::dom_compare_value;
 use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
 use crate::ext_dom_php_dom::dom_object_get_node;
@@ -13,11 +14,6 @@ extern "C" {
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_obj_map_get_item_into_zval(
-        objmap: *mut dom_nnodemap_object,
-        index: zend_long,
-        return_value: *mut zval,
-    );
     fn dom_modern_nodelist_get_index(
         offset: *const zval,
     ) -> dom_nodelist_dimension_index;
