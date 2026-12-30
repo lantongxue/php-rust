@@ -5616,3 +5616,29 @@ standard offset 2880。php-test
   transmute_const 包装、sys 结构体型声明（FILE/
   stat/tm 等）隔离评估；standard offset 2960 起。
   php-test 不刷新。
+- 第 157 轮（2026-12-30，INIT_ARRAY Rust fn +
+  transmute_const 解包回收）：b1 ExternFn0 改
+  unsafe fn、run_static_initializers 188 定义剥
+  extern（dom 一处 safe extern 漏剥首验修复），
+  `c39c048d` offset3000 双边同 37 过/2 失败/1 跳
+  Rust 独有失败 0。b2 crates a-l transmute_const
+  解包 1,403 候选、编译器引导剥定义 extern/恢复
+  文件，保留 34 文件，`1f7ccd1c` offset3040 双边
+  同 37/1/2。b3 crates m-z+src 解包 2,013 候选
+  保留 87 文件（含 harness 8 处 fn 型标注改 Rust
+  fn），`bb98b8f2` offset3080 双边同 39/1。
+  b4 全树再解包 2,863 候选逐波恢复、净 diff 0
+  登记（剩余包装多为 extern 声明/锚点型/sys 回调，
+  须先声明改 use 或锚点名义化）。度量拆分：
+  extern "C" 6,481→5,915（-566 ABI 内化）、
+  transmute 4,621→4,068（-553 包装回收），unsafe
+  本身 27,398 持平（不冒充消除），no_mangle
+  3,832、static mut 3,910、export_name 83 持平，
+  forbid 15+64、crate 96，VPS 剩 11G。尚未真正
+  纯 Rust。教训：ssh 断连使构建错误文件为空假绿，
+  改 VPS 后台构建+BUILD_DONE 标记轮询；sync 保
+  mtime 增量假绿，loop 同步后 touch 改动文件；
+  stripwave 须总是恢复错误文件、变参定义不剥
+  extern。下一轮：锚点型名义化分片、extern 声明
+  改 use 后再解包、sys 结构体型声明隔离评估；
+  standard offset 3120 起。php-test 不刷新。
