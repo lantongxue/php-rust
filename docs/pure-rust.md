@@ -5534,3 +5534,32 @@ standard offset 2880。php-test
   声明去重隔离（按库分片）、剩余锚点型、src
   依赖环拆解回收包装、dl 217 登记集成；
   standard offset 2640 起。php-test 不刷新。
+- 第 155 轮（2026-12-30，sys 声明去重隔离）：
+  普查 extern 块声明 41,005 处（内部定义
+  31,609/外部 9,396），未用 fn 声明 9,452 处。
+  b1 standard+src 删未用声明 2,403 处，
+  `0b031356` offset2680 双边同 37 过/1 失败/
+  2 跳 Rust 独有失败 0。b2 其余 crate 删
+  7,045 处（首验失败如实保留：opcache
+  zend_alloc pub 声明跨文件限定路径使用、
+  intl common pub 声明 glob 再导出，普查须
+  排除 pub 声明，恢复后过），`493272c5`
+  offset2720 双边同 37/1/2。b3 libc 声明
+  去重：zend-helpers 新增 sys 隔离模块
+  （36 个 libc 函数 canonical 声明），526 文件
+  删 TU 副本声明 1,937 处改 use sys（首验
+  inner attribute 位置 6 文件修复），
+  `f5eca04f` offset2760 双边同 35 过/4 失败/
+  1 跳 Rust 独有失败 0，php -m 79 行差仅
+  PECL。度量拆分（git grep 同口径复测）：
+  *mut 285,255→272,527（声明签名文本删除，
+  非 unsafe 消除不冒充），extern "C"
+  6,549→6,492，unsafe 27,397→27,398（+1
+  sys 模块字面量），transmute 4,618→4,621，
+  static mut 3,967、no_mangle 3,832、
+  export_name 83 持平，forbid 15+64、crate 96，
+  VPS 剩 12G。尚未真正纯 Rust。下一轮：
+  sys 声明按库续（libxml/openssl/lexbor 等）、
+  剩余锚点型、src 依赖环拆解回收
+  transmute_const 包装、dl 217 登记集成；
+  standard offset 2800 起。php-test 不刷新。
