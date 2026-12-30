@@ -5587,3 +5587,32 @@ standard offset 2880。php-test
   剩余锚点型、src 依赖环拆解回收
   transmute_const 包装、dl 217 登记集成；
   standard offset 2800 起。php-test 不刷新。
+- 第 156 轮（2026-12-30，sys 声明按库续 + dl 登记）：
+  b1 libc/系统库原始型签名声明去重：zend-helpers sys
+  隔离模块新增 139 个 canonical 声明（errno/ctype/time/
+  socket/mmap/dl/math 与 xml/openssl/magick/pq/sqlite 等
+  库的原始型签名），268 文件删 TU 副本声明 761 处改
+  use sys（首验 c_ulonglong 未导入修复如实保留），
+  `8f684b3a` offset2840 双边同 37 过/3 失败 Rust
+  独有失败 0。b2 跨 crate 内部定义声明改 Rust use：
+  签名归一化一致候选 234 处，锚点型同名异模块逐波
+  编译器引导恢复 31 文件（增量假绿、workspace 构建
+  才暴露，如实保留），保留 65 文件约 119 处，
+  `1faa4600` offset2880 双边同 39 过/1 跳。b3 删
+  未用 extern static 声明 65 处 + dl 217 口径登记
+  入台账（静态 199/不做 6/需评估 12，见上节），
+  `f9b8d5a0` offset2920 双边 40/40。度量拆分：
+  *mut 272,527→271,892、static mut 3,967→3,910
+  （声明文本删除，非 unsafe 消除不冒充），extern
+  "C" 6,492→6,481，unsafe 本身 27,398 持平，
+  transmute 4,621、no_mangle 3,832、export_name 83
+  持平，forbid 15+64、crate 96，VPS 剩 11G。
+  尚未真正纯 Rust。登记：剩余内部声明大头为 src
+  定义与锚点型（lexbor 519/redis 353/lexbor-html
+  277/intl 209 no_mangle），须锚点名义化或
+  zend-core 抽取；extern static 声明 2,137 处
+  （executor_globals 215 等 src 全局）同理。下一轮：
+  锚点型名义化分片、src 依赖环拆解回收
+  transmute_const 包装、sys 结构体型声明（FILE/
+  stat/tm 等）隔离评估；standard offset 2960 起。
+  php-test 不刷新。
