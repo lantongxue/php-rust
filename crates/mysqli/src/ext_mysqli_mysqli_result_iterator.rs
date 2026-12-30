@@ -4,35 +4,7 @@ extern "C" {
         result: *mut MYSQLND_RES,
         fetchtype: zend_long,
     );
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_iterator_init(iter: *mut zend_object_iterator);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -929,6 +901,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::core_api::{zend_error, zend_throw_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;

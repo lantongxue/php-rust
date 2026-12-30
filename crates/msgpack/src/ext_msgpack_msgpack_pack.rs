@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_array_count, zend_array_destroy, zend_error, zend_hash_destroy, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_find, zend_throw_exception_ex, zend_type_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, memcpy, strcmp};
 use php_c2rust_standard::ext_standard_incomplete_class::php_lookup_class_name;
@@ -9,8 +10,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     fn zend_mangle_property_name(
         src1: *const ::core::ffi::c_char,
         src1_length: size_t,
@@ -26,37 +25,7 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_str_add(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_array_count(ht: *mut HashTable) -> uint32_t;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use crate::main_streams::_php_stream_read;
+use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_error_zstr, zend_hash_add_empty_element, zend_long_to_str, zend_parse_parameters, zend_register_bool_constant, zend_register_double_constant, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{fprintf, open};
 use php_zend_helpers::sys::{__sigsetjmp, fwrite, localtime_r, stat};
@@ -107,28 +108,16 @@ extern "C" {
     fn zend_register_standard_ini_entries();
     fn zend_post_startup() -> zend_result;
     fn zend_set_utility_values(utility_values: *mut zend_utility_values);
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
     fn zend_vstrpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
-    ) -> *mut zend_string;
-    fn zend_strpprintf_unchecked(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
     ) -> *mut zend_string;
     fn get_zend_version() -> *const ::core::ffi::c_char;
     fn zend_activate();
@@ -138,13 +127,6 @@ extern "C" {
     fn zend_deactivate_modules();
     fn zend_post_deactivate_modules();
     static mut zend_post_shutdown_cb: php_zend_layout::OptRustFn0<()>;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_error_zstr(type_0: ::core::ffi::c_int, message: *mut zend_string);
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn shutdown_compiler();
     fn zend_init_compiler_data_structures();
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
@@ -256,11 +238,6 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_functions(
         scope: *mut zend_class_entry,
         functions: *const zend_function_entry,
@@ -287,8 +264,6 @@ extern "C" {
     fn zend_interned_strings_switch_storage(request: bool);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_add_empty_element(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn gc_globals_ctor();
     fn gc_globals_dtor();
     fn zend_signal_activate();
@@ -301,12 +276,6 @@ extern "C" {
     fn zend_stream_init();
     fn zend_stream_shutdown();
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_binary_strncasecmp(
         s1: *const ::core::ffi::c_char,
         len1: size_t,
@@ -316,7 +285,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zend_update_current_locale();
     fn zend_reset_lc_ctype_locale();
-    fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
@@ -331,41 +299,7 @@ extern "C" {
         module_number: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut le_index_ptr: ::core::ffi::c_int;
-    fn zend_register_bool_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        bval: bool,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_double_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        dval: ::core::ffi::c_double,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn OnChangeBrowscap(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,
@@ -434,9 +368,6 @@ extern "C" {
         double_encode: bool,
         quiet: bool,
     ) -> *mut zend_string;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn php_format_date(
         format: *const ::core::ffi::c_char,
         format_len: size_t,
@@ -448,12 +379,6 @@ extern "C" {
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
     );
-    fn zend_throw_error_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *mut zend_string,
-        code: zend_long,
-        severity: ::core::ffi::c_int,
-    ) -> *mut zend_object;
     fn zend_exception_error(
         exception: *mut zend_object,
         severity: ::core::ffi::c_int,

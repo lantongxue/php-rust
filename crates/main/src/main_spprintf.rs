@@ -2,6 +2,7 @@
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
 use crate::main_snprintf::ap_php_conv_10;
+use php_zend_helpers::core_api::{zend_error, zend_error_noreturn};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memset, strchr, strlen};
 use crate::main_snprintf::php_conv_fp;
@@ -18,12 +19,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,

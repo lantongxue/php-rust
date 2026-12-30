@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_double, object_init_ex, zend_error, zend_hash_str_find, zend_parse_parameters, zend_spprintf, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
 use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_helpers::sys::{MagickRelinquishMemory};
@@ -44,28 +45,6 @@ extern "C" {
         coordinate_array: *mut zval,
         num_elements: *mut ::core::ffi::c_int,
     ) -> *mut PointInfo;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn add_next_index_double(arg: *mut zval, d: ::core::ffi::c_double) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,

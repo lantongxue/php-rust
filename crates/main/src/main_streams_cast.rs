@@ -1,4 +1,5 @@
 use crate::main_streams::_php_stream_read;
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{fseek};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -57,12 +58,6 @@ extern "C" {
         __modes: *const ::core::ffi::c_char,
         __io_funcs: cookie_io_functions_t,
     ) -> *mut FILE;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

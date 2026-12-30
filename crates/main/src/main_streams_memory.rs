@@ -1,4 +1,5 @@
 use crate::main_streams::_php_stream_read;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_stringl_ex, php_error_docref, zend_hash_copy, zval_add_ref, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{strpbrk};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, memset, strlen};
@@ -60,29 +61,7 @@ extern "C" {
         offset: zend_off_t,
         whence: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
     static mut zend_empty_string: *mut zend_string;
-    fn zend_hash_copy(
-        target: *mut HashTable,
-        source: *const HashTable,
-        pCopyConstructor: copy_ctor_func_t,
-    );
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_add_ref(p: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_base64_decode_ex(_: *const ::core::ffi::c_uchar, _: size_t, _: bool)
         -> *mut zend_string;

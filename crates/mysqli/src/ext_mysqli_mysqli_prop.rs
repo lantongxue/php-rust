@@ -1,27 +1,5 @@
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,
@@ -32,8 +10,6 @@ extern "C" {
         pos: *mut zend_llist_position,
     ) -> *mut ::core::ffi::c_void;
     static zend_empty_array: HashTable;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -949,6 +925,7 @@ pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_long_ex, add_assoc_string_ex, zend_strpprintf, zend_throw_error};
 use php_zend_helpers::sys::{strlen};
 
 use php_zend_helpers::add_next_index_zval;

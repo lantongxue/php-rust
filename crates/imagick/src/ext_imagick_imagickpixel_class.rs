@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_error, zend_parse_parameters, zend_wrong_parameters_none_error};
 use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_helpers::sys::{MagickRelinquishMemory};
 use php_zend_helpers::sys::{strlen};
@@ -14,16 +15,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _PixelWand = php_zend_layout::Pixelwand;
 extern "C" {
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn PixelGetColorAsString(_: *const PixelWand) -> *mut ::core::ffi::c_char;
     fn PixelGetAlpha(_: *const PixelWand) -> ::core::ffi::c_double;
     fn PixelGetBlack(_: *const PixelWand) -> ::core::ffi::c_double;

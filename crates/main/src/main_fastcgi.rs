@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::main_network::php_network_gethostbyname;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_add, zend_hash_destroy, zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{chmod, poll, sigemptyset};
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, listen, recv, setsockopt, shutdown, socket, strncpy};
@@ -31,23 +32,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn sigaction(
         __sig: ::core::ffi::c_int,
         __act: *const sigaction,

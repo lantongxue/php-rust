@@ -1,4 +1,5 @@
 use php_c2rust_main::main_variables::php_default_treat_data;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup};
 use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{strtok_r};
@@ -35,15 +36,7 @@ extern "C" {
         num_errors: *mut ::core::ffi::c_uint,
     ) -> *mut zend_string;
     fn _fecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

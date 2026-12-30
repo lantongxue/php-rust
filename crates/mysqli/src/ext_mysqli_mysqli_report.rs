@@ -1,13 +1,7 @@
 use crate::ext_mysqli_mysqli_exception::php_mysqli_throw_sql_exception;
+use php_zend_helpers::core_api::{zend_parse_parameters};
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
-
-
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

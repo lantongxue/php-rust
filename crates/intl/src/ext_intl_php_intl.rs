@@ -1,4 +1,5 @@
 use crate::ext_intl_collator_methods::zif_collator_compare;
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_register_long_constant, zend_register_string_constant};
 use php_zend_helpers::alloc::{_estrdup};
 use crate::ext_intl_intl_error::intl_error_init;
 use crate::ext_intl_intl_error::intl_error_reset;
@@ -274,26 +275,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn zend_register_string_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn uloc_getDefault_74() -> *const ::core::ffi::c_char;
     fn uloc_canonicalize_74(
         localeID: *const ::core::ffi::c_char,
@@ -304,7 +285,6 @@ extern "C" {
     static mut zend_ce_exception: *mut zend_class_entry;
     fn ucal_getTZDataVersion_74(status: *mut UErrorCode) -> *const ::core::ffi::c_char;
     fn u_cleanup_74();
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -12,6 +12,7 @@
 //! do not call them (harness path unchanged).
 
 use php_c2rust_calendar::ext_calendar_calendar::calendar_module_entry;
+use php_zend_helpers::core_api::{_zend_hash_init, add_assoc_stringl_ex, zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree};
 use php_c2rust_ctype::ext_ctype::ctype_module_entry;
 use php_c2rust_gettext::ext_gettext_gettext::php_gettext_module_entry;
@@ -30,22 +31,8 @@ use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 extern "C" {
     static mut uri_module_entry: ::core::ffi::c_void;
     fn php_register_extensions(modules: *mut *mut c_void, count: c_int) -> c_int;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: u32,
-        pDestructor: php_zend_layout::OptRustFn1<*mut zval, ()>,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_llist_destroy(l: *mut c_void);
     fn sapi_read_post_block(buffer: *mut c_char, buflen: usize) -> usize;
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const c_char,
-        key_len: usize,
-        str: *const c_char,
-        length: usize,
-    );
     // phpext_<name>_ptr statics (see php_register_internal_extensions).
     static mut date_module_entry: ::core::ffi::c_void;
     static mut libxml_module_entry: ::core::ffi::c_void;

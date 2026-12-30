@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_specific_open_basedir;
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{strcpy};
 use php_zend_helpers::sys::{memcpy, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
@@ -16,12 +17,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

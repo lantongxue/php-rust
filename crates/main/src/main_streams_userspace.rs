@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams::_php_stream_get_url_stream_wrappers_hash;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, zend_hash_str_find, zend_is_true, zend_parse_parameters, zend_register_long_constant, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup};
 use php_zend_helpers::sys::{memcpy, memset, strcmp, strlen};
 use crate::main_streams::php_register_url_stream_wrapper_volatile;
@@ -57,12 +58,6 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_is_callable_ex(
         callable: *mut zval,
         object: *mut zend_object,
@@ -71,7 +66,6 @@ extern "C" {
         fcc: *mut zend_fcall_info_cache,
         error: *mut *mut ::core::ffi::c_char,
     ) -> bool;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn add_property_null_ex(arg: *mut zval, key: *const ::core::ffi::c_char, key_len: size_t);
     fn add_property_resource_ex(
@@ -87,16 +81,7 @@ extern "C" {
         param_count: uint32_t,
         params: *mut zval,
     ) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn convert_to_long(op: *mut zval);
-    fn zend_is_true(op: *const zval) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn zend_register_list_destructors_ex(
         ld: rsrc_dtor_func_t,
@@ -115,19 +100,6 @@ extern "C" {
         resource_type: ::core::ffi::c_int,
         resource_type2: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn php_file_le_stream() -> ::core::ffi::c_int;
     fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable;

@@ -1,4 +1,5 @@
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_long_ex, add_assoc_string_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_hash_next_index_insert, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_add_ref, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_zend_helpers::sys::{calloc, strlen, strncasecmp};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
@@ -54,23 +55,6 @@ extern "C" {
     );
     fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
     static mut mysqli_globals: zend_mysqli_globals;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_value_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_parse_method_parameters(
         num_args: uint32_t,
         this_ptr: *mut zval,
@@ -78,22 +62,6 @@ extern "C" {
         ...
     ) -> zend_result;
     fn object_init(arg: *mut zval);
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
-    fn zend_wrong_parameters_none_error();
-    fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     fn zend_llist_clean(l: *mut zend_llist);
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,
@@ -112,19 +80,7 @@ extern "C" {
         rsrc_pointer: *mut ::core::ffi::c_void,
         rsrc_type: ::core::ffi::c_int,
     ) -> *mut zend_resource;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_add_ref(p: *mut zval);
     static zend_empty_array: HashTable;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

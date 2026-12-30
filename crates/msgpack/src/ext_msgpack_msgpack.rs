@@ -1,4 +1,5 @@
 use php_c2rust_session::ext_session_session::php_add_session_var;
+use php_zend_helpers::core_api::{php_info_print_table_row, zend_error, zend_parse_parameters, zend_register_long_constant, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _estrndup};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -38,7 +39,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_unregister_ini_entries_ex(
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
@@ -55,22 +55,8 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_constant(name: *mut zend_string) -> *mut zval;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     static mut core_globals: _php_core_globals;
 }
 pub type __uint128_t = u128;

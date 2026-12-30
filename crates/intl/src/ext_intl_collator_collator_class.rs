@@ -6,6 +6,7 @@
 // C/C++ never compiled/linked as-is. ULOC_ACTUAL_LOCALE /
 // ULOC_VALID_LOCALE global constants registered as before.
 
+use php_zend_helpers::core_api::{zend_register_long_constant};
 use crate::ext_intl_collator_methods::{
     collator_object_destroy, collator_object_init, zim_Collator___construct,
     zif_collator_asort, zif_collator_compare, zif_collator_create, zif_collator_get_attribute,
@@ -233,15 +234,7 @@ unsafe fn register_class_collator() -> *mut zend_class_entry {
 /// collator_register_Collator_symbols()
 pub unsafe fn collator_register_Collator_symbols(module_number: ::core::ffi::c_int) {
     // register_collator_symbols(module_number)
-    extern "C" {
-        fn zend_register_long_constant(
-            name: *const ::core::ffi::c_char,
-            name_len: usize,
-            lval: i64,
-            flags: ::core::ffi::c_int,
-            module_number: ::core::ffi::c_int,
-        ) -> *mut ::core::ffi::c_void;
-    }
+    
     const CONST_PERSISTENT: ::core::ffi::c_int = 1 << 0;
     zend_register_long_constant(
         b"ULOC_ACTUAL_LOCALE\0".as_ptr() as *const ::core::ffi::c_char,

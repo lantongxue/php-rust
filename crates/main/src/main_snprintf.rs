@@ -2,6 +2,7 @@
 // instead of a local copy; stable Rust has no VaListImpl and
 // no VaList::arg / VaList::as_va_list (E0599).
 use crate::zend_API::VaListImpl;
+use php_zend_helpers::core_api::{zend_error, zend_error_noreturn};
 use php_zend_helpers::sys::{__ctype_b_loc, strlcpy};
 use php_zend_helpers::sys::{free, malloc, memcpy, strchr, strdup, strlen};
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -20,12 +21,6 @@ extern "C" {
         __f: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     fn zend_freedtoa(s: *mut ::core::ffi::c_char);
     fn zend_dtoa(
         _d: ::core::ffi::c_double,

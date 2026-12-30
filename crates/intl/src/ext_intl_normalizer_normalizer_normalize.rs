@@ -1,4 +1,5 @@
 use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters};
 // Round 518 stage 1: hand translation of
 // ext/intl/normalizer/normalizer_normalize.cpp (C++ has no c2rust
 // path; user decision: translate C/C++ to Rust, bind ICU via its
@@ -60,16 +61,6 @@ extern "C" {
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_parse_parameters(
-        num_args: u32,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
-    fn zend_argument_value_error(
-        arg_num: u32,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn _safe_femalloc(
         nmemb: usize,
         size: usize,

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_fopen_with_path;
+use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, php_info_print_table_end, php_info_print_table_header, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_hash_destroy, zend_hash_find, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_str_update, zend_hash_update, zend_spprintf};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
 use php_zend_helpers::sys::{fclose, fopen, stat};
 use php_zend_helpers::sys::{strlcat};
@@ -47,14 +48,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
     fn free_estring(str_p: *mut *mut ::core::ffi::c_char);
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_alter_ini_entry_ex(
         name: *mut zend_string,
         new_value: *mut zend_string,
@@ -92,27 +86,6 @@ extern "C" {
     fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
     fn zend_llist_destroy(l: *mut zend_llist);
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_str_update(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     fn zend_stream_init_fp(
         handle: *mut zend_file_handle,
         fp: *mut FILE,
@@ -120,19 +93,7 @@ extern "C" {
     );
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
@@ -145,9 +106,6 @@ extern "C" {
         __cmp: php_zend_layout::OptRustFn2<*mut *const dirent, *mut *const dirent, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
     fn alphasort(__e1: *mut *const dirent, __e2: *mut *const dirent) -> ::core::ffi::c_int;
-    fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn php_load_extension(
         filename: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

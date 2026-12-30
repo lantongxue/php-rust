@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickkernel_sc_entry;
+use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_bool, add_next_index_double, object_init_ex, zend_hash_index_find, zend_hash_next_index_insert, zend_parse_parameters, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_helpers::sys::{AcquireAlignedMemory, fabs, sqrt};
@@ -10,26 +11,6 @@ use crate::ext_imagick_imagick::php_imagickkernel_exception_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn add_next_index_bool(arg: *mut zval, b: bool) -> zend_result;
-    fn add_next_index_double(arg: *mut zval, d: ::core::ffi::c_double) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn ParseGeometry(
         _: *const ::core::ffi::c_char,
         _: *mut GeometryInfo,
@@ -43,17 +24,6 @@ extern "C" {
     fn ScaleKernelInfo(_: *mut KernelInfo, _: ::core::ffi::c_double, _: GeometryFlags);
     fn UnityAddKernelInfo(_: *mut KernelInfo, _: ::core::ffi::c_double);
     fn RelinquishAlignedMemory(_: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

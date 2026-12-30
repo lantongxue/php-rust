@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_error, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_real_init_mixed, zend_hash_update_ind, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{strcasecmp, strcmp, strlen};
 use php_c2rust_standard::ext_standard_incomplete_class::php_store_class_name;
@@ -10,7 +11,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_mangle_property_name(
         src1: *const ::core::ffi::c_char,
         src1_length: size_t,
@@ -28,7 +28,6 @@ extern "C" {
         class_type: *mut zend_class_entry,
     ) -> *mut HashTable;
     fn object_init(arg: *mut zval);
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn _call_user_function_impl(
         object: *mut zval,
         function_name: *mut zval,
@@ -38,21 +37,6 @@ extern "C" {
         named_params: *mut HashTable,
     ) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_hash_real_init_mixed(ht: *mut HashTable);
-    fn zend_hash_update_ind(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_update(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;

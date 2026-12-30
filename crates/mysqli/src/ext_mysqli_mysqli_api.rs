@@ -1,4 +1,5 @@
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
@@ -21,23 +22,6 @@ extern "C" {
     fn php_clear_stmt_bind(stmt: *mut MY_STMT);
     fn php_clear_mysql(_: *mut MY_MYSQL);
     static mut mysqli_globals: zend_mysqli_globals;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_count_error(format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_parse_method_parameters(
         num_args: uint32_t,
         this_ptr: *mut zval,
@@ -59,15 +43,6 @@ extern "C" {
         str: *const ::core::ffi::c_char,
         length: size_t,
     );
-    fn zend_wrong_parameters_none_error();
-    fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -77,14 +52,6 @@ extern "C" {
     fn zend_llist_clean(l: *mut zend_llist);
     fn convert_to_long(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

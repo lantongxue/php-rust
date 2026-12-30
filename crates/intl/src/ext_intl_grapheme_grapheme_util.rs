@@ -1,4 +1,5 @@
 use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{zend_argument_value_error};
 // Round 519 stage 2: hand translation of
 // ext/intl/grapheme/grapheme_util.c (C; translated in the same
 // faithful style as the stage-1 C++ parts, binding ICU 74 via
@@ -55,7 +56,6 @@ extern "C" {
         src_len: usize,
         status: *mut UErrorCode,
     );
-    fn zend_argument_value_error(arg_num: u32, format: *const ::core::ffi::c_char, ...);
     // ext_intl_php_intl.rs: INTL_G(grapheme_iterator) lives at a
     // fixed offset in zend_intl_globals { current_collator,
     // default_locale, compare_func, grapheme_iterator, ... };

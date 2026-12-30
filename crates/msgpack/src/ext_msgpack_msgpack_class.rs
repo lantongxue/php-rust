@@ -1,4 +1,5 @@
 use crate::ext_msgpack_msgpack::php_msgpack_serialize;
+use php_zend_helpers::core_api::{object_init_ex, object_properties_init, zend_error, zend_object_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc};
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
@@ -36,12 +37,6 @@ extern "C" {
         writeobj: *mut zval,
         type_0: ::core::ffi::c_int,
     ) -> zend_result;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class(
         class_entry: *mut zend_class_entry,
     ) -> *mut zend_class_entry;
@@ -50,11 +45,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         name_length: size_t,
         value: zend_long,
-    );
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
     );
     fn _call_user_function_impl(
         object: *mut zval,
@@ -66,11 +56,7 @@ extern "C" {
     ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
-    fn zend_object_is_true(op: *const zval) -> bool;
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

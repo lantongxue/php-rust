@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
+use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_hash_clean, zend_hash_destroy, zend_hash_str_del, zend_hash_update, zend_spprintf, zval_internal_ptr_dtor, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{__errno_location, select, strlcpy, strtoll};
 use php_zend_helpers::sys::{getpid, memset, strchr, strerror, strlen, strncasecmp};
@@ -58,12 +59,6 @@ extern "C" {
         escapestr: *const ::core::ffi::c_char,
         escapestr_len: size_t,
     ) -> zend_ulong;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,
@@ -72,28 +67,6 @@ extern "C" {
     );
     fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
     fn zend_llist_clean(l: *mut zend_llist);
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_clean(ht: *mut HashTable);
-    fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_str_del(
-        ht: *mut HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> zend_result;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zval_internal_ptr_dtor(zvalue: *mut zval);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

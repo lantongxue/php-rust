@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_json_scanner::php_json_scanner_init;
+use php_zend_helpers::core_api::{zend_hash_fupdate, zend_hash_index_fupdate, zend_hash_next_index_finsert};
 use php_zend_helpers::sys::{free, malloc, memcpy, memset};
 use crate::ext_json_scanner::php_json_scan;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -35,9 +36,6 @@ extern "C" {
     ) -> *mut zval;
     fn object_finit(arg: *mut zval) -> bool;
     static zend_empty_array: HashTable;
-    fn zend_hash_fupdate(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_fupdate(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
-    fn zend_hash_next_index_finsert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
     fn _zend_fnew_array_0() -> *mut HashTable;
     fn _zend_fnew_array(size: uint32_t) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;

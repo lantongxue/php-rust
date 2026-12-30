@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
+use php_zend_helpers::core_api::{php_error_docref, zend_spprintf};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{getpid};
 extern "C" {
@@ -17,18 +18,6 @@ extern "C" {
         session_options: *const MYSQLND_SESSION_OPTIONS,
         mysql_flags: zend_ulong,
     ) -> enum_func_status;
-    fn zend_spprintf(
-        message: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> size_t;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

@@ -1,4 +1,5 @@
 use crate::ext_mysqli_mysqli::mysqli_exception_class_entry;
+use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_throw_exception_object, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
@@ -32,15 +33,6 @@ extern "C" {
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_throw_exception_object(exception: *mut zval);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

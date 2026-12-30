@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_json::php_json_serializable_ce;
+use php_zend_helpers::core_api::{zend_std_get_properties, zval_ptr_dtor};
 use php_zend_helpers::sys::{strchr, strlen};
 use php_c2rust_standard::ext_standard_html::php_next_utf8_char;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -27,7 +28,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_get_recursion_guard(zobj: *mut zend_object) -> *mut uint32_t;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     fn zend_read_property_ex(
@@ -46,7 +46,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,
