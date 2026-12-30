@@ -1,4 +1,5 @@
 use crate::ext_standard_url::php_url_free;
+use php_zend_helpers::alloc::{_efree, _estrndup};
 use php_zend_helpers::sys::{__ctype_tolower_loc, strtok_r};
 use php_zend_helpers::sys::{free, malloc, memcmp, memmove, memset, strcasecmp, strchr, strlen, strncasecmp};
 use crate::ext_standard_url::php_url_parse_ex;
@@ -65,8 +66,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_hash_init(
         ht: *mut HashTable,

@@ -80,12 +80,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zend_hash_str_find(
         ht: *const HashTable,
@@ -387,6 +381,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{memcpy, memset, strerror, strlen};
 

@@ -38,8 +38,6 @@ extern "C" {
         string: *const ::core::ffi::c_char,
         len: size_t,
     ) -> zend_result;
-    fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
@@ -249,6 +247,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{__ctype_b_loc, strtoll};
 use php_zend_helpers::sys::{memset, strlen};
 

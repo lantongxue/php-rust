@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{printf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free};
@@ -44,12 +45,6 @@ extern "C" {
         str: *const ::core::ffi::c_char,
     ) -> zend_result;
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     fn _zend_new_array_0() -> *mut HashTable;

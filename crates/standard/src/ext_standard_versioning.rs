@@ -22,11 +22,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -248,6 +243,7 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{strlen};
 

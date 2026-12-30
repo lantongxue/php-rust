@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{stat};
 use crate::ext_standard_filestat::php_clear_stat_cache;
 use php_c2rust_main::main_php_glob::php_globfree;
@@ -102,7 +103,6 @@ extern "C" {
     );
     fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;

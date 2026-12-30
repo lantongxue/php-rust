@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{stat};
 use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{free, strcmp};
@@ -23,7 +24,6 @@ extern "C" {
         cb: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut xdebug_hash_element, ()>,
     );
     static mut xdebug_globals: zend_xdebug_globals;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn virtual_getcwd_ex(length: *mut size_t) -> *mut ::core::ffi::c_char;
     fn php_glob(
         _: *const ::core::ffi::c_char,

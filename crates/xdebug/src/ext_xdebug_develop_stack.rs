@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_zend_helpers::sys::{fflush, fputs};
 use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{calloc, exit, free, strchr, strcmp, strdup, strlen, strncmp, strstr};
@@ -137,9 +138,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn zend_set_memory_limit(memory_limit: size_t) -> zend_result;
     fn zend_hash_str_find(
         ht: *const HashTable,

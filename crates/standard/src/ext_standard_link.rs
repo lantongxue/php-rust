@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::alloc::{_efree, _estrndup};
 use php_zend_helpers::sys::{lstat};
 use php_zend_helpers::sys::{__errno_location, readlink};
 use php_zend_helpers::sys::{memcpy, strerror, strlen};
@@ -37,8 +38,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn link(
         __from: *const ::core::ffi::c_char,
         __to: *const ::core::ffi::c_char,

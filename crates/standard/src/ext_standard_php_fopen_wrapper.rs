@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{close, memset, strcasecmp, strchr, strcmp, strerror, strlen, strncasecmp, strstr, strtoll};
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup};
 use php_zend_helpers::sys::{fstat};
 use php_zend_helpers::sys::{__errno_location, dup, strtok_r};
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -121,9 +122,6 @@ extern "C" {
         ...
     );
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn getdtablesize() -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(

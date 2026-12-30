@@ -51,8 +51,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
@@ -311,6 +309,7 @@ pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::alloc::{_efree, _estrdup};
 use php_zend_helpers::sys::{dlclose, dlerror, dlopen, dlsym};
 use php_zend_helpers::sys::{strchr, strcmp, strlen};
 

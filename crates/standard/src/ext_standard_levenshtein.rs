@@ -1,3 +1,4 @@
+use php_zend_helpers::alloc::{_efree};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -14,7 +15,6 @@ extern "C" {
         type_spec: *const ::core::ffi::c_char,
         ...
     ) -> zend_result;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _safe_femalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;

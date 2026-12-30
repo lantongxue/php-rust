@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{chmod, fclose, fopen, getpwnam};
 use php_zend_helpers::sys::{__errno_location, chown, getgid, getgroups, getuid};
 use php_zend_helpers::sys::{access, memcpy, strerror, strlen, strncasecmp};
@@ -77,8 +78,6 @@ extern "C" {
         arg: *mut zval,
     );
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn _safe_emalloc(nmemb: size_t, size: size_t, offset: size_t) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn lchown(
         __file: *const ::core::ffi::c_char,
         __owner: __uid_t,

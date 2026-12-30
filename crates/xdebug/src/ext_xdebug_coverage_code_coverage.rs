@@ -1,4 +1,5 @@
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
+use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{free, malloc, memcpy, memset, realloc, strdup, strlen};
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_add_path_for_level;
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_get_path_for_level;
@@ -100,8 +101,6 @@ extern "C" {
     );
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut compiler_globals: _zend_compiler_globals;

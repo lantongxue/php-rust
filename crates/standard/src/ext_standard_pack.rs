@@ -38,12 +38,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn _safe_emalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,
@@ -344,6 +338,7 @@ pub union Copy64_0 {
     pub i: uint64_t,
 }
 use php_zend_helpers::atoi;
+use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{__errno_location, strtol};
 use php_zend_helpers::sys::{memcpy, memset};
 

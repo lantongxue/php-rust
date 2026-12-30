@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{fclose, fflush, stat};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -52,7 +53,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;

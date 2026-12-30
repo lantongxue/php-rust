@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_zend_helpers::alloc::{_efree, _estrndup};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_dispatch;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -165,11 +166,6 @@ extern "C" {
     fn zend_get_module_version(
         module_name: *const ::core::ffi::c_char,
     ) -> *const ::core::ffi::c_char;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);

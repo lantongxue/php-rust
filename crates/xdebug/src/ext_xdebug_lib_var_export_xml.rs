@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
+use php_zend_helpers::alloc::{_efree_56, _emalloc_56};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use crate::ext_xdebug_lib_xml::xdebug_xml_add_text_ex;
 use php_zend_helpers::sys::{calloc, free, malloc, memchr, strcmp, strdup, strlen};
@@ -50,8 +51,6 @@ extern "C" {
         prop_name: *mut *const ::core::ffi::c_char,
         prop_len: *mut size_t,
     ) -> zend_result;
-    fn _emalloc_56() -> *mut ::core::ffi::c_void;
-    fn _efree_56(_: *mut ::core::ffi::c_void);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _zend_hash_init(
         ht: *mut HashTable,

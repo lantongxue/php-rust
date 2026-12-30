@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_head::php_setcookie;
+use php_zend_helpers::alloc::{_estrndup};
 use php_zend_helpers::sys::{free, getpid, malloc, memcpy};
 use php_c2rust_standard::ext_standard_string::php_str_to_str;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -8,10 +9,6 @@ extern "C" {
         op_array: *const zend_op_array,
         var: uint32_t,
     ) -> *mut zend_string;
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_empty_string: *mut zend_string;
 }
 pub type size_t = usize;

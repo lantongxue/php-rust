@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_str_to_str;
+use php_zend_helpers::alloc::{_efree, _estrndup};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free};
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
@@ -20,11 +21,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;

@@ -1,4 +1,5 @@
 use crate::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::alloc::{_efree, _estrdup};
 use php_zend_helpers::sys::{localtime_r};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{time};
@@ -87,8 +88,6 @@ extern "C" {
         arg: *mut zval,
     );
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn is_zend_mm() -> bool;
     static mut environ: *mut *mut ::core::ffi::c_char;
     fn _zend_hash_init(

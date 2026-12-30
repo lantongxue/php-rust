@@ -1,4 +1,5 @@
 use crate::ext_standard_url::php_url_encode;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_standard_url::php_raw_url_encode;
 use crate::ext_standard_url::php_url_encode_to_smart_str;
@@ -91,7 +92,6 @@ extern "C" {
         arg: *mut zval,
     );
     fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,

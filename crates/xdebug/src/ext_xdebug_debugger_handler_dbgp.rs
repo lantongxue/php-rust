@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_socket_strerror;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{__errno_location, log2, recv, strtol};
 use php_zend_helpers::sys::{calloc, free, getenv, malloc, memchr, memcmp, memcpy, read, realloc, strcmp, strdup, strerror, strlen, strncmp, strstr, write};
@@ -140,7 +141,6 @@ extern "C" {
     fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
     fn zend_class_init_statics(ce: *mut zend_class_entry);
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
