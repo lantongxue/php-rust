@@ -3008,7 +3008,7 @@ pub unsafe fn lxb_tag_mraw_noi(
 ) -> *mut lexbor_mraw_t {
     return lxb_tag_mraw(hash);
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     lxb_tag_res_shs_data_default = [
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

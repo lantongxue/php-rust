@@ -1392,7 +1392,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {
             name: b"mysqlnd.collect_statistics\0" as *const u8 as *const ::core::ffi::c_char,

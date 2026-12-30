@@ -455,7 +455,7 @@ pub unsafe fn lxb_ns_prefix_data_by_name(
     return lexbor_hash_search(hash, lexbor_hash_search_lower, prefix, length)
         as *const lxb_ns_prefix_data_t;
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     lxb_ns_res_shs_link_data = [
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

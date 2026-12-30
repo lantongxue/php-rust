@@ -323,7 +323,7 @@ pub unsafe extern "C" fn php_setup_sapi_content_types() -> ::core::ffi::c_int {
 pub const MULTIPART_CONTENT_TYPE: [::core::ffi::c_char; 20] = { const __S: &[u8; 20] = b"multipart/form-data\0"; let mut __a = [0 as ::core::ffi::c_char; 20]; let mut __i = 0usize; while __i < 20 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DEFAULT_POST_CONTENT_TYPE: [::core::ffi::c_char; 34] = { const __S: &[u8; 34] = b"application/x-www-form-urlencoded\0"; let mut __a = [0 as ::core::ffi::c_char; 34]; let mut __i = 0usize; while __i < 34 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

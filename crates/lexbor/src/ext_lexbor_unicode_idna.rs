@@ -1153,7 +1153,7 @@ unsafe fn lxb_unicode_idna_to_unicode_cb(
     *(*asc).p = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     prefix = lexbor_str_t {
         data: b"xn--\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)

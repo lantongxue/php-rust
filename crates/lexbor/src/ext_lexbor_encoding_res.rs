@@ -1893,7 +1893,7 @@ pub static mut lxb_encoding_res_shs_entities: [lexbor_shs_entry_t; 220] = [lexbo
     key_len: 0,
     next: 0,
 }; 220];
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     lxb_encoding_res_shs_entities = [
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

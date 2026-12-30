@@ -1252,7 +1252,7 @@ pub unsafe fn lxb_dom_attr_value_noi(
 ) -> *const lxb_char_t {
     return lxb_dom_attr_value(attr, len);
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     lxb_dom_attr_res_shs_data = [
         lexbor_shs_entry_t {
             key: ::core::ptr::null_mut::<::core::ffi::c_char>(),

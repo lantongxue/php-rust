@@ -34434,7 +34434,7 @@ pub const NULL_2: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {
             name: b"pgsql.allow_persistent\0" as *const u8 as *const ::core::ffi::c_char,

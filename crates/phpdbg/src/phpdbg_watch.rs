@@ -4946,7 +4946,7 @@ pub const _IOC_SIZESHIFT: ::core::ffi::c_int = _IOC_TYPESHIFT + _IOC_TYPEBITS;
 pub const _IOC_DIRSHIFT: ::core::ffi::c_int = _IOC_SIZESHIFT + _IOC_SIZEBITS;
 pub const __NR_userfaultfd: ::core::ffi::c_int = 323 as ::core::ffi::c_int;
 pub const SYS_userfaultfd: ::core::ffi::c_int = __NR_userfaultfd;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     phpdbg_watch_commands = [
         _phpdbg_command_t {
             name: b"array\0" as *const u8 as *const ::core::ffi::c_char,

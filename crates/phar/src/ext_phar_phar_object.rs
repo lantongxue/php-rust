@@ -18991,7 +18991,7 @@ pub const __S_IFMT: ::core::ffi::c_int = 0o170000 as ::core::ffi::c_int;
 pub const __S_IFDIR: ::core::ffi::c_int = 0o40000 as ::core::ffi::c_int;
 pub const EINVAL: ::core::ffi::c_int = 22 as ::core::ffi::c_int;
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_PharFileInfo_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,

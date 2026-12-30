@@ -463,7 +463,7 @@ use php_zend_helpers::zend_string_equal_content;
 
 use php_zend_helpers::zend_string_equals;
 
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     num_prime_numbers = (::core::mem::size_of::<[uint32_t; 18]>() as usize)
         .wrapping_div(::core::mem::size_of::<uint32_t>() as usize)
         as uint32_t;

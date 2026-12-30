@@ -68,7 +68,7 @@ pub unsafe fn phpdbg_do_break_del(
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     phpdbg_break_commands = [
         _phpdbg_command_t {
             name: b"at\0" as *const u8 as *const ::core::ffi::c_char,

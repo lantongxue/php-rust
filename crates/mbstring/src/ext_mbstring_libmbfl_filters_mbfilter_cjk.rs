@@ -335099,7 +335099,7 @@ pub const MBFL_ZEN2HAN_HIRAGANA: ::core::ffi::c_int = 0x2000 as ::core::ffi::c_i
 pub const MBFL_ZEN2HAN_SPECIAL: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_int;
 pub const MBFL_ZENKAKU_KATA2HIRA: ::core::ffi::c_int = 0x8000 as ::core::ffi::c_int;
 pub const MBFL_HAN2ZEN_GLUE: ::core::ffi::c_int = 0x10000 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     mb_tbl_uni_kddi2code5_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 14]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_ushort;

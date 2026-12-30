@@ -20446,7 +20446,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 pub const PHP_MYSQLI_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] =
     { const __S: &[u8; 11] = b"8.5.14-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_mysqli_stmt_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,

@@ -10339,7 +10339,7 @@ pub const EINVAL: ::core::ffi::c_int = 22;
 pub const ENFILE: ::core::ffi::c_int = 23;
 pub const ENOSPC: ::core::ffi::c_int = 28;
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"pcntl_fork\0" as *const u8 as *const ::core::ffi::c_char,

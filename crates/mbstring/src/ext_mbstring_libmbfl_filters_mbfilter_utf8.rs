@@ -5838,7 +5838,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::
 pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MBFL_BAD_INPUT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     mb_tbl_uni_docomo2code5_len = (::core::mem::size_of::<[::core::ffi::c_ushort; 37]>() as usize)
         .wrapping_div(::core::mem::size_of::<::core::ffi::c_ushort>() as usize)
         as ::core::ffi::c_ushort;

@@ -5786,7 +5786,7 @@ pub fn phpdbg_main_entry() {
         )
     }
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"phpdbg_break_next\0" as *const u8 as *const ::core::ffi::c_char,

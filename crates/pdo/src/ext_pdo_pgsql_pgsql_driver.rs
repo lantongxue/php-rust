@@ -5878,7 +5878,7 @@ pub const POLLHUP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
 pub const INV_WRITE: ::core::ffi::c_int = 0x20000 as ::core::ffi::c_int;
 pub const INV_READ: ::core::ffi::c_int = 0x40000 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_PDO_PGSql_Ext_methods = [
         _zend_function_entry {
             fname: b"pgsqlCopyFromArray\0" as *const u8 as *const ::core::ffi::c_char,
