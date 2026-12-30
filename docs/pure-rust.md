@@ -5846,3 +5846,49 @@ standard offset 2880。php-test
   css parser/syntax 锚点、extern 改 use 后
   再解包、sys 剩余声明去重；standard
   offset 160 起。php-test 不刷新。
+
+- 第 163 轮（2026-12-30，mysqlnd st_* 名义化 +
+  fpm/css-rule 名义化 + extern 改 use + alloc
+  声明去重隔离，4 批 + docs）：b1 名义结构体
+  NominalMysqlndErrorInfo/UpsertStatus/
+  ConnectionState/MemoryPool/Vio/ResultMetadata
+  入 zend-layout（methods 内构 Self 破别名环，
+  首试 Methods 泛参 E0391 如实保留；
+  st_mysqlnd_stmt 因 stmt_data 环恢复登记），
+  删副本 145 份/25 文件，`45db7c7e` offset200
+  双边 40/40。b2 NominalFpmChild（wp 内构
+  Self）+ NominalLxbCssRule，删副本 17 份；
+  lxb_encoding_data/dom_document_type 名义化
+  首验 E0391（encode/node 环）恢复登记，
+  `fd528274` offset240 双边 40/40。b3 同 crate
+  extern 声明改 use + transmute_const 解包，
+  逐波恢复 lexbor/mysqli/fpm/src 锚点不匹配
+  文件，净保留 3 文件，`f5cd4edf` offset280
+  双边同 39 过/1 跳。b4 zend-helpers 新增
+  alloc 隔离模块（72 个 canonical 声明，
+  _emalloc/_efree 族），删 TU 副本声明
+  9,751 处/357 文件改 use，`9964c3c5`
+  offset320 双边同 39/1。度量拆分（本轮
+  git grep 复测口径，unsafe 起点 27,397 与
+  上轮台账 27,398 差 1、extern 起点 5,871
+  与上轮 5,881 差 10，为复测口径差）：
+  extern "C" 5,871→5,853、*mut
+  269,356→259,310（声明/副本文本删除），
+  unsafe 本身 27,397 持平、no_mangle 3,731、
+  static mut 3,910、transmute 3,775、
+  export_name 83 持平（不冒充 unsafe 消除），
+  forbid 15+64、crate 96，VPS 剩 9.9G/target
+  6.0G。尚未真正纯 Rust。登记：剩余锚点
+  lxb_html_tree 31、mysqlnd st_* 剩余
+  （vio_data/unbuffered/res/buffered/
+  protocol/authentication/object_factory/
+  connection_data/debug）、lxb_css_parser/
+  syntax 21（cbx union 环）、
+  lxb_encoding_data/dom_document_type 10、
+  st_mysqlnd_stmt 24；extern 声明剩余大头
+  _zend_new_array/zval_ptr_dtor/zend_hash_*
+  等 src 定义。下一轮：mysqlnd st_* 名义化
+  续、lexbor css parser/syntax 锚点、
+  extern 改 use 后再解包、hash/zval 声明
+  去重隔离；standard offset 360 起。
+  php-test 不刷新。
