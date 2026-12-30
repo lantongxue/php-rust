@@ -6177,3 +6177,63 @@ standard offset 2880。php-test
   可并行分片：src 模块 crate:: 引用普查、
   锚点按 crate、dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第 170 轮（2026-12-31，zend-core 继续扩
+  7 模块 + 调用方转换 + 剥导出 + extern
+  static 转换，5 批 + docs）：b1 迁入
+  zend_float/zend_signal/zend_strtod/
+  zend_dump/zend_virtual_cwd/zend_generators
+  入 zend-core（crate::zend_type_core 与
+  zend_observer 在 core 内同名可用、
+  _efree 改 helpers alloc），首验 core 内
+  php_zend_core 自引用 3 处改 crate::、
+  zend_hash_index_add_new_ptr pub(crate)
+  跨 crate 私有改 pub，均如实保留。
+  `417adc37` offset1440 双边同 34 过/6 跳，
+  Rust 独有失败 0。b2 调用方 extern 声明
+  + helpers canonical 声明（删 24 处）改
+  use php_zend_core，68 文件、14 crate 加
+  依赖；首验 opcache jit_ir dump 锚点
+  不匹配与 standard filestat 恢复保留
+  extern 声明，intl stage3 pub use、
+  phpdbg sigaction cast、zend_execute
+  generator 参数/返回 cast 手修。
+  `6a649ee8` offset1480 双边同 29 过/11 跳。
+  b3 剥定义 no_mangle+extern 23 处
+  （dump_*/realpath_cache_* 因恢复文件
+  extern 声明引用保留导出登记）。
+  `c8005edc` offset1520 双边同 25 过/15 跳。
+  b4 extern static 声明转 use
+  （zend_signal_globals 7 文件、cwd_globals
+  1、zend_ce_generator 4，首验全过）+
+  剥 fn no_mangle 3 处。`5e65f71e`
+  offset1560 双边同 23 过/17 跳。b5 剥
+  static no_mangle 3 处 + 迁入
+  zend_ini_scanner（44,924 行，引用面仅
+  zend_stack/type_core）。`b14669f8`
+  offset1600 双边同 34 过/6 跳。docs
+  offset1640。php -m 79 行差仅 oracle
+  缺 PECL，zend-type-core 测试 239。
+  度量拆分（git grep 口径）：unsafe 本身
+  27,399 持平（迁模块/剥导出不消 unsafe
+  定义，不冒充消除），extern "C"
+  5,557→5,534，no_mangle 3,613→3,584
+  （剥离 29 处），static mut 3,910→3,898
+  （extern static 声明文本删除），*mut
+  252,688→252,636，transmute 3,777、
+  transmute_const 2,795、export_name 83
+  持平，forbid 15+64、crate 97。VPS 剩
+  14G/target 1.7G。尚未真正纯 Rust。
+  登记：zend-core 共 20 模块；dump_*/
+  realpath_cache_* 保留导出待 jit_ir/
+  filestat 锚点解；zend_list 需 zend_hash、
+  zend_stream 需 zend、zend_highlight 需
+  zend/exceptions，环仍在；mysqlnd/
+  html_tree 名义别名环仍阻断整簇。
+  下一轮：ini-scanner 调用方转换+剥导出、
+  zend-core 继续扩（zend_smart_str/
+  zend_string/zend_iterators 等评估）、
+  锚点整簇名义化、剥 no_mangle 与解包；
+  standard offset 1680 起。可并行分片：
+  src 模块 crate:: 引用普查、锚点按
+  crate、dl 登记表；应用验证推送单线。
+  php-test 不刷新。
