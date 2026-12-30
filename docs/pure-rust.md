@@ -5674,3 +5674,41 @@ standard offset 2880。php-test
   下一轮：锚点型名义化分片、sys 结构体型
   声明隔离、extern 声明改 use 后再解包；
   standard offset 3320 起。php-test 不刷新。
+- 第 159 轮（2026-12-30，锚点名义化 + sys 结构体型
+  声明隔离 + extern 改 use）：b1 opaque 锚点型
+  （zend serialize/unserialize/strtod_bigint/fiber/
+  fiber_context/encoding、php serialize/unserialize）
+  86 处/20 文件改别名到 zend-layout 正名，
+  `98caea7a` offset3360 双边同 34 过/6 跳 Rust
+  独有失败 0。首试 dom php_dom_obj_map_handler、
+  mbstring _mbfl_convert_filter、phpdbg
+  _phpdbg_watch_collision 别名成环 E0391 及 src
+  全定义改 opaque 丢字段，均如实保留并恢复登记，
+  须先解别名环（handler/watchpoint/filter 互引）。
+  b2 同 crate extern 声明改 Rust use 候选 724 处/
+  138 文件，root 构建逐波编译器引导恢复锚点型
+  错误文件，保留 2 文件，`7462c31c` offset3400
+  双边同 38/2。b3 sys 结构体型声明隔离：
+  zend-helpers sys 新增 26 个 canonical 声明
+  （fclose/fflush/fileno/fstat/stat/lstat/
+  localtime_r/gmtime_r/mktime/gettimeofday/
+  clock_gettime/pclose/fputc/fputs/getc/ftell/
+  asctime/fopen/fdopen/fread/fwrite/fgets/fseek/
+  poll/fgetc/feof，签名用 layout IoFile/Stat/Tm/
+  Timeval/Timespec/Pollfd），删 TU 副本声明
+  211 处/97 文件改 use sys（opcache jit_ir 一文件
+  FILE 型不匹配恢复），`367a0dd6` offset3440
+  双边同 39/1。b4 transmute_const 解包 202 候选
+  逐波恢复、净 diff 0 登记（sys extern 名入
+  Rust fn 表型不匹配）。度量拆分：*mut
+  271,247→271,013（声明文本删除，非 unsafe
+  消除不冒充），unsafe 本身 27,398、extern "C"
+  5,889、no_mangle 3,731、static mut 3,910、
+  transmute 3,944、export_name 83 持平，forbid
+  15+64、crate 96，VPS 剩 11G。尚未真正纯 Rust。
+  教训：workspace 增量构建假绿严重，root 构建
+  为权威且须 touch 改动文件、恢复文件 mtime
+  须新于 VPS 副本否则同步跳过。下一轮：锚点
+  别名环拆解（dom/mbfl/phpdbg）、sys 声明按库
+  续、extern 改 use 后再解包；standard offset
+  3520 起。php-test 不刷新。
