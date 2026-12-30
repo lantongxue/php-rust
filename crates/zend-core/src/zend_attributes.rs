@@ -1334,8 +1334,7 @@ pub unsafe fn zend_get_parameter_attribute(
 ) -> *mut zend_attribute {
     return get_attribute(attributes, lcname, offset.wrapping_add(1 as uint32_t));
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_parameter_attribute_str(
+pub unsafe fn zend_get_parameter_attribute_str(
     mut attributes: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,

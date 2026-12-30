@@ -467,8 +467,7 @@ pub unsafe extern "C" fn zend_ini_startup() {
         true,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_shutdown() {
+pub unsafe fn zend_ini_shutdown() {
     zend_ini_dtor(executor_globals.ini_directives);
 }
 pub unsafe fn zend_ini_dtor(mut ini_directives: *mut HashTable) {
@@ -605,8 +604,7 @@ unsafe fn ini_key_compare(mut f: *mut Bucket, mut s: *mut Bucket) -> ::core::ffi
         );
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_sort_entries() {
+pub unsafe fn zend_ini_sort_entries() {
     zend_hash_sort(
         executor_globals.ini_directives,
         Some(
@@ -615,8 +613,7 @@ pub unsafe extern "C" fn zend_ini_sort_entries() {
         false,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_register_ini_entries_ex(
+pub unsafe fn zend_register_ini_entries_ex(
     mut ini_entry: *const zend_ini_entry_def,
     mut module_number: ::core::ffi::c_int,
     mut module_type: ::core::ffi::c_int,
@@ -774,8 +771,7 @@ pub unsafe extern "C" fn zend_register_ini_entries_ex(
     }
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_register_ini_entries(
+pub unsafe fn zend_register_ini_entries(
     mut ini_entry: *const zend_ini_entry_def,
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
@@ -809,8 +805,7 @@ pub unsafe extern "C" fn zend_register_ini_entries(
     }
     return FAILURE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_unregister_ini_entries_ex(
+pub unsafe fn zend_unregister_ini_entries_ex(
     mut module_number: ::core::ffi::c_int,
     mut module_type: ::core::ffi::c_int,
 ) {
@@ -829,8 +824,7 @@ pub unsafe extern "C" fn zend_unregister_ini_entries_ex(
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_unregister_ini_entries(mut module_number: ::core::ffi::c_int) {
+pub unsafe fn zend_unregister_ini_entries(mut module_number: ::core::ffi::c_int) {
     let mut module: *mut zend_module_entry = ::core::ptr::null_mut::<zend_module_entry>();
     let mut __ht: *const HashTable = &raw mut module_registry;
     let mut _idx: uint32_t = (*__ht).nNumUsed;
@@ -875,8 +869,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry(
         false,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_alter_ini_entry_chars(
+pub unsafe fn zend_alter_ini_entry_chars(
     mut name: *mut zend_string,
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
@@ -897,8 +890,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_chars(
     zend_string_release(new_value as *mut zend_string);
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_alter_ini_entry_chars_ex(
+pub unsafe fn zend_alter_ini_entry_chars_ex(
     mut name: *mut zend_string,
     mut value: *const ::core::ffi::c_char,
     mut value_length: size_t,
@@ -914,8 +906,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_chars_ex(
     zend_string_release(new_value as *mut zend_string);
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_alter_ini_entry_ex(
+pub unsafe fn zend_alter_ini_entry_ex(
     mut name: *mut zend_string,
     mut new_value: *mut zend_string,
     mut modify_type: ::core::ffi::c_int,
@@ -1054,8 +1045,7 @@ pub unsafe extern "C" fn zend_alter_ini_entry_ex(
     }
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_restore_ini_entry(
+pub unsafe fn zend_restore_ini_entry(
     mut name: *mut zend_string,
     mut stage: ::core::ffi::c_int,
 ) -> zend_result {
@@ -1096,8 +1086,7 @@ pub unsafe fn zend_ini_register_displayer(
     (*ini_entry).displayer = displayer;
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_long(
+pub unsafe fn zend_ini_long(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
@@ -1130,8 +1119,7 @@ pub unsafe extern "C" fn zend_ini_long(
     }
     return 0 as zend_long;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_double(
+pub unsafe fn zend_ini_double(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
@@ -1162,8 +1150,7 @@ pub unsafe extern "C" fn zend_ini_double(
     }
     return 0.0f64;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_string_ex(
+pub unsafe fn zend_ini_string_ex(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
@@ -1176,8 +1163,7 @@ pub unsafe extern "C" fn zend_ini_string_ex(
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_string(
+pub unsafe fn zend_ini_string(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: ::core::ffi::c_int,
@@ -1189,8 +1175,7 @@ pub unsafe extern "C" fn zend_ini_string(
         ::core::ptr::null_mut::<::core::ffi::c_char>()
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_str_ex(
+pub unsafe fn zend_ini_str_ex(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: bool,
@@ -1223,8 +1208,7 @@ pub unsafe extern "C" fn zend_ini_str_ex(
         return ::core::ptr::null_mut::<zend_string>();
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_str(
+pub unsafe fn zend_ini_str(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
     mut orig: bool,
@@ -1239,8 +1223,7 @@ pub unsafe extern "C" fn zend_ini_str(
     }
     return return_value;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_get_value(mut name: *mut zend_string) -> *mut zend_string {
+pub unsafe fn zend_ini_get_value(mut name: *mut zend_string) -> *mut zend_string {
     let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
     ini_entry = zend_hash_find_ptr(executor_globals.ini_directives, name as *mut zend_string)
         as *mut zend_ini_entry;
@@ -1254,8 +1237,7 @@ pub unsafe extern "C" fn zend_ini_get_value(mut name: *mut zend_string) -> *mut 
         return ::core::ptr::null_mut::<zend_string>();
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
+pub unsafe fn zend_ini_parse_bool(mut str: *mut zend_string) -> bool {
     // pure-Rust line: logic in forbid zend_ini_quantity_core;
     // locale isspace passed in.
     let bytes: &[u8] = ::core::slice::from_raw_parts(
@@ -1309,8 +1291,7 @@ unsafe extern "C" fn zend_ini_parse_quantity_internal(
     };
     return retval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_parse_quantity(
+pub unsafe fn zend_ini_parse_quantity(
     mut value: *mut zend_string,
     mut errstr: *mut *mut zend_string,
 ) -> zend_long {
@@ -1324,8 +1305,7 @@ pub unsafe extern "C" fn zend_ini_parse_uquantity(
 ) -> zend_ulong {
     return zend_ini_parse_quantity_internal(value, ZEND_INI_PARSE_QUANTITY_UNSIGNED, errstr);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_parse_quantity_warn(
+pub unsafe fn zend_ini_parse_quantity_warn(
     mut value: *mut zend_string,
     mut setting: *mut zend_string,
 ) -> zend_long {
@@ -1342,8 +1322,7 @@ pub unsafe extern "C" fn zend_ini_parse_quantity_warn(
     }
     return retval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_parse_uquantity_warn(
+pub unsafe fn zend_ini_parse_uquantity_warn(
     mut value: *mut zend_string,
     mut setting: *mut zend_string,
 ) -> zend_ulong {
