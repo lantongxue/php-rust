@@ -94,7 +94,6 @@ extern "C" {
         ctx: *mut dom_html5_serialize_context,
         node: *const xmlNode,
     ) -> zend_result;
-    static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn xmlStrEqual(str1: *const xmlChar, str2: *const xmlChar) -> ::core::ffi::c_int;
     fn xmlStrlen(str: *const xmlChar) -> ::core::ffi::c_int;

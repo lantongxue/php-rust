@@ -219,8 +219,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    static zend_tolower_map: [::core::ffi::c_uchar; 256];
-    static zend_toupper_map: [::core::ffi::c_uchar; 256];
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);

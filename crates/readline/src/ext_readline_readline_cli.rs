@@ -108,7 +108,6 @@ extern "C" {
     fn _emalloc_16() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    static mut zend_empty_string: *mut zend_string;
     fn zend_hash_get_current_key_ex(
         ht: *const HashTable,
         str_index: *mut *mut zend_string,

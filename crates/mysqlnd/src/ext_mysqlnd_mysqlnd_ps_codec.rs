@@ -9,8 +9,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> *mut zend_string;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_gcvt(
         value: ::core::ffi::c_double,

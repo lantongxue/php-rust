@@ -104,7 +104,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    static mut executor_globals: zend_executor_globals;
     fn get_active_function_or_method_name() -> *mut zend_string;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

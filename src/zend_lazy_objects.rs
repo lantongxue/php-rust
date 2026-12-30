@@ -108,7 +108,6 @@ extern "C" {
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
-    static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_ref_add_type_source(
         source_list: *mut zend_property_info_source_list,

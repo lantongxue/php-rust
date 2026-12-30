@@ -308,8 +308,6 @@ extern "C" {
         str2: *const ::core::ffi::c_char,
         str2_len: size_t,
     ) -> *mut zend_string;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_str_find(
         ht: *const HashTable,

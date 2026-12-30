@@ -62,7 +62,6 @@ extern "C" {
     );
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
     fn zend_register_long_constant(
         name: *const ::core::ffi::c_char,
         name_len: size_t,

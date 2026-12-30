@@ -215,8 +215,6 @@ extern "C" {
         handle: *mut zend_file_handle,
         filename: *mut zend_string,
     );
-    static zend_tolower_map: [::core::ffi::c_uchar; 256];
-    static zend_toupper_map: [::core::ffi::c_uchar; 256];
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,

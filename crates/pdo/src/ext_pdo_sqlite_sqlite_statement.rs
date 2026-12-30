@@ -29,7 +29,6 @@ extern "C" {
     fn add_next_index_string(arg: *mut zval, str: *const ::core::ffi::c_char) -> zend_result;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;

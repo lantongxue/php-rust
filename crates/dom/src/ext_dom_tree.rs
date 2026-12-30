@@ -49,8 +49,6 @@ extern "C" {
     fn xmlUnlinkNode(cur: xmlNodePtr);
     fn xmlFreeNode(cur: xmlNodePtr);
     static mut xmlFree: xmlFreeFunc;
-    static mut dom_node_class_entry: *mut zend_class_entry;
-    static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

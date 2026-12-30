@@ -87,7 +87,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
     fn zend_hash_str_find(
         ht: *const HashTable,
         key: *const ::core::ffi::c_char,

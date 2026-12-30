@@ -181,7 +181,6 @@ extern "C" {
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     fn zend_memory_reset_peak_usage();
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_hash_init(
         ht: *mut HashTable,

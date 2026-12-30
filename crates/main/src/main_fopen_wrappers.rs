@@ -90,7 +90,6 @@ extern "C" {
     fn _emalloc_1536() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    static mut zend_empty_string: *mut zend_string;
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_stream_open(handle: *mut zend_file_handle) -> zend_result;
     static mut executor_globals: zend_executor_globals;

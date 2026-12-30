@@ -34,7 +34,6 @@ extern "C" {
     fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
     fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

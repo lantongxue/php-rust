@@ -143,7 +143,6 @@ extern "C" {
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_handle_delayed_oom();
     static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     fn _zend_new_array_0() -> *mut HashTable;

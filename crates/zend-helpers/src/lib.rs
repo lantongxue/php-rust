@@ -5312,8 +5312,6 @@ pub struct _pdo_dbh_t {
 }
 extern "C" {
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
-    static mut timelib_month_lookup: [timelib_lookup_table; 0];
-    static mut timelib_relunit_lookup: [timelib_relunit; 0];
 }
 
 // support decls copied from TU definitions (round 114)

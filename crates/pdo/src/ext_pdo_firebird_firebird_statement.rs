@@ -107,7 +107,6 @@ extern "C" {
     fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
     fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
     static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
     fn zend_hash_destroy(ht: *mut HashTable);
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;

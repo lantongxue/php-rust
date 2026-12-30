@@ -2112,14 +2112,8 @@ fn php_auto_globals_create_globals(mut name: *mut zend_string) -> bool {
 }
 #[no_mangle]
 pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_functions) {
-    extern "C" {
-        #[link_name = "ini_scanner_globals"]
-        static mut ini_scanner_globals_0: zend_ini_scanner_globals;
-    }
-    extern "C" {
-        #[link_name = "language_scanner_globals"]
-        static mut language_scanner_globals_0: zend_php_scanner_globals;
-    }
+    
+    
     zend_cpu_startup();
     zend_random_bytes = (*utility_functions).random_bytes_function;
     zend_random_bytes_insecure = (*utility_functions).random_bytes_insecure_function;

@@ -254,7 +254,6 @@ extern "C" {
         str2_len: size_t,
     ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
     fn _zend_hash_init(
         ht: *mut HashTable,

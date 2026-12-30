@@ -137,7 +137,6 @@ extern "C" {
         fallible: bool,
     ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     fn _zend_hash_init(

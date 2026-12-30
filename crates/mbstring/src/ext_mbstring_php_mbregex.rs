@@ -84,7 +84,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    static mut zend_empty_string: *mut zend_string;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,

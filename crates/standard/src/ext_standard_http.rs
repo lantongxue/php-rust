@@ -106,7 +106,6 @@ extern "C" {
         str3: *const ::core::ffi::c_char,
         str3_len: size_t,
     ) -> *mut zend_string;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;

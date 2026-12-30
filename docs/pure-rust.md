@@ -23,6 +23,30 @@
 - 验证口径与主线一致：构建 + 本地测试 + .phpt 子集与 C 版
   oracle 对比；未经验证不推送；首跑抖动如实记录。
 
+## dl/zend_test 口径登记（2026-12-29 新口径，217 个 .phpt）
+
+不考虑外部 C 扩展后，动态加载相关测试逐个登记、不静默排除
+（普查报告 proactivity/128-wave1/07-dl-zend-test.md，分类按
+php-src 测试语义、非实跑）：去重并集 217 = 静态注册可跑
+199 / 明确不做 6 / 需评估 12。静态组前提：`extension=`/
+`zend_extension=`/`dl()` 按名（或名.so、路径尾名）解析到
+静态注册表、已加载容忍或按期望报错，zend_test/dl_test
+测试专用在场不进生产 php -m 名单。zend_test 159 全静态
+可跑（全仓声明 --EXTENSIONS-- zend_test 共 308，排期按
+308 算）。明确不做 6：skeleton 模板 3（%EXTNAME% 占位）、
+com_dotnet bug77578（用户明确不做）、opcache gh18417
+（Windows SHM，Linux 双边 skip）、run-test
+extensions-shared（静态构建按设计 skip）。需评估 12：
+dl_test 临时模块语义 9（frameless_temporary、
+frameless_temporary_opcache、opcache_temporary_strings、
+gh8466、dl-001/002/003、dl-use_register_functions_directly、
+gh17211）、file_cache_frameless_handler（扩展集变化与
+system_id）、sapi/cli ext_loading（加载解析与失败文案）、
+bug80092（.so 存在性 skip 门）。待定三决策：dl_test 按需
+临时注册模拟（dl 时注册、请求结束注销；frameless 失效
+handler 地址只能行为等价）、加载解析与失败文案口径、
+.so 存在性 skip 门处理（占位/harness 垫片/接受差异登记）。
+
 ## 基线度量（2026-12-22 接手实测）
 
 接手时 pure `780a29a` 落后 main 19 个提交（main 已到 R559

@@ -97,7 +97,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
     fn zend_hash_real_finit_packed(ht: *mut HashTable, fallible: bool) -> zend_result;
     fn _zend_new_array_0() -> *mut HashTable;

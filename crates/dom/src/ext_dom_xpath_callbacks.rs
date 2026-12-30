@@ -160,8 +160,6 @@ extern "C" {
     fn xmlXPathNewString(val: *const xmlChar) -> xmlXPathObjectPtr;
     fn xmlXPathNewBoolean(val: ::core::ffi::c_int) -> xmlXPathObjectPtr;
     fn xmlXPathNewNodeSet(val: xmlNodePtr) -> xmlXPathObjectPtr;
-    static mut dom_node_class_entry: *mut zend_class_entry;
-    static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

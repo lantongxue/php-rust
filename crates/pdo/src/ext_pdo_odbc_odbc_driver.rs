@@ -78,8 +78,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_calloc(nmemb: size_t, len: size_t) -> *mut ::core::ffi::c_void;
-    static zend_tolower_map: [::core::ffi::c_uchar; 256];
-    static zend_toupper_map: [::core::ffi::c_uchar; 256];
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

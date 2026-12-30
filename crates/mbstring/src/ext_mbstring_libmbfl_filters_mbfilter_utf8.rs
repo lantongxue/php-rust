@@ -26,8 +26,6 @@ extern "C" {
         s1: *mut ::core::ffi::c_int,
         filter: *mut mbfl_convert_filter,
     ) -> ::core::ffi::c_int;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

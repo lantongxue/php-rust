@@ -23,7 +23,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut zend_empty_string: *mut zend_string;
     fn xmlUTF8Strndup(utf: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;
     fn xmlUTF8Strsub(
         utf: *const xmlChar,

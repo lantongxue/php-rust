@@ -93,7 +93,6 @@ extern "C" {
         key: *mut zend_string,
     ) -> *mut zval;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    static mut executor_globals: zend_executor_globals;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

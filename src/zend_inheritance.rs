@@ -224,7 +224,6 @@ extern "C" {
         str: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut zend_attribute;
-    static mut zend_observer_class_linked_observed: bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

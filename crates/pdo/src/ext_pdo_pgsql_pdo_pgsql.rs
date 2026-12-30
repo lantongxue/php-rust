@@ -111,7 +111,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn PQescapeIdentifier(
         conn: *mut PGconn,

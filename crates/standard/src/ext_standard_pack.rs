@@ -50,8 +50,6 @@ extern "C" {
         str2: *const ::core::ffi::c_char,
         str2_len: size_t,
     ) -> *mut zend_string;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_hash_index_update(
         ht: *mut HashTable,
         h: zend_ulong,

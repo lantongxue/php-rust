@@ -265,8 +265,6 @@ extern "C" {
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     fn zend_is_true(op: *const zval) -> bool;
-    static zend_tolower_map: [::core::ffi::c_uchar; 256];
-    static zend_toupper_map: [::core::ffi::c_uchar; 256];
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;

@@ -425,7 +425,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut language_scanner_globals: zend_php_scanner_globals;
     static mut zend_observer_function_declared_observed: bool;
-    static mut zend_observer_class_linked_observed: bool;
     fn _zend_observer_function_declared_notify(
         op_array: *mut zend_op_array,
         name: *mut zend_string,

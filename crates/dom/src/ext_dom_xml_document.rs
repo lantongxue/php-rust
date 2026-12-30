@@ -41,7 +41,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn xmlStrdup(cur: *const xmlChar) -> *mut xmlChar;
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
