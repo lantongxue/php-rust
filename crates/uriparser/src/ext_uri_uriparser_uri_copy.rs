@@ -1,16 +1,8 @@
+use crate::ext_uri_uriparser_uri_common::uriResetUriA;
+use crate::ext_uri_uriparser_uri_common::uriResetUriW;
+use crate::ext_uri_uriparser_uri_normalize::uriPreventLeakageA;
+use crate::ext_uri_uriparser_uri_normalize::uriPreventLeakageW;
 extern "C" {
-    fn uriResetUriW(uri: *mut UriUriW);
-    fn uriResetUriA(uri: *mut UriUriA);
-    fn uriPreventLeakageW(
-        uri: *mut UriUriW,
-        revertMask: ::core::ffi::c_uint,
-        memory: *mut UriMemoryManager,
-    );
-    fn uriPreventLeakageA(
-        uri: *mut UriUriA,
-        revertMask: ::core::ffi::c_uint,
-        memory: *mut UriMemoryManager,
-    );
     fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     fn uriCopyRangeAsNeededW(
         destRange: *mut UriTextRangeW,

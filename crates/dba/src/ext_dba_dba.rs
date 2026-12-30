@@ -1039,7 +1039,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_gdbm as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_gdbm as *const ())),
+            close: Some(dba_close_gdbm),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_gdbm as *const ())
                    ,
@@ -1083,7 +1083,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_dbm as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_dbm as *const ())),
+            close: Some(dba_close_dbm),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_dbm as *const ())
                    ,
@@ -1127,7 +1127,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_ndbm as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_ndbm as *const ())),
+            close: Some(dba_close_ndbm),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_ndbm as *const ())
                    ,
@@ -1172,7 +1172,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_cdb as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_cdb as *const ())),
+            close: Some(dba_close_cdb),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_cdb as *const ())
                    ,
@@ -1217,7 +1217,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_cdb as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_cdb as *const ())),
+            close: Some(dba_close_cdb),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_cdb as *const ())
                    ,
@@ -1261,7 +1261,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_db1 as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_db1 as *const ())),
+            close: Some(dba_close_db1),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_db1 as *const ())
                    ,
@@ -1305,7 +1305,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_db4 as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_db4 as *const ())),
+            close: Some(dba_close_db4),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_db4 as *const ())
                    ,
@@ -1351,7 +1351,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_inifile as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_inifile as *const ())),
+            close: Some(dba_close_inifile),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_inifile as *const ())
                    ,
@@ -1398,7 +1398,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_flatfile as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_flatfile as *const ())),
+            close: Some(dba_close_flatfile),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_flatfile as *const ())
                    ,
@@ -1443,7 +1443,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_tcadb as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_tcadb as *const ())),
+            close: Some(dba_close_tcadb),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_tcadb as *const ())
                    ,
@@ -1486,7 +1486,7 @@ static mut handler: [dba_handler; 12] = {
                 php_zend_helpers::transmute_const(dba_open_lmdb as *const ())
                    ,
             ),
-            close: Some(php_zend_helpers::transmute_const(dba_close_lmdb as *const ())),
+            close: Some(dba_close_lmdb),
             fetch: Some(
                 php_zend_helpers::transmute_const(dba_fetch_lmdb as *const ())
                    ,

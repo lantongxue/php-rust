@@ -2,6 +2,13 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_getc;
+use crate::ext_redis_library::redis_free_socket;
+use crate::ext_redis_library::redis_reply_depth_exceeded;
+use crate::ext_redis_library::redis_sock_free_auth;
+use crate::ext_redis_library::redis_sock_free_context;
+use crate::ext_redis_library::redis_sock_set_auth;
+use crate::ext_redis_library::redis_sock_set_read_timeout;
+use crate::ext_redis_redis_cmd::redis_cmd_cat_str;
 use php_zend_helpers::sys::{gettimeofday, strtoll};
 use php_zend_helpers::sys::{__errno_location, rand, strtod, strtol};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memset, strcasecmp, strchr, strcmp, strrchr};
@@ -103,24 +110,13 @@ extern "C" {
         cmd: *const ::core::ffi::c_char,
         sz: size_t,
     ) -> ::core::ffi::c_int;
-    fn redis_sock_set_read_timeout(
-        redis_sock: *mut RedisSock,
-        read_timeout: ::core::ffi::c_double,
-    );
     fn redis_sock_set_context(redis_sock: *mut RedisSock, ht: *mut HashTable);
-    fn redis_sock_set_auth(
-        redis_sock: *mut RedisSock,
-        user: *mut zend_string,
-        pass: *mut zend_string,
-    );
     fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
     fn redis_sock_reconnect(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
     fn redis_sock_read(
         redis_sock: *mut RedisSock,
         buf_len: *mut ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn redis_sock_free_context(redis_sock: *mut RedisSock);
-    fn redis_sock_free_auth(redis_sock: *mut RedisSock);
     fn redis_sock_disconnect(
         redis_sock: *mut RedisSock,
         force: ::core::ffi::c_int,
@@ -137,7 +133,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         retry_interval: ::core::ffi::c_long,
     ) -> *mut RedisSock;
-    fn redis_reply_depth_exceeded(redis_sock: *mut RedisSock);
     fn redis_read_vlinks_response(
         redis_sock: *mut RedisSock,
         z_ret: *mut zval,
@@ -163,17 +158,11 @@ extern "C" {
         redis_sock: *const RedisSock,
         key: *mut zend_string,
     ) -> *mut zend_string;
-    fn redis_free_socket(redis_sock: *mut RedisSock);
     fn redis_cmd_create(
         redis_sock: *mut RedisSock,
         kw: *const ::core::ffi::c_char,
         kwlen: size_t,
     ) -> *mut RedisCmd;
-    fn redis_cmd_cat_str(
-        cmd: *mut RedisCmd,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    );
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -5862,12 +5851,12 @@ pub unsafe fn cluster_zrange_resp(
         == REDIS_CTX_WITHSCORES as ::core::ffi::c_int as ::core::ffi::c_uint
     {
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_zipdbl_resp as *const ())
+            cluster_mbulk_zipdbl_resp
                ,
         )
     } else {
         Some(
-            php_zend_helpers::transmute_const(cluster_mbulk_resp as *const ())
+            cluster_mbulk_resp
                ,
         )
     };
@@ -7090,7 +7079,7 @@ pub unsafe fn cluster_acl_getuser_resp(
         c,
         ctx,
         Some(
-            php_zend_helpers::transmute_const(redis_read_acl_getuser_reply as *const ())
+            redis_read_acl_getuser_reply
                ,
         ),
     );

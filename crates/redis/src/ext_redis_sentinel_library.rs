@@ -7,11 +7,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn redis_sock_set_err(
-        redis_sock: *mut RedisSock,
-        msg: *const ::core::ffi::c_char,
-        msg_len: ::core::ffi::c_int,
-    );
     fn redis_sock_gets(
         redis_sock: *mut RedisSock,
         buf: *mut ::core::ffi::c_char,
@@ -30,7 +25,6 @@ extern "C" {
         z_tab: *mut zval,
         ctx: RedisCmdCtx,
     ) -> ::core::ffi::c_int;
-    fn redis_free_socket(redis_sock: *mut RedisSock);
     static std_object_handlers: zend_object_handlers;
     fn object_properties_init(
         object: *mut zend_object,
@@ -314,6 +308,8 @@ pub type FailableResultCallback = php_zend_layout::FailableResultCallback<zend_e
 pub type redis_object = php_zend_layout::RedisObject<RedisSock, zend_object>;
 pub type redis_sentinel_object = redis_object;
 use php_zend_helpers::atoi;
+use crate::ext_redis_library::redis_free_socket;
+use crate::ext_redis_library::redis_sock_set_err;
 use php_zend_helpers::sys::{memcpy};
 
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;

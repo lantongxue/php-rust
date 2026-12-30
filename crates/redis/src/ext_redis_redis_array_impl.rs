@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_library::redis_hash_str_find_type;
+use crate::ext_redis_library::redis_sock_set_auth;
 use php_zend_helpers::sys::{__ctype_toupper_loc, qsort};
 use php_zend_helpers::sys::{memcpy, strchr, strcmp, strlen, strrchr};
 use crate::ext_redis_library::redis_conf_double;
@@ -25,11 +26,6 @@ extern "C" {
     );
     fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
     fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
-    fn redis_sock_set_auth(
-        redis_sock: *mut RedisSock,
-        user: *mut zend_string,
-        pass: *mut zend_string,
-    );
     fn redis_sock_server_open(redis_sock: *mut RedisSock) -> ::core::ffi::c_int;
     fn redis_sock_create(
         type_0: RedisSockType,
