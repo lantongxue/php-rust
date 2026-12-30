@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{free, strcmp};
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
 use crate::ext_xdebug_lib_arg::xdebug_join;
@@ -30,7 +31,6 @@ extern "C" {
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
-    fn php_globfree(_: *mut php_glob_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

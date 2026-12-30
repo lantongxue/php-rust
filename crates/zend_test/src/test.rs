@@ -7,6 +7,10 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_opcache::ext_opcache_zend_accelerator_api::opcache_preloading;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_struct_free;
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, dlsym, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{free, malloc, memcpy, memset, raise, strlen};
 use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
@@ -48,7 +52,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn php_uri_struct_free(uri: *mut php_uri);
     fn php_uri_parse_to_struct(
         uri_parser: *const php_uri_parser,
         uri_str: *const ::core::ffi::c_char,
@@ -133,7 +136,6 @@ extern "C" {
         module_number: ::core::ffi::c_int,
         module_type: ::core::ffi::c_int,
     );
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_long(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -499,8 +501,6 @@ extern "C" {
         ...
     );
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn zend_mark_internal_attribute(
         ce: *mut zend_class_entry,
     ) -> *mut zend_internal_attribute;

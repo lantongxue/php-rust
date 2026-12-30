@@ -1,4 +1,6 @@
 use php_c2rust_standard::ext_standard_html::php_next_utf8_char;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{memcpy, memset, strcasecmp, strlen};
 use crate::ext_xml_compat::php_XML_ErrorString;
@@ -210,8 +212,6 @@ extern "C" {
         ...
     );
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     fn xmlDictSetLimit(dict: xmlDictPtr, limit: size_t) -> size_t;
 }
 pub type size_t = usize;

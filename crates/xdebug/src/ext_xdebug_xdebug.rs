@@ -1,4 +1,7 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_c2rust_main::main_php_ini::display_ini_entries;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{getenv, isatty, memset, strcasecmp, strchr, strlen, strncmp};
 use crate::ext_xdebug_base_base::xdebug_include_or_eval_handler;
 use crate::ext_xdebug_base_base::xdebug_base_minit;
@@ -130,7 +133,6 @@ extern "C" {
         modify_type: ::core::ffi::c_int,
         stage: ::core::ffi::c_int,
     ) -> zend_result;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_boolean_displayer_cb(
         ini_entry: *mut zend_ini_entry,
         type_0: ::core::ffi::c_int,
@@ -171,8 +173,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
