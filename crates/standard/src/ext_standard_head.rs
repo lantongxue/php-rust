@@ -1,10 +1,11 @@
+use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_llist::zend_llist_apply_with_argument;
 use php_zend_helpers::decl4::{sapi_header_op, sapi_send_headers};
 use php_zend_helpers::core_api3::{php_format_date, php_time, zend_parse_arg_long_slow};
 use php_zend_helpers::core_api2::{get_active_function_name, zend_try_assign_typed_ref_empty_string, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string};
 use php_c2rust_main::main_output::php_output_get_start_filename;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_is_true, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_safe_dtor};
 use php_zend_helpers::sys::{strpbrk};
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_main::main_output::php_output_get_start_lineno;

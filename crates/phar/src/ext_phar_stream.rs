@@ -1,10 +1,11 @@
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::zend_hash_del;
 use php_zend_core::zend_hash::zend_hash_rehash;
 use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_read, _php_stream_seek, _php_stream_write};
 use php_c2rust_standard::ext_standard_url::php_url_free;
-use php_zend_helpers::core_api::{php_error_docref, zend_binary_strcasecmp, zend_spprintf, zend_strpprintf, zend_strpprintf_unchecked};
+use php_zend_helpers::core_api::{php_error_docref, zend_spprintf, zend_strpprintf, zend_strpprintf_unchecked};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncasecmp, strncmp, strrchr};

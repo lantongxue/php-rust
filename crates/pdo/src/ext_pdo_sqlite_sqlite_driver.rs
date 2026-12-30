@@ -1,8 +1,9 @@
+use php_zend_core::zend_operators::zend_i64_to_str;
 use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::__zend_strdup;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
-use php_zend_helpers::core_api3::{php_pdo_get_exception, zend_i64_to_str};
+use php_zend_helpers::core_api3::{php_pdo_get_exception};
 use php_zend_helpers::core_api2::{expand_filepath, get_active_function_or_method_name, zend_release_fcall_info_cache};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{add_next_index_long, add_next_index_string, php_error_docref, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor};

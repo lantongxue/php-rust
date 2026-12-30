@@ -1,3 +1,4 @@
+use php_zend_core::zend_operators::zend_memnrstr_ex;
 use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrndup;
@@ -48,12 +49,6 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn zend_memnrstr_ex(
-        haystack: *const ::core::ffi::c_char,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        end: *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
     static mut phar_globals: zend_phar_globals;
 }
 pub type size_t = usize;

@@ -1,3 +1,20 @@
+use php_zend_core::zend_operators::add_function;
+use php_zend_core::zend_operators::convert_to_array;
+use php_zend_core::zend_operators::is_numeric_str_function;
+use php_zend_core::zend_operators::mul_function;
+use php_zend_core::zend_operators::numeric_compare_function;
+use php_zend_core::zend_operators::string_case_compare_function;
+use php_zend_core::zend_operators::string_compare_function;
+use php_zend_core::zend_operators::string_locale_compare_function;
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
+use php_zend_core::zend_operators::zend_binary_strcmp;
+use php_zend_core::zend_operators::zend_compare;
+use php_zend_core::zend_operators::zend_is_identical;
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_operators::zend_long_to_str;
+use php_zend_core::zend_operators::zend_string_toupper_ex;
+use php_zend_core::zend_operators::zendi_smart_strcmp;
+use php_zend_core::zend_operators::zendi_smart_streq;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_efree_1024;
 use php_zend_core::zend_alloc::_efree_112;
@@ -64,10 +81,10 @@ use php_zend_core::zend_hash::zend_hash_rehash;
 use php_zend_core::zend_hash::zend_hash_to_packed;
 use php_zend_core::zend_variables::zval_add_ref;
 use php_zend_core::zend_strtod::zend_strtod;
-use php_zend_helpers::decl8::{string_case_compare_function, string_compare_function, string_locale_compare_function};
-use php_zend_helpers::core_api2::{convert_to_array, get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_binary_strcmp, zend_call_function, zend_compare, zend_is_identical, zend_string_toupper_ex, zend_try_assign_typed_ref_zval_ex};
+
+use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_try_assign_typed_ref_zval_ex};
 use php_c2rust_main::main_main::php_error_docref_unchecked;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_null, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_get_current_data_ex, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_long_to_str, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_ptr_dtor, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_null, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_error, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_get_current_data_ex, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_hash_update, zend_parse_parameters, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{strcoll};
 use php_zend_helpers::sys::{free, memcpy, memset};
@@ -129,16 +146,6 @@ extern "C" {
         swp: swap_func_t,
     );
     static zend_empty_array: HashTable;
-    fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_numeric_str_function(
-        str: *const zend_string,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-    ) -> uint8_t;
-    fn numeric_compare_function(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
-    fn zendi_smart_streq(s1: *mut zend_string, s2: *mut zend_string) -> bool;
-    fn zendi_smart_strcmp(s1: *mut zend_string, s2: *mut zend_string) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
     fn zend_use_resource_as_offset(dim: *const zval);

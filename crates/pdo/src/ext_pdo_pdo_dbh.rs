@@ -1,3 +1,9 @@
+use php_zend_core::zend_operators::is_numeric_str_function;
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_object_handlers::zend_std_get_method;
+use php_zend_core::zend_object_handlers::zend_std_get_properties;
+use php_zend_core::zend_object_handlers::zend_std_write_property;
+use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::__zend_strdup;
 use php_zend_core::zend_alloc::_ecalloc;
@@ -12,9 +18,9 @@ use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_list_close;
 use php_zend_core::zend_list::zend_register_persistent_resource;
 use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, zend_lookup_class, zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_std_write_property, zend_str_tolower_copy, zend_update_property, zend_update_property_long, zend_update_property_str, zend_update_property_string};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, zend_lookup_class, zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_update_property, zend_update_property_long, zend_update_property_str, zend_update_property_string};
 use php_c2rust_main::main_php_ini::cfg_get_string;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_long, add_next_index_null, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_error, zend_hash_destroy, zend_hash_index_find, zend_is_true, zend_parse_parameters, zend_spprintf, zend_std_get_properties, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_long, add_next_index_null, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_error, zend_hash_destroy, zend_hash_index_find, zend_parse_parameters, zend_spprintf, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, memcpy, memset, strchr, strcmp, strlen, strncmp};
 use crate::ext_pdo_pdo::pdo_dbstmt_ce;
@@ -39,11 +45,6 @@ extern "C" {
     ) -> *mut pdo_driver_t;
     static mut pdo_dbh_ce: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_method(
-        obj_ptr: *mut *mut zend_object,
-        method_name: *mut zend_string,
-        key: *const zval,
-    ) -> *mut zend_function;
     fn zend_replace_error_handling(
         error_handling: zend_error_handling_t,
         exception_class: *mut zend_class_entry,
@@ -70,11 +71,6 @@ extern "C" {
     );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn is_numeric_str_function(
-        str: *const zend_string,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-    ) -> uint8_t;
     static mut executor_globals: zend_executor_globals;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,

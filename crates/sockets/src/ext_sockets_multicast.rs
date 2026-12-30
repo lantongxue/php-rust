@@ -1,7 +1,9 @@
+use php_zend_core::zend_operators::convert_to_long;
+use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_alloc::_ecalloc;
-use php_zend_helpers::core_api2::{convert_to_long};
+
 use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_str_find, zend_is_true, zend_value_error, zend_zval_value_name, zval_try_get_string_func};
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_str_find, zend_value_error, zend_zval_value_name, zval_try_get_string_func};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{ioctl};
 use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop, setsockopt};

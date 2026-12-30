@@ -11,6 +11,18 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_operators::zend_compare_symbol_tables;
+use php_zend_core::zend_object_handlers::zend_get_property_info;
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_operators::zend_long_to_str;
+use php_zend_core::zend_object_handlers::zend_std_compare_objects;
+use php_zend_core::zend_object_handlers::zend_std_get_properties;
+use php_zend_core::zend_object_handlers::zend_std_get_properties_for;
+use php_zend_core::zend_object_handlers::zend_std_get_property_ptr_ptr;
+use php_zend_core::zend_object_handlers::zend_std_has_property;
+use php_zend_core::zend_object_handlers::zend_std_read_property;
+use php_zend_core::zend_object_handlers::zend_std_unset_property;
+use php_zend_core::zend_object_handlers::zend_std_write_property;
 use php_zend_core::zend_lazy_objects::zend_lazy_object_init;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_copy;
@@ -28,9 +40,9 @@ use php_zend_core::zend_objects::zend_objects_clone_members;
 use php_zend_core::zend_hash::zend_proptable_to_symtable;
 use php_zend_core::zend_variables::zval_add_ref;
 use php_zend_core::zend_iterators::zend_iterator_init;
-use php_zend_helpers::core_api2::{zend_compare_symbol_tables, zend_lookup_class, zend_register_internal_class_with_flags, zend_std_compare_objects, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_unset_property, zend_std_write_property};
+use php_zend_helpers::core_api2::{zend_lookup_class, zend_register_internal_class_with_flags};
 use crate::ext_spl_exceptions::spl_ce_InvalidArgumentException;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, object_properties_init, php_error_docref, zend_array_dup, zend_class_implements, zend_error, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_long_to_str, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, object_properties_init, php_error_docref, zend_array_dup, zend_class_implements, zend_error, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_index_find, zend_hash_index_update, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_next_index_insert, zend_hash_update, zend_parse_parameters, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_spl_iterators::spl_ce_RecursiveIterator;
@@ -60,15 +72,6 @@ extern "C" {
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn zend_get_property_info(
-        ce: *const zend_class_entry,
-        member: *mut zend_string,
-        silent: ::core::ffi::c_int,
-    ) -> *mut _zend_property_info;
-    fn zend_std_get_properties_for(
-        obj: *mut zend_object,
-        purpose: zend_prop_purpose,
-    ) -> *mut HashTable;
     fn zend_illegal_container_offset(
         container: *const zend_string,
         offset: *const zval,
