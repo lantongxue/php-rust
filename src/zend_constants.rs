@@ -1,4 +1,5 @@
 use crate::zend_variables::zval_internal_ptr_dtor;
+use php_zend_helpers::sys::{free, malloc, memcpy, strlen, strrchr};
 use crate::zend_alloc::_efree;
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_apply_with_argument;
@@ -44,18 +45,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strrchr(
-        __s: *const ::core::ffi::c_char,
-        __c: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_throw_error(

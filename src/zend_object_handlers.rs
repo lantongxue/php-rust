@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_execute::zend_object_released_while_assigning_to_property_error;
+use php_zend_helpers::sys::{strcmp, strlen};
 use crate::zend_API::zend_wrong_parameter_error;
 use crate::zend_API::zend_wrong_parameters_none_error;
 use crate::zend_alloc::_efree;
@@ -87,11 +88,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    fn strcmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,

@@ -1,23 +1,11 @@
-use php_zend_helpers::sys::{__errno_location, kill};
+use php_zend_helpers::sys::{__errno_location, getpid, kill, memcpy, memset, sigemptyset};
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn getpid() -> __pid_t;
-    fn sigemptyset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaddset(__set: *mut sigset_t, __signo: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn sigdelset(__set: *mut sigset_t, __signo: ::core::ffi::c_int) -> ::core::ffi::c_int;

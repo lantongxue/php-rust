@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_ast::zend_ast_process;
+use php_zend_helpers::sys::{strlen, strstr};
 use crate::zend_execute::execute_ex;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 
@@ -42,11 +43,6 @@ extern "C" {
         file_handle: *mut zend_file_handle,
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
-    fn strstr(
-        __haystack: *const ::core::ffi::c_char,
-        __needle: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;

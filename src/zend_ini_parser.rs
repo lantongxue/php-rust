@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_get_configuration_directive;
+use php_zend_helpers::sys::{free, getenv, malloc, memchr, memcpy, strlen};
 use crate::zend_alloc::_efree;
 use crate::zend_operators::_convert_to_string;
 use crate::zend_variables::zval_copy_ctor_func;
@@ -42,20 +43,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static mut zend_getenv: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, size_t, *mut ::core::ffi::c_char>;
     static mut ini_scanner_globals: zend_ini_scanner_globals;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn getenv(__name: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memchr(
-        __s: *const ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn stpcpy(
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,

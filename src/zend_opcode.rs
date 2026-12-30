@@ -1,4 +1,5 @@
 use crate::zend_variables::zval_internal_ptr_dtor;
+use php_zend_helpers::sys::{free, memcpy, memset};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -37,17 +38,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

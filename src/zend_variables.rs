@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_ast::zend_ast_ref_destroy;
+use php_zend_helpers::sys::{free};
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;
 use crate::zend_alloc::_efree_112;
@@ -49,7 +50,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

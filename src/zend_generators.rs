@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_observer::zend_observer_generator_resume;
+use php_zend_helpers::sys::{memcpy, memset, strlen};
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -46,17 +47,6 @@ extern "C" {
         op_num: uint32_t,
         catch_op_num: uint32_t,
     );
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,

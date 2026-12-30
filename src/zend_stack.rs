@@ -1,10 +1,6 @@
 use crate::zend_alloc::_efree;
+use php_zend_helpers::sys::{memcpy};
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,

@@ -1,6 +1,6 @@
 use crate::zend_alloc::_efree;
+use php_zend_helpers::sys::{free};
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
     fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,

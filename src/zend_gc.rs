@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_weakrefs::zend_weakmap_get_gc;
+use php_zend_helpers::sys::{free, strlen};
 use crate::zend_alloc::_efree;
 use crate::zend_hash::zend_hash_destroy;
 use crate::zend_objects::zend_objects_destroy_object;
@@ -36,8 +37,6 @@ extern "C" {
     fn zend_fiber_suspend(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
     fn zend_fiber_start(fiber: *mut zend_fiber, return_value: *mut zval) -> zend_result;
     fn zend_fiber_resume(fiber: *mut zend_fiber, value: *mut zval, return_value: *mut zval);
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,

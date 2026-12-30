@@ -36,7 +36,7 @@ use crate::zend_alloc::_efree_96;
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_apply_with_argument;
 use crate::zend_hash::zend_hash_destroy;
-use php_zend_helpers::sys::{__ctype_b_loc};
+use php_zend_helpers::sys::{__ctype_b_loc, __sigsetjmp, free, malloc, strlen, strtoll};
 use crate::zend::zend_printf;
 use crate::zend::zend_get_configuration_directive;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -62,14 +62,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static mut zend_write: zend_write_func_t;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut module_registry: HashTable;
@@ -123,8 +115,6 @@ extern "C" {
         s2: *const ::core::ffi::c_char,
         len2: size_t,
     ) -> ::core::ffi::c_int;
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;

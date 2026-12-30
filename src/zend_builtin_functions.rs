@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_error_zstr_at;
+use php_zend_helpers::sys::{memset, strlen, strncasecmp};
 use crate::zend_API::add_assoc_double_ex;
 use crate::zend_API::add_assoc_long_ex;
 use crate::zend_API::zend_wrong_parameter_error;
@@ -62,17 +63,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strncasecmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_get_properties_no_lazy_init(zobj: *mut zend_object) -> *mut HashTable;
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;

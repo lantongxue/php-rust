@@ -14,12 +14,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
@@ -179,6 +173,7 @@ pub type zend_object_dtor_obj_t = php_zend_layout::NominalObjectDtorObj;
 pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub type zend_string_init_interned_func_t = php_zend_layout::ZendStringInitInternedFuncT<zend_string>;
 use php_zend_helpers::zend_gc_delref;
+use php_zend_helpers::sys::{memset, strlen};
 use crate::zend_objects_API::zend_objects_store_del;
 
 static mut zend_iterator_class_entry: zend_class_entry = _zend_class_entry {

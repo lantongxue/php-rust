@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_API::zend_wrong_property_read;
+use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, memset, strlen};
 use crate::zend_API::zend_parse_arg_bool_weak;
 use crate::zend_API::zend_parse_arg_double_weak;
 use crate::zend_API::zend_parse_arg_str_weak;
@@ -73,24 +74,6 @@ extern "C" {
     fn zend_detach_symbol_table(execute_data: *mut zend_execute_data);
     fn zend_closure_from_frame(closure_zv: *mut zval, frame: *mut zend_execute_data);
     fn zend_attach_symbol_table(execute_data: *mut zend_execute_data);
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     fn zend_std_get_static_method(
         ce: *mut zend_class_entry,

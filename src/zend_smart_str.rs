@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_alloc::_erealloc2;
+use php_zend_helpers::sys::{strchr};
 use crate::zend_alloc::_ferealloc2;
 pub type _zend_ini_entry = php_zend_layout::ZendIniEntry<zend_string>;
 
@@ -45,8 +46,6 @@ extern "C" {
     static mut zend_printf_to_smart_str: Option<
         unsafe extern "C" fn(*mut smart_str, *const ::core::ffi::c_char, ::core::ffi::VaList) -> (),
     >;
-    fn strchr(__s: *const ::core::ffi::c_char, __c: ::core::ffi::c_int)
-        -> *mut ::core::ffi::c_char;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

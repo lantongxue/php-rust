@@ -1,4 +1,5 @@
 use crate::zend_alloc::_efree;
+use php_zend_helpers::sys::{free, strlen};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -35,8 +36,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_ini_string(
         name: *const ::core::ffi::c_char,
         name_length: size_t,

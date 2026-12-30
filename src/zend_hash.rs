@@ -1,4 +1,5 @@
 use crate::zend_alloc::zend_mm_delayed_error_or_panic;
+use php_zend_helpers::sys::{free, memcmp, memcpy, memset};
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;
 use crate::zend_alloc::_efree_112;
@@ -53,22 +54,6 @@ pub use ::core::arch::x86_64::{__m128i, _mm_cmpeq_epi8, _mm_setzero_si128, _mm_s
 // (typedef __m128i __m128i_u); c2rust used it without defining it.
 pub type __m128i_u = __m128i;
 extern "C" {
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,

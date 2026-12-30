@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_optimizer::zend_optimizer_get_called_func;
+use php_zend_helpers::sys::{memset};
 use crate::zend_alloc::_efree;
 use crate::zend_optimizer::zend_foreach_op_array;
 pub type _zend_function_entry = php_zend_layout::NominalFunctionEntry;
@@ -22,11 +23,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_320() -> *mut ::core::ffi::c_void;

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::block_pass::zend_optimizer_get_persistent_constant;
+use php_zend_helpers::sys::{memcpy};
 use crate::block_pass::zend_optimize_cfg;
 use crate::compact_literals::zend_optimizer_compact_literals;
 use crate::compact_vars::zend_optimizer_compact_vars;
@@ -48,11 +49,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_get_property_info(
         ce: *const zend_class_entry,
         member: *mut zend_string,

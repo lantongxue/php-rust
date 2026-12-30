@@ -6,13 +6,8 @@
     unused_assignments,
     unused_mut
 )]
-extern "C" {
-    fn strncmp(
-        __s1: *const ::core::ffi::c_char,
-        __s2: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
-}
+
+use php_zend_helpers::sys::{strncmp};
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint32_t = u32;

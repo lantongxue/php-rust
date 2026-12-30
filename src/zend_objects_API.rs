@@ -24,11 +24,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _erealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_2560() -> *mut ::core::ffi::c_void;
@@ -287,6 +282,7 @@ pub type zend_ini_entry = _zend_ini_entry;
 pub type zend_executor_globals = _zend_executor_globals;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{memset};
 use crate::zend_alloc::_efree;
 use crate::zend_gc::gc_remove_from_buffer;
 use crate::zend_objects::zend_object_std_dtor;

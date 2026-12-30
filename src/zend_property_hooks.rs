@@ -14,7 +14,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_check_property_access(
         zobj: *const zend_object,
         prop_info_name: *mut zend_string,
@@ -302,6 +301,7 @@ pub const IS_REFERENCE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{strlen};
 use crate::zend_alloc::_efree;
 use crate::zend_execute::zend_ref_add_type_source;
 use crate::zend_hash::zend_hash_iterator_del;

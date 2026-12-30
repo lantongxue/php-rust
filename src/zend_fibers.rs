@@ -2,7 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_exceptions::zend_create_graceful_exit;
-use php_zend_helpers::sys::{__errno_location, madvise, mmap, mprotect, munmap};
+use php_zend_helpers::sys::{__errno_location, __sigsetjmp, abort, madvise, memset, mmap, mprotect, munmap, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -32,14 +32,6 @@ extern "C" {
         gc_buffer: *mut zend_get_gc_buffer,
         generator: *mut zend_generator,
     ) -> *mut HashTable;
-    fn abort() -> !;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
-    fn strerror(__errnum: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_get_page_size() -> size_t;
@@ -115,8 +107,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
-    fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
-        -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_vm_stack_destroy();
     fn make_fcontext(

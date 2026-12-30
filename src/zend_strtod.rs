@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{free, malloc, memcpy};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -34,13 +35,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
 extern "C" {
-    fn malloc(__size: size_t) -> *mut ::core::ffi::c_void;
-    fn free(__ptr: *mut ::core::ffi::c_void);
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn snprintf(
         __s: *mut ::core::ffi::c_char,
         __maxlen: size_t,

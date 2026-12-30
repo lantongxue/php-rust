@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_hash::zend_hash_reverse_apply;
+use php_zend_helpers::sys::{strlen};
 use crate::zend_alloc::_efree;
 use crate::zend_execute::zend_ref_add_type_source;
 use crate::zend_hash::_zend_hash_init;
@@ -50,7 +51,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     fn zend_get_properties_no_lazy_init(zobj: *mut zend_object) -> *mut HashTable;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,

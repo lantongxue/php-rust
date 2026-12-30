@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_object_handlers::zend_std_get_constructor;
+use php_zend_helpers::sys::{memset};
 use crate::zend_alloc::_efree;
 use crate::zend_optimizer::zend_optimizer_get_class_entry;
 use crate::zend_optimizer::zend_optimizer_get_class_entry_from_op1;
@@ -44,11 +45,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
 extern "C" {
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_get_property_info(
         ce: *const zend_class_entry,
         member: *mut zend_string,

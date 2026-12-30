@@ -19,21 +19,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memset(
-        __s: *mut ::core::ffi::c_void,
-        __c: ::core::ffi::c_int,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn memcmp(
-        __s1: *const ::core::ffi::c_void,
-        __s2: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_96() -> *mut ::core::ffi::c_void;
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;
@@ -943,6 +928,7 @@ pub unsafe fn zend_build_dfg(
 }
 pub const ZEND_BITSET_ELM_SIZE: ::core::ffi::c_ulong = ::core::mem::size_of::<zend_ulong>() as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_bitset_len;
+use php_zend_helpers::sys::{memcmp, memcpy, memset};
 use crate::zend_alloc::_efree;
 
 use php_zend_helpers::zend_bitset_in;

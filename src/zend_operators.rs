@@ -4,7 +4,7 @@ use crate::zend_hash::zend_hash_merge;
 use crate::zend_variables::rc_dtor_func;
 use crate::zend_variables::zval_add_ref;
 use crate::zend_variables::zval_ptr_dtor;
-use php_zend_helpers::sys::{__ctype_tolower_loc, pow, setlocale, strcoll};
+use php_zend_helpers::sys::{__ctype_tolower_loc, memcpy, pow, setlocale, strcoll, strlen, strtoll};
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, _mm_add_epi8, _mm_and_si128, _mm_cmpgt_epi8, _mm_cmplt_epi8,
@@ -65,17 +65,6 @@ pub type __m128i_u = __m128i;
 
 extern "C" {
     fn __ctype_get_mb_cur_max() -> size_t;
-    fn strtoll(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_longlong;
-    fn memcpy(
-        __dest: *mut ::core::ffi::c_void,
-        __src: *const ::core::ffi::c_void,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn strlen(__s: *const ::core::ffi::c_char) -> size_t;
     static std_object_handlers: zend_object_handlers;
     static mut zend_ce_closure: *mut zend_class_entry;
     fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
