@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_close_lob_streams;
 use php_zend_helpers::sys::{PQfreemem, strtoul};
 use php_zend_helpers::sys::{strcmp, strlen, strncmp};
@@ -40,9 +41,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> size_t;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut zend_empty_string: *mut zend_string;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;

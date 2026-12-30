@@ -1,4 +1,5 @@
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
+use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -246,8 +247,6 @@ extern "C" {
     );
     fn zend_wrong_parameters_none_error();
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_is_true(op: *const zval) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;

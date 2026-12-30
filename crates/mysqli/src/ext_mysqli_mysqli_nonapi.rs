@@ -1,4 +1,5 @@
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_zend_helpers::sys::{calloc, strlen, strncasecmp};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_statistics::_mysqlnd_get_client_stats;
@@ -93,9 +94,6 @@ extern "C" {
     fn zend_argument_type_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn zend_llist_clean(l: *mut zend_llist);
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,

@@ -59,6 +59,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use ::core::ffi::{c_char, c_int, c_void};
+use php_zend_helpers::alloc::{_efree, _efree_32, _emalloc, _erealloc};
 use php_zend_helpers::sys::{free};
 
 use crate::ext_opcache_jit_zend_jit_ir::{
@@ -180,8 +181,6 @@ pub struct zend_reference {
 extern "C" {
     static mut compiler_globals: [u8;
     616];
-    fn _emalloc(size: usize) -> *mut c_void;
-    fn _efree_32(ptr: *mut c_void);
     fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
@@ -248,7 +247,6 @@ extern "C" {
     fn zend_hash_next_index_insert_new(ht: *mut HashTable, p_data: *mut zval) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn _efree(ptr: *mut c_void);
     fn _safe_erealloc(
         ptr: *mut c_void,
         nmemb: usize,
@@ -3689,11 +3687,7 @@ pub const HELP603A_VM_STACK_HEADER_SLOTS: usize = 2;
 // ---- against sibling parts, e.g. zval_ptr_dtor) ----
 
 extern "C" {
-    // _erealloc (zend_alloc.h:88); perealloc(ptr, size, 0)
-    // is erealloc(ptr, size) (zend_alloc.h:217) and
-    // erealloc is _erealloc with file/line args that are
-    // empty in this build (zend_alloc.h:175).
-    fn _erealloc(ptr: *mut c_void, size: usize) -> *mut c_void;
+    // _erealloc (zend_alloc.h:88);
     // zend_hash_add_new (zend_hash.h:135).
     fn zend_hash_add_new(
         ht: *mut HashTable,

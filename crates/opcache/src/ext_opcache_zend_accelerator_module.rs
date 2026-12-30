@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__sigsetjmp, asctime, localtime};
 use php_zend_helpers::sys::{memcmp, strcmp, strlen};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
@@ -115,7 +116,6 @@ extern "C" {
         expected_type: zend_expected_type,
         arg: *mut zval,
     );
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut compiler_globals: _zend_compiler_globals;

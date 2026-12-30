@@ -1,4 +1,5 @@
 use crate::ext_mysqli_mysqli::mysqli_exception_class_entry;
+use php_zend_helpers::alloc::{_efree};
 extern "C" {
     static mut mysqli_globals: zend_mysqli_globals;
 
@@ -33,7 +34,6 @@ extern "C" {
     ) -> *mut zval;
     fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_wrong_parameters_none_error();
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,

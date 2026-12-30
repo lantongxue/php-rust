@@ -1,4 +1,5 @@
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_debug::mysqlnd_debug;
@@ -61,8 +62,6 @@ extern "C" {
     fn zend_wrong_parameters_none_error();
     fn zend_argument_value_error(arg_num: uint32_t, format: *const ::core::ffi::c_char, ...);
     fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _safe_erealloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,
@@ -75,7 +74,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn zend_llist_clean(l: *mut zend_llist);
     fn convert_to_long(op: *mut zval);
     static mut executor_globals: zend_executor_globals;

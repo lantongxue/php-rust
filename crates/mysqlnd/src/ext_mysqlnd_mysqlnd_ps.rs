@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::alloc::{_efree};
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_destroy;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_restore_state;
 use crate::ext_mysqlnd_mysqlnd_block_alloc::mysqlnd_mempool_save_state;
@@ -38,7 +39,6 @@ extern "C" {
         zv: *mut zval,
         strict: bool,
     ) -> zend_result;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_llist_clean(l: *mut zend_llist);
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);

@@ -1,4 +1,5 @@
 use php_c2rust_main::main_variables::php_default_treat_data;
+use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup};
 use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{strtok_r};
 use php_zend_helpers::sys::{strchr, strlen};
@@ -33,10 +34,6 @@ extern "C" {
         error_mode: ::core::ffi::c_uint,
         num_errors: *mut ::core::ffi::c_uint,
     ) -> *mut zend_string;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _estrdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
-    fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn _fecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;

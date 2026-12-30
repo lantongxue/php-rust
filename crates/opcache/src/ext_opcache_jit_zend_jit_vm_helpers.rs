@@ -56,6 +56,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use ::core::ffi::{c_char, c_int, c_void};
+use php_zend_helpers::alloc::{_efree};
 
 use crate::ext_opcache_jit_zend_jit_ir::{
     executor_globals, func_fn_flags, func_scope, func_type, jit_globals, op_array_fn_flags,
@@ -148,7 +149,6 @@ extern "C" {
     fn zend_objects_store_del(obj: *mut c_void);
     fn gc_possible_root(p: *mut c_void);
     fn rc_dtor_func(p: *mut c_void);
-    fn _efree(ptr: *mut c_void);
 }
 
 /// The (execute_data, opline) pair the GCC global

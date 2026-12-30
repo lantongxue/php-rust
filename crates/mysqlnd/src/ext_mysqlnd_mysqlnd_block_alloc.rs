@@ -1,6 +1,4 @@
-extern "C" {
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-}
+
 pub type size_t = usize;
 pub type zend_arena = _zend_arena;
 pub type _zend_arena = php_zend_layout::ZendArena;
@@ -8,6 +6,7 @@ pub type st_mysqlnd_memory_pool = php_zend_layout::NominalMysqlndMemoryPool<zend
 pub type MYSQLND_MEMORY_POOL = st_mysqlnd_memory_pool;
 pub const ZEND_MM_ALIGNMENT_MASK: size_t = !ZEND_MM_ALIGNMENT.wrapping_sub(1 as size_t);
 use php_zend_helpers::zend_arena_create;
+use php_zend_helpers::alloc::{_efree};
 
 #[inline(always)]
 unsafe fn zend_arena_destroy(mut arena: *mut zend_arena) {

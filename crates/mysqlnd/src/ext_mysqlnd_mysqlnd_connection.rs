@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
+use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{__errno_location, select, strlcpy, strtoll};
 use php_zend_helpers::sys::{getpid, memset, strchr, strerror, strlen, strncasecmp};
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
@@ -63,8 +64,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> size_t;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_llist_init(
         l: *mut zend_llist,
         size: size_t,

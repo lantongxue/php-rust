@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_name;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{strlcpy};
 use php_zend_helpers::sys::{free, malloc, memcpy, strlen};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
@@ -15,7 +16,6 @@ extern "C" {
         ...
     ) -> size_t;
     fn zend_strndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

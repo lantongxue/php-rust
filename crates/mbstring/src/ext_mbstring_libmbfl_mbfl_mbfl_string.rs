@@ -1,6 +1,6 @@
+use php_zend_helpers::alloc::{_efree};
 extern "C" {
     static mbfl_encoding_pass: mbfl_encoding;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

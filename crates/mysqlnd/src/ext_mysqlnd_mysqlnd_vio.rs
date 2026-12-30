@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{setsockopt};
 use php_zend_helpers::sys::{free, memcmp, strlen};
 use php_c2rust_main::main_streams::_php_stream_set_option;
@@ -34,7 +35,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> size_t;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_hash_str_del(
         ht: *mut HashTable,
         key: *const ::core::ffi::c_char,

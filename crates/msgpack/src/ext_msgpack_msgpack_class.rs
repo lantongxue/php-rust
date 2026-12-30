@@ -1,4 +1,5 @@
 use crate::ext_msgpack_msgpack::php_msgpack_serialize;
+use php_zend_helpers::alloc::{_ecalloc};
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_msgpack_msgpack::php_msgpack_unserialize;
@@ -63,7 +64,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     fn zval_ptr_dtor(zval_ptr: *mut zval);

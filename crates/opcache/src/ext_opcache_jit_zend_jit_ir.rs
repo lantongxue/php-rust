@@ -71,6 +71,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
+use php_zend_helpers::alloc::{_efree, _efree_32, _emalloc, _emalloc_32, _erealloc};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_undefined_long_key_ex;
 use php_zend_helpers::sys::{__errno_location, mprotect};
 use php_zend_helpers::sys::{abort, calloc, free, memcmp, memcpy, strcmp, strerror, strlen};
@@ -596,7 +597,6 @@ extern "C" {
     // (probed), only protect_memory@54 is read.
     static mut accel_globals: [u8; 440];
     fn zend_hash_index_lookup(ht: *mut HashTable, h: zend_ulong) -> *mut zval;
-    fn _erealloc(ptr: *mut c_void, size: usize) -> *mut c_void;
     /// executor_globals (zend_compile.c); EG(exception) is
     /// at measured offset 960.
     pub static mut executor_globals: [u8; 2008];
@@ -1832,10 +1832,6 @@ pub unsafe fn zend_jit_exit_point_by_addr(addr: *const c_void) -> u32 {
 // ir_MERGE_WITH_EMPTY_FALSE is END + IF_FALSE + MERGE_2.
 
 extern "C" {
-    fn _emalloc(size: usize) -> *mut c_void;
-    fn _emalloc_32() -> *mut c_void;
-    fn _efree(ptr: *mut c_void);
-    fn _efree_32(ptr: *mut c_void);
     fn zend_array_destroy(ht: *mut HashTable);
     fn zend_objects_store_del(obj: *mut c_void);
     fn rc_dtor_func(p: *mut c_void);
