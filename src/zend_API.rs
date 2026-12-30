@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_lookup_class, zend_objects_new, zend_std_get_static_property, zend_str_tolower_copy, zend_string_concat2, zend_string_concat3, zend_string_tolower_ex, zend_unmangle_property_name_ex};
 use crate::zend_alloc_shim_generated::zend_flf_capacity;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_argument_count_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_del, zend_hash_extend, zend_hash_find, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_next_index_insert_new, zend_hash_str_del, zend_hash_str_update, zend_hash_update, zend_is_true, zend_long_to_str, zend_spprintf, zend_throw_error, zval_get_string_func, zval_update_constant_ex};
 use php_zend_helpers::alloc::{__zend_malloc, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup};
@@ -107,11 +108,6 @@ extern "C" {
         type_0: ::core::ffi::c_int,
         prop_info: *mut *mut _zend_property_info,
     ) -> *mut zval;
-    fn zend_std_get_static_property(
-        ce: *mut zend_class_entry,
-        property_name: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-    ) -> *mut zval;
     fn zend_get_property_info(
         ce: *const zend_class_entry,
         member: *mut zend_string,
@@ -138,45 +134,20 @@ extern "C" {
         src2_length: size_t,
         internal: bool,
     ) -> *mut zend_string;
-    fn zend_unmangle_property_name_ex(
-        name: *const zend_string,
-        class_name: *mut *const ::core::ffi::c_char,
-        prop_name: *mut *const ::core::ffi::c_char,
-        prop_len: *mut size_t,
-    ) -> zend_result;
     fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
     fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
     static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
     static mut zend_flf_functions: *mut *mut zend_function;
-    fn zend_call_function(
-        fci: *mut zend_fcall_info,
-        fci_cache: *mut zend_fcall_info_cache,
-    ) -> zend_result;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn _exit(__status: ::core::ffi::c_int) -> !;
     static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_string_concat2(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-    ) -> *mut zend_string;
-    fn zend_string_concat3(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-        str3: *const ::core::ffi::c_char,
-        str3_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
     fn zend_get_this_object(ex: *mut zend_execute_data) -> *mut zend_object;
     fn zend_verify_ref_assignable_zval(
@@ -192,9 +163,6 @@ extern "C" {
         strict: bool,
     ) -> *mut zval;
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
-    fn get_active_function_name() -> *const ::core::ffi::c_char;
-    fn get_active_function_arg_name(arg_num: uint32_t) -> *const ::core::ffi::c_char;
-    fn get_active_function_or_method_name() -> *mut zend_string;
     fn zend_fetch_function(name: *mut zend_string) -> *mut zend_function;
     fn zend_verify_class_constant_type(
         c: *const zend_class_constant,
@@ -212,13 +180,6 @@ extern "C" {
         lval: *mut zend_long,
         dval: *mut ::core::ffi::c_double,
     ) -> uint8_t;
-    fn zend_str_tolower_copy(
-        dest: *mut ::core::ffi::c_char,
-        source: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
-    fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     fn zend_rsrc_list_get_rsrc_type(res: *mut zend_resource) -> *const ::core::ffi::c_char;
     fn zend_internal_run_time_cache_reserved_size() -> size_t;
     fn zend_get_extension(extension_name: *const ::core::ffi::c_char) -> *mut zend_extension;

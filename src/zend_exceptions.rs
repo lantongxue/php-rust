@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_call_function, zend_get_executed_filename, zend_get_executed_lineno, zend_objects_new, zend_read_property_ex, zend_register_internal_class_with_flags, zend_register_internal_interface};
 use crate::zend_API::zend_get_object_type_case;
 use php_zend_helpers::core_api::{_zend_bailout, object_init_ex, object_properties_init, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_find, zend_hash_find_known_hash, zend_parse_parameters, zend_strpprintf_unchecked, zend_throw_error};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strstr};
@@ -45,14 +46,6 @@ extern "C" {
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_register_internal_interface(
-        orig_class_entry: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -61,25 +54,11 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_property_info;
-    fn zend_read_property_ex(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *mut zend_string,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn zend_call_function(
-        fci: *mut zend_fcall_info,
-        fci_cache: *mut zend_fcall_info_cache,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
-    fn zend_get_executed_lineno() -> uint32_t;
-    fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut zend_ce_stringable: *mut zend_class_entry;
     fn smart_str_append_zval(
         dest: *mut smart_str,

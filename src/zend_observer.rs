@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_llist_add_element, zend_llist_destroy, zend_llist_init};
 use crate::zend_extensions::zend_get_op_array_extension_handles;
 use php_zend_helpers::sys::{memcpy, memmove};
 use crate::zend_extensions::zend_get_internal_function_extension_handles;
@@ -37,14 +38,6 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
-    fn zend_llist_init(
-        l: *mut zend_llist,
-        size: size_t,
-        dtor: llist_dtor_func_t,
-        persistent: ::core::ffi::c_uchar,
-    );
-    fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
-    fn zend_llist_destroy(l: *mut zend_llist);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);

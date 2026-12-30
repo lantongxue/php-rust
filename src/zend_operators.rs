@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_objects_new, zend_strtod, zend_symtable_to_proptable};
 use crate::zend_object_handlers::zend_std_build_object_properties_array;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_array_dup, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_compare, zend_hash_index_add_new, zend_std_get_properties, zend_strpprintf, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_zval_type_name, zend_zval_value_name};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
@@ -78,7 +79,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
     fn zend_proptable_to_symtable(
         ht: *mut HashTable,
         always_duplicate: bool,
@@ -90,13 +90,8 @@ extern "C" {
         exponent: ::core::ffi::c_char,
         buf: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_strtod(
-        s00: *const ::core::ffi::c_char,
-        se: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
     pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
-    fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut zend_ce_arithmetic_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;

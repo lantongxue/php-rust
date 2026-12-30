@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_get_executed_filename_ex, zend_get_executed_lineno};
 use crate::zend::zend_error_zstr_at;
 use php_zend_helpers::core_api::{_zend_bailout, zend_hash_index_add_new, zend_hash_index_find};
 use php_zend_helpers::sys::{fprintf};
@@ -72,8 +73,6 @@ extern "C" {
     fn _exit(__status: ::core::ffi::c_int) -> !;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_get_executed_lineno() -> uint32_t;
     fn zend_is_executing() -> bool;
     fn prctl(__option: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn mremap(

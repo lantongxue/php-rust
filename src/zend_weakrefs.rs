@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_create_internal_iterator_zval, zend_get_gc_buffer_create, zend_register_internal_class_with_flags};
 use crate::zend_API::add_assoc_object_ex;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_class_implements, zend_hash_get_current_data_ex, zend_hash_get_current_key_ex, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_index_lookup, zend_hash_internal_pointer_reset_ex, zend_hash_iterator_add, zend_hash_move_forward_ex, zend_hash_next_index_insert_new, zend_hash_update, zend_object_std_init, zend_parse_parameters, zend_throw_error, zend_type_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
@@ -77,19 +78,12 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     static mut executor_globals: zend_executor_globals;
     static mut zend_ce_aggregate: *mut zend_class_entry;
     static mut zend_ce_arrayaccess: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
-    fn zend_create_internal_iterator_zval(return_value: *mut zval, obj: *mut zval) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
