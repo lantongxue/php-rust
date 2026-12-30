@@ -1,4 +1,5 @@
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
+use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_library_init;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
@@ -6,7 +7,6 @@ use crate::ext_mysqlnd_mysqlnd_driver::mysqlnd_library_end;
 use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_apply_with_argument;
 use crate::ext_mysqlnd_mysqlnd_reverse_api::mysqlnd_reverse_api_get_api_list;
 extern "C" {
-    fn mysqlnd_library_init();
     fn zend_register_ini_entries_ex(
         ini_entry: *const zend_ini_entry_def,
         module_number: ::core::ffi::c_int,

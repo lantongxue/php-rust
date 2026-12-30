@@ -2,6 +2,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
+use crate::ext_fileinfo_libmagic_buffer::buffer_fini;
+use crate::ext_fileinfo_libmagic_buffer::buffer_init;
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location};
 use php_zend_helpers::sys::{memcpy, strchr, strcmp, strerror, strlen};
 use crate::ext_fileinfo_php_libmagic::convert_libmagic_pattern;
@@ -57,14 +59,6 @@ extern "C" {
         _: *const buffer,
         _: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn buffer_init(
-        _: *mut buffer,
-        _: ::core::ffi::c_int,
-        _: *const zend_stat_t,
-        _: *const ::core::ffi::c_void,
-        _: size_t,
-    );
-    fn buffer_fini(_: *mut buffer);
     static mut stderr: *mut FILE;
     fn fprintf(
         __stream: *mut FILE,

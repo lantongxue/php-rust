@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_php_syslog::php_openlog;
+use crate::zlog::zlog_stream_init_ex;
 use php_zend_helpers::sys::{__errno_location, dup, dup2, pipe};
 use php_zend_helpers::sys::{close, isatty, malloc, memcmp, read, strcasecmp, strcmp, write};
 use php_c2rust_main::main_php_syslog::php_closelog;
@@ -25,11 +26,6 @@ use crate::zlog::zlog_stream_finish;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 extern "C" {
     fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    fn zlog_stream_init_ex(
-        stream: *mut zlog_stream,
-        flags: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-    );
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,

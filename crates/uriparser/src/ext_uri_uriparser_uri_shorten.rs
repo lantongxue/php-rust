@@ -1,4 +1,6 @@
 use crate::ext_uri_uriparser_uri_common::uriConstPwdA;
+use crate::ext_uri_uriparser_uri_common::uriResetUriA;
+use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use php_zend_helpers::sys::{memcmp};
 use crate::ext_uri_uriparser_uri_common::uriConstParentA;
 extern "C" {
@@ -6,8 +8,6 @@ extern "C" {
         uri: *mut UriUriA,
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
-    fn uriResetUriW(uri: *mut UriUriW);
-    fn uriResetUriA(uri: *mut UriUriA);
     fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
     fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
     fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;

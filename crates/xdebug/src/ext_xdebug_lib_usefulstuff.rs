@@ -1,4 +1,5 @@
 use php_c2rust_random::ext_random_random::php_combined_lcg;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, __errno_location, flock, getcwd, strpbrk};
 use php_zend_helpers::sys::{free, malloc, strdup, strlen, strrchr, strstr};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
@@ -20,7 +21,6 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;

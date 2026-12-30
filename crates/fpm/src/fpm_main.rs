@@ -6,6 +6,9 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use crate::fpm_request::fpm_request_end;
+use crate::fpm_request::fpm_request_executing;
+use crate::fpm_request::fpm_request_info;
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{close, free, getenv, memcpy, memmove, read, strcasecmp, strchr, strcmp, strdup, strerror, strlen, strncasecmp, strncmp, strrchr, strstr, write};
 use crate::fpm_request::{fpm_request_accepting, fpm_request_finished, fpm_request_reading_headers};
@@ -130,9 +133,6 @@ extern "C" {
     );
     fn fpm_status_handle_request() -> ::core::ffi::c_int;
     fn fpm_run(max_requests: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn fpm_request_info();
-    fn fpm_request_executing();
-    fn fpm_request_end();
     fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut fpm_globals: fpm_globals_s;
     static mut stdout: *mut FILE;

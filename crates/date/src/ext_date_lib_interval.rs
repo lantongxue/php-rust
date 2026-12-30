@@ -1,4 +1,6 @@
 use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
+use crate::ext_date_lib_timelib::timelib_rel_time_dtor;
+use crate::ext_date_lib_unixtime2tm::timelib_update_from_sse;
 use php_zend_helpers::sys::{fabs, floor};
 use php_zend_helpers::sys::{memcpy, memset, strcmp};
 use crate::ext_date_lib_parse_tz::timelib_same_timezone;
@@ -9,11 +11,9 @@ use crate::ext_date_lib_tm2unixtime::timelib_do_normalize;
 use crate::ext_date_lib_tm2unixtime::timelib_epoch_days_from_time;
 extern "C" {
     fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
-    fn timelib_update_from_sse(tm: *mut timelib_time);
     fn timelib_time_compare(t1: *mut timelib_time, t2: *mut timelib_time) -> ::core::ffi::c_int;
     fn timelib_time_clone(orig: *mut timelib_time) -> *mut timelib_time;
     fn timelib_set_timezone(t: *mut timelib_time, tz: *mut timelib_tzinfo);
-    fn timelib_rel_time_dtor(t: *mut timelib_rel_time);
     fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
     fn timelib_rel_time_clone(tz: *mut timelib_rel_time) -> *mut timelib_rel_time;
     fn llabs(__x: ::core::ffi::c_longlong) -> ::core::ffi::c_longlong;

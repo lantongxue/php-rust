@@ -1,4 +1,7 @@
 use crate::main_streams::_php_stream_read;
+use crate::main_output::php_output_end_all;
+use crate::main_output::php_output_set_status;
+use crate::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{chdir, getcwd, strpbrk, strtok_r, time, tzset};
 use php_zend_helpers::sys::{access, close, exit, free, getenv, memchr, memset, strchr, strcmp, strlen, strncmp, strrchr, write};
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -183,7 +186,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
         force_change: bool,
     ) -> zend_result;
-    fn display_ini_entries(module: *mut zend_module_entry);
     fn zend_ini_long(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -412,8 +414,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn php_output_set_status(status: ::core::ffi::c_int);
-    fn php_output_end_all();
     fn OnChangeBrowscap(
         entry: *mut zend_ini_entry,
         new_value: *mut zend_string,

@@ -71,6 +71,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
+use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_undefined_long_key_ex;
 use php_zend_helpers::sys::{__errno_location, mprotect};
 use php_zend_helpers::sys::{abort, calloc, free, memcmp, memcpy, strcmp, strerror, strlen};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_top_func_helper;
@@ -3274,7 +3275,6 @@ extern "C" {
     fn zend_jit_deprecated_helper() -> bool;
     fn zend_jit_nodiscard_helper() -> bool;
     fn zend_jit_deprecated_nodiscard_helper() -> bool;
-    fn zend_jit_undefined_long_key_ex(key: zend_long);
     fn zend_jit_get_constant(key: *const zval, flags: u32) -> *mut zend_constant;
     fn zend_jit_check_constant(key: *const zval) -> *mut zend_constant;
 }

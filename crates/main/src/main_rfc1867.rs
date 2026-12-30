@@ -8,6 +8,7 @@
 )]
 #![feature(extern_types, raw_ref_op)]
 use crate::main_open_temporary_file::php_open_temporary_fd_ex;
+use crate::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{__ctype_b_loc, strpbrk};
 use php_zend_helpers::sys::{close, memchr, memcmp, memcpy, memmove, strcasecmp, strchr, strcmp, strlen, strrchr, strstr, unlink, write};
 use crate::main_variables::php_register_variable_ex;
@@ -21,12 +22,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn php_register_variable_safe(
-        var: *const ::core::ffi::c_char,
-        val: *const ::core::ffi::c_char,
-        val_len: size_t,
-        track_vars_array: *mut zval,
-    );
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_json::ext_json::php_json_encode_string;
+use crate::fpm_request::fpm_request_executing;
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{strcmp, strdup, strlen};
 use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
@@ -37,7 +38,6 @@ extern "C" {
     fn fpm_request_get_stage_name(
         stage: ::core::ffi::c_int,
     ) -> *const ::core::ffi::c_char;
-    fn fpm_request_executing();
     fn fpm_php_is_key_in_table(
         table: *mut zend_string,
         key: *const ::core::ffi::c_char,

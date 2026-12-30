@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use crate::ext_opcache_zend_shared_alloc::zend_accel_shared_protect;
 use php_zend_helpers::sys::{__errno_location, fork, getcwd, geteuid, initgroups, kill, madvise, mmap, mprotect, munmap, setgid, setuid, time, waitpid};
 use php_zend_helpers::sys::{access, calloc, exit, free, getpid, memcmp, memcpy, memset, strcmp, strerror, strlen, strstr, usleep};
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_init;
@@ -62,7 +63,6 @@ extern "C" {
     fn zend_file_cache_script_load(
         file_handle: *mut zend_file_handle,
     ) -> *mut zend_persistent_script;
-    fn zend_accel_shared_protect(protected: bool);
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut stdout: *mut FILE;
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;

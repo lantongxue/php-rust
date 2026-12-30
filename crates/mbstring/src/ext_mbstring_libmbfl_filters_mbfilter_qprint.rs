@@ -1,6 +1,4 @@
-extern "C" {
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
-}
+
 pub type size_t = usize;
 pub type __uint32_t = u32;
 pub type __uint64_t = u64;
@@ -133,6 +131,7 @@ pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
 use php_zend_helpers::mb_convert_buf_ensure;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
 
 use php_zend_helpers::mb_convert_buf_add;
 

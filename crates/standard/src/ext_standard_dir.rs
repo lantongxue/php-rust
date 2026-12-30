@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use crate::ext_standard_filestat::php_clear_stat_cache;
 use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{__errno_location, chdir, chroot, getcwd};
 use php_zend_helpers::sys::{memcpy, memset, strerror, strlen};
@@ -148,11 +149,6 @@ extern "C" {
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
-    fn php_clear_stat_cache(
-        clear_realpath_cache: bool,
-        filename: *const ::core::ffi::c_char,
-        filename_len: size_t,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

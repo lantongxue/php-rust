@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_check_open_basedir_ex;
+use crate::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{memcpy, strlen, strncmp, strrchr};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 
@@ -42,7 +43,6 @@ extern "C" {
         _: php_zend_layout::OptRustFn2<*const ::core::ffi::c_char, ::core::ffi::c_int, ::core::ffi::c_int>,
         _: *mut php_glob_t,
     ) -> ::core::ffi::c_int;
-    fn php_globfree(_: *mut php_glob_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

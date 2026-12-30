@@ -1,4 +1,5 @@
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mb_illegal_output;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
 #[cfg(target_arch = "x86")]
 pub use ::core::arch::x86::{
     __m128i, __m256i, _mm256_alignr_epi8, _mm256_and_si256, _mm256_castsi256_si128,
@@ -32,7 +33,6 @@ extern "C" {
         filter: *mut mbfl_convert_filter,
     ) -> ::core::ffi::c_int;
     fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     static mut zend_empty_string: *mut zend_string;
 }
 pub type __uint8_t = u8;

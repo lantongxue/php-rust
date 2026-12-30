@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
+use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_helpers::sys::{MagickRelinquishMemory};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_imagick_imagick_helpers::php_imagick_convert_imagickpixel_exception;
@@ -13,10 +14,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _PixelWand = php_zend_layout::Pixelwand;
 extern "C" {
-    fn php_imagick_throw_exception(
-        type_0: php_imagick_class_type_t,
-        description: *const ::core::ffi::c_char,
-    );
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_parse_parameters(
         num_args: uint32_t,

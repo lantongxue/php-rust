@@ -1,4 +1,6 @@
 use crate::ext_standard_info::php_info_print_table_colspan_header;
+use crate::ext_standard_info::php_info_print_table_end;
+use crate::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{strlen};
 use crate::ext_standard_info::php_print_info_htmlhead;
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -15,8 +17,6 @@ extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

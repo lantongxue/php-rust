@@ -1,4 +1,5 @@
 use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
+use crate::ext_date_lib_timelib::timelib_time_offset_dtor;
 use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
 extern "C" {
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -7,7 +8,6 @@ extern "C" {
         ts: timelib_sll,
         tz: *mut timelib_tzinfo,
     ) -> *mut timelib_time_offset;
-    fn timelib_time_offset_dtor(t: *mut timelib_time_offset);
 }
 pub type __int32_t = i32;
 pub type __uint32_t = u32;

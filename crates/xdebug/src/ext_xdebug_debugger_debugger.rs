@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{free, getenv, malloc, realloc, strcmp, strdup, strlen};
@@ -30,7 +31,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
     fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
     fn xdebug_hash_extended_find(

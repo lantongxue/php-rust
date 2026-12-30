@@ -1,6 +1,5 @@
 extern "C" {
     fn mbfl_filt_conv_common_flush(filter: *mut mbfl_convert_filter) -> ::core::ffi::c_int;
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;
@@ -144,6 +143,7 @@ pub const uudec_state_until_newline: C2RustUnnamed_0 = 2;
 pub const uudec_state_inbegin: C2RustUnnamed_0 = 1;
 pub type C2RustUnnamed_0 = ::core::ffi::c_uint;
 use php_zend_helpers::mb_convert_buf_ensure;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
 use php_zend_helpers::sys::{memcmp};
 
 use php_zend_helpers::mb_convert_buf_add;

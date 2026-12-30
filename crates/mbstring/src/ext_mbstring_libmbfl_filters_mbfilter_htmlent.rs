@@ -1,7 +1,7 @@
 use crate::ext_mbstring_libmbfl_filters_html_entities::mbfl_html_entity_list;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
 use php_zend_helpers::sys::{memcpy, strchr, strcmp, strlen, strncmp};
 extern "C" {
-    fn mbfl_filt_conv_common_ctor(filter: *mut mbfl_convert_filter);
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _emalloc_1024() -> *mut ::core::ffi::c_void;

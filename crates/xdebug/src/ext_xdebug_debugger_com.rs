@@ -1,4 +1,5 @@
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__errno_location, setsockopt, socket, strncpy};
 use php_zend_helpers::sys::{close, free, getenv, memset, strchr, strcmp, strdup, strerror, strlen, strncmp, strstr};
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_private_nameserver;
@@ -37,7 +38,6 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_handler_dbgp: xdebug_remote_handler;
     static mut xdebug_globals: zend_xdebug_globals;

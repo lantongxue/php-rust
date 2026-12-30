@@ -1,4 +1,6 @@
 use crate::ext_standard_file::zif_fclose;
+use crate::ext_standard_info::php_info_print_table_end;
+use crate::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, rename, setlocale, tzset, unsetenv};
 use php_zend_helpers::sys::{free, getenv, memcpy, memset, sleep, strchr, strerror, strlen, strncmp, unlink, usleep};
 use crate::ext_standard_file::zif_feof;
@@ -972,8 +974,6 @@ extern "C" {
     fn getprotobyname(__name: *const ::core::ffi::c_char) -> *mut protoent;
     fn getprotobynumber(__proto: ::core::ffi::c_int) -> *mut protoent;
     static mut file_globals: php_file_globals;
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
     static mut zend_ce_error: *mut zend_class_entry;
     fn zend_register_internal_enum(
         name: *const ::core::ffi::c_char,

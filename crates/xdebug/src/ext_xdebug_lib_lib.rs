@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{getcwd};
 use php_zend_helpers::sys::{abort, free, getenv, malloc, memset, strchr, strcmp, strdup, strlen, strncmp};
 use crate::ext_xdebug_lib_arg::xdebug_arg_dtor;
@@ -33,7 +34,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
     fn xdebug_hash_extended_find(
         h: *mut xdebug_hash,

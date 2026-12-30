@@ -1,4 +1,6 @@
 use crate::ext_uri_uriparser_uri_common::uriHasHostA;
+use crate::ext_uri_uriparser_uri_common::uriResetUriA;
+use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
 extern "C" {
     fn uriFreeUriMembersMmA(
@@ -6,8 +8,6 @@ extern "C" {
         memory: *mut UriMemoryManager,
     ) -> ::core::ffi::c_int;
     static uriSafeToPointToW: *const wchar_t;
-    fn uriResetUriW(uri: *mut UriUriW);
-    fn uriResetUriA(uri: *mut UriUriA);
     fn uriRemoveDotSegmentsAbsoluteW(
         uri: *mut UriUriW,
         memory: *mut UriMemoryManager,

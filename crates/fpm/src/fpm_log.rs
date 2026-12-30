@@ -6,6 +6,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
+use crate::fpm_process_ctl::fpm_pctl_kill_all;
+use crate::zlog::zlog_stream_init_ex;
 use php_zend_helpers::sys::{dup2, getppid, time};
 use php_zend_helpers::sys::{calloc, close, getpid, memcpy, memset, strcasecmp, strcmp, strdup, strlen, strstr};
 use crate::fpm_scoreboard::fpm_scoreboard_get_tick;
@@ -32,11 +34,6 @@ extern "C" {
         var_len: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    fn zlog_stream_init_ex(
-        stream: *mut zlog_stream,
-        flags: ::core::ffi::c_int,
-        fd: ::core::ffi::c_int,
-    );
     fn zlog_ex(
         function: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
@@ -52,7 +49,6 @@ extern "C" {
         nohang: ::core::ffi::c_int,
     ) -> *mut fpm_scoreboard_proc_s;
     fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
-    fn fpm_pctl_kill_all(signo: ::core::ffi::c_int);
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,
         pos: *mut zend_llist_position,

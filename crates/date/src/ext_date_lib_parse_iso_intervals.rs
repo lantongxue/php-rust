@@ -1,11 +1,11 @@
 use php_zend_helpers::sys::{memcpy, memset};
+use crate::ext_date_lib_timelib::timelib_error_container_dtor;
+use crate::ext_date_lib_timelib::timelib_rel_time_dtor;
+use crate::ext_date_lib_timelib::timelib_time_dtor;
 use php_zend_helpers::sys::{__ctype_b_loc};
 extern "C" {
-    fn timelib_time_dtor(t: *mut timelib_time);
     fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_rel_time_dtor(t: *mut timelib_rel_time);
     fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
-    fn timelib_error_container_dtor(errors: *mut timelib_error_container);
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

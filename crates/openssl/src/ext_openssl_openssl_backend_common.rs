@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
+use crate::ext_openssl_openssl::php_openssl_store_errors;
 use php_zend_helpers::sys::{CRYPTO_free, OBJ_nid2ln, OBJ_nid2sn, OBJ_sn2nid, OBJ_txt2nid, strlcpy};
 use php_zend_helpers::sys::{getenv, memchr, memcmp, memcpy, memset, strcmp, strlen};
 use crate::ext_openssl_openssl::php_openssl_is_certificate_ce;
@@ -87,7 +88,6 @@ pub struct stack_st_X509_INFO {
     _private: [u8; 0],
 }
 extern "C" {
-    fn php_openssl_store_errors();
     fn php_openssl_pem_read_bio_x509_info(in_0: *mut BIO) -> *mut stack_st_X509_INFO;
     fn php_openssl_nconf_new() -> *mut CONF;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);

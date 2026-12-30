@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagickkernel_sc_entry;
+use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use php_zend_helpers::sys::{AcquireAlignedMemory, fabs, sqrt};
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_imagick_imagick::php_imagickkernel_exception_class_entry;
@@ -8,10 +9,6 @@ use crate::ext_imagick_imagick::php_imagickkernel_exception_class_entry;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn php_imagick_throw_exception(
-        type_0: php_imagick_class_type_t,
-        description: *const ::core::ffi::c_char,
-    );
     fn zend_parse_parameters(
         num_args: uint32_t,
         type_spec: *const ::core::ffi::c_char,

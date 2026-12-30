@@ -2,6 +2,16 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
+use crate::ext_dba_dba_cdb::dba_close_cdb;
+use crate::ext_dba_dba_db1::dba_close_db1;
+use crate::ext_dba_dba_db4::dba_close_db4;
+use crate::ext_dba_dba_dbm::dba_close_dbm;
+use crate::ext_dba_dba_flatfile::dba_close_flatfile;
+use crate::ext_dba_dba_gdbm::dba_close_gdbm;
+use crate::ext_dba_dba_inifile::dba_close_inifile;
+use crate::ext_dba_dba_lmdb::dba_close_lmdb;
+use crate::ext_dba_dba_ndbm::dba_close_ndbm;
+use crate::ext_dba_dba_tcadb::dba_close_tcadb;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{free, memcpy, memset, strcasecmp, strchr, strcmp, strlen};
 use php_c2rust_main::main_streams::_php_stream_set_option;
@@ -272,16 +282,6 @@ extern "C" {
     fn dba_delete_db4(info: *mut dba_info, key: *mut zend_string) -> zend_result;
     fn dba_delete_db1(info: *mut dba_info, key: *mut zend_string) -> zend_result;
     fn dba_delete_cdb(info: *mut dba_info, key: *mut zend_string) -> zend_result;
-    fn dba_close_tcadb(info: *mut dba_info);
-    fn dba_close_ndbm(info: *mut dba_info);
-    fn dba_close_lmdb(info: *mut dba_info);
-    fn dba_close_inifile(info: *mut dba_info);
-    fn dba_close_gdbm(info: *mut dba_info);
-    fn dba_close_flatfile(info: *mut dba_info);
-    fn dba_close_dbm(info: *mut dba_info);
-    fn dba_close_db4(info: *mut dba_info);
-    fn dba_close_db1(info: *mut dba_info);
-    fn dba_close_cdb(info: *mut dba_info);
     static std_object_handlers: zend_object_handlers;
     fn zend_std_cast_object_tostring(
         object: *mut zend_object,

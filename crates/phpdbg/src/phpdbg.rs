@@ -6,6 +6,8 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use crate::phpdbg_bp::phpdbg_set_breakpoint_symbol;
+use crate::phpdbg_watch::phpdbg_purge_watchpoint_tree;
 use php_zend_helpers::sys::{dup};
 use php_zend_helpers::sys::{calloc, exit, free, malloc, memcpy, memset, realloc, strcmp, strdup, strlen, strncasecmp, write};
 use php_c2rust_main::main_getopt::php_getopt;
@@ -90,11 +92,6 @@ extern "C" {
         info: *mut siginfo_t,
         context: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn phpdbg_set_breakpoint_symbol(
-        func_name: *const ::core::ffi::c_char,
-        func_name_len: size_t,
-    );
-    fn phpdbg_purge_watchpoint_tree();
     fn phpdbg_print(
         severity: ::core::ffi::c_int,
         fd: ::core::ffi::c_int,

@@ -1,4 +1,6 @@
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
+use crate::ext_uri_uriparser_uri_common::uriResetUriA;
+use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
@@ -6,8 +8,6 @@ use crate::ext_uri_uriparser_uri_parse_base::uriWriteQuadToDoubleByte;
 use crate::ext_uri_uriparser_uri_parse_base::uriGetOctetValue;
 extern "C" {
     static uriSafeToPointToW: *const wchar_t;
-    fn uriResetUriW(uri: *mut UriUriW);
-    fn uriResetUriA(uri: *mut UriUriA);
     fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
     fn uriFreeUriPathW(
         uri: *mut UriUriW,

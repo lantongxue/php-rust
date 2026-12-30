@@ -1,4 +1,5 @@
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
+use crate::ext_imagick_imagick_helpers::php_imagick_throw_exception;
 use crate::ext_imagick_imagick::php_imagickpixel_sc_entry;
 use crate::ext_imagick_imagick::php_imagickpixeliterator_sc_entry;
 use crate::ext_imagick_imagick_helpers::php_imagick_convert_imagickpixeliterator_exception;
@@ -13,10 +14,6 @@ pub type _MagickWand = php_zend_layout::Magickwand;
 pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _PixelIterator = php_zend_layout::Pixeliterator;
 extern "C" {
-    fn php_imagick_throw_exception(
-        type_0: php_imagick_class_type_t,
-        description: *const ::core::ffi::c_char,
-    );
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_parse_parameters(
         num_args: uint32_t,

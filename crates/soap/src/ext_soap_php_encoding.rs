@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
+use crate::ext_soap_php_xml::parse_namespace;
 use php_zend_helpers::sys::{__errno_location, floor, strcat, strcpy};
 use php_zend_helpers::sys::{free, labs, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncasecmp, strncmp, strrchr};
 use php_c2rust_standard::ext_standard_basic_functions::php_get_inf;
@@ -28,11 +29,6 @@ extern "C" {
     ) -> *mut zend_string;
     fn php_date_get_interface_ce() -> *mut zend_class_entry;
     static mut soap_globals: zend_soap_globals;
-    fn parse_namespace(
-        inval: *const xmlChar,
-        value: *mut *const ::core::ffi::c_char,
-        namespace: *mut *mut ::core::ffi::c_char,
-    );
     fn get_node_ex(
         node: xmlNodePtr,
         name: *const ::core::ffi::c_char,

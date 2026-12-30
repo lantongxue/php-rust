@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free};
 use crate::ext_xdebug_develop_stack::xdebug_get_printable_stack;
 use crate::ext_xdebug_lib_lib::xdebug_llist_string_dtor;
@@ -21,7 +22,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
     fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
     static mut xdebug_globals: zend_xdebug_globals;

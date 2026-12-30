@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__assert_fail};
 use php_zend_helpers::sys::{calloc, free, malloc, strlen, strrchr};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
@@ -9,7 +10,6 @@ extern "C" {
         length: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn xdebug_str_free(s: *mut xdebug_str);
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     fn xdebug_hash_extended_find(
         h: *mut xdebug_hash,

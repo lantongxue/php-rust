@@ -1,9 +1,8 @@
 use crate::ext_xdebug_lib_str::xdebug_str_create;
+use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{calloc, free, malloc, memcpy, memset, strchr, strdup, strlen};
 use crate::ext_xdebug_lib_stripcslashes::xdebug_stripcslashes;
-extern "C" {
-    fn xdebug_str_free(s: *mut xdebug_str);
-}
+
 pub type size_t = usize;
 pub type xdebug_str = php_zend_layout::XdebugStr;
 pub type xdebug_dbgp_arg = php_zend_layout::XdebugDbgpArg;

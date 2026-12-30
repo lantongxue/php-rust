@@ -1,5 +1,5 @@
+use crate::ext_date_lib_unixtime2tm::timelib_unixtime2gmt;
 extern "C" {
-    fn timelib_unixtime2gmt(tm: *mut timelib_time, ts: timelib_sll);
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _ecalloc(nmemb: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn _estrndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;

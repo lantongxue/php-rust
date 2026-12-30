@@ -1,4 +1,6 @@
 use crate::ext_openssl_openssl::openssl_globals;
+use crate::ext_openssl_openssl::php_openssl_pkey_object_init;
+use crate::ext_openssl_openssl::php_openssl_store_errors;
 use php_zend_helpers::sys::{CRYPTO_free, EVP_PKEY_type, OBJ_sn2nid, OBJ_txt2nid};
 use php_zend_helpers::sys::{free, memcpy, strlen};
 use crate::ext_openssl_openssl_backend_common::php_openssl_backend_init_common;
@@ -65,12 +67,6 @@ pub struct CMS_ContentInfo_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn php_openssl_store_errors();
-    fn php_openssl_pkey_object_init(
-        zv: *mut zval,
-        pkey: *mut EVP_PKEY,
-        is_private: bool,
-    );
     fn add_next_index_str(arg: *mut zval, str: *mut zend_string) -> zend_result;
     fn zend_hash_str_find(
         ht: *const HashTable,
