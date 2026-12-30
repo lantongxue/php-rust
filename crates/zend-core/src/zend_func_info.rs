@@ -531,7 +531,7 @@ unsafe fn zend_func_info_add(mut func_infos_0: *const func_info_t, mut n: size_t
         i = i.wrapping_add(1);
     }
 }
-pub unsafe extern "C" fn zend_func_info_startup() -> zend_result {
+pub unsafe fn zend_func_info_startup() -> zend_result {
     if zend_func_info_rid == -(1 as ::core::ffi::c_int) {
         zend_func_info_rid = zend_get_resource_handle(
             b"Zend Optimizer\0" as *const u8 as *const ::core::ffi::c_char,

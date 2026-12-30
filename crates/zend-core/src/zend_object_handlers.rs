@@ -836,12 +836,10 @@ pub unsafe fn zend_std_build_object_properties_array(
     }
     return ht;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_properties(mut zobj: *mut zend_object) -> *mut HashTable {
+pub unsafe fn zend_std_get_properties(mut zobj: *mut zend_object) -> *mut HashTable {
     return zend_std_get_properties_ex(zobj);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_properties_no_lazy_init(
+pub unsafe fn zend_get_properties_no_lazy_init(
     mut zobj: *mut zend_object,
 ) -> *mut HashTable {
     if (*(*zobj).handlers).get_properties
@@ -862,8 +860,7 @@ pub unsafe extern "C" fn zend_get_properties_no_lazy_init(
         .get_properties
         .expect("non-null function pointer")(zobj);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_gc(
+pub unsafe fn zend_std_get_gc(
     mut zobj: *mut zend_object,
     mut table: *mut *mut zval,
     mut n: *mut ::core::ffi::c_int,
@@ -888,8 +885,7 @@ pub unsafe extern "C" fn zend_std_get_gc(
         return ::core::ptr::null_mut::<HashTable>();
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_debug_info(
+pub unsafe fn zend_std_get_debug_info(
     mut object: *mut zend_object,
     mut is_temp: *mut ::core::ffi::c_int,
 ) -> *mut HashTable {
@@ -1492,8 +1488,7 @@ pub unsafe extern "C" fn zend_get_property_info(
     }
     return ::core::ptr::null_mut::<_zend_property_info>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_check_property_access(
+pub unsafe fn zend_check_property_access(
     mut zobj: *const zend_object,
     mut prop_info_name: *mut zend_string,
     mut is_dynamic: bool,
@@ -1872,8 +1867,7 @@ pub unsafe fn zend_get_property_guard(
         ptr as *mut ::core::ffi::c_void,
     ) as *mut uint32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_recursion_guard(mut zobj: *mut zend_object) -> *mut uint32_t {
+pub unsafe fn zend_get_recursion_guard(mut zobj: *mut zend_object) -> *mut uint32_t {
     if crate::zend_type_core::flags_are_clear((*(*zobj).ce).ce_flags, ZEND_ACC_USE_GUARDS as uint32_t) {
         return ::core::ptr::null_mut::<uint32_t>();
     }
@@ -2527,8 +2521,7 @@ unsafe fn forward_write_to_lazy_object(
     }
     return variable_ptr;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_write_property(
+pub unsafe fn zend_std_write_property(
     mut zobj: *mut zend_object,
     mut name: *mut zend_string,
     mut value: *mut zval,
@@ -2993,8 +2986,7 @@ unsafe fn zend_bad_array_access(mut ce: *mut zend_class_entry) {
         &raw mut (*(*ce).name).val as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_read_dimension(
+pub unsafe fn zend_std_read_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut type_0: ::core::ffi::c_int,
@@ -3081,8 +3073,7 @@ pub unsafe extern "C" fn zend_std_read_dimension(
         return ::core::ptr::null_mut::<zval>();
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_write_dimension(
+pub unsafe fn zend_std_write_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut value: *mut zval,
@@ -3133,8 +3124,7 @@ pub unsafe extern "C" fn zend_std_write_dimension(
         zend_bad_array_access(ce);
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_has_dimension(
+pub unsafe fn zend_std_has_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
     mut check_empty: ::core::ffi::c_int,
@@ -3203,8 +3193,7 @@ pub unsafe extern "C" fn zend_std_has_dimension(
     }
     return result as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
+pub unsafe fn zend_std_get_property_ptr_ptr(
     mut zobj: *mut zend_object,
     mut name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -3439,8 +3428,7 @@ pub unsafe extern "C" fn zend_std_get_property_ptr_ptr(
     }
     return retval as *mut zval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_unset_property(
+pub unsafe fn zend_std_unset_property(
     mut zobj: *mut zend_object,
     mut name: *mut zend_string,
     mut cache_slot: *mut *mut ::core::ffi::c_void,
@@ -3631,8 +3619,7 @@ pub unsafe extern "C" fn zend_std_unset_property(
         return;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_unset_dimension(
+pub unsafe fn zend_std_unset_dimension(
     mut object: *mut zend_object,
     mut offset: *mut zval,
 ) {
@@ -3963,8 +3950,7 @@ unsafe fn zif_zend_parent_hook_set_trampoline(
     }
     (*execute_data).func = ::core::ptr::null_mut::<zend_function>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_property_hook_trampoline(
+pub unsafe fn zend_get_property_hook_trampoline(
     mut prop_info: *const zend_property_info,
     mut kind: zend_property_hook_kind,
     mut prop_name: *mut zend_string,
@@ -4100,8 +4086,7 @@ pub unsafe extern "C" fn zend_abstract_method_call(mut fbc: *const zend_function
         &raw mut (*(*fbc).common.function_name).val as *mut ::core::ffi::c_char,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_method(
+pub unsafe fn zend_std_get_method(
     mut obj_ptr: *mut *mut zend_object,
     mut method_name: *mut zend_string,
     mut key: *const zval,
@@ -4633,8 +4618,7 @@ pub unsafe extern "C" fn zend_std_get_static_method(
     }
     return fbc as *mut zend_function;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
+pub unsafe fn zend_class_init_statics(mut class_type: *mut zend_class_entry) {
     let mut i: ::core::ffi::c_int = 0;
     let mut p: *mut zval = ::core::ptr::null_mut::<zval>();
     if crate::zend_type_core::value_is_nonzero((*class_type).default_static_members_count)
@@ -5106,8 +5090,7 @@ pub unsafe extern "C" fn zend_class_init_statics(mut class_type: *mut zend_class
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_static_property_with_info(
+pub unsafe fn zend_std_get_static_property_with_info(
     mut ce: *mut zend_class_entry,
     mut property_name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -5220,8 +5203,7 @@ pub unsafe extern "C" fn zend_std_get_static_property_with_info(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_static_property(
+pub unsafe fn zend_std_get_static_property(
     mut ce: *mut zend_class_entry,
     mut property_name: *mut zend_string,
     mut type_0: ::core::ffi::c_int,
@@ -5284,8 +5266,7 @@ pub unsafe fn zend_std_get_constructor(
     }
     return constructor as *mut zend_function;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_compare_objects(
+pub unsafe fn zend_std_compare_objects(
     mut o1: *mut zval,
     mut o2: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -5463,8 +5444,7 @@ pub extern "C" fn zend_objects_not_comparable(
 ) -> ::core::ffi::c_int {
     return ZEND_UNCOMPARABLE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_has_property(
+pub unsafe fn zend_std_has_property(
     mut zobj: *mut zend_object,
     mut name: *mut zend_string,
     mut has_set_exists: ::core::ffi::c_int,
@@ -5833,8 +5813,7 @@ pub unsafe fn zend_std_get_closure(
     *obj_ptr = obj;
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_std_get_properties_for(
+pub unsafe fn zend_std_get_properties_for(
     mut obj: *mut zend_object,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {
@@ -5890,8 +5869,7 @@ pub unsafe extern "C" fn zend_std_get_properties_for(
     }
     return ht;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_properties_for(
+pub unsafe fn zend_get_properties_for(
     mut obj: *mut zval,
     mut purpose: zend_prop_purpose,
 ) -> *mut HashTable {

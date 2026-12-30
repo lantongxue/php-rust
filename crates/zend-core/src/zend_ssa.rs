@@ -6047,8 +6047,7 @@ pub unsafe extern "C" fn zend_ssa_compute_use_def_chains(
         i += 1;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ssa_unlink_use_chain(
+pub unsafe fn zend_ssa_unlink_use_chain(
     mut ssa: *mut zend_ssa,
     mut op: ::core::ffi::c_int,
     mut var: ::core::ffi::c_int,
@@ -6557,8 +6556,7 @@ unsafe fn propagate_phi_type_widening(
         phi = next_phi;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ssa_rename_var_uses(
+pub unsafe fn zend_ssa_rename_var_uses(
     mut ssa: *mut zend_ssa,
     mut old: ::core::ffi::c_int,
     mut new: ::core::ffi::c_int,

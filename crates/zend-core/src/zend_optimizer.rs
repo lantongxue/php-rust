@@ -3354,8 +3354,7 @@ unsafe fn zend_optimizer_call_registered_passes(
         i += 1;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_optimize_script(
+pub unsafe fn zend_optimize_script(
     mut script: *mut zend_script,
     mut optimization_level: zend_long,
     mut debug_level: zend_long,
@@ -3659,8 +3658,7 @@ pub unsafe extern "C" fn zend_optimize_script(
     }
     zend_arena_destroy(ctx.arena);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_optimizer_register_pass(
+pub unsafe fn zend_optimizer_register_pass(
     mut pass: zend_optimizer_pass_t,
 ) -> ::core::ffi::c_int {
     if pass.is_none() {
@@ -3677,7 +3675,7 @@ pub unsafe extern "C" fn zend_optimizer_register_pass(
 pub unsafe fn zend_optimizer_unregister_pass(mut idx: ::core::ffi::c_int) {
     zend_optimizer_registered_passes.pass[(idx - 1 as ::core::ffi::c_int) as usize] = None;
 }
-pub unsafe extern "C" fn zend_optimizer_startup() -> zend_result {
+pub unsafe fn zend_optimizer_startup() -> zend_result {
     return zend_func_info_startup();
 }
 pub unsafe fn zend_optimizer_shutdown() -> zend_result {
