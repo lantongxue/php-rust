@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::_estrdup;
 use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
-use php_zend_helpers::alloc::{_efree, _estrdup};
+use php_zend_helpers::alloc::{_efree};
 use crate::ext_date_lib_timelib::timelib_time_offset_dtor;
 use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
 extern "C" {

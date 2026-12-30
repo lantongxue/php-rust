@@ -10,6 +10,7 @@ name = "php_c2rust_lexbor_ext"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-core = { path = "../zend-core" } # pure-Rust line round 172
 php-lexbor-helpers = { path = "../lexbor-helpers" } # pure-Rust line round 114
 php-lexbor-layout = { path = "../lexbor-layout" } # pure-Rust line round 78
 php-zend-helpers = { path = "../zend-helpers" } # pure-Rust line round 123
