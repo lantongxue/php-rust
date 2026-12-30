@@ -22486,3 +22486,158 @@ pub struct NominalZendExtension<Exec, OpArray> {
     pub handle: *mut core::ffi::c_void,
     pub resource_number: core::ffi::c_int,
 }
+
+/// Nominal _pdo_dbh_t (round 162): methods/driver constructed with Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalPdoDbh<Hash, ClassEntry, Zval, Object, Str, Scanner, Column, Fetch> {
+    pub methods: *const PdoDbhMethods<PdoDbhCloseFunc<Self>, PdoDbhPrepareFunc<Self, Str, NominalPdoStmt<Hash, Column, Fetch, Object, Self, Str, Zval>, Zval>, PdoDbhDoFunc<Self, Str>, PdoDbhQuoteFunc<Self, Str, core::ffi::c_uint>, PdoDbhTxnFunc<Self>, PdoDbhSetAttrFunc<Self, Zval>, PdoDbhLastIdFunc<Self, Str>, PdoDbhFetchErrorFunc<Self, NominalPdoStmt<Hash, Column, Fetch, Object, Self, Str, Zval>, Zval>, PdoDbhGetAttrFunc<Self, Zval>, PdoDbhCheckLivenessFunc<Self>, PdoDbhGetDriverMethodsFunc<Self, NominalFunctionEntry>, PdoDbhRequestShutdown<Self>, PdoDbhGetGcFunc<Self, ZendGetGcBuffer<Zval>>, PdoDbhSqlScanner<Scanner>>,
+    pub driver_data: *mut core::ffi::c_void,
+    pub username: *mut core::ffi::c_char,
+    pub password: *mut core::ffi::c_char,
+    pub is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify: [u8; 1],
+    pub skip_param_evt: u8,
+    pub error_mode: u8,
+    pub oracle_nulls: u8,
+    pub native_case: u8,
+    pub desired_case: u8,
+    pub max_escaped_char_length: u8,
+    pub data_source: *const core::ffi::c_char,
+    pub data_source_len: usize,
+    pub error_code: [core::ffi::c_char; 6],
+    pub default_fetch_type: u16,
+    pub persistent_id: *const core::ffi::c_char,
+    pub persistent_id_len: usize,
+    pub refcount: u32,
+    pub cls_methods: [*mut Hash; 2],
+    pub driver: *mut PdoDriver<Zval, Self>,
+    pub def_stmt_ce: *mut ClassEntry,
+    pub def_stmt_ctor_args: Zval,
+    pub query_stmt: *mut NominalPdoStmt<Hash, Column, Fetch, Object, Self, Str, Zval>,
+    pub query_stmt_obj: *mut Object,
+}
+/// Nominal _pdo_stmt_t (round 162): methods constructed with Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalPdoStmt<Hash, Column, Fetch, Object, Dbh, Str, Zval> {
+    pub methods: *const PdoStmtMethods<PdoStmtDtorFunc<Self>, PdoStmtExecuteFunc<Self>, PdoStmtFetchFunc<Self, core::ffi::c_uint>, PdoStmtDescribeColFunc<Self>, PdoStmtGetColDataFunc<Self, Zval, core::ffi::c_uint>, PdoStmtParamHookFunc<Self, PdoBoundParamData<Str, Zval, Self, core::ffi::c_uint>, core::ffi::c_uint>, PdoStmtSetAttrFunc<Self, Zval>, PdoStmtGetAttrFunc<Self, Zval>, PdoStmtGetColumnMetaFunc<Self, Zval>, PdoStmtNextRowsetFunc<Self>, PdoStmtCursorCloserFunc<Self>>,
+    pub driver_data: *mut core::ffi::c_void,
+    pub error_code: [core::ffi::c_char; 6],
+    pub executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved: [u8; 2],
+    pub bound_params: *mut Hash,
+    pub bound_param_map: *mut Hash,
+    pub bound_columns: *mut Hash,
+    pub columns: *mut Column,
+    pub column_count: i32,
+    pub default_fetch_type: core::ffi::c_uint,
+    pub fetch: Fetch,
+    pub lazy_object_ref: *mut Object,
+    pub dbh: *mut Dbh,
+    pub database_object_handle: *mut Object,
+    pub row_count: i64,
+    pub query_string: *mut Str,
+    pub active_query_string: *mut Str,
+    pub named_rewrite_template: *const core::ffi::c_char,
+    pub std: Object,
+}
+
+impl<Hash, ClassEntry, Zval, Object, Str, Scanner, Column, Fetch> NominalPdoDbh<Hash, ClassEntry, Zval, Object, Str, Scanner, Column, Fetch> {
+    pub fn is_persistent(&self) -> bool {
+        ((u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify) >> 0) & 1) != 0
+    }
+    pub fn set_is_persistent(&mut self, value: bool) {
+        let mut bits = u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify);
+        bits = (bits & !(1 << 0)) | ((value as u8 & 1) << 0);
+        self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify = bits.to_le_bytes();
+    }
+    pub fn auto_commit(&self) -> bool {
+        ((u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify) >> 1) & 1) != 0
+    }
+    pub fn set_auto_commit(&mut self, value: bool) {
+        let mut bits = u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify);
+        bits = (bits & !(1 << 1)) | ((value as u8 & 1) << 1);
+        self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify = bits.to_le_bytes();
+    }
+    pub fn is_closed(&self) -> bool {
+        ((u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify) >> 2) & 1) != 0
+    }
+    pub fn set_is_closed(&mut self, value: bool) {
+        let mut bits = u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify);
+        bits = (bits & !(1 << 2)) | ((value as u8 & 1) << 2);
+        self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify = bits.to_le_bytes();
+    }
+    pub fn alloc_own_columns(&self) -> bool {
+        ((u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify) >> 3) & 1) != 0
+    }
+    pub fn set_alloc_own_columns(&mut self, value: bool) {
+        let mut bits = u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify);
+        bits = (bits & !(1 << 3)) | ((value as u8 & 1) << 3);
+        self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify = bits.to_le_bytes();
+    }
+    pub fn in_txn(&self) -> bool {
+        ((u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify) >> 4) & 1) != 0
+    }
+    pub fn set_in_txn(&mut self, value: bool) {
+        let mut bits = u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify);
+        bits = (bits & !(1 << 4)) | ((value as u8 & 1) << 4);
+        self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify = bits.to_le_bytes();
+    }
+    pub fn stringify(&self) -> bool {
+        ((u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify) >> 5) & 1) != 0
+    }
+    pub fn set_stringify(&mut self, value: bool) {
+        let mut bits = u8::from_le_bytes(self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify);
+        bits = (bits & !(1 << 5)) | ((value as u8 & 1) << 5);
+        self.is_persistent_auto_commit_is_closed_alloc_own_columns_in_txn_stringify = bits.to_le_bytes();
+    }
+}
+impl<Hash, Column, Fetch, Object, Dbh, Str, Zval> NominalPdoStmt<Hash, Column, Fetch, Object, Dbh, Str, Zval> {
+    pub fn executed(&self) -> u16 {
+        ((u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved) >> 0) & 1) as u16
+    }
+    pub fn set_executed(&mut self, value: u16) {
+        let mut bits = u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved);
+        bits = (bits & !(1 << 0)) | ((value as u16 & 1) << 0);
+        self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
+    }
+    pub fn in_fetch(&self) -> u16 {
+        ((u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved) >> 1) & 1) as u16
+    }
+    pub fn set_in_fetch(&mut self, value: u16) {
+        let mut bits = u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved);
+        bits = (bits & !(1 << 1)) | ((value as u16 & 1) << 1);
+        self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
+    }
+    pub fn supports_placeholders(&self) -> u16 {
+        ((u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved) >> 2) & 3) as u16
+    }
+    pub fn set_supports_placeholders(&mut self, value: u16) {
+        let mut bits = u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved);
+        bits = (bits & !(3 << 2)) | ((value as u16 & 3) << 2);
+        self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
+    }
+    pub fn in_param_event(&self) -> u16 {
+        ((u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved) >> 4) & 1) as u16
+    }
+    pub fn set_in_param_event(&mut self, value: u16) {
+        let mut bits = u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved);
+        bits = (bits & !(1 << 4)) | ((value as u16 & 1) << 4);
+        self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
+    }
+    pub fn execute_incomplete(&self) -> u16 {
+        ((u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved) >> 5) & 1) as u16
+    }
+    pub fn set_execute_incomplete(&mut self, value: u16) {
+        let mut bits = u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved);
+        bits = (bits & !(1 << 5)) | ((value as u16 & 1) << 5);
+        self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
+    }
+    pub fn reserved(&self) -> u16 {
+        ((u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved) >> 6) & 1023) as u16
+    }
+    pub fn set_reserved(&mut self, value: u16) {
+        let mut bits = u16::from_le_bytes(self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved);
+        bits = (bits & !(1023 << 6)) | ((value as u16 & 1023) << 6);
+        self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
+    }
+}
