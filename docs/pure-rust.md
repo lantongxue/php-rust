@@ -5642,3 +5642,35 @@ standard offset 2880。php-test
   extern。下一轮：锚点型名义化分片、extern 声明
   改 use 后再解包、sys 结构体型声明隔离评估；
   standard offset 3120 起。php-test 不刷新。
+- 第 158 轮（2026-12-30，extern 声明改 use +
+  解包 + 剥 no_mangle）：b1 同 crate extern 声明
+  改 Rust use 候选 1,196 处/220 文件，编译器引导
+  逐波恢复锚点型错误文件（lexbor/redis/intl
+  首试 165 处全恢复登记），保留 123 文件，
+  `64d6a05d` offset3160 双边同 39 过/1 跳 Rust
+  独有失败 0。b2 transmute_const 只解包已 use
+  导入/Rust fn 定义名 326 候选保留 124 处/31
+  文件，`40271561` offset3200 双边同 39/1。
+  b3 剥无 extern 声明引用的 no_mangle 103 处
+  （首验链接 undefined 2 个如实保留：
+  php_rust_interrupt_helper asm 引用、
+  zif_header_register_callback 跨 src 环，恢复
+  后过），净剥 101 处，`a7123fda` offset3240
+  双边同 38 过/2 跳。b4 跨 crate extern 声明
+  改 use（新增无环依赖边）候选 185 处保留
+  26 文件，`a008a48f` offset3280 双边同 38/2。
+  度量拆分：no_mangle 3,832→3,731（-101）、
+  extern "C" 5,915→5,889、transmute
+  4,068→3,944（-124 包装回收）、*mut
+  271,892→271,247（声明文本删除），unsafe
+  本身 27,398 持平（不冒充消除），static mut
+  3,910、export_name 83 持平，forbid 15+64、
+  crate 96，VPS 剩 11G。尚未真正纯 Rust。
+  登记：锚点型仍是同/跨 crate use 转换与
+  解包的主阻塞（lexbor/redis/intl/mbstring/
+  dba/hash 等），sys 结构体型声明（FILE/stat/
+  tm/timeval/pollfd）隔离评估未落地、须
+  canonical opaque 型 + 调用点 cast 设计。
+  下一轮：锚点型名义化分片、sys 结构体型
+  声明隔离、extern 声明改 use 后再解包；
+  standard offset 3320 起。php-test 不刷新。
