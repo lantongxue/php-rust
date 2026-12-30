@@ -18,10 +18,6 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -1254,6 +1250,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{strcpy};
 use php_zend_helpers::sys::{free};
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;

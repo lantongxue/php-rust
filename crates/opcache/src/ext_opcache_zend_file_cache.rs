@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::sys::{__errno_location, flock};
 use php_zend_helpers::sys::{close, memcmp, memcpy, read, strerror, strlen, unlink};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::file_cache_only;
@@ -74,7 +75,6 @@ extern "C" {
         object: *mut zval,
         by_ref: ::core::ffi::c_int,
     ) -> *mut zend_object_iterator;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn __sigsetjmp(__env: *mut __jmp_buf_tag, __savemask: ::core::ffi::c_int)
         -> ::core::ffi::c_int;
     fn siglongjmp(__env: *mut __jmp_buf_tag, __val: ::core::ffi::c_int) -> !;
@@ -95,7 +95,6 @@ extern "C" {
         __iovec: *const iovec,
         __count: ::core::ffi::c_int,
     ) -> ssize_t;
-    fn flock(__fd: ::core::ffi::c_int, __operation: ::core::ffi::c_int) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

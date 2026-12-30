@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_write;
+use php_zend_helpers::sys::{add_history, dlsym, read_history, readline, strcpy};
 use php_zend_helpers::sys::{free, getenv, malloc, memcpy, strcmp, strdup, strlen, strncmp, strstr};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use crate::ext_readline_readline::php_readline_completion_cb;
@@ -15,10 +16,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn fwrite(
         __ptr: *const ::core::ffi::c_void,
         __size: size_t,
@@ -30,10 +27,6 @@ extern "C" {
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
     ) -> *mut FILE;
-    fn dlsym(
-        __handle: *mut ::core::ffi::c_void,
-        __name: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_void;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -159,7 +152,6 @@ extern "C" {
     fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn php_info_print_table_start();
     fn php_info_print_table_end();
-    fn readline(_: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn rl_completion_matches(
         _: *const ::core::ffi::c_char,
         _: Option<rl_compentry_func_t>,
@@ -168,8 +160,6 @@ extern "C" {
     static mut rl_attempted_completion_function: Option<rl_completion_func_t>;
     static mut rl_special_prefixes: *const ::core::ffi::c_char;
     static mut rl_completion_append_character: ::core::ffi::c_int;
-    fn add_history(_: *const ::core::ffi::c_char);
-    fn read_history(_: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn append_history(
         _: ::core::ffi::c_int,
         _: *const ::core::ffi::c_char,

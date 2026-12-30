@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{PQfreemem, PQlibVersion, strtok_r, strtoul, time};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strcmp, strlen, usleep};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
@@ -49,16 +50,6 @@ extern "C" {
         _: uint32_t,
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
-    fn strtoul(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulong;
-    fn strtok_r(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-        __save_ptr: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
     fn zend_spprintf(
@@ -542,7 +533,6 @@ extern "C" {
         field_num: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn PQclear(res: *mut PGresult);
-    fn PQfreemem(ptr: *mut ::core::ffi::c_void);
     fn PQresultMemorySize(res: *const PGresult) -> size_t;
     fn PQescapeStringConn(
         conn: *mut PGconn,
@@ -631,7 +621,6 @@ extern "C" {
         lobjId: Oid,
         filename: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn PQlibVersion() -> ::core::ffi::c_int;
     fn PQencryptPasswordConn(
         conn: *mut PGconn,
         passwd: *const ::core::ffi::c_char,
@@ -639,7 +628,6 @@ extern "C" {
         algorithm: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn pg_encoding_to_char(encoding: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn time(__timer: *mut time_t) -> time_t;
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_session_create_id;
+use php_zend_helpers::sys::{__ctype_b_loc, gethostname};
 use php_zend_helpers::sys::{getpid, memcmp, memcpy, strcasecmp, strlen, strncasecmp, usleep};
 use php_c2rust_session::ext_session_session::php_session_valid_key;
 use php_c2rust_standard::ext_standard_url::php_url_free;
@@ -148,10 +149,6 @@ extern "C" {
         s: *const ::core::ffi::c_char,
         length: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn gethostname(
-        __name: *mut ::core::ffi::c_char,
-        __len: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_string_concat2(
         str1: *const ::core::ffi::c_char,
         str1_len: size_t,
@@ -174,7 +171,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn php_random_bytes(
         bytes: *mut ::core::ffi::c_void,
         size: size_t,

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
+use php_zend_helpers::sys::{PQfreemem, PQlibVersion, __errno_location, strcpy, strpbrk, strtoul};
 use php_zend_helpers::sys::{free, memchr, memcpy, strcmp, strlen, strstr};
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 use crate::ext_pdo_pgsql_pgsql_sql_parser::pdo_pgsql_scanner;
@@ -49,19 +50,6 @@ extern "C" {
     fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    fn strtoul(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulong;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -177,7 +165,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_gc_get_status(status: *mut zend_gc_status);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_list_close(res: *mut zend_resource);
     fn php_error_docref(
@@ -265,7 +252,6 @@ extern "C" {
         field_num: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn PQclear(res: *mut PGresult);
-    fn PQfreemem(ptr: *mut ::core::ffi::c_void);
     fn PQescapeStringConn(
         conn: *mut PGconn,
         to: *mut ::core::ffi::c_char,
@@ -305,7 +291,6 @@ extern "C" {
     ) -> pg_int64;
     fn lo_creat(conn: *mut PGconn, mode: ::core::ffi::c_int) -> Oid;
     fn lo_unlink(conn: *mut PGconn, lobjId: Oid) -> ::core::ffi::c_int;
-    fn PQlibVersion() -> ::core::ffi::c_int;
     fn smart_str_append_printf(
         dest: *mut smart_str,
         format: *const ::core::ffi::c_char,

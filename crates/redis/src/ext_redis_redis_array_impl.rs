@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_library::redis_hash_str_find_type;
+use php_zend_helpers::sys::{__ctype_toupper_loc};
 use php_zend_helpers::sys::{memcpy, strchr, strcmp, strlen, strrchr};
 use crate::ext_redis_library::redis_conf_double;
 use crate::ext_redis_library::redis_conf_zend_bool;
@@ -136,7 +137,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_toupper_loc() -> *mut *const __int32_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

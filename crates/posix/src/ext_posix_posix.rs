@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{__errno_location, getcwd, geteuid, getgid, getgroups, getppid, getuid, initgroups, kill, setgid, setsid, setuid, sysconf};
 use php_zend_helpers::sys::{access, getpid, isatty, memcpy, strerror, strlen};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_c2rust_main::main_streams_cast::_php_stream_cast;
@@ -82,10 +83,6 @@ extern "C" {
         __name: *const ::core::ffi::c_char,
         __type: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn getcwd(
-        __buf: *mut ::core::ffi::c_char,
-        __size: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn pathconf(
         __path: *const ::core::ffi::c_char,
         __name: ::core::ffi::c_int,
@@ -94,21 +91,12 @@ extern "C" {
         __fd: ::core::ffi::c_int,
         __name: ::core::ffi::c_int,
     ) -> ::core::ffi::c_long;
-    fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
-    fn getppid() -> __pid_t;
     fn getpgrp() -> __pid_t;
     fn getpgid(__pid: __pid_t) -> __pid_t;
     fn setpgid(__pid: __pid_t, __pgid: __pid_t) -> ::core::ffi::c_int;
-    fn setsid() -> __pid_t;
     fn getsid(__pid: __pid_t) -> __pid_t;
-    fn getuid() -> __uid_t;
-    fn geteuid() -> __uid_t;
-    fn getgid() -> __gid_t;
     fn getegid() -> __gid_t;
-    fn getgroups(__size: ::core::ffi::c_int, __list: *mut __gid_t) -> ::core::ffi::c_int;
-    fn setuid(__uid: __uid_t) -> ::core::ffi::c_int;
     fn seteuid(__uid: __uid_t) -> ::core::ffi::c_int;
-    fn setgid(__gid: __gid_t) -> ::core::ffi::c_int;
     fn setegid(__gid: __gid_t) -> ::core::ffi::c_int;
     fn ttyname(__fd: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
     fn getlogin() -> *mut ::core::ffi::c_char;
@@ -131,8 +119,6 @@ extern "C" {
         __path: *const ::core::ffi::c_char,
         __mode: __mode_t,
     ) -> ::core::ffi::c_int;
-    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_fetch_resource2_ex(
         res: *mut zval,
         resource_type_name: *const ::core::ffi::c_char,
@@ -181,10 +167,6 @@ extern "C" {
     fn uname(__name: *mut utsname) -> ::core::ffi::c_int;
     fn getgrgid(__gid: __gid_t) -> *mut group;
     fn getgrnam(__name: *const ::core::ffi::c_char) -> *mut group;
-    fn initgroups(
-        __user: *const ::core::ffi::c_char,
-        __group: __gid_t,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

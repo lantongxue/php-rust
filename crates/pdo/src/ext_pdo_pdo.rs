@@ -1,4 +1,5 @@
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{memset, strlen, strncmp};
 use crate::ext_pdo_pdo_dbh::pdo_dbh_init;
 use crate::ext_pdo_pdo_dbh::php_pdo_pdbh_dtor;
@@ -6,9 +7,6 @@ use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_fini_error_table;
 use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_init_error_table;
 use crate::ext_pdo_pdo_stmt::pdo_stmt_init;
 extern "C" {
-
-
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static std_object_handlers: zend_object_handlers;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,

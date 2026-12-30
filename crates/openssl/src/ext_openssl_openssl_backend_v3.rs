@@ -1,4 +1,5 @@
 use crate::ext_openssl_openssl::openssl_globals;
+use php_zend_helpers::sys::{CRYPTO_free, EVP_PKEY_type, OBJ_sn2nid, OBJ_txt2nid};
 use php_zend_helpers::sys::{free, memcpy, strlen};
 use crate::ext_openssl_openssl_backend_common::php_openssl_backend_init_common;
 use crate::ext_openssl_openssl_backend_common::php_openssl_pkey_derive;
@@ -113,11 +114,6 @@ extern "C" {
         appname: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_ulong,
     ) -> ::core::ffi::c_int;
-    fn CRYPTO_free(
-        ptr: *mut ::core::ffi::c_void,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    );
     fn OSSL_LIB_CTX_new() -> *mut OSSL_LIB_CTX;
     fn OSSL_LIB_CTX_free(_: *mut OSSL_LIB_CTX);
     fn OSSL_LIB_CTX_get0_global_default() -> *mut OSSL_LIB_CTX;
@@ -300,7 +296,6 @@ extern "C" {
         fn_0: php_zend_layout::OptRustFn2<*mut EVP_CIPHER, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
-    fn EVP_PKEY_type(type_0: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn EVP_PKEY_get_id(pkey: *const EVP_PKEY) -> ::core::ffi::c_int;
     fn EVP_PKEY_get_base_id(pkey: *const EVP_PKEY) -> ::core::ffi::c_int;
     fn EVP_PKEY_new() -> *mut EVP_PKEY;
@@ -388,8 +383,6 @@ extern "C" {
         a: *const ASN1_OBJECT,
         no_name: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn OBJ_txt2nid(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn OBJ_sn2nid(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn OSSL_PARAM_free(p: *mut OSSL_PARAM);
 }
 pub type size_t = usize;

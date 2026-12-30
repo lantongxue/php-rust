@@ -1,4 +1,5 @@
 use crate::ext_session_session::php_session_create_id;
+use php_zend_helpers::sys::{__errno_location, flock, ftruncate, geteuid, getuid, time};
 use php_zend_helpers::sys::{access, close, memcpy, strchr, strerror, strlen, strncmp, unlink};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_c2rust_main::main_open_temporary_file::php_get_temporary_directory;
@@ -25,13 +26,9 @@ extern "C" {
         __n: size_t,
         __offset: __off_t,
     ) -> ssize_t;
-    fn getuid() -> __uid_t;
-    fn geteuid() -> __uid_t;
-    fn ftruncate(__fd: ::core::ffi::c_int, __length: __off_t) -> ::core::ffi::c_int;
     static mut zend_empty_string: *mut zend_string;
     fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
         type_0: ::core::ffi::c_int,
@@ -55,11 +52,6 @@ extern "C" {
         __oflag: ::core::ffi::c_int,
         ...
     ) -> ::core::ffi::c_int;
-    fn flock(
-        __fd: ::core::ffi::c_int,
-        __operation: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn time(__timer: *mut time_t) -> time_t;
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

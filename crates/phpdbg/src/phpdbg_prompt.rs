@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_output::php_output_activate;
+use php_zend_helpers::sys::{__ctype_b_loc, chdir, dlclose, dlerror, dlopen, dlsym, strtok};
 use php_zend_helpers::sys::{free, getenv, malloc, memcmp, memcpy, memmove, memset, realloc, strchr, strcmp, strdup, strlen};
 use php_c2rust_main::main_output::php_output_deactivate;
 use php_c2rust_main::main_variables::php_build_argv;
@@ -124,20 +125,6 @@ extern "C" {
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
     ) -> *mut FILE;
-    fn strtok(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn dlopen(
-        __file: *const ::core::ffi::c_char,
-        __mode: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn dlclose(__handle: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
-    fn dlsym(
-        __handle: *mut ::core::ffi::c_void,
-        __name: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_void;
-    fn dlerror() -> *mut ::core::ffi::c_char;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
@@ -241,7 +228,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
-    fn chdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_clean(ht: *mut HashTable);
@@ -307,7 +293,6 @@ extern "C" {
         generator: *mut zend_generator,
     ) -> *mut zend_generator;
     fn zend_generator_update_root(generator: *mut zend_generator) -> *mut zend_generator;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     static mut core_globals: _php_core_globals;
     fn virtual_chdir_file(
         path: *const ::core::ffi::c_char,

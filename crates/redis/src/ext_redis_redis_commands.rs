@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_json::ext_json::php_json_encode;
+use php_zend_helpers::sys::{__ctype_tolower_loc, __ctype_toupper_loc, fabs, setsockopt};
 use php_zend_helpers::sys::{memcpy, memset, strcasecmp, strlen, strncasecmp};
 use crate::ext_redis_cluster_library::cluster_hash_key;
 use crate::ext_redis_cluster_library::cluster_hash_key_zval;
@@ -114,7 +115,6 @@ extern "C" {
     fn redis_cmd_cat_double(cmd: *mut RedisCmd, dval: ::core::ffi::c_double);
     fn redis_cmd_cat_arrkey(cmd: *mut RedisCmd, str: *mut zend_string, idx: zend_ulong);
     fn cluster_set_read_timeout(c: *mut redisCluster);
-    fn fabs(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
@@ -237,20 +237,11 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn __ctype_tolower_loc() -> *mut *const __int32_t;
-    fn __ctype_toupper_loc() -> *mut *const __int32_t;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,
         _: *const ::core::ffi::c_char,
         ...
-    ) -> ::core::ffi::c_int;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
     ) -> ::core::ffi::c_int;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     fn zend_throw_exception(

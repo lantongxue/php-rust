@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_main::php_module_shutdown;
+use php_zend_helpers::sys::{dup};
 use php_zend_helpers::sys::{calloc, exit, free, malloc, memcpy, memset, realloc, strcmp, strdup, strlen, strncasecmp, write};
 use php_c2rust_main::main_getopt::php_getopt;
 use php_c2rust_main::main_main::php_get_version;
@@ -208,7 +209,6 @@ extern "C" {
         _free: *mut php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
-    fn dup(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,

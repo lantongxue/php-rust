@@ -1,4 +1,5 @@
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_pcgoneseq128xslrr64_seed128;
+use php_zend_helpers::sys::{strpbrk, time};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strcasecmp, strchr, strlen, strstr};
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
 use php_c2rust_random::ext_random_random::php_random_range;
@@ -71,10 +72,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn strpbrk(
-        __s: *const ::core::ffi::c_char,
-        __accept: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static std_object_handlers: zend_object_handlers;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_spprintf(
@@ -399,7 +396,6 @@ extern "C" {
         replace: bool,
     ) -> ::core::ffi::c_int;
     fn sapi_get_request_time() -> ::core::ffi::c_double;
-    fn time(__timer: *mut time_t) -> time_t;
     fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn php_random_generate_fallback_seed() -> uint64_t;
     fn php_format_date(

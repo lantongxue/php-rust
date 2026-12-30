@@ -1,4 +1,5 @@
 use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
+use php_zend_helpers::sys::{CRYPTO_free, ERR_clear_error, ERR_error_string_n, ERR_get_error, SSL_get_ex_data_X509_STORE_CTX_idx, __errno_location, inet_pton, recv};
 use php_zend_helpers::sys::{close, free, memchr, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncasecmp, strncmp};
 use php_c2rust_uri::ext_uri_php_uri::php_uri_get_host;
 use php_c2rust_uri::ext_uri_php_uri::php_uri_free;
@@ -158,7 +159,6 @@ extern "C" {
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_is_true(op: *const zval) -> bool;
     fn zend_binary_strcasecmp(
         s1: *const ::core::ffi::c_char,
@@ -187,12 +187,6 @@ extern "C" {
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn recv(
-        __fd: ::core::ffi::c_int,
-        __buf: *mut ::core::ffi::c_void,
-        __n: size_t,
-        __flags: ::core::ffi::c_int,
-    ) -> ssize_t;
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,
@@ -208,14 +202,7 @@ extern "C" {
         st: *mut OPENSSL_STACK,
         func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
     );
-    fn ERR_get_error() -> ::core::ffi::c_ulong;
     fn ERR_peek_error() -> ::core::ffi::c_ulong;
-    fn ERR_clear_error();
-    fn ERR_error_string_n(
-        e: ::core::ffi::c_ulong,
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-    );
     fn X509_verify_cert_error_string(
         n: ::core::ffi::c_long,
     ) -> *const ::core::ffi::c_char;
@@ -245,11 +232,6 @@ extern "C" {
         in_0: *const ASN1_STRING,
     ) -> ::core::ffi::c_int;
     fn GENERAL_NAME_free(a: *mut GENERAL_NAME);
-    fn CRYPTO_free(
-        ptr: *mut ::core::ffi::c_void,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    );
     fn X509_STORE_add_cert(ctx: *mut X509_STORE, x: *mut X509) -> ::core::ffi::c_int;
     fn X509_STORE_CTX_get_ex_data(
         ctx: *const X509_STORE_CTX,
@@ -404,17 +386,11 @@ extern "C" {
         ssl: *const SSL,
         idx: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn SSL_get_ex_data_X509_STORE_CTX_idx() -> ::core::ffi::c_int;
     fn SSL_CTX_set_security_level(ctx: *mut SSL_CTX, level: ::core::ffi::c_int);
     fn SSL_get_servername(
         s: *const SSL,
         type_0: ::core::ffi::c_int,
     ) -> *const ::core::ffi::c_char;
-    fn inet_pton(
-        __af: ::core::ffi::c_int,
-        __cp: *const ::core::ffi::c_char,
-        __buf: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
     fn EVP_PKEY_free(pkey: *mut EVP_PKEY);
     fn OBJ_obj2txt(
         buf: *mut ::core::ffi::c_char,

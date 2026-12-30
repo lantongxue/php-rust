@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::sys::{__errno_location, fork, getcwd, geteuid, initgroups, kill, madvise, mmap, mprotect, munmap, setgid, setuid, time, waitpid};
 use php_zend_helpers::sys::{access, calloc, exit, free, getpid, memcmp, memcpy, memset, strcmp, strerror, strlen, strstr, usleep};
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_init;
 use crate::ext_opcache_jit_zend_jit_ir::zend_jit_shutdown;
@@ -210,11 +211,6 @@ extern "C" {
         element: *mut ::core::ffi::c_void,
         compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
     );
-    fn getcwd(__buf: *mut ::core::ffi::c_char, __size: size_t) -> *mut ::core::ffi::c_char;
-    fn geteuid() -> __uid_t;
-    fn setuid(__uid: __uid_t) -> ::core::ffi::c_int;
-    fn setgid(__gid: __gid_t) -> ::core::ffi::c_int;
-    fn fork() -> __pid_t;
     fn zend_interned_strings_set_request_storage_handlers(
         handler: zend_new_interned_string_func_t,
         init_handler: zend_string_init_interned_func_t,
@@ -251,10 +247,8 @@ extern "C" {
     fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn gc_enable(enable: bool) -> bool;
-    fn kill(__pid: __pid_t, __sig: ::core::ffi::c_int) -> ::core::ffi::c_int;
     static mut zend_signal_globals: zend_signal_globals_t;
     fn zend_signal_handler_unblock();
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,
         filename: *const ::core::ffi::c_char,
@@ -292,7 +286,6 @@ extern "C" {
         debug_level: zend_long,
     );
     static mut core_globals: _php_core_globals;
-    fn time(__timer: *mut time_t) -> time_t;
     fn zend_do_link_class(
         ce: *mut zend_class_entry,
         lc_parent_name: *mut zend_string,
@@ -337,31 +330,6 @@ extern "C" {
     fn zend_jit_startup(jit_buffer: *mut ::core::ffi::c_void, size: size_t, reattached: bool);
     static mut zend_func_info_rid: ::core::ffi::c_int;
     fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn waitpid(
-        __pid: __pid_t,
-        __stat_loc: *mut ::core::ffi::c_int,
-        __options: ::core::ffi::c_int,
-    ) -> __pid_t;
-    fn initgroups(__user: *const ::core::ffi::c_char, __group: __gid_t) -> ::core::ffi::c_int;
-    fn mmap(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-        __flags: ::core::ffi::c_int,
-        __fd: ::core::ffi::c_int,
-        __offset: __off_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
-    fn mprotect(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn madvise(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __advice: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn init_op_array(
         op_array: *mut zend_op_array,

@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_string::php_stristr;
+use php_zend_helpers::sys::{strlcpy, strnlen, time};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, memset, strlen, strncmp, strrchr, strstr};
 use php_c2rust_main::main_streams::_php_stream_tell;
 use php_c2rust_main::main_streams::_php_stream_copy_to_stream_ex;
@@ -58,13 +59,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn time(__timer: *mut time_t) -> time_t;
-    fn strnlen(__string: *const ::core::ffi::c_char, __maxlen: size_t) -> size_t;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

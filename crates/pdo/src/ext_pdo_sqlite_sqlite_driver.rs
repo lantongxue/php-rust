@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{sqlite3_libversion, strncpy};
 use php_zend_helpers::sys::{free, strcmp, strlen, strncasecmp};
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 use crate::ext_pdo_sqlite_sqlite_sql_parser::pdo_sqlite_scanner;
@@ -6,11 +7,6 @@ extern "C" {
     static sqlite_stmt_methods: pdo_stmt_methods;
     fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    fn strncpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_throw_error(
         exception_ce: *mut zend_class_entry,
         format: *const ::core::ffi::c_char,
@@ -84,7 +80,6 @@ extern "C" {
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn sqlite3_libversion() -> *const ::core::ffi::c_char;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_exec(
         _: *mut sqlite3,

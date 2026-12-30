@@ -71,6 +71,7 @@
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_nested_func_helper;
+use php_zend_helpers::sys::{__errno_location, mprotect};
 use php_zend_helpers::sys::{abort, calloc, free, memcmp, memcpy, strcmp, strerror, strlen};
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_top_func_helper;
 use crate::ext_opcache_jit_zend_jit_vm_helpers::zend_jit_leave_func_helper;
@@ -67688,9 +67689,6 @@ extern "C" {
         endptr: *mut *mut c_char,
         base: c_int,
     ) -> zend_long;
-    // libc (HAVE_MPROTECT branch).
-    fn mprotect(addr: *mut c_void, len: usize, prot: c_int) -> c_int;
-    fn __errno_location() -> *mut c_int;
     // zend_jit_vm_helpers.c bodies land with the
     // vm_helpers round; no definition or stub exists
     // yet (see header RED note). Referenced only

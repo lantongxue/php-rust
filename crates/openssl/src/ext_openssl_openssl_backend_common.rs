@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
+use php_zend_helpers::sys::{CRYPTO_free, OBJ_nid2ln, OBJ_nid2sn, OBJ_sn2nid, OBJ_txt2nid, strlcpy};
 use php_zend_helpers::sys::{getenv, memchr, memcmp, memcpy, memset, strcmp, strlen};
 use crate::ext_openssl_openssl::php_openssl_is_certificate_ce;
 use crate::ext_openssl_openssl::php_openssl_is_pkey_ce;
@@ -89,11 +90,6 @@ extern "C" {
     fn php_openssl_store_errors();
     fn php_openssl_pem_read_bio_x509_info(in_0: *mut BIO) -> *mut stack_st_X509_INFO;
     fn php_openssl_nconf_new() -> *mut CONF;
-    fn strlcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-        __n: size_t,
-    ) -> size_t;
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_ini_string(
         name: *const ::core::ffi::c_char,
@@ -357,11 +353,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         result: *mut ::core::ffi::c_long,
     ) -> ::core::ffi::c_int;
-    fn CRYPTO_free(
-        ptr: *mut ::core::ffi::c_void,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    );
     fn EVP_PKEY_CTX_set_dh_paramgen_prime_len(
         ctx: *mut EVP_PKEY_CTX,
         pbits: ::core::ffi::c_int,
@@ -507,12 +498,8 @@ extern "C" {
         fn_0: php_zend_layout::OptRustFn2<*const OBJ_NAME, *mut ::core::ffi::c_void, ()>,
         arg: *mut ::core::ffi::c_void,
     );
-    fn OBJ_nid2ln(n: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn OBJ_nid2sn(n: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn OBJ_obj2nid(o: *const ASN1_OBJECT) -> ::core::ffi::c_int;
-    fn OBJ_txt2nid(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn OBJ_ln2nid(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
-    fn OBJ_sn2nid(s: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn OBJ_create(
         oid: *const ::core::ffi::c_char,
         sn: *const ::core::ffi::c_char,

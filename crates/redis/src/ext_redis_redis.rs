@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_session_register_module;
+use php_zend_helpers::sys::{ZSTD_maxCLevel, rand};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen, strncasecmp};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use crate::ext_redis_cluster_library::le_cluster_slot_cache;
@@ -1288,7 +1289,6 @@ extern "C" {
         argc: ::core::ffi::c_int,
     ) -> *mut RedisCmd;
     fn redis_add_reply_callback(redis_sock: *mut RedisSock) -> *mut fold_item;
-    fn rand() -> ::core::ffi::c_int;
     fn srand(__seed: ::core::ffi::c_uint);
     static std_object_handlers: zend_object_handlers;
     fn zend_spprintf(
@@ -1426,7 +1426,6 @@ extern "C" {
     fn php_info_print_table_start();
     fn php_info_print_table_end();
     fn ZSTD_minCLevel() -> ::core::ffi::c_int;
-    fn ZSTD_maxCLevel() -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

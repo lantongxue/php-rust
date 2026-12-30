@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{calloc, close, getpid};
+use php_zend_helpers::sys::{ftruncate, mmap, munmap};
 extern "C" {
     fn snprintf(
         __s: *mut ::core::ffi::c_char,
@@ -6,16 +7,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn ftruncate(__fd: ::core::ffi::c_int, __length: __off_t) -> ::core::ffi::c_int;
-    fn mmap(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-        __flags: ::core::ffi::c_int,
-        __fd: ::core::ffi::c_int,
-        __offset: __off_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
     fn shm_open(
         __name: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,

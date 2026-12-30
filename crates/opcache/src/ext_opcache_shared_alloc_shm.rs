@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{calloc};
+use php_zend_helpers::sys::{shmat, shmdt};
 extern "C" {
     fn shmctl(
         __shmid: ::core::ffi::c_int,
@@ -6,12 +7,6 @@ extern "C" {
         __buf: *mut shmid_ds,
     ) -> ::core::ffi::c_int;
     fn shmget(__key: key_t, __size: size_t, __shmflg: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn shmat(
-        __shmid: ::core::ffi::c_int,
-        __shmaddr: *const ::core::ffi::c_void,
-        __shmflg: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn shmdt(__shmaddr: *const ::core::ffi::c_void) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

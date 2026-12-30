@@ -1,4 +1,5 @@
 use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
+use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strcmp, strlen, strncmp, strrchr, strstr, unlink};
 use php_c2rust_spl::ext_spl_directory::spl_ce_RecursiveDirectoryIterator;
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_BadMethodCallException;
@@ -244,7 +245,6 @@ extern "C" {
         filename: *const ::core::ffi::c_char,
     );
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn __sigsetjmp(
         __env: *mut __jmp_buf_tag,
         __savemask: ::core::ffi::c_int,

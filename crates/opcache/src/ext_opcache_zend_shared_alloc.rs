@@ -1,4 +1,5 @@
 use crate::ext_opcache_shared_alloc_mmap::zend_alloc_mmap_handlers;
+use php_zend_helpers::sys::{__errno_location, mkstemp, mprotect};
 use php_zend_helpers::sys::{close, free, malloc, memcpy, memset, strcmp, strerror, strncmp, unlink};
 use crate::ext_opcache_shared_alloc_posix::zend_alloc_posix_handlers;
 use crate::ext_opcache_shared_alloc_shm::zend_alloc_shm_handlers;
@@ -6,17 +7,10 @@ use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut accel_globals: zend_accel_globals;
-    fn mkstemp(__template: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn memfd_create(
         __name: *const ::core::ffi::c_char,
         __flags: ::core::ffi::c_uint,
     ) -> ::core::ffi::c_int;
-    fn mprotect(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn snprintf(
         __s: *mut ::core::ffi::c_char,
         __maxlen: size_t,

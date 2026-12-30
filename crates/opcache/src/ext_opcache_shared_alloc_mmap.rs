@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{calloc, strstr};
+use php_zend_helpers::sys::{mmap, munmap};
 extern "C" {
     fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn fopen(
@@ -16,15 +17,6 @@ extern "C" {
         __stream: *mut FILE,
     ) -> *mut ::core::ffi::c_char;
     fn execute_ex(execute_data: *mut zend_execute_data);
-    fn mmap(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-        __flags: ::core::ffi::c_int,
-        __fd: ::core::ffi::c_int,
-        __offset: __off_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn munmap(__addr: *mut ::core::ffi::c_void, __len: size_t) -> ::core::ffi::c_int;
     static mut jit_globals: zend_jit_globals;
     fn zend_jit_check_support() -> ::core::ffi::c_int;
 }

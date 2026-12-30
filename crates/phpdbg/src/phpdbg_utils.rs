@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{free, getpid, memcmp, memcpy, strchr, strdup, strlen, strncasecmp};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -96,7 +97,6 @@ extern "C" {
         lcname: *mut zend_string,
         fetch_type: uint32_t,
     ) -> *mut zend_class_entry;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
         _: size_t,

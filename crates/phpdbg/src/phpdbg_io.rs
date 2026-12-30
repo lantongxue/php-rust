@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{memchr, memcpy, memmove, read, write};
+use php_zend_helpers::sys::{__errno_location};
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -15,7 +16,6 @@ pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 extern "C" {
     static mut phpdbg_globals: zend_phpdbg_globals;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

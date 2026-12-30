@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_url::php_url_free;
+use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncasecmp, strncmp, strrchr};
 use php_c2rust_main::main_streams::_php_stream_tell;
 use crate::ext_phar_dirstream::phar_wrapper_open_dir;
@@ -55,7 +56,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn time(__timer: *mut time_t) -> time_t;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

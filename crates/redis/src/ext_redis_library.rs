@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
+use php_zend_helpers::sys::{ZSTD_maxCLevel, __errno_location, setsockopt, strcpy, strtod, strtok_r};
 use php_zend_helpers::sys::{memcmp, memcpy, strcasecmp, strchr, strlen, strstr, usleep};
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_unserialize;
 use php_c2rust_json::ext_json::php_json_encode;
@@ -82,10 +83,6 @@ extern "C" {
         kwlen: size_t,
     ) -> *mut RedisCmd;
     fn redis_cmd_cat_long(cmd: *mut RedisCmd, lval: zend_long);
-    fn strtod(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
     fn strtoll(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,
@@ -96,15 +93,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn strcpy(
-        __dest: *mut ::core::ffi::c_char,
-        __src: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn strtok_r(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-        __save_ptr: *mut *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -295,7 +283,6 @@ extern "C" {
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_array_to_list(source: *const HashTable) -> *mut HashTable;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn convert_to_long(op: *mut zval);
     fn convert_to_double(op: *mut zval);
     fn zval_get_string_func(op: *mut zval) -> *mut zend_string;
@@ -334,13 +321,6 @@ extern "C" {
         __tv: *mut timeval,
         __tz: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    fn setsockopt(
-        __fd: ::core::ffi::c_int,
-        __level: ::core::ffi::c_int,
-        __optname: ::core::ffi::c_int,
-        __optval: *const ::core::ffi::c_void,
-        __optlen: socklen_t,
-    ) -> ::core::ffi::c_int;
     fn poll(
         __fds: *mut pollfd,
         __nfds: nfds_t,
@@ -378,7 +358,6 @@ extern "C" {
     ) -> ::core::ffi::c_ulonglong;
     fn ZSTD_compressBound(srcSize: size_t) -> size_t;
     fn ZSTD_isError(code: size_t) -> ::core::ffi::c_uint;
-    fn ZSTD_maxCLevel() -> ::core::ffi::c_int;
     fn LZ4_compress_HC(
         src: *const ::core::ffi::c_char,
         dst: *mut ::core::ffi::c_char,

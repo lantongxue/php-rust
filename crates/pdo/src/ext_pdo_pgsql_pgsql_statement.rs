@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams_memory::_php_stream_memory_open;
+use php_zend_helpers::sys::{PQfreemem, strtoul};
 use php_zend_helpers::sys::{strcmp, strlen, strncmp};
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_lob_stream_ops;
 use crate::ext_pdo_pgsql_pgsql_driver::pdo_pgsql_create_lob_stream;
@@ -33,11 +34,6 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn strtoul(
-        __nptr: *const ::core::ffi::c_char,
-        __endptr: *mut *mut ::core::ffi::c_char,
-        __base: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_ulong;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -177,7 +173,6 @@ extern "C" {
         field_num: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn PQclear(res: *mut PGresult);
-    fn PQfreemem(ptr: *mut ::core::ffi::c_void);
     fn PQresultMemorySize(res: *const PGresult) -> size_t;
     fn PQunescapeBytea(
         strtext: *const ::core::ffi::c_uchar,

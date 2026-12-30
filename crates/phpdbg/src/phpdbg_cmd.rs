@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_io::phpdbg_consume_stdin_line;
+use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{calloc, free, memcmp, memcpy, strdup, strlen, strncasecmp};
 use crate::phpdbg_out::phpdbg_out_internal;
 use crate::phpdbg_utils::phpdbg_get_prompt;
@@ -84,7 +85,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_hash_func(str: *const ::core::ffi::c_char, len: size_t) -> zend_ulong;
-    fn __ctype_b_loc() -> *mut *const ::core::ffi::c_ushort;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

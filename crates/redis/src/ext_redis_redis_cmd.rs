@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_redis_cluster_library::cluster_hash_key;
+use php_zend_helpers::sys::{rand};
 use php_zend_helpers::sys::{memchr, memset, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
@@ -24,7 +25,6 @@ extern "C" {
         key: *mut *mut ::core::ffi::c_char,
         key_len: *mut size_t,
     ) -> ::core::ffi::c_int;
-    fn rand() -> ::core::ffi::c_int;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,

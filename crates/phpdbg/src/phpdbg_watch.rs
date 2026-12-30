@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_btree::phpdbg_btree_init;
+use php_zend_helpers::sys::{mprotect, sysconf};
 use php_zend_helpers::sys::{close, free, malloc, memcmp, memcpy, read};
 use crate::phpdbg_btree::phpdbg_btree_find;
 use crate::phpdbg_btree::phpdbg_btree_find_closest;
@@ -84,7 +85,6 @@ extern "C" {
     fn _emalloc_2048() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
     static mut zend_known_strings: *mut *mut zend_string;
     fn _zend_hash_init(
@@ -109,11 +109,6 @@ extern "C" {
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_scope() -> *mut zend_class_entry;
-    fn mprotect(
-        __addr: *mut ::core::ffi::c_void,
-        __len: size_t,
-        __prot: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn pthread_create(
         __newthread: *mut pthread_t,
         __attr: *const pthread_attr_t,

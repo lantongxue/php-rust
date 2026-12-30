@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::phpdbg_out::phpdbg_out_internal;
+use php_zend_helpers::sys::{strtok};
 use php_zend_helpers::sys::{strlen, strstr};
 use crate::phpdbg_prompt::phpdbg_compile;
 use crate::phpdbg_utils::phpdbg_safe_class_lookup;
@@ -27,10 +28,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     static mut phpdbg_globals: zend_phpdbg_globals;
-    fn strtok(
-        __s: *mut ::core::ffi::c_char,
-        __delim: *const ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn zend_str_tolower_copy(
         dest: *mut ::core::ffi::c_char,

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_ticks::php_add_tick_function;
+use php_zend_helpers::sys::{__errno_location, fork, sysconf, waitpid};
 use php_zend_helpers::sys::{close, getpid, memcpy, memset, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
@@ -124,8 +125,6 @@ extern "C" {
         __path: *const ::core::ffi::c_char,
         __argv: *const *mut ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;
-    fn sysconf(__name: ::core::ffi::c_int) -> ::core::ffi::c_long;
-    fn fork() -> __pid_t;
     fn syscall(__sysno: ::core::ffi::c_long, ...) -> ::core::ffi::c_long;
     fn _zend_hash_init(
         ht: *mut HashTable,
@@ -169,7 +168,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn __libc_current_sigrtmin() -> ::core::ffi::c_int;
     fn __libc_current_sigrtmax() -> ::core::ffi::c_int;
-    fn __errno_location() -> *mut ::core::ffi::c_int;
     fn zval_try_get_long(op: *const zval, failed: *mut bool) -> zend_long;
     fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
@@ -197,11 +195,6 @@ extern "C" {
     );
     fn php_child_init();
     fn wait(__stat_loc: *mut ::core::ffi::c_int) -> __pid_t;
-    fn waitpid(
-        __pid: __pid_t,
-        __stat_loc: *mut ::core::ffi::c_int,
-        __options: ::core::ffi::c_int,
-    ) -> __pid_t;
     fn waitid(
         __idtype: idtype_t,
         __id: __id_t,

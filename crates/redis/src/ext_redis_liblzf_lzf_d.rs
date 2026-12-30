@@ -1,7 +1,6 @@
 use php_zend_helpers::sys::{memcpy};
-extern "C" {
-    fn __errno_location() -> *mut ::core::ffi::c_int;
-}
+use php_zend_helpers::sys::{__errno_location};
+
 pub type size_t = usize;
 pub type u8_0 = ::core::ffi::c_uchar;
 pub unsafe fn lzf_decompress(

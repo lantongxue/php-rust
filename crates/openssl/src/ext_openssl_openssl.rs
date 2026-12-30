@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_ftp_fopen_wrapper::php_stream_ftp_wrapper;
+use php_zend_helpers::sys::{CRYPTO_free, ERR_error_string_n, ERR_get_error, EVP_PKEY_type, OBJ_nid2ln, OBJ_nid2sn};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use php_c2rust_standard::ext_standard_http_fopen_wrapper::php_stream_http_wrapper;
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
@@ -384,12 +385,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn ASN1_INTEGER_set_int64(a: *mut ASN1_INTEGER, r: int64_t) -> ::core::ffi::c_int;
     fn ASN1_INTEGER_to_BN(ai: *const ASN1_INTEGER, bn: *mut BIGNUM) -> *mut BIGNUM;
-    fn ERR_get_error() -> ::core::ffi::c_ulong;
-    fn ERR_error_string_n(
-        e: ::core::ffi::c_ulong,
-        buf: *mut ::core::ffi::c_char,
-        len: size_t,
-    );
     fn EVP_PKEY_CTX_set_rsa_padding(
         ctx: *mut EVP_PKEY_CTX,
         pad_mode: ::core::ffi::c_int,
@@ -524,11 +519,6 @@ extern "C" {
         dup_func: Option<CRYPTO_EX_dup>,
         free_func: Option<CRYPTO_EX_free>,
     ) -> ::core::ffi::c_int;
-    fn CRYPTO_free(
-        ptr: *mut ::core::ffi::c_void,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    );
     fn EC_get_builtin_curves(r: *mut EC_builtin_curve, nitems: size_t) -> size_t;
     fn X509_STORE_free(v: *mut X509_STORE);
     fn PKCS7_free(a: *mut PKCS7);
@@ -667,7 +657,6 @@ extern "C" {
     fn EVP_CIPHER_CTX_reset(c: *mut EVP_CIPHER_CTX) -> ::core::ffi::c_int;
     fn EVP_CIPHER_CTX_free(c: *mut EVP_CIPHER_CTX);
     fn EVP_des_ede3_cbc() -> *const EVP_CIPHER;
-    fn EVP_PKEY_type(type_0: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn EVP_PKEY_get_id(pkey: *const EVP_PKEY) -> ::core::ffi::c_int;
     fn EVP_PKEY_get_base_id(pkey: *const EVP_PKEY) -> ::core::ffi::c_int;
     fn EVP_PKEY_get_bits(pkey: *const EVP_PKEY) -> ::core::ffi::c_int;
@@ -840,8 +829,6 @@ extern "C" {
     fn CMS_get1_certs(cms: *mut CMS_ContentInfo) -> *mut stack_st_X509;
     fn CMS_get1_crls(cms: *mut CMS_ContentInfo) -> *mut stack_st_X509_CRL;
     static mut zend_ce_value_error: *mut zend_class_entry;
-    fn OBJ_nid2ln(n: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn OBJ_nid2sn(n: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn OBJ_obj2nid(o: *const ASN1_OBJECT) -> ::core::ffi::c_int;
     fn OBJ_obj2txt(
         buf: *mut ::core::ffi::c_char,

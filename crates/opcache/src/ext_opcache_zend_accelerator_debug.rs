@@ -1,4 +1,5 @@
 use crate::zend_API::VaListImpl;
+use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{abort, exit, getpid, strcmp};
 extern "C" {
     static mut accel_globals: zend_accel_globals;
@@ -25,7 +26,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    fn time(__timer: *mut time_t) -> time_t;
     fn localtime(__timer: *const time_t) -> *mut tm;
     fn asctime(__tp: *const tm) -> *mut ::core::ffi::c_char;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;

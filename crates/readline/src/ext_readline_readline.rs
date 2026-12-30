@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{add_history, read_history, readline};
 use php_zend_helpers::sys::{calloc, free, memcpy, strdup, strlen, strncmp};
 use crate::ext_readline_readline_cli::zm_startup_cli_readline;
 use crate::ext_readline_readline_cli::zm_shutdown_cli_readline;
@@ -54,7 +55,6 @@ extern "C" {
     );
     fn rl_callback_read_char();
     fn rl_callback_handler_remove();
-    fn readline(_: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn rl_redisplay();
     fn rl_on_new_line() -> ::core::ffi::c_int;
     fn rl_extend_line_buffer(_: ::core::ffi::c_int);
@@ -78,10 +78,8 @@ extern "C" {
     static mut rl_completion_append_character: ::core::ffi::c_int;
     static mut rl_completion_suppress_append: ::core::ffi::c_int;
     fn using_history();
-    fn add_history(_: *const ::core::ffi::c_char);
     fn clear_history();
     fn history_list() -> *mut *mut HIST_ENTRY;
-    fn read_history(_: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn write_history(_: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
