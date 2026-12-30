@@ -1,4 +1,8 @@
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, _php_stream_alloc, _php_stream_copy_to_mem, convert_to_double, convert_to_long, expand_filepath, php_file_le_pstream, php_file_le_stream, tsrm_realpath, zend_fetch_resource2_ex, zend_get_gc_buffer_create, zend_ini_boolean_displayer_cb, zend_llist_add_element, zend_llist_clean, zend_llist_init, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_std_get_gc, zend_unregister_ini_entries_ex};
+use php_zend_core::zend_llist::zend_llist_add_element;
+use php_zend_core::zend_llist::zend_llist_clean;
+use php_zend_core::zend_llist::zend_llist_del_element;
+use php_zend_core::zend_llist::zend_llist_init;
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, _php_stream_alloc, _php_stream_copy_to_mem, convert_to_double, convert_to_long, expand_filepath, php_file_le_pstream, php_file_le_stream, tsrm_realpath, zend_fetch_resource2_ex, zend_get_gc_buffer_create, zend_ini_boolean_displayer_cb, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_std_get_gc, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_hash_destroy, zend_hash_index_del, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_spprintf, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
@@ -24,11 +28,6 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_class_constant;
-    fn zend_llist_del_element(
-        l: *mut zend_llist,
-        element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;

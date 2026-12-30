@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_llist::zend_llist_apply_with_argument;
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use crate::zend_API::zend_wrong_property_read;
 use php_zend_helpers::core_api::{_zend_hash_index_find, _zend_hash_init, _zend_new_array, _zend_new_array_0, object_init_ex, zend_argument_error, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_copy, zend_hash_del, zend_hash_destroy, zend_hash_extend, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_index_lookup, zend_hash_index_update, zend_hash_iterator_add, zend_hash_iterator_del, zend_hash_iterator_pos, zend_hash_iterator_pos_ex, zend_hash_lookup, zend_hash_next_index_insert, zend_hash_real_init_mixed, zend_hash_real_init_packed, zend_hash_str_find, zend_hash_update, zend_std_get_properties, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_zval_get_legacy_type, zend_zval_type_name, zend_zval_value_name, zval_add_ref, zval_copy_ctor_func, zval_get_long_func, zval_get_string_func, zval_ptr_dtor, zval_try_get_string_func, zval_update_constant_ex};
@@ -179,11 +180,6 @@ extern "C" {
     fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
     fn zend_iterator_dtor(iter: *mut zend_object_iterator);
     fn zend_handle_delayed_oom();
-    fn zend_llist_apply_with_argument(
-        l: *mut zend_llist,
-        func: llist_apply_with_arg_func_t,
-        arg: *mut ::core::ffi::c_void,
-    );
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_stream_open(handle: *mut zend_file_handle) -> zend_result;
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);

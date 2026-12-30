@@ -1,7 +1,12 @@
+use php_zend_core::zend_llist::zend_llist_add_element;
+use php_zend_core::zend_llist::zend_llist_apply;
+use php_zend_core::zend_llist::zend_llist_del_element;
+use php_zend_core::zend_llist::zend_llist_destroy;
+use php_zend_core::zend_llist::zend_llist_init;
 use php_zend_helpers::decl8::{zm_startup_base64_intrin};
-use php_zend_helpers::decl7::{__msan_unpoison, __msan_unpoison_string, zend_llist_del_element};
+use php_zend_helpers::decl7::{__msan_unpoison, __msan_unpoison_string};
 use php_zend_helpers::decl4::{sapi_flush, sapi_getenv};
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, add_index_double, convert_to_array, zend_call_function, zend_get_executed_scope, zend_ini_get_value, zend_ini_parse_quantity, zend_ini_sort_entries, zend_ini_str, zend_ini_string, zend_ini_string_ex, zend_llist_add_element, zend_llist_destroy, zend_llist_init, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_strip, zend_strndup, zend_try_assign_typed_ref_long};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write, add_index_double, convert_to_array, zend_call_function, zend_get_executed_scope, zend_ini_get_value, zend_ini_parse_quantity, zend_ini_sort_entries, zend_ini_str, zend_ini_string, zend_ini_string_ex, zend_register_internal_class_with_flags, zend_release_fcall_info_cache, zend_strip, zend_strndup, zend_try_assign_typed_ref_long};
 use crate::ext_standard_file::zif_fclose;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_long_ex, add_assoc_zval_ex, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_binary_strcasecmp, zend_error, zend_hash_add_new, zend_hash_apply, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_del, zend_hash_str_find, zend_hash_update, zend_parse_parameters, zend_register_double_constant, zend_register_long_constant, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_copy_ctor_func, zval_ptr_dtor, zval_ptr_safe_dtor, zval_update_constant_ex};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _safe_emalloc};
@@ -681,7 +686,6 @@ extern "C" {
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
     fn array_set_zval_key(ht: *mut HashTable, key: *mut zval, value: *mut zval) -> zend_result;
-    fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;

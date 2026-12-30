@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_llist::zend_llist_apply;
+use php_zend_core::zend_stack::zend_stack_destroy;
+use php_zend_core::zend_stack::zend_stack_init;
 use php_zend_helpers::core_api2::{zend_is_callable_ex, zend_release_fcall_info_cache, zend_str_tolower_copy, zend_stream_shutdown, zend_string_concat3};
 use crate::zend_API::zend_get_callable_name_ex;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, zend_array_destroy, zend_error_noreturn, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_del, zend_hash_destroy, zend_hash_discard, zend_hash_extend, zend_hash_find, zend_hash_find_known_hash, zend_hash_func, zend_hash_graceful_reverse_destroy, zend_hash_index_add_empty_element, zend_hash_real_init_mixed, zend_hash_str_update, zend_hash_str_update_ind, zend_hash_update, zend_hash_update_ind, zend_throw_error, zend_throw_exception_internal, zval_copy_ctor_func, zval_ptr_dtor};
@@ -100,15 +103,12 @@ extern "C" {
     static mut zend_flf_functions: *mut *mut zend_function;
     fn is_zend_mm() -> bool;
     fn zend_handle_delayed_oom();
-    fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
     fn zend_signal(
         signo: ::core::ffi::c_int,
         handler: php_zend_layout::OptRustFn1<::core::ffi::c_int, ()>,
     );
     pub static mut compiler_globals: _zend_compiler_globals;
     pub static mut executor_globals: zend_executor_globals;
-    fn zend_stack_init(stack: *mut zend_stack, size: ::core::ffi::c_int);
-    fn zend_stack_destroy(stack: *mut zend_stack);
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn zend_deprecated_function(fbc: *const zend_function);
     fn zend_vm_stack_destroy();

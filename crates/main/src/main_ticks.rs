@@ -7,9 +7,15 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
-use php_zend_helpers::decl7::{zend_llist_del_element};
-use php_zend_helpers::core_api3::{zend_llist_apply_with_argument};
-use php_zend_helpers::core_api2::{zend_llist_add_element, zend_llist_clean, zend_llist_destroy, zend_llist_init};
+use php_zend_core::zend_llist::zend_llist_add_element;
+use php_zend_core::zend_llist::zend_llist_apply_with_argument;
+use php_zend_core::zend_llist::zend_llist_clean;
+use php_zend_core::zend_llist::zend_llist_del_element;
+use php_zend_core::zend_llist::zend_llist_destroy;
+use php_zend_core::zend_llist::zend_llist_init;
+
+
+
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {

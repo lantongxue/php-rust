@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_llist::zend_llist_apply;
 use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_lineno, zend_ini_string_ex, zend_read_property_ex, zend_str_tolower_dup, zend_update_property_string};
 use php_c2rust_main::main_output::php_output_activate;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, add_next_index_stringl, zend_array_destroy, zend_hash_apply, zend_hash_clean, zend_hash_del, zend_hash_str_find_ptr_lc, zend_spprintf, zend_strpprintf, zend_throw_exception_internal, zval_ptr_dtor};
@@ -135,7 +136,6 @@ extern "C" {
         named_params: *mut HashTable,
     );
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_stream_init_filename(

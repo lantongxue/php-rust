@@ -1,6 +1,13 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stack::zend_stack_base;
+use php_zend_core::zend_stack::zend_stack_count;
+use php_zend_core::zend_stack::zend_stack_del_top;
+use php_zend_core::zend_stack::zend_stack_destroy;
+use php_zend_core::zend_stack::zend_stack_init;
+use php_zend_core::zend_stack::zend_stack_push;
+use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::decl5::{get_binary_op, get_function_or_method_name};
 use php_zend_helpers::core_api2::{convert_to_array, convert_to_double, zend_lookup_class_ex, zend_str_tolower, zend_str_tolower_copy, zend_stream_init, zend_string_concat2, zend_string_concat3, zend_string_tolower_ex};
 use crate::zend::zend_error_noreturn_unchecked;
@@ -153,16 +160,6 @@ extern "C" {
     ) -> *mut zend_object_iterator;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_alloc_ce_cache(type_name: *mut zend_string);
-    fn zend_stack_init(stack: *mut zend_stack, size: ::core::ffi::c_int);
-    fn zend_stack_push(
-        stack: *mut zend_stack,
-        element: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_del_top(stack: *mut zend_stack);
-    fn zend_stack_destroy(stack: *mut zend_stack);
-    fn zend_stack_base(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_count(stack: *const zend_stack) -> ::core::ffi::c_int;
     fn zend_multibyte_fetch_encoding(name: *const ::core::ffi::c_char) -> *const zend_encoding;
     static zend_empty_array: HashTable;
     fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;

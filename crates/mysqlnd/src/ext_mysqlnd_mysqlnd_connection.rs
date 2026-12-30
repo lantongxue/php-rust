@@ -1,4 +1,7 @@
-use php_zend_helpers::core_api2::{zend_llist_add_element, zend_llist_clean, zend_llist_init};
+
+use php_zend_core::zend_llist::zend_llist_add_element;
+use php_zend_core::zend_llist::zend_llist_clean;
+use php_zend_core::zend_llist::zend_llist_init;
 use php_c2rust_main::main_network::_php_emit_fd_setsize_warning;
 use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_hash_clean, zend_hash_destroy, zend_hash_str_del, zend_hash_update, zend_spprintf, zval_internal_ptr_dtor, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};

@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stack::zend_stack_push;
+use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::core_api2::{get_active_function_or_method_name, zend_binary_strcmp, zend_binary_strncasecmp, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_get_executed_scope, zend_get_properties_no_lazy_init, zend_lookup_class, zend_lookup_class_ex, zend_read_property_ex, zend_register_class_alias_ex, zend_register_constant, zend_register_internal_class_with_flags, zend_str_tolower_copy, zend_unmangle_property_name_ex};
 use crate::zend::zend_error_zstr_at;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_next_index_str, add_next_index_string, object_init_ex, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_hash_add_new, zend_hash_del, zend_hash_fadd_new, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_next_index_finsert_new, zend_hash_next_index_insert_new, zend_hash_real_finit, zend_hash_str_add_new, zend_long_to_str, zend_parse_parameters, zend_throw_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_update_constant_ex};
@@ -103,11 +105,6 @@ extern "C" {
     fn gc_enabled() -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_stack_push(
-        stack: *mut zend_stack,
-        element: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
     fn zend_get_zval_ptr(
         opline: *const zend_op,

@@ -45,11 +45,6 @@ extern "C" {
         len: *mut size_t,
     ) -> zend_result;
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_stack_push(
-        stack: *mut zend_stack,
-        element: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -288,6 +283,8 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_stack::zend_stack_push;
+use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::zval_gc_flags;
 use php_zend_helpers::core_api::{zend_error};
 use php_zend_helpers::sys::{memcmp, strlen};

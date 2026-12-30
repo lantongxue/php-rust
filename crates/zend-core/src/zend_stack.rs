@@ -12,15 +12,13 @@ pub type zend_stack_apply_direction = ::core::ffi::c_uint;
 pub const ZEND_STACK_APPLY_BOTTOMUP: zend_stack_apply_direction = 1;
 pub const ZEND_STACK_APPLY_TOPDOWN: zend_stack_apply_direction = 0;
 pub const STACK_BLOCK_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_init(mut stack: *mut zend_stack, mut size: ::core::ffi::c_int) {
+pub unsafe fn zend_stack_init(mut stack: *mut zend_stack, mut size: ::core::ffi::c_int) {
     (*stack).size = size;
     (*stack).top = 0 as ::core::ffi::c_int;
     (*stack).max = 0 as ::core::ffi::c_int;
     (*stack).elements = NULL;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_push(
+pub unsafe fn zend_stack_push(
     mut stack: *mut zend_stack,
     mut element: *const ::core::ffi::c_void,
 ) -> ::core::ffi::c_int {
@@ -43,8 +41,7 @@ pub unsafe extern "C" fn zend_stack_push(
     (*stack).top = (*stack).top + 1;
     return fresh0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
+pub unsafe fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
     if (*stack).top > 0 as ::core::ffi::c_int {
         return ((*stack).elements as *mut ::core::ffi::c_char)
             .offset(((*stack).size * ((*stack).top - 1 as ::core::ffi::c_int)) as isize)
@@ -53,8 +50,7 @@ pub unsafe extern "C" fn zend_stack_top(mut stack: *const zend_stack) -> *mut ::
         return NULL;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_del_top(mut stack: *mut zend_stack) {
+pub unsafe fn zend_stack_del_top(mut stack: *mut zend_stack) {
     (*stack).top -= 1;
 }
 pub unsafe fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c_int {
@@ -68,19 +64,16 @@ pub unsafe fn zend_stack_int_top(mut stack: *const zend_stack) -> ::core::ffi::c
 pub unsafe fn zend_stack_is_empty(mut stack: *const zend_stack) -> bool {
     return (*stack).top == 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_destroy(mut stack: *mut zend_stack) {
+pub unsafe fn zend_stack_destroy(mut stack: *mut zend_stack) {
     if crate::zend_type_core::ptr_is_present((*stack).elements.is_null()) {
         _efree((*stack).elements);
         (*stack).elements = NULL;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_base(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
+pub unsafe fn zend_stack_base(mut stack: *const zend_stack) -> *mut ::core::ffi::c_void {
     return (*stack).elements;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
+pub unsafe fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
     return (*stack).top;
 }
 pub unsafe fn zend_stack_apply(
@@ -121,8 +114,7 @@ pub unsafe fn zend_stack_apply(
         _ => {}
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_stack_apply_with_argument(
+pub unsafe fn zend_stack_apply_with_argument(
     mut stack: *mut zend_stack,
     mut type_0: zend_stack_apply_direction,
     mut apply_function: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,

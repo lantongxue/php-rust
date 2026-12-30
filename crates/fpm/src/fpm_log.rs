@@ -5,6 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_llist::zend_llist_get_first_ex;
+use php_zend_core::zend_llist::zend_llist_get_next_ex;
 use php_zend_helpers::decl6::{fcgi_getenv};
 use php_zend_helpers::core_api2::{zlog_ex};
 use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
@@ -40,14 +42,6 @@ extern "C" {
         nohang: ::core::ffi::c_int,
     ) -> *mut fpm_scoreboard_proc_s;
     fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
-    fn zend_llist_get_first_ex(
-        l: *mut zend_llist,
-        pos: *mut zend_llist_position,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_llist_get_next_ex(
-        l: *mut zend_llist,
-        pos: *mut zend_llist_position,
-    ) -> *mut ::core::ffi::c_void;
     static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;

@@ -1,8 +1,13 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_llist::zend_llist_count;
+use php_zend_core::zend_llist::zend_llist_get_last_ex;
+use php_zend_core::zend_llist::zend_llist_init;
+use php_zend_core::zend_llist::zend_llist_prepend_element;
+use php_zend_core::zend_llist::zend_llist_remove_tail;
 use php_zend_helpers::decl8::{LZ4_compressBound, LZ4_compress_HC, LZ4_compress_default, LZ4_decompress_safe};
-use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_seek, _php_stream_write, convert_to_double, convert_to_long, zend_call_function, zend_ini_long, zend_ini_string, zend_llist_count, zend_llist_init, zend_llist_prepend_element, zend_llist_remove_tail, zend_register_persistent_resource, zend_string_concat2};
+use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_seek, _php_stream_write, convert_to_double, convert_to_long, zend_call_function, zend_ini_long, zend_ini_string, zend_register_persistent_resource, zend_string_concat2};
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
 use php_zend_helpers::core_api::{__zend_calloc, _safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, add_next_index_bool, add_next_index_double, add_next_index_long, add_next_index_null, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_array_to_list, zend_binary_strcasecmp, zend_error_noreturn, zend_hash_destroy, zend_hash_index_del, zend_hash_index_find, zend_hash_next_index_insert_new, zend_hash_str_del, zend_hash_str_find, zend_is_true, zend_spprintf, zend_strpprintf, zend_throw_exception, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrndup};
@@ -71,10 +76,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn zend_llist_get_last_ex(
-        l: *mut zend_llist,
-        pos: *mut zend_llist_position,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;

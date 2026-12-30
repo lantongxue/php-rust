@@ -11,8 +11,7 @@ pub type va_list = __gnuc_va_list;
 pub type _zend_ptr_stack = php_zend_layout::ZendPtrStack;
 pub type zend_ptr_stack = _zend_ptr_stack;
 pub const PTR_STACK_BLOCK_SIZE: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn zend_ptr_stack_init_ex(
+pub unsafe fn zend_ptr_stack_init_ex(
     mut stack: *mut zend_ptr_stack,
     mut persistent: bool,
 ) {
@@ -83,8 +82,7 @@ pub unsafe extern "C" fn zend_ptr_stack_n_pop(
         count -= 1;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) {
+pub unsafe fn zend_ptr_stack_destroy(mut stack: *mut zend_ptr_stack) {
     if !(*stack).elements.is_null() {
         if crate::zend_type_core::value_is_nonzero((*stack).persistent as ::core::ffi::c_int) {
             free((*stack).elements as *mut ::core::ffi::c_void);
@@ -117,7 +115,6 @@ pub unsafe fn zend_ptr_stack_reverse_apply(
         func.expect("non-null function pointer")(*(*stack).elements.offset(fresh1 as isize));
     }
 }
-#[no_mangle]
 pub unsafe fn zend_ptr_stack_clean(
     mut stack: *mut zend_ptr_stack,
     mut func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
@@ -141,8 +138,7 @@ pub unsafe fn zend_ptr_stack_clean(
     (*stack).top = 0 as ::core::ffi::c_int;
     (*stack).top_element = (*stack).elements;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ptr_stack_num_elements(
+pub unsafe fn zend_ptr_stack_num_elements(
     mut stack: *mut zend_ptr_stack,
 ) -> ::core::ffi::c_int {
     return (*stack).top;

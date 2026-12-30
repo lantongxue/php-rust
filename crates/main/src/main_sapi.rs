@@ -11,6 +11,7 @@
 //! these now carry the real C behaviour. The php/php-cgi bins
 //! do not call them (harness path unchanged).
 
+use php_zend_core::zend_llist::zend_llist_destroy;
 use php_zend_helpers::decl4::{sapi_read_post_block};
 use php_zend_helpers::core_api3::{php_register_extensions};
 use php_c2rust_calendar::ext_calendar_calendar::calendar_module_entry;
@@ -32,7 +33,6 @@ use crate::zend_alloc_shim_generated::{sapi_globals, sapi_module};
 
 extern "C" {
     static mut uri_module_entry: ::core::ffi::c_void;
-    fn zend_llist_destroy(l: *mut c_void);
     // phpext_<name>_ptr statics (see php_register_internal_extensions).
     static mut date_module_entry: ::core::ffi::c_void;
     static mut libxml_module_entry: ::core::ffi::c_void;
@@ -135,7 +135,7 @@ pub unsafe extern "C" fn sapi_shutdown() {
 // sapi_deactivate_destroy / sapi_deactivate).
 pub unsafe extern "C" fn sapi_deactivate_module() {
     let sg = &raw mut sapi_globals;
-    zend_llist_destroy(&raw mut (*sg).sapi_headers.headers as *mut c_void);
+    zend_llist_destroy(&raw mut (*sg).sapi_headers.headers as *mut php_zend_layout::ZendLlist);
     if php_zend_type_core::ptr_is_present((*sg).request_info.request_body.is_null()) {
         (*sg).request_info.request_body = std::ptr::null_mut();
     }

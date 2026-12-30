@@ -1,8 +1,11 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_llist::zend_llist_add_element;
+use php_zend_core::zend_llist::zend_llist_destroy;
+use php_zend_core::zend_llist::zend_llist_init;
 use php_zend_helpers::core_api3::{zend_vm_set_opcode_handler};
-use php_zend_helpers::core_api2::{zend_llist_add_element, zend_llist_destroy, zend_llist_init};
+
 use crate::zend_extensions::zend_get_op_array_extension_handles;
 use php_zend_helpers::sys::{memcpy, memmove};
 use crate::zend_extensions::zend_get_internal_function_extension_handles;

@@ -1,4 +1,5 @@
-use php_zend_helpers::core_api2::{add_index_long, convert_to_long, zend_llist_clean};
+use php_zend_core::zend_llist::zend_llist_clean;
+use php_zend_helpers::core_api2::{add_index_long, convert_to_long};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_parse_parameters, zend_strpprintf, zend_throw_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};

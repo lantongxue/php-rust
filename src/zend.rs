@@ -1,3 +1,7 @@
+use php_zend_core::zend_stack::zend_stack_del_top;
+use php_zend_core::zend_stack::zend_stack_destroy;
+use php_zend_core::zend_stack::zend_stack_push;
+use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::decl8::{compile_file, compile_string};
 use php_zend_helpers::decl7::{zend_destroy_rsrc_list};
 use php_zend_helpers::core_api2::{OnUpdateBool, _call_user_function_impl, zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_register_ini_entries_ex, zend_string_init, zend_unmangle_property_name_ex};
@@ -140,13 +144,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;
-    fn zend_stack_push(
-        stack: *mut zend_stack,
-        element: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_del_top(stack: *mut zend_stack);
-    fn zend_stack_destroy(stack: *mut zend_stack);
     fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:

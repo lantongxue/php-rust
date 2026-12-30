@@ -1,4 +1,5 @@
-use php_zend_helpers::core_api2::{zend_llist_clean, zend_try_assign_typed_ref_zval_ex};
+use php_zend_core::zend_llist::zend_llist_clean;
+use php_zend_helpers::core_api2::{zend_try_assign_typed_ref_zval_ex};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use php_zend_helpers::core_api::{zend_spprintf, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree};

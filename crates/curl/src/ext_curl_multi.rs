@@ -1,4 +1,11 @@
-use php_zend_helpers::core_api2::{add_index_string, get_active_function_name, zend_get_gc_buffer_create, zend_is_callable_ex, zend_llist_add_element, zend_llist_clean, zend_llist_count, zend_llist_init, zend_objects_not_comparable, zend_try_assign_typed_ref_long};
+use php_zend_core::zend_llist::zend_llist_add_element;
+use php_zend_core::zend_llist::zend_llist_clean;
+use php_zend_core::zend_llist::zend_llist_count;
+use php_zend_core::zend_llist::zend_llist_del_element;
+use php_zend_core::zend_llist::zend_llist_get_first_ex;
+use php_zend_core::zend_llist::zend_llist_get_next_ex;
+use php_zend_core::zend_llist::zend_llist_init;
+use php_zend_helpers::core_api2::{add_index_string, get_active_function_name, zend_get_gc_buffer_create, zend_is_callable_ex, zend_objects_not_comparable, zend_try_assign_typed_ref_long};
 use crate::ext_curl_interface::curl_ce;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_real_init_packed, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -23,19 +30,6 @@ extern "C" {
     fn _php_curl_verify_handlers(ch: *mut php_curl, reporterror: bool);
     fn _php_curl_cleanup_handle(_: *mut php_curl);
     static std_object_handlers: zend_object_handlers;
-    fn zend_llist_del_element(
-        l: *mut zend_llist,
-        element: *mut ::core::ffi::c_void,
-        compare: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
-    );
-    fn zend_llist_get_first_ex(
-        l: *mut zend_llist,
-        pos: *mut zend_llist_position,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_llist_get_next_ex(
-        l: *mut zend_llist,
-        pos: *mut zend_llist_position,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn curl_multi_init() -> *mut ::core::ffi::c_void;

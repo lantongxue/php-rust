@@ -7252,14 +7252,6 @@ pub mod core_api2 {
         pub fn zend_is_identical(op1: *const zval, op2: *const zval) -> bool;
         pub fn zend_iterator_dtor(iter: *mut zend_object_iterator);
         pub fn zend_iterator_init(iter: *mut zend_object_iterator);
-        pub fn zend_llist_add_element(l: *mut zend_llist, element: *const c_void);
-        pub fn zend_llist_clean(l: *mut zend_llist);
-        pub fn zend_llist_copy(dst: *mut zend_llist, src: *mut zend_llist);
-        pub fn zend_llist_count(l: *mut zend_llist) -> size_t;
-        pub fn zend_llist_destroy(l: *mut zend_llist);
-        pub fn zend_llist_init( l: *mut zend_llist, size: size_t, dtor: llist_dtor_func_t, persistent: c_uchar, );
-        pub fn zend_llist_prepend_element( l: *mut zend_llist, element: *const c_void, );
-        pub fn zend_llist_remove_tail(l: *mut zend_llist);
         pub fn zend_lookup_class(name: *mut zend_string) -> *mut zend_class_entry;
         pub fn zend_lookup_class_ex( name: *mut zend_string, lcname: *mut zend_string, flags: uint32_t, ) -> *mut zend_class_entry;
         pub fn zend_memnstr_ex( haystack: *const c_char, needle: *const c_char, needle_len: size_t, end: *const c_char, ) -> *const c_char;
@@ -8063,12 +8055,6 @@ pub mod core_api3 {
         pub fn zend_lazy_object_realize(obj: *mut zend_object);
         pub fn zend_list_close(res: *mut zend_resource);
         pub fn zend_list_delete(res: *mut zend_resource) -> zend_result;
-        pub fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
-        pub fn zend_llist_apply_with_argument( l: *mut zend_llist, func: llist_apply_with_arg_func_t, arg: *mut c_void, );
-        pub fn zend_llist_get_first_ex( l: *mut zend_llist, pos: *mut zend_llist_position, ) -> *mut c_void;
-        pub fn zend_llist_get_last_ex( l: *mut zend_llist, pos: *mut zend_llist_position, ) -> *mut c_void;
-        pub fn zend_llist_get_next_ex( l: *mut zend_llist, pos: *mut zend_llist_position, ) -> *mut c_void;
-        pub fn zend_llist_sort(l: *mut zend_llist, comp_func: llist_compare_func_t);
         pub fn zend_load_extension(path: *const c_char) -> zend_result;
         pub fn zend_load_extension_handle( handle: *mut c_void, path: *const c_char, ) -> zend_result;
         pub fn zend_make_compiled_string_description( name: *const c_char, ) -> *mut c_char;
@@ -8155,9 +8141,6 @@ pub mod core_api3 {
         pub fn zend_print_zval_r(expr: *mut zval, indent: c_int);
         pub fn zend_print_zval_r_to_str(expr: *mut zval, indent: c_int) -> *mut zend_string;
         pub fn zend_proptable_to_symtable(ht: *mut HashTable, always_duplicate: bool) -> *mut HashTable;
-        pub fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
-        pub fn zend_ptr_stack_init_ex(stack: *mut zend_ptr_stack, persistent: bool);
-        pub fn zend_ptr_stack_num_elements(stack: *mut zend_ptr_stack) -> c_int;
         pub fn zend_read_static_property_ex( scope: *mut zend_class_entry, name: *mut zend_string, silent: bool, ) -> *mut zval;
         pub fn zend_readonly_property_indirect_modification_error( info: *const zend_property_info, );
         pub fn zend_readonly_property_modification_error(info: *const zend_property_info);
@@ -8206,13 +8189,6 @@ pub mod core_api3 {
         // definition in src/zend_ssa.rs. fn zend_ssa_rename_op( op_array: *const zend_op_array, opline: *const zend_op, k: u32, build_flags: u32, ssa_vars_count: c_int, ssa_ops: *mut zend_ssa_op, var: *mut c_int, ) -> c_int;
         pub fn zend_ssa_rename_var_uses( ssa: *mut zend_ssa, old_var: c_int, new_var: c_int, update_types: bool, );
         pub fn zend_ssa_unlink_use_chain( ssa: *mut zend_ssa, op: c_int, var: c_int, );
-        pub fn zend_stack_base(stack: *const zend_stack) -> *mut c_void;
-        pub fn zend_stack_count(stack: *const zend_stack) -> c_int;
-        pub fn zend_stack_del_top(stack: *mut zend_stack);
-        pub fn zend_stack_destroy(stack: *mut zend_stack);
-        pub fn zend_stack_init(stack: *mut zend_stack, size: c_int);
-        pub fn zend_stack_push( stack: *mut zend_stack, element: *const c_void, ) -> c_int;
-        pub fn zend_stack_top(stack: *const zend_stack) -> *mut c_void;
         pub fn zend_startup(utility_functions: *mut zend_utility_functions);
         pub fn zend_startup_extensions();
         pub fn zend_startup_module(module_entry: *mut zend_module_entry) -> zend_result;
@@ -10273,13 +10249,10 @@ pub mod decl7 {
         pub fn zend_frameless_observed_call(execute_data: *mut c_void);
         pub fn zend_get_opcode_flags(opcode: uint8_t) -> uint32_t;
         pub fn zend_handle_undef_args(call: *mut c_void) -> c_int;
-        pub fn zend_llist_del_element( l: *mut zend_llist, element: *mut c_void, compare: php_zend_layout::OptRustFn2<*mut c_void, *mut c_void, c_int>, );
         pub fn zend_mm_get_custom_handlers_ex( heap: *mut zend_mm_heap, _malloc: *mut php_zend_layout::OptRustFn1<size_t, *mut c_void>, _free: *mut php_zend_layout::OptRustFn1<*mut c_void, ()>, _realloc: *mut php_zend_layout::OptRustFn2<*mut c_void, size_t, *mut c_void>, _gc: *mut php_zend_layout::OptRustFn0<size_t>, _shutdown: *mut php_zend_layout::OptRustFn2<bool, bool, ()>, );
         pub fn zend_mm_set_custom_handlers( heap: *mut zend_mm_heap, _malloc: php_zend_layout::OptRustFn1<size_t, *mut c_void>, _free: php_zend_layout::OptRustFn1<*mut c_void, ()>, _realloc: php_zend_layout::OptRustFn2<*mut c_void, size_t, *mut c_void>, );
         pub fn zend_mm_set_custom_handlers_ex( heap: *mut zend_mm_heap, _malloc: php_zend_layout::OptRustFn1<size_t, *mut c_void>, _free: php_zend_layout::OptRustFn1<*mut c_void, ()>, _realloc: php_zend_layout::OptRustFn2<*mut c_void, size_t, *mut c_void>, _gc: php_zend_layout::OptRustFn0<size_t>, _shutdown: php_zend_layout::OptRustFn2<bool, bool, ()>, );
-        pub fn zend_ptr_stack_clean( stack: *mut zend_ptr_stack, func: php_zend_layout::OptRustFn1<*mut c_void, ()>, free_elements: bool, );
-        pub fn zend_ssa_find_false_dependencies(op_array: *const zend_op_array, ssa: *mut zend_ssa);
-        pub fn zend_stack_apply_with_argument( stack: *mut zend_stack, type_0: zend_stack_apply_direction, apply_function: php_zend_layout::OptRustFn2<*mut c_void, *mut c_void, c_int>, arg: *mut c_void, );}
+        pub fn zend_ssa_find_false_dependencies(op_array: *const zend_op_array, ssa: *mut zend_ssa);}
 }
 
 /// Extension declaration isolation (round 168): canonical

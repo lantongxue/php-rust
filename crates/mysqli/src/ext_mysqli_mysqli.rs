@@ -1,3 +1,5 @@
+use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
+use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, OnUpdateStringUnempty, zend_create_internal_iterator_zval, zend_ini_boolean_displayer_cb, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_has_property, zend_std_read_property, zend_std_write_property, zend_symtable_to_proptable, zend_unregister_ini_entries_ex};
 use crate::ext_mysqli_mysqli_api::zif_mysqli_close;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_class_implements, zend_hash_add, zend_hash_destroy, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_bool_constant, zend_register_long_constant, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -171,12 +173,6 @@ extern "C" {
         property: *mut zval,
         strict: bool,
     ) -> bool;
-    fn zend_ptr_stack_destroy(stack: *mut zend_ptr_stack);
-    fn zend_ptr_stack_clean(
-        stack: *mut zend_ptr_stack,
-        func: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
-        free_elements: bool,
-    );
     fn zend_register_list_destructors_ex(
         ld: rsrc_dtor_func_t,
         pld: rsrc_dtor_func_t,

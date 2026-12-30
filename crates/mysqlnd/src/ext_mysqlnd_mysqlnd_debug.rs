@@ -6,15 +6,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> size_t;
-    fn zend_stack_init(stack: *mut zend_stack, size: ::core::ffi::c_int);
-    fn zend_stack_push(
-        stack: *mut zend_stack,
-        element: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_stack_top(stack: *const zend_stack) -> *mut ::core::ffi::c_void;
-    fn zend_stack_del_top(stack: *mut zend_stack);
-    fn zend_stack_destroy(stack: *mut zend_stack);
-    fn zend_stack_count(stack: *const zend_stack) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
@@ -275,6 +266,12 @@ pub const PARSER_WAIT_COLON: mysqlnd_debug_parser_state = 1;
 pub type mysqlnd_debug_parser_state = ::core::ffi::c_uint;
 pub const PARSER_WAIT_VALUE: mysqlnd_debug_parser_state = 2;
 pub const PARSER_WAIT_MODIFIER: mysqlnd_debug_parser_state = 0;
+use php_zend_core::zend_stack::zend_stack_count;
+use php_zend_core::zend_stack::zend_stack_del_top;
+use php_zend_core::zend_stack::zend_stack_destroy;
+use php_zend_core::zend_stack::zend_stack_init;
+use php_zend_core::zend_stack::zend_stack_push;
+use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_write};
 use php_zend_helpers::atoi;
 use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, php_error_docref, zend_hash_destroy, zend_hash_str_add, zend_hash_str_add_empty_element, zend_spprintf};

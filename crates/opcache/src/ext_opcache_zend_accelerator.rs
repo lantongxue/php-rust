@@ -1,4 +1,5 @@
-use php_zend_helpers::decl7::{zend_llist_del_element};
+
+use php_zend_core::zend_llist::zend_llist_del_element;
 use php_zend_helpers::decl4::{sapi_activate, sapi_get_request_time};
 use php_zend_helpers::core_api2::{php_output_end_all, php_output_set_status, zend_get_executed_filename_ex, zend_lookup_class_ex};
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
