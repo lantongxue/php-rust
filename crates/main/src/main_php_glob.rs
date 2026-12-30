@@ -15,8 +15,6 @@ extern "C" {
         __size: size_t,
         __compar: __compar_fn_t,
     );
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn lstat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn isblank(_: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn getpwuid_r(
         __uid: __uid_t,
@@ -82,6 +80,7 @@ pub struct cclass {
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
 use php_zend_helpers::zend_strnlen;
+use php_zend_helpers::sys::{lstat, stat};
 use php_zend_helpers::sys::{__errno_location, getuid, isalnum, isalpha, iscntrl, isdigit, isgraph, islower, isprint, ispunct, isspace, isupper, isxdigit, strlcpy};
 use php_zend_helpers::sys::{calloc, free, getenv, malloc, memcpy, strcmp};
 

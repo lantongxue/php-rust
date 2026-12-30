@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{poll};
 use php_zend_helpers::sys::{PQfreemem, PQlibVersion, strtok_r, strtoul, time};
 use php_zend_helpers::sys::{memchr, memcpy, memset, strcmp, strlen, usleep};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
@@ -628,11 +629,6 @@ extern "C" {
         algorithm: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
     fn pg_encoding_to_char(encoding: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::sys::{fclose, fflush, fileno, fopen, fread, fseek, fstat, fwrite, stat};
 use crate::ext_opcache_zend_shared_alloc::zend_accel_shared_protect;
 use php_zend_helpers::sys::{__errno_location, fork, getcwd, geteuid, initgroups, kill, madvise, mmap, mprotect, munmap, setgid, setuid, time, waitpid};
 use php_zend_helpers::sys::{access, calloc, exit, free, getpid, memcmp, memcpy, memset, strcmp, strerror, strlen, strstr, usleep};
@@ -65,30 +66,6 @@ extern "C" {
     ) -> *mut zend_persistent_script;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     static mut stdout: *mut FILE;
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn fread(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __stream: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
-    fn fwrite(
-        __ptr: *const ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __s: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
-    fn fseek(
-        __stream: *mut FILE,
-        __off: ::core::ffi::c_long,
-        __whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn dl_iterate_phdr(
         __callback: php_zend_layout::OptRustFn3<*mut dl_phdr_info, size_t, *mut ::core::ffi::c_void, ::core::ffi::c_int>,
         __data: *mut ::core::ffi::c_void,
@@ -243,8 +220,6 @@ extern "C" {
         compare_func: bucket_compare_func_t,
         renumber: bool,
     );
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn gc_enable(enable: bool) -> bool;
     static mut zend_signal_globals: zend_signal_globals_t;

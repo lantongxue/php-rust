@@ -1,3 +1,4 @@
+use php_zend_helpers::sys::{clock_gettime, gettimeofday};
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -10,11 +11,6 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn gettimeofday(
-        __tv: *mut timeval,
-        __tz: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
 }
 pub type __time_t = ::core::ffi::c_long;
 pub type __suseconds_t = ::core::ffi::c_long;

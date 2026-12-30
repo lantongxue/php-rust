@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
+use php_zend_helpers::sys::{localtime_r, mktime};
 use php_c2rust_main::main_streams_filter::_php_stream_filter_append;
 use php_zend_helpers::sys::{time};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memset, strlen, strrchr};
@@ -64,8 +65,6 @@ extern "C" {
         buf: *mut ::core::ffi::c_char,
         count: size_t,
     ) -> ssize_t;
-    fn mktime(__tp: *mut tm) -> time_t;
-    fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,

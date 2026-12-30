@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
+use php_zend_helpers::sys::{fputs};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset, strlen};
 use crate::phpdbg_out::_phpdbg_asprintf;
 use crate::phpdbg_out::phpdbg_out_internal;
@@ -33,7 +34,6 @@ extern "C" {
     static mut phpdbg_globals: zend_phpdbg_globals;
     fn phpdbg_copy_param(_: *const phpdbg_param_t, _: *mut phpdbg_param_t);
     fn phpdbg_clear_param(_: *mut phpdbg_param_t);
-    fn fputs(__s: *const ::core::ffi::c_char, __stream: *mut FILE) -> ::core::ffi::c_int;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;
     fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
     fn zend_rebuild_symbol_table() -> *mut zend_array;

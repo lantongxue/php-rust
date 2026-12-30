@@ -41,12 +41,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut stdout: *mut FILE;
     static mut stderr: *mut FILE;
-    fn fwrite(
-        __ptr: *const ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __s: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,
         format: *const ::core::ffi::c_char,
@@ -488,6 +482,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
 use php_zend_helpers::zval_get_type;
+use php_zend_helpers::sys::{fwrite};
 use php_zend_helpers::sys::{free, memcmp, memcpy, memset};
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;

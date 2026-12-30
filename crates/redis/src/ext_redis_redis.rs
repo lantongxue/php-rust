@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_session::ext_session_session::php_session_register_module;
+use php_zend_helpers::sys::{gettimeofday};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -1404,10 +1405,6 @@ extern "C" {
         _: size_t,
         _: *const ::core::ffi::c_char,
         ...
-    ) -> ::core::ffi::c_int;
-    fn gettimeofday(
-        __tv: *mut timeval,
-        __tz: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn php_random_bytes(
         bytes: *mut ::core::ffi::c_void,

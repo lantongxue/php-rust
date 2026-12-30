@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams_plain_wrapper::php_plain_files_wrapper;
+use php_zend_helpers::sys::{fclose, fopen};
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location, getcwd, readlink, strlcpy, strncpy};
 use php_zend_helpers::sys::{close, memcpy, memset, strchr, strcmp, strlen, strncmp, strrchr};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -42,11 +43,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,

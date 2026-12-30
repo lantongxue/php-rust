@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_output::php_output_activate;
+use php_zend_helpers::sys::{fclose, fgets, fopen, pclose, stat};
 use php_zend_helpers::sys::{__ctype_b_loc, chdir, dlclose, dlerror, dlopen, dlsym, strtok};
 use php_zend_helpers::sys::{free, getenv, malloc, memcmp, memcpy, memmove, memset, realloc, strchr, strcmp, strdup, strlen};
 use php_c2rust_main::main_output::php_output_deactivate;
@@ -105,22 +106,11 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn phpdbg_clear_breakpoints();
     fn phpdbg_activate_err_buf(active: bool);
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn asprintf(
         __ptr: *mut *mut ::core::ffi::c_char,
         __fmt: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn fgets(
-        __s: *mut ::core::ffi::c_char,
-        __n: ::core::ffi::c_int,
-        __stream: *mut FILE,
-    ) -> *mut ::core::ffi::c_char;
-    fn pclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn popen(
         __command: *const ::core::ffi::c_char,
         __modes: *const ::core::ffi::c_char,
@@ -241,7 +231,6 @@ extern "C" {
         str: *const ::core::ffi::c_char,
         len: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_stream_init_filename(
         handle: *mut zend_file_handle,

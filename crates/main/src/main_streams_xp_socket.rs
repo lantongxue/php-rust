@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_network::php_network_connect_socket;
+use php_zend_helpers::sys::{fdopen, fstat};
 use php_zend_helpers::sys::{__errno_location, listen, recv, send, shutdown, socket};
 use php_zend_helpers::sys::{close, free, memchr, memcpy, memset, strlen, strncmp};
 use crate::main_network::php_network_bind_socket_to_local_addr;
@@ -93,7 +94,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_longlong;
-    fn fdopen(__fd: ::core::ffi::c_int, __modes: *const ::core::ffi::c_char) -> *mut FILE;
     fn zend_strpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
@@ -136,7 +136,6 @@ extern "C" {
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
     static mut zend_empty_string: *mut zend_string;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zend_is_true(op: *const zval) -> bool;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,

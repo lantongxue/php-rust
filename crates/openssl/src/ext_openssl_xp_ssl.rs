@@ -1,4 +1,5 @@
 use php_c2rust_uri::ext_uri_php_uri::php_uri_parse;
+use php_zend_helpers::sys::{fdopen, gettimeofday, poll};
 use php_zend_helpers::sys::{CRYPTO_free, ERR_clear_error, ERR_error_string_n, ERR_get_error, SSL_get_ex_data_X509_STORE_CTX_idx, __errno_location, inet_pton, recv};
 use php_zend_helpers::sys::{close, free, memchr, memcpy, memset, strcasecmp, strchr, strcmp, strlen, strncasecmp, strncmp};
 use php_c2rust_uri::ext_uri_php_uri::php_uri_get_host;
@@ -76,10 +77,6 @@ extern "C" {
         maxlen: size_t,
         returned_len: *mut size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn fdopen(
-        __fd: ::core::ffi::c_int,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_value_error(format: *const ::core::ffi::c_char, ...);
     fn zend_ini_string(
@@ -182,15 +179,6 @@ extern "C" {
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn gettimeofday(
-        __tv: *mut timeval,
-        __tz: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;

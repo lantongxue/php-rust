@@ -91,7 +91,6 @@ extern "C" {
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
     fn __zend_malloc(len: size_t) -> *mut ::core::ffi::c_void;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn get_active_function_name() -> *const ::core::ffi::c_char;
     fn php_error_docref(
         docref: *const ::core::ffi::c_char,
@@ -1575,6 +1574,7 @@ pub const GC_STRING: ::core::ffi::c_int = IS_STRING
     | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 use php_zend_helpers::zend_gc_set_refcount;
+use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{free, memset, strcmp, strncmp};
 
 use php_zend_helpers::zend_string_falloc;

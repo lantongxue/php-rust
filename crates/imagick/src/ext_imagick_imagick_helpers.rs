@@ -1,4 +1,5 @@
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
+use php_zend_helpers::sys::{fclose, fopen};
 use php_zend_helpers::sys::{MagickQueryFonts, MagickRelinquishMemory, ceil, floor, setlocale};
 use php_zend_helpers::sys::{access, strcmp, strlen, strncasecmp};
 use crate::ext_imagick_imagick::imagick_globals;
@@ -22,11 +23,6 @@ pub type _PixelWand = php_zend_layout::Pixelwand;
 pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _PixelIterator = php_zend_layout::Pixeliterator;
 extern "C" {
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn fprintf(
         __stream: *mut FILE,
         __format: *const ::core::ffi::c_char,

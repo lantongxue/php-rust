@@ -12,6 +12,7 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
+use php_zend_helpers::sys::{gettimeofday};
 use php_zend_helpers::sys::{gethostname, getppid};
 use php_zend_helpers::sys::{free, getpid, memcpy, memset, strlen};
 use crate::ext_random_csprng::php_random_int;
@@ -110,7 +111,6 @@ extern "C" {
         flags: ::core::ffi::c_int,
         module_number: ::core::ffi::c_int,
     ) -> *mut zend_constant;
-    fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn zend_register_internal_enum(
         name: *const ::core::ffi::c_char,
         type_0: uint8_t,

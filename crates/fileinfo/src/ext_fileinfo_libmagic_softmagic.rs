@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_fileinfo_libmagic_apprentice::file_magic_strength;
+use php_zend_helpers::sys::{fputc};
 use php_zend_helpers::sys::{__ctype_b_loc, __ctype_tolower_loc, __ctype_toupper_loc, __errno_location, strcspn};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, memset, strchr, strlen, strstr};
 use crate::ext_fileinfo_libmagic_apprentice::file_showstr;
@@ -97,7 +98,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn fputc(__c: ::core::ffi::c_int, __stream: *mut FILE) -> ::core::ffi::c_int;
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _estrndup(

@@ -1,4 +1,5 @@
 use crate::ext_opcache_zend_shared_alloc::zend_shared_alloc_lock;
+use php_zend_helpers::sys::{asctime};
 use php_zend_helpers::sys::{memcmp, strcmp, strlen};
 use crate::ext_opcache_zend_accelerator::accel_shared_globals;
 use crate::ext_opcache_zend_accelerator::accel_startup_ok;
@@ -47,7 +48,6 @@ extern "C" {
 
 
     fn localtime(__timer: *const time_t) -> *mut tm;
-    fn asctime(__tp: *const tm) -> *mut ::core::ffi::c_char;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);

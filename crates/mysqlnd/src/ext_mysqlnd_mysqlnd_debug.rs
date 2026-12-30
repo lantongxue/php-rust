@@ -103,7 +103,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn localtime(__timer: *const time_t) -> *mut tm;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
@@ -380,6 +379,7 @@ pub type mysqlnd_debug_parser_state = ::core::ffi::c_uint;
 pub const PARSER_WAIT_VALUE: mysqlnd_debug_parser_state = 2;
 pub const PARSER_WAIT_MODIFIER: mysqlnd_debug_parser_state = 0;
 use php_zend_helpers::atoi;
+use php_zend_helpers::sys::{gettimeofday};
 use php_zend_helpers::sys::{calloc, free, getpid, memcpy, strlen};
 
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;

@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::ext_apcu_apc::apc_find_serializer;
+use php_zend_helpers::sys::{fclose, fopen, fread, stat};
 use crate::ext_apcu_apc_sma::apc_sma_defrag;
 use php_zend_helpers::sys::{strlcpy, time};
 use php_zend_helpers::sys::{free, getpid, malloc, memcmp, memset, strcmp, strlen, strrchr};
@@ -60,18 +61,6 @@ extern "C" {
         init_callback: apc_sma_malloc_init_f,
     ) -> *mut ::core::ffi::c_void;
     fn apc_sma_free(sma: *mut apc_sma_t, p: *mut ::core::ffi::c_void);
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn fread(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __stream: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_error_noreturn(
         type_0: ::core::ffi::c_int,

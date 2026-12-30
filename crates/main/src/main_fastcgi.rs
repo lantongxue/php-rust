@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::main_network::php_network_gethostbyname;
+use php_zend_helpers::sys::{poll};
 use php_zend_helpers::sys::{__errno_location, inet_ntop, inet_pton, listen, recv, setsockopt, shutdown, socket, strncpy};
 use php_zend_helpers::sys::{calloc, close, free, getenv, malloc, memcmp, memcpy, memset, read, strchr, strdup, strerror, strlen, strncmp, unlink, write};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -68,11 +69,6 @@ extern "C" {
         __fd: ::core::ffi::c_int,
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
-    ) -> ::core::ffi::c_int;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn fcntl(
         __fd: ::core::ffi::c_int,

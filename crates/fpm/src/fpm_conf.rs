@@ -6,6 +6,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use crate::fpm_cleanup::fpm_cleanup_add;
+use php_zend_helpers::sys::{stat};
 use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{__ctype_b_loc, geteuid, strcpy, strtok};
 use php_zend_helpers::sys::{close, free, malloc, memset, read, realloc, strcasecmp, strcmp, strdup, strlen, strstr, unlink, write};
@@ -41,7 +42,6 @@ extern "C" {
     static mut fpm_globals: fpm_globals_s;
     fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn open(
         __file: *const ::core::ffi::c_char,
         __oflag: ::core::ffi::c_int,

@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{lseek, memcpy, memset, read};
+use php_zend_helpers::sys::{fstat};
 extern "C" {
     fn _emalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _efree(ptr: *mut ::core::ffi::c_void);
@@ -34,7 +35,6 @@ extern "C" {
     fn _emalloc_16() -> *mut ::core::ffi::c_void;
     fn _emalloc_large(size: size_t) -> *mut ::core::ffi::c_void;
     fn _emalloc_huge(size: size_t) -> *mut ::core::ffi::c_void;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __int64_t = i64;

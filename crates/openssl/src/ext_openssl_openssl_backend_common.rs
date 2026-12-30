@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_md5::make_digest_ex;
+use php_zend_helpers::sys::{mktime, stat};
 use crate::ext_openssl_openssl::php_openssl_store_errors;
 use php_zend_helpers::sys::{CRYPTO_free, OBJ_nid2ln, OBJ_nid2sn, OBJ_sn2nid, OBJ_txt2nid, strlcpy};
 use php_zend_helpers::sys::{getenv, memchr, memcmp, memcpy, memset, strcmp, strlen};
@@ -169,7 +170,6 @@ extern "C" {
     fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     fn _zend_new_array_0() -> *mut HashTable;
     fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zval_ptr_safe_dtor(zval_ptr: *mut zval);
     fn php_error_docref(
@@ -222,7 +222,6 @@ extern "C" {
         ctx: *mut EVP_PKEY_CTX,
         bits: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn mktime(__tp: *mut tm) -> time_t;
     fn X509_digest(
         data: *const X509,
         type_0: *const EVP_MD,

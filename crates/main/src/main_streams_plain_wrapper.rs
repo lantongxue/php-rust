@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_fopen_wrappers::php_check_open_basedir;
+use php_zend_helpers::sys::{fclose, fdopen, feof, fflush, fileno, fopen, fread, fseek, fstat, ftell, fwrite, lstat, pclose, stat};
 use php_zend_helpers::sys::{__errno_location, chown, flock, ftruncate, mmap, munmap, rename, strlcpy};
 use php_zend_helpers::sys::{access, close, free, lseek, memchr, memcpy, memset, read, strchr, strerror, strlen, strncasecmp, strrchr, unlink, write};
 use crate::main_fopen_wrappers::php_check_open_basedir_ex;
@@ -69,40 +70,12 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fflush(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn fdopen(__fd: ::core::ffi::c_int, __modes: *const ::core::ffi::c_char) -> *mut FILE;
     fn setvbuf(
         __stream: *mut FILE,
         __buf: *mut ::core::ffi::c_char,
         __modes: ::core::ffi::c_int,
         __n: size_t,
     ) -> ::core::ffi::c_int;
-    fn fread(
-        __ptr: *mut ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __stream: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
-    fn fwrite(
-        __ptr: *const ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __s: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
-    fn fseek(
-        __stream: *mut FILE,
-        __off: ::core::ffi::c_long,
-        __whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn ftell(__stream: *mut FILE) -> ::core::ffi::c_long;
-    fn feof(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fileno(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn pclose(__stream: *mut FILE) -> ::core::ffi::c_int;
     fn zend_spprintf(
         message: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -150,9 +123,6 @@ extern "C" {
     fn rmdir(__path: *const ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fsync(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fdatasync(__fildes: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn fstat(__fd: ::core::ffi::c_int, __buf: *mut stat) -> ::core::ffi::c_int;
-    fn lstat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn chmod(__file: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
     fn umask(__mask: __mode_t) -> __mode_t;
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;

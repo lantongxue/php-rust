@@ -1,4 +1,5 @@
 use php_calendar_algorithms::{gregorian_to_sdn, unix};
+use php_zend_helpers::sys::{localtime_r};
 use php_zend_helpers::sys::{time};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
@@ -17,7 +18,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

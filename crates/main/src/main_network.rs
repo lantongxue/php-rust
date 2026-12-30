@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::main_streams_transports::_php_stream_xport_create;
+use php_zend_helpers::sys::{gettimeofday, poll};
 use php_zend_helpers::sys::{__errno_location, gai_strerror, getsockopt, inet_ntop, inet_pton, setsockopt, socket};
 use php_zend_helpers::sys::{close, free, malloc, memchr, memcpy, memset, realloc, strchr, strcmp, strerror, strlen};
 use crate::main_streams_xp_socket::php_stream_generic_socket_ops;
@@ -144,7 +145,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     );
-    fn gettimeofday(__tv: *mut timeval, __tz: *mut ::core::ffi::c_void) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,
@@ -172,11 +172,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static in6addr_any: in6_addr;
     fn fcntl(__fd: ::core::ffi::c_int, __cmd: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn gethostbyname_r(
         __name: *const ::core::ffi::c_char,
         __result_buf: *mut hostent,

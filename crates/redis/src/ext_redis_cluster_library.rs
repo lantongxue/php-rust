@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_streams::_php_stream_getc;
+use php_zend_helpers::sys::{gettimeofday};
 use php_zend_helpers::sys::{__errno_location, rand, strtod, strtol};
 use php_zend_helpers::sys::{free, memchr, memcmp, memcpy, memset, strcasecmp, strchr, strcmp, strrchr};
 use crate::ext_redis_library::redis_empty_ctx;
@@ -351,10 +352,6 @@ extern "C" {
         _: size_t,
         _: *const ::core::ffi::c_char,
         ...
-    ) -> ::core::ffi::c_int;
-    fn gettimeofday(
-        __tv: *mut timeval,
-        __tz: *mut ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
     fn zend_throw_exception(

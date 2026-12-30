@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{__errno_location};
+use php_zend_helpers::sys::{mktime};
 extern "C" {
     fn ap_php_snprintf(
         _: *mut ::core::ffi::c_char,
@@ -6,7 +7,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn mktime(__tp: *mut tm) -> time_t;
     fn ctime_r(
         __timer: *const time_t,
         __buf: *mut ::core::ffi::c_char,

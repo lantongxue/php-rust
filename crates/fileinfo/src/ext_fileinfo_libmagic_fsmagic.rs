@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{strerror};
+use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{__errno_location};
 extern "C" {
     fn file_printf(
@@ -12,7 +13,6 @@ extern "C" {
         _: *const ::core::ffi::c_char,
         ...
     );
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

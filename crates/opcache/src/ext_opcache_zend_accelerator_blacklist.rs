@@ -1,4 +1,5 @@
 use php_c2rust_pcre::ext_pcre::pcre_globals;
+use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{calloc, free, malloc, memcpy, memset, realloc, strlen};
 use crate::ext_opcache_zend_accelerator_debug::zend_accel_error_noreturn;
 extern "C" {
@@ -7,16 +8,6 @@ extern "C" {
     fn php_pcre_create_match_data(_: uint32_t, _: *mut pcre2_code_8) -> *mut pcre2_match_data_8;
     fn php_pcre_cctx() -> *mut pcre2_compile_context_8;
     fn zend_accel_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
-    fn fgets(
-        __s: *mut ::core::ffi::c_char,
-        __n: ::core::ffi::c_int,
-        __stream: *mut FILE,
-    ) -> *mut ::core::ffi::c_char;
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn zend_strndup(s: *const ::core::ffi::c_char, length: size_t) -> *mut ::core::ffi::c_char;
     fn expand_filepath(

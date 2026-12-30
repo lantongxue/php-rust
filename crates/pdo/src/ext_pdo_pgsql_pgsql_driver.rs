@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
+use php_zend_helpers::sys::{poll};
 use php_zend_helpers::sys::{PQfreemem, PQlibVersion, __errno_location, strcpy, strpbrk, strtoul};
 use php_zend_helpers::sys::{free, memchr, memcpy, strcmp, strlen, strstr};
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
@@ -182,11 +183,6 @@ extern "C" {
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
     fn PQconnectdb(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;

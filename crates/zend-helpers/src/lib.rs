@@ -6629,6 +6629,7 @@ pub type OutputFunctionT = OptRustFn2<core::ffi::c_int, *mut core::ffi::c_void, 
 /// extern declarations are replaced by `use` of this module;
 /// unsafe remains only at the call sites and here.
 pub mod sys {
+    use php_zend_layout::{IoFile, Pollfd, Stat, Timespec, Timeval, Tm};
     use ::core::ffi::{c_char, c_double, c_float, c_int, c_long, c_longlong, c_short, c_uint, c_ulong, c_ulonglong, c_ushort, c_void};
     extern "C" {
         pub fn memcpy(__dest: *mut c_void, __src: *const c_void, __n: usize) -> *mut c_void;
@@ -6806,5 +6807,31 @@ pub mod sys {
         pub fn crypto_pwhash_str_needs_rehash( str: *const c_char, opslimit: c_ulonglong, memlimit: usize, ) -> c_int;
         pub fn log2(__x: c_double) -> c_double;
         pub fn memrchr( __s: *const c_void, __c: c_int, __n: usize, ) -> *mut c_void;
+        pub fn fclose(__stream: *mut IoFile) -> c_int;
+        pub fn fflush(__stream: *mut IoFile) -> c_int;
+        pub fn fileno(__stream: *mut IoFile) -> c_int;
+        pub fn fstat(__fd: c_int, __buf: *mut Stat) -> c_int;
+        pub fn stat(__file: *const c_char, __buf: *mut Stat) -> c_int;
+        pub fn lstat(__file: *const c_char, __buf: *mut Stat) -> c_int;
+        pub fn localtime_r(__timer: *const i64, __tp: *mut Tm) -> *mut Tm;
+        pub fn gmtime_r(__timer: *const i64, __tp: *mut Tm) -> *mut Tm;
+        pub fn mktime(__tp: *mut Tm) -> i64;
+        pub fn gettimeofday( __tv: *mut Timeval, __tz: *mut c_void, ) -> c_int;
+        pub fn clock_gettime(__clock_id: i32, __tp: *mut Timespec) -> c_int;
+        pub fn pclose(__stream: *mut IoFile) -> c_int;
+        pub fn fputc(__c: c_int, __stream: *mut IoFile) -> c_int;
+        pub fn fputs(__s: *const c_char, __stream: *mut IoFile) -> c_int;
+        pub fn getc(__stream: *mut IoFile) -> c_int;
+        pub fn ftell(__stream: *mut IoFile) -> c_long;
+        pub fn asctime(__tp: *const Tm) -> *mut c_char;
+        pub fn fopen( __filename: *const c_char, __modes: *const c_char, ) -> *mut IoFile;
+        pub fn fdopen(__fd: c_int, __modes: *const c_char) -> *mut IoFile;
+        pub fn fread( __ptr: *mut c_void, __size: usize, __n: usize, __stream: *mut IoFile, ) -> c_ulong;
+        pub fn fwrite( __ptr: *const c_void, __size: usize, __n: usize, __s: *mut IoFile, ) -> c_ulong;
+        pub fn fgets( __s: *mut c_char, __n: c_int, __stream: *mut IoFile, ) -> *mut c_char;
+        pub fn fseek( __stream: *mut IoFile, __off: c_long, __whence: c_int, ) -> c_int;
+        pub fn poll( __fds: *mut Pollfd, __nfds: u64, __timeout: c_int, ) -> c_int;
+        pub fn fgetc(__stream: *mut IoFile) -> c_int;
+        pub fn feof(__stream: *mut IoFile) -> c_int;
     }
 }

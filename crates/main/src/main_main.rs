@@ -1,4 +1,5 @@
 use crate::main_streams::_php_stream_read;
+use php_zend_helpers::sys::{fwrite, localtime_r, stat};
 use crate::main_output::php_output_end_all;
 use crate::main_output::php_output_set_status;
 use crate::main_php_ini::display_ini_entries;
@@ -104,12 +105,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn fwrite(
-        __ptr: *const ::core::ffi::c_void,
-        __size: size_t,
-        __n: size_t,
-        __s: *mut FILE,
-    ) -> ::core::ffi::c_ulong;
     fn zend_startup(utility_functions: *mut zend_utility_functions);
     fn zend_shutdown();
     fn zend_register_standard_ini_entries();
@@ -333,7 +328,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_hash_add_empty_element(ht: *mut HashTable, key: *mut zend_string) -> *mut zval;
-    fn stat(__file: *const ::core::ffi::c_char, __buf: *mut stat) -> ::core::ffi::c_int;
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn gc_globals_ctor();
     fn gc_globals_dtor();
@@ -462,7 +456,6 @@ extern "C" {
     fn sapi_flush() -> ::core::ffi::c_int;
     fn sapi_get_stat() -> *mut zend_stat_t;
     fn sapi_getenv(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut ::core::ffi::c_char;
-    fn localtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
     fn asctime_r(__tp: *const tm, __buf: *mut ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn php_clear_stat_cache(
         clear_realpath_cache: bool,

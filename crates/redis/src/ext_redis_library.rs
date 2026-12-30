@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_serialize;
+use php_zend_helpers::sys::{gettimeofday, poll};
 use php_zend_helpers::sys::{ZSTD_maxCLevel, __errno_location, setsockopt, strcpy, strtod, strtok_r};
 use php_zend_helpers::sys::{memcmp, memcpy, strcasecmp, strchr, strlen, strstr, usleep};
 use php_c2rust_igbinary::ext_igbinary_igbinary::igbinary_unserialize;
@@ -315,15 +316,6 @@ extern "C" {
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn gettimeofday(
-        __tv: *mut timeval,
-        __tz: *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn LZ4_compress_default(
         src: *const ::core::ffi::c_char,

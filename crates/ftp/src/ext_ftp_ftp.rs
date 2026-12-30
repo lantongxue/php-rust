@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_network::php_network_connect_socket;
+use php_zend_helpers::sys::{clock_gettime, gmtime_r, mktime, poll};
 use php_zend_helpers::sys::{ERR_clear_error, ERR_error_string_n, ERR_get_error, __ctype_b_loc, __errno_location, inet_ntop, listen, recv, send, socket, strpbrk, strtoul, time};
 use php_zend_helpers::sys::{close, memchr, memmove, memset, strchr, strerror, strlen, strrchr};
 use php_c2rust_main::main_network::php_network_connect_socket_to_host;
@@ -137,9 +138,6 @@ extern "C" {
         __addr: __SOCKADDR_ARG,
         __addr_len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
-    fn mktime(__tp: *mut tm) -> time_t;
-    fn gmtime_r(__timer: *const time_t, __tp: *mut tm) -> *mut tm;
-    fn clock_gettime(__clock_id: clockid_t, __tp: *mut timespec) -> ::core::ffi::c_int;
     fn SSL_CTX_set_options(ctx: *mut SSL_CTX, op: uint64_t) -> uint64_t;
     fn SSL_CTX_sess_set_new_cb(
         ctx: *mut SSL_CTX,
@@ -184,11 +182,6 @@ extern "C" {
         ssl: *const SSL,
         idx: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn poll(
-        __fds: *mut pollfd,
-        __nfds: nfds_t,
-        __timeout: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

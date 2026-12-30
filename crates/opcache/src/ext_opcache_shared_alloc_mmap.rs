@@ -1,21 +1,12 @@
 use php_zend_helpers::sys::{calloc, strstr};
+use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{mmap, munmap};
 extern "C" {
-    fn fclose(__stream: *mut FILE) -> ::core::ffi::c_int;
-    fn fopen(
-        __filename: *const ::core::ffi::c_char,
-        __modes: *const ::core::ffi::c_char,
-    ) -> *mut FILE;
     fn sscanf(
         __s: *const ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn fgets(
-        __s: *mut ::core::ffi::c_char,
-        __n: ::core::ffi::c_int,
-        __stream: *mut FILE,
-    ) -> *mut ::core::ffi::c_char;
     fn execute_ex(execute_data: *mut zend_execute_data);
     static mut jit_globals: zend_jit_globals;
     fn zend_jit_check_support() -> ::core::ffi::c_int;
