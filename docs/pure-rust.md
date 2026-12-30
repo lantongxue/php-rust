@@ -5948,3 +5948,43 @@ standard offset 2880。php-test
   可并行分片：锚点按 crate（mysqlnd/
   lexbor）、声明去重按族、dl 登记表；
   应用验证推送单线。php-test 不刷新。
+- 第 165 轮（2026-12-30，4 批 + docs，b4 净 0 登记）：
+  b1 zend-helpers 新增 core_api3 隔离模块（759 个
+  canonical 声明，zend/php 剩余族，layout 名义别名），
+  删 TU 副本声明净 164 文件，逐波恢复锚点不匹配文件，
+  `4759cd7d` offset600 双边 40/40，Rust 独有失败 0。
+  首验 helpers 别名泛参数量/注释混入签名/VaList
+  生命周期错误、ssh 断连部分日志假绿、重启丢锁，
+  均如实保留，树完整重取验 HELD 只续未推。
+  b2 lexbor-helpers 新增 decl 隔离模块（843 个
+  canonical 声明），删副本声明净 18 文件（多数
+  lexbor-html 文件锚点型不匹配逐波恢复），
+  `8f44858c` offset640 双边同 38 过/2 跳。
+  b3 mysqlnd st_* 名义节点入 zend-layout（240 处
+  别名首试全因 func typedef 别名环 E0391 逐波恢复、
+  名义定义留 layout 待 Self 内构），剥无 extern 引用
+  no_mangle 并解包 transmute_const，净 26 文件，
+  `847d41da` offset680 双边 40/40；asm 引用的
+  php_rust_interrupt_helper 与跨 src 环
+  zif_header_register_callback 首验链接失败恢复。
+  b4 同 crate extern 改 use 候选 403 处 + 解包 282 处
+  逐波恢复后净 diff 0 登记，offset720 双边 40/40。
+  度量拆分（git grep 口径）：unsafe 本身 27,397 持平
+  （声明去重/剥属性不消 unsafe 定义，不冒充消除），
+  extern "C" 5,814→5,735、no_mangle 3,731→3,686、
+  *mut 252,143→253,547（canonical 声明模块签名文本
+  新增），static mut 3,910、transmute 3,775、
+  transmute_const 2,795、export_name 83 持平，
+  forbid 15+64、crate 96，VPS 剩 9.6G/target 6.0G。
+  尚未真正纯 Rust。
+  登记：剩余锚点 lxb_html_tree 34、mysqlnd st_* 24×10
+  （名义节点已入 layout，须 func typedef Self 内构破环）、
+  lxb_css_parser/cb_block 21、lxb_encoding_data/
+  dom_document_type 10；extern 声明剩余 8,484 处，
+  大头 lexbor_mraw/dom_node（锚点型）、xml/xdebug 族。
+  下一轮：mysqlnd func typedef Self 内构、lexbor
+  html_tree 锚点、xml/xdebug 声明去重隔离、剥
+  no_mangle 与解包；standard offset 800 起。
+  可并行分片：锚点按 crate（mysqlnd/lexbor）、
+  声明去重按族（xml/xdebug）、dl 登记表；
+  应用验证推送单线。php-test 不刷新。
