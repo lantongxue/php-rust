@@ -6067,3 +6067,52 @@ standard offset 2880。php-test
   可并行分片：锚点按 crate（mysqlnd/lexbor）、
   声明去重按族、dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第168轮（2026-12-31）：主线 R630 零落后、领先
+  1598→1601（docs 后 1602）。
+  b1 zend-helpers 新增 decl6（evhttp/bufferevent/
+  evbuffer/fcgi/ICU uloc/ubrk/ucol/ucnv/ures/udat/
+  unorm 族，canonical 112、删声明副本 122 处，
+  逐波恢复 event/redis_cluster 锚点文件、净 8 文件），
+  `4dc6addf` offset1080 双边同 35 过/5 跳。
+  首验 helpers php_zend_layout 别名遮蔽 extern crate
+  保留、fixdecl3 修复；prune.py 硬编码 decl5 误删
+  decl5 extern 块，splice HEAD 恢复后 sed 改 decl6。
+  b2 zend-helpers 新增 decl7（其余大族 zend/php/
+  redis/EVP/SSL/X509/sqlite/crypto/xdebug/cluster/
+  fpm/timelib/ldap/zip/file/phpdbg/curl/mysqlnd/
+  event/ftp/unum/pdo/pthread/enchant/onig/apc/mdb/
+  BZ2/PEM/lxb/lexbor 二次扫，canonical 1,985、
+  删副本 2,817 处/214 文件，逐波恢复锚点文件后
+  净 41 文件、修剪未用 canonical），`91f58cff`
+  offset1120 双边同 35 过/5 跳。首验 mut 关键字别名、
+  注释内嵌签名、ea::HashTable、lexbor layout 别名
+  保留手修；ssh 断连 NO_FILES 两次、VPS 日志人工
+  恢复文件后重跑。
+  b3 strip no_mangle 仅剩 asm php_rust_interrupt_helper
+  与跨 src 环 zif_header_register_callback 全恢复；
+  same-crate extern 改 use 398 处 + transmute_const
+  解包 282 处逐波恢复后净 diff 0 登记。
+  b4 zend-helpers 新增 decl8（xml/snmp/magic/ERR/
+  SMIME/LZ4/iconv/epoll/sched 等小族，canonical 69、
+  删副本 76 处，逐波恢复 dom/snmp/gd/openssl/
+  fileinfo/phar/redis/src 锚点文件、净 18 文件），
+  `a2eca073` offset1160 双边同 27 过/13 跳。
+  服务重启丢锁一次，树完好、重取锁 HELD 后续跑。
+  docs offset1200。
+  度量拆分（git grep 口径）：unsafe 本身 27,397 持平
+  （声明去重不消 unsafe 定义，不冒充消除），
+  extern "C" 5,627→5,623、*mut 252,938→252,905
+  （声明副本文本删除），no_mangle 3,686、static mut
+  3,910、transmute 3,775、transmute_const 2,795、
+  export_name 83 持平，forbid 15+64、crate 96，
+  VPS 剩 8.9G/target 6.5G。尚未真正纯 Rust。
+  登记：mysqlnd/html_tree 名义节点已在 zend-layout，
+  别名环仍阻断整簇收敛（165/166 轮已登记，不重复
+  强推）；extern 声明大头仍 zend 1,019/lxb 912/
+  php 451/redis 434 锚点型文件。
+  下一轮：锚点整簇名义化（mysqlnd/lexbor）、
+  src 依赖环拆解/zend-core 抽取、剥 no_mangle
+  与解包；standard offset 1240 起。
+  可并行分片：锚点按 crate（mysqlnd/lexbor）、
+  src 环分析、dl 登记表；应用验证推送单线。
+  php-test 不刷新。
