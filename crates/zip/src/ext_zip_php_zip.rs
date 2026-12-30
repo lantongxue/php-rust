@@ -2184,7 +2184,7 @@ pub unsafe fn php_zip_pcre(
                 *mut ::core::ffi::c_void,
             >(
                 Some(
-                    php_zend_helpers::transmute_const(php_stream_dirent_alphasort as *const ())
+                    php_stream_dirent_alphasort
                        ,
                 ),
             ),

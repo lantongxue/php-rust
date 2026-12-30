@@ -916,43 +916,43 @@ static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = ph
         hasExternalSubset: None,
         resolveEntity: None,
         getEntity: Some(
-            php_zend_helpers::transmute_const(get_entity as *const ())
+            get_entity
                ,
         ),
         entityDecl: None,
         notationDecl: Some(
-            php_zend_helpers::transmute_const(notation_decl_handler as *const ())
+            notation_decl_handler
                ,
         ),
         attributeDecl: None,
         elementDecl: None,
         unparsedEntityDecl: Some(
-            php_zend_helpers::transmute_const(unparsed_entity_decl_handler as *const ())
+            unparsed_entity_decl_handler
                ,
         ),
         setDocumentLocator: None,
         startDocument: None,
         endDocument: None,
         startElement: Some(
-            php_zend_helpers::transmute_const(start_element_handler as *const ())
+            start_element_handler
                ,
         ),
         endElement: Some(
-            php_zend_helpers::transmute_const(end_element_handler as *const ())
+            end_element_handler
                ,
         ),
         reference: None,
         characters: Some(
-            php_zend_helpers::transmute_const(cdata_handler as *const ())
+            cdata_handler
                ,
         ),
         ignorableWhitespace: None,
         processingInstruction: Some(
-            php_zend_helpers::transmute_const(pi_handler as *const ())
+            pi_handler
                ,
         ),
         comment: Some(
-            php_zend_helpers::transmute_const(comment_handler as *const ())
+            comment_handler
                ,
         ),
         warning: None,
@@ -960,18 +960,18 @@ static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = ph
         fatalError: None,
         getParameterEntity: None,
         cdataBlock: Some(
-            php_zend_helpers::transmute_const(cdata_handler as *const ())
+            cdata_handler
                ,
         ),
         externalSubset: None,
         initialized: XML_SAX2_MAGIC,
         _private: NULL,
         startElementNs: Some(
-            php_zend_helpers::transmute_const(start_element_handler_ns as *const ())
+            start_element_handler_ns
                ,
         ),
         endElementNs: Some(
-            php_zend_helpers::transmute_const(end_element_handler_ns as *const ())
+            end_element_handler_ns
                ,
         ),
         serror: None,

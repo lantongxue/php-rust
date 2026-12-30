@@ -112,7 +112,7 @@ static mut global_orig_handlers: [zend_signal_entry_t; 65] = [_zend_signal_entry
     handler: ::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void,
 }; 65];
 static mut global_sigmask: sigset_t = __sigset_t { __val: [0; 16] };
-unsafe extern "C" fn zend_signal_handler_defer(
+unsafe fn zend_signal_handler_defer(
     mut signo: ::core::ffi::c_int,
     mut siginfo: *mut siginfo_t,
     mut context: *mut ::core::ffi::c_void,
@@ -343,7 +343,7 @@ pub unsafe extern "C" fn zend_sigaction(
                 | (*act).sa_flags as ::core::ffi::c_uint & SA_FLAGS_MASK)
                 as ::core::ffi::c_int;
             sa.__sigaction_handler.sa_sigaction = Some(
-                php_zend_helpers::transmute_const(zend_signal_handler_defer as *const ())
+                zend_signal_handler_defer
                    ,
             )
                ;
@@ -451,7 +451,7 @@ pub unsafe extern "C" fn zend_signal_activate() {
             zend_signal_register(
                 zend_sigs[x as usize],
                 Some(
-                    php_zend_helpers::transmute_const(zend_signal_handler_defer as *const ())
+                    zend_signal_handler_defer
                        ,
                 ),
             );
@@ -491,7 +491,7 @@ pub unsafe extern "C" fn zend_signal_deactivate() {
             );
             if sa.__sigaction_handler.sa_sigaction
                 != Some(
-                    php_zend_helpers::transmute_const(zend_signal_handler_defer as *const ())
+                    zend_signal_handler_defer
                        ,
                 )
                 && sa.__sigaction_handler.sa_sigaction

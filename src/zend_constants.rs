@@ -642,7 +642,7 @@ pub unsafe fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
     zend_hash_apply_with_argument(
         executor_globals.zend_constants,
         Some(
-            php_zend_helpers::transmute_const(clean_module_constant as *const ())
+            clean_module_constant
                ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,

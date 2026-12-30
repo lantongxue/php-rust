@@ -655,7 +655,7 @@ static mut ORIG_IMPORT_ENV: Option<
 /// cgi_php_import_environment_variables (cgi_main.c:625-647,
 /// non-FastCGI arm): with 'E' in variables_order, $_SERVER gets
 /// a dup of the already-built $_ENV instead of a second import.
-unsafe extern "C" fn cgi_import_environment_variables(
+unsafe fn cgi_import_environment_variables(
     array_ptr: *mut crate::main_variables::zval,
 ) {
     let pg = &raw mut crate::main_main::core_globals;
@@ -771,7 +771,7 @@ pub unsafe fn install_import_env_override() {
         ORIG_IMPORT_ENV = php_zend_helpers::transmute_const(crate::main_variables::php_import_environment_variables);
     }
     crate::main_variables::php_import_environment_variables =
-        Some(php_zend_helpers::transmute_const(cgi_import_environment_variables as *const ()));
+        Some(cgi_import_environment_variables);
 }
 
 /// sapi_cgi_register_variables (cgi_main.c:649-753): import the

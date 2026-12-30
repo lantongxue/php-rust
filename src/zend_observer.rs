@@ -411,7 +411,7 @@ pub unsafe fn zend_observer_fcall_register(mut init: zend_observer_fcall_init) {
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_observer_startup() {
+pub unsafe fn zend_observer_startup() {
     zend_llist_init(
         &raw mut zend_observers_fcall_list,
         ::core::mem::size_of::<zend_observer_fcall_init>() as size_t,

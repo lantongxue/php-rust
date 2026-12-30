@@ -823,7 +823,7 @@ pub unsafe fn realpath_cache_lookup(
     return realpath_cache_find(path, path_len, t);
 }
 #[no_mangle]
-pub unsafe extern "C" fn realpath_cache_size() -> zend_long {
+pub unsafe fn realpath_cache_size() -> zend_long {
     return cwd_globals.realpath_cache_size;
 }
 #[no_mangle]
@@ -1466,7 +1466,7 @@ pub unsafe fn virtual_chdir(mut path: *const ::core::ffi::c_char) -> zend_result
     return (if virtual_file_ex(
         &raw mut cwd_globals.cwd,
         path,
-        Some(php_zend_helpers::transmute_const(php_is_dir_ok as *const ())),
+        Some(php_is_dir_ok),
         CWD_REALPATH,
     ) != 0
     {
@@ -1951,7 +1951,7 @@ pub unsafe fn virtual_filepath(
     return virtual_filepath_ex(
         path,
         filepath,
-        Some(php_zend_helpers::transmute_const(php_is_file_ok as *const ())),
+        Some(php_is_file_ok),
     );
 }
 pub unsafe fn virtual_fopen(

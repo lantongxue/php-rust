@@ -886,7 +886,7 @@ unsafe fn zend_clean_module_rsrc_dtors_cb(
         zend_hash_apply_with_argument(
             &raw mut executor_globals.persistent_list,
             Some(
-                php_zend_helpers::transmute_const(clean_module_resource as *const ())
+                clean_module_resource
                    ,
             ),
             &raw mut (*ld).resource_id as *mut ::core::ffi::c_void,
@@ -900,14 +900,14 @@ pub unsafe fn zend_clean_module_rsrc_dtors(mut module_number: ::core::ffi::c_int
     zend_hash_apply_with_argument(
         &raw mut list_destructors,
         Some(
-            php_zend_helpers::transmute_const(zend_clean_module_rsrc_dtors_cb as *const ())
+            zend_clean_module_rsrc_dtors_cb
                ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_register_list_destructors_ex(
+pub unsafe fn zend_register_list_destructors_ex(
     mut ld: rsrc_dtor_func_t,
     mut pld: rsrc_dtor_func_t,
     mut type_name: *const ::core::ffi::c_char,

@@ -2847,7 +2847,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
     if crate::zend_type_core::value_is_nonzero((*heap).use_custom_heap) {
         if (*heap).custom_heap._malloc
             == Some(
-                php_zend_helpers::transmute_const(tracked_malloc as *const ())
+                tracked_malloc
                    ,
             )
         {
@@ -2860,7 +2860,7 @@ pub unsafe extern "C" fn zend_mm_shutdown(
                 zend_hash_destroy((*heap).c2rust_unnamed.tracked_allocs);
                 free((*heap).c2rust_unnamed.tracked_allocs as *mut ::core::ffi::c_void);
                 (*heap).custom_heap._free = Some(
-                    php_zend_helpers::transmute_const(__zend_free as *const ()),
+                    __zend_free,
                 );
             }
             (*heap).size = 0 as size_t;
@@ -3014,7 +3014,7 @@ pub unsafe fn _zend_mm_block_size(
     if (crate::zend_type_core::value_is_nonzero((*heap).use_custom_heap)) {
         if (*heap).custom_heap._malloc
             == Some(
-                php_zend_helpers::transmute_const(tracked_malloc as *const ())
+                tracked_malloc
                    ,
             )
         {
@@ -3028,7 +3028,7 @@ pub unsafe fn _zend_mm_block_size(
             }
         } else if (*heap).custom_heap._malloc
             != Some(
-                php_zend_helpers::transmute_const(poison_malloc as *const ()),
+                poison_malloc,
             )
         {
             return 0 as size_t
@@ -3048,7 +3048,7 @@ pub unsafe extern "C" fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> boo
     if crate::zend_type_core::value_is_nonzero((*alloc_globals.mm_heap).use_custom_heap) {
         if (*alloc_globals.mm_heap).custom_heap._malloc
             == Some(
-                php_zend_helpers::transmute_const(tracked_malloc as *const ())
+                tracked_malloc
                    ,
             )
         {
@@ -5250,7 +5250,7 @@ unsafe fn tracked_free_all(mut heap: *mut zend_mm_heap) {
         _count = _count.wrapping_sub(1);
     }
 }
-unsafe extern "C" fn poison_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+unsafe fn poison_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut heap: *mut zend_mm_heap = alloc_globals.mm_heap;
     if (SIZE_MAX as size_t)
         .wrapping_sub(
@@ -5527,14 +5527,14 @@ unsafe fn poison_enable(
     }
     zend_mm_set_custom_handlers_ex(
         heap,
-        Some(php_zend_helpers::transmute_const(poison_malloc as *const ())),
-        Some(php_zend_helpers::transmute_const(poison_free as *const ())),
+        Some(poison_malloc),
+        Some(poison_free),
         Some(
-            php_zend_helpers::transmute_const(poison_realloc as *const ())
+            poison_realloc
                ,
         ),
-        Some(php_zend_helpers::transmute_const(poison_gc as *const ())),
-        Some(php_zend_helpers::transmute_const(poison_shutdown as *const ())),
+        Some(poison_gc),
+        Some(poison_shutdown),
     );
 }
 unsafe fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
@@ -5562,26 +5562,26 @@ unsafe fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
         (*mm_heap).fallible = false_0 != 0;
         if !tracked {
             (*mm_heap).custom_heap._malloc = Some(
-                php_zend_helpers::transmute_const(__zend_malloc as *const ()),
+                __zend_malloc,
             );
             (*mm_heap).custom_heap._free = Some(
-                php_zend_helpers::transmute_const(__zend_free as *const ()),
+                __zend_free,
             );
             (*mm_heap).custom_heap._realloc = Some(
-                php_zend_helpers::transmute_const(__zend_realloc as *const ())
+                __zend_realloc
                    ,
             )
                ;
         } else {
             (*mm_heap).custom_heap._malloc = Some(
-                php_zend_helpers::transmute_const(tracked_malloc as *const ())
+                tracked_malloc
                    ,
             );
             (*mm_heap).custom_heap._free = Some(
-                php_zend_helpers::transmute_const(tracked_free as *const ()),
+                tracked_free,
             );
             (*mm_heap).custom_heap._realloc = Some(
-                php_zend_helpers::transmute_const(tracked_realloc as *const ())
+                tracked_realloc
                    ,
             )
                ;

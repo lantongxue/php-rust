@@ -880,7 +880,7 @@ unsafe fn strip_underscores(mut str: *mut ::core::ffi::c_char, mut len: *mut siz
     }
     *dest = '\0' as i32 as ::core::ffi::c_char;
 }
-unsafe extern "C" fn encoding_filter_script_to_internal(
+unsafe fn encoding_filter_script_to_internal(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
@@ -896,7 +896,7 @@ unsafe extern "C" fn encoding_filter_script_to_internal(
         language_scanner_globals.script_encoding,
     );
 }
-unsafe extern "C" fn encoding_filter_script_to_intermediate(
+unsafe fn encoding_filter_script_to_intermediate(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
@@ -1391,7 +1391,7 @@ pub unsafe fn zend_multibyte_set_filter(
     {
         if zend_multibyte_check_lexer_compatibility(language_scanner_globals.script_encoding) == 0 {
             language_scanner_globals.input_filter = Some(
-                php_zend_helpers::transmute_const(encoding_filter_script_to_intermediate as *const ())
+                encoding_filter_script_to_intermediate
                    ,
             );
             language_scanner_globals.output_filter = Some(
@@ -1406,7 +1406,7 @@ pub unsafe fn zend_multibyte_set_filter(
     }
     if zend_multibyte_check_lexer_compatibility(internal_encoding) != 0 {
         language_scanner_globals.input_filter = Some(
-            php_zend_helpers::transmute_const(encoding_filter_script_to_internal as *const ())
+            encoding_filter_script_to_internal
                ,
         );
         language_scanner_globals.output_filter = None;
@@ -1415,12 +1415,12 @@ pub unsafe fn zend_multibyte_set_filter(
     {
         language_scanner_globals.input_filter = None;
         language_scanner_globals.output_filter = Some(
-            php_zend_helpers::transmute_const(encoding_filter_script_to_internal as *const ())
+            encoding_filter_script_to_internal
                ,
         );
     } else {
         language_scanner_globals.input_filter = Some(
-            php_zend_helpers::transmute_const(encoding_filter_script_to_intermediate as *const ())
+            encoding_filter_script_to_intermediate
                ,
         );
         language_scanner_globals.output_filter = Some(
@@ -1675,7 +1675,7 @@ unsafe extern "C" fn zend_compile(mut type_0: ::core::ffi::c_int) -> *mut zend_o
     return op_array;
 }
 #[no_mangle]
-pub unsafe extern "C" fn compile_file(
+pub unsafe fn compile_file(
     mut file_handle: *mut zend_file_handle,
     mut type_0: ::core::ffi::c_int,
 ) -> *mut zend_op_array {
@@ -1984,7 +1984,7 @@ pub unsafe fn zend_get_scanned_file_offset() -> size_t {
     return offset;
 }
 #[no_mangle]
-pub unsafe extern "C" fn compile_string(
+pub unsafe fn compile_string(
     mut source_string: *mut zend_string,
     mut filename: *const ::core::ffi::c_char,
     mut position: zend_compile_position,

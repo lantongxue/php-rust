@@ -5909,7 +5909,7 @@ pub unsafe fn request_startup() {
     assert_eq!(result, so::SUCCESS);
     set_current_module(standard_module_entry());
     // (fn item is zero-sized — coerce to a fn pointer first.)
-    let spl_autoload: unsafe extern "C" fn(
+    let spl_autoload: unsafe fn(
         *mut spl::_zend_string,
         *mut spl::_zend_string,
     ) -> *mut spl::_zend_class_entry = spl::spl_perform_autoload;
@@ -6639,12 +6639,12 @@ pub unsafe fn request_startup() {
     // MSHUTDOWN (unregister wrapper/ini, restore handlers)
     // never called like gd/curl/session.
     {
-        let compile_file_fn: unsafe extern "C" fn(
+        let compile_file_fn: unsafe fn(
             *mut s::zend_file_handle,
             ::core::ffi::c_int,
         ) -> *mut s::zend_op_array = s::compile_file;
         c::zend_compile_file = Some(std::mem::transmute(compile_file_fn));
-        let resolve_fn: unsafe extern "C" fn(
+        let resolve_fn: unsafe fn(
             *mut mm::zend_string,
         ) -> *mut mm::zend_string = mm::php_resolve_path_for_zend;
         z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
@@ -7256,7 +7256,7 @@ pub unsafe fn request_startup() {
     // `zend_startup`'s function-pointer wiring (Zend/zend.c:992-1002).
     // Cross-module fn pointers need a transmute: each module has its
     // own layout-identical `zend_string` / `zend_execute_data` types.
-    let compile_string_fn: unsafe extern "C" fn(
+    let compile_string_fn: unsafe fn(
         *mut s::zend_string,
         *const c_char,
         s::zend_compile_position,
@@ -7266,7 +7266,7 @@ pub unsafe fn request_startup() {
     // path (zend_execute.rs calls compile_filename, which calls
     // through this pointer). Without it the first `require` panics
     // on the None expect ("non-null function pointer").
-    let compile_file_fn: unsafe extern "C" fn(
+    let compile_file_fn: unsafe fn(
         *mut s::zend_file_handle,
         ::core::ffi::c_int,
     ) -> *mut s::zend_op_array = s::compile_file;
@@ -7275,7 +7275,7 @@ pub unsafe fn request_startup() {
     // (main/main.c: php_module_startup sets it; the harness never
     // calls php_module_startup). Without it the first
     // include/require panics on the None expect in zend_stream_open.
-    let fopen_fn: unsafe extern "C" fn(
+    let fopen_fn: unsafe fn(
         *mut mm::zend_string,
         *mut *mut mm::zend_string,
     ) -> *mut mm::FILE = mm::php_fopen_wrapper_for_zend;
@@ -7285,7 +7285,7 @@ pub unsafe fn request_startup() {
     // main/main.c:2285; the harness never calls zend_startup).
     // Without it the first include/require panics on the None expect
     // in _php_stream_open_wrapper_ex (USE_PATH branch).
-    let resolve_fn: unsafe extern "C" fn(*mut mm::zend_string) -> *mut mm::zend_string =
+    let resolve_fn: unsafe fn(*mut mm::zend_string) -> *mut mm::zend_string =
         mm::php_resolve_path_for_zend;
     z::zend_resolve_path = Some(std::mem::transmute(resolve_fn));
     // Round 509: the wiring above reset zend_compile_file /
@@ -7362,7 +7362,7 @@ pub unsafe fn request_startup() {
     TICKS_INIT.call_once(|| {
         mt::php_startup_ticks();
     });
-    let run_ticks_fn: unsafe extern "C" fn(::core::ffi::c_int) = mt::php_run_ticks;
+    let run_ticks_fn: unsafe fn(::core::ffi::c_int) = mt::php_run_ticks;
     z::zend_ticks_function = Some(std::mem::transmute(run_ticks_fn));
     // Round 526: pcntl RINIT (zm_activate_pcntl), per request,
     // right after the ticks wiring: it registers

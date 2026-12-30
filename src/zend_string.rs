@@ -263,7 +263,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-pub extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
+pub fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
     return gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
 }
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -459,20 +459,20 @@ static mut interned_strings_permanent: HashTable = _zend_array {
 };
 static mut interned_string_request_handler: zend_new_interned_string_func_t = {
     Some(
-        php_zend_helpers::transmute_const(zend_new_interned_string_request as *const ())
+        zend_new_interned_string_request
            ,
     )
 };
 static mut interned_string_init_request_handler: zend_string_init_interned_func_t = {
     Some(
-        php_zend_helpers::transmute_const(zend_string_init_interned_request as *const ())
+        zend_string_init_interned_request
            ,
     )
 };
 static mut interned_string_init_existing_request_handler:
     zend_string_init_existing_interned_func_t = {
     Some(
-        php_zend_helpers::transmute_const(zend_string_init_existing_interned_request as *const ())
+        zend_string_init_existing_interned_request
            ,
     )
 };
@@ -617,15 +617,15 @@ pub unsafe fn zend_init_interned_strings_ht(
 pub unsafe fn zend_interned_strings_init() {
     let mut s: [::core::ffi::c_char; 2] = [0; 2];
     interned_string_request_handler = Some(
-        php_zend_helpers::transmute_const(zend_new_interned_string_request as *const ())
+        zend_new_interned_string_request
            ,
     );
     interned_string_init_request_handler = Some(
-        php_zend_helpers::transmute_const(zend_string_init_interned_request as *const ())
+        zend_string_init_interned_request
            ,
     );
     interned_string_init_existing_request_handler = Some(
-        php_zend_helpers::transmute_const(zend_string_init_existing_interned_request as *const ())
+        zend_string_init_existing_interned_request
            ,
     );
     zend_empty_string = ::core::ptr::null_mut::<zend_string>();
@@ -635,15 +635,15 @@ pub unsafe fn zend_interned_strings_init() {
         true,
     );
     zend_new_interned_string = Some(
-        php_zend_helpers::transmute_const(zend_new_interned_string_permanent as *const ())
+        zend_new_interned_string_permanent
            ,
     );
     zend_string_init_interned = Some(
-        php_zend_helpers::transmute_const(zend_string_init_interned_permanent as *const ())
+        zend_string_init_interned_permanent
            ,
     );
     zend_string_init_existing_interned = Some(
-        php_zend_helpers::transmute_const(zend_string_init_existing_interned_permanent as *const ())
+        zend_string_init_existing_interned_permanent
            ,
     );
     zend_empty_string = zend_string_init_interned_permanent(
@@ -1226,22 +1226,22 @@ pub unsafe fn zend_interned_strings_set_request_storage_handlers(
     interned_string_init_existing_request_handler = init_existing_handler;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_interned_strings_switch_storage(mut request: bool) {
+pub unsafe fn zend_interned_strings_switch_storage(mut request: bool) {
     if request {
         zend_new_interned_string = interned_string_request_handler;
         zend_string_init_interned = interned_string_init_request_handler;
         zend_string_init_existing_interned = interned_string_init_existing_request_handler;
     } else {
         zend_new_interned_string = Some(
-            php_zend_helpers::transmute_const(zend_new_interned_string_permanent as *const ())
+            zend_new_interned_string_permanent
                ,
         );
         zend_string_init_interned = Some(
-            php_zend_helpers::transmute_const(zend_string_init_interned_permanent as *const ())
+            zend_string_init_interned_permanent
                ,
         );
         zend_string_init_existing_interned = Some(
-            php_zend_helpers::transmute_const(zend_string_init_existing_interned_permanent as *const ())
+            zend_string_init_existing_interned_permanent
                ,
         );
     };

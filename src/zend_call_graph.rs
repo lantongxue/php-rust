@@ -915,7 +915,7 @@ pub unsafe extern "C" fn zend_build_call_graph(
     zend_foreach_op_array(
         script,
         Some(
-            php_zend_helpers::transmute_const(zend_op_array_calc as *const ())
+            zend_op_array_calc
                ,
         ),
         call_graph as *mut ::core::ffi::c_void,
@@ -934,7 +934,7 @@ pub unsafe extern "C" fn zend_build_call_graph(
     zend_foreach_op_array(
         script,
         Some(
-            php_zend_helpers::transmute_const(zend_op_array_collect as *const ())
+            zend_op_array_collect
                ,
         ),
         call_graph as *mut ::core::ffi::c_void,

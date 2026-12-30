@@ -3592,7 +3592,7 @@ pub unsafe extern "C" fn zend_optimize_script(
                     zend_recalc_live_ranges(
                         op_array,
                         Some(
-                            php_zend_helpers::transmute_const(needs_live_range as *const ())
+                            needs_live_range
                                ,
                         ),
                     );
@@ -3619,7 +3619,7 @@ pub unsafe extern "C" fn zend_optimize_script(
         zend_foreach_op_array(
             script,
             Some(
-                php_zend_helpers::transmute_const(step_optimize_op_array as *const ())
+                step_optimize_op_array
                    ,
             ),
             &raw mut ctx as *mut ::core::ffi::c_void,
@@ -3628,7 +3628,7 @@ pub unsafe extern "C" fn zend_optimize_script(
             zend_foreach_op_array(
                 script,
                 Some(
-                    php_zend_helpers::transmute_const(step_adjust_fcall_stack_size as *const ())
+                    step_adjust_fcall_stack_size
                        ,
                 ),
                 &raw mut ctx as *mut ::core::ffi::c_void,
@@ -3706,7 +3706,7 @@ pub unsafe extern "C" fn zend_optimize_script(
         zend_foreach_op_array(
             script,
             Some(
-                php_zend_helpers::transmute_const(step_dump_after_optimizer as *const ())
+                step_dump_after_optimizer
                    ,
             ),
             NULL_0,

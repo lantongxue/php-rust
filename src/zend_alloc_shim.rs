@@ -1510,7 +1510,7 @@ pub unsafe extern "C" fn sapi_read_post_data() {
 /// Enforces post_max_size (SG(post_max_size), from the post_max_size
 /// ini) with the C warnings.
 #[no_mangle]
-pub unsafe extern "C" fn sapi_read_standard_form_data() {
+pub unsafe fn sapi_read_standard_form_data() {
     let sg = &raw mut crate::zend_alloc_shim_generated::sapi_globals;
     let module = &raw mut crate::zend_alloc_shim_generated::sapi_module;
     // REQUEST_PARSE_BODY_OPTION_GET(post_max_size, SG(post_max_size)):

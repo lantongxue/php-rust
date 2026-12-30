@@ -229,7 +229,7 @@ pub const ZEND_INTERNAL_CLASS: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 use php_zend_helpers::zend_object_is_lazy;
 
 #[inline(always)]
-pub(crate) extern "C" fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
+pub(crate) fn zend_lazy_object_initialized(obj: &zend_object) -> bool {
     return php_zend_type_core::flags_are_clear((*obj).extra_flags, IS_OBJ_LAZY_UNINITIALIZED as uint32_t);
 }
 use php_zend_helpers::zend_string_release;

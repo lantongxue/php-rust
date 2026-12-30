@@ -437,34 +437,34 @@ static mut multibyte_functions: zend_multibyte_functions = {
     _zend_multibyte_functions {
         provider_name: ::core::ptr::null::<::core::ffi::c_char>(),
         encoding_fetcher: Some(
-            php_zend_helpers::transmute_const(dummy_encoding_fetcher as *const ())
+            dummy_encoding_fetcher
                ,
         ),
         encoding_name_getter: Some(
-            php_zend_helpers::transmute_const(dummy_encoding_name_getter as *const ())
+            dummy_encoding_name_getter
                ,
         ),
         lexer_compatibility_checker: Some(
-            php_zend_helpers::transmute_const(dummy_encoding_lexer_compatibility_checker as *const ())
+            dummy_encoding_lexer_compatibility_checker
                ,
         ),
         encoding_detector: Some(
-            php_zend_helpers::transmute_const(dummy_encoding_detector as *const ())
+            dummy_encoding_detector
                ,
         ),
         encoding_converter: Some(
-            php_zend_helpers::transmute_const(dummy_encoding_converter as *const ())
+            dummy_encoding_converter
                ,
         ),
         encoding_list_parser: Some(
-            php_zend_helpers::transmute_const(dummy_encoding_list_parser as *const ())
+            dummy_encoding_list_parser
                ,
         ),
         internal_encoding_getter: Some(
-            php_zend_helpers::transmute_const(dummy_internal_encoding_getter as *const ()),
+            dummy_internal_encoding_getter,
         ),
         internal_encoding_setter: Some(
-            php_zend_helpers::transmute_const(dummy_internal_encoding_setter as *const ())
+            dummy_internal_encoding_setter
                ,
         ),
     }

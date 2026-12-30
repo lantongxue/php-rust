@@ -2532,7 +2532,7 @@ pub unsafe fn zend_register_attribute_ce() {
     zend_ce_attribute = register_class_Attribute();
     attr = zend_mark_internal_attribute(zend_ce_attribute);
     (*attr).validator = Some(
-        php_zend_helpers::transmute_const(validate_attribute as *const ())
+        validate_attribute
            ,
     )
        ;
@@ -2541,7 +2541,7 @@ pub unsafe fn zend_register_attribute_ce() {
     zend_ce_allow_dynamic_properties = register_class_AllowDynamicProperties();
     attr = zend_mark_internal_attribute(zend_ce_allow_dynamic_properties);
     (*attr).validator = Some(
-        php_zend_helpers::transmute_const(validate_allow_dynamic_properties as *const ())
+        validate_allow_dynamic_properties
            ,
     )
        ;
@@ -2564,14 +2564,14 @@ pub unsafe fn zend_register_attribute_ce() {
     zend_ce_deprecated = register_class_Deprecated();
     attr = zend_mark_internal_attribute(zend_ce_deprecated);
     (*attr).validator = Some(
-        php_zend_helpers::transmute_const(validate_deprecated as *const ())
+        validate_deprecated
            ,
     )
        ;
     zend_ce_nodiscard = register_class_NoDiscard();
     attr = zend_mark_internal_attribute(zend_ce_nodiscard);
     (*attr).validator = Some(
-        php_zend_helpers::transmute_const(validate_nodiscard as *const ())
+        validate_nodiscard
            ,
     )
        ;

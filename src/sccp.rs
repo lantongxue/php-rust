@@ -4645,15 +4645,15 @@ pub unsafe fn sccp_optimize_op_array(
     let mut checkpoint: *mut ::core::ffi::c_void = zend_arena_checkpoint(&mut *((*ctx).arena));
     sccp_context_init(ctx, &raw mut sccp, ssa, op_array, call_map);
     sccp.scdf.handlers.visit_instr = Some(
-        php_zend_helpers::transmute_const(sccp_visit_instr as *const ())
+        sccp_visit_instr
            ,
     )
        ;
     sccp.scdf.handlers.visit_phi =
-        Some(php_zend_helpers::transmute_const(sccp_visit_phi as *const ()))
+        Some(sccp_visit_phi)
            ;
     sccp.scdf.handlers.mark_feasible_successors = Some(
-        php_zend_helpers::transmute_const(sccp_mark_feasible_successors as *const ())
+        sccp_mark_feasible_successors
            ,
     )
        ;

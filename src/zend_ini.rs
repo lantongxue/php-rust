@@ -668,7 +668,7 @@ pub unsafe extern "C" fn zend_ini_sort_entries() {
     zend_hash_sort(
         executor_globals.ini_directives,
         Some(
-            php_zend_helpers::transmute_const(ini_key_compare as *const ()),
+            ini_key_compare,
         ),
         false,
     );
@@ -881,7 +881,7 @@ pub unsafe extern "C" fn zend_unregister_ini_entries_ex(
     zend_hash_apply_with_argument(
         ini_directives,
         Some(
-            php_zend_helpers::transmute_const(zend_remove_ini_entries as *const ())
+            zend_remove_ini_entries
                ,
         ),
         &raw mut module_number as *mut ::core::ffi::c_void,
@@ -1419,7 +1419,7 @@ pub unsafe extern "C" fn zend_ini_parse_uquantity_warn(
     return retval;
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ini_boolean_displayer_cb(
+pub unsafe fn zend_ini_boolean_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1454,7 +1454,7 @@ pub unsafe extern "C" fn zend_ini_boolean_displayer_cb(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn zend_ini_color_displayer_cb(
+pub unsafe fn zend_ini_color_displayer_cb(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1489,7 +1489,7 @@ pub unsafe extern "C" fn zend_ini_color_displayer_cb(
     };
 }
 #[no_mangle]
-pub unsafe extern "C" fn display_link_numbers(
+pub unsafe fn display_link_numbers(
     mut ini_entry: *mut zend_ini_entry,
     mut type_0: ::core::ffi::c_int,
 ) {
@@ -1516,7 +1516,7 @@ pub unsafe extern "C" fn display_link_numbers(
     }
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateBool(
+pub unsafe fn OnUpdateBool(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1530,7 +1530,7 @@ pub unsafe extern "C" fn OnUpdateBool(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateLong(
+pub unsafe fn OnUpdateLong(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1544,7 +1544,7 @@ pub unsafe extern "C" fn OnUpdateLong(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateLongGEZero(
+pub unsafe fn OnUpdateLongGEZero(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1562,7 +1562,7 @@ pub unsafe extern "C" fn OnUpdateLongGEZero(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateReal(
+pub unsafe fn OnUpdateReal(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1580,7 +1580,7 @@ pub unsafe extern "C" fn OnUpdateReal(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateString(
+pub unsafe fn OnUpdateString(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1599,7 +1599,7 @@ pub unsafe extern "C" fn OnUpdateString(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateStringUnempty(
+pub unsafe fn OnUpdateStringUnempty(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1625,7 +1625,7 @@ pub unsafe extern "C" fn OnUpdateStringUnempty(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateStr(
+pub unsafe fn OnUpdateStr(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
@@ -1640,7 +1640,7 @@ pub unsafe extern "C" fn OnUpdateStr(
     return SUCCESS as ::core::ffi::c_int;
 }
 #[no_mangle]
-pub unsafe extern "C" fn OnUpdateStrNotEmpty(
+pub unsafe fn OnUpdateStrNotEmpty(
     mut entry: *mut zend_ini_entry,
     mut new_value: *mut zend_string,
     mut mh_arg1: *mut ::core::ffi::c_void,
