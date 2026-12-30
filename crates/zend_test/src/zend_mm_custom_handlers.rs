@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateBool, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex};
 use crate::test::zend_test_globals;
 use php_zend_helpers::sys::{printf};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -13,24 +14,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn zend_mm_startup() -> *mut zend_mm_heap;
     fn zend_mm_shutdown(heap: *mut zend_mm_heap, full_shutdown: bool, silent: bool);
     fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;

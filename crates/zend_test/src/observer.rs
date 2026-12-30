@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, zend_ini_boolean_displayer_cb, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_var::php_var_export_ex;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_error, zend_hash_add_empty_element, zend_hash_clean, zend_hash_destroy, zend_throw_exception, zend_zval_type_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -21,35 +22,6 @@ extern "C" {
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
     fn zend_get_opcode_id(name: *const ::core::ffi::c_char, length: size_t) -> uint8_t;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn zend_set_user_opcode_handler(

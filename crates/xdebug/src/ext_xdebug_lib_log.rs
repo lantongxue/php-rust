@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_stringl, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree};
@@ -31,7 +32,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn zend_vspprintf(

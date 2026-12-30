@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_get_properties_no_lazy_init, zend_unmangle_property_name_ex};
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree_56, _emalloc_56};
@@ -45,13 +46,6 @@ extern "C" {
         member: *mut zend_string,
         silent: ::core::ffi::c_int,
     ) -> *mut _zend_property_info;
-    fn zend_get_properties_no_lazy_init(zobj: *mut zend_object) -> *mut HashTable;
-    fn zend_unmangle_property_name_ex(
-        name: *const zend_string,
-        class_name: *mut *const ::core::ffi::c_char,
-        prop_name: *mut *const ::core::ffi::c_char,
-        prop_len: *mut size_t,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut compiler_globals: _zend_compiler_globals;
     fn zend_fetch_class(

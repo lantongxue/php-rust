@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_objects_not_comparable, zend_register_internal_class_with_flags};
 use php_c2rust_main::main_php_ini::cfg_get_long;
 use php_zend_helpers::core_api::{object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_throw_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{__errno_location, shmat, shmdt, strcpy};
@@ -26,12 +27,6 @@ extern "C" {
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn shmctl(
         __shmid: ::core::ffi::c_int,

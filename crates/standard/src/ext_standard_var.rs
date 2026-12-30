@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateLong, php_output_write, zend_read_property_ex, zend_register_ini_entries_ex, zend_unmangle_property_name_ex};
 use crate::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_array_count, zend_error, zend_hash_add, zend_hash_add_empty_element, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add_new, zend_hash_index_find, zend_hash_str_find, zend_is_true, zend_spprintf, zend_std_get_properties, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
@@ -39,7 +40,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn var_tmp_var(var_hashx: *mut php_unserialize_data_t) -> *mut zval;
     fn php_var_unserialize_init() -> php_unserialize_data_t;
     fn php_var_unserialize_destroy(d: php_unserialize_data_t);
@@ -67,33 +67,7 @@ extern "C" {
         src2_length: size_t,
         internal: bool,
     ) -> *mut zend_string;
-    fn zend_unmangle_property_name_ex(
-        name: *const zend_string,
-        class_name: *mut *const ::core::ffi::c_char,
-        prop_name: *mut *const ::core::ffi::c_char,
-        prop_len: *mut size_t,
-    ) -> zend_result;
     fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_read_property_ex(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *mut zend_string,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     fn zend_memory_reset_peak_usage();

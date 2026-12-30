@@ -9,31 +9,9 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    fn zend_is_callable_ex(
-        callable: *mut zval,
-        object: *mut zend_object,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-        fcc: *mut zend_fcall_info_cache,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> bool;
     fn zend_is_iterable(iterable: *const zval) -> bool;
     fn zend_is_countable(countable: *const zval) -> bool;
-    fn zend_try_assign_typed_ref(
-        ref_0: *mut zend_reference,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_str(
-        ref_0: *mut zend_reference,
-        str: *mut zend_string,
-    ) -> zend_result;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn convert_to_long(op: *mut zval);
-    fn convert_to_double(op: *mut zval);
-    fn convert_to_null(op: *mut zval);
-    fn convert_to_boolean(op: *mut zval);
-    fn convert_to_array(op: *mut zval);
-    fn convert_to_object(op: *mut zval);
     fn zend_rsrc_list_get_rsrc_type(
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;
@@ -347,6 +325,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{convert_to_array, convert_to_boolean, convert_to_double, convert_to_long, convert_to_null, convert_to_object, zend_is_callable_ex, zend_try_assign_typed_ref, zend_try_assign_typed_ref_str};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_convert_to_string, zend_argument_value_error, zend_binary_strcasecmp, zend_is_true, zend_strpprintf, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_get_legacy_type, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::sys::{__ctype_b_loc};

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_string_concat2, zend_string_concat3, zend_string_hash_func};
 use crate::zend_compile::zend_create_member_string;
 use php_zend_helpers::core_api::{zend_hash_add, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find};
 use php_zend_helpers::sys::{memset};
@@ -20,23 +21,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn zend_string_hash_func(str: *mut zend_string) -> zend_ulong;
-    fn zend_string_concat2(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-    ) -> *mut zend_string;
-    fn zend_string_concat3(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-        str3: *const ::core::ffi::c_char,
-        str3_len: size_t,
-    ) -> *mut zend_string;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

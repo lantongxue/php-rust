@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{convert_to_long, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_read_property};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_setup;
 use php_zend_helpers::core_api::{_convert_to_string, zend_array_dup, zend_hash_str_find, zend_strpprintf, zend_throw_exception_ex, zval_ptr_dtor};
 use php_zend_helpers::sys::{free, malloc, memset, realloc, strcmp, strdup, strlen, strncmp, strstr};
@@ -104,23 +105,12 @@ extern "C" {
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
-    fn zend_read_property(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
     fn zend_memory_usage(real_usage: bool) -> size_t;
-    fn convert_to_long(op: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     static zend_pass_function: zend_internal_function;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_get_executed_lineno() -> uint32_t;
     static mut core_globals: _php_core_globals;
     static mut zend_ce_error: *mut zend_class_entry;
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;

@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use crate::ext_standard_url::php_url_free;
 use php_zend_helpers::core_api::{_zend_hash_init, php_error_docref, zend_binary_strcasecmp, zend_hash_add_empty_element, zend_hash_clean, zend_hash_destroy, zend_hash_find, zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree, _estrndup};
@@ -58,15 +59,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;

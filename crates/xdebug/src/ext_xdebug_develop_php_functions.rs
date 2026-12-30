@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, zend_error, zend_parse_parameters, zend_wrong_param_count};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
@@ -24,7 +25,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
     fn xdebug_lib_set_active_data(execute_data: *mut zend_execute_data);
     static mut xdebug_globals: zend_xdebug_globals;

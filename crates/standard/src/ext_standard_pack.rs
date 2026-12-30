@@ -24,12 +24,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    fn zend_string_concat2(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-    ) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
@@ -309,6 +303,7 @@ pub union Copy64_0 {
     pub d: ::core::ffi::c_double,
     pub i: uint64_t,
 }
+use php_zend_helpers::core_api2::{zend_string_concat2};
 use php_zend_helpers::atoi;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_value_error, zend_array_destroy, zend_hash_index_update, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};

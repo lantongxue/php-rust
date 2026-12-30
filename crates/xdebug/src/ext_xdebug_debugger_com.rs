@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_ini_get_value};
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
 use php_zend_helpers::core_api::{_convert_to_string, zend_hash_str_find};
 use php_zend_helpers::sys::{freeaddrinfo, getaddrinfo, poll};
@@ -49,7 +50,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    fn zend_ini_get_value(name: *mut zend_string) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
     fn zend_unset_timeout();

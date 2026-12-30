@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_ini_string};
 use php_c2rust_random::ext_random_random::php_combined_lcg;
 use php_zend_helpers::core_api::{zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree, _estrdup, _estrndup};
@@ -31,11 +32,6 @@ extern "C" {
         __modes: *const ::core::ffi::c_char,
         __stream: *mut FILE,
     ) -> *mut FILE;
-    fn zend_ini_string(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
     fn virtual_file_ex(
         state: *mut cwd_state,

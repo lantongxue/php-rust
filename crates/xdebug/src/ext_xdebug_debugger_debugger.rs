@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_get_executed_filename_ex, zend_get_executed_lineno, zend_read_property_ex};
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_header, php_info_print_table_row, zend_hash_find, zend_parse_parameters, zend_strpprintf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
@@ -51,13 +52,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn zend_read_property_ex(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *mut zend_string,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
@@ -66,8 +60,6 @@ extern "C" {
         retval_ptr: *mut zval,
         string_name: *const ::core::ffi::c_char,
     ) -> zend_result;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_get_executed_lineno() -> uint32_t;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

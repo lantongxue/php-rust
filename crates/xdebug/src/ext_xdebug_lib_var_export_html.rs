@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use crate::ext_xdebug_lib_compat::xdebug_zend_hash_is_recursive;
 use php_zend_helpers::alloc::{_efree};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
@@ -26,9 +27,6 @@ extern "C" {
     fn xdebug_str_new() -> *mut xdebug_str;
     fn xdebug_str_add_fmt(xs: *mut xdebug_str, fmt: *const ::core::ffi::c_char, ...);
     static mut xdebug_globals: zend_xdebug_globals;
-    fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_get_executed_lineno() -> uint32_t;
     fn zend_rsrc_list_get_rsrc_type(
         res: *mut zend_resource,
     ) -> *const ::core::ffi::c_char;

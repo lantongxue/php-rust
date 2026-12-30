@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{php_output_write, zend_ini_sort_entries, zend_str_tolower};
 use crate::ext_standard_html::php_escape_html_entities;
 use php_zend_helpers::core_api::{_zend_hash_init, ap_php_snprintf, zend_argument_value_error, zend_hash_copy, zend_hash_destroy, zend_hash_str_find, zend_spprintf, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree, _estrdup};
@@ -52,7 +53,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
         max_len: size_t,
@@ -64,13 +64,11 @@ extern "C" {
     fn zend_print_zval_r_to_str(expr: *mut zval, indent: ::core::ffi::c_int) -> *mut zend_string;
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
     static mut module_registry: HashTable;
-    fn zend_ini_sort_entries();
     fn zend_get_module_version(
         module_name: *const ::core::ffi::c_char,
     ) -> *const ::core::ffi::c_char;
     fn is_zend_mm() -> bool;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
     fn php_stream_xport_get_hash() -> *mut HashTable;

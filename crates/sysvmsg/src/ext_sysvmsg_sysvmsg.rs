@@ -25,29 +25,6 @@ extern "C" {
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_try_assign_typed_ref(
-        ref_0: *mut zend_reference,
-        zv: *mut zval,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_bool(
-        ref_0: *mut zend_reference,
-        val: bool,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_long(
-        ref_0: *mut zend_reference,
-        lval: zend_long,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_stringl(
-        ref_0: *mut zend_reference,
-        string: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
     fn msgctl(
@@ -321,6 +298,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_zend_helpers::core_api2::{zend_objects_not_comparable, zend_register_internal_class_with_flags, zend_try_assign_typed_ref, zend_try_assign_typed_ref_bool, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_stringl};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_type_error, zend_argument_value_error, zend_hash_str_find, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_spprintf, zend_throw_error, zend_zval_value_name, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};

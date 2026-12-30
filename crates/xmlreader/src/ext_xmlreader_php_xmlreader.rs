@@ -1,6 +1,7 @@
 // Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
+use php_zend_helpers::core_api2::{_php_stream_read, expand_filepath, php_file_le_pstream, php_file_le_stream, tsrm_realpath, zend_fetch_resource2, zend_register_internal_class_with_flags, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_unset_property, zend_std_write_property};
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{_zend_hash_init, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_dup, zend_hash_destroy, zend_hash_update, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -30,53 +31,13 @@ pub struct _xmlRelaxNGParserCtxt {
     _private: [u8; 0],
 }
 extern "C" {
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_property_ptr_ptr(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
-    fn zend_std_read_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn zend_std_write_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        value: *mut zval,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
-    fn zend_std_has_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        has_set_exists: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_std_unset_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    );
     fn zend_std_get_method(
         obj_ptr: *mut *mut zend_object,
         method_name: *mut zend_string,
         key: *const zval,
     ) -> *mut zend_function;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -109,20 +70,6 @@ extern "C" {
         prop_name: *const ::core::ffi::c_char,
     );
     fn zend_list_delete(res: *mut zend_resource) -> zend_result;
-    fn zend_fetch_resource2(
-        res: *mut zend_resource,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn expand_filepath(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn xmlParserInputBufferCreateMem(
         mem: *const ::core::ffi::c_char,
@@ -139,8 +86,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
     ) -> xmlCharEncodingHandlerPtr;
     fn xmlCharEncCloseFunc(handler: *mut xmlCharEncodingHandler) -> ::core::ffi::c_int;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
     fn xmlNewTextReader(
         input: xmlParserInputBufferPtr,
         URI: *const ::core::ffi::c_char,

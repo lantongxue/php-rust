@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_compare, zend_is_identical};
 use crate::zend_dump::zend_dump_ht;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_array_destroy, zend_array_dup, zend_hash_add_new, zend_hash_compare, zend_hash_del, zend_hash_find, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
@@ -77,10 +78,8 @@ extern "C" {
     static mut stderr: *mut FILE;
     static mut zend_flf_functions: *mut *mut zend_function;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_is_identical(op1: *const zval, op2: *const zval) -> bool;
     fn increment_function(op1: *mut zval) -> zend_result;
     fn decrement_function(op2: *mut zval) -> zend_result;
-    fn zend_compare(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_clear_exception();

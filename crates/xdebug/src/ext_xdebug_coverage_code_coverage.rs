@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{add_index_long};
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_zval_ex, add_next_index_long, zend_error, zend_parse_parameters, zend_register_long_constant, zend_strpprintf};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -83,7 +84,6 @@ extern "C" {
         branch_info: *mut xdebug_branch_info,
     );
     fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
-    fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_resource_handle(

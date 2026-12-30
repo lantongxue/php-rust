@@ -14,34 +14,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
-    fn add_index_double(arg: *mut zval, index: zend_ulong, d: ::core::ffi::c_double);
-    fn add_index_string(arg: *mut zval, index: zend_ulong, str: *const ::core::ffi::c_char);
-    fn add_index_stringl(
-        arg: *mut zval,
-        index: zend_ulong,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
-    fn zend_try_assign_typed_ref_long(ref_0: *mut zend_reference, lval: zend_long) -> zend_result;
-    fn zend_try_assign_typed_ref_double(
-        ref_0: *mut zend_reference,
-        dval: ::core::ffi::c_double,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_string(
-        ref_0: *mut zend_reference,
-        string: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn zend_try_assign_typed_ref_stringl(
-        ref_0: *mut zend_reference,
-        string: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> zend_result;
-    fn zend_strtod(
-        s00: *const ::core::ffi::c_char,
-        se: *mut *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_double;
-    fn convert_to_null(op: *mut zval);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -235,6 +207,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{add_index_double, add_index_long, add_index_string, add_index_stringl, convert_to_null, zend_strtod, zend_try_assign_typed_ref_double, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string, zend_try_assign_typed_ref_stringl};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, ap_php_snprintf, zend_value_error, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};

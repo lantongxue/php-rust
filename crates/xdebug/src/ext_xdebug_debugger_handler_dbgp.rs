@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex, tsrm_realpath, zend_get_executed_filename_ex, zend_get_executed_lineno};
 use php_c2rust_main::main_network::php_socket_strerror;
 use php_zend_helpers::core_api::{_zend_bailout, zend_binary_strcasecmp, zend_hash_apply_with_arguments, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -73,20 +74,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn xdebug_xml_node_init_ex(
         tag: *const ::core::ffi::c_char,
         free_tag: ::core::ffi::c_int,
@@ -142,8 +129,6 @@ extern "C" {
     fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
     fn zend_class_init_statics(ce: *mut zend_class_entry);
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_get_executed_lineno() -> uint32_t;
     fn zend_fetch_class(
         class_name: *mut zend_string,
         fetch_type: uint32_t,
@@ -152,14 +137,6 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         name_len: size_t,
     ) -> *mut zval;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type __uint8_t = u8;
