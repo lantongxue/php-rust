@@ -156,8 +156,7 @@ unsafe fn zend_signal_handler_defer(
     }
     *__errno_location() = errno_save;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_signal_handler_unblock() {
+pub unsafe fn zend_signal_handler_unblock() {
     let mut queue: *mut zend_signal_queue_t = ::core::ptr::null_mut::<zend_signal_queue_t>();
     let mut zend_signal_0: zend_signal_t = _zend_signal_t {
         signo: 0,
@@ -261,8 +260,7 @@ unsafe extern "C" fn zend_signal_handler(
     }
     *__errno_location() = errno_save;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_sigaction(
+pub unsafe fn zend_sigaction(
     mut signo: ::core::ffi::c_int,
     mut act: *const sigaction,
     mut oldact: *mut sigaction,
@@ -417,8 +415,7 @@ unsafe fn zend_signal_register(
     }
     return FAILURE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_signal_activate() {
+pub unsafe fn zend_signal_activate() {
     let mut x: size_t = 0;
     memcpy(
         &raw mut zend_signal_globals.handlers as *mut ::core::ffi::c_void,
@@ -444,8 +441,7 @@ pub unsafe extern "C" fn zend_signal_activate() {
     zend_signal_globals.active = 1 as ::core::ffi::c_int;
     zend_signal_globals.depth = 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_signal_deactivate() {
+pub unsafe fn zend_signal_deactivate() {
     if zend_signal_globals.check {
         let mut x: size_t = 0;
         let mut sa: sigaction = sigaction {
@@ -539,8 +535,7 @@ unsafe fn zend_signal_globals_ctor(
         x = x.wrapping_add(1);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_signal_init() {
+pub unsafe fn zend_signal_init() {
     let mut signo: ::core::ffi::c_int = 0;
     let mut sa: sigaction = sigaction {
         __sigaction_handler: C2RustUnnamed_9 { sa_handler: None },
@@ -575,8 +570,7 @@ pub unsafe extern "C" fn zend_signal_init() {
         signo += 1;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_signal_startup() {
+pub unsafe fn zend_signal_startup() {
     zend_signal_globals_ctor(&raw mut zend_signal_globals);
     sigfillset(&raw mut global_sigmask);
     sigdelset(&raw mut global_sigmask, SIGILL);

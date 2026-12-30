@@ -2008,8 +2008,7 @@ pub unsafe extern "C" fn zend_dump_op(
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_dump_op_line(
+pub unsafe fn zend_dump_op_line(
     mut op_array: *const zend_op_array,
     mut b: *const zend_basic_block,
     mut opline: *const zend_op,

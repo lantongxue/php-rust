@@ -628,8 +628,7 @@ static mut zend_generator_handlers: zend_object_handlers = _zend_object_handlers
     compare: None,
     get_properties_for: None,
 };
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_restore_call_stack(mut generator: *mut zend_generator) {
+pub unsafe fn zend_generator_restore_call_stack(mut generator: *mut zend_generator) {
     let mut call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut new_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
     let mut prev_call: *mut zend_execute_data = ::core::ptr::null_mut::<zend_execute_data>();
@@ -660,8 +659,7 @@ pub unsafe extern "C" fn zend_generator_restore_call_stack(mut generator: *mut z
     _efree((*generator).frozen_call_stack as *mut ::core::ffi::c_void);
     (*generator).frozen_call_stack = ::core::ptr::null_mut::<zend_execute_data>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_freeze_call_stack(
+pub unsafe fn zend_generator_freeze_call_stack(
     mut execute_data: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
     let mut used_stack: size_t = 0;
@@ -846,8 +844,7 @@ unsafe fn zend_generator_cleanup_unfinished_execution(
         zend_cleanup_unfinished_execution(execute_data, op_num, catch_op_num);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_close(
+pub unsafe fn zend_generator_close(
     mut generator: *mut zend_generator,
     mut finished_execution: bool,
 ) {
@@ -1139,8 +1136,7 @@ unsafe fn zend_generator_free_storage(mut object: *mut zend_object) {
     }
     zend_object_std_dtor(&raw mut (*generator).std);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_frame_gc(
+pub unsafe fn zend_generator_frame_gc(
     mut gc_buffer: *mut zend_get_gc_buffer,
     mut generator: *mut zend_generator,
 ) -> *mut HashTable {
@@ -1299,8 +1295,7 @@ unsafe fn zend_generator_get_constructor(
     );
     return ::core::ptr::null_mut::<zend_function>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_check_placeholder_frame(
+pub unsafe fn zend_generator_check_placeholder_frame(
     mut ptr: *mut zend_execute_data,
 ) -> *mut zend_execute_data {
     if crate::zend_type_core::ptr_is_absent((*ptr).func.is_null())
@@ -1446,8 +1441,7 @@ unsafe fn zend_generator_add_child(
     }
     (*node).children = (*node).children.wrapping_add(1);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_yield_from(
+pub unsafe fn zend_generator_yield_from(
     mut generator: *mut zend_generator,
     mut from: *mut zend_generator,
 ) {
@@ -1461,8 +1455,7 @@ pub unsafe extern "C" fn zend_generator_yield_from(
     (*generator).flags = ((*generator).flags as ::core::ffi::c_int
         | ZEND_GENERATOR_DO_INIT as ::core::ffi::c_int) as uint8_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_update_root(
+pub unsafe fn zend_generator_update_root(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
     let mut root: *mut zend_generator = (*generator).node.parent;
@@ -1489,8 +1482,7 @@ unsafe fn get_new_root(
     }
     return generator;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_generator_update_current(
+pub unsafe fn zend_generator_update_current(
     mut generator: *mut zend_generator,
 ) -> *mut zend_generator {
     let mut old_root: *mut zend_generator = (*generator).node.ptr.root;

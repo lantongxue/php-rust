@@ -1394,8 +1394,7 @@ unsafe fn bigcomp(
         }
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_strtod(
+pub unsafe fn zend_strtod(
     mut s00: *const ::core::ffi::c_char,
     mut se: *mut *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_double {
@@ -2526,8 +2525,7 @@ unsafe fn nrv_alloc(
     }
     return rv;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
+pub unsafe fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
     let mut b: *mut _zend_strtod_bigint = (s as *mut ::core::ffi::c_int)
         .offset(-(1 as ::core::ffi::c_int as isize)) as *mut _zend_strtod_bigint;
     (*b).k = *(b as *mut ::core::ffi::c_int);
@@ -2539,8 +2537,7 @@ pub unsafe extern "C" fn zend_freedtoa(mut s: *mut ::core::ffi::c_char) {
         >();
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_dtoa(
+pub unsafe fn zend_dtoa(
     mut dd: ::core::ffi::c_double,
     mut mode: ::core::ffi::c_int,
     mut ndigits: ::core::ffi::c_int,
@@ -3489,8 +3486,7 @@ pub unsafe fn zend_bin_strtod(
     }
     return value;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_gcvt(
+pub unsafe fn zend_gcvt(
     mut value: ::core::ffi::c_double,
     mut ndigit: ::core::ffi::c_int,
     mut dec_point: ::core::ffi::c_char,

@@ -344,8 +344,7 @@ pub unsafe fn virtual_cwd_shutdown() {
     cwd_globals_dtor(&raw mut cwd_globals);
     free(main_cwd_state.cwd as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn virtual_cwd_activate() {
+pub unsafe fn virtual_cwd_activate() {
     if crate::zend_type_core::ptr_is_absent(cwd_globals.cwd.cwd.is_null()) {
         cwd_globals.cwd.cwd_length = main_cwd_state.cwd_length;
         cwd_globals.cwd.cwd = (if false {
@@ -425,16 +424,14 @@ pub unsafe extern "C" fn virtual_cwd_activate() {
         );
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn virtual_cwd_deactivate() {
+pub unsafe fn virtual_cwd_deactivate() {
     if crate::zend_type_core::ptr_is_present(cwd_globals.cwd.cwd.is_null()) {
         _efree(cwd_globals.cwd.cwd as *mut ::core::ffi::c_void);
         cwd_globals.cwd.cwd_length = 0 as size_t;
         cwd_globals.cwd.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_char {
+pub unsafe fn virtual_getcwd_ex(mut length: *mut size_t) -> *mut ::core::ffi::c_char {
     let mut state: *mut cwd_state = ::core::ptr::null_mut::<cwd_state>();
     state = &raw mut cwd_globals.cwd;
     if crate::zend_type_core::value_is_zero((*state).cwd_length) {
@@ -3691,8 +3688,7 @@ pub unsafe fn virtual_popen(
     _efree(command_line as *mut ::core::ffi::c_void);
     return retval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn tsrm_realpath(
+pub unsafe fn tsrm_realpath(
     mut path: *const ::core::ffi::c_char,
     mut real_path: *mut ::core::ffi::c_char,
 ) -> *mut ::core::ffi::c_char {
