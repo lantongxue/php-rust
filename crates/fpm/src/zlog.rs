@@ -895,8 +895,7 @@ pub unsafe fn zlog_stream_init(
 ) {
     zlog_stream_init_internal(stream, flags, 1024 as size_t, 0 as ::core::ffi::c_int);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zlog_stream_init_ex(
+pub unsafe fn zlog_stream_init_ex(
     mut stream: *mut zlog_stream,
     mut flags: ::core::ffi::c_int,
     mut fd: ::core::ffi::c_int,

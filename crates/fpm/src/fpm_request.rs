@@ -160,7 +160,6 @@ pub unsafe extern "C" fn fpm_request_get_stage_name(
 ) -> *const ::core::ffi::c_char {
     return requests_stages[stage as usize];
 }
-#[no_mangle]
 pub unsafe fn fpm_request_accepting() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
@@ -199,7 +198,6 @@ pub unsafe fn fpm_request_accepting() {
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
     );
 }
-#[no_mangle]
 pub unsafe fn fpm_request_reading_headers() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
@@ -262,8 +260,7 @@ pub unsafe fn fpm_request_reading_headers() {
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn fpm_request_info() {
+pub unsafe fn fpm_request_info() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -330,8 +327,7 @@ pub unsafe extern "C" fn fpm_request_info() {
     }
     fpm_scoreboard_proc_release(proc_0);
 }
-#[no_mangle]
-pub unsafe extern "C" fn fpm_request_executing() {
+pub unsafe fn fpm_request_executing() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -356,8 +352,7 @@ pub unsafe extern "C" fn fpm_request_executing() {
     (*proc_0).tv = now;
     fpm_scoreboard_proc_release(proc_0);
 }
-#[no_mangle]
-pub unsafe extern "C" fn fpm_request_end() {
+pub unsafe fn fpm_request_end() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,
     >();
@@ -423,7 +418,6 @@ pub unsafe extern "C" fn fpm_request_end() {
         ::core::ptr::null_mut::<fpm_scoreboard_s>(),
     );
 }
-#[no_mangle]
 pub unsafe fn fpm_request_finished() {
     let mut proc_0: *mut fpm_scoreboard_proc_s = ::core::ptr::null_mut::<
         fpm_scoreboard_proc_s,

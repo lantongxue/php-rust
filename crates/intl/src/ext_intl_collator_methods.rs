@@ -1187,7 +1187,6 @@ pub unsafe fn zif_collator_sort(
 ) {
     collator_sort_internal(true, execute_data, return_value);
 }
-#[no_mangle]
 pub unsafe fn zif_collator_asort(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

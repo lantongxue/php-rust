@@ -1284,14 +1284,12 @@ unsafe fn xsl_ext_function_php(
         );
     };
 }
-#[no_mangle]
 pub unsafe fn xsl_ext_function_string_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,
 ) {
     xsl_ext_function_php(ctxt, nargs, PHP_DOM_XPATH_EVALUATE_NODESET_TO_STRING);
 }
-#[no_mangle]
 pub unsafe fn xsl_ext_function_object_php(
     mut ctxt: xmlXPathParserContextPtr,
     mut nargs: ::core::ffi::c_int,

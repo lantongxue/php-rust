@@ -1846,7 +1846,6 @@ pub unsafe fn dba_open_db4(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe fn dba_close_db4(mut info: *mut dba_info) {
     let mut dba: *mut dba_db4_data = (*info).dbf as *mut dba_db4_data;
     if php_zend_type_core::ptr_is_present((*dba).cursor.is_null()) {

@@ -457,7 +457,6 @@ pub unsafe fn dba_open_gdbm(
     *error = gdbm_strerror(*gdbm_errno_location()) as *mut ::core::ffi::c_char;
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe fn dba_close_gdbm(mut info: *mut dba_info) {
     let mut dba: *mut dba_gdbm_data = (*info).dbf as *mut dba_gdbm_data;
     if php_zend_type_core::ptr_is_present((*dba).nextkey.dptr.is_null()) {

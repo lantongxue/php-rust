@@ -7482,7 +7482,6 @@ pub unsafe fn redis_read_acl_log_reply(
     }
     return SUCCESS as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn redis_read_acl_getuser_reply(
     mut redis_sock: *mut RedisSock,
     mut zret: *mut zval,

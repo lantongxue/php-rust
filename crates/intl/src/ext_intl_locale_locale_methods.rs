@@ -256,7 +256,6 @@ unsafe fn get_singleton_pos(str_: *const ::core::ffi::c_char) -> i64 {
 }
 
 /// PHP_FUNCTION(locale_get_default)
-#[no_mangle]
 pub unsafe fn zif_locale_get_default(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -274,7 +273,6 @@ pub unsafe fn zif_locale_get_default(
 }
 
 /// PHP_FUNCTION(locale_set_default)
-#[no_mangle]
 pub unsafe fn zif_locale_set_default(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -468,7 +466,6 @@ unsafe fn get_icu_value_src_php(
 }
 
 /// PHP_FUNCTION(locale_get_script)
-#[no_mangle]
 pub unsafe fn zif_locale_get_script(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -476,7 +473,6 @@ pub unsafe fn zif_locale_get_script(
     get_icu_value_src_php(LOC_SCRIPT_TAG, execute_data, return_value);
 }
 /// PHP_FUNCTION(locale_get_region)
-#[no_mangle]
 pub unsafe fn zif_locale_get_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -484,7 +480,6 @@ pub unsafe fn zif_locale_get_region(
     get_icu_value_src_php(LOC_REGION_TAG, execute_data, return_value);
 }
 /// PHP_FUNCTION(locale_get_primary_language)
-#[no_mangle]
 pub unsafe fn zif_locale_get_primary_language(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -492,7 +487,6 @@ pub unsafe fn zif_locale_get_primary_language(
     get_icu_value_src_php(LOC_LANG_TAG, execute_data, return_value);
 }
 /// PHP_FUNCTION(locale_canonicalize)
-#[no_mangle]
 pub unsafe fn zif_locale_canonicalize(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -631,7 +625,6 @@ unsafe fn get_icu_disp_value_src_php(
 }
 
 /// PHP_FUNCTION(locale_get_display_name)
-#[no_mangle]
 pub unsafe fn zif_locale_get_display_name(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -639,7 +632,6 @@ pub unsafe fn zif_locale_get_display_name(
     get_icu_disp_value_src_php(DISP_NAME, execute_data, return_value);
 }
 /// PHP_FUNCTION(locale_get_display_language)
-#[no_mangle]
 pub unsafe fn zif_locale_get_display_language(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -647,7 +639,6 @@ pub unsafe fn zif_locale_get_display_language(
     get_icu_disp_value_src_php(LOC_LANG_TAG, execute_data, return_value);
 }
 /// PHP_FUNCTION(locale_get_display_script)
-#[no_mangle]
 pub unsafe fn zif_locale_get_display_script(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -655,7 +646,6 @@ pub unsafe fn zif_locale_get_display_script(
     get_icu_disp_value_src_php(LOC_SCRIPT_TAG, execute_data, return_value);
 }
 /// PHP_FUNCTION(locale_get_display_region)
-#[no_mangle]
 pub unsafe fn zif_locale_get_display_region(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -663,7 +653,6 @@ pub unsafe fn zif_locale_get_display_region(
     get_icu_disp_value_src_php(LOC_REGION_TAG, execute_data, return_value);
 }
 /// PHP_FUNCTION(locale_get_display_variant)
-#[no_mangle]
 pub unsafe fn zif_locale_get_display_variant(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -672,7 +661,6 @@ pub unsafe fn zif_locale_get_display_variant(
 }
 
 /// PHP_FUNCTION(locale_get_keywords)
-#[no_mangle]
 pub unsafe fn zif_locale_get_keywords(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -890,7 +878,6 @@ unsafe fn handle_append_result(result: i32) -> bool {
 }
 
 /// PHP_FUNCTION(locale_compose)
-#[no_mangle]
 pub unsafe fn zif_locale_compose(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1076,7 +1063,6 @@ unsafe fn add_array_entry(
 }
 
 /// PHP_FUNCTION(locale_parse)
-#[no_mangle]
 pub unsafe fn zif_locale_parse(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1113,7 +1099,6 @@ pub unsafe fn zif_locale_parse(
 }
 
 /// PHP_FUNCTION(locale_get_all_variants)
-#[no_mangle]
 pub unsafe fn zif_locale_get_all_variants(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1179,7 +1164,6 @@ unsafe fn str_to_match(str_: *const ::core::ffi::c_char, retstr: *mut ::core::ff
 }
 
 /// PHP_FUNCTION(locale_filter_matches)
-#[no_mangle]
 pub unsafe fn zif_locale_filter_matches(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1479,7 +1463,6 @@ unsafe fn lookup_loc_range(
 }
 
 /// PHP_FUNCTION(locale_lookup)
-#[no_mangle]
 pub unsafe fn zif_locale_lookup(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1548,7 +1531,6 @@ pub unsafe fn zif_locale_lookup(
 }
 
 /// PHP_FUNCTION(locale_accept_from_http)
-#[no_mangle]
 pub unsafe fn zif_locale_accept_from_http(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1640,7 +1622,6 @@ pub unsafe fn zif_locale_accept_from_http(
 }
 
 /// PHP_FUNCTION(locale_is_right_to_left)
-#[no_mangle]
 pub unsafe fn zif_locale_is_right_to_left(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1664,7 +1645,6 @@ pub unsafe fn zif_locale_is_right_to_left(
 }
 
 /// PHP_FUNCTION(locale_add_likely_subtags)
-#[no_mangle]
 pub unsafe fn zif_locale_add_likely_subtags(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1712,7 +1692,6 @@ pub unsafe fn zif_locale_add_likely_subtags(
 }
 
 /// PHP_FUNCTION(locale_minimize_subtags)
-#[no_mangle]
 pub unsafe fn zif_locale_minimize_subtags(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

@@ -974,8 +974,7 @@ pub unsafe fn mbfl_convert_filter_get_vtbl(
         return ::core::ptr::null::<mbfl_convert_vtbl>();
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn mbfl_filt_conv_common_ctor(mut filter: *mut mbfl_convert_filter) {
+pub unsafe fn mbfl_filt_conv_common_ctor(mut filter: *mut mbfl_convert_filter) {
     (*filter).cache = 0 as ::core::ffi::c_int;
     (*filter).status = (*filter).cache;
 }

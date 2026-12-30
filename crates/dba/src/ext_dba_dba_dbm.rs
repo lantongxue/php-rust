@@ -493,7 +493,6 @@ pub unsafe fn dba_open_dbm(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dba_close_dbm(mut info: *mut dba_info) {
     if (*info).flags & 0x20 as ::core::ffi::c_int != 0 {
         free((*info).dbf);

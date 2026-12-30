@@ -104,8 +104,7 @@ pub unsafe extern "C" fn lexbor_array_obj_init(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn lexbor_array_obj_clean(mut array: *mut lexbor_array_obj_t) {
+pub unsafe fn lexbor_array_obj_clean(mut array: *mut lexbor_array_obj_t) {
     if php_zend_type_core::ptr_is_present(array.is_null()) {
         (*array).length = 0 as size_t;
     }

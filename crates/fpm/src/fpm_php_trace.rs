@@ -666,7 +666,6 @@ unsafe fn fpm_php_trace_dump(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
 pub unsafe fn fpm_php_trace(mut child: *mut fpm_child_s) {
     fpm_scoreboard_update(
         0 as ::core::ffi::c_int,

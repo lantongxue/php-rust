@@ -504,7 +504,6 @@ pub unsafe fn dba_open_cdb(
     (*pinfo).dbf = cdb as *mut ::core::ffi::c_void;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dba_close_cdb(mut info: *mut dba_info) {
     let mut cdb: *mut dba_cdb = (*info).dbf as *mut dba_cdb;
     if php_zend_type_core::value_is_nonzero((*cdb).make) {

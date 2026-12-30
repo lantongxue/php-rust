@@ -587,7 +587,6 @@ pub unsafe fn dba_open_lmdb(
     mdb_txn_abort((*((*info).dbf as *mut php_lmdb_info)).txn);
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dba_close_lmdb(mut info: *mut dba_info) {
     mdb_dbi_close(
         (*((*info).dbf as *mut php_lmdb_info)).env,

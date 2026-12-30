@@ -582,7 +582,6 @@ static mut false_const: *mut zend_constant =
     ::core::ptr::null::<zend_constant>() as *mut zend_constant;
 static mut true_const: *mut zend_constant =
     ::core::ptr::null::<zend_constant>() as *mut zend_constant;
-#[no_mangle]
 pub unsafe fn free_zend_constant(mut zv: *mut zval) {
     let mut c: *mut zend_constant = (*zv).value.ptr as *mut zend_constant;
     if !crate::zend_type_core::const_is_persistent((*c).value.u2.constant_flags) {

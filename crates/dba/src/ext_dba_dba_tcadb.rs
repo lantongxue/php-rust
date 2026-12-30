@@ -773,7 +773,6 @@ pub unsafe fn dba_open_tcadb(
     }
     return FAILURE;
 }
-#[no_mangle]
 pub unsafe fn dba_close_tcadb(mut info: *mut dba_info) {
     let mut dba: *mut dba_tcadb_data = (*info).dbf as *mut dba_tcadb_data;
     tcadbclose((*dba).tcadb);

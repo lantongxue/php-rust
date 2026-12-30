@@ -441,7 +441,6 @@ pub unsafe fn dba_open_db1(
     (*info).dbf = dba as *mut ::core::ffi::c_void;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dba_close_db1(mut info: *mut dba_info) {
     let mut dba: *mut dba_db1_data = (*info).dbf as *mut dba_db1_data;
     (*(*dba).dbp).close.expect("non-null function pointer")((*dba).dbp as *mut __db);

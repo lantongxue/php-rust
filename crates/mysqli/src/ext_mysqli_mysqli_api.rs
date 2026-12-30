@@ -1875,7 +1875,6 @@ pub unsafe extern "C" fn php_mysqli_close(
     (*mysql).mysql = ::core::ptr::null_mut::<MYSQLND>();
     php_clear_mysql(mysql);
 }
-#[no_mangle]
 pub unsafe fn zif_mysqli_close(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

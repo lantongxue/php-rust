@@ -1334,7 +1334,6 @@ pub unsafe fn dom_modern_node_child_nodes_read(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dom_node_first_child_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

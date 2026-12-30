@@ -2146,46 +2146,38 @@ pub unsafe extern "C" fn zend_jit_status(ret: *mut crate::zend_API::zval) {
 // JIT_G(on)-guarded), and with the JIT off dasm_ptr is NULL so the C
 // body (zend_jit.c:4130) does nothing.
 // ---------------------------------------------------------------------------
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_init() {
+pub unsafe fn zend_jit_init() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_init()
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_activate() {
+pub unsafe fn zend_jit_activate() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_activate()
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_deactivate() {
+pub unsafe fn zend_jit_deactivate() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_deactivate()
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_restart() {
+pub unsafe fn zend_jit_restart() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_restart()
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_shutdown() {
+pub unsafe fn zend_jit_shutdown() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_shutdown()
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_protect() {
+pub unsafe fn zend_jit_protect() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_protect()
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_unprotect() {
+pub unsafe fn zend_jit_unprotect() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_unprotect()
 }
 
 // zend_jit_trace_execute real body: round 601
 // vm_helpers module (abort stub deleted).
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_jit_save_restart_point() {
+pub unsafe fn zend_jit_save_restart_point() {
     crate::ext_opcache_jit_zend_jit_ir::zend_jit_save_restart_point()
 }
 

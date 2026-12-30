@@ -6137,8 +6137,7 @@ pub unsafe extern "C" fn zend_ssa_unlink_use_chain(
     }
     unreachable!();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ssa_replace_use_chain(
+pub unsafe fn zend_ssa_replace_use_chain(
     mut ssa: *mut zend_ssa,
     mut op: ::core::ffi::c_int,
     mut new_op: ::core::ffi::c_int,

@@ -339,7 +339,6 @@ pub unsafe fn dba_open_inifile(
         FAILURE as ::core::ffi::c_int
     }) as zend_result;
 }
-#[no_mangle]
 pub unsafe fn dba_close_inifile(mut info: *mut dba_info) {
     let mut dba: *mut inifile = (*info).dbf as *mut inifile;
     inifile_free(dba, (*info).flags & DBA_PERSISTENT);

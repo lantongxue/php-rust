@@ -2664,7 +2664,6 @@ unsafe fn _php_mb_regex_ereg_search_exec(
         (*mbstring_globals.mb_regex_globals).search_regs = NULL_0 as *mut OnigRegion;
     }
 }
-#[no_mangle]
 pub unsafe fn zif_mb_ereg_search(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2765,7 +2764,6 @@ pub unsafe fn zif_mb_ereg_search_init(
         (*mbstring_globals.mb_regex_globals).search_regs = ::core::ptr::null_mut::<OnigRegion>();
     }
 }
-#[no_mangle]
 pub unsafe fn zif_mb_ereg_search_getregs(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2872,7 +2870,6 @@ pub unsafe fn zif_mb_ereg_search_getpos(
     (*__z).value.lval = (*mbstring_globals.mb_regex_globals).search_pos as zend_long;
     (*__z).u1.type_info = IS_LONG as uint32_t;
 }
-#[no_mangle]
 pub unsafe fn zif_mb_ereg_search_setpos(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -2933,7 +2930,6 @@ unsafe fn _php_mb_regex_set_options(
     (*mbstring_globals.mb_regex_globals).regex_default_options = options;
     (*mbstring_globals.mb_regex_globals).regex_default_syntax = syntax;
 }
-#[no_mangle]
 pub unsafe fn zif_mb_regex_set_options(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

@@ -811,8 +811,7 @@ pub unsafe fn apc_sma_check_avail_contiguous(
     apc_mutex_unlock(&raw mut (*((*sma).shmaddr as *mut sma_header_t)).sma_lock);
     return false;
 }
-#[no_mangle]
-pub unsafe extern "C" fn apc_sma_defrag(
+pub unsafe fn apc_sma_defrag(
     mut sma: *mut apc_sma_t,
     mut data: *mut ::core::ffi::c_void,
     mut move_0: apc_sma_move_f,

@@ -600,42 +600,36 @@ pub unsafe fn zif_intlcal_get(
 ) {
     field_limit_method(execute_data, return_value, -1);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_actual_maximum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     field_limit_method(execute_data, return_value, 5); // UCAL_ACTUAL_MAXIMUM
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_actual_minimum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     field_limit_method(execute_data, return_value, 4); // UCAL_ACTUAL_MINIMUM
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_greatest_minimum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     field_limit_method(execute_data, return_value, 2);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_least_maximum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     field_limit_method(execute_data, return_value, 3);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_maximum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
 ) {
     field_limit_method(execute_data, return_value, 1);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_minimum(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -886,7 +880,6 @@ pub unsafe fn zif_intlcal_after(
 ) {
     before_after(execute_data, return_value, true);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_before(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1694,7 +1687,6 @@ pub unsafe fn zif_intlcal_get_repeated_wall_time_option(
     }
     retval_long(&mut *(return_value), ucal_getAttribute(cal_handle(co), 3) as i64);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_skipped_wall_time_option(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1705,7 +1697,6 @@ pub unsafe fn zif_intlcal_get_skipped_wall_time_option(
     }
     retval_long(&mut *(return_value), ucal_getAttribute(cal_handle(co), 4) as i64);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_set_repeated_wall_time_option(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -1739,7 +1730,6 @@ pub unsafe fn zif_intlcal_set_repeated_wall_time_option(
     ucal_setAttribute(cal_handle(co), 3, option as i32);
     retval_bool(&mut *(return_value), true);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_set_skipped_wall_time_option(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -2059,7 +2049,6 @@ pub unsafe fn zif_intlcal_get_error_code(
     let co = cal_fetch_no_reset(object);
     retval_long(&mut *(return_value), (*co).err.code as i64);
 }
-#[no_mangle]
 pub unsafe fn zif_intlcal_get_error_message(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

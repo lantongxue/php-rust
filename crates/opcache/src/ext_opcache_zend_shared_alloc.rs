@@ -860,7 +860,6 @@ pub unsafe fn zend_shared_alloc_safe_unlock() {
         zend_shared_alloc_unlock();
     }
 }
-#[no_mangle]
 pub unsafe fn zend_shared_alloc_lock() {
     let mut mem_write_lock: flock = flock {
         l_type: 0,

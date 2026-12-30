@@ -428,7 +428,6 @@ pub unsafe fn dom_documenttype_entities_read(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dom_documenttype_notations_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,
@@ -458,7 +457,6 @@ pub unsafe fn dom_documenttype_notations_read(
     );
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dom_documenttype_public_id_read(
     mut obj: *mut dom_object,
     mut retval: *mut zval,

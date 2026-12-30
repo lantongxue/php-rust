@@ -4840,8 +4840,7 @@ pub unsafe fn phpdbg_release_watch_elements() {
         false,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn phpdbg_purge_watchpoint_tree() {
+pub unsafe fn phpdbg_purge_watchpoint_tree() {
     let mut pos: phpdbg_btree_position = phpdbg_btree_position {
         tree: ::core::ptr::null_mut::<phpdbg_btree>(),
         cur: 0,

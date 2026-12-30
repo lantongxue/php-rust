@@ -1941,8 +1941,7 @@ pub unsafe fn php_openssl_is_pkey_ce(mut val: *mut zval) -> bool {
     return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
         && (*(*val).value.obj).ce == php_openssl_pkey_ce;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_openssl_pkey_object_init(
+pub unsafe fn php_openssl_pkey_object_init(
     mut zv: *mut zval,
     mut pkey: *mut EVP_PKEY,
     mut is_private: bool,
@@ -2034,8 +2033,7 @@ pub static mut openssl_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-#[no_mangle]
-pub unsafe extern "C" fn php_openssl_store_errors() {
+pub unsafe fn php_openssl_store_errors() {
     let mut errors: *mut php_openssl_errors = ::core::ptr::null_mut::<
         php_openssl_errors,
     >();

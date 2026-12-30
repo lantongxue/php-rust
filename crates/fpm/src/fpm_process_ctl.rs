@@ -492,8 +492,7 @@ pub unsafe extern "C" fn fpm_pctl_kill(
     }
     return kill(pid as __pid_t, s);
 }
-#[no_mangle]
-pub unsafe extern "C" fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
+pub unsafe fn fpm_pctl_kill_all(mut signo: ::core::ffi::c_int) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     let mut alive_children: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
     wp = fpm_worker_all_pools;

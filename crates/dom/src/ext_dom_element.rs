@@ -2336,7 +2336,6 @@ unsafe fn dom_element_get_elements_by_tag_name(
         &raw const php_dom_obj_map_by_tag_name,
     );
 }
-#[no_mangle]
 pub unsafe fn zim_DOMElement_getElementsByTagName(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
@@ -3225,7 +3224,6 @@ unsafe fn dom_element_get_elements_by_tag_name_ns(
         &raw const php_dom_obj_map_by_tag_name,
     );
 }
-#[no_mangle]
 pub unsafe fn zim_DOMElement_getElementsByTagNameNS(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

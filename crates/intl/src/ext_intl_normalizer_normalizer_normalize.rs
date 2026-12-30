@@ -178,7 +178,6 @@ fn retval_bool(return_value: &mut zval, b: bool) {
 }
 
 /// PHP_FUNCTION(normalizer_normalize)
-#[no_mangle]
 pub unsafe fn zif_normalizer_normalize(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -323,7 +322,6 @@ pub unsafe fn zif_normalizer_normalize(
 }
 
 /// PHP_FUNCTION(normalizer_is_normalized)
-#[no_mangle]
 pub unsafe fn zif_normalizer_is_normalized(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,
@@ -450,7 +448,6 @@ unsafe fn u8_next(s: *const u8, offset: &mut i32, length: i32) -> i32 {
 }
 
 /// PHP_FUNCTION(normalizer_get_raw_decomposition)
-#[no_mangle]
 pub unsafe fn zif_normalizer_get_raw_decomposition(
     execute_data: *mut zend_execute_data,
     return_value: *mut zval,

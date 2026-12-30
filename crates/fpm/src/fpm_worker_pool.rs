@@ -85,8 +85,7 @@ pub const FPM_CLEANUP_PARENT_EXIT: C2RustUnnamed_1 = 2;
 pub static mut fpm_worker_all_pools: *mut fpm_worker_pool_s = ::core::ptr::null::<
     fpm_worker_pool_s,
 >() as *mut fpm_worker_pool_s;
-#[no_mangle]
-pub unsafe extern "C" fn fpm_worker_pool_free_limit_extensions(
+pub unsafe fn fpm_worker_pool_free_limit_extensions(
     mut limit_extensions: *mut *mut ::core::ffi::c_char,
 ) {
     let mut ext: *mut *mut ::core::ffi::c_char = limit_extensions;

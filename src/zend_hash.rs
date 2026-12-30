@@ -3958,8 +3958,7 @@ pub unsafe fn zend_hash_packed_fgrow(
     (*ht).nTableSize = newTableSize;
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_hash_packed_grow(mut ht: *mut HashTable) {
+pub unsafe fn zend_hash_packed_grow(mut ht: *mut HashTable) {
     zend_hash_packed_fgrow(ht, false_0 != 0);
 }
 pub unsafe fn zend_hash_real_init(mut ht: *mut HashTable, mut packed: bool) {

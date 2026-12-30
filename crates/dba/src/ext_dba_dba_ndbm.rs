@@ -322,7 +322,6 @@ pub unsafe fn dba_open_ndbm(
     (*pinfo).dbf = dbf as *mut ::core::ffi::c_void;
     return SUCCESS;
 }
-#[no_mangle]
 pub unsafe fn dba_close_ndbm(mut info: *mut dba_info) {
     dbm_close((*info).dbf as *mut DBM);
 }
