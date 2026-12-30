@@ -10775,7 +10775,7 @@ use php_zend_helpers::smart_str_appendl;
 
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_XMLWriter_methods = [
         _zend_function_entry {
             fname: b"openUri\0" as *const u8 as *const ::core::ffi::c_char,

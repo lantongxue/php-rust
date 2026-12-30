@@ -4087,7 +4087,7 @@ use php_zend_helpers::zend_string_equals;
 
 pub const __ATOMIC_ACQUIRE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const __ATOMIC_RELEASE: ::core::ffi::c_int = 3 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ini_entries = [
         _zend_ini_entry_def {
             name: b"error_reporting\0" as *const u8 as *const ::core::ffi::c_char,

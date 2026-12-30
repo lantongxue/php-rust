@@ -46773,7 +46773,7 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
 use php_zend_helpers::zend_add_parameter_attribute;
 
 pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_RedisBlessScanIterator_methods = [
         _zend_function_entry {
             fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,

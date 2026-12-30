@@ -2850,7 +2850,7 @@ pub unsafe fn zend_test_object_handlers_init() {
     );
 }
 pub const __ATOMIC_SEQ_CST: ::core::ffi::c_int = 5 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_VmInterruptComparable_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,

@@ -2763,7 +2763,7 @@ pub const IPC_EXCL: ::core::ffi::c_int = 0o2000 as ::core::ffi::c_int;
 pub const IPC_NOWAIT: ::core::ffi::c_int = 0o4000 as ::core::ffi::c_int;
 pub const IPC_SET: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IPC_STAT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"msg_get_queue\0" as *const u8 as *const ::core::ffi::c_char,

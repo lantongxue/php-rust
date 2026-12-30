@@ -754,7 +754,7 @@ pub unsafe fn zend_test_iterators_init() {
     )
        ;
 }
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     class_ZendTest_Iterators_TraversableTest_methods = [
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,

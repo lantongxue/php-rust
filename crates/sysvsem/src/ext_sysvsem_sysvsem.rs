@@ -1357,7 +1357,7 @@ pub const IPC_NOWAIT: ::core::ffi::c_int = 0o4000 as ::core::ffi::c_int;
 pub const IPC_RMID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IPC_STAT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"sem_get\0" as *const u8 as *const ::core::ffi::c_char,

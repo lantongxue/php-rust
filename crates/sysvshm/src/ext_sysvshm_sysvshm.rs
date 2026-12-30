@@ -1963,7 +1963,7 @@ pub const IPC_CREAT: ::core::ffi::c_int = 0o1000 as ::core::ffi::c_int;
 pub const IPC_EXCL: ::core::ffi::c_int = 0o2000 as ::core::ffi::c_int;
 pub const IPC_RMID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IPC_STAT: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
     ext_functions = [
         _zend_function_entry {
             fname: b"shm_attach\0" as *const u8 as *const ::core::ffi::c_char,

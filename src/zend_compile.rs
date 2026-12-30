@@ -23538,7 +23538,7 @@ pub const MAY_BE_VOID: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_VOID
 pub const MAY_BE_NEVER: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_NEVER;
 pub const MAY_BE_STATIC: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << IS_STATIC;
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
-unsafe extern "C" fn run_static_initializers() {
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
