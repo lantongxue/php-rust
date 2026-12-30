@@ -5,6 +5,7 @@
 // upstream.
 
 use crate::ext_intl_grapheme_grapheme_util::grapheme_split_string;
+use crate::ext_intl_grapheme_grapheme_util::grapheme_substr_ascii;
 use crate::ext_intl_grapheme_grapheme_util::grapheme_strrpos_ascii;
 use crate::ext_intl_grapheme_grapheme_util::grapheme_strpos_utf16;
 use crate::ext_intl_stage2_common::*;
@@ -20,14 +21,6 @@ const UBRK_DONE: i32 = -1;
 const UCOL_EQUAL: i32 = 0;
 
 extern "C" {
-    fn grapheme_substr_ascii(
-        str_: *mut ::core::ffi::c_char,
-        str_len: usize,
-        f: i32,
-        l: i32,
-        sub_str: *mut *mut ::core::ffi::c_char,
-        sub_str_len: *mut i32,
-    );
     fn grapheme_get_break_iterator(
         stack_buffer: *mut ::core::ffi::c_void,
         status: *mut UErrorCode,

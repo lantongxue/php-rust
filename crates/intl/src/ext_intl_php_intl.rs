@@ -1,4 +1,6 @@
 use crate::ext_intl_collator_methods::zif_collator_compare;
+use crate::ext_intl_intl_error::intl_error_init;
+use crate::ext_intl_intl_error::intl_error_reset;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -228,8 +230,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
-    fn intl_error_reset(err: *mut intl_error);
-    fn intl_error_init(err: *mut intl_error);
     static mut IntlException_ce_ptr: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
     fn zend_register_ini_entries_ex(
