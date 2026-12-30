@@ -55,6 +55,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_vm_opcodes::zend_get_opcode_flags;
 use php_zend_helpers::core_api2::{zend_objects_store_del};
 use ::core::ffi::{c_char, c_int, c_void};
 use php_zend_helpers::alloc::{_efree};
@@ -1532,8 +1533,6 @@ pub const OBJ_CE_OFFSET: usize = 16;
 pub const OBJ_HANDLERS_OFFSET: usize = 24;
 
 extern "C" {
-    // Zend/zend_vm_opcodes.h:120 (ZEND_API).
-    fn zend_get_opcode_flags(opcode: u8) -> u32;
     // Zend/zend_object_handlers.h:256 (ZEND_API).
     fn zend_get_property_info(
         ce: *const zend_class_entry,

@@ -2,6 +2,9 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_multibyte::zend_multibyte_encoding_converter;
+use php_zend_core::zend_multibyte::zend_multibyte_encoding_detector;
+use php_zend_core::zend_multibyte::zend_multibyte_get_internal_encoding;
 use php_zend_core::zend_llist::zend_llist_add_element;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
@@ -128,21 +131,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     fn zendparse() -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
-    fn zend_multibyte_encoding_detector(
-        string: *const ::core::ffi::c_uchar,
-        length: size_t,
-        list: *mut *const zend_encoding,
-        list_size: size_t,
-    ) -> *const zend_encoding;
-    fn zend_multibyte_encoding_converter(
-        to: *mut *mut ::core::ffi::c_uchar,
-        to_length: *mut size_t,
-        from: *const ::core::ffi::c_uchar,
-        from_length: size_t,
-        encoding_to: *const zend_encoding,
-        encoding_from: *const zend_encoding,
-    ) -> size_t;
-    fn zend_multibyte_get_internal_encoding() -> *const zend_encoding;
     fn zend_exception_restore();
     fn zend_clear_exception();
 }

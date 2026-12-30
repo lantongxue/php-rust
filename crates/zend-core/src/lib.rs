@@ -11,3 +11,8 @@ pub mod zend_stack;
 pub mod zend_ptr_stack;
 pub mod zend_llist;
 pub mod zend_cpuinfo;
+pub mod zend_call_stack;
+pub mod zend_gdb;
+pub mod zend_multibyte;
+pub mod zend_vm_opcodes;
+pub mod ps_title;

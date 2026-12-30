@@ -5,7 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api3::{_php_stream_stat_path, zend_execute, zend_get_opcode_name, zend_rebuild_symbol_table};
+use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
+use php_zend_helpers::core_api3::{_php_stream_stat_path, zend_execute, zend_rebuild_symbol_table};
 use php_zend_helpers::core_api2::{tsrm_realpath, zend_get_executed_filename, zend_get_executed_lineno, zend_str_tolower_dup, zend_string_concat3};
 use php_c2rust_standard::ext_standard_string::php_addcslashes_str;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_func, zend_hash_index_add, zend_hash_index_del, zend_hash_internal_pointer_end_ex, zend_hash_str_del, zend_hash_str_find_ptr_lc, zend_is_true};

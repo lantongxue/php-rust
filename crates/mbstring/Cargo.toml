@@ -10,6 +10,7 @@ name = "php_c2rust_mbstring"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-core = { path = "../zend-core" } # pure-Rust line round 169
 php-c2rust-standard = { path = "../standard" } # pure-rust round 150 cross-crate use
 php-c2rust-pcre = { path = "../pcre" } # pure-rust round 150 cross-crate use
 php-c2rust-main = { path = "../main" } # pure-rust round 150 cross-crate use

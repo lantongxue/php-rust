@@ -441,8 +441,7 @@ static zend_vm_opcodes_flags: php_zend_helpers::SyncStatic<[uint32_t; 211]> = ph
     0x1001103 as ::core::ffi::c_int as uint32_t,
     0x303 as ::core::ffi::c_int as uint32_t,
 ]);
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_opcode_name(mut opcode: uint8_t) -> *const ::core::ffi::c_char {
+pub unsafe fn zend_get_opcode_name(mut opcode: uint8_t) -> *const ::core::ffi::c_char {
     if (opcode as ::core::ffi::c_int > 210 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -451,8 +450,7 @@ pub unsafe extern "C" fn zend_get_opcode_name(mut opcode: uint8_t) -> *const ::c
     }
     return zend_vm_opcodes_names[opcode as usize];
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_opcode_flags(mut opcode: uint8_t) -> uint32_t {
+pub unsafe fn zend_get_opcode_flags(mut opcode: uint8_t) -> uint32_t {
     if (opcode as ::core::ffi::c_int > 210 as ::core::ffi::c_int) as ::core::ffi::c_int
         as ::core::ffi::c_long
         != 0
@@ -461,8 +459,7 @@ pub unsafe extern "C" fn zend_get_opcode_flags(mut opcode: uint8_t) -> uint32_t 
     }
     return zend_vm_opcodes_flags[opcode as usize];
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_opcode_id(
+pub unsafe fn zend_get_opcode_id(
     mut name: *const ::core::ffi::c_char,
     mut length: size_t,
 ) -> uint8_t {

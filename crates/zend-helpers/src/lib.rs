@@ -7797,7 +7797,6 @@ pub mod core_api3 {
         pub fn zend_call_known_instance_method_with_2_params( fn_0: *mut zend_function, object: *mut zend_object, retval_ptr: *mut zval, param1: *mut zval, param2: *mut zval, );
         pub fn zend_call_method( object: *mut zend_object, obj_ce: *mut zend_class_entry, fn_proxy: *mut *mut zend_function, function_name: *const c_char, function_name_len: size_t, retval: *mut zval, param_count: uint32_t, arg1: *mut zval, arg2: *mut zval, ) -> *mut zval;
         pub fn zend_call_method_if_exists( object: *mut zend_object, method_name: *mut zend_string, retval: *mut zval, param_count: uint32_t, params: *mut zval, ) -> zend_result;
-        pub fn zend_call_stack_get(stack: *mut zend_call_stack) -> bool;
         pub fn zend_call_stack_size_error();
         pub fn zend_cannot_add_element();
         pub fn zend_cannot_pass_by_reference();
@@ -7979,10 +7978,7 @@ pub mod core_api3 {
         pub fn zend_get_interrupt_op() -> *const zend_op;
         pub fn zend_get_module_version( module_name: *const c_char, ) -> *const c_char;
         // zend_extensions.h:117. fn zend_get_op_array_extension_handle( module_name: *const c_char, ) -> c_int;
-        // Zend/zend_vm_opcodes.h:120 (ZEND_API). fn zend_get_opcode_flags(opcode: u8) -> u32;
         pub fn zend_get_opcode_handler_func(opline: *const zend_op) -> *const c_void;
-        pub fn zend_get_opcode_id(name: *const c_char, length: size_t) -> uint8_t;
-        pub fn zend_get_opcode_name(opcode: uint8_t) -> *const c_char;
         pub fn zend_get_page_size() -> size_t;
         pub fn zend_get_parameter_attribute_str( attributes: *mut HashTable, str: *const c_char, len: size_t, offset: uint32_t, ) -> *mut zend_attribute;
         pub fn zend_get_parameters_array_ex( param_count: uint32_t, argument_array: *mut zval, ) -> zend_result;
@@ -8082,15 +8078,6 @@ pub mod core_api3 {
         pub fn zend_mm_shutdown(heap: *mut zend_mm_heap, full_shutdown: bool, silent: bool);
         pub fn zend_mm_startup() -> *mut zend_mm_heap;
         pub fn zend_mm_startup_ex( handlers: *const zend_mm_handlers, data: *mut c_void, data_size: size_t, ) -> *mut zend_mm_heap;
-        pub fn zend_multibyte_encoding_converter( to: *mut *mut c_uchar, to_length: *mut size_t, from: *const c_uchar, from_length: size_t, encoding_to: *const zend_encoding, encoding_from: *const zend_encoding, ) -> size_t;
-        pub fn zend_multibyte_encoding_detector( string: *const c_uchar, length: size_t, list: *mut *const zend_encoding, list_size: size_t, ) -> *const zend_encoding;
-        pub fn zend_multibyte_fetch_encoding( name: *const c_char, ) -> *const zend_encoding;
-        pub fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
-        pub fn zend_multibyte_get_internal_encoding() -> *const zend_encoding;
-        pub fn zend_multibyte_parse_encoding_list( encoding_list: *const c_char, encoding_list_len: size_t, return_list: *mut *mut *const zend_encoding, return_size: *mut size_t, persistent: bool, ) -> zend_result;
-        pub fn zend_multibyte_restore_functions();
-        pub fn zend_multibyte_set_functions(functions: *const zend_multibyte_functions) -> zend_result;
-        pub fn zend_multibyte_set_internal_encoding(encoding: *const zend_encoding) -> zend_result;
         pub fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
         pub fn zend_new_array_singleton() -> *mut HashTable;
         pub fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
@@ -10247,7 +10234,6 @@ pub mod decl7 {
         pub fn zend_dump_var(op_array: *const zend_op_array, var_type: uint8_t, var_num: uint32_t);
         pub fn zend_fetch_static_property( ex: *mut c_void, fetch_type: c_int, ) -> *mut zval;
         pub fn zend_frameless_observed_call(execute_data: *mut c_void);
-        pub fn zend_get_opcode_flags(opcode: uint8_t) -> uint32_t;
         pub fn zend_handle_undef_args(call: *mut c_void) -> c_int;
         pub fn zend_mm_get_custom_handlers_ex( heap: *mut zend_mm_heap, _malloc: *mut php_zend_layout::OptRustFn1<size_t, *mut c_void>, _free: *mut php_zend_layout::OptRustFn1<*mut c_void, ()>, _realloc: *mut php_zend_layout::OptRustFn2<*mut c_void, size_t, *mut c_void>, _gc: *mut php_zend_layout::OptRustFn0<size_t>, _shutdown: *mut php_zend_layout::OptRustFn2<bool, bool, ()>, );
         pub fn zend_mm_set_custom_handlers( heap: *mut zend_mm_heap, _malloc: php_zend_layout::OptRustFn1<size_t, *mut c_void>, _free: php_zend_layout::OptRustFn1<*mut c_void, ()>, _realloc: php_zend_layout::OptRustFn2<*mut c_void, size_t, *mut c_void>, );

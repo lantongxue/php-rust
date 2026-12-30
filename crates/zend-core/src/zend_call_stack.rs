@@ -333,7 +333,7 @@ use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen, getpid};
 
 
-pub unsafe extern "C" fn zend_call_stack_init() {
+pub unsafe fn zend_call_stack_init() {
     if !zend_call_stack_get(&raw mut executor_globals.call_stack) {
         executor_globals.call_stack = _zend_call_stack {
             base: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -479,8 +479,7 @@ fn zend_call_stack_get_netbsd(mut stack: *mut zend_call_stack) -> bool {
 fn zend_call_stack_get_solaris(mut stack: *mut zend_call_stack) -> bool {
     return false_0 != 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_call_stack_get(mut stack: *mut zend_call_stack) -> bool {
+pub unsafe fn zend_call_stack_get(mut stack: *mut zend_call_stack) -> bool {
     if zend_call_stack_get_linux(stack) {
         return true_0 != 0;
     }

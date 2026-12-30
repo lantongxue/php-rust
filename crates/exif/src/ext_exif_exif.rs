@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_multibyte::zend_multibyte_encoding_converter;
+use php_zend_core::zend_multibyte::zend_multibyte_fetch_encoding;
+use php_zend_core::zend_multibyte::zend_multibyte_parse_encoding_list;
 use php_zend_helpers::core_api2::{OnUpdateString, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, add_index_double, add_index_long, add_index_string, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2, zend_register_ini_entries_ex, zend_try_assign_typed_ref_long, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_image::php_image_type_to_mime_type;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_hash_destroy, zend_parse_parameters, zend_register_long_constant, zend_spprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor, zval_ptr_safe_dtor};
@@ -49,24 +52,6 @@ extern "C" {
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
     static mut executor_globals: zend_executor_globals;
-    fn zend_multibyte_fetch_encoding(
-        name: *const ::core::ffi::c_char,
-    ) -> *const zend_encoding;
-    fn zend_multibyte_encoding_converter(
-        to: *mut *mut ::core::ffi::c_uchar,
-        to_length: *mut size_t,
-        from: *const ::core::ffi::c_uchar,
-        from_length: size_t,
-        encoding_to: *const zend_encoding,
-        encoding_from: *const zend_encoding,
-    ) -> size_t;
-    fn zend_multibyte_parse_encoding_list(
-        encoding_list: *const ::core::ffi::c_char,
-        encoding_list_len: size_t,
-        return_list: *mut *mut *const zend_encoding,
-        return_size: *mut size_t,
-        persistent: bool,
-    ) -> zend_result;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

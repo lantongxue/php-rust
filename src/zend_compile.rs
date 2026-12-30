@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_multibyte::zend_multibyte_fetch_encoding;
 use php_zend_core::zend_stack::zend_stack_base;
 use php_zend_core::zend_stack::zend_stack_count;
 use php_zend_core::zend_stack::zend_stack_del_top;
@@ -160,7 +161,6 @@ extern "C" {
     ) -> *mut zend_object_iterator;
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_alloc_ce_cache(type_name: *mut zend_string);
-    fn zend_multibyte_fetch_encoding(name: *const ::core::ffi::c_char) -> *const zend_encoding;
     static zend_empty_array: HashTable;
     fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     fn is_numeric_str_function(

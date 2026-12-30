@@ -37,7 +37,6 @@ extern "C" {
     static mut stderr: *mut FILE;
     fn putc(__c: ::core::ffi::c_int, __stream: *mut FILE) -> ::core::ffi::c_int;
     static mut zend_flf_functions: *mut *mut zend_function;
-    fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
     static mut zend_func_info_rid: ::core::ffi::c_int;
     fn smart_str_append_escaped(str: *mut smart_str, s: *const ::core::ffi::c_char, l: size_t);
 }
@@ -270,7 +269,9 @@ pub const IS_VOID: uint32_t = 14 as uint32_t;
 pub const IS_NEVER: uint32_t = 17 as uint32_t;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
-use php_zend_helpers::decl7::{zend_get_opcode_flags};
+
+use php_zend_core::zend_vm_opcodes::zend_get_opcode_flags;
+use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::sys::{fprintf};
 

@@ -56,14 +56,14 @@ pub mod zend_closures;
 pub use php_zend_core::zend_cpuinfo; // pure-Rust line round 169: crates/zend-core
 pub mod zend_default_classes;
 pub mod zend_enum;
-pub mod zend_gdb;
+pub use php_zend_core::zend_gdb; // pure-Rust line round 169: crates/zend-core
 pub mod zend_generators;
 pub mod zend_hrtime;
 pub mod zend_ini;
 pub mod zend_iterators;
 pub mod zend_virtual_cwd;
 pub mod zend_property_hooks;
-pub mod zend_vm_opcodes;
+pub use php_zend_core::zend_vm_opcodes; // pure-Rust line round 169: crates/zend-core
 pub use php_c2rust_standard::ext_standard_basic_functions; // pure-Rust line: crates/standard
 pub use php_zend_core::zend_sort; // pure-Rust line round 169: crates/zend-core
 pub use php_zend_core::zend_sort_core; // pure-Rust line round 169: crates/zend-core
@@ -77,9 +77,9 @@ pub mod zend_case_core;
 pub mod zend_arith_core;
 pub mod zend_type_core;
 pub mod zend_print_core;
-pub mod zend_call_stack;
+pub use php_zend_core::zend_call_stack; // pure-Rust line round 169: crates/zend-core
 pub mod zend_smart_str;
-pub mod zend_multibyte;
+pub use php_zend_core::zend_multibyte; // pure-Rust line round 169: crates/zend-core
 pub mod zend_highlight_core;
 pub mod zend_highlight;
 pub mod zend_signal;
@@ -173,7 +173,7 @@ pub use php_c2rust_igbinary;
 pub use php_c2rust_msgpack;
 pub mod cli_server;
 pub mod cgi;
-pub mod ps_title;
+pub use php_zend_core::ps_title; // pure-Rust line round 169: crates/zend-core
 pub mod zend_object_handlers;
 pub mod zend_objects;
 pub mod zend_objects_API;

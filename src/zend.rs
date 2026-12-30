@@ -1,3 +1,4 @@
+use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
 use php_zend_core::zend_stack::zend_stack_del_top;
 use php_zend_core::zend_stack::zend_stack_destroy;
 use php_zend_core::zend_stack::zend_stack_push;
@@ -144,7 +145,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;
-    fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal:
         php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;

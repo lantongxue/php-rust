@@ -1,5 +1,5 @@
 use php_zend_helpers::core_api2::{zend_ini_string};
-use crate::zend_alloc::_efree;
+use php_zend_helpers::alloc::_efree;
 use php_zend_helpers::alloc::{__zend_malloc, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, strlen};
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -441,8 +441,7 @@ pub static mut zend_multibyte_encoding_utf16le: *const zend_encoding =
     b"UTF-32LE\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
 pub static mut zend_multibyte_encoding_utf8: *const zend_encoding =
     b"UTF-8\0" as *const u8 as *const ::core::ffi::c_char as *const zend_encoding;
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_set_functions(
+pub unsafe fn zend_multibyte_set_functions(
     mut functions: *const zend_multibyte_functions,
 ) -> zend_result {
     zend_multibyte_encoding_utf32be = (*functions)
@@ -495,20 +494,17 @@ pub unsafe extern "C" fn zend_multibyte_set_functions(
     zend_multibyte_set_script_encoding_by_string(value, strlen(value));
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_restore_functions() {
+pub unsafe fn zend_multibyte_restore_functions() {
     multibyte_functions = multibyte_functions_dummy;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_get_functions() -> *const zend_multibyte_functions {
+pub unsafe fn zend_multibyte_get_functions() -> *const zend_multibyte_functions {
     return if crate::zend_type_core::ptr_is_present(multibyte_functions.provider_name.is_null()) {
         &raw mut multibyte_functions
     } else {
         ::core::ptr::null_mut::<zend_multibyte_functions>()
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_fetch_encoding(
+pub unsafe fn zend_multibyte_fetch_encoding(
     mut name: *const ::core::ffi::c_char,
 ) -> *const zend_encoding {
     return multibyte_functions
@@ -529,8 +525,7 @@ pub unsafe fn zend_multibyte_check_lexer_compatibility(
         .lexer_compatibility_checker
         .expect("non-null function pointer")(encoding) as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_encoding_detector(
+pub unsafe fn zend_multibyte_encoding_detector(
     mut string: *const ::core::ffi::c_uchar,
     mut length: size_t,
     mut list: *mut *const zend_encoding,
@@ -540,8 +535,7 @@ pub unsafe extern "C" fn zend_multibyte_encoding_detector(
         .encoding_detector
         .expect("non-null function pointer")(string, length, list, list_size);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_encoding_converter(
+pub unsafe fn zend_multibyte_encoding_converter(
     mut to: *mut *mut ::core::ffi::c_uchar,
     mut to_length: *mut size_t,
     mut from: *const ::core::ffi::c_uchar,
@@ -560,8 +554,7 @@ pub unsafe extern "C" fn zend_multibyte_encoding_converter(
         encoding_from,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_parse_encoding_list(
+pub unsafe fn zend_multibyte_parse_encoding_list(
     mut encoding_list: *const ::core::ffi::c_char,
     mut encoding_list_len: size_t,
     mut return_list: *mut *mut *const zend_encoding,
@@ -578,8 +571,7 @@ pub unsafe extern "C" fn zend_multibyte_parse_encoding_list(
         persistent,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_get_internal_encoding() -> *const zend_encoding {
+pub unsafe fn zend_multibyte_get_internal_encoding() -> *const zend_encoding {
     return multibyte_functions
         .internal_encoding_getter
         .expect("non-null function pointer")();
@@ -601,8 +593,7 @@ pub unsafe fn zend_multibyte_set_script_encoding(
     compiler_globals.script_encoding_list_size = encoding_list_size;
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_multibyte_set_internal_encoding(
+pub unsafe fn zend_multibyte_set_internal_encoding(
     mut encoding: *const zend_encoding,
 ) -> zend_result {
     return multibyte_functions

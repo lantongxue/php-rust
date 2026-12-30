@@ -1,3 +1,6 @@
+use php_zend_core::zend_multibyte::zend_multibyte_restore_functions;
+use php_zend_core::zend_multibyte::zend_multibyte_set_functions;
+use php_zend_core::zend_multibyte::zend_multibyte_set_internal_encoding;
 use php_zend_helpers::decl8::{mb_convert_kana_codepoint, mb_fast_convert, zm_activate_mb_regex, zm_deactivate_mb_regex, zm_info_mb_regex};
 use php_zend_helpers::decl4::{mbfl_encoding_preferred_mime_name, mbfl_get_supported_encodings, mbfl_name2encoding, mbfl_name2encoding_ex, mbfl_no2encoding, mbfl_no2language, mbfl_strcut, sapi_add_header_ex, sapi_read_standard_form_data, sapi_register_post_entries, sapi_register_treat_data, sapi_unregister_post_entry};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, zend_ini_boolean_displayer_cb, zend_ini_str, zend_ini_str_ex, zend_register_ini_entries_ex, zend_str_tolower, zend_string_concat2, zend_unregister_ini_entries_ex};
@@ -127,9 +130,6 @@ extern "C" {
         end: *const ::core::ffi::c_char,
     ) -> *const ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
-    fn zend_multibyte_set_functions(functions: *const zend_multibyte_functions) -> zend_result;
-    fn zend_multibyte_restore_functions();
-    fn zend_multibyte_set_internal_encoding(encoding: *const zend_encoding) -> zend_result;
     fn zend_call_stack_size_error();
     fn zend_ref_del_type_source(
         source_list: *mut zend_property_info_source_list,

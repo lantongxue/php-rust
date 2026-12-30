@@ -1,3 +1,4 @@
+use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
 use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::core_api2::{php_output_write, zend_ini_sort_entries, zend_str_tolower};
 use crate::ext_standard_html::php_escape_html_entities;
@@ -70,7 +71,6 @@ extern "C" {
     fn is_zend_mm() -> bool;
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
-    fn zend_multibyte_get_functions() -> *const zend_multibyte_functions;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut sapi_module: sapi_module_struct;
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
