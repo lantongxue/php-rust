@@ -7,6 +7,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_var::php_var_export_ex;
+use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{free, malloc, strchr};
 use php_c2rust_main::main_printf::php_printf;
 use crate::test::zend_test_globals;
@@ -50,7 +51,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn zend_zval_type_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn _efree(ptr: *mut ::core::ffi::c_void);
     fn _zend_hash_init(
         ht: *mut HashTable,
         nSize: uint32_t,

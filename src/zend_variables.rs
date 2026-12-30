@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_ast::zend_ast_ref_destroy;
+use php_zend_helpers::alloc::{_efree_huge, _efree_large};
 use php_zend_helpers::sys::{free};
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;
@@ -55,8 +56,6 @@ extern "C" {
         format: *const ::core::ffi::c_char,
         ...
     ) -> !;
-    fn _efree_large(_: *mut ::core::ffi::c_void, size: size_t);
-    fn _efree_huge(_: *mut ::core::ffi::c_void, size: size_t);
     fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
 }
 pub type size_t = usize;
