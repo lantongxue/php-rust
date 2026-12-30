@@ -5751,3 +5751,59 @@ standard offset 2880。php-test
   （lexbor/redis/intl 分片）、sys 变参/sockaddr
   声明隔离评估、extern 改 use 后再解包；
   standard offset 3720 起。php-test 不刷新。
+
+- 第 161 轮（2026-12-30）：b1 名义结构体节点
+  破锚点环：NominalRedisSock（reply_callback
+  fold_item 内构 Self）、NominalDbaInfo（handler
+  内构 Self）、NominalUriMemoryManager（UriFunc
+  内构 Self）、NominalPhpHashcontextObject
+  （hash ops serialize 内构 Self）入 zend-layout，
+  删副本 62 份/59 文件改别名，首验 root 构建
+  0 错误，`60a57eba` offset3760 双边 40/40
+  （smoke 差仅 oracle 缺 redis 在场）。b2 sys
+  变参/sockaddr 声明隔离：zend-helpers sys 新增
+  fprintf/printf/snprintf/sprintf/sscanf/open/
+  fcntl/ioctl 变参 canonical 与 bind/connect/
+  accept/getpeername/getsockname/sendto/recvfrom
+  sockaddr canonical（layout SockaddrArg 正名），
+  删 TU 副本声明 134 处/89 文件，首验 442 错误
+  恢复 8 文件（opcache jit_ir FILE 型等）、
+  sockaddr in6 unnamed 变体逐波恢复
+  sockets/xdebug/ftp/event/fpm 等文件，净保留
+  73 文件，validate 首跑同步竞态构建失败如实
+  保留、重同步后过，`16e90d27` offset3800
+  双边同 39/1。b3 名义化后 extern 声明改 use：
+  redis/dba/hash/uri/uriparser 候选转换后
+  transmute_const 解包 290 处，逐波恢复
+  hash/dba/xsl/redis/src 锚点不匹配文件；
+  intl/lexbor/dom/spl/mbstring/standard/soap/
+  phpdbg/fpm 同 crate 改 use 95 处逐波恢复
+  lexbor-html/dom/mbstring/soap/fpm/phpdbg
+  锚点文件，净保留 6 文件，`2fc34d82`
+  offset3840 双边同 31/9。b4 名义节点续：
+  NominalPhpdbgWatchCollision（watchpoint 内构
+  Self，手动 Copy/Clone）删副本 16 份
+  （phpdbg_watch.rs unnamed 编号漂移恢复保留）、
+  NominalClusterFoldItem（cluster 内构 Self）
+  删副本 5 份；soap _sdlType 名义化因
+  _sdlContentModel unnamed 含 sdlTypePtr 环
+  恢复登记未落地。`cbbdcbb9` offset3880
+  双边同 38/2。度量拆分：extern "C"
+  5,887→5,884、transmute 3,789→3,775
+  （-14 包装回收）、transmute_const
+  2,809→2,795、*mut 270,386→270,145
+  （声明/副本文本删除），unsafe 本身 27,398、
+  no_mangle 3,731、static mut 3,910、
+  export_name 83 持平（不冒充 unsafe 消除），
+  forbid 15+64、crate 96，VPS 剩 10G/target
+  6.0G。尚未真正纯 Rust。登记：剩余锚点
+  lxb_html_tree 31、_zend_fiber_context 28、
+  mysqlnd st_* 24-25、_pdo_dbh_t/_pdo_stmt_t
+  23、lxb_css_* 21-22、fpm_child_s 16 两变体、
+  _zend_extension 13、_sdlType 5（content model
+  unnamed 环）、_xmlXPathContext 6；sys 变参/
+  sockaddr 已隔离主体，FILE 型与 in6 unnamed
+  变体文件保留 TU 声明。下一轮：锚点名义化续
+  （lexbor/fiber/mysqlnd/pdo 分片）、extern 改
+  use 后再解包、sys 剩余声明去重；standard
+  offset 3920 起。php-test 不刷新。
