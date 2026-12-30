@@ -468,8 +468,7 @@ pub unsafe extern "C" fn zval_add_ref(mut p: *mut zval) {
         }
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zval_copy_ctor_func(mut zvalue: *mut zval) {
+pub unsafe fn zval_copy_ctor_func(mut zvalue: *mut zval) {
     // pure-Rust line: dispatch in forbid zend-type-core.
     match crate::zend_type_core::copy_ctor_decision(zval_get_type(zvalue) as i32) {
         crate::zend_type_core::CopyCtorDecision::Array => {

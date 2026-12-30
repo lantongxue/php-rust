@@ -588,8 +588,7 @@ unsafe fn zend_objects_store_put_cold(mut object: *mut zend_object) {
         .offset(handle as isize);
     *fresh3 = object;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_objects_store_put(mut object: *mut zend_object) {
+pub unsafe fn zend_objects_store_put(mut object: *mut zend_object) {
     let mut handle: ::core::ffi::c_int = 0;
     if executor_globals.objects_store.free_list_head != -(1 as ::core::ffi::c_int)
         && (executor_globals.flags as ::core::ffi::c_int

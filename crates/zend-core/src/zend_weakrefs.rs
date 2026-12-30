@@ -962,8 +962,7 @@ unsafe fn zend_weakref_unregister(
         );
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_weakrefs_hash_add(
+pub unsafe fn zend_weakrefs_hash_add(
     mut ht: *mut HashTable,
     mut key: *mut zend_object,
     mut pData: *mut zval,
@@ -978,8 +977,7 @@ pub unsafe extern "C" fn zend_weakrefs_hash_add(
     }
     return zv;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_weakrefs_hash_del(
+pub unsafe fn zend_weakrefs_hash_del(
     mut ht: *mut HashTable,
     mut key: *mut zend_object,
 ) -> zend_result {
@@ -1026,8 +1024,7 @@ unsafe fn zend_weakrefs_hash_clean_ex(
     }
     zend_hash_clean(ht);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_weakrefs_hash_clean(mut ht: *mut HashTable) {
+pub unsafe fn zend_weakrefs_hash_clean(mut ht: *mut HashTable) {
     zend_weakrefs_hash_clean_ex(ht, ZEND_WEAKREF_TAG_BARE_HT);
 }
 pub unsafe fn zend_weakrefs_init() {
@@ -1038,8 +1035,7 @@ pub unsafe fn zend_weakrefs_init() {
         false,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_weakrefs_notify(mut object: *mut zend_object) {
+pub unsafe fn zend_weakrefs_notify(mut object: *mut zend_object) {
     let obj_key: zend_ulong = zend_object_to_weakref_key(object) as zend_ulong;
     let mut tagged_ptr: *mut ::core::ffi::c_void =
         zend_hash_index_find_ptr(&raw mut executor_globals.weakrefs, obj_key);

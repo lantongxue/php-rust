@@ -614,12 +614,10 @@ unsafe fn gc_globals_ctor_ex(mut gc_globals_0: *mut zend_gc_globals) {
     (*gc_globals_0).dtor_fiber = ::core::ptr::null_mut::<zend_fiber>();
     (*gc_globals_0).dtor_fiber_running = false_0 != 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn gc_globals_ctor() {
+pub unsafe fn gc_globals_ctor() {
     gc_globals_ctor_ex(&raw mut gc_globals);
 }
-#[no_mangle]
-pub unsafe extern "C" fn gc_globals_dtor() {
+pub unsafe fn gc_globals_dtor() {
     root_buffer_dtor(&raw mut gc_globals);
 }
 pub unsafe extern "C" fn gc_reset() {
@@ -2936,8 +2934,7 @@ pub unsafe fn zend_gc_collect_cycles() -> ::core::ffi::c_int {
         .wrapping_add(zend_hrtime().wrapping_sub(start_time));
     return total_count;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_gc_get_status(mut status: *mut zend_gc_status) {
+pub unsafe fn zend_gc_get_status(mut status: *mut zend_gc_status) {
     (*status).active = gc_globals.gc_active;
     (*status).gc_protected = gc_globals.gc_protected;
     (*status).full = gc_globals.gc_full;
@@ -2951,8 +2948,7 @@ pub unsafe extern "C" fn zend_gc_get_status(mut status: *mut zend_gc_status) {
     (*status).dtor_time = gc_globals.dtor_time;
     (*status).free_time = gc_globals.free_time;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
+pub unsafe fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer {
     let mut gc_buffer: *mut zend_get_gc_buffer = &raw mut executor_globals.get_gc_buffer;
     (*gc_buffer).cur = (*gc_buffer).start;
     return gc_buffer;

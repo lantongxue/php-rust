@@ -650,8 +650,7 @@ pub unsafe fn zend_objects_destroy_object(mut object: *mut zend_object) {
         zend_object_release(object);
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
+pub unsafe fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut object: *mut zend_object = (if false {
         if (::core::mem::size_of::<zend_object>() as usize)
             .wrapping_add(zend_object_properties_size(&mut *(ce)) as usize)
