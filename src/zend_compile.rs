@@ -3375,6 +3375,7 @@ pub unsafe fn zend_add_member_modifier(
     }
     return new_flags;
 }
+#[no_mangle]
 pub unsafe extern "C" fn zend_create_member_string(
     mut class_name: *mut zend_string,
     mut member_name: *mut zend_string,
@@ -7711,7 +7712,8 @@ unsafe fn zend_compile_args(
     }
     return arg_count;
 }
-pub unsafe fn zend_get_call_op(
+#[no_mangle]
+pub unsafe extern "C" fn zend_get_call_op(
     mut init_op_0: *const zend_op,
     mut fbc: *mut zend_function,
     mut result_used: bool,
@@ -18817,7 +18819,8 @@ pub unsafe fn zend_is_op_long_compatible(mut op: *const zval) -> bool {
     }
     return true_0 != 0;
 }
-pub unsafe fn zend_binary_op_produces_error(
+#[no_mangle]
+pub unsafe extern "C" fn zend_binary_op_produces_error(
     mut opcode: uint32_t,
     mut op1: *const zval,
     mut op2: *const zval,
@@ -18929,7 +18932,8 @@ unsafe fn zend_try_ct_eval_binary_op(
     fn_0.expect("non-null function pointer")(result, op1, op2);
     return crate::zend_type_core::c_bool_is_true(1);
 }
-pub unsafe fn zend_unary_op_produces_error(
+#[no_mangle]
+pub unsafe extern "C" fn zend_unary_op_produces_error(
     mut opcode: uint32_t,
     mut op: *const zval,
 ) -> bool {
@@ -22535,7 +22539,8 @@ unsafe fn zend_delayed_compile_var(
         _ => return zend_compile_var(result, ast, type_0, crate::zend_type_core::c_bool_is_true(0)),
     };
 }
-pub unsafe fn zend_try_ct_eval_cast(
+#[no_mangle]
+pub unsafe extern "C" fn zend_try_ct_eval_cast(
     mut result: *mut zval,
     mut type_0: uint32_t,
     mut op1: *mut zval,

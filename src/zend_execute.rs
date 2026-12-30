@@ -3096,7 +3096,8 @@ pub unsafe fn zend_invalid_class_constant_type_error(type_0: uint8_t) {
         zend_get_type_by_const(type_0 as ::core::ffi::c_int),
     );
 }
-pub unsafe fn zend_object_released_while_assigning_to_property_error(
+#[no_mangle]
+pub unsafe extern "C" fn zend_object_released_while_assigning_to_property_error(
     mut info: *const zend_property_info,
 ) {
     zend_throw_error(
@@ -9078,7 +9079,8 @@ pub unsafe extern "C" fn zend_assign_to_typed_ref(
     }
     return result;
 }
-pub unsafe fn zend_verify_prop_assignable_by_ref_ex(
+#[no_mangle]
+pub unsafe extern "C" fn zend_verify_prop_assignable_by_ref_ex(
     mut prop_info: *const zend_property_info,
     mut orig_val: *mut zval,
     mut strict: bool,

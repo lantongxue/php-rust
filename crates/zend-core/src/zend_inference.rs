@@ -1,8 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_generators::zend_ce_generator;
-use php_zend_core::zend_vm_opcodes::zend_get_opcode_name;
+use crate::zend_generators::zend_ce_generator;
+use crate::zend_vm_opcodes::zend_get_opcode_name;
 use php_zend_helpers::decl5::{get_binary_op};
 use php_zend_helpers::core_api2::{zend_std_get_property_ptr_ptr, zend_std_read_property, zend_std_write_property};
 use crate::zend_object_handlers::zend_std_get_constructor;

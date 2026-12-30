@@ -104,27 +104,27 @@ pub use php_c2rust_main::main_php_ini; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_ticks; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_streams_userspace; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_output; // pure-Rust line: crates/main
-pub mod zend_optimizer;
-pub mod nop_removal;
-pub mod zend_call_graph;
+pub use php_zend_core::zend_optimizer; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::nop_removal; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::zend_call_graph; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_dfg; // pure-Rust line round 172: crates/zend-core
-pub mod pass1;
-pub mod optimize_func_calls;
-pub mod escape_analysis;
+pub use php_zend_core::pass1; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::optimize_func_calls; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::escape_analysis; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::compact_vars; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::optimize_temp_vars_5; // pure-Rust line round 172: crates/zend-core
-pub mod pass3;
-pub mod zend_func_info;
-pub mod scdf;
-pub mod dce;
-pub mod compact_literals;
-pub mod zend_cfg;
+pub use php_zend_core::pass3; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::zend_func_info; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::scdf; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::dce; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::compact_literals; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::zend_cfg; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_dump; // pure-Rust line round 170: crates/zend-core
-pub mod dfa_pass;
-pub mod zend_ssa;
-pub mod block_pass;
-pub mod sccp;
-pub mod zend_inference;
+pub use php_zend_core::dfa_pass; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::zend_ssa; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::block_pass; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::sccp; // pure-Rust line round 173: crates/zend-core
+pub use php_zend_core::zend_inference; // pure-Rust line round 173: crates/zend-core
 pub use php_c2rust_main::main_streams_memory; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_streams_xp_socket; // pure-Rust line: crates/main
 pub use php_c2rust_main::main_network; // pure-Rust line: crates/main
@@ -174,10 +174,10 @@ pub use php_c2rust_msgpack;
 pub mod cli_server;
 pub mod cgi;
 pub use php_zend_core::ps_title; // pure-Rust line round 169: crates/zend-core
-pub mod zend_object_handlers;
+pub use php_zend_core::zend_object_handlers; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_objects; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::zend_objects_API; // pure-Rust line round 172: crates/zend-core
-pub mod zend_operators;
+pub use php_zend_core::zend_operators; // pure-Rust line round 173: crates/zend-core
 pub use php_zend_core::zend_strtod; // pure-Rust line round 170: crates/zend-core
 pub use php_zend_core::zend_variables; // pure-Rust line round 172: crates/zend-core
 pub use php_zend_core::zend_hash; // pure-Rust line round 172: crates/zend-core

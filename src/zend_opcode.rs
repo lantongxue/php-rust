@@ -2456,7 +2456,8 @@ unsafe fn zend_calc_live_ranges(
         _efree(last_use as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn zend_recalc_live_ranges(
+#[no_mangle]
+pub unsafe extern "C" fn zend_recalc_live_ranges(
     mut op_array: *mut zend_op_array,
     mut needs_live_range: zend_needs_live_range_cb,
 ) {
@@ -2770,7 +2771,8 @@ pub unsafe fn pass_two(mut op_array: *mut zend_op_array) {
     }
     zend_calc_live_ranges(op_array, None);
 }
-pub unsafe fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
+#[no_mangle]
+pub unsafe extern "C" fn get_unary_op(mut opcode: ::core::ffi::c_int) -> unary_op_type {
     match opcode {
         ZEND_BW_NOT => {
             return ::core::mem::transmute::<

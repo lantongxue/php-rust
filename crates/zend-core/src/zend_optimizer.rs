@@ -1,9 +1,17 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_alloc::_erealloc;
-use php_zend_core::zend_hash::_zend_hash_init;
-use php_zend_core::zend_dump::zend_dump_op_array;
+extern "C" {
+    fn zend_binary_op_produces_error(opcode: uint32_t, op1: *const zval, op2: *const zval) -> bool;
+    fn zend_unary_op_produces_error(opcode: uint32_t, op: *const zval) -> bool;
+    fn zend_try_ct_eval_cast(result: *mut zval, type_0: uint32_t, op1: *mut zval) -> bool;
+    fn zend_recalc_live_ranges(op_array: *mut zend_op_array, needs_live_range: zend_needs_live_range_cb);
+    fn get_unary_op(opcode: ::core::ffi::c_int) -> unary_op_type;
+    fn zend_arena_destroy(arena: *mut zend_arena);
+}
+use crate::zend_alloc::_erealloc;
+use crate::zend_hash::_zend_hash_init;
+use crate::zend_dump::zend_dump_op_array;
 use php_zend_helpers::decl5::{get_binary_op};
 use php_zend_helpers::core_api2::{zend_str_tolower};
 use crate::block_pass::zend_optimizer_get_persistent_constant;
@@ -21,13 +29,8 @@ use crate::optimize_func_calls::zend_optimize_func_calls;
 use crate::optimize_temp_vars_5::zend_optimize_temporary_variables;
 use crate::pass1::zend_optimizer_pass1;
 use crate::pass3::zend_optimizer_pass3;
-use crate::zend_compile::zend_binary_op_produces_error;
-use crate::zend_compile::zend_unary_op_produces_error;
-use crate::zend_compile::zend_try_ct_eval_cast;
 use crate::zend_func_info::zend_func_info_startup;
 use crate::zend_func_info::zend_func_info_shutdown;
-use crate::zend_opcode::zend_recalc_live_ranges;
-use crate::zend_opcode::get_unary_op;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
@@ -650,7 +653,6 @@ use php_zend_helpers::zend_string_tolower;
 
 use php_zend_helpers::zend_arena_create;
 
-use crate::zend_API::zend_arena_destroy as zend_arena_destroy;
 use php_zend_helpers::zend_arena_alloc;
 
 use php_zend_helpers::zend_vm_calc_used_stack;

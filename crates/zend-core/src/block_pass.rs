@@ -547,7 +547,7 @@ pub const CONST_NO_FILE_CACHE: ::core::ffi::c_int =
 pub const CONST_DEPRECATED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-pub(crate) unsafe extern "C" fn zend_get_special_const(
+pub unsafe extern "C" fn zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,
 ) -> *mut zend_constant {

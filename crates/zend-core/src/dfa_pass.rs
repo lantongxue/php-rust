@@ -1,7 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_hash::_zend_new_array_0;
+use crate::zend_hash::_zend_new_array_0;
 use php_zend_helpers::decl7::{zend_build_ssa, zend_ssa_find_false_dependencies};
 use crate::dce::dce_optimize_op_array;
 use php_zend_helpers::core_api::{_zend_new_array, zend_binary_strcasecmp, zend_hash_add, zend_hash_find, zend_hash_index_add, zend_hash_index_find, zend_is_true};

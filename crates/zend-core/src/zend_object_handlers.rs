@@ -1,21 +1,31 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
-use php_zend_core::zend_lazy_objects::zend_lazy_object_get_instance;
-use php_zend_core::zend_lazy_objects::zend_lazy_object_init;
-use php_zend_core::zend_alloc::_ecalloc;
-use php_zend_core::zend_alloc::_efree_huge;
-use php_zend_core::zend_alloc::_efree_large;
-use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_core::zend_hash::zend_hash_del;
-use php_zend_core::zend_string::zend_string_concat3;
+extern "C" {
+    fn zend_object_released_while_assigning_to_property_error(info: *const zend_property_info);
+    fn zend_wrong_parameter_error(error_code: ::core::ffi::c_int, num: uint32_t, name: *mut ::core::ffi::c_char, expected_type: zend_expected_type, arg: *mut zval);
+    fn zend_wrong_parameters_none_error();
+    fn execute_ex(ex: *mut zend_execute_data);
+    fn zend_asymmetric_visibility_property_modification_error(prop_info: *const zend_property_info, operation: *const ::core::ffi::c_char);
+    fn zend_ref_del_type_source(source_list: *mut zend_property_info_source_list, prop: *const zend_property_info);
+    fn zend_call_known_instance_method_with_2_params(fn_0: *mut zend_function, object: *mut zend_object, retval_ptr: *mut zval, param1: *mut zval, param2: *mut zval);
+    fn zend_verify_prop_assignable_by_ref_ex(prop_info: *const zend_property_info, orig_val: *mut zval, strict: bool, context: zend_verify_prop_assignable_by_ref_context) -> bool;
+    fn zend_std_get_properties_ex(object: *mut zend_object) -> *mut HashTable;
+    fn zend_hash_add_new_ptr(ht: *mut HashTable, key: *mut zend_string, pData: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
+    fn zend_copy_to_variable(variable_ptr: *mut zval, value: *mut zval, value_type: uint8_t);
+}
+use crate::zend_lazy_objects::zend_lazy_object_get_instance;
+use crate::zend_lazy_objects::zend_lazy_object_init;
+use crate::zend_alloc::_ecalloc;
+use crate::zend_alloc::_efree_huge;
+use crate::zend_alloc::_efree_large;
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_hash::zend_hash_del;
+use crate::zend_string::zend_string_concat3;
 use php_zend_helpers::core_api2::{zend_compare, zend_compare_symbol_tables, zend_get_executed_scope, zend_str_tolower_copy, zend_unmangle_property_name_ex};
-use crate::zend_execute::zend_object_released_while_assigning_to_property_error;
 use php_zend_helpers::core_api::{_zend_new_array, zend_array_dup, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_find, zend_hash_find_known_hash, zend_is_true, zend_throw_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{strcmp, strlen};
-use crate::zend_API::zend_wrong_parameter_error;
-use crate::zend_API::zend_wrong_parameters_none_error;
 use crate::zend_alloc::_efree;
 use crate::zend_alloc::_efree_1024;
 use crate::zend_alloc::_efree_112;
@@ -47,10 +57,6 @@ use crate::zend_alloc::_efree_80;
 use crate::zend_alloc::_efree_896;
 use crate::zend_alloc::_efree_8;
 use crate::zend_alloc::_efree_96;
-use crate::zend_execute::execute_ex;
-use crate::zend_execute::zend_asymmetric_visibility_property_modification_error;
-use crate::zend_execute::zend_ref_del_type_source;
-use crate::zend_execute_API::zend_call_known_instance_method_with_2_params;
 use crate::zend_hash::_zend_hash_init;
 use crate::zend_hash::zend_hash_real_init_mixed;
 use crate::zend_objects::zend_object_std_dtor;
@@ -59,7 +65,6 @@ use crate::zend_objects_API::zend_objects_store_del;
 use crate::zend_variables::rc_dtor_func;
 use crate::zend_variables::zval_copy_ctor_func;
 use crate::zend_variables::zval_ptr_dtor;
-use crate::zend_execute::zend_verify_prop_assignable_by_ref_ex;
 use crate::zend_lazy_objects::zend_lazy_object_get_flags;
 use crate::zend_lazy_objects::zend_lazy_object_debug_info;
 use crate::zend_lazy_objects::zend_lazy_object_get_gc;
@@ -580,7 +585,6 @@ pub const ZEND_DYNAMIC_PROPERTY_OFFSET: uintptr_t =
     -(1 as ::core::ffi::c_int) as intptr_t as uintptr_t;
 pub const ZEND_PROPERTY_NOT_EMPTY: ::core::ffi::c_int = ZEND_ISEMPTY;
 pub const ZEND_PROPERTY_EXISTS: ::core::ffi::c_int = 0x2 as ::core::ffi::c_int;
-use crate::zend_API::zend_std_get_properties_ex as zend_std_get_properties_ex;
 pub const ZEND_ACC_PUBLIC: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int;
 pub const ZEND_ACC_PROTECTED: ::core::ffi::c_int =
@@ -688,7 +692,6 @@ pub const HASH_FLAG_HAS_EMPTY_IND: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 5 as ::core::ffi::c_int;
 use php_zend_helpers::zend_hash_num_elements;
 
-use crate::zend_inheritance::zend_hash_add_new_ptr as zend_hash_add_new_ptr;
 use php_zend_helpers::zend_hash_find_ptr;
 
 use php_zend_helpers::_zend_hash_append_ex;
@@ -5992,7 +5995,6 @@ use php_zend_helpers::zend_string_tolower;
 
 use php_zend_helpers::zend_unwrap_reference;
 
-use crate::zend_API::zend_copy_to_variable as zend_copy_to_variable;
 #[inline(always)]
 unsafe extern "C" fn zend_assign_to_variable_ex(
     mut variable_ptr: *mut zval,

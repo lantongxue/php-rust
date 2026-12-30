@@ -2,10 +2,12 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
-use php_zend_core::zend_string::zend_string_concat2;
-use php_zend_core::zend_string::zend_string_concat3;
-use php_zend_core::zend_string::zend_string_hash_func;
-use crate::zend_compile::zend_create_member_string;
+extern "C" {
+    fn zend_create_member_string(class_name: *mut zend_string, member_name: *mut zend_string) -> *mut zend_string;
+}
+use crate::zend_string::zend_string_concat2;
+use crate::zend_string::zend_string_concat3;
+use crate::zend_string::zend_string_hash_func;
 use php_zend_helpers::core_api::{zend_hash_add, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find};
 use php_zend_helpers::sys::{memset};
 use crate::zend_hash::_zend_hash_init;

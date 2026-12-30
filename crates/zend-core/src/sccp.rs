@@ -2,11 +2,11 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
-use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_core::zend_hash::zend_hash_compare;
-use php_zend_core::zend_hash::zend_hash_del;
-use php_zend_core::zend_hash::zend_hash_index_del;
-use php_zend_core::zend_dump::zend_dump_var;
+use crate::zend_hash::_zend_new_array_0;
+use crate::zend_hash::zend_hash_compare;
+use crate::zend_hash::zend_hash_del;
+use crate::zend_hash::zend_hash_index_del;
+use crate::zend_dump::zend_dump_var;
 use php_zend_helpers::core_api2::{zend_compare, zend_is_identical};
 use crate::zend_dump::zend_dump_ht;
 use php_zend_helpers::core_api::{_zend_new_array, zend_array_destroy, zend_array_dup, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zval_ptr_dtor};
