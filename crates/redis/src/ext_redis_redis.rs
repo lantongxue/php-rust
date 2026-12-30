@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_call_user_function_impl, zend_llist_destroy, zend_register_internal_class_with_flags};
 use php_c2rust_session::ext_session_session::php_session_register_module;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, ap_php_snprintf, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_hash_get_current_data_ex, zend_hash_index_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_str_find, zend_long_to_str, zend_object_std_dtor, zend_object_std_init, zend_spprintf, zend_throw_error, zend_throw_exception, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _safe_emalloc};
@@ -1297,11 +1298,6 @@ extern "C" {
     fn redis_add_reply_callback(redis_sock: *mut RedisSock) -> *mut fold_item;
     fn srand(__seed: ::core::ffi::c_uint);
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -1309,15 +1305,6 @@ extern "C" {
         access_type: ::core::ffi::c_int,
         doc_comment: *mut zend_string,
     ) -> *mut zend_class_constant;
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
-    fn zend_llist_destroy(l: *mut zend_llist);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;

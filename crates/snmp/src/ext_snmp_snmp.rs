@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{convert_to_boolean, zend_register_internal_class_with_flags, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_write_property};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_hash_destroy, zend_hash_update, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup, _safe_emalloc};
@@ -24,36 +25,6 @@ extern "C" {
         member: *mut zend_string,
         silent: ::core::ffi::c_int,
     ) -> *mut _zend_property_info;
-    fn zend_std_get_property_ptr_ptr(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
-    fn zend_std_read_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-        rv: *mut zval,
-    ) -> *mut zval;
-    fn zend_std_write_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        value: *mut zval,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
-    fn zend_std_has_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        has_set_exists: ::core::ffi::c_int,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -78,7 +49,6 @@ extern "C" {
         value: *mut zval,
     );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn convert_to_boolean(op: *mut zval);
     fn zend_reset_lc_ctype_locale();
     static mut executor_globals: zend_executor_globals;
     fn zend_verify_property_type(

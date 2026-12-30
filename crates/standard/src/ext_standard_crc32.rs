@@ -23,13 +23,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
@@ -286,6 +280,7 @@ pub const X86_CRC32: X86_CRC32_TYPE = 0;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{_php_stream_read};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 

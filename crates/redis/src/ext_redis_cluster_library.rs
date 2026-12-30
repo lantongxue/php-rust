@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_write, zend_call_function, zend_llist_add_element, zend_llist_count, zend_llist_destroy, zend_llist_init, zend_register_persistent_resource_ex};
 use php_c2rust_main::main_streams::_php_stream_getc;
 use php_zend_helpers::core_api::{__zend_calloc, _safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_double_ex, add_next_index_bool, add_next_index_double, add_next_index_long, add_next_index_null, add_next_index_stringl, ap_php_snprintf, php_error_docref, zend_error_noreturn, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_index_find, zend_hash_str_add_empty_element, zend_is_true, zend_throw_exception, zend_throw_exception_ex, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _ecalloc, _efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup, _safe_emalloc};
@@ -29,11 +30,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn redis_sock_read_bulk_reply(
         redis_sock: *mut RedisSock,
         bytes: ::core::ffi::c_int,
@@ -170,19 +166,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn zend_call_function(
-        fci: *mut zend_fcall_info,
-        fci_cache: *mut zend_fcall_info_cache,
-    ) -> zend_result;
-    fn zend_llist_init(
-        l: *mut zend_llist,
-        size: size_t,
-        dtor: llist_dtor_func_t,
-        persistent: ::core::ffi::c_uchar,
-    );
-    fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
-    fn zend_llist_destroy(l: *mut zend_llist);
-    fn zend_llist_count(l: *mut zend_llist) -> size_t;
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
@@ -199,11 +182,6 @@ extern "C" {
         swp: swap_func_t,
     );
     static mut executor_globals: zend_executor_globals;
-    fn zend_register_persistent_resource_ex(
-        key: *mut zend_string,
-        rsrc_pointer: *mut ::core::ffi::c_void,
-        rsrc_type: ::core::ffi::c_int,
-    ) -> *mut zend_resource;
     fn redis_cmd_free_ex(cmd: *mut RedisCmd, free_ctx: ::core::ffi::c_int);
 }
 pub type size_t = usize;

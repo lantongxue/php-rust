@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{get_active_function_name, zend_try_assign_typed_ref_empty_string, zend_try_assign_typed_ref_long, zend_try_assign_typed_ref_string};
 use php_c2rust_main::main_output::php_output_get_start_filename;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, php_error_docref, zend_argument_count_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_is_true, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_safe_dtor};
 use php_zend_helpers::sys::{strpbrk};
@@ -30,12 +31,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn zend_try_assign_typed_ref_long(ref_0: *mut zend_reference, lval: zend_long) -> zend_result;
-    fn zend_try_assign_typed_ref_empty_string(ref_0: *mut zend_reference) -> zend_result;
-    fn zend_try_assign_typed_ref_string(
-        ref_0: *mut zend_reference,
-        string: *const ::core::ffi::c_char,
-    ) -> zend_result;
     fn zend_parse_arg_long_slow(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
     fn zend_llist_apply_with_argument(
         l: *mut zend_llist,
@@ -43,7 +38,6 @@ extern "C" {
         arg: *mut ::core::ffi::c_void,
     );
     static mut zend_empty_string: *mut zend_string;
-    fn get_active_function_name() -> *const ::core::ffi::c_char;
     fn difftime(__time1: time_t, __time0: time_t) -> ::core::ffi::c_double;
     fn php_time() -> time_t;
     fn php_format_date(

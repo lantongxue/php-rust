@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_write, php_output_write};
 use php_c2rust_main::main_snprintf::php_conv_fp;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_count_error, zend_error_noreturn, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
@@ -44,12 +45,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn zend_gcvt(
         value: ::core::ffi::c_double,
         ndigit: ::core::ffi::c_int,

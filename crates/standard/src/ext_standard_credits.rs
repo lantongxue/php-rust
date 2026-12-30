@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{php_output_write};
 use crate::ext_standard_info::php_info_print_table_colspan_header;
 use php_zend_helpers::core_api::{php_info_print_table_header, php_info_print_table_row};
 use crate::ext_standard_info::php_info_print_table_end;
@@ -15,7 +16,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

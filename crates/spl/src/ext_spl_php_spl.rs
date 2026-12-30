@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_helpers::core_api2::{zend_is_callable_ex, zend_lookup_class_ex, zend_str_tolower_copy};
 use crate::ext_spl_directory::spl_ce_SplFileInfo;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_object, add_next_index_str, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_destroy, zend_hash_add, zend_hash_clean, zend_hash_del_bucket, zend_hash_destroy, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_hash_real_init_mixed, zend_hash_rehash, zend_parse_parameters, zend_spprintf, zend_strpprintf, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup};
@@ -104,14 +105,6 @@ extern "C" {
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn destroy_op_array(op_array: *mut zend_op_array);
     fn zend_destroy_static_vars(op_array: *mut zend_op_array);
-    fn zend_is_callable_ex(
-        callable: *mut zval,
-        object: *mut zend_object,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-        fcc: *mut zend_fcall_info_cache,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> bool;
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -123,21 +116,11 @@ extern "C" {
     );
     fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn zend_str_tolower_copy(
-        dest: *mut ::core::ffi::c_char,
-        source: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_autoload:
         php_zend_layout::OptRustFn2<*mut zend_string, *mut zend_string, *mut zend_class_entry>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn zend_lookup_class_ex(
-        name: *mut zend_string,
-        lcname: *mut zend_string,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

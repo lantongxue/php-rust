@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_helpers::core_api2::{zend_objects_clone_members, zend_register_internal_class_with_flags, zend_register_internal_interface};
 use crate::ext_random_engine_pcgoneseq128xslrr64::php_random_algo_pcgoneseq128xslrr64;
 use php_zend_helpers::core_api::{__zend_calloc, object_properties_init, zend_argument_value_error, zend_class_implements, zend_error, zend_object_std_dtor, zend_object_std_init, zend_register_long_constant, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -58,14 +59,6 @@ extern "C" {
     fn PHP_SHA1InitArgs(_: *mut PHP_SHA1_CTX, _: *mut HashTable);
     fn PHP_SHA1Final(_: *mut ::core::ffi::c_uchar, _: *mut PHP_SHA1_CTX);
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_register_internal_interface(
-        orig_class_entry: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -78,7 +71,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_clone_members(new_object: *mut zend_object, old_object: *mut zend_object);
     fn zend_register_internal_enum(
         name: *const ::core::ffi::c_char,
         type_0: uint8_t,

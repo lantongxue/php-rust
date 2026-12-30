@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateReal, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, get_active_function_name, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_string, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_register_stringl_constant, zend_unregister_ini_entries_ex};
 use php_c2rust_random::ext_random_engine_pcgoneseq128xslrr64::php_random_pcgoneseq128xslrr64_seed128;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_assoc_bool_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_string_ex, add_assoc_zval_ex, add_next_index_str, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_hash_clean, zend_hash_del, zend_hash_find, zend_hash_str_find, zend_hash_update, zend_hash_update_ind, zend_is_true, zend_long_to_str, zend_parse_parameters, zend_register_long_constant, zend_spprintf, zend_throw_error, zend_type_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup};
@@ -76,15 +77,6 @@ extern "C" {
         jit: bool,
         auto_global_callback: zend_auto_global_callback,
     ) -> zend_result;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn zend_alter_ini_entry(
         name: *mut zend_string,
         new_value: *mut zend_string,
@@ -106,84 +98,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
     ) -> zend_result;
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_ini_string(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
-    fn zend_ini_parse_quantity_warn(
-        value: *mut zend_string,
-        setting: *mut zend_string,
-    ) -> zend_long;
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLongGEZero(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateReal(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStr(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStrNotEmpty(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_register_internal_interface(
-        orig_class_entry: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
     fn zend_delete_global_variable(name: *mut zend_string) -> zend_result;
     fn zend_parse_arg_long_slow(
         arg: *const zval,
@@ -200,21 +114,10 @@ extern "C" {
     ) -> uint8_t;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn get_active_function_name() -> *const ::core::ffi::c_char;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_get_executed_lineno() -> uint32_t;
     fn zend_get_constant_str(
         name: *const ::core::ffi::c_char,
         name_len: size_t,
     ) -> *mut zval;
-    fn zend_register_stringl_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        strval: *const ::core::ffi::c_char,
-        strlen_0: size_t,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{tsrm_realpath, zend_fetch_resource_ex, zend_str_tolower_dup, zend_strndup};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_switch_context;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, zend_error, zend_hash_del, zend_hash_destroy, zend_hash_str_add, zend_hash_str_del, zend_hash_str_find, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup, _safe_emalloc};
@@ -85,25 +86,8 @@ extern "C" {
         name: *const ::core::ffi::c_char,
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
-    fn zend_strndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_str_tolower_dup(
-        source: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_resource_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut file_globals: php_file_globals;
     fn xmlFreeDoc(cur: xmlDocPtr);
     fn xmlSearchNs(

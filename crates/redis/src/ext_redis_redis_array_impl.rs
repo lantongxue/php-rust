@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_call_user_function_impl, zend_call_function, zend_ini_string, zend_is_callable_ex};
 use crate::ext_redis_library::redis_hash_str_find_type;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, php_error_docref, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add_empty_element, zend_hash_str_find, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup};
@@ -40,31 +41,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
         retry_interval: ::core::ffi::c_long,
     ) -> *mut RedisSock;
-    fn zend_ini_string(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_is_callable_ex(
-        callable: *mut zval,
-        object: *mut zend_object,
-        check_flags: uint32_t,
-        callable_name: *mut *mut zend_string,
-        fcc: *mut zend_fcall_info_cache,
-        error: *mut *mut ::core::ffi::c_char,
-    ) -> bool;
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
-    fn zend_call_function(
-        fci: *mut zend_fcall_info,
-        fci_cache: *mut zend_fcall_info_cache,
-    ) -> zend_result;
     static mut sapi_module: sapi_module_struct;
 }
 pub type __uint8_t = u8;

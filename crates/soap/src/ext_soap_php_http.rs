@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_call_user_function_impl, _php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_write, add_index_bool, add_index_str, add_index_stringl, convert_to_null, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex, zend_fetch_resource_ex};
 use php_c2rust_standard::ext_standard_md5::make_digest;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, zend_argument_value_error, zend_array_dup, zend_hash_index_find, zend_hash_str_find, zend_spprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
@@ -26,17 +27,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
     fn PHP_MD5Update(
         ctx: *mut PHP_MD5_CTX,
         data: *const ::core::ffi::c_void,
@@ -44,12 +34,6 @@ extern "C" {
     );
     fn PHP_MD5InitArgs(context: *mut PHP_MD5_CTX, args: *mut HashTable);
     fn PHP_MD5Final(result: *mut ::core::ffi::c_uchar, ctx: *mut PHP_MD5_CTX);
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn php_uri_struct_free(uri: *mut php_uri);
     fn php_uri_parse_to_struct(
         uri_parser: *const php_uri_parser,
@@ -59,22 +43,6 @@ extern "C" {
         silent: bool,
     ) -> *mut php_uri;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn add_index_bool(arg: *mut zval, index: zend_ulong, b: bool);
-    fn add_index_str(arg: *mut zval, index: zend_ulong, str: *mut zend_string);
-    fn add_index_stringl(
-        arg: *mut zval,
-        index: zend_ulong,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,
@@ -85,26 +53,8 @@ extern "C" {
         named_params: *mut HashTable,
     );
     static mut zend_empty_string: *mut zend_string;
-    fn convert_to_null(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
-    fn zend_fetch_resource_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_fetch_resource2_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,

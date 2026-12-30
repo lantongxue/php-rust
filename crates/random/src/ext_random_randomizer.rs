@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_helpers::core_api2::{zend_read_property, zend_update_property};
 use php_c2rust_standard::ext_standard_array::php_array_data_shuffle;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::sys::{memcpy, strlen};
@@ -35,21 +36,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_update_property(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: *mut zval,
-    );
-    fn zend_read_property(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
     fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
     static mut executor_globals: zend_executor_globals;
     static mut random_ce_Random_BrokenRandomEngineError: *mut zend_class_entry;

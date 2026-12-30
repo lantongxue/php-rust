@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{convert_to_null, zend_read_property_ex, zend_register_internal_class_with_flags};
 use crate::ext_sodium_sodium_pwhash::zm_startup_sodium_password_hash;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_long, add_next_index_str, add_next_index_stringl, php_info_print_table_row, zend_argument_error, zend_error, zend_error_noreturn, zend_hash_find, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_throw_exception, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
@@ -15,22 +16,9 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_read_property_ex(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *mut zend_string,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn convert_to_null(op: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn sodium_version_string() -> *const ::core::ffi::c_char;

@@ -24,11 +24,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
     fn zend_alter_ini_entry_ex(
         name: *mut zend_string,
         new_value: *mut zend_string,
@@ -36,20 +31,8 @@ extern "C" {
         stage: ::core::ffi::c_int,
         force_change: bool,
     ) -> zend_result;
-    fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
-    fn zend_ini_boolean_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_executed_filename_ex() -> *mut zend_string;
-    fn zend_get_executed_lineno() -> uint32_t;
     static mut zend_ce_throwable: *mut zend_class_entry;
     fn zend_exception_error(
         exception: *mut zend_object,
@@ -402,6 +385,7 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{_call_user_function_impl, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_value_error, zend_is_true, zend_throw_exception, zend_throw_exception_internal, zend_throw_unwind_exit, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};

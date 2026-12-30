@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_call_user_function_impl};
 use crate::ext_session_session::php_session_create_id;
 use php_zend_helpers::core_api::{_zend_bailout, php_error_docref, zend_throw_error, zend_type_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::sys::{__sigsetjmp, strlen};
@@ -9,14 +10,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     static mut executor_globals: zend_executor_globals;
 }
 pub type __uint128_t = u128;

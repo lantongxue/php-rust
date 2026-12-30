@@ -1,7 +1,6 @@
+use php_zend_helpers::core_api2::{php_output_write};
 use php_zend_helpers::sys::{strlen};
-extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-}
+
 pub type size_t = usize;
 pub unsafe fn php_info_print_css() {
     let mut __str: *const ::core::ffi::c_char =

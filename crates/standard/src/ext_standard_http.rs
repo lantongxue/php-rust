@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{zend_ini_parse_quantity, zend_string_concat2, zend_string_concat3, zend_unmangle_property_name_ex};
 use crate::ext_standard_url::php_url_encode;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_argument_type_error, zend_binary_strcasecmp, zend_error, zend_spprintf, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -61,28 +62,6 @@ extern "C" {
         prop_info_name: *mut zend_string,
         is_dynamic: bool,
     ) -> zend_result;
-    fn zend_unmangle_property_name_ex(
-        name: *const zend_string,
-        class_name: *mut *const ::core::ffi::c_char,
-        prop_name: *mut *const ::core::ffi::c_char,
-        prop_len: *mut size_t,
-    ) -> zend_result;
-    fn zend_ini_parse_quantity(value: *mut zend_string, errstr: *mut *mut zend_string)
-        -> zend_long;
-    fn zend_string_concat2(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-    ) -> *mut zend_string;
-    fn zend_string_concat3(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-        str3: *const ::core::ffi::c_char,
-        str3_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
     fn zend_double_to_str(num: ::core::ffi::c_double) -> *mut zend_string;

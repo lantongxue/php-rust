@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{convert_to_long};
 use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
 use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_str_find, zend_is_true, zend_value_error, zend_zval_value_name, zval_try_get_string_func};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -9,7 +10,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    fn convert_to_long(op: *mut zval);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

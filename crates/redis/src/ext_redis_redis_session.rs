@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_ini_long, zend_ini_string, zend_string_concat2};
 use php_c2rust_session::ext_session_session::php_session_create_id;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_binary_strcasecmp, zend_error_noreturn, zend_spprintf, zend_strpprintf, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup};
@@ -118,22 +119,6 @@ extern "C" {
         failover: ::core::ffi::c_int,
         persistent: ::core::ffi::c_int,
     ) -> *mut redisCluster;
-    fn zend_ini_long(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-    ) -> zend_long;
-    fn zend_ini_string(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_string_concat2(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
     fn php_random_bytes(
         bytes: *mut ::core::ffi::c_void,

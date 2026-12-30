@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_call_user_function_impl, zend_binary_strncasecmp, zend_read_property, zend_unmangle_property_name_ex, zend_update_property};
 use php_c2rust_standard::ext_standard_basic_functions::php_get_nan;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, ap_php_snprintf, object_init_ex, zend_array_dup, zend_error, zend_hash_destroy, zend_hash_index_find, zend_hash_index_update, zend_hash_str_del, zend_hash_str_find, zend_is_true, zend_long_to_str, zend_value_error, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup, _safe_emalloc};
@@ -58,45 +59,16 @@ extern "C" {
         ns: *const ::core::ffi::c_char,
     ) -> xmlAttrPtr;
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn zend_unmangle_property_name_ex(
-        name: *const zend_string,
-        class_name: *mut *const ::core::ffi::c_char,
-        prop_name: *mut *const ::core::ffi::c_char,
-        prop_len: *mut size_t,
-    ) -> zend_result;
-    fn zend_update_property(
-        scope: *const zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: *mut zval,
-    );
     fn zend_unset_property(
         scope: *const zend_class_entry,
         object: *mut zend_object,
         name: *const ::core::ffi::c_char,
         name_length: size_t,
     );
-    fn zend_read_property(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
     fn array_set_zval_key(
         ht: *mut HashTable,
         key: *mut zval,
         value: *mut zval,
-    ) -> zend_result;
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
     ) -> zend_result;
     fn zend_gcvt(
         value: ::core::ffi::c_double,
@@ -110,13 +82,6 @@ extern "C" {
         instance_ce: *const zend_class_entry,
         ce: *const zend_class_entry,
     ) -> bool;
-    fn zend_binary_strncasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-        length: size_t,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_fetch_class(
         class_name: *mut zend_string,
