@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stream::zend_stream_init_filename_ex;
+use php_zend_core::zend_stream::zend_stream_open;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_core::zend_virtual_cwd::virtual_file_ex;
 use php_zend_helpers::core_api2::{zend_get_executed_filename_ex};
@@ -51,8 +53,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
-    fn zend_stream_open(handle: *mut zend_file_handle) -> zend_result;
     static mut executor_globals: zend_executor_globals;
     fn zend_is_executing() -> bool;
     fn php_stream_locate_url_wrapper(
@@ -856,12 +856,12 @@ pub unsafe extern "C" fn php_fopen_primary_script(
     );
     orig_display_errors = php_zend_type_core::value_is_nonzero(core_globals.display_errors);
     core_globals.display_errors = 0 as uint8_t;
-    zend_stream_init_filename_ex(file_handle, filename as *mut zend_string);
+    zend_stream_init_filename_ex(file_handle as *mut _, filename as *mut zend_string);
     (*file_handle).primary_script = true;
     if php_zend_type_core::ptr_is_present(filename.is_null()) {
         zend_string_delref(filename as *mut zend_string);
     }
-    if zend_stream_open(file_handle) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
+    if zend_stream_open(file_handle as *mut _) as ::core::ffi::c_int == FAILURE as ::core::ffi::c_int {
         core_globals.display_errors = orig_display_errors as uint8_t;
         if php_zend_type_core::ptr_is_present(sapi_globals.request_info.path_translated.is_null()) {
             _efree(sapi_globals.request_info.path_translated as *mut ::core::ffi::c_void);

@@ -1,3 +1,13 @@
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_highlight::zend_html_puts;
+use php_zend_core::zend_string::zend_interned_strings_activate;
+use php_zend_core::zend_string::zend_interned_strings_deactivate;
+use php_zend_core::zend_string::zend_interned_strings_dtor;
+use php_zend_core::zend_string::zend_interned_strings_switch_storage;
+use php_zend_core::zend_list::zend_register_list_destructors_ex;
+use php_zend_core::zend_stream::zend_stream_init;
+use php_zend_core::zend_stream::zend_stream_init_filename;
+use php_zend_core::zend_stream::zend_stream_shutdown;
 use php_zend_core::zend_smart_str::smart_string_append_printf;
 use php_zend_core::zend_virtual_cwd::cwd_globals;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
@@ -14,7 +24,7 @@ use php_zend_core::zend_observer::zend_observer_startup;
 use php_zend_core::zend_extensions::zend_startup_extensions;
 use php_zend_helpers::decl5::{get_zend_version};
 use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
-use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_stream_init, zend_stream_shutdown, zend_unregister_ini_entries_ex};
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_unregister_ini_entries_ex};
 use crate::main_streams::_php_stream_read;
 use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_error_zstr, zend_hash_add_empty_element, zend_long_to_str, zend_parse_parameters, zend_register_bool_constant, zend_register_double_constant, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
@@ -177,19 +187,10 @@ extern "C" {
     fn zend_memory_usage(real_usage: bool) -> size_t;
     fn zend_mm_set_max_allocs(max_allocs: uint64_t);
     fn zend_mm_max_allocs_hit() -> bool;
-    fn zend_interned_strings_dtor();
-    fn zend_interned_strings_activate();
-    fn zend_interned_strings_deactivate();
-    fn zend_interned_strings_switch_storage(request: bool);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     fn gc_globals_ctor();
     fn gc_globals_dtor();
-    fn zend_stream_init_filename(
-        handle: *mut zend_file_handle,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     fn zend_update_current_locale();
     fn zend_reset_lc_ctype_locale();
     static mut compiler_globals: _zend_compiler_globals;
@@ -198,12 +199,6 @@ extern "C" {
     fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
     fn zend_unset_timeout();
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
-    fn zend_register_list_destructors_ex(
-        ld: rsrc_dtor_func_t,
-        pld: rsrc_dtor_func_t,
-        type_name: *const ::core::ffi::c_char,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut le_index_ptr: ::core::ffi::c_int;
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
     fn OnChangeBrowscap(
@@ -222,7 +217,6 @@ extern "C" {
         filename: *const ::core::ffi::c_char,
         filename_len: size_t,
     );
-    fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     fn php_basic_early_rinit();
     fn php_call_shutdown_functions();
     fn php_free_shutdown_functions();
@@ -4255,7 +4249,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 != 0
         {
-            zend_stream_init_filename(&raw mut prepend_file, core_globals.auto_prepend_file);
+            zend_stream_init_filename((&raw mut prepend_file) as *mut _, core_globals.auto_prepend_file);
             prepend_file_p = &raw mut prepend_file;
         }
         if php_zend_type_core::ptr_is_present(core_globals.auto_append_file.is_null())
@@ -4264,7 +4258,7 @@ pub unsafe extern "C" fn php_execute_script_ex(
                 .offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
                 != 0
         {
-            zend_stream_init_filename(&raw mut append_file, core_globals.auto_append_file);
+            zend_stream_init_filename((&raw mut append_file) as *mut _, core_globals.auto_append_file);
             append_file_p = &raw mut append_file;
         }
         if core_globals.max_input_time != -(1 as ::core::ffi::c_int) as zend_long {
@@ -4301,10 +4295,10 @@ pub unsafe extern "C" fn php_execute_script_ex(
     }
     executor_globals.bailout = __orig_bailout;
     if php_zend_type_core::ptr_is_present(prepend_file_p.is_null()) {
-        zend_destroy_file_handle(prepend_file_p);
+        zend_destroy_file_handle(prepend_file_p as *mut _);
     }
     if php_zend_type_core::ptr_is_present(append_file_p.is_null()) {
-        zend_destroy_file_handle(append_file_p);
+        zend_destroy_file_handle(append_file_p as *mut _);
     }
     if php_zend_type_core::ptr_is_present(executor_globals.exception.is_null()) {
         let mut __orig_bailout_0: *mut sigjmp_buf = executor_globals.bailout;

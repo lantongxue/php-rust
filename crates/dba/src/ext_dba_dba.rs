@@ -1,8 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_list::zend_register_list_destructors_ex;
+use php_zend_core::zend_list::zend_register_persistent_resource_ex;
 use php_zend_helpers::decl4::{dba_delete_cdb, dba_delete_db1, dba_delete_db4, dba_delete_dbm, dba_delete_flatfile, dba_delete_gdbm, dba_delete_inifile, dba_delete_lmdb, dba_delete_ndbm, dba_delete_tcadb, dba_exists_cdb, dba_exists_db1, dba_exists_db4, dba_exists_dbm, dba_exists_flatfile, dba_exists_gdbm, dba_exists_inifile, dba_exists_lmdb, dba_exists_ndbm, dba_exists_tcadb, dba_fetch_cdb, dba_fetch_db1, dba_fetch_db4, dba_fetch_dbm, dba_fetch_flatfile, dba_fetch_gdbm, dba_fetch_inifile, dba_fetch_lmdb, dba_fetch_ndbm, dba_fetch_tcadb, dba_firstkey_cdb, dba_firstkey_db1, dba_firstkey_db4, dba_firstkey_dbm, dba_firstkey_flatfile, dba_firstkey_gdbm, dba_firstkey_inifile, dba_firstkey_lmdb, dba_firstkey_ndbm, dba_firstkey_tcadb, dba_info_cdb, dba_info_db1, dba_info_db4, dba_info_dbm, dba_info_flatfile, dba_info_gdbm, dba_info_inifile, dba_info_lmdb, dba_info_ndbm, dba_info_tcadb, dba_nextkey_cdb, dba_nextkey_db1, dba_nextkey_db4, dba_nextkey_dbm, dba_nextkey_flatfile, dba_nextkey_gdbm, dba_nextkey_inifile, dba_nextkey_lmdb, dba_nextkey_ndbm, dba_nextkey_tcadb, dba_open_cdb, dba_open_db1, dba_open_db4, dba_open_dbm, dba_open_flatfile, dba_open_gdbm, dba_open_inifile, dba_open_lmdb, dba_open_ndbm, dba_open_tcadb, dba_optimize_cdb, dba_optimize_db1, dba_optimize_db4, dba_optimize_dbm, dba_optimize_flatfile, dba_optimize_gdbm, dba_optimize_inifile, dba_optimize_lmdb, dba_optimize_ndbm, dba_optimize_tcadb, dba_sync_cdb, dba_sync_db1, dba_sync_db4, dba_sync_dbm, dba_sync_flatfile, dba_sync_gdbm, dba_sync_inifile, dba_sync_lmdb, dba_sync_ndbm, dba_sync_tcadb, dba_update_cdb, dba_update_db1, dba_update_db4, dba_update_dbm, dba_update_flatfile, dba_update_gdbm, dba_update_inifile, dba_update_lmdb, dba_update_ndbm, dba_update_tcadb};
-use php_zend_helpers::core_api2::{OnUpdateString, _php_stream_free, _php_stream_open_wrapper_ex, add_index_str, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_persistent_resource_ex, zend_std_cast_object_tostring, zend_unregister_ini_entries_ex};
+use php_zend_helpers::core_api2::{OnUpdateString, _php_stream_free, _php_stream_open_wrapper_ex, add_index_str, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_cast_object_tostring, zend_unregister_ini_entries_ex};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_string, add_next_index_stringl, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_hash_add_new, zend_hash_apply_with_argument, zend_hash_del, zend_hash_destroy, zend_hash_find, zend_hash_get_current_data_ex, zend_hash_index_del, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_parse_parameters_ex, zend_register_long_constant, zend_spprintf, zend_strpprintf, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
@@ -35,12 +37,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
-    fn zend_register_list_destructors_ex(
-        ld: rsrc_dtor_func_t,
-        pld: rsrc_dtor_func_t,
-        type_name: *const ::core::ffi::c_char,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

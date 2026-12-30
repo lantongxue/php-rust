@@ -1,3 +1,4 @@
+use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, _call_user_function_impl, zend_ini_boolean_displayer_cb, zend_lookup_class, zend_unmangle_property_name_ex, zend_unregister_ini_entries_ex};
 use php_c2rust_session::ext_session_session::php_set_session_var;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, object_init_ex, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_array_destroy, zend_error, zend_hash_add, zend_hash_add_empty_element, zend_hash_add_new, zend_hash_destroy, zend_hash_extend, zend_hash_find, zend_hash_index_del, zend_hash_index_lookup, zend_hash_lookup, zend_hash_str_find, zend_long_to_str, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_zval_value_name, zval_copy_ctor_func, zval_ptr_dtor, zval_update_constant_ex};
@@ -79,9 +80,6 @@ extern "C" {
         obj: *mut zend_object,
         slot: *mut zval,
     ) -> *mut zend_property_info;
-    fn zend_rsrc_list_get_rsrc_type(
-        res: *mut zend_resource,
-    ) -> *const ::core::ffi::c_char;
     fn zend_get_constant(name: *mut zend_string) -> *mut zval;
     static mut core_globals: _php_core_globals;
 }

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_list::zend_list_close;
 use php_zend_core::zend_smart_str::smart_str_append_printf;
 use php_zend_core::zend_iterators::zend_iterator_dtor;
 use php_zend_helpers::decl5::{lo_close, lo_creat, lo_lseek64, lo_open, lo_read, lo_unlink, lo_write};
@@ -36,7 +37,6 @@ extern "C" {
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn zend_gc_get_status(status: *mut zend_gc_status);
     static mut executor_globals: zend_executor_globals;
-    fn zend_list_close(res: *mut zend_resource);
     static mut file_globals: php_file_globals;
     fn PQconnectdb(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;
     fn PQfinish(conn: *mut PGconn);

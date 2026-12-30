@@ -1,3 +1,5 @@
+use php_zend_core::zend_list::zend_init_rsrc_list;
+use php_zend_core::zend_stream::zend_stream_init_filename_ex;
 use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, expand_filepath, php_output_write, zend_get_executed_filename_ex, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex, zend_strndup, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_crc32::php_crc32_stream_bulk_update;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_assoc_long_ex, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_array_destroy, zend_hash_apply, zend_hash_apply_with_argument, zend_hash_clean, zend_hash_del, zend_hash_destroy, zend_hash_graceful_reverse_destroy, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_str_del, zend_spprintf, zend_strpprintf, zval_ptr_dtor};
@@ -77,13 +79,8 @@ extern "C" {
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_stream_init_filename_ex(
-        handle: *mut zend_file_handle,
-        filename: *mut zend_string,
-    );
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_init_rsrc_list();
     fn zend_get_constant_str(
         name: *const ::core::ffi::c_char,
         name_len: size_t,
@@ -7220,7 +7217,7 @@ pub unsafe extern "C" fn phar_compile_file(
                     &raw mut (*(*file_handle).filename).val as *mut ::core::ffi::c_char,
                     b".phar/stub.php\0" as *const u8 as *const ::core::ffi::c_char,
                 );
-                zend_stream_init_filename_ex(&raw mut f, name as *mut zend_string);
+                zend_stream_init_filename_ex((&raw mut f) as *mut _, name as *mut zend_string);
                 if SUCCESS as ::core::ffi::c_int
                     == zend_stream_open_function
                         .expect("non-null function pointer")(&raw mut f)

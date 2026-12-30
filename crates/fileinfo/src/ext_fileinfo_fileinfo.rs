@@ -1,7 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex, zend_fetch_resource_ex, zend_register_internal_class_with_flags};
+use php_zend_core::zend_list::zend_fetch_resource2_ex;
+use php_zend_core::zend_list::zend_fetch_resource_ex;
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, php_file_le_pstream, php_file_le_stream, zend_register_internal_class_with_flags};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
 use php_zend_helpers::core_api::{ap_php_snprintf, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_throw_error, zend_throw_exception, zend_zval_value_name};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

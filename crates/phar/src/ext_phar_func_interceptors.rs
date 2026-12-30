@@ -1,5 +1,7 @@
+use php_zend_core::zend_list::zend_fetch_resource_ex;
+use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_helpers::core_api3::{php_le_stream_context};
-use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, zend_fetch_resource_ex, zend_get_executed_filename_ex, zend_string_concat3};
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, zend_get_executed_filename_ex};
 use php_c2rust_main::main_streams::_php_stream_passthru;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref, zend_argument_value_error, zend_hash_next_index_insert, zend_hash_str_update, zend_parse_parameters, zend_parse_parameters_ex, zend_spprintf, zend_strpprintf};
 use php_zend_helpers::alloc::{_efree, _estrndup, _safe_emalloc};

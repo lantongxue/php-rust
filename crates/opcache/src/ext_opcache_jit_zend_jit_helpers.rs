@@ -58,6 +58,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals, dead_code)]
 
+use php_zend_core::zend_string::zend_string_equal_val;
 use php_zend_helpers::decl7::{_is_numeric_string_ex};
 use ::core::ffi::{c_char, c_int, c_void};
 use php_zend_helpers::alloc::{_efree, _efree_32, _emalloc, _erealloc};
@@ -3686,10 +3687,6 @@ extern "C" {
         key: *mut zend_string,
         p_data: *mut zval,
     ) -> *mut zval;
-    // zend_string_equal_val (zend_string.h:443-446): on
-    // __GNUC__ x86_64 this is a real exported function,
-    // not the static-inline fallback at 449-452.
-    fn zend_string_equal_val(s1: *const zend_string, s2: *const zend_string) -> bool;
     // zval_ptr_dtor (zend_variables.h:80).
     fn zval_ptr_dtor(zval_ptr: *mut zval);
     // zend_check_user_type_slow (zend_execute.h:111-112).
@@ -3952,7 +3949,7 @@ unsafe fn help603a_zend_string_equal_content(
     s1: *const zend_string,
     s2: *const zend_string,
 ) -> bool {
-    help603a_zstr_len(s1) == help603a_zstr_len(s2) && zend_string_equal_val(s1, s2)
+    help603a_zstr_len(s1) == help603a_zstr_len(s2) && zend_string_equal_val(s1 as *const _, s2 as *const _)
 }
 
 /// zend_unwrap_reference(op) (zend_operators.h:1015-1022),

@@ -1,3 +1,4 @@
+use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_c2rust_spl::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_stringl, php_info_print_table_row, zend_error_noreturn, zend_hash_destroy, zend_hash_str_del, zend_spprintf, zend_wrong_parameters_none_error};
@@ -24,12 +25,6 @@ extern "C" {
     ) -> *mut zend_property_info;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_register_list_destructors_ex(
-        ld: rsrc_dtor_func_t,
-        pld: rsrc_dtor_func_t,
-        type_name: *const ::core::ffi::c_char,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

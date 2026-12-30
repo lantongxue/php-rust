@@ -1,3 +1,4 @@
+use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_clean;
 use php_zend_core::zend_ptr_stack::zend_ptr_stack_destroy;
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, OnUpdateStringUnempty, zend_create_internal_iterator_zval, zend_ini_boolean_displayer_cb, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_std_has_property, zend_std_read_property, zend_std_write_property, zend_symtable_to_proptable, zend_unregister_ini_entries_ex};
@@ -173,12 +174,6 @@ extern "C" {
         property: *mut zval,
         strict: bool,
     ) -> bool;
-    fn zend_register_list_destructors_ex(
-        ld: rsrc_dtor_func_t,
-        pld: rsrc_dtor_func_t,
-        type_name: *const ::core::ffi::c_char,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut zend_ce_aggregate: *mut zend_class_entry;

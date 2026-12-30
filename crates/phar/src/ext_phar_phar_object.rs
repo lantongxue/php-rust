@@ -1,6 +1,9 @@
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_list::zend_fetch_resource2_ex;
+use php_zend_core::zend_stream::zend_stream_init_filename;
 use php_zend_core::zend_virtual_cwd::virtual_file_ex;
 use php_zend_helpers::decl4::{sapi_getenv, sapi_header_op, sapi_send_headers};
-use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, expand_filepath, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_call_function, zend_fetch_resource2_ex, zend_get_executed_filename_ex, zend_register_internal_class_with_flags, zend_strndup};
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, expand_filepath, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, php_output_write, zend_call_function, zend_get_executed_filename_ex, zend_register_internal_class_with_flags, zend_strndup};
 use php_c2rust_spl::ext_spl_directory::spl_ce_SplFileInfo;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_stringl, object_init_ex, zend_argument_value_error, zend_class_implements, zend_error, zend_hash_apply_with_argument, zend_hash_destroy, zend_hash_str_add, zend_hash_str_del, zend_hash_str_find, zend_hash_str_update, zend_parse_parameters, zend_parse_parameters_ex, zend_spprintf, zend_strpprintf, zend_throw_exception_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
@@ -115,11 +118,6 @@ extern "C" {
         param1: *mut zval,
         param2: *mut zval,
     );
-    fn zend_stream_init_filename(
-        handle: *mut zend_file_handle,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut executor_globals: zend_executor_globals;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
@@ -1303,7 +1301,7 @@ unsafe fn phar_file_action(
                     entry,
                 );
             }
-            zend_stream_init_filename(&raw mut file_handle, name);
+            zend_stream_init_filename((&raw mut file_handle) as *mut _, name);
             phar_globals.cwd = ::core::ptr::null_mut::<::core::ffi::c_char>();
             phar_globals.cwd_len = 0 as uint32_t;
             dummy.u1.type_info = IS_NULL as uint32_t;
@@ -1361,7 +1359,7 @@ unsafe fn phar_file_action(
                 _efree(name as *mut ::core::ffi::c_void);
                 new_op_array = ::core::ptr::null_mut::<zend_op_array>();
             }
-            zend_destroy_file_handle(&raw mut file_handle);
+            zend_destroy_file_handle((&raw mut file_handle) as *mut _);
             if php_zend_type_core::ptr_is_present(new_op_array.is_null()) {
                 result.u1.type_info = IS_UNDEF as uint32_t;
                 let mut __orig_bailout: *mut sigjmp_buf = executor_globals.bailout;

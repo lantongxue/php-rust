@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_stream::zend_stream_init_fp;
 use php_zend_core::zend_extensions::zend_load_extension;
 use php_zend_core::zend_extensions::zend_load_extension_handle;
 use php_zend_core::zend_llist::zend_llist_add_element;
@@ -76,12 +78,6 @@ extern "C" {
         ini_parser_cb: zend_ini_parser_cb_t,
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn zend_stream_init_fp(
-        handle: *mut zend_file_handle,
-        fp: *mut FILE,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     fn scandir(
@@ -1233,7 +1229,7 @@ pub unsafe extern "C" fn php_init_config() {
             buf: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             len: 0,
         };
-        zend_stream_init_fp(&raw mut fh, fp, filename);
+        zend_stream_init_fp((&raw mut fh) as *mut _, fp, filename);
         active_ini_hash = ::core::ptr::null_mut::<HashTable>();
         is_special_section = false_0 != 0;
         zend_parse_ini_file(
@@ -1274,7 +1270,7 @@ pub unsafe extern "C" fn php_init_config() {
             &raw mut (*tmp.value.str_0).val as *mut ::core::ffi::c_char,
             (*tmp.value.str_0).len,
         );
-        zend_destroy_file_handle(&raw mut fh);
+        zend_destroy_file_handle((&raw mut fh) as *mut _);
         if free_filename {
             _efree(filename as *mut ::core::ffi::c_void);
         }
@@ -1425,7 +1421,7 @@ pub unsafe extern "C" fn php_init_config() {
                                     as *mut FILE;
                                 if php_zend_type_core::ptr_is_present(file.is_null()) {
                                     zend_stream_init_fp(
-                                        &raw mut fh_0,
+                                        (&raw mut fh_0) as *mut _,
                                         file,
                                         &raw mut ini_file as *mut ::core::ffi::c_char,
                                     );
@@ -1456,7 +1452,7 @@ pub unsafe extern "C" fn php_init_config() {
                                             &raw mut p as *const ::core::ffi::c_void,
                                         );
                                     }
-                                    zend_destroy_file_handle(&raw mut fh_0);
+                                    zend_destroy_file_handle((&raw mut fh_0) as *mut _);
                                 }
                             }
                         }
@@ -1613,7 +1609,7 @@ pub unsafe fn php_parse_user_ini_file(
             };
             let mut ret: zend_result = FAILURE;
             zend_stream_init_fp(
-                &raw mut fh,
+                (&raw mut fh) as *mut _,
                 fopen(
                     &raw mut ini_file as *mut ::core::ffi::c_char,
                     b"r\0" as *const u8 as *const ::core::ffi::c_char,
@@ -1638,7 +1634,7 @@ pub unsafe fn php_parse_user_ini_file(
                 );
                 ret as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int;
             }
-            zend_destroy_file_handle(&raw mut fh);
+            zend_destroy_file_handle((&raw mut fh) as *mut _);
             return ret;
         }
     }

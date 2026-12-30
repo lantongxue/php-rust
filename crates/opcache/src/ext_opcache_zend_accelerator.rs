@@ -1,4 +1,9 @@
 
+use php_zend_core::zend_stream::zend_destroy_file_handle;
+use php_zend_core::zend_string::zend_interned_strings_set_request_storage_handlers;
+use php_zend_core::zend_string::zend_interned_strings_switch_storage;
+use php_zend_core::zend_stream::zend_stream_init_filename;
+use php_zend_core::zend_stream::zend_stream_init_filename_ex;
 use php_zend_core::zend_signal::zend_signal_globals;
 use php_zend_core::zend_virtual_cwd::realpath_cache_clean;
 use php_zend_core::zend_signal::zend_signal_handler_unblock;
@@ -117,22 +122,10 @@ extern "C" {
     fn zend_map_ptr_extend(last: size_t);
     static mut zend_map_ptr_static_last: size_t;
     static mut zend_map_ptr_static_size: size_t;
-    fn zend_interned_strings_set_request_storage_handlers(
-        handler: zend_new_interned_string_func_t,
-        init_handler: zend_string_init_interned_func_t,
-        init_existing_handler: zend_string_init_existing_interned_func_t,
-    );
-    fn zend_interned_strings_switch_storage(request: bool);
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
     fn gc_enable(enable: bool) -> bool;
-    fn zend_stream_init_filename(
-        handle: *mut zend_file_handle,
-        filename: *const ::core::ffi::c_char,
-    );
-    fn zend_stream_init_filename_ex(handle: *mut zend_file_handle, filename: *mut zend_string);
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_shutdown_executor_values(fast_shutdown: bool);
@@ -2642,8 +2635,7 @@ unsafe fn do_validate_timestamps(
         );
         (*file_handle).opened_path = ::core::ptr::null_mut::<zend_string>();
     }
-    zend_stream_init_filename_ex(
-        &raw mut ps_handle,
+    zend_stream_init_filename_ex((&raw mut ps_handle) as *mut _,
         (*persistent_script).script.filename as *mut zend_string,
     );
     ps_handle.opened_path = (*persistent_script).script.filename as *mut zend_string;
@@ -2654,7 +2646,7 @@ unsafe fn do_validate_timestamps(
     } else {
         FAILURE as ::core::ffi::c_int
     };
-    zend_destroy_file_handle(&raw mut ps_handle);
+    zend_destroy_file_handle((&raw mut ps_handle) as *mut _);
     return ret;
 }
 pub unsafe fn validate_timestamp_and_record(
@@ -3031,7 +3023,7 @@ pub unsafe fn zend_accel_invalidate(
             buf: ::core::ptr::null_mut::<::core::ffi::c_char>(),
             len: 0,
         };
-        zend_stream_init_filename_ex(&raw mut file_handle, realpath as *mut zend_string);
+        zend_stream_init_filename_ex((&raw mut file_handle) as *mut _, realpath as *mut zend_string);
         file_handle.opened_path = realpath as *mut zend_string;
         if php_zend_type_core::value_is_nonzero(force as ::core::ffi::c_int)
             || !accel_globals.accel_directives.validate_timestamps
@@ -3053,7 +3045,7 @@ pub unsafe fn zend_accel_invalidate(
             }
         }
         file_handle.opened_path = ::core::ptr::null_mut::<zend_string>();
-        zend_destroy_file_handle(&raw mut file_handle);
+        zend_destroy_file_handle((&raw mut file_handle) as *mut _);
         file_found = true_0 != 0;
     }
     accelerator_shm_read_unlock();
@@ -8337,7 +8329,7 @@ unsafe extern "C" fn accel_preload(
        ;
     orig_map_ptr_last = compiler_globals.map_ptr_last;
     orig_map_ptr_static_last = zend_map_ptr_static_last;
-    zend_stream_init_filename(&raw mut file_handle, config as *mut ::core::ffi::c_char);
+    zend_stream_init_filename((&raw mut file_handle) as *mut _, config as *mut ::core::ffi::c_char);
     preload_scripts = (if false {
         if ::core::mem::size_of::<HashTable>() as usize <= 8 as usize {
             _emalloc_8()
@@ -8447,7 +8439,7 @@ unsafe extern "C" fn accel_preload(
                 file_handle.opened_path,
             );
         }
-        zend_destroy_file_handle(&raw mut file_handle);
+        zend_destroy_file_handle((&raw mut file_handle) as *mut _);
         if php_zend_type_core::ptr_is_present(op_array.is_null()) {
             zend_execute(op_array, ::core::ptr::null_mut::<zval>());
             zend_exception_restore();
@@ -8558,7 +8550,7 @@ unsafe extern "C" fn accel_preload(
     core_globals.open_basedir = orig_open_basedir;
     accelerator_orig_compile_file = preload_orig_compile_file;
     accel_globals.enabled = true_0 != 0;
-    zend_destroy_file_handle(&raw mut file_handle);
+    zend_destroy_file_handle((&raw mut file_handle) as *mut _);
     if ret as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
         let mut script: *mut zend_persistent_script =
             ::core::ptr::null_mut::<zend_persistent_script>();

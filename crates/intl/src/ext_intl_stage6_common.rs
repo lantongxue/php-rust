@@ -10,6 +10,7 @@
 // (udatpg_*/ubrk_*/utext_*/u_*); ext/intl C/C++ never
 // compiled/linked as-is.
 
+use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_helpers::core_api3::{_femalloc, _safe_femalloc};
 use crate::ext_intl_stage2_common::*;
 use php_zend_helpers::alloc::{_safe_emalloc};
@@ -269,14 +270,6 @@ extern "C" {
     pub fn add_next_index_string(arg: *mut zval, value: *const ::core::ffi::c_char) -> i32;
     #[link_name = "_zend_new_array"]
     pub fn zend_new_array(size: u32) -> *mut zend_array;
-    pub fn zend_string_concat3(
-        s1: *const ::core::ffi::c_char,
-        len1: usize,
-        s2: *const ::core::ffi::c_char,
-        len2: usize,
-        s3: *const ::core::ffi::c_char,
-        len3: usize,
-    ) -> *mut zend_string;
     #[link_name = "zend_spprintf"]
     pub fn spprintf(
         buf: *mut *mut ::core::ffi::c_char,

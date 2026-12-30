@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_stream::zend_destroy_file_handle;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_core::zend_signal::zend_signal_startup;
 use php_zend_core::zend_llist::zend_llist_apply;
@@ -94,7 +95,6 @@ extern "C" {
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut sapi_module: sapi_module_struct;
@@ -5605,7 +5605,7 @@ unsafe fn main_0(
                                             php_execute_script(&raw mut file_handle);
                                         }
                                         if !file_handle.in_list {
-                                            zend_destroy_file_handle(&raw mut file_handle);
+                                            zend_destroy_file_handle((&raw mut file_handle) as *mut _);
                                         }
                                     }
                                 }
