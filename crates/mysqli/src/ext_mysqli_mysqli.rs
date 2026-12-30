@@ -694,21 +694,8 @@ pub type _zend_mysqli_globals = php_zend_layout::ZendMysqliGlobals;
 pub type MYSQLND_REVERSE_API = st_mysqlnd_reverse_api;
 pub type st_mysqlnd_reverse_api = php_zend_layout::StMysqlndReverseApi<zval, zend_module_entry, MYSQLND>;
 pub type MYSQLND = st_mysqlnd_connection;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_connection {
-    pub data: *mut MYSQLND_CONN_DATA,
-    pub persistent: bool,
-    pub m: *mut st_mysqlnd_conn_methods,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_conn_methods {
-    pub connect: func_mysqlnd_data__connect,
-    pub clone_object: func_mysqlnd_conn__clone_object,
-    pub dtor: func_mysqlnd_conn__dtor,
-    pub close: func_mysqlnd_conn__close,
-}
+pub type st_mysqlnd_connection = php_zend_layout::NominalMysqlndConnection<MYSQLND_CONN_DATA, MYSQLND_CSTRING, enum_connection_close_type, enum_func_status>;
+pub type st_mysqlnd_conn_methods = php_zend_layout::NominalMysqlndConnMethods<MYSQLND, MYSQLND_CSTRING, enum_connection_close_type, enum_func_status>;
 pub type func_mysqlnd_conn__close = php_zend_layout::FuncMysqlndConnClose<MYSQLND, enum_connection_close_type, enum_func_status>;
 pub type enum_connection_close_type = mysqlnd_connection_close_type;
 pub type mysqlnd_connection_close_type = ::core::ffi::c_uint;

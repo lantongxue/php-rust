@@ -22641,3 +22641,21 @@ impl<Hash, Column, Fetch, Object, Dbh, Str, Zval> NominalPdoStmt<Hash, Column, F
         self.executed_in_fetch_supports_placeholders_in_param_event_execute_incomplete_reserved = bits.to_le_bytes();
     }
 }
+
+/// Nominal st_mysqlnd_conn_methods (round 162).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndConnMethods<Conn, Cstring, CloseType, Status> {
+    pub connect: FuncMysqlndDataConnect<Conn, Cstring, Status>,
+    pub clone_object: FuncMysqlndConnCloneObject<Conn>,
+    pub dtor: FuncMysqlndConnDtor<Conn>,
+    pub close: FuncMysqlndConnClose<Conn, CloseType, Status>,
+}
+/// Nominal st_mysqlnd_connection (round 162): methods constructed with Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalMysqlndConnection<Data, Cstring, CloseType, Status> {
+    pub data: *mut Data,
+    pub persistent: bool,
+    pub m: *mut NominalMysqlndConnMethods<Self, Cstring, CloseType, Status>,
+}

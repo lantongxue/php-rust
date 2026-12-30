@@ -530,21 +530,8 @@ pub const MYSQLND_SSL_PEER_DONT_VERIFY: mysqlnd_ssl_peer = 2;
 pub const MYSQLND_SSL_PEER_VERIFY: mysqlnd_ssl_peer = 1;
 pub const MYSQLND_SSL_PEER_DEFAULT: mysqlnd_ssl_peer = 0;
 pub type MYSQLND_VIO_OPTIONS = st_mysqlnd_vio_options;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_connection {
-    pub data: *mut MYSQLND_CONN_DATA,
-    pub persistent: bool,
-    pub m: *mut st_mysqlnd_conn_methods,
-}
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_conn_methods {
-    pub connect: func_mysqlnd_data__connect,
-    pub clone_object: func_mysqlnd_conn__clone_object,
-    pub dtor: func_mysqlnd_conn__dtor,
-    pub close: func_mysqlnd_conn__close,
-}
+pub type st_mysqlnd_connection = php_zend_layout::NominalMysqlndConnection<MYSQLND_CONN_DATA, MYSQLND_CSTRING, enum_connection_close_type, enum_func_status>;
+pub type st_mysqlnd_conn_methods = php_zend_layout::NominalMysqlndConnMethods<MYSQLND, MYSQLND_CSTRING, enum_connection_close_type, enum_func_status>;
 pub type func_mysqlnd_conn__close = php_zend_layout::FuncMysqlndConnClose<MYSQLND, enum_connection_close_type, enum_func_status>;
 pub type MYSQLND = st_mysqlnd_connection;
 pub type func_mysqlnd_conn__dtor = php_zend_layout::FuncMysqlndConnDtor<MYSQLND>;
