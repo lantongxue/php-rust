@@ -1,6 +1,7 @@
 // Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
+use php_zend_helpers::core_api3::{object_init_with_constructor, zend_declare_typed_class_constant, zend_declare_typed_property, zend_list_delete, zend_readonly_property_modification_error_ex, zend_std_get_method};
 use php_zend_helpers::core_api2::{_php_stream_read, expand_filepath, php_file_le_pstream, php_file_le_stream, tsrm_realpath, zend_fetch_resource2, zend_register_internal_class_with_flags, zend_std_get_property_ptr_ptr, zend_std_has_property, zend_std_read_property, zend_std_unset_property, zend_std_write_property};
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
 use php_zend_helpers::core_api::{_zend_hash_init, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_dup, zend_hash_destroy, zend_hash_update, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
@@ -32,44 +33,11 @@ pub struct _xmlRelaxNGParserCtxt {
 }
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_method(
-        obj_ptr: *mut *mut zend_object,
-        method_name: *mut zend_string,
-        key: *const zval,
-    ) -> *mut zend_function;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
-    fn object_init_with_constructor(
-        arg: *mut zval,
-        class_type: *mut zend_class_entry,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_readonly_property_modification_error_ex(
-        class_name: *const ::core::ffi::c_char,
-        prop_name: *const ::core::ffi::c_char,
-    );
-    fn zend_list_delete(res: *mut zend_resource) -> zend_result;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn xmlParserInputBufferCreateMem(
         mem: *const ::core::ffi::c_char,

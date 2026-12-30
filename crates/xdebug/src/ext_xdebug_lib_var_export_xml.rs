@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_class_init_statics, zend_fetch_class, zend_get_property_info, zend_rsrc_list_get_rsrc_type};
 use php_zend_helpers::core_api2::{zend_get_properties_no_lazy_init, zend_unmangle_property_name_ex};
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
@@ -40,21 +41,8 @@ extern "C" {
         length: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn xdebug_str_new() -> *mut xdebug_str;
-    fn zend_class_init_statics(ce: *mut zend_class_entry);
-    fn zend_get_property_info(
-        ce: *const zend_class_entry,
-        member: *mut zend_string,
-        silent: ::core::ffi::c_int,
-    ) -> *mut _zend_property_info;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_fetch_class(
-        class_name: *mut zend_string,
-        fetch_type: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_rsrc_list_get_rsrc_type(
-        res: *mut zend_resource,
-    ) -> *const ::core::ffi::c_char;
     static mut core_globals: _php_core_globals;
     static mut zend_ce_closure: *mut zend_class_entry;
 }

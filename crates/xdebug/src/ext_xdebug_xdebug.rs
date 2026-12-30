@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_alter_ini_entry, zend_get_module_version, zend_is_auto_global_str, zend_startup_module};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, zend_ini_boolean_displayer_cb};
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{_zend_bailout, php_info_print_table_header, zend_error};
@@ -127,17 +128,6 @@ extern "C" {
     fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
     static mut zend_write: zend_write_func_t;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    fn zend_is_auto_global_str(name: *const ::core::ffi::c_char, len: size_t) -> bool;
-    fn zend_alter_ini_entry(
-        name: *mut zend_string,
-        new_value: *mut zend_string,
-        modify_type: ::core::ffi::c_int,
-        stage: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_startup_module(module_entry: *mut zend_module_entry) -> zend_result;
-    fn zend_get_module_version(
-        module_name: *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
 }

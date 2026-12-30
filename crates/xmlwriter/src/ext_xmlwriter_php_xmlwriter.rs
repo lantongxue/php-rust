@@ -11,23 +11,8 @@ pub type _xmlBuf = php_xml_layout::Xmlbuf;
 pub type UConverter = php_zend_layout::Uconverter;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    fn zend_parse_method_parameters(
-        num_args: uint32_t,
-        this_ptr: *mut zval,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn object_init_with_constructor(
-        arg: *mut zval,
-        class_type: *mut zend_class_entry,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_list_delete(res: *mut zend_resource) -> zend_result;
     fn xmlOutputBufferCreateIO(
         iowrite: xmlOutputWriteCallback,
         ioclose: xmlOutputCloseCallback,
@@ -485,6 +470,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{object_init_with_constructor, zend_dirname, zend_list_delete, zend_parse_method_parameters};
 use php_zend_helpers::core_api2::{_php_stream_write, expand_filepath, php_file_le_pstream, php_file_le_stream, tsrm_realpath, zend_fetch_resource2, zend_objects_destroy_object, zend_register_internal_class_with_flags};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_object_std_init, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};

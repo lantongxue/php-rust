@@ -14,19 +14,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_parse_arg_number_slow(
-        arg: *mut zval,
-        dest: *mut *mut zval,
-        arg_num: uint32_t,
-    ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
 }
@@ -262,6 +249,7 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_uchar = ::core::ffi::c_uchar;
+use php_zend_helpers::core_api3::{zend_declare_typed_property, zend_parse_arg_number_slow};
 use php_zend_helpers::core_api2::{zend_objects_new, zend_register_internal_class_with_flags, zend_std_compare_objects};
 use php_zend_helpers::zend_atomic_bool_store_ex;
 use php_zend_helpers::core_api::{object_properties_init, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};

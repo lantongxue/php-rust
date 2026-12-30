@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_declare_class_constant_ex, zend_declare_typed_property, zend_get_type_by_const, zend_internal_run_time_cache_reserved_size, zend_register_functions, zend_update_class_constants};
 use php_zend_helpers::core_api2::{zend_objects_new, zend_objects_not_comparable, zend_register_internal_class, zend_register_internal_interface};
 use crate::zend_compile::zval_make_interned_string;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_class_implements, zend_class_implements_interface, zend_error_noreturn, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_next_index_insert_new, zend_long_to_str, zend_throw_error, zend_type_error, zend_value_error, zend_wrong_parameters_count_error, zval_update_constant_ex};
@@ -44,35 +45,11 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_functions(
-        scope: *mut zend_class_entry,
-        functions: *const zend_function_entry,
-        function_table: *mut HashTable,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_class_constant_ex(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-    ) -> *mut zend_class_constant;
-    fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
-    fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_ce_serializable: *mut zend_class_entry;
-    fn zend_internal_run_time_cache_reserved_size() -> size_t;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
 }
 pub type size_t = usize;

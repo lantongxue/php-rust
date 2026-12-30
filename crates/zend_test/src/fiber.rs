@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_clear_exception, zend_exception_error, zend_exception_set_previous, zend_fiber_init_context, zend_fiber_stack_base, zend_fiber_stack_limit, zend_fiber_switch_context, zend_is_graceful_exit, zend_is_unwind_exit, zend_vm_stack_destroy};
 use php_zend_helpers::core_api2::{zend_call_function, zend_register_internal_class_with_flags};
 use crate::test::zend_test_globals;
 use php_zend_helpers::core_api::{_zend_bailout, zend_object_std_dtor, zend_object_std_init, zend_throw_error, zend_throw_exception_internal, zend_throw_graceful_exit, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
@@ -22,27 +23,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
     static zend_pass_function: zend_internal_function;
-    fn zend_vm_stack_destroy();
-    fn zend_fiber_init_context(
-        context: *mut zend_fiber_context,
-        kind: *mut ::core::ffi::c_void,
-        coroutine: zend_fiber_coroutine,
-        stack_size: size_t,
-    ) -> zend_result;
-    fn zend_fiber_switch_context(transfer: *mut zend_fiber_transfer);
-    fn zend_fiber_stack_limit(stack: *mut zend_fiber_stack) -> *mut ::core::ffi::c_void;
-    fn zend_fiber_stack_base(stack: *mut zend_fiber_stack) -> *mut ::core::ffi::c_void;
-    fn zend_exception_set_previous(
-        exception: *mut zend_object,
-        add_previous: *mut zend_object,
-    );
-    fn zend_clear_exception();
-    fn zend_exception_error(
-        exception: *mut zend_object,
-        severity: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
-    fn zend_is_graceful_exit(ex: *const zend_object) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

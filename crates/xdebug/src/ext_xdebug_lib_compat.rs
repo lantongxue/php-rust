@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_get_compiled_variable_name};
 use php_c2rust_standard::ext_standard_head::php_setcookie;
 use php_zend_helpers::alloc::{_estrndup};
 use php_zend_helpers::sys::{free, getpid, malloc, memcpy};
@@ -5,10 +6,6 @@ use php_c2rust_standard::ext_standard_string::php_str_to_str;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn zend_get_compiled_variable_name(
-        op_array: *const zend_op_array,
-        var: uint32_t,
-    ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
 }
 pub type size_t = usize;

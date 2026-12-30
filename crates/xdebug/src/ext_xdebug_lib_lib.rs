@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_alter_ini_entry, zend_get_user_opcode_handler, zend_set_user_opcode_handler};
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
 use php_zend_helpers::core_api::{zend_strpprintf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
@@ -52,18 +53,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn zend_alter_ini_entry(
-        name: *mut zend_string,
-        new_value: *mut zend_string,
-        modify_type: ::core::ffi::c_int,
-        stage: ::core::ffi::c_int,
-    ) -> zend_result;
     static mut executor_globals: zend_executor_globals;
-    fn zend_set_user_opcode_handler(
-        opcode: uint8_t,
-        handler: user_opcode_handler_t,
-    ) -> zend_result;
-    fn zend_get_user_opcode_handler(opcode: uint8_t) -> user_opcode_handler_t;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
 }

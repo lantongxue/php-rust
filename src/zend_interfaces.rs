@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_hooked_object_get_iterator};
 use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_register_internal_class_with_flags, zend_register_internal_interface};
 use crate::zend_API::zend_get_object_type_case;
 use php_zend_helpers::core_api::{object_init_ex, zend_class_implements, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_hash_str_find_ptr_lc, zend_object_std_init, zend_throw_error, zend_throw_exception_ex};
@@ -55,11 +56,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hooked_object_get_iterator(
-        ce: *mut zend_class_entry,
-        object: *mut zval,
-        by_ref: ::core::ffi::c_int,
-    ) -> *mut zend_object_iterator;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
 }

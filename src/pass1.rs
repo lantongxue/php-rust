@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_get_constant_str};
 use crate::block_pass::zend_optimizer_get_persistent_constant;
 use php_zend_helpers::core_api::{zend_binary_strcasecmp, zend_is_true};
 use php_zend_helpers::sys::{memset};
@@ -45,7 +46,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_constant_str(name: *const ::core::ffi::c_char, name_len: size_t) -> *mut zval;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

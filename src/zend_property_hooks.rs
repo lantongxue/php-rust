@@ -14,12 +14,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_check_property_access(
-        zobj: *const zend_object,
-        prop_info_name: *mut zend_string,
-        is_dynamic: bool,
-    ) -> zend_result;
-    fn zend_lazy_object_init(obj: *mut zend_object) -> *mut zend_object;
     static zend_empty_array: HashTable;
     static mut executor_globals: zend_executor_globals;
 }
@@ -248,6 +242,7 @@ pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{zend_check_property_access, zend_lazy_object_init};
 use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_read_property_ex};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_hash_add_new, zend_hash_iterator_add, zend_hash_iterator_pos, zend_hash_lookup, zend_throw_error};

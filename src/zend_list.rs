@@ -30,7 +30,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static mut executor_globals: zend_executor_globals;
-    fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -242,6 +241,7 @@ pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_helpers::core_api3::{get_active_class_name};
 use php_zend_helpers::core_api2::{get_active_function_name};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{zend_error_noreturn, zend_hash_index_add_new, zend_hash_index_del, zend_hash_next_index_insert, zend_hash_update, zend_type_error};

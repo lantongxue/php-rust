@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_get_user_opcode_handler};
 use crate::zend_ast::zend_ast_process;
 use php_zend_helpers::sys::{strlen, strstr};
 use crate::zend_execute::execute_ex;
@@ -49,7 +50,6 @@ extern "C" {
     static mut compiler_globals: _zend_compiler_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
-    fn zend_get_user_opcode_handler(opcode: uint8_t) -> user_opcode_handler_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

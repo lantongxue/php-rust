@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{_zend_mm_alloc, _zend_mm_free, _zend_mm_realloc, zend_mm_gc, zend_mm_get_heap, zend_mm_is_custom_heap, zend_mm_set_heap, zend_mm_shutdown, zend_mm_startup};
 use php_zend_helpers::core_api2::{OnUpdateBool, zend_ini_boolean_displayer_cb, zend_ini_parse_bool, zend_register_ini_entries_ex};
 use crate::test::zend_test_globals;
 use php_zend_helpers::sys::{printf};
@@ -14,19 +15,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
-    fn zend_mm_startup() -> *mut zend_mm_heap;
-    fn zend_mm_shutdown(heap: *mut zend_mm_heap, full_shutdown: bool, silent: bool);
-    fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _zend_mm_free(heap: *mut zend_mm_heap, p: *mut ::core::ffi::c_void);
-    fn _zend_mm_realloc(
-        heap: *mut zend_mm_heap,
-        p: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
-    fn zend_mm_get_heap() -> *mut zend_mm_heap;
-    fn zend_mm_gc(heap: *mut zend_mm_heap) -> size_t;
-    fn zend_mm_is_custom_heap(new_heap: *mut zend_mm_heap) -> bool;
     fn zend_mm_set_custom_handlers_ex(
         heap: *mut zend_mm_heap,
         _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,

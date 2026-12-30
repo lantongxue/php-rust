@@ -35,6 +35,7 @@
 //! call zend_jit_init, an abort stub while the JIT TUs are
 //! untranslated, and hook zend_compile_file).
 
+use php_zend_helpers::core_api3::{zend_objects_store_mark_destructed};
 use crate::zend::zend_write;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
 use php_zend_helpers::sys::{__sigsetjmp};
@@ -53,7 +54,6 @@ use php_c2rust_standard::ext_standard_php_fopen_wrapper as fw;
 // likewise declared here with ea::_zend_objects_store, the way
 // main_main.rs declares it with its own copy.
 extern "C" {
-    fn zend_objects_store_mark_destructed(objects: *mut ea::_zend_objects_store);
     // Round 18: zend_destroy_rsrc_list / zend_close_rsrc_list with
     // zend_execute_API's HashTable type (see the _zend_hash_init
     // note above).

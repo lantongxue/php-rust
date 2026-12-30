@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_memory_usage};
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, malloc};
@@ -35,7 +36,6 @@ extern "C" {
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     static mut xdebug_globals: zend_xdebug_globals;
-    fn zend_memory_usage(real_usage: bool) -> size_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

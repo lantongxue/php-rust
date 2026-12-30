@@ -1,4 +1,5 @@
 // The format strings below need a static, NUL-terminated status message.
+use php_zend_helpers::core_api3::{_safe_ferealloc, php_le_stream_context, zend_is_auto_global};
 use php_zend_helpers::core_api2::{OnUpdateLong, OnUpdateString, _php_stream_free, _php_stream_get_line, add_index_string, zend_fetch_resource_ex, zend_ini_boolean_displayer_cb, zend_ini_parse_quantity_warn, zend_ini_string, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_file::zif_fclose;
 use php_zend_helpers::core_api::{_convert_to_string, _safe_erealloc, _zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_binary_strcasecmp, zend_hash_real_init_packed, zend_hash_str_find, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_throw_error, zend_value_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
@@ -56,18 +57,10 @@ pub struct internal_state {
 }
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_is_auto_global(name: *mut zend_string) -> bool;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,

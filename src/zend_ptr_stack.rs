@@ -1,14 +1,8 @@
+use php_zend_helpers::core_api3::{_safe_realloc};
 use crate::zend_alloc::_efree;
 use php_zend_helpers::core_api::{_safe_erealloc};
 use php_zend_helpers::sys::{free};
-extern "C" {
-    fn _safe_realloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;

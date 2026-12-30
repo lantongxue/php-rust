@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_get_property_info_for_slot_slow, zend_update_class_constants};
 use php_zend_helpers::core_api2::{zend_get_gc_buffer_create, zend_get_properties_no_lazy_init, zend_objects_new};
 use crate::zend_hash::zend_hash_reverse_apply;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_array_dup, zend_hash_index_del, zend_hash_str_add, zend_throw_error, zend_type_error, zend_zval_value_name};
@@ -55,12 +56,7 @@ pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_property_info_for_slot_slow(
-        obj: *mut zend_object,
-        slot: *mut zval,
-    ) -> *mut zend_property_info;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

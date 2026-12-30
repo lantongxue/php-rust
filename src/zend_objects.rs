@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{_femalloc, zend_exception_set_previous, zend_get_property_info_for_slot_slow, zend_visibility_string};
 use php_zend_helpers::core_api2::{zend_get_executed_scope};
 use crate::zend_lazy_objects::zend_lazy_object_del_info;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_error, zend_error_noreturn, zend_hash_extend, zend_hash_index_add_new, zend_long_to_str, zend_throw_error};
@@ -74,14 +75,7 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_property_info_for_slot_slow(
-        obj: *mut zend_object,
-        slot: *mut zval,
-    ) -> *mut zend_property_info;
-    fn zend_exception_set_previous(exception: *mut zend_object, add_previous: *mut zend_object);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

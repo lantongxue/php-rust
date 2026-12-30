@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{__zend_realloc, _femalloc};
 use php_zend_helpers::core_api2::{zend_str_tolower_copy, zend_string_equal_val, zend_string_hash_func, zend_string_tolower_ex};
 use crate::zend_alloc::zend_mm_delayed_error_or_panic;
 use php_zend_helpers::core_api::{zend_hash_func, zend_long_to_str, zend_throw_error};
@@ -57,8 +58,6 @@ pub use ::core::arch::x86_64::{__m128i, _mm_cmpeq_epi8, _mm_setzero_si128, _mm_s
 // (typedef __m128i __m128i_u); c2rust used it without defining it.
 pub type __m128i_u = __m128i;
 extern "C" {
-    fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     static mut executor_globals: zend_executor_globals;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_get_called_scope, zend_std_get_method};
 use php_zend_helpers::core_api2::{zend_call_function, zend_is_callable_ex, zend_lookup_class, zend_register_internal_class_with_flags, zend_std_compare_objects, zend_string_concat3};
 use crate::zend_API::zend_copy_parameters_array;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_array_dup, zend_binary_strcasecmp, zend_error, zend_hash_add_new, zend_hash_str_update, zend_hash_update, zend_object_std_init, zend_strpprintf, zend_throw_error, zend_type_error, zend_wrong_parameters_count_error};
@@ -83,17 +84,11 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_method(
-        obj_ptr: *mut *mut zend_object,
-        method_name: *mut zend_string,
-        key: *const zval,
-    ) -> *mut zend_function;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

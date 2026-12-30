@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_objects_store_mark_destructed, zend_rebuild_symbol_table, zend_set_memory_limit};
 use php_zend_helpers::core_api2::{add_index_null, add_index_stringl, zend_ini_string_ex, zend_read_property};
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_str_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, zend_error, zend_hash_str_find, zend_throw_error_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
@@ -66,10 +67,7 @@ extern "C" {
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     static mut stderr: *mut FILE;
-    fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_set_memory_limit(memory_limit: size_t) -> zend_result;
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(

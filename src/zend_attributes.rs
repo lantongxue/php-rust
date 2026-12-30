@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{object_init_with_constructor, zend_declare_typed_class_constant, zend_declare_typed_property};
 use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags, zend_string_tolower_ex};
 use crate::zend_variables::zval_internal_ptr_dtor;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_error_noreturn, zend_hash_add_new, zend_strpprintf, zend_throw_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_update_constant_ex};
@@ -55,29 +56,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
-    fn object_init_with_constructor(
-        arg: *mut zval,
-        class_type: *mut zend_class_entry,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;

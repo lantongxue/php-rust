@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api3::{zend_memory_peak_usage, zend_memory_usage};
 use crate::ext_xdebug_lib_file::xdebug_file_init;
 use php_zend_helpers::sys::{free, malloc, memcpy, strlen};
 use crate::ext_xdebug_lib_file::xdebug_file_deinit;
@@ -51,8 +52,6 @@ extern "C" {
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
     static mut xdebug_globals: zend_xdebug_globals;
-    fn zend_memory_usage(real_usage: bool) -> size_t;
-    fn zend_memory_peak_usage(real_usage: bool) -> size_t;
     static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(

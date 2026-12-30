@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_generator_check_placeholder_frame, zend_get_op_array_extension_handle, zend_get_opcode_id, zend_get_opcode_name, zend_observer_add_begin_handler, zend_observer_add_end_handler, zend_observer_class_linked_register, zend_observer_fcall_register, zend_observer_fiber_destroy_register, zend_observer_fiber_init_register, zend_observer_fiber_switch_register, zend_observer_function_declared_register, zend_observer_remove_begin_handler, zend_observer_remove_end_handler, zend_set_user_opcode_handler};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, zend_ini_boolean_displayer_cb, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_var::php_var_export_ex;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_error, zend_hash_add_empty_element, zend_hash_clean, zend_hash_destroy, zend_throw_exception, zend_zval_type_name, zval_ptr_dtor};
@@ -20,47 +21,9 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    fn zend_get_opcode_name(opcode: uint8_t) -> *const ::core::ffi::c_char;
-    fn zend_get_opcode_id(name: *const ::core::ffi::c_char, length: size_t) -> uint8_t;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_internal: php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
-    fn zend_set_user_opcode_handler(
-        opcode: uint8_t,
-        handler: user_opcode_handler_t,
-    ) -> zend_result;
     static mut zend_ce_fiber: *mut zend_class_entry;
-    fn zend_observer_fcall_register(_: zend_observer_fcall_init);
-    fn zend_observer_add_begin_handler(
-        function: *mut zend_function,
-        begin: zend_observer_fcall_begin_handler,
-    );
-    fn zend_observer_remove_begin_handler(
-        function: *mut zend_function,
-        begin: zend_observer_fcall_begin_handler,
-        next: *mut zend_observer_fcall_begin_handler,
-    ) -> bool;
-    fn zend_observer_add_end_handler(
-        function: *mut zend_function,
-        end: zend_observer_fcall_end_handler,
-    );
-    fn zend_observer_remove_end_handler(
-        function: *mut zend_function,
-        end: zend_observer_fcall_end_handler,
-        next: *mut zend_observer_fcall_end_handler,
-    ) -> bool;
-    fn zend_observer_function_declared_register(cb: zend_observer_function_declared_cb);
-    fn zend_observer_class_linked_register(cb: zend_observer_class_linked_cb);
-    fn zend_observer_fiber_init_register(handler: zend_observer_fiber_init_handler);
-    fn zend_observer_fiber_switch_register(handler: zend_observer_fiber_switch_handler);
-    fn zend_observer_fiber_destroy_register(
-        handler: zend_observer_fiber_destroy_handler,
-    );
-    fn zend_get_op_array_extension_handle(
-        module_name: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn zend_generator_check_placeholder_frame(
-        ptr: *mut zend_execute_data,
-    ) -> *mut zend_execute_data;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

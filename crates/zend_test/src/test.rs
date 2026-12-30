@@ -6,6 +6,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{_zend_mem_block_size, _zend_mm_alloc, _zend_mm_free, _zend_mm_realloc, destroy_op_array, object_init_with_constructor, php_uri_get_parser, php_uri_parse_to_struct, zend_add_attribute, zend_add_system_entropy, zend_alloc_ce_cache, zend_ast_destroy, zend_ast_export, zend_call_method, zend_call_method_if_exists, zend_call_stack_get, zend_compile_string_to_ast, zend_declare_class_constant_ex, zend_declare_typed_class_constant, zend_declare_typed_property, zend_enum_add_case_cstr, zend_enum_get_case_cstr, zend_execute, zend_get_called_scope, zend_is_auto_global_str, zend_mark_internal_attribute, zend_mm_gc, zend_mm_get_heap, zend_mm_set_heap, zend_mm_shutdown, zend_mm_startup, zend_new_array_singleton, zend_new_pair, zend_optimizer_register_pass, zend_parse_arg_class, zend_parse_arg_number_or_str_slow, zend_register_functions, zend_register_internal_enum, zend_register_list_destructors_ex, zend_set_local_var, zend_std_get_method, zend_std_get_static_method, zend_type_to_string, zend_vspprintf, zend_weakrefs_hash_add, zend_weakrefs_hash_clean, zend_weakrefs_hash_del};
 use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateStr, OnUpdateStrNotEmpty, _call_user_function_impl, _php_stream_free, _php_stream_read, get_active_function_or_method_name, php_file_le_pstream, php_file_le_stream, zend_call_function, zend_fetch_resource2_ex, zend_ini_boolean_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity, zend_ini_parse_uquantity, zend_lookup_class, zend_objects_new, zend_register_class_alias_ex, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_register_internal_interface, zend_register_resource, zend_strndup, zend_unregister_ini_entries_ex, zend_update_property_ex};
 use php_c2rust_opcache::ext_opcache_zend_accelerator_api::opcache_preloading;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_long, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_destroy, zend_hash_extend, zend_hash_str_add, zend_hash_str_update, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_strpprintf, zend_throw_error, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_ptr_dtor};
@@ -52,32 +53,8 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     static mut stderr: *mut FILE;
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_static_method(
-        ce: *mut zend_class_entry,
-        function_name_strval: *mut zend_string,
-        key: *const zval,
-    ) -> *mut zend_function;
-    fn zend_std_get_method(
-        obj_ptr: *mut *mut zend_object,
-        method_name: *mut zend_string,
-        key: *const zval,
-    ) -> *mut zend_function;
-    fn zend_vspprintf(
-        pbuf: *mut *mut ::core::ffi::c_char,
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ap: ::core::ffi::VaList,
-    ) -> size_t;
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_standard_class_def: *mut zend_class_entry;
     fn compile_string(
@@ -85,177 +62,29 @@ extern "C" {
         filename: *const ::core::ffi::c_char,
         position: zend_compile_position,
     ) -> *mut zend_op_array;
-    fn zend_compile_string_to_ast(
-        code: *mut zend_string,
-        ast_arena: *mut *mut _zend_arena,
-        filename: *mut zend_string,
-    ) -> *mut zend_ast;
-    fn destroy_op_array(op_array: *mut zend_op_array);
-    fn zend_is_auto_global_str(name: *const ::core::ffi::c_char, len: size_t) -> bool;
-    fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    fn zend_ast_export(
-        prefix: *const ::core::ffi::c_char,
-        ast: *mut zend_ast,
-        suffix: *const ::core::ffi::c_char,
-    ) -> *mut zend_string;
-    fn zend_ast_destroy(ast: *mut zend_ast);
-    fn zend_register_functions(
-        scope: *mut zend_class_entry,
-        functions: *const zend_function_entry,
-        function_table: *mut HashTable,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
-    fn zend_declare_class_constant_ex(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-    ) -> *mut zend_class_constant;
-    fn object_init_with_constructor(
-        arg: *mut zval,
-        class_type: *mut zend_class_entry,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
-    fn zend_call_method_if_exists(
-        object: *mut zend_object,
-        method_name: *mut zend_string,
-        retval: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-    ) -> zend_result;
-    fn zend_set_local_var(
-        name: *mut zend_string,
-        value: *mut zval,
-        force: bool,
-    ) -> zend_result;
-    fn zend_parse_arg_class(
-        arg: *mut zval,
-        pce: *mut *mut zend_class_entry,
-        num: uint32_t,
-        check_null: bool,
-    ) -> bool;
-    fn zend_parse_arg_number_or_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zval,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn _zend_mem_block_size(ptr: *mut ::core::ffi::c_void) -> size_t;
     fn is_zend_ptr(ptr: *const ::core::ffi::c_void) -> bool;
-    fn zend_mm_startup() -> *mut zend_mm_heap;
-    fn zend_mm_shutdown(heap: *mut zend_mm_heap, full_shutdown: bool, silent: bool);
-    fn _zend_mm_alloc(heap: *mut zend_mm_heap, size: size_t) -> *mut ::core::ffi::c_void;
-    fn _zend_mm_free(heap: *mut zend_mm_heap, p: *mut ::core::ffi::c_void);
-    fn _zend_mm_realloc(
-        heap: *mut zend_mm_heap,
-        p: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn zend_mm_set_heap(new_heap: *mut zend_mm_heap) -> *mut zend_mm_heap;
-    fn zend_mm_get_heap() -> *mut zend_mm_heap;
-    fn zend_mm_gc(heap: *mut zend_mm_heap) -> size_t;
     fn zend_mm_set_custom_handlers(
         heap: *mut zend_mm_heap,
         _malloc: php_zend_layout::OptRustFn1<size_t, *mut ::core::ffi::c_void>,
         _free: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ()>,
         _realloc: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
-    fn zend_alloc_ce_cache(type_name: *mut zend_string);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_new_array_singleton() -> *mut HashTable;
-    fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
-    fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
     fn get_function_or_method_name(func: *const zend_function) -> *mut zend_string;
-    fn zend_call_stack_get(stack: *mut zend_call_stack) -> bool;
-    fn zend_register_list_destructors_ex(
-        ld: rsrc_dtor_func_t,
-        pld: rsrc_dtor_func_t,
-        type_name: *const ::core::ffi::c_char,
-        module_number: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_mark_internal_attribute(
-        ce: *mut zend_class_entry,
-    ) -> *mut zend_internal_attribute;
-    fn zend_add_attribute(
-        attributes: *mut *mut HashTable,
-        name: *mut zend_string,
-        argc: uint32_t,
-        flags: uint32_t,
-        offset: uint32_t,
-        lineno: uint32_t,
-    ) -> *mut zend_attribute;
     static mut core_globals: _php_core_globals;
-    fn zend_register_internal_enum(
-        name: *const ::core::ffi::c_char,
-        type_0: uint8_t,
-        functions: *const zend_function_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_enum_add_case_cstr(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        value: *mut zval,
-    );
-    fn zend_enum_get_case_cstr(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-    ) -> *mut zend_object;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
-    fn zend_call_method(
-        object: *mut zend_object,
-        obj_ce: *mut zend_class_entry,
-        fn_proxy: *mut *mut zend_function,
-        function_name: *const ::core::ffi::c_char,
-        function_name_len: size_t,
-        retval: *mut zval,
-        param_count: uint32_t,
-        arg1: *mut zval,
-        arg2: *mut zval,
-    ) -> *mut zval;
-    fn zend_weakrefs_hash_add(
-        ht: *mut HashTable,
-        key: *mut zend_object,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_weakrefs_hash_del(ht: *mut HashTable, key: *mut zend_object) -> zend_result;
-    fn zend_weakrefs_hash_clean(ht: *mut HashTable);
-    fn zend_optimizer_register_pass(pass: zend_optimizer_pass_t) -> ::core::ffi::c_int;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_handle_post(arg: *mut ::core::ffi::c_void);
     fn sapi_read_post_data();
-    fn zend_add_system_entropy(
-        module_name: *const ::core::ffi::c_char,
-        hook_name: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    ) -> zend_result;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api3::{zend_add_system_entropy};
 use crate::zend::zend_append_version_info;
 use crate::zend_llist::zend_llist_apply;
 use crate::zend_llist::zend_llist_apply_with_argument;
@@ -54,12 +55,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
     static mut stderr: *mut FILE;
-    fn zend_add_system_entropy(
-        module_name: *const ::core::ffi::c_char,
-        hook_name: *const ::core::ffi::c_char,
-        data: *const ::core::ffi::c_void,
-        size: size_t,
-    ) -> zend_result;
     static mut compiler_globals: _zend_compiler_globals;
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;
