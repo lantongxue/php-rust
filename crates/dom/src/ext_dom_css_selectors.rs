@@ -601,17 +601,7 @@ pub const LXB_CSS_LOG_ERROR: lxb_css_log_type_t = 2;
 pub const LXB_CSS_LOG_WARNING: lxb_css_log_type_t = 1;
 pub const LXB_CSS_LOG_INFO: lxb_css_log_type_t = 0;
 pub const LXB_STATUS_ERROR: C2RustUnnamed_18 = 1;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_obj_map_handler {
-    pub length: php_zend_layout::OptRustFn1<*mut dom_nnodemap_object, zend_long>,
-    pub get_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
-    pub get_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
-    pub has_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
-    pub collection_named_item_iter: php_zend_layout::OptRustFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
-    pub use_cache: bool,
-    pub nameless: bool,
-}
+pub type php_dom_obj_map_handler = php_zend_layout::NominalPhpDomObjMapHandler<zend_string, zval, C2RustUnnamed_16, dom_object, php_libxml_cache_tag, xmlDictPtr, xmlNodePtr, php_dom_obj_map_collection_iter>;
 pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
 pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_16, dom_object, php_libxml_cache_tag, xmlDictPtr, php_dom_obj_map_handler>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V29<C2RustUnnamed_17, HashTable, xmlHashTable>;

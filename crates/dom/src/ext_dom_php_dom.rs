@@ -1051,17 +1051,7 @@ pub type php_dom_register_functions_mode = ::core::ffi::c_uint;
 pub const PHP_DOM_REG_FUNC_MODE_SET: php_dom_register_functions_mode = 2;
 pub const PHP_DOM_REG_FUNC_MODE_ALL: php_dom_register_functions_mode = 1;
 pub const PHP_DOM_REG_FUNC_MODE_NONE: php_dom_register_functions_mode = 0;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct php_dom_obj_map_handler {
-    pub length: php_zend_layout::OptRustFn1<*mut dom_nnodemap_object, zend_long>,
-    pub get_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, zend_long, *mut zval, ()>,
-    pub get_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, xmlNodePtr>,
-    pub has_ns_named_item: php_zend_layout::OptRustFn3<*mut dom_nnodemap_object, *const zend_string, *const ::core::ffi::c_char, bool>,
-    pub collection_named_item_iter: php_zend_layout::OptRustFn2<*mut dom_nnodemap_object, *mut php_dom_obj_map_collection_iter, ()>,
-    pub use_cache: bool,
-    pub nameless: bool,
-}
+pub type php_dom_obj_map_handler = php_zend_layout::NominalPhpDomObjMapHandler<zend_string, zval, C2RustUnnamed_15, dom_object, php_libxml_cache_tag, xmlDictPtr, xmlNodePtr, php_dom_obj_map_collection_iter>;
 pub type php_dom_obj_map_collection_iter = php_zend_layout::PhpDomObjMapCollectionIter<xmlNodePtr>;
 pub type dom_nnodemap_object = php_zend_layout::DomNnodemapObject<C2RustUnnamed_15, dom_object, php_libxml_cache_tag, xmlDictPtr, php_dom_obj_map_handler>;
 pub type xmlDictPtr = *mut xmlDict;

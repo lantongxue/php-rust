@@ -22310,3 +22310,28 @@ impl<NoEnc, ToWchar, FromWchar, Check, Cut> Clone
     }
 }
 const _: () = assert!(core::mem::size_of::<NominalMbflConvertFilter<core::ffi::c_int, MbToWcharFn, MbFromWcharFn<MbConvertBuf<ZendString>>, MbCheckFn, MbCutFn<ZendString>>>() == 104);
+
+/// Nominal php_dom_obj_map_handler (round 160): breaks the alias cycle
+/// handler -> dom_nnodemap_object -> handler (pointer/fn-pointer only).
+#[repr(C)]
+pub struct NominalPhpDomObjMapHandler<Str, Zv, Un, DomObject, CacheTag, Dict, XmlNodePtr, Iter> {
+    pub length: OptRustFn1<*mut DomNnodemapObject<Un, DomObject, CacheTag, Dict, Self>, i64>,
+    pub get_item: OptRustFn3<*mut DomNnodemapObject<Un, DomObject, CacheTag, Dict, Self>, i64, *mut Zv, ()>,
+    pub get_ns_named_item: OptRustFn3<*mut DomNnodemapObject<Un, DomObject, CacheTag, Dict, Self>, *const Str, *const core::ffi::c_char, XmlNodePtr>,
+    pub has_ns_named_item: OptRustFn3<*mut DomNnodemapObject<Un, DomObject, CacheTag, Dict, Self>, *const Str, *const core::ffi::c_char, bool>,
+    pub collection_named_item_iter: OptRustFn2<*mut DomNnodemapObject<Un, DomObject, CacheTag, Dict, Self>, *mut Iter, ()>,
+    pub use_cache: bool,
+    pub nameless: bool,
+}
+impl<Str, Zv, Un, DomObject, CacheTag, Dict, XmlNodePtr, Iter> Copy
+    for NominalPhpDomObjMapHandler<Str, Zv, Un, DomObject, CacheTag, Dict, XmlNodePtr, Iter>
+{
+}
+impl<Str, Zv, Un, DomObject, CacheTag, Dict, XmlNodePtr, Iter> Clone
+    for NominalPhpDomObjMapHandler<Str, Zv, Un, DomObject, CacheTag, Dict, XmlNodePtr, Iter>
+{
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+const _: () = assert!(core::mem::size_of::<NominalPhpDomObjMapHandler<ZendString, NominalZval, u64, u64, u64, *mut core::ffi::c_void, *mut core::ffi::c_void, u64>>() == 48);
