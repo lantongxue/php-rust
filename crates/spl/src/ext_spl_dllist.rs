@@ -15,10 +15,10 @@ use crate::ext_spl_exceptions::spl_ce_RuntimeException;
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_spl_exceptions::spl_ce_OutOfRangeException;
 use crate::ext_spl_functions::spl_set_private_debug_info_property;
-pub struct _zend_unserialize_data { _private: [u8; 0] }
-pub struct _zend_serialize_data { _private: [u8; 0] }
-pub struct php_unserialize_data { _private: [u8; 0] }
-pub struct php_serialize_data { _private: [u8; 0] }
+pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
+pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
+pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
+pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;

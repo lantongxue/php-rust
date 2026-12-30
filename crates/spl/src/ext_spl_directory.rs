@@ -43,11 +43,11 @@ use crate::ext_spl_iterators::spl_ce_SeekableIterator;
 pub struct _IO_wide_data { _private: [u8; 0] }
 pub struct _IO_codecvt { _private: [u8; 0] }
 pub struct _IO_marker { _private: [u8; 0] }
-pub struct _zend_unserialize_data { _private: [u8; 0] }
-pub struct _zend_serialize_data { _private: [u8; 0] }
-pub struct _zend_strtod_bigint { _private: [u8; 0] }
-pub struct _zend_fiber { _private: [u8; 0] }
-pub struct _zend_fiber_context { _private: [u8; 0] }
+pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
+pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
+pub type _zend_fiber = php_zend_layout::ZendFiber;
+pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static mut spl_ce_UnexpectedValueException: *mut zend_class_entry;

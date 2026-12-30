@@ -12,11 +12,11 @@
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
 use crate::ext_random_random::php_random_range;
-pub struct _zend_unserialize_data { _private: [u8; 0] }
-pub struct _zend_serialize_data { _private: [u8; 0] }
-pub struct _zend_strtod_bigint { _private: [u8; 0] }
-pub struct _zend_fiber { _private: [u8; 0] }
-pub struct _zend_fiber_context { _private: [u8; 0] }
+pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
+pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
+pub type _zend_fiber = php_zend_layout::ZendFiber;
+pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn zend_throw_error(

@@ -11,8 +11,8 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
-pub struct _zend_unserialize_data { _private: [u8; 0] }
-pub struct _zend_serialize_data { _private: [u8; 0] }
+pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
+pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
     fn zend_mangle_property_name(

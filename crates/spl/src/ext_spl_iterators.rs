@@ -19,11 +19,11 @@ use crate::ext_spl_array::spl_array_iterator_append;
 use crate::ext_spl_array::spl_array_iterator_key;
 use crate::ext_spl_exceptions::spl_ce_LogicException;
 use crate::ext_spl_exceptions::spl_ce_OutOfBoundsException;
-pub struct _zend_unserialize_data { _private: [u8; 0] }
-pub struct _zend_serialize_data { _private: [u8; 0] }
-pub struct _zend_strtod_bigint { _private: [u8; 0] }
-pub struct _zend_fiber { _private: [u8; 0] }
-pub struct _zend_fiber_context { _private: [u8; 0] }
+pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
+pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
+pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
+pub type _zend_fiber = php_zend_layout::ZendFiber;
+pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub struct pcre2_real_match_context_8 { _private: [u8; 0] }
 pub struct pcre2_real_code_8 { _private: [u8; 0] }
 pub struct pcre2_real_match_data_8 { _private: [u8; 0] }
