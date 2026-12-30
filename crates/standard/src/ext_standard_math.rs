@@ -26,7 +26,6 @@ extern "C" {
     fn log1p(__x: ::core::ffi::c_double) -> ::core::ffi::c_double;
     fn hypot(__x: ::core::ffi::c_double, __y: ::core::ffi::c_double) -> ::core::ffi::c_double;
     static mut zend_empty_string: *mut zend_string;
-    fn pow_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
     static mut zend_ce_arithmetic_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
 }
@@ -248,6 +247,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_operators::pow_function;
 use php_zend_core::zend_strtod::zend_strtod;
 use php_zend_helpers::core_api3::{zend_parse_arg_long_slow};
 

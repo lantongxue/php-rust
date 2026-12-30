@@ -1,3 +1,6 @@
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
+use php_zend_core::zend_object_handlers::zend_get_properties_for;
+use php_zend_core::zend_object_handlers::zend_get_recursion_guard;
 use php_zend_core::zend_ini::OnUpdateBool;
 use php_zend_core::zend_ini::zend_ini_boolean_displayer_cb;
 use php_zend_core::zend_ini::zend_ini_parse_bool;
@@ -54,7 +57,7 @@ use php_zend_helpers::decl8::{compile_file, compile_string};
 
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_unmangle_property_name_ex};
 use crate::zend_constants::free_zend_constant;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, ap_php_snprintf, zend_binary_strcasecmp, zend_hash_destroy, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, ap_php_snprintf, zend_hash_destroy, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrndup};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__sigsetjmp, abort, exit, fopen, free, malloc, memcpy, memset, realloc, siglongjmp, strdup, strlen};
@@ -159,8 +162,6 @@ extern "C" {
         __buf: *mut ::core::ffi::c_char,
         __buflen: size_t,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_get_recursion_guard(zobj: *mut zend_object) -> *mut uint32_t;
-    fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
     fn shutdown_compiler();
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut zend_compile_string: php_zend_layout::OptRustFn3<*mut zend_string, *const ::core::ffi::c_char, zend_compile_position, *mut zend_op_array>;

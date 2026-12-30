@@ -1,6 +1,16 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_operators::is_numeric_str_function;
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
+use php_zend_core::zend_operators::zend_class_implements_interface;
+use php_zend_core::zend_object_handlers::zend_get_property_info;
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_operators::zend_long_to_str;
+use php_zend_core::zend_object_handlers::zend_std_get_static_method;
+use php_zend_core::zend_object_handlers::zend_std_get_static_property;
+use php_zend_core::zend_object_handlers::zend_std_get_static_property_with_info;
+use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_alloc::__zend_realloc;
 use php_zend_core::zend_alloc::_efree_huge;
 use php_zend_core::zend_alloc::_efree_large;
@@ -19,9 +29,9 @@ use php_zend_core::zend_observer::_zend_observer_class_linked_notify;
 use php_zend_core::zend_extensions::zend_get_extension;
 use php_zend_core::zend_extensions::zend_internal_run_time_cache_reserved_size;
 use php_zend_helpers::decl7::{_exit, zend_assign_to_typed_ref};
-use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_lookup_class, zend_std_get_static_property, zend_str_tolower_copy, zend_string_tolower_ex, zend_unmangle_property_name_ex};
+use php_zend_helpers::core_api2::{get_active_function_arg_name, get_active_function_name, get_active_function_or_method_name, zend_call_function, zend_lookup_class, zend_string_tolower_ex, zend_unmangle_property_name_ex};
 use crate::zend_alloc_shim_generated::zend_flf_capacity;
-use php_zend_helpers::core_api::{_zend_new_array, zend_argument_count_error, zend_array_dup, zend_binary_strcasecmp, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_find, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_update, zend_hash_update, zend_is_true, zend_long_to_str, zend_spprintf, zend_throw_error, zval_get_string_func, zval_update_constant_ex};
+use php_zend_helpers::core_api::{_zend_new_array, zend_argument_count_error, zend_array_dup, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_find, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_update, zend_hash_update, zend_spprintf, zend_throw_error, zval_get_string_func, zval_update_constant_ex};
 use php_zend_helpers::alloc::{__zend_malloc, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::zend::zend_alloc_ce_cache;
 use crate::zend::zend_illegal_container_offset;
@@ -115,22 +125,6 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 
 extern "C" {
-    fn zend_std_get_static_method(
-        ce: *mut zend_class_entry,
-        function_name_strval: *mut zend_string,
-        key: *const zval,
-    ) -> *mut zend_function;
-    fn zend_std_get_static_property_with_info(
-        ce: *mut zend_class_entry,
-        property_name: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        prop_info: *mut *mut _zend_property_info,
-    ) -> *mut zval;
-    fn zend_get_property_info(
-        ce: *const zend_class_entry,
-        member: *mut zend_string,
-        silent: ::core::ffi::c_int,
-    ) -> *mut _zend_property_info;
     fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
@@ -185,11 +179,6 @@ extern "C" {
         strict: bool,
     ) -> bool;
     fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
-    fn is_numeric_str_function(
-        str: *const zend_string,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-    ) -> uint8_t;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_countable: *mut zend_class_entry;
     static mut zend_ce_stringable: *mut zend_class_entry;

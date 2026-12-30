@@ -1,6 +1,15 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_operators::_convert_to_string;
+use php_zend_core::zend_operators::concat_function;
+use php_zend_core::zend_operators::convert_to_array;
+use php_zend_core::zend_operators::convert_to_double;
+use php_zend_core::zend_operators::is_numeric_str_function;
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
+use php_zend_core::zend_operators::zend_is_true;
+use php_zend_core::zend_operators::zend_str_tolower;
+use php_zend_core::zend_operators::zend_str_tolower_copy;
 use php_zend_core::zend_attributes::zend_get_attribute_str;
 use php_zend_core::zend_attributes::zend_get_attribute_target_names;
 use php_zend_core::zend_attributes::zend_get_parameter_attribute_str;
@@ -63,9 +72,9 @@ use php_zend_core::zend_stack::zend_stack_init;
 use php_zend_core::zend_stack::zend_stack_push;
 use php_zend_core::zend_stack::zend_stack_top;
 use php_zend_helpers::decl5::{get_binary_op, get_function_or_method_name};
-use php_zend_helpers::core_api2::{convert_to_array, convert_to_double, zend_lookup_class_ex, zend_str_tolower, zend_str_tolower_copy, zend_string_tolower_ex};
+use php_zend_helpers::core_api2::{zend_lookup_class_ex, zend_string_tolower_ex};
 use crate::zend::zend_error_noreturn_unchecked;
-use php_zend_helpers::core_api::{_convert_to_string, _safe_erealloc, _zend_new_array, zend_array_destroy, zend_binary_strcasecmp, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zend_strpprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zend_zval_value_name, zval_get_string_func, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, zend_array_destroy, zend_error, zend_error_noreturn, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_strpprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_zval_type_name, zend_zval_value_name, zval_get_string_func, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _safe_emalloc};
 use php_zend_helpers::sys::{getcwd, memchr, memcpy, memmove, memset, strlen};
 use crate::zend_API::zend_check_magic_method_implementation;
@@ -210,12 +219,6 @@ extern "C" {
     fn zend_map_ptr_new() -> *mut ::core::ffi::c_void;
     fn zend_alloc_ce_cache(type_name: *mut zend_string);
     static zend_empty_array: HashTable;
-    fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn is_numeric_str_function(
-        str: *const zend_string,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-    ) -> uint8_t;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,

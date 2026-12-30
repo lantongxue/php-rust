@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_object_handlers::zend_std_get_property_ptr_ptr;
+use php_zend_core::zend_object_handlers::zend_std_read_property;
+use php_zend_core::zend_object_handlers::zend_std_unset_property;
+use php_zend_core::zend_object_handlers::zend_std_write_property;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_core::zend_alloc::_efree_1024;
@@ -39,7 +43,7 @@ use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_helpers::core_api3::{zend_declare_typed_property};
-use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags, zend_std_get_property_ptr_ptr, zend_std_read_property, zend_std_unset_property, zend_std_write_property};
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags};
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
 use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, object_properties_init, php_info_print_table_row, zend_hash_destroy, zend_throw_error, zend_value_error};
 use php_zend_helpers::alloc::{_efree};

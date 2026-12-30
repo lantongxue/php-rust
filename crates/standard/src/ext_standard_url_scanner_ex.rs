@@ -1,3 +1,4 @@
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
 use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
 use php_zend_core::zend_alloc::_estrndup;
@@ -7,7 +8,7 @@ use php_zend_core::zend_hash::zend_hash_clean;
 use php_zend_helpers::core_api3::{php_escape_html_entities_ex};
 
 use crate::ext_standard_url::php_url_free;
-use php_zend_helpers::core_api::{php_error_docref, zend_binary_strcasecmp, zend_hash_destroy, zend_hash_find, zend_hash_str_find};
+use php_zend_helpers::core_api::{php_error_docref, zend_hash_destroy, zend_hash_find, zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__ctype_tolower_loc, strtok_r};
 use php_zend_helpers::sys::{free, malloc, memcmp, memmove, memset, strcasecmp, strchr, strlen, strncasecmp};

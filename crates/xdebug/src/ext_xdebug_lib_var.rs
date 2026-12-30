@@ -1,3 +1,5 @@
+use php_zend_core::zend_object_handlers::zend_class_init_statics;
+use php_zend_core::zend_object_handlers::zend_get_properties_for;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_helpers::decl2::{xdebug_str_add_fmt, xdebug_str_new, xdebug_strndup};
 use php_zend_helpers::core_api2::{zend_read_property, zend_unmangle_property_name_ex};
@@ -35,11 +37,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    fn zend_class_init_statics(ce: *mut zend_class_entry);
-    fn zend_get_properties_for(
-        obj: *mut zval,
-        purpose: zend_prop_purpose,
-    ) -> *mut HashTable;
     fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut zend_ce_closure: *mut zend_class_entry;

@@ -1,9 +1,12 @@
+use php_zend_core::zend_object_handlers::zend_class_init_statics;
+use php_zend_core::zend_object_handlers::zend_get_properties_no_lazy_init;
+use php_zend_core::zend_object_handlers::zend_get_property_info;
 use php_zend_core::zend_alloc::_efree_56;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_helpers::decl2::{xdebug_str_new, xdebug_strndup, xdebug_xml_add_child, xdebug_xml_node_init_ex};
-use php_zend_helpers::core_api3::{zend_class_init_statics, zend_fetch_class, zend_get_property_info};
-use php_zend_helpers::core_api2::{zend_get_properties_no_lazy_init, zend_unmangle_property_name_ex};
+use php_zend_helpers::core_api3::{zend_fetch_class};
+use php_zend_helpers::core_api2::{zend_unmangle_property_name_ex};
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
 use php_zend_helpers::core_api::{zend_hash_destroy};
 use php_zend_helpers::alloc::{_emalloc_56};

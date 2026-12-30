@@ -1,6 +1,36 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_operators::add_function;
+use php_zend_core::zend_operators::bitwise_and_function;
+use php_zend_core::zend_operators::bitwise_or_function;
+use php_zend_core::zend_operators::bitwise_xor_function;
+use php_zend_core::zend_operators::compare_function;
+use php_zend_core::zend_operators::concat_function;
+use php_zend_core::zend_operators::decrement_function;
+use php_zend_core::zend_operators::div_function;
+use php_zend_core::zend_operators::increment_function;
+use php_zend_core::zend_operators::is_numeric_str_function;
+use php_zend_core::zend_operators::mod_function;
+use php_zend_core::zend_operators::mul_function;
+use php_zend_core::zend_operators::pow_function;
+use php_zend_core::zend_operators::shift_left_function;
+use php_zend_core::zend_operators::shift_right_function;
+use php_zend_core::zend_operators::sub_function;
+use php_zend_core::zend_object_handlers::zend_asymmetric_property_has_set_access;
+use php_zend_core::zend_object_handlers::zend_bad_method_call;
+use php_zend_core::zend_operators::zend_binary_strcasecmp;
+use php_zend_core::zend_object_handlers::zend_check_property_access;
+use php_zend_core::zend_operators::zend_class_implements_interface;
+use php_zend_core::zend_operators::zend_compare;
+use php_zend_core::zend_object_handlers::zend_get_properties_for;
+use php_zend_core::zend_object_handlers::zend_get_property_hook_trampoline;
+use php_zend_core::zend_operators::zend_is_identical;
+use php_zend_core::zend_object_handlers::zend_std_get_properties;
+use php_zend_core::zend_object_handlers::zend_std_get_static_method;
+use php_zend_core::zend_object_handlers::zend_std_get_static_property_with_info;
+use php_zend_core::zend_operators::zend_str_tolower_copy;
+use php_zend_core::zend_operators::zendi_smart_streq;
 use php_zend_core::zend_attributes::zend_get_attribute_object;
 use php_zend_core::zend_attributes::zend_get_attribute_str;
 use php_zend_core::zend_lazy_objects::zend_lazy_object_init;
@@ -79,7 +109,7 @@ use php_zend_core::zend_observer::zend_observer_fcall_end_prechecked;
 use php_zend_core::zend_llist::zend_llist_apply_with_argument;
 use php_zend_helpers::decl5::{get_function_or_method_name};
 use crate::zend_API::zend_wrong_property_read;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_argument_error, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_class_implements_interface, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_std_get_properties, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_zval_get_legacy_type, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_get_string_func, zval_ptr_dtor, zval_try_get_string_func, zval_update_constant_ex};
+use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_argument_error, zend_argument_type_error, zend_array_destroy, zend_array_dup, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_destroy, zend_hash_find, zend_hash_find_known_hash, zend_hash_index_add, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_strpprintf_unchecked, zend_throw_error, zend_throw_exception_ex, zend_throw_exception_object, zend_type_error, zend_zval_get_legacy_type, zend_zval_type_name, zend_zval_value_name, zval_get_long_func, zval_get_string_func, zval_ptr_dtor, zval_try_get_string_func, zval_update_constant_ex};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, malloc, memcmp, memcpy, memset, strlen};
 use crate::zend_API::zend_parse_arg_bool_weak;
@@ -151,36 +181,8 @@ extern "C" {
     fn zend_closure_from_frame(closure_zv: *mut zval, frame: *mut zend_execute_data);
     fn zend_attach_symbol_table(execute_data: *mut zend_execute_data);
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_static_method(
-        ce: *mut zend_class_entry,
-        function_name_strval: *mut zend_string,
-        key: *const zval,
-    ) -> *mut zend_function;
-    fn zend_std_get_static_property_with_info(
-        ce: *mut zend_class_entry,
-        property_name: *mut zend_string,
-        type_0: ::core::ffi::c_int,
-        prop_info: *mut *mut _zend_property_info,
-    ) -> *mut zval;
     fn rebuild_object_properties_internal(zobj: *mut zend_object) -> *mut HashTable;
-    fn zend_bad_method_call(
-        fbc: *const zend_function,
-        method_name: *const zend_string,
-        scope: *const zend_class_entry,
-    );
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
-    fn zend_check_property_access(
-        zobj: *const zend_object,
-        prop_info_name: *mut zend_string,
-        is_dynamic: bool,
-    ) -> zend_result;
-    fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
-    fn zend_get_property_hook_trampoline(
-        prop_info: *const zend_property_info,
-        kind: zend_property_hook_kind,
-        prop_name: *mut zend_string,
-    ) -> *mut zend_function;
-    fn zend_asymmetric_property_has_set_access(prop_info: *const zend_property_info) -> bool;
     static mut zend_write: zend_write_func_t;
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_resolve_path:
@@ -249,35 +251,7 @@ extern "C" {
         arg_info: *mut zend_internal_arg_info,
     ) -> zend_result;
     fn zend_parse_arg_long_weak(arg: *const zval, dest: *mut zend_long, arg_num: uint32_t) -> bool;
-    fn add_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn sub_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn mul_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn pow_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn div_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn mod_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn bitwise_or_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn bitwise_and_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn bitwise_xor_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn shift_left_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn shift_right_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn concat_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn zend_is_identical(op1: *const zval, op2: *const zval) -> bool;
     fn zend_nan_coerced_to_type_warning(type_0: uint8_t);
-    fn is_numeric_str_function(
-        str: *const zend_string,
-        lval: *mut zend_long,
-        dval: *mut ::core::ffi::c_double,
-    ) -> uint8_t;
-    fn increment_function(op1: *mut zval) -> zend_result;
-    fn decrement_function(op2: *mut zval) -> zend_result;
-    fn zend_compare(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
-    fn compare_function(result: *mut zval, op1: *mut zval, op2: *mut zval) -> zend_result;
-    fn zend_str_tolower_copy(
-        dest: *mut ::core::ffi::c_char,
-        source: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn zendi_smart_streq(s1: *mut zend_string, s2: *mut zend_string) -> bool;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;

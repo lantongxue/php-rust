@@ -1,11 +1,15 @@
+use php_zend_core::zend_operators::zend_long_to_str;
+use php_zend_core::zend_operators::zend_memnrstr_ex;
+use php_zend_core::zend_operators::zend_string_only_has_ascii_alphanumeric;
+use php_zend_core::zend_operators::zend_update_current_locale;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_next_index_insert_new;
 use php_zend_core::zend_hash::zend_hash_real_init_packed;
-use php_zend_helpers::core_api2::{add_index_long, add_index_str, add_index_stringl, get_active_function_name, zend_string_only_has_ascii_alphanumeric, zend_try_assign_typed_ref_double, zend_try_assign_typed_ref_long};
+use php_zend_helpers::core_api2::{add_index_long, add_index_str, add_index_stringl, get_active_function_name, zend_try_assign_typed_ref_double, zend_try_assign_typed_ref_long};
 use crate::ext_standard_file::php_bc_fgetcsv_empty_line;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_stringl, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_index_add_new, zend_hash_str_find, zend_hash_str_update, zend_long_to_str, zend_type_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_get_string_func, zval_ptr_dtor, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, add_next_index_stringl, php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_add, zend_hash_add_new, zend_hash_destroy, zend_hash_index_add_new, zend_hash_str_find, zend_hash_str_update, zend_type_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameter_type_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_get_string_func, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{__ctype_b_loc, mblen, setlocale, strcoll};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, strlen};
@@ -108,15 +112,8 @@ extern "C" {
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
     fn rc_dtor_func(p: *mut zend_refcounted);
-    fn zend_memnrstr_ex(
-        haystack: *const ::core::ffi::c_char,
-        needle: *const ::core::ffi::c_char,
-        needle_len: size_t,
-        end: *const ::core::ffi::c_char,
-    ) -> *const ::core::ffi::c_char;
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static zend_toupper_map: [::core::ffi::c_uchar; 256];
-    fn zend_update_current_locale();
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn localeconv() -> *mut lconv;

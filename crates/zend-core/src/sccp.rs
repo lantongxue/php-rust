@@ -2,14 +2,37 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+extern "C" {
+    fn scdf_init(
+        ctx: *mut zend_optimizer_ctx,
+        scdf: *mut scdf_ctx,
+        op_array: *mut zend_op_array,
+        ssa: *mut zend_ssa,
+    );
+    fn scdf_mark_edge_feasible(
+        scdf: *mut scdf_ctx,
+        from: ::core::ffi::c_int,
+        to: ::core::ffi::c_int,
+    );
+    fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
+    fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
+}
+use crate::zend_operators::decrement_function;
+use crate::zend_operators::increment_function;
+use crate::zend_operators::zend_compare;
+use crate::zend_operators::zend_is_identical;
+use crate::zend_operators::zend_is_true;
+use crate::zend_inference::zend_may_throw;
+use crate::zend_ssa::zend_ssa_rename_var_uses;
+use crate::zend_ssa::zend_ssa_unlink_use_chain;
 use crate::zend_hash::_zend_new_array_0;
 use crate::zend_hash::zend_hash_compare;
 use crate::zend_hash::zend_hash_del;
 use crate::zend_hash::zend_hash_index_del;
 use crate::zend_dump::zend_dump_var;
-use php_zend_helpers::core_api2::{zend_compare, zend_is_identical};
+
 use crate::zend_dump::zend_dump_ht;
-use php_zend_helpers::core_api::{_zend_new_array, zend_array_destroy, zend_array_dup, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, zend_array_destroy, zend_array_dup, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{memcmp, memset};
@@ -68,44 +91,12 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn scdf_solve(scdf: *mut scdf_ctx, name: *const ::core::ffi::c_char);
-    fn scdf_remove_unreachable_blocks(scdf: *mut scdf_ctx) -> uint32_t;
-    fn scdf_mark_edge_feasible(
-        scdf: *mut scdf_ctx,
-        from: ::core::ffi::c_int,
-        to: ::core::ffi::c_int,
-    );
-    fn scdf_init(
-        ctx: *mut zend_optimizer_ctx,
-        scdf: *mut scdf_ctx,
-        op_array: *mut zend_op_array,
-        ssa: *mut zend_ssa,
-    );
     static mut stderr: *mut FILE;
     static mut zend_flf_functions: *mut *mut zend_function;
     static mut zend_empty_string: *mut zend_string;
-    fn increment_function(op1: *mut zval) -> zend_result;
-    fn decrement_function(op2: *mut zval) -> zend_result;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_clear_exception();
-    fn zend_ssa_unlink_use_chain(
-        ssa: *mut zend_ssa,
-        op: ::core::ffi::c_int,
-        var: ::core::ffi::c_int,
-    );
-    fn zend_ssa_rename_var_uses(
-        ssa: *mut zend_ssa,
-        old_var: ::core::ffi::c_int,
-        new_var: ::core::ffi::c_int,
-        update_types: bool,
-    );
-    fn zend_may_throw(
-        opline: *const zend_op,
-        ssa_op: *const zend_ssa_op,
-        op_array: *const zend_op_array,
-        ssa: *const zend_ssa,
-    ) -> bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

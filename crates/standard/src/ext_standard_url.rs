@@ -1,8 +1,9 @@
+use php_zend_core::zend_operators::convert_to_array;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_list::zend_fetch_resource_ex;
 use php_zend_helpers::core_api3::{php_le_stream_context};
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, convert_to_array};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex};
 use php_c2rust_main::main_streams::php_stream_context_alloc;
 use php_zend_helpers::core_api::{_zend_new_array, add_assoc_stringl_ex, add_next_index_str, add_next_index_stringl, zend_argument_value_error, zend_hash_add_new, zend_hash_str_find, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree};

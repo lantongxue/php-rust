@@ -2,9 +2,11 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use crate::zend_operators::zend_binary_strcasecmp;
+use crate::zend_operators::zend_is_true;
 use crate::zend_constants::zend_get_constant_str;
 use crate::block_pass::zend_optimizer_get_persistent_constant;
-use php_zend_helpers::core_api::{zend_binary_strcasecmp, zend_is_true};
+
 use php_zend_helpers::sys::{memset};
 use crate::zend_operators::_convert_to_string;
 use crate::zend_variables::zval_copy_ctor_func;

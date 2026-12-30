@@ -39,11 +39,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    fn zend_stream_fixup(
-        file_handle: *mut zend_file_handle,
-        buf: *mut *mut ::core::ffi::c_char,
-        len: *mut size_t,
-    ) -> zend_result;
     static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
@@ -283,6 +278,13 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+extern "C" {
+    fn zend_stream_fixup(
+        file_handle: *mut zend_file_handle,
+        buf: *mut *mut ::core::ffi::c_char,
+        len: *mut size_t,
+    ) -> zend_result;
+}
 use crate::zend_stack::zend_stack_push;
 use crate::zend_stack::zend_stack_top;
 use php_zend_helpers::zval_gc_flags;
