@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_read, _php_stream_seek, _php_stream_write};
 use php_c2rust_main::main_network::php_network_connect_socket;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, ap_php_snprintf, php_error_docref, zend_hash_str_update, zend_hash_update, zend_spprintf};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup, _safe_emalloc};
@@ -41,38 +42,12 @@ pub struct ssl_session_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_get_line(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        maxlen: size_t,
-        returned_len: *mut size_t,
-    ) -> *mut ::core::ffi::c_char;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     fn sscanf(
         __s: *const ::core::ffi::c_char,
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,

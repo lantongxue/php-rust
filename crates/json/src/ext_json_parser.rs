@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_std_write_property};
 use crate::ext_json_scanner::php_json_scanner_init;
 use php_zend_helpers::core_api::{zend_hash_fupdate, zend_hash_index_fupdate, zend_hash_next_index_finsert};
 use php_zend_helpers::sys::{free, malloc, memcpy, memset};
@@ -28,12 +29,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn zend_std_write_property(
-        object: *mut zend_object,
-        member: *mut zend_string,
-        value: *mut zval,
-        cache_slot: *mut *mut ::core::ffi::c_void,
-    ) -> *mut zval;
     fn object_finit(arg: *mut zval) -> bool;
     static zend_empty_array: HashTable;
     fn _zend_fnew_array_0() -> *mut HashTable;

@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zlog_ex};
 use php_c2rust_main::main_fastcgi::fcgi_get_last_client_ip;
 use php_zend_helpers::sys::{fcntl, open};
 use crate::fpm_process_ctl::fpm_pctl_kill_all;
@@ -35,13 +36,6 @@ extern "C" {
         var_len: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
     fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_scoreboard_proc_release(proc_0: *mut fpm_scoreboard_proc_s);
     fn fpm_scoreboard_proc_acquire(

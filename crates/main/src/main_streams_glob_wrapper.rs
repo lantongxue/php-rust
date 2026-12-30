@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_alloc};
 use crate::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrndup, _safe_emalloc};
 use crate::main_php_glob::php_globfree;
@@ -28,12 +29,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn _php_stream_alloc(
-        ops: *const php_stream_ops,
-        abstract_0: *mut ::core::ffi::c_void,
-        persistent_id: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,

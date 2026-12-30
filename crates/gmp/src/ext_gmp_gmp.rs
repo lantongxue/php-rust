@@ -23,11 +23,6 @@ extern "C" {
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     fn object_properties_load(object: *mut zend_object, properties: *mut HashTable);
     fn zend_parse_arg_long_weak(
         arg: *const zval,
@@ -47,10 +42,6 @@ extern "C" {
         dval: *mut ::core::ffi::c_double,
     ) -> uint8_t;
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_clone_members(
-        new_object: *mut zend_object,
-        old_object: *mut zend_object,
-    );
     static __gmp_version: *const ::core::ffi::c_char;
     fn __gmp_randinit_mt(_: gmp_randstate_ptr);
     fn __gmp_randseed(_: gmp_randstate_ptr, _: mpz_srcptr);
@@ -463,6 +454,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const _IS_NUMBER: ::core::ffi::c_int = 19;
+use php_zend_helpers::core_api2::{zend_objects_clone_members, zend_register_internal_class_with_flags};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_properties_init, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_error, zend_argument_type_error, zend_argument_value_error, zend_array_dup, zend_hash_copy, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_update, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_std_get_properties, zend_throw_error, zend_throw_exception, zend_throw_exception_ex, zend_type_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_type_name, zend_zval_value_name, zval_add_ref, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_estrndup};

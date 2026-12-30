@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, zend_objects_clone_members, zend_register_internal_class, zend_register_internal_class_ex, zend_str_tolower, zend_unregister_ini_entries_ex};
 use crate::ext_imagick_imagick_class::zim_Imagick_pingImageFile;
 use php_zend_helpers::core_api::{object_properties_init, php_info_print_table_header, php_info_print_table_row, zend_class_implements, zend_error, zend_object_std_dtor, zend_object_std_init, zend_spprintf};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
@@ -570,40 +571,8 @@ pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_internal_class(
-        class_entry: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_register_internal_class_ex(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
-    fn zend_objects_clone_members(
-        new_object: *mut zend_object,
-        old_object: *mut zend_object,
-    );
     fn CloneMagickWand(_: *const MagickWand) -> *mut MagickWand;
     fn NewMagickWand() -> *mut MagickWand;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;

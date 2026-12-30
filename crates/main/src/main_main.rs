@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateLongGEZero, OnUpdateStr, OnUpdateStrNotEmpty, OnUpdateString, OnUpdateStringUnempty, _php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, get_active_function_name, php_output_write, tsrm_realpath, zend_binary_strncasecmp, zend_ini_boolean_displayer_cb, zend_ini_color_displayer_cb, zend_ini_long, zend_ini_parse_bool, zend_ini_parse_quantity_warn, zend_ini_parse_uquantity_warn, zend_ini_shutdown, zend_ini_string_ex, zend_register_ini_entries_ex, zend_register_standard_ini_entries, zend_str_tolower, zend_stream_init, zend_stream_shutdown, zend_unregister_ini_entries_ex};
 use crate::main_streams::_php_stream_read;
 use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_binary_strcasecmp, zend_error, zend_error_zstr, zend_hash_add_empty_element, zend_long_to_str, zend_parse_parameters, zend_register_bool_constant, zend_register_double_constant, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error, zend_throw_error_exception, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
@@ -94,18 +95,9 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 use crate::zend_API::VaListImpl;
 
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
     static mut stderr: *mut FILE;
     fn zend_startup(utility_functions: *mut zend_utility_functions);
     fn zend_shutdown();
-    fn zend_register_standard_ini_entries();
     fn zend_post_startup() -> zend_result;
     fn zend_set_utility_values(utility_values: *mut zend_utility_values);
     fn zend_vspprintf(
@@ -143,16 +135,6 @@ extern "C" {
     ) -> zend_result;
     fn destroy_op_array(op_array: *mut zend_op_array);
     static mut module_registry: HashTable;
-    fn zend_ini_shutdown();
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn zend_alter_ini_entry_ex(
         name: *mut zend_string,
         new_value: *mut zend_string,
@@ -160,84 +142,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
         force_change: bool,
     ) -> zend_result;
-    fn zend_ini_long(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-    ) -> zend_long;
-    fn zend_ini_string_ex(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-        exists: *mut bool,
-    ) -> *mut ::core::ffi::c_char;
-    fn zend_ini_parse_bool(str: *mut zend_string) -> bool;
-    fn zend_ini_parse_quantity_warn(
-        value: *mut zend_string,
-        setting: *mut zend_string,
-    ) -> zend_long;
-    fn zend_ini_parse_uquantity_warn(
-        value: *mut zend_string,
-        setting: *mut zend_string,
-    ) -> zend_ulong;
-    fn zend_ini_boolean_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn zend_ini_color_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLongGEZero(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStringUnempty(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStr(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStrNotEmpty(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn zend_register_functions(
         scope: *mut zend_class_entry,
         functions: *const zend_function_entry,
@@ -273,22 +177,11 @@ extern "C" {
         filename: *const ::core::ffi::c_char,
     );
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn zend_stream_init();
-    fn zend_stream_shutdown();
-    fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
-    fn zend_binary_strncasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-        length: size_t,
-    ) -> ::core::ffi::c_int;
     fn zend_update_current_locale();
     fn zend_reset_lc_ctype_locale();
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
-    fn get_active_function_name() -> *const ::core::ffi::c_char;
     fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
     fn zend_unset_timeout();
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
@@ -308,24 +201,12 @@ extern "C" {
         mh_arg3: *mut ::core::ffi::c_void,
         stage: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn expand_filepath(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn virtual_cwd_activate();
     fn virtual_cwd_deactivate();
     fn virtual_chdir_file(
         path: *const ::core::ffi::c_char,
         p_chdir: php_zend_layout::OptRustFn1<*const ::core::ffi::c_char, ::core::ffi::c_int>,
     ) -> ::core::ffi::c_int;
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut cwd_globals: virtual_cwd_globals;
     fn zend_startup_extensions();
     fn zend_init_internal_run_time_cache();

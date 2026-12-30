@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, php_file_le_pstream, php_file_le_stream, zend_register_internal_class_with_flags, zend_try_assign_typed_ref_str};
 use php_c2rust_main::main_streams::_php_stream_tell;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_type_error, zend_argument_value_error, zend_hash_next_index_insert, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_throw_error, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_ptr_dtor, zval_ptr_safe_dtor};
 use php_zend_helpers::alloc::{_efree};
@@ -23,18 +24,6 @@ pub struct ssl_session_st {
     _private: [u8; 0],
 }
 extern "C" {
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn ftp_syst(ftp: *mut ftpbuf_t) -> *const ::core::ffi::c_char;
     fn ftp_size(
         ftp: *mut ftpbuf_t,
@@ -175,25 +164,10 @@ extern "C" {
         response: *mut *mut zend_string,
     ) -> bool;
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_try_assign_typed_ref_str(
-        ref_0: *mut zend_reference,
-        str: *mut zend_string,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut zend_ce_value_error: *mut zend_class_entry;
 }
 pub type size_t = usize;

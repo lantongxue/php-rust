@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_call_user_function_impl};
 use php_c2rust_standard::ext_standard_incomplete_class::php_ce_incomplete_class;
 use php_zend_helpers::core_api::{_zend_hash_init, zend_array_count, zend_array_destroy, zend_error, zend_hash_destroy, zend_hash_find, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_add, zend_hash_str_find, zend_throw_exception_ex, zend_type_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _efree_1024, _efree_112, _efree_128, _efree_1280, _efree_1536, _efree_16, _efree_160, _efree_1792, _efree_192, _efree_2048, _efree_224, _efree_24, _efree_256, _efree_2560, _efree_3072, _efree_32, _efree_320, _efree_384, _efree_40, _efree_448, _efree_48, _efree_512, _efree_56, _efree_64, _efree_640, _efree_768, _efree_8, _efree_80, _efree_896, _efree_96, _efree_huge, _efree_large, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
@@ -17,14 +18,6 @@ extern "C" {
         src2_length: size_t,
         internal: bool,
     ) -> *mut zend_string;
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;

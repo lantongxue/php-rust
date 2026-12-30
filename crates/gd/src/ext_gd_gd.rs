@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_eof, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read, _php_stream_seek, _php_stream_write, add_index_double, add_index_long, php_file_le_pstream, php_file_le_stream, zend_fetch_resource2_ex, zend_get_gc_buffer_create, zend_ini_boolean_displayer_cb, zend_ini_long, zend_objects_not_comparable, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_strndup, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_image::php_sig_gif;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_hash_index_find, zend_hash_real_init_packed, zend_hash_str_find, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_std_get_properties, zend_throw_error, zend_value_error, zend_wrong_param_count, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrndup, _safe_emalloc};
@@ -30,87 +31,16 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_eof(stream: *mut php_stream) -> bool;
     static std_object_handlers: zend_object_handlers;
-    fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn zend_ini_long(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: ::core::ffi::c_int,
-    ) -> zend_long;
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
-    fn add_index_double(arg: *mut zval, index: zend_ulong, d: ::core::ffi::c_double);
     fn zend_parse_arg_long_slow(
         arg: *const zval,
         dest: *mut zend_long,
         arg_num: uint32_t,
     ) -> bool;
-    fn zend_strndup(
-        s: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     fn zend_new_pair(val1: *const zval, val2: *const zval) -> *mut HashTable;
-    fn zend_get_gc_buffer_create() -> *mut zend_get_gc_buffer;
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_fetch_resource2_ex(
-        res: *mut zval,
-        resource_type_name: *const ::core::ffi::c_char,
-        resource_type: ::core::ffi::c_int,
-        resource_type2: ::core::ffi::c_int,
-    ) -> *mut ::core::ffi::c_void;
-    fn php_file_le_stream() -> ::core::ffi::c_int;
-    fn php_file_le_pstream() -> ::core::ffi::c_int;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn gdSetErrorMethod(_: gdErrorMethod);
     fn gdImageCreate(sx: ::core::ffi::c_int, sy: ::core::ffi::c_int) -> gdImagePtr;
     fn gdImageCreateTrueColor(

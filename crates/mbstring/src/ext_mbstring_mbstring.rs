@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateLong, OnUpdateString, zend_ini_boolean_displayer_cb, zend_ini_str, zend_ini_str_ex, zend_register_ini_entries_ex, zend_str_tolower, zend_string_concat2, zend_unregister_ini_entries_ex};
 use crate::ext_mbstring_php_mbregex::zif_mb_ereg_search;
 use php_zend_helpers::core_api::{__zend_calloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, add_next_index_str, add_next_index_string, add_next_index_stringl, ap_php_snprintf, php_error_docref, php_info_print_table_end, php_info_print_table_header, php_info_print_table_row, php_info_print_table_start, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_destroy, zend_array_dup, zend_binary_strcasecmp, zend_hash_add, zend_hash_destroy, zend_hash_index_add, zend_hash_index_add_new, zend_hash_next_index_insert, zend_hash_str_find, zend_hash_update, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor, zval_try_get_long};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup, _safe_emalloc};
@@ -149,15 +150,6 @@ extern "C" {
         arg: *mut zval,
         res: *mut ::core::ffi::c_char,
     ) -> *const mbfl_encoding;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn zend_alter_ini_entry(
         name: *mut zend_string,
         new_value: *mut zend_string,
@@ -165,48 +157,6 @@ extern "C" {
         stage: ::core::ffi::c_int,
     ) -> zend_result;
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_ini_str(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: bool,
-    ) -> *mut zend_string;
-    fn zend_ini_str_ex(
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        orig: bool,
-        exists: *mut bool,
-    ) -> *mut zend_string;
-    fn zend_ini_boolean_displayer_cb(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateLong(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_string_concat2(
-        str1: *const ::core::ffi::c_char,
-        str1_len: size_t,
-        str2: *const ::core::ffi::c_char,
-        str2_len: size_t,
-    ) -> *mut zend_string;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
@@ -216,7 +166,6 @@ extern "C" {
         needle_len: size_t,
         end: *const ::core::ffi::c_char,
     ) -> *const ::core::ffi::c_char;
-    fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn zend_multibyte_set_functions(functions: *const zend_multibyte_functions) -> zend_result;
     fn zend_multibyte_restore_functions();

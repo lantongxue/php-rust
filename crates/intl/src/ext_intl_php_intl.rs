@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateStringUnempty, zend_ini_boolean_displayer_cb, zend_ini_parse_quantity_warn, zend_register_ini_entries_ex, zend_register_internal_class_with_flags, zend_unregister_ini_entries_ex};
 use crate::ext_intl_collator_methods::zif_collator_compare;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_register_long_constant, zend_register_string_constant};
 use php_zend_helpers::alloc::{_estrdup};
@@ -234,44 +235,6 @@ pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
     static mut IntlException_ce_ptr: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
-    fn zend_ini_parse_quantity_warn(
-        value: *mut zend_string,
-        setting: *mut zend_string,
-    ) -> zend_long;
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateStringUnempty(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;

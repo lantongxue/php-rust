@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{OnUpdateString, zend_register_ini_entries_ex, zend_unregister_ini_entries_ex};
 use php_c2rust_standard::ext_standard_quot_print::php_quot_print_decode;
 use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_assoc_stringl_ex, add_next_index_stringl, php_error_docref, php_info_print_table_row, zend_argument_value_error, zend_array_destroy, zend_hash_str_find, zend_hash_str_update, zend_parse_parameters, zend_register_long_constant, zend_register_string_constant, zend_spprintf, zval_try_get_string_func};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrndup, _safe_emalloc};
@@ -33,29 +34,12 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn zend_alter_ini_entry(
         name: *mut zend_string,
         new_value: *mut zend_string,
         modify_type: ::core::ffi::c_int,
         stage: ::core::ffi::c_int,
     ) -> zend_result;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn __zend_realloc(
         p: *mut ::core::ffi::c_void,
         len: size_t,

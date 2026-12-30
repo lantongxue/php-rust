@@ -43,14 +43,6 @@ extern "C" {
         encoder: *mut php_json_encoder,
     ) -> zend_result;
     static std_object_handlers: zend_object_handlers;
-    fn zend_register_internal_class_with_flags(
-        class_entry: *mut zend_class_entry,
-        parent_ce: *mut zend_class_entry,
-        flags: uint32_t,
-    ) -> *mut zend_class_entry;
-    fn zend_register_internal_interface(
-        orig_class_entry: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_ce_exception: *mut zend_class_entry;
 }
@@ -322,6 +314,7 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{zend_register_internal_class_with_flags, zend_register_internal_interface};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{php_info_print_table_row, zend_argument_value_error, zend_register_long_constant, zend_throw_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

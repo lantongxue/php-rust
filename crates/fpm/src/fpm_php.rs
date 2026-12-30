@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zlog_ex};
 use php_c2rust_main::main_main::php_module_shutdown;
 use php_zend_helpers::core_api::{zend_hash_find};
 use crate::fpm_worker_pool::fpm_worker_pool_free_limit_extensions;
@@ -30,13 +31,6 @@ pub struct fpm_child_s {
     _private: [u8; 0],
 }
 extern "C" {
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_is_auto_global(name: *mut zend_string) -> bool;
     fn zend_collect_module_handlers();
     fn zend_disable_functions(function_list: *const ::core::ffi::c_char);

@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, _php_stream_seek, _php_stream_temp_create, _php_stream_write};
 use crate::main_streams::_php_stream_read;
 use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{fseek};
@@ -32,36 +33,11 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn _php_stream_write(
-        stream: *mut php_stream,
-        buf: *const ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
-    fn _php_stream_temp_create(
-        mode: ::core::ffi::c_int,
-        max_memory_usage: size_t,
-    ) -> *mut php_stream;
-    fn _php_stream_open_wrapper_ex(
-        path: *const ::core::ffi::c_char,
-        mode: *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-        opened_path: *mut *mut zend_string,
-        context: *mut php_stream_context,
-    ) -> *mut php_stream;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn fopencookie(
         __magic_cookie: *mut ::core::ffi::c_void,
         __modes: *const ::core::ffi::c_char,
         __io_funcs: cookie_io_functions_t,
     ) -> *mut FILE;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

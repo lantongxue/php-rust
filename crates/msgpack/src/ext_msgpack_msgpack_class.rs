@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_call_user_function_impl, zend_declare_class_constant_long, zend_register_internal_class, zend_std_cast_object_tostring};
 use crate::ext_msgpack_msgpack::php_msgpack_serialize;
 use php_zend_helpers::core_api::{object_init_ex, object_properties_init, zend_error, zend_object_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc};
@@ -32,28 +33,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_cast_object_tostring(
-        object: *mut zend_object,
-        writeobj: *mut zval,
-        type_0: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_register_internal_class(
-        class_entry: *mut zend_class_entry,
-    ) -> *mut zend_class_entry;
-    fn zend_declare_class_constant_long(
-        ce: *mut zend_class_entry,
-        name: *const ::core::ffi::c_char,
-        name_length: size_t,
-        value: zend_long,
-    );
-    fn _call_user_function_impl(
-        object: *mut zval,
-        function_name: *mut zval,
-        retval_ptr: *mut zval,
-        param_count: uint32_t,
-        params: *mut zval,
-        named_params: *mut HashTable,
-    ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     fn zend_nan_coerced_to_type_warning(type_0: uint8_t);

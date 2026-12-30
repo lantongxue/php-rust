@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zlog_ex};
 use crate::events_epoll::fpm_event_epoll_module;
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, getpid, malloc, memset, read, strcasecmp};
@@ -23,13 +24,6 @@ use crate::fpm_stdio::fpm_stdio_restore_original_stderr;
 use crate::fpm_stdio::fpm_stdio_redirect_stderr_to_error_log;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 extern "C" {
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;

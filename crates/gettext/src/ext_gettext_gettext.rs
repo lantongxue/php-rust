@@ -4,10 +4,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn dcgettext(
         __domainname: *const ::core::ffi::c_char,
         __msgid: *const ::core::ffi::c_char,
@@ -229,6 +225,7 @@ pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_helpers::core_api2::{tsrm_realpath};
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::sys::{getcwd};

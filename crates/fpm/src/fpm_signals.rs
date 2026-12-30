@@ -2,18 +2,12 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_php::fpm_php_soft_quit;
 use php_zend_helpers::sys::{fcntl};
 use php_zend_helpers::sys::{__errno_location, sigemptyset, socket, socketpair};
 use php_zend_helpers::sys::{close, getpid, memset, write};
 extern "C" {
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     static mut fpm_globals: fpm_globals_s;
     fn sigfillset(__set: *mut sigset_t) -> ::core::ffi::c_int;
     fn sigaddset(

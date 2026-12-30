@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{_php_stream_free};
 use crate::main_streams::php_stream_from_persistent_id;
 use php_zend_helpers::core_api::{_zend_bailout, php_error_docref, zend_hash_str_del, zend_strpprintf};
 use php_zend_helpers::alloc::{_estrdup};
@@ -50,10 +51,6 @@ extern "C" {
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut executor_globals: zend_executor_globals;
-    fn _php_stream_free(
-        stream: *mut php_stream,
-        close_options: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

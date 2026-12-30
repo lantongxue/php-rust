@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{php_output_write, zend_llist_add_element, zend_llist_count, zend_llist_destroy, zend_llist_init, zend_register_persistent_resource, zend_register_resource, zend_str_tolower};
 use crate::main_fopen_wrappers::php_resolve_path;
 use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, _zend_new_array, _zend_new_array_0, php_error_docref, zend_array_dup, zend_hash_apply_with_argument, zend_hash_copy, zend_hash_del, zend_hash_destroy, zend_hash_str_del, zend_hash_str_find, zend_hash_str_update, zend_value_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{__zend_malloc, _ecalloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrdup, _estrndup};
@@ -70,7 +71,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 use crate::zend_API::VaListImpl;
 
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
     fn zend_vspprintf(
         pbuf: *mut *mut ::core::ffi::c_char,
@@ -84,15 +84,6 @@ extern "C" {
     fn __zend_strdup(s: *const ::core::ffi::c_char) -> *mut ::core::ffi::c_char;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn _ferealloc(ptr: *mut ::core::ffi::c_void, size: size_t) -> *mut ::core::ffi::c_void;
-    fn zend_llist_init(
-        l: *mut zend_llist,
-        size: size_t,
-        dtor: llist_dtor_func_t,
-        persistent: ::core::ffi::c_uchar,
-    );
-    fn zend_llist_add_element(l: *mut zend_llist, element: *const ::core::ffi::c_void);
-    fn zend_llist_destroy(l: *mut zend_llist);
-    fn zend_llist_count(l: *mut zend_llist) -> size_t;
     fn zend_llist_get_first_ex(
         l: *mut zend_llist,
         pos: *mut zend_llist_position,
@@ -112,7 +103,6 @@ extern "C" {
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut executor_globals: zend_executor_globals;
     fn zend_register_list_destructors_ex(
         ld: rsrc_dtor_func_t,
@@ -122,16 +112,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn zend_list_delete(res: *mut zend_resource) -> zend_result;
     fn zend_list_close(res: *mut zend_resource);
-    fn zend_register_resource(
-        rsrc_pointer: *mut ::core::ffi::c_void,
-        rsrc_type: ::core::ffi::c_int,
-    ) -> *mut zend_resource;
-    fn zend_register_persistent_resource(
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        rsrc_pointer: *mut ::core::ffi::c_void,
-        rsrc_type: ::core::ffi::c_int,
-    ) -> *mut zend_resource;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     fn php_get_stream_filters_hash_global() -> *mut HashTable;
     fn php_stream_xport_get_hash() -> *mut HashTable;

@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_trace::fpm_trace_get_strz;
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{fclose, fopen, gettimeofday};
@@ -22,13 +23,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn fpm_scoreboard_update(
         idle: ::core::ffi::c_int,
         active: ::core::ffi::c_int,

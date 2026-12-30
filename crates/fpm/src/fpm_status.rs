@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{php_output_write, zlog_ex};
 use php_c2rust_json::ext_json::php_json_encode_string;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_spprintf};
 use php_zend_helpers::alloc::{_efree};
@@ -23,14 +24,6 @@ pub struct fpm_child_s {
 }
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 extern "C" {
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn fpm_scoreboard_get() -> *mut fpm_scoreboard_s;
     fn fpm_scoreboard_free_copy(scoreboard: *mut fpm_scoreboard_s);
     fn fpm_scoreboard_copy(

@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{zend_read_property_ex};
 use crate::ext_json::php_json_serializable_ce;
 use php_zend_helpers::core_api::{zend_std_get_properties, zval_ptr_dtor};
 use php_zend_helpers::sys::{strchr, strlen};
@@ -30,13 +31,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn zend_get_recursion_guard(zobj: *mut zend_object) -> *mut uint32_t;
     fn zend_get_properties_for(obj: *mut zval, purpose: zend_prop_purpose) -> *mut HashTable;
-    fn zend_read_property_ex(
-        scope: *mut zend_class_entry,
-        object: *mut zend_object,
-        name: *mut zend_string,
-        silent: bool,
-        rv: *mut zval,
-    ) -> *mut zval;
     fn zend_call_known_function(
         fn_0: *mut zend_function,
         object: *mut zend_object,

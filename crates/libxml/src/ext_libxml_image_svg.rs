@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_read, _php_stream_seek};
 use php_c2rust_standard::ext_standard_image::php_image_register_handler;
 use php_zend_helpers::alloc::{_ecalloc};
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, strtoll, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrlen, xmlSubstituteEntitiesDefault};
@@ -14,16 +15,6 @@ pub struct _xmlTextReader {
     _private: [u8; 0],
 }
 extern "C" {
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn _php_stream_read(
-        stream: *mut php_stream,
-        buf: *mut ::core::ffi::c_char,
-        count: size_t,
-    ) -> ssize_t;
     fn xmlFreeTextReader(reader: xmlTextReaderPtr);
     fn xmlTextReaderRead(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;
     fn xmlTextReaderNodeType(reader: xmlTextReaderPtr) -> ::core::ffi::c_int;

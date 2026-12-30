@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{expand_filepath};
 use crate::ext_imagick_imagick::php_imagick_sc_entry;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_double, object_init_ex, zend_error, zend_hash_str_find, zend_parse_parameters, zend_spprintf, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree};
@@ -45,10 +46,6 @@ extern "C" {
         coordinate_array: *mut zval,
         num_elements: *mut ::core::ffi::c_int,
     ) -> *mut PointInfo;
-    fn expand_filepath(
-        filepath: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     fn DestroyDrawInfo(_: *mut DrawInfo) -> *mut DrawInfo;
     fn DestroyPixelWand(_: *mut PixelWand) -> *mut PixelWand;
     fn NewPixelWand() -> *mut PixelWand;

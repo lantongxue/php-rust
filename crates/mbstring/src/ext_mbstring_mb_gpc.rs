@@ -1,3 +1,4 @@
+use php_zend_helpers::core_api2::{_php_stream_copy_to_mem, _php_stream_seek};
 use php_c2rust_main::main_variables::php_default_treat_data;
 use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, php_error_docref};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup, _estrndup};
@@ -5,16 +6,6 @@ use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{strtok_r};
 use php_zend_helpers::sys::{strchr, strlen};
 extern "C" {
-    fn _php_stream_copy_to_mem(
-        src: *mut php_stream,
-        maxlen: size_t,
-        persistent: bool,
-    ) -> *mut zend_string;
-    fn _php_stream_seek(
-        stream: *mut php_stream,
-        offset: zend_off_t,
-        whence: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     static mut mbstring_globals: zend_mbstring_globals;
     static mbfl_encoding_pass: mbfl_encoding;
     fn mb_guess_encoding_for_strings(

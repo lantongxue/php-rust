@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_helpers::core_api2::{OnUpdateBool, OnUpdateString, php_output_end_all, php_output_write, tsrm_realpath, zend_ini_boolean_displayer_cb, zend_llist_copy, zend_llist_destroy, zend_register_ini_entries_ex, zend_str_tolower, zend_unregister_ini_entries_ex, zlog_ex};
 use php_c2rust_main::main_main::php_module_shutdown;
 use php_zend_helpers::core_api::{_zend_hash_init, _zend_new_array, _zend_new_array_0, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_array_destroy, zend_array_dup, zend_error, zend_hash_clean, zend_hash_copy, zend_hash_destroy, zend_spprintf, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _estrdup, _estrndup};
@@ -60,7 +61,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _fcgi_request = php_zend_layout::FcgiRequest;
 extern "C" {
     fn sapi_startup(sf: *mut sapi_module_struct);
-    fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_ini_builder_define(b: *mut php_ini_builder, arg: *const ::core::ffi::c_char);
     fn php_execute_script(primary_file: *mut zend_file_handle) -> bool;
     fn fcgi_shutdown();
@@ -128,13 +128,6 @@ extern "C" {
         req: *mut fcgi_request,
         force_close: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zlog_ex(
-        function: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-        flags: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
     fn fpm_status_handle_request() -> ::core::ffi::c_int;
     fn fpm_run(max_requests: *mut ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
@@ -142,36 +135,7 @@ extern "C" {
     static mut stdout: *mut FILE;
     fn zend_dirname(path: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     static mut module_registry: HashTable;
-    fn zend_register_ini_entries_ex(
-        ini_entry: *const zend_ini_entry_def,
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    ) -> zend_result;
-    fn zend_unregister_ini_entries_ex(
-        module_number: ::core::ffi::c_int,
-        module_type: ::core::ffi::c_int,
-    );
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_ini_boolean_displayer_cb(
-        ini_entry: *mut zend_ini_entry,
-        type_0: ::core::ffi::c_int,
-    );
-    fn OnUpdateBool(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
-    fn OnUpdateString(
-        entry: *mut zend_ini_entry,
-        new_value: *mut zend_string,
-        mh_arg1: *mut ::core::ffi::c_void,
-        mh_arg2: *mut ::core::ffi::c_void,
-        mh_arg3: *mut ::core::ffi::c_void,
-        stage: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
     fn zend_parse_ini_string(
         str: *const ::core::ffi::c_char,
         unbuffered_errors: bool,
@@ -179,8 +143,6 @@ extern "C" {
         ini_parser_cb: zend_ini_parser_cb_t,
         arg: *mut ::core::ffi::c_void,
     ) -> zend_result;
-    fn zend_llist_destroy(l: *mut zend_llist);
-    fn zend_llist_copy(dst: *mut zend_llist, src: *mut zend_llist);
     fn zend_llist_apply(l: *mut zend_llist, func: llist_apply_func_t);
     fn zend_llist_sort(l: *mut zend_llist, comp_func: llist_compare_func_t);
     fn zend_llist_get_first_ex(
@@ -194,14 +156,8 @@ extern "C" {
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
     fn zend_signal_startup();
     fn zend_destroy_file_handle(file_handle: *mut zend_file_handle);
-    fn zend_str_tolower(str: *mut ::core::ffi::c_char, length: size_t);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn php_output_end_all();
-    fn tsrm_realpath(
-        path: *const ::core::ffi::c_char,
-        real_path: *mut ::core::ffi::c_char,
-    ) -> *mut ::core::ffi::c_char;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn sapi_header_op(
