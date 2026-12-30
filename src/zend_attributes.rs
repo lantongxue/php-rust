@@ -1,4 +1,5 @@
 use crate::zend_variables::zval_internal_ptr_dtor;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_error_noreturn, zend_hash_add_new, zend_strpprintf, zend_throw_error, zend_wrong_parameters_count_error, zend_zval_value_name, zval_update_constant_ex};
 use php_zend_helpers::alloc::{__zend_malloc, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{free, memcpy, memset, strlen};
 use crate::zend_API::zend_update_property_ex;
@@ -53,22 +54,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -97,17 +82,12 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     fn zend_string_tolower_ex(str: *mut zend_string, persistent: bool) -> *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zval_update_constant_ex(pp: *mut zval, scope: *mut zend_class_entry) -> zend_result;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

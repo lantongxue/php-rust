@@ -1,12 +1,7 @@
 use crate::zend_alloc::_efree;
+use php_zend_helpers::core_api::{_safe_erealloc};
 use php_zend_helpers::sys::{free};
 extern "C" {
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn _safe_realloc(
         ptr: *mut ::core::ffi::c_void,
         nmemb: size_t,

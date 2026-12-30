@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{free, malloc, memcpy};
+use php_zend_helpers::core_api::{zend_error_noreturn};
 use php_zend_helpers::sys::{snprintf};
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -36,11 +37,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _zend_vm_stack = php_zend_layout::ZendVmStackV2;
 
 extern "C" {
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
     static mut executor_globals: zend_executor_globals;
 }
 pub type __uint8_t = u8;

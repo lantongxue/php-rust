@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_API::zend_get_object_type_case;
+use php_zend_helpers::core_api::{_zend_bailout, object_init_ex, object_properties_init, zend_class_implements, zend_error, zend_error_noreturn, zend_hash_find, zend_hash_find_known_hash, zend_parse_parameters, zend_strpprintf_unchecked, zend_throw_error};
 use php_zend_helpers::sys::{memcpy, memset, strlen, strstr};
 use crate::zend::zend_user_exception_handler;
 use crate::zend_API::zend_unset_property;
@@ -36,36 +37,14 @@ pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_vstrpprintf(
         max_len: size_t,
         format: *const ::core::ffi::c_char,
         ap: ::core::ffi::VaList,
     ) -> *mut zend_string;
-    fn zend_strpprintf_unchecked(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -74,11 +53,6 @@ extern "C" {
     fn zend_register_internal_interface(
         orig_class_entry: *mut zend_class_entry,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,
@@ -94,8 +68,6 @@ extern "C" {
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(object: *mut zend_object, class_type: *mut zend_class_entry);
     fn zend_call_function(
         fci: *mut zend_fcall_info,
         fci_cache: *mut zend_fcall_info_cache,
@@ -104,8 +76,6 @@ extern "C" {
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_find_known_hash(ht: *const HashTable, key: *const zend_string) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename() -> *const ::core::ffi::c_char;
     fn zend_get_executed_lineno() -> uint32_t;

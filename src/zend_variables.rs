@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_ast::zend_ast_ref_destroy;
+use php_zend_helpers::core_api::{zend_array_dup, zend_error_noreturn};
 use php_zend_helpers::alloc::{_efree_huge, _efree_large};
 use php_zend_helpers::sys::{free};
 use crate::zend_alloc::_efree;
@@ -50,14 +51,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

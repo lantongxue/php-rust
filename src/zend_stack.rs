@@ -1,13 +1,7 @@
 use crate::zend_alloc::_efree;
+use php_zend_helpers::core_api::{_safe_erealloc};
 use php_zend_helpers::sys::{memcpy};
-extern "C" {
-    fn _safe_erealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-}
+
 pub type size_t = usize;
 pub type C2RustUnnamed = ::core::ffi::c_int;
 pub const FAILURE: C2RustUnnamed = -1;

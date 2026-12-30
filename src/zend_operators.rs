@@ -1,4 +1,5 @@
 use crate::zend_object_handlers::zend_std_build_object_properties_array;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_array_dup, zend_error, zend_error_noreturn, zend_error_unchecked, zend_hash_add_new, zend_hash_compare, zend_hash_index_add_new, zend_std_get_properties, zend_strpprintf, zend_throw_error, zend_throw_exception_ex, zend_type_error, zend_zval_type_name, zend_zval_value_name};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::zend_API::object_init;
 use crate::zend_hash::zend_hash_merge;
@@ -68,59 +69,15 @@ extern "C" {
     fn __ctype_get_mb_cur_max() -> size_t;
     static std_object_handlers: zend_object_handlers;
     static mut zend_ce_closure: *mut zend_class_entry;
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_get_properties_for(
         obj: *mut zval,
         purpose: zend_prop_purpose,
     ) -> *mut HashTable;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_error_noreturn(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> !;
-    fn zend_error_unchecked(
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_type_error(format: *const ::core::ffi::c_char, ...);
     static mut zend_standard_class_def: *mut zend_class_entry;
-    fn zend_zval_type_name(arg: *const zval) -> *const ::core::ffi::c_char;
-    fn zend_zval_value_name(arg: *const zval) -> *const ::core::ffi::c_char;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_add_new(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_add_new(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_compare(
-        ht1: *mut HashTable,
-        ht2: *mut HashTable,
-        compar: compare_func_t,
-        ordered: bool,
-    ) -> ::core::ffi::c_int;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
     fn zend_symtable_to_proptable(ht: *mut HashTable) -> *mut HashTable;
     fn zend_proptable_to_symtable(
         ht: *mut HashTable,
@@ -142,12 +99,6 @@ extern "C" {
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
     static mut zend_ce_arithmetic_error: *mut zend_class_entry;
     static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;
 }
 pub type __uint8_t = u8;

@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zenderror;
+use php_zend_helpers::core_api::{zend_throw_exception};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{free, malloc, memchr, strcmp, strlen};
 use crate::zend_ast::zend_ast_destroy;
@@ -90,11 +91,6 @@ extern "C" {
     static mut zend_known_strings: *mut *mut zend_string;
     static mut compiler_globals: _zend_compiler_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

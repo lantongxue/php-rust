@@ -39,7 +39,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_ini_parser_param = php_zend_layout::ZendIniParserParamV2;
 
 extern "C" {
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_stream_fixup(
         file_handle: *mut zend_file_handle,
         buf: *mut *mut ::core::ffi::c_char,
@@ -290,6 +289,7 @@ pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 use php_zend_helpers::zval_gc_flags;
+use php_zend_helpers::core_api::{zend_error};
 use php_zend_helpers::sys::{memcmp, strlen};
 use crate::zend_stack::zend_stack_del_top;
 use crate::zend_stack::zend_stack_destroy;
