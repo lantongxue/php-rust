@@ -22719,3 +22719,57 @@ pub struct NominalMysqlndResultMetadata<Field, Res, ConnData, FieldOffset, FuncS
     pub current_field: core::ffi::c_uint,
     pub field_count: core::ffi::c_uint,
 }
+
+/// Nominal fpm_child_s full variant (round 163): wp constructed with Self.
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalFpmChild<Config, AddrDomain, Uid, Gid, Scoreboard, ZlogBuffer> {
+    pub prev: *mut Self,
+    pub next: *mut Self,
+    pub started: Timeval,
+    pub wp: *mut FpmWorkerPoolSV2<Config, AddrDomain, Uid, Gid, Self, Scoreboard, FpmEventS<Timeval>>,
+    pub ev_stdout: FpmEventS<Timeval>,
+    pub ev_stderr: FpmEventS<Timeval>,
+    pub ev_free: FpmEventS<Timeval>,
+    pub shm_slot_i: core::ffi::c_int,
+    pub fd_stdout: core::ffi::c_int,
+    pub fd_stderr: core::ffi::c_int,
+    pub tracer: OptRustFn1<*mut Self, ()>,
+    pub slow_logged: Timeval,
+    pub idle_kill: bool,
+    pub postponed_free: bool,
+    pub pid: core::ffi::c_int,
+    pub scoreboard_i: core::ffi::c_int,
+    pub log_stream: *mut ZlogStreamV3<ZlogBuffer>,
+}
+/// Nominal lxb_encoding_data (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbEncodingData<Encode, Decode> {
+    pub encoding: core::ffi::c_uint,
+    pub encode: LxbEncodingEncodeF<Encode, u32, core::ffi::c_uint>,
+    pub decode: LxbEncodingDecodeF<Decode, core::ffi::c_uchar, core::ffi::c_uint>,
+    pub encode_single: LxbEncodingEncodeSingleF<Encode, core::ffi::c_uchar, u32>,
+    pub decode_single: LxbEncodingDecodeSingleF<Decode, core::ffi::c_uchar, u32>,
+    pub name: *mut core::ffi::c_uchar,
+}
+/// Nominal lxb_dom_document_type full variant (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbDomDocumentType<Node, Str> {
+    pub node: Node,
+    pub name: usize,
+    pub public_id: Str,
+    pub system_id: Str,
+}
+/// Nominal lxb_css_rule (round 163).
+#[derive(Copy, Clone)]
+#[repr(C)]
+pub struct NominalLxbCssRule<Memory> {
+    pub type_0: core::ffi::c_uint,
+    pub next: *mut Self,
+    pub prev: *mut Self,
+    pub parent: *mut Self,
+    pub memory: *mut Memory,
+    pub ref_count: usize,
+}

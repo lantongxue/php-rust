@@ -284,16 +284,7 @@ pub const LXB_CSS_SELECTOR_TYPE__UNDEF: lxb_css_selector_type_t = 0;
 pub type lxb_css_syntax_tokenizer_t = lxb_css_syntax_tokenizer;
 pub type lxb_css_syntax_tokenizer = php_lexbor_layout::LxbCssSyntaxTokenizer<lexbor_dobject_t, lexbor_array_obj_t, lexbor_mraw_t, lxb_css_syntax_token_t, lxb_char_t, lxb_status_t>;
 pub type lxb_css_rule_t = lxb_css_rule;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_rule {
-    pub type_0: lxb_css_rule_type_t,
-    pub next: *mut lxb_css_rule_t,
-    pub prev: *mut lxb_css_rule_t,
-    pub parent: *mut lxb_css_rule_t,
-    pub memory: *mut lxb_css_memory_t,
-    pub ref_count: size_t,
-}
+pub type lxb_css_rule = php_zend_layout::NominalLxbCssRule<lxb_css_memory_t>;
 pub type lxb_css_rule_type_t = ::core::ffi::c_uint;
 pub const LXB_CSS_RULE_DECLARATION: lxb_css_rule_type_t = 7;
 pub const LXB_CSS_RULE_DECLARATION_LIST: lxb_css_rule_type_t = 6;

@@ -114,27 +114,7 @@ pub const FPM_REQUEST_CREATING: fpm_request_stage_e = 0;
 pub type C2RustUnnamed_0 = php_zend_layout::C2rustunnamed0V5<atomic_t>;
 pub type atomic_t = ::core::ffi::c_ulong;
 pub type C2RustUnnamed_1 = php_zend_layout::C2rustunnamed1V5<atomic_t>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct fpm_child_s {
-    pub prev: *mut fpm_child_s,
-    pub next: *mut fpm_child_s,
-    pub started: timeval,
-    pub wp: *mut fpm_worker_pool_s,
-    pub ev_stdout: fpm_event_s,
-    pub ev_stderr: fpm_event_s,
-    pub ev_free: fpm_event_s,
-    pub shm_slot_i: ::core::ffi::c_int,
-    pub fd_stdout: ::core::ffi::c_int,
-    pub fd_stderr: ::core::ffi::c_int,
-    pub tracer: php_zend_layout::OptRustFn1<*mut fpm_child_s, ()>,
-    pub slow_logged: timeval,
-    pub idle_kill: bool,
-    pub postponed_free: bool,
-    pub pid: pid_t,
-    pub scoreboard_i: ::core::ffi::c_int,
-    pub log_stream: *mut zlog_stream,
-}
+pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, zlog_stream_buffer>;
 pub type zlog_stream = php_zend_layout::ZlogStreamV3<zlog_stream_buffer>;
 // Hand-written bitfield accessors (round 549, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
 pub type zlog_stream_buffer = php_zend_layout::ZlogStreamBuffer;

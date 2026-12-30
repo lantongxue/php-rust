@@ -263,16 +263,7 @@ pub type lxb_css_style_create_f = php_zend_layout::LxbCssStyleCreateF<lxb_css_me
 pub type lxb_css_style_serialize_f = php_zend_layout::LxbCssStyleSerializeF<lexbor_serialize_cb_f, lxb_status_t>;
 pub type lxb_css_style_destroy_f = php_zend_layout::LxbCssStyleDestroyF<lxb_css_memory_t>;
 pub type lxb_css_rule_t = lxb_css_rule;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct lxb_css_rule {
-    pub type_0: lxb_css_rule_type_t,
-    pub next: *mut lxb_css_rule_t,
-    pub prev: *mut lxb_css_rule_t,
-    pub parent: *mut lxb_css_rule_t,
-    pub memory: *mut lxb_css_memory_t,
-    pub ref_count: size_t,
-}
+pub type lxb_css_rule = php_zend_layout::NominalLxbCssRule<lxb_css_memory_t>;
 pub type lxb_css_rule_type_t = ::core::ffi::c_uint;
 pub const LXB_CSS_RULE_DECLARATION: lxb_css_rule_type_t = 7;
 pub const LXB_CSS_RULE_DECLARATION_LIST: lxb_css_rule_type_t = 6;
