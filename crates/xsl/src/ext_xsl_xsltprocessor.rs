@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_del, zend_hash_find, zend_hash_update, zend_is_true, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{fclose, fopen, xmlStrEqual, xmlStrdup};
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
@@ -90,55 +91,10 @@ extern "C" {
         cache_slot: *mut *mut ::core::ffi::c_void,
         rv: *mut zval,
     ) -> *mut zval;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_release_fcall_info_cache(fcc: *mut zend_fcall_info_cache);
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_type_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_hash_update(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_is_true(op: *const zval) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn get_active_function_or_method_name() -> *mut zend_string;
     fn zend_is_executing() -> bool;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn xmlFreeDoc(cur: xmlDocPtr);
     fn xmlCopyDoc(doc: xmlDocPtr, recursive: ::core::ffi::c_int) -> xmlDocPtr;
     fn xmlDocCopyNode(

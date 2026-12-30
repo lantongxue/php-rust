@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_dump::zend_dump_ht;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, zend_array_destroy, zend_array_dup, zend_hash_add_new, zend_hash_compare, zend_hash_del, zend_hash_find, zend_hash_index_add_new, zend_hash_index_del, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zend_is_true, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{memcmp, memset};
@@ -76,30 +77,9 @@ extern "C" {
     static mut stderr: *mut FILE;
     static mut zend_flf_functions: *mut *mut zend_function;
     static mut zend_empty_string: *mut zend_string;
-    fn zend_hash_update(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_add_new(ht: *mut HashTable, key: *mut zend_string, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_add_new(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
-    fn zend_hash_index_update(ht: *mut HashTable, h: zend_ulong, pData: *mut zval) -> *mut zval;
-    fn zend_hash_next_index_insert(ht: *mut HashTable, pData: *mut zval) -> *mut zval;
-    fn zend_hash_del(ht: *mut HashTable, key: *mut zend_string) -> zend_result;
-    fn zend_hash_index_del(ht: *mut HashTable, h: zend_ulong) -> zend_result;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
-    fn zend_hash_compare(
-        ht1: *mut HashTable,
-        ht2: *mut HashTable,
-        compar: compare_func_t,
-        ordered: bool,
-    ) -> ::core::ffi::c_int;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zend_array_destroy(ht: *mut HashTable);
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     fn zend_is_identical(op1: *const zval, op2: *const zval) -> bool;
     fn increment_function(op1: *mut zval) -> zend_result;
     fn decrement_function(op2: *mut zval) -> zend_result;
-    fn zend_is_true(op: *const zval) -> bool;
     fn zend_compare(op1: *mut zval, op2: *mut zval) -> ::core::ffi::c_int;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;

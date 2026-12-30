@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_zend_helpers::core_api::{_zend_bailout, php_info_print_table_header, zend_error};
 use php_zend_helpers::alloc::{_efree, _estrndup};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_dispatch;
 use php_c2rust_main::main_php_ini::display_ini_entries;
@@ -123,10 +124,8 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn xdebug_init_library_globals(xg: *mut xdebug_library_globals_t);
     fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     static mut zend_write: zend_write_func_t;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_is_auto_global_str(name: *const ::core::ffi::c_char, len: size_t) -> bool;
     fn zend_alter_ini_entry(
         name: *mut zend_string,
@@ -168,7 +167,6 @@ extern "C" {
     ) -> *const ::core::ffi::c_char;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

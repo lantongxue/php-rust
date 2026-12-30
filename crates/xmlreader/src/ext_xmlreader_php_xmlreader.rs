@@ -2,6 +2,7 @@
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
+use php_zend_helpers::core_api::{_zend_hash_init, object_properties_init, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_array_dup, zend_hash_destroy, zend_hash_update, zend_is_true, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_std_get_properties, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, getcwd, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrEqual, xmlSubstituteEntitiesDefault};
@@ -35,7 +36,6 @@ extern "C" {
         count: size_t,
     ) -> ssize_t;
     static std_object_handlers: zend_object_handlers;
-    fn zend_std_get_properties(object: *mut zend_object) -> *mut HashTable;
     fn zend_std_get_property_ptr_ptr(
         object: *mut zend_object,
         member: *mut zend_string,
@@ -72,16 +72,6 @@ extern "C" {
         key: *const zval,
     ) -> *mut zend_function;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
@@ -110,50 +100,14 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     ) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn zend_wrong_parameters_none_error();
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_argument_must_not_be_empty_error(arg_num: uint32_t);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
-    fn zend_hash_update(
-        ht: *mut HashTable,
-        key: *mut zend_string,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_is_true(op: *const zval) -> bool;
     static mut executor_globals: zend_executor_globals;
     fn zend_readonly_property_modification_error_ex(
         class_name: *const ::core::ffi::c_char,
         prop_name: *const ::core::ffi::c_char,
     );
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
     fn zend_list_delete(res: *mut zend_resource) -> zend_result;
     fn zend_fetch_resource2(
         res: *mut zend_resource,
@@ -161,12 +115,6 @@ extern "C" {
         resource_type: ::core::ffi::c_int,
         resource_type2: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_void;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn expand_filepath(
         filepath: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
@@ -175,7 +123,6 @@ extern "C" {
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn xmlParserInputBufferCreateMem(
         mem: *const ::core::ffi::c_char,

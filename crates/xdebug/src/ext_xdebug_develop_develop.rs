@@ -1,4 +1,5 @@
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_record_if_active;
+use php_zend_helpers::core_api::{zend_register_long_constant, zval_ptr_dtor};
 use crate::ext_xdebug_develop_monitor::xdebug_monitored_function_dtor;
 use crate::ext_xdebug_develop_php_functions::zif_xdebug_var_dump;
 use crate::ext_xdebug_develop_superglobals::xdebug_superglobals_dump_dtor;
@@ -19,15 +20,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

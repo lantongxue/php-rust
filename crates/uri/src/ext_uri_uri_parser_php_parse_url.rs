@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_standard::ext_standard_url::php_url_free;
+use php_zend_helpers::core_api::{zend_throw_exception};
 use php_c2rust_standard::ext_standard_url::php_url_parse_ex2;
 use php_c2rust_standard::ext_standard_url::php_raw_url_decode_ex;
 use crate::ext_uri_php_uri::php_uri_ce_invalid_uri_exception;
@@ -12,13 +13,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 // for the pointer-only uses in this translation).
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
-extern "C" {
-    fn zend_throw_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *const ::core::ffi::c_char,
-        code: zend_long,
-    ) -> *mut zend_object;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

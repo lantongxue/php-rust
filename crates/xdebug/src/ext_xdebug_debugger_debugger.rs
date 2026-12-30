@@ -1,4 +1,5 @@
 use php_c2rust_main::main_printf::php_printf;
+use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_header, php_info_print_table_row, zend_hash_find, zend_parse_parameters, zend_strpprintf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
@@ -50,16 +51,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_read_property_ex(
         scope: *mut zend_class_entry,
         object: *mut zend_object,
@@ -68,7 +59,6 @@ extern "C" {
         rv: *mut zval,
     ) -> *mut zval;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_find(ht: *const HashTable, key: *mut zend_string) -> *mut zval;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
     fn zend_eval_string(
@@ -78,17 +68,9 @@ extern "C" {
     ) -> zend_result;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
     fn zend_get_exception_base(object: *const zend_object) -> *mut zend_class_entry;
     fn zend_clear_exception();
 }

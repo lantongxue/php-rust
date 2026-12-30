@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
+use php_zend_helpers::core_api::{_zend_bailout, _zend_new_array, _zend_new_array_0, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_str_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, zend_error, zend_hash_str_find, zend_throw_error_exception, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_ecalloc, _efree, _estrdup};
 use php_zend_helpers::sys::{fflush, fputs};
 use php_zend_helpers::sys::{strncpy};
@@ -64,8 +65,6 @@ extern "C" {
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     static mut stderr: *mut FILE;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_ini_string_ex(
         name: *const ::core::ffi::c_char,
         name_length: size_t,
@@ -80,48 +79,6 @@ extern "C" {
         silent: bool,
         rv: *mut zval,
     ) -> *mut zval;
-    fn add_assoc_long_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        n: zend_long,
-    );
-    fn add_assoc_null_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-    );
-    fn add_assoc_double_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        d: ::core::ffi::c_double,
-    );
-    fn add_assoc_str_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *mut zend_string,
-    );
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
-    fn add_assoc_stringl_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    );
-    fn add_assoc_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
-    );
     fn add_index_null(arg: *mut zval, index: zend_ulong);
     fn add_index_stringl(
         arg: *mut zval,
@@ -130,23 +87,7 @@ extern "C" {
         length: size_t,
     );
     fn zend_rebuild_symbol_table() -> *mut zend_array;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn zend_set_memory_limit(memory_limit: size_t) -> zend_result;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
     static mut core_globals: _php_core_globals;
@@ -157,12 +98,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut zend_ce_throwable: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
-    fn zend_throw_error_exception(
-        exception_ce: *mut zend_class_entry,
-        message: *mut zend_string,
-        code: zend_long,
-        severity: ::core::ffi::c_int,
-    ) -> *mut zend_object;
     fn _smart_string_alloc_persistent(str: *mut smart_string, len: size_t);
     fn _smart_string_alloc(str: *mut smart_string, len: size_t);
 }

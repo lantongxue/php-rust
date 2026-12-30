@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{malloc, strcmp, strftime};
+use php_zend_helpers::core_api::{zend_error};
 use php_zend_helpers::sys::{sprintf};
 use php_zend_helpers::sys::{clock_gettime, fclose, fgets, fopen, gettimeofday};
 pub type _IO_wide_data = php_zend_layout::IoWideData;
@@ -8,7 +9,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn gmtime(__timer: *const time_t) -> *mut tm;
 }
 pub type size_t = usize;

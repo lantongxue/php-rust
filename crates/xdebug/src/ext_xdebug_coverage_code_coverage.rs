@@ -1,4 +1,5 @@
 use crate::ext_xdebug_base_base::xdebug_func_dtor_by_ref;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_zval_ex, add_next_index_long, zend_error, zend_parse_parameters, zend_register_long_constant, zend_strpprintf};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{free, malloc, memcpy, memset, realloc, strdup, strlen};
 use crate::ext_xdebug_coverage_branch_info::xdebug_path_info_add_path_for_level;
@@ -82,36 +83,9 @@ extern "C" {
         branch_info: *mut xdebug_branch_info,
     );
     fn xdebug_branch_find_paths(branch_info: *mut xdebug_branch_info);
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn add_assoc_zval_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        value: *mut zval,
-    );
     fn add_index_long(arg: *mut zval, index: zend_ulong, n: zend_long);
-    fn add_next_index_long(arg: *mut zval, n: zend_long) -> zend_result;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
     fn zend_get_resource_handle(
         module_name: *const ::core::ffi::c_char,
     ) -> ::core::ffi::c_int;

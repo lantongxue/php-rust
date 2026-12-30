@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend::zend_error_zstr_at;
+use php_zend_helpers::core_api::{_zend_bailout, zend_hash_index_add_new, zend_hash_index_find};
 use php_zend_helpers::sys::{fprintf};
 use crate::zend_exceptions::zend_throw_unwind_exit;
 use crate::zend_hash::_zend_hash_init;
@@ -65,18 +66,11 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         __arg: ::core::ffi::VaList,
     ) -> ::core::ffi::c_int;
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn zend_is_compiling() -> bool;
     fn _exit(__status: ::core::ffi::c_int) -> !;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_hash_index_add_new(
-        ht: *mut HashTable,
-        h: zend_ulong,
-        pData: *mut zval,
-    ) -> *mut zval;
-    fn zend_hash_index_find(ht: *const HashTable, h: zend_ulong) -> *mut zval;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;

@@ -28,25 +28,12 @@ extern "C" {
         doc_comment: *mut zend_string,
         type_0: zend_type,
     ) -> *mut zend_property_info;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
     fn zend_parse_arg_number_slow(
         arg: *mut zval,
         dest: *mut *mut zval,
         arg_num: uint32_t,
     ) -> bool;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_objects_new(ce: *mut zend_class_entry) -> *mut zend_object;
 }
@@ -283,6 +270,7 @@ pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_uchar = ::core::ffi::c_uchar;
 use php_zend_helpers::zend_atomic_bool_store_ex;
+use php_zend_helpers::core_api::{object_properties_init, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

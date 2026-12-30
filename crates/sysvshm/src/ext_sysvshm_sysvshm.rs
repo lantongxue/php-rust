@@ -2,6 +2,7 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_main::main_php_ini::cfg_get_long;
+use php_zend_helpers::core_api::{object_init_ex, object_properties_init, php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_value_error, zend_object_std_dtor, zend_object_std_init, zend_parse_parameters, zend_throw_error, zval_ptr_dtor};
 use php_zend_helpers::sys::{__errno_location, shmat, shmdt, strcpy};
 use php_zend_helpers::sys::{free, memcpy, memmove, memset, strcmp, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
@@ -26,41 +27,12 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     fn zend_objects_not_comparable(o1: *mut zval, o2: *mut zval) -> ::core::ffi::c_int;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
-    fn object_properties_init(
-        object: *mut zend_object,
-        class_type: *mut zend_class_entry,
-    );
-    fn zend_argument_value_error(
-        arg_num: uint32_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_object_std_init(object: *mut zend_object, ce: *mut zend_class_entry);
-    fn zend_object_std_dtor(object: *mut zend_object);
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn shmctl(
         __shmid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
@@ -71,9 +43,6 @@ extern "C" {
         __size: size_t,
         __shmflg: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_start();
-    fn php_info_print_table_end();
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

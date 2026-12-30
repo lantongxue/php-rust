@@ -36,6 +36,7 @@
 //! untranslated, and hook zend_compile_file).
 
 use crate::zend::zend_write;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
 use php_zend_helpers::sys::{__sigsetjmp};
 use crate::zend as z;
 use crate::main_spprintf as sp;
@@ -53,18 +54,6 @@ use php_c2rust_standard::ext_standard_php_fopen_wrapper as fw;
 // main_main.rs declares it with its own copy.
 extern "C" {
     fn zend_objects_store_mark_destructed(objects: *mut ea::_zend_objects_store);
-    // Round 18: _zend_hash_init / zend_hash_destroy with
-    // basic_functions' HashTable type (each module's struct copies
-    // are distinct types — same pattern as main_main.rs declaring
-    // zend_objects_store_mark_destructed with its own copy). Used
-    // for the putenv_ht RINIT/RSHUTDOWN pair below.
-    fn _zend_hash_init(
-        ht: *mut bf::HashTable,
-        nSize: u32,
-        pDestructor: php_zend_layout::OptRustFn1<*mut bf::zval, ()>,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut bf::HashTable);
     // Round 18: zend_destroy_rsrc_list / zend_close_rsrc_list with
     // zend_execute_API's HashTable type (see the _zend_hash_init
     // note above).

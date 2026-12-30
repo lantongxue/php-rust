@@ -1,4 +1,5 @@
 use php_c2rust_random::ext_random_random::php_combined_lcg;
+use php_zend_helpers::core_api::{zend_hash_str_find};
 use php_zend_helpers::alloc::{_efree, _estrdup, _estrndup};
 use php_zend_helpers::sys::{fclose, fileno, fopen, lstat};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
@@ -35,11 +36,6 @@ extern "C" {
         name_length: size_t,
         orig: ::core::ffi::c_int,
     ) -> *mut ::core::ffi::c_char;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
     static mut core_globals: _php_core_globals;
     fn virtual_file_ex(
         state: *mut cwd_state,

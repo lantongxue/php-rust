@@ -1,4 +1,5 @@
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_setup;
+use php_zend_helpers::core_api::{_convert_to_string, zend_array_dup, zend_hash_str_find, zend_strpprintf, zend_throw_exception_ex, zval_ptr_dtor};
 use php_zend_helpers::sys::{free, malloc, memset, realloc, strcmp, strdup, strlen, strncmp, strstr};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_teardown;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_compile_file;
@@ -100,11 +101,6 @@ extern "C" {
         lineno: ::core::ffi::c_int,
     );
     fn xdebug_control_socket_dispatch();
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
     static mut zend_error_cb: php_zend_layout::OptRustFn4<::core::ffi::c_int, *mut zend_string, uint32_t, *mut zend_string, ()>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     static mut module_registry: HashTable;
@@ -117,14 +113,6 @@ extern "C" {
         rv: *mut zval,
     ) -> *mut zval;
     fn zend_memory_usage(real_usage: bool) -> size_t;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn zend_array_dup(source: *const HashTable) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn _convert_to_string(op: *mut zval);
     fn convert_to_long(op: *mut zval);
     static mut compiler_globals: _zend_compiler_globals;
     static mut executor_globals: zend_executor_globals;
@@ -135,12 +123,6 @@ extern "C" {
     fn zend_get_executed_lineno() -> uint32_t;
     static mut core_globals: _php_core_globals;
     static mut zend_ce_error: *mut zend_class_entry;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_object;
     static mut zend_throw_exception_hook: php_zend_layout::OptRustFn1<*mut zend_object, ()>;
     fn zend_is_unwind_exit(ex: *const zend_object) -> bool;
     fn zend_is_graceful_exit(ex: *const zend_object) -> bool;

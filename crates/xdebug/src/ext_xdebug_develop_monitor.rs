@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_assoc_string_ex, zend_error, zend_parse_parameters};
 use php_zend_helpers::alloc::{_ecalloc, _efree};
 use php_zend_helpers::sys::{free, malloc, strdup, strlen};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
@@ -32,20 +33,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn add_assoc_string_ex(
-        arg: *mut zval,
-        key: *const ::core::ffi::c_char,
-        key_len: size_t,
-        str: *const ::core::ffi::c_char,
-    );
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,4 +1,5 @@
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_stringl, php_error_docref, php_info_print_table_header, php_info_print_table_row, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{fclose, fflush, stat};
@@ -40,32 +41,9 @@ extern "C" {
         ap: ::core::ffi::VaList,
     ) -> size_t;
     static mut module_registry: HashTable;
-    fn add_next_index_stringl(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-        length: size_t,
-    ) -> zend_result;
-    fn zend_wrong_parameters_count_error(min_num_args: uint32_t, max_num_args: uint32_t);
-    fn zend_wrong_parameter_error(
-        error_code: ::core::ffi::c_int,
-        num: uint32_t,
-        name: *mut ::core::ffi::c_char,
-        expected_type: zend_expected_type,
-        arg: *mut zval,
-    );
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut executor_globals: zend_executor_globals;
-    fn php_error_docref(
-        docref: *const ::core::ffi::c_char,
-        type_0: ::core::ffi::c_int,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_html_puts(s: *const ::core::ffi::c_char, len: size_t);
     static mut sapi_module: sapi_module_struct;
-    fn php_info_print_table_header(num_cols: ::core::ffi::c_int, ...);
-    fn php_info_print_table_row(num_cols: ::core::ffi::c_int, ...);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

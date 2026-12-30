@@ -1,4 +1,5 @@
 use crate::ext_xdebug_debugger_ip_info::xdebug_get_gateway_ip;
+use php_zend_helpers::core_api::{_convert_to_string, zend_hash_str_find};
 use php_zend_helpers::sys::{freeaddrinfo, getaddrinfo, poll};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{__errno_location, setsockopt, socket, strncpy};
@@ -49,12 +50,6 @@ extern "C" {
         ...
     ) -> ::core::ffi::c_int;
     fn zend_ini_get_value(name: *mut zend_string) -> *mut zend_string;
-    fn zend_hash_str_find(
-        ht: *const HashTable,
-        key: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zval;
-    fn _convert_to_string(op: *mut zval);
     static mut executor_globals: zend_executor_globals;
     fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
     fn zend_unset_timeout();

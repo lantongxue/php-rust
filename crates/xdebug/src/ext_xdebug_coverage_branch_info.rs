@@ -1,4 +1,5 @@
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_file_ctor;
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{calloc, free, malloc, realloc, strlen};
 use crate::ext_xdebug_coverage_code_coverage::xdebug_code_coverage_start_of_function;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_code_coverage_end_of_function;
@@ -35,12 +36,6 @@ extern "C" {
     fn xdebug_coverage_function_ctor(
         function_name: *mut ::core::ffi::c_char,
     ) -> *mut xdebug_coverage_function;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

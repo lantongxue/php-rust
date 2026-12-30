@@ -11,25 +11,13 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn php_output_write(str: *const ::core::ffi::c_char, len: size_t) -> size_t;
     static std_object_handlers: zend_object_handlers;
-    fn zend_throw_error(
-        exception_ce: *mut zend_class_entry,
-        format: *const ::core::ffi::c_char,
-        ...
-    );
     fn zend_register_internal_class_with_flags(
         class_entry: *mut zend_class_entry,
         parent_ce: *mut zend_class_entry,
         flags: uint32_t,
     ) -> *mut zend_class_entry;
-    fn zend_class_implements(
-        class_entry: *mut zend_class_entry,
-        num_interfaces: ::core::ffi::c_int,
-        ...
-    );
-    fn zend_wrong_parameters_none_error();
     fn zend_iterator_init(iter: *mut zend_object_iterator);
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
     static mut zend_ce_aggregate: *mut zend_class_entry;
     fn zend_create_internal_iterator_zval(
         return_value: *mut zval,
@@ -213,6 +201,7 @@ pub const IS_OBJECT_EX: ::core::ffi::c_int = IS_OBJECT
     | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT
     | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 use php_zend_helpers::zend_gc_addref;
+use php_zend_helpers::core_api::{zend_class_implements, zend_throw_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{memset, strlen};
 

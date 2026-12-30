@@ -1,4 +1,5 @@
 use php_c2rust_main::main_network::php_socket_strerror;
+use php_zend_helpers::core_api::{_zend_bailout, zend_binary_strcasecmp, zend_hash_apply_with_arguments, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{__errno_location, log2, recv, strtol};
@@ -140,14 +141,6 @@ extern "C" {
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
     fn zend_class_init_statics(ce: *mut zend_class_entry);
-    fn _zend_bailout(filename: *const ::core::ffi::c_char, lineno: uint32_t) -> !;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_binary_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        len1: size_t,
-        s2: *const ::core::ffi::c_char,
-        len2: size_t,
-    ) -> ::core::ffi::c_int;
     static mut executor_globals: zend_executor_globals;
     fn zend_get_executed_filename_ex() -> *mut zend_string;
     fn zend_get_executed_lineno() -> uint32_t;
@@ -163,12 +156,6 @@ extern "C" {
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn zend_hash_apply_with_arguments(
-        ht: *mut HashTable,
-        apply_func: apply_func_args_t,
-        _: ::core::ffi::c_int,
-        ...
-    );
     fn tsrm_realpath(
         path: *const ::core::ffi::c_char,
         real_path: *mut ::core::ffi::c_char,

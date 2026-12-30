@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, add_next_index_string};
 use php_zend_helpers::sys::{strchr, strdup, strlen, strncasecmp};
 use crate::ext_xdebug_lib_llist::xdebug_llist_remove;
 use crate::ext_xdebug_lib_llist::xdebug_llist_empty;
@@ -9,12 +10,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
-    fn add_next_index_string(
-        arg: *mut zval,
-        str: *const ::core::ffi::c_char,
-    ) -> zend_result;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

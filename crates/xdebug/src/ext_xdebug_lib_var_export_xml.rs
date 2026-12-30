@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
+use php_zend_helpers::core_api::{_zend_hash_init, zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree_56, _emalloc_56};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use crate::ext_xdebug_lib_xml::xdebug_xml_add_text_ex;
@@ -52,13 +53,6 @@ extern "C" {
         prop_len: *mut size_t,
     ) -> zend_result;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    fn _zend_hash_init(
-        ht: *mut HashTable,
-        nSize: uint32_t,
-        pDestructor: dtor_func_t,
-        persistent: bool,
-    );
-    fn zend_hash_destroy(ht: *mut HashTable);
     static mut compiler_globals: _zend_compiler_globals;
     fn zend_fetch_class(
         class_name: *mut zend_string,

@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
+use php_zend_helpers::core_api::{zend_strpprintf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{getcwd};
 use php_zend_helpers::sys::{abort, free, getenv, malloc, memset, strchr, strcmp, strdup, strlen, strncmp};
@@ -51,11 +52,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    fn zend_strpprintf(
-        max_len: size_t,
-        format: *const ::core::ffi::c_char,
-        ...
-    ) -> *mut zend_string;
     fn zend_alter_ini_entry(
         name: *mut zend_string,
         new_value: *mut zend_string,

@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_arg_dtor;
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{__errno_location, listen, select, socket};
 use php_zend_helpers::sys::{close, free, getpid, malloc, memcpy, memset, read, strcmp, strdup, strerror, strlen, write};
 use crate::ext_xdebug_lib_cmd_parser::xdebug_cmd_parse;
@@ -53,12 +54,6 @@ extern "C" {
         __addr_len: *mut socklen_t,
     ) -> ::core::ffi::c_int;
     fn zend_memory_usage(real_usage: bool) -> size_t;
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

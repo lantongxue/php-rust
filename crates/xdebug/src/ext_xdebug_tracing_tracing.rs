@@ -1,4 +1,5 @@
 use crate::ext_xdebug_lib_file::xdebug_file_ctor;
+use php_zend_helpers::core_api::{zend_error, zend_parse_parameters, zend_register_long_constant};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, strdup, strlen};
 use crate::ext_xdebug_lib_file::xdebug_file_dtor;
@@ -36,23 +37,10 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    fn zend_error(type_0: ::core::ffi::c_int, format: *const ::core::ffi::c_char, ...);
     fn zend_get_compiled_variable_name(
         op_array: *const zend_op_array,
         var: uint32_t,
     ) -> *mut zend_string;
-    fn zend_parse_parameters(
-        num_args: uint32_t,
-        type_spec: *const ::core::ffi::c_char,
-        ...
-    ) -> zend_result;
-    fn zend_register_long_constant(
-        name: *const ::core::ffi::c_char,
-        name_len: size_t,
-        lval: zend_long,
-        flags: ::core::ffi::c_int,
-        module_number: ::core::ffi::c_int,
-    ) -> *mut zend_constant;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

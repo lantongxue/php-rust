@@ -1,4 +1,5 @@
 use php_zend_helpers::sys::{calloc, free, malloc, memset, strcmp, strdup};
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{fclose, fgets, fopen};
 use php_zend_helpers::sys::{if_indextoname, inet_ntop, socket, strcpy};
@@ -6,12 +7,6 @@ pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
-    fn ap_php_snprintf(
-        _: *mut ::core::ffi::c_char,
-        _: size_t,
-        _: *const ::core::ffi::c_char,
-        ...
-    ) -> ::core::ffi::c_int;
     fn sendmsg(
         __fd: ::core::ffi::c_int,
         __message: *const msghdr,

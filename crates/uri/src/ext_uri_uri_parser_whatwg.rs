@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
+use php_zend_helpers::core_api::{_zend_new_array, _zend_new_array_0, object_init_ex, zend_long_to_str, zend_throw_exception_ex, zval_ptr_dtor};
 use php_zend_helpers::sys::{memset};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init_append;
 use php_c2rust_lexbor::ext_lexbor_url::lxb_url_serialize_host_ipv4;
@@ -140,25 +141,14 @@ extern "C" {
         name_length: size_t,
         value: *const ::core::ffi::c_char,
     );
-    fn object_init_ex(arg: *mut zval, ce: *mut zend_class_entry) -> zend_result;
     fn zend_handle_delayed_oom();
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    fn _zend_new_array_0() -> *mut HashTable;
-    fn _zend_new_array(size: uint32_t) -> *mut HashTable;
-    fn zval_ptr_dtor(zval_ptr: *mut zval);
-    fn zend_long_to_str(num: zend_long) -> *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn zend_enum_get_case_cstr(
         ce: *mut zend_class_entry,
         name: *const ::core::ffi::c_char,
-    ) -> *mut zend_object;
-    fn zend_throw_exception_ex(
-        exception_ce: *mut zend_class_entry,
-        code: zend_long,
-        format: *const ::core::ffi::c_char,
-        ...
     ) -> *mut zend_object;
 }
 pub type size_t = usize;
