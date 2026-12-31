@@ -6786,3 +6786,46 @@ standard offset 2880。php-test
   整簇；下一轮锚点整簇名义化（mysqlnd/lexbor）、file_globals
   定义下移、dl 集成；standard offset 40 起。可并行分片：锚点
   按 crate、dl 登记表；应用验证推送单线。php-test 不刷新。
+
+- 第 182 轮（2026-12-31）：file_globals/zend_flf 定义下移与全局
+  声明转换。b1 file_globals 定义 standard→zend-core
+  sapi_globals 模块（型为同一 layout 实例化、初值全零改
+  zeroed），standard 改 pub use 再导出，main 6 处 extern 声明
+  改 use，剥定义 no_mangle，5cc11fb68 offset80 双边同 40 过。
+  b2 zend-core 全局声明改 use（executor/compiler_globals、
+  zend_known_strings/empty/one_char、zend_ce_error/closure、
+  module_registry）：候选 39 处/16 文件逐波恢复锚点文件
+  （zend_execute/fibers/ini_parser/strtod、opcache jit、
+  xdebug、intl、reflection、mbstring）净 5 文件；首验
+  zend_execute_API 的 pub extern 声明被降为 private use 致
+  harness E0603，手修 pub use；推送首试 HTTP 400、核远端未推
+  后只重推，51d2cf633 offset120 双边同 40 过。b3
+  zend_flf_functions/handlers 定义 sapi shim→zend-core zend
+  模块（与 flf_capacity/count 同处），sapi 改 pub use 再导出，
+  zend-core 内 10 处声明改 use；opcache jit_ir 声明因
+  zend_function 锚点型不匹配恢复、定义保留 no_mangle 供其
+  extern 声明，51f94a15f offset160 双边同 40 过（首验失败与
+  同步拒绝重试保留）。b4 全局声明改 use 候选 44 处/27 文件
+  （fpm_worker_all_pools、basic/intl_globals、zend_compile_
+  file/string、zend_execute_ex/internal、zend_string_init_
+  interned、zend_ce_type/value_error、language_scanner_
+  globals、zend_write/printf），逐波恢复锚点/环文件
+  （zend/zend_execute/language_scanner、pcre 无 standard
+  依赖、standard var serialize 型、spl/xdebug、intl
+  ZendStringV2、phar、fpm NominalFpmChild、phpdbg）净 4
+  文件，baa5863c6 offset200 双边同 40 过。b5 strip static/fn
+  no_mangle 均 0，净 0 登记。各批 Rust 独有失败 0，php -m
+  79 行差仅 oracle 缺 PECL，zend-type-core 测试 239。度量
+  拆分（git grep 口径）：unsafe 本身 27,403 持平（定义下移/
+  声明转换不消 unsafe 定义，不冒充消除），extern "C"
+  5,073→5,072，no_mangle 3,107→3,106，static mut
+  2,725→2,691（extern static 声明文本删除），*mut
+  248,489→248,443，transmute 3,386、transmute_const
+  2,404、export_name 83 持平，forbid 15+64、crate 98。VPS
+  剩 8.3G/target 5.7G。尚未真正纯 Rust。登记：zend_flf
+  定义保留 no_mangle（jit_ir 锚点声明）；dl get_module 导出
+  dl_test/skeleton/redis，dl 217 登记不变（静态 199/不做
+  6/评估 12）；mysqlnd/html_tree 名义别名环仍阻断整簇；
+  下一轮锚点整簇名义化（mysqlnd/lexbor）、其它全局定义
+  下移、dl 集成；standard offset 240 起。可并行分片：锚点
+  按 crate、dl 登记表；应用验证推送单线。php-test 不刷新。
