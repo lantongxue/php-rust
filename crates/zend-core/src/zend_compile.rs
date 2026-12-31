@@ -2352,7 +2352,7 @@ unsafe fn zend_have_seen_symbol(mut name: *mut zend_string, mut kind: uint32_t) 
     );
     return crate::zend_type_core::ptr_is_present(zv.is_null()) && (*zv).value.lval & kind as zend_long != 0 as zend_long;
 }
-pub unsafe extern "C" fn init_compiler() {
+pub unsafe fn init_compiler() {
     compiler_globals.arena =
         zend_arena_create((64 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t);
     compiler_globals.active_op_array = ::core::ptr::null_mut::<zend_op_array>();

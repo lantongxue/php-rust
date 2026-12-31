@@ -838,7 +838,7 @@ unsafe extern "C" fn yy_scan_buffer(mut str: *mut ::core::ffi::c_char, mut len: 
         language_scanner_globals.yy_start = language_scanner_globals.yy_cursor;
     }
 }
-pub unsafe extern "C" fn startup_scanner() {
+pub unsafe fn startup_scanner() {
     compiler_globals.parse_error = 0 as uint8_t;
     compiler_globals.doc_comment = ::core::ptr::null_mut::<zend_string>();
     compiler_globals.extra_fn_flags = 0 as uint32_t;
@@ -1713,7 +1713,7 @@ pub unsafe fn zend_compile_string_to_ast(
     zval_ptr_dtor_str(&raw mut code_zv);
     return ast;
 }
-pub unsafe extern "C" fn compile_filename(
+pub unsafe fn compile_filename(
     mut type_0: ::core::ffi::c_int,
     mut filename: *mut zend_string,
 ) -> *mut zend_op_array {

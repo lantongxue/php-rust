@@ -1304,7 +1304,7 @@ unsafe fn xmlreader_get_debug_info(
     }
     return debug_info;
 }
-pub unsafe extern "C" fn _xmlreader_get_valid_file_path(
+pub unsafe fn _xmlreader_get_valid_file_path(
     mut source: *mut ::core::ffi::c_char,
     mut resolved_path: *mut ::core::ffi::c_char,
     mut resolved_path_len: ::core::ffi::c_int,

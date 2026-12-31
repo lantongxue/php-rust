@@ -402,7 +402,7 @@ use php_zend_helpers::zval_delref_p;
 
 use php_zend_helpers::zval_ptr_dtor_str;
 
-pub unsafe extern "C" fn zend_html_putc(mut c: ::core::ffi::c_char) {
+pub unsafe fn zend_html_putc(mut c: ::core::ffi::c_char) {
     match crate::zend_highlight_core::html_escape(c as u8) {
         Some(rep) => {
             zend_write.expect("non-null function pointer")(
@@ -451,7 +451,7 @@ pub unsafe fn zend_html_puts(mut s: *const ::core::ffi::c_char, mut len: size_t)
         _efree(filtered as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe extern "C" fn zend_highlight(
+pub unsafe fn zend_highlight(
     mut syntax_highlighter_ini: *mut zend_syntax_highlighter_ini,
 ) {
     let mut token: zval = _zval_struct {

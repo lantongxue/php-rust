@@ -310,7 +310,7 @@ pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_INFO_MASK: ::core::ffi::c_uint = 0xfffffc00 as ::core::ffi::c_uint;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline(always)]
-pub extern "C" fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
+pub fn zval_gc_flags(mut gc_type_info: uint32_t) -> uint32_t {
     return gc_type_info >> GC_FLAGS_SHIFT & (GC_FLAGS_MASK >> GC_FLAGS_SHIFT) as uint32_t;
 }
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
@@ -333,11 +333,11 @@ pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 pub const IS_ARRAY_IMMUTABLE: ::core::ffi::c_int = GC_IMMUTABLE;
 pub const IS_ARRAY_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
 #[inline(always)]
-pub extern "C" fn zend_gc_refcount(p: &zend_refcounted_h) -> uint32_t {
+pub fn zend_gc_refcount(p: &zend_refcounted_h) -> uint32_t {
     return (*p).refcount;
 }
 #[inline(always)]
-pub extern "C" fn zend_gc_set_refcount(
+pub fn zend_gc_set_refcount(
     p: &mut zend_refcounted_h,
     mut rc: uint32_t,
 ) -> uint32_t {
@@ -350,26 +350,26 @@ pub fn zend_gc_addref(p: &mut zend_refcounted_h) -> uint32_t {
     return (*p).refcount;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
+pub unsafe fn zend_gc_try_delref(mut p: *mut zend_refcounted_h) {
     if crate::zend_type_core::flags_are_clear((*p).u.type_info, GC_IMMUTABLE as uint32_t) {
         (*p).refcount = (*p).refcount.wrapping_sub(1);
     }
 }
 #[inline(always)]
-pub extern "C" fn zend_gc_delref(p: &mut zend_refcounted_h) -> uint32_t {
+pub fn zend_gc_delref(p: &mut zend_refcounted_h) -> uint32_t {
     (*p).refcount = (*p).refcount.wrapping_sub(1);
     return (*p).refcount;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
+pub unsafe fn zval_refcount_p(mut pz: *const zval) -> uint32_t {
     return zend_gc_refcount(&(*(*pz).value.counted).gc);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
+pub unsafe fn zval_addref_p(mut pz: *mut zval) -> uint32_t {
     return zend_gc_addref(&mut (*(*pz).value.counted).gc);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
+pub unsafe fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
     return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
@@ -377,21 +377,21 @@ pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_u
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
+pub unsafe fn zend_string_addref(mut s: *mut zend_string) -> uint32_t {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_addref(&mut (*s).gc);
     }
     return 1 as uint32_t;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
+pub unsafe fn zend_string_delref(mut s: *mut zend_string) -> uint32_t {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         return zend_gc_delref(&mut (*s).gc);
     }
     return 1 as uint32_t;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_falloc(
+pub unsafe fn zend_string_falloc(
     mut len: size_t,
     mut persistent: bool,
     mut fallible: bool,
@@ -742,7 +742,7 @@ pub unsafe extern "C" fn zend_string_falloc(
     return ret;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
+pub unsafe fn zend_string_alloc(mut len: size_t, mut persistent: bool) -> *mut zend_string {
     return zend_string_falloc(len, persistent, false_0 != 0);
 }
 #[inline(always)]
@@ -777,7 +777,7 @@ pub unsafe fn zend_string_release(mut s: *mut zend_string) {
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
+pub unsafe fn zend_string_release_ex(mut s: *mut zend_string, mut persistent: bool) {
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         if zend_gc_delref(&mut (*s).gc) == 0 as uint32_t {
             if persistent {
@@ -789,7 +789,7 @@ pub unsafe extern "C" fn zend_string_release_ex(mut s: *mut zend_string, mut per
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_equals_cstr(
+pub unsafe fn zend_string_equals_cstr(
     mut s1: *const zend_string,
     mut s2: *const ::core::ffi::c_char,
     mut s2_length: size_t,
@@ -802,14 +802,14 @@ pub unsafe extern "C" fn zend_string_equals_cstr(
         ) == 0;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_equal_content(
+pub unsafe fn zend_string_equal_content(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
     return (*s1).len == (*s2).len && crate::zend_type_core::value_is_nonzero(zend_string_equal_val(s1, s2) as ::core::ffi::c_int);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_inline_hash_func(
+pub unsafe fn zend_inline_hash_func(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> zend_ulong {
@@ -955,7 +955,7 @@ pub unsafe fn zend_hash_iterators_update(
     }
 }
 #[inline(always)]
-pub unsafe extern "C" fn _zend_handle_numeric_str(
+pub unsafe fn _zend_handle_numeric_str(
     mut key: *const ::core::ffi::c_char,
     mut length: size_t,
     mut idx: *mut zend_ulong,
@@ -975,7 +975,7 @@ pub unsafe extern "C" fn _zend_handle_numeric_str(
     return _zend_handle_numeric_str_ex(key, length, idx);
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_find_ptr(
+pub unsafe fn zend_hash_find_ptr(
     mut ht: *const HashTable,
     mut key: *mut zend_string,
 ) -> *mut ::core::ffi::c_void {
@@ -1002,7 +1002,7 @@ pub unsafe fn zend_hash_str_find_ptr(
     };
 }
 #[inline(always)]
-pub unsafe extern "C" fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
+pub unsafe fn i_zval_ptr_dtor(mut zval_ptr: *mut zval) {
     if crate::zend_type_core::TypeFlags::new((*zval_ptr).u1.v.type_flags).is_nonzero() {
         let mut ref_0: *mut zend_refcounted = (*zval_ptr).value.counted;
         if zend_gc_delref(&mut (*ref_0).gc) == 0 {
@@ -5767,7 +5767,7 @@ pub unsafe extern "C" fn zend_hash_iterator_del(mut idx: uint32_t) {
     }
 }
 #[inline(never)]
-pub unsafe extern "C" fn _zend_hash_iterators_remove(mut ht: *const HashTable) {
+pub unsafe fn _zend_hash_iterators_remove(mut ht: *const HashTable) {
     let mut iter: *mut HashTableIterator = executor_globals.ht_iterators;
     let mut end: *const HashTableIterator =
         iter.offset(executor_globals.ht_iterators_used as isize);
@@ -12249,7 +12249,7 @@ pub unsafe fn zend_proptable_to_symtable(
     return ht;
 }
 #[inline(always)]
-pub unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
+pub unsafe fn gc_check_possible_root(mut ref_0: *mut zend_refcounted) {
     if ((*ref_0).gc.u.type_info
         == (10 as ::core::ffi::c_int
             | ((1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int)
@@ -12273,11 +12273,11 @@ pub unsafe extern "C" fn gc_check_possible_root(mut ref_0: *mut zend_refcounted)
 }
 pub const ZEND_UNCOMPARABLE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
+pub unsafe fn zend_string_tolower(mut str: *mut zend_string) -> *mut zend_string {
     return zend_string_tolower_ex(str, false_0 != 0);
 }
 #[inline(always)]
-pub extern "C" fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
+pub fn zend_call_stack_overflowed(mut stack_limit: *mut ::core::ffi::c_void) -> bool {
     return zend_call_stack_position() as uintptr_t <= stack_limit as uintptr_t;
 }
 pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
@@ -12329,7 +12329,7 @@ static INIT_ARRAY: [php_zend_layout::ExternFn0<()>; 1] = [run_static_initializer
 // executor; returning the address of a stack slot is a faithful stand-in.
 // ---------------------------------------------------------------------------
 
-pub extern "C" fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
+pub fn zend_call_stack_position() -> *mut ::core::ffi::c_void {
     let slot: u8 = 0;
     &slot as *const u8 as *mut ::core::ffi::c_void
 }

@@ -1242,7 +1242,7 @@ pub unsafe fn xdebug_profiler_free_function_details(
         (*fse).profiler.filename = ::core::ptr::null_mut::<zend_string>();
     }
 }
-pub unsafe extern "C" fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
+pub unsafe fn xdebug_get_profiler_filename() -> *mut ::core::ffi::c_char {
     if !xdebug_globals.globals.profiler.active {
         return ::core::ptr::null_mut::<::core::ffi::c_char>();
     }

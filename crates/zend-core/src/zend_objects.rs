@@ -834,7 +834,7 @@ pub unsafe fn zend_objects_new(mut ce: *mut zend_class_entry) -> *mut zend_objec
     _zend_object_std_init(object, ce);
     return object;
 }
-pub unsafe extern "C" fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_object {
+pub unsafe fn zend_objects_fnew(mut ce: *mut zend_class_entry) -> *mut zend_object {
     let mut object: *mut zend_object = (if true {
         _femalloc(
             (::core::mem::size_of::<zend_object>() as size_t)

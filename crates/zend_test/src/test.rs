@@ -5407,17 +5407,17 @@ unsafe fn has_opline(mut execute_data: *mut zend_execute_data) -> bool {
         && (*(*execute_data).func).type_0 as ::core::ffi::c_int != ZEND_INTERNAL_FUNCTION
         && php_zend_type_core::ptr_is_present((*execute_data).opline.is_null());
 }
-pub unsafe extern "C" fn zend_test_custom_malloc(
+pub unsafe fn zend_test_custom_malloc(
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
     return _zend_mm_alloc(zend_test_globals.zend_orig_heap, len);
 }
-pub unsafe extern "C" fn zend_test_custom_free(mut ptr: *mut ::core::ffi::c_void) {
+pub unsafe fn zend_test_custom_free(mut ptr: *mut ::core::ffi::c_void) {
     has_opline(executor_globals.current_execute_data as *mut zend_execute_data);
     _zend_mm_free(zend_test_globals.zend_orig_heap, ptr);
 }
-pub unsafe extern "C" fn zend_test_custom_realloc(
+pub unsafe fn zend_test_custom_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut len: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -6741,7 +6741,7 @@ unsafe fn zend_test_class_static_method_get(
     return zend_std_get_static_method(ce, name, ::core::ptr::null::<zval>())
         as *mut zend_function;
 }
-pub unsafe extern "C" fn zend_attribute_validate_zendtestattribute(
+pub unsafe fn zend_attribute_validate_zendtestattribute(
     mut attr: *mut zend_attribute,
     mut target: uint32_t,
     mut scope: *mut zend_class_entry,
@@ -8456,7 +8456,7 @@ pub static mut zend_test_module_entry: zend_module_entry = unsafe {
         build_id: b"API20250925,NTS\0" as *const u8 as *const ::core::ffi::c_char,
     }
 };
-pub extern "C" fn get_module() -> *mut zend_module_entry {
+pub fn get_module() -> *mut zend_module_entry {
     return &raw mut zend_test_module_entry;
 }
 pub unsafe fn bug78270(
@@ -8468,7 +8468,7 @@ pub unsafe fn bug78270(
     free(copy as *mut ::core::ffi::c_void);
     return r;
 }
-pub extern "C" fn bug79096() -> bug79096 {
+pub fn bug79096() -> bug79096 {
     let mut b: bug79096 = bug79096 { a: 0, b: 0 };
     b.a = 1 as uint64_t;
     b.b = 1 as uint64_t;

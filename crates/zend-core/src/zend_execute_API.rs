@@ -995,7 +995,7 @@ unsafe fn clean_non_persistent_class_full(mut zv: *mut zval) -> ::core::ffi::c_i
         (*ce).type_0 as ::core::ffi::c_int,
     );
 }
-pub unsafe extern "C" fn init_executor() {
+pub unsafe fn init_executor() {
     zend_init_fpu();
     executor_globals.uninitialized_zval.u1.type_info = IS_NULL as uint32_t;
     executor_globals.error_zval.u1.type_info = _IS_ERROR as uint32_t;
@@ -1647,7 +1647,7 @@ pub unsafe fn zend_shutdown_executor_values(mut fast_shutdown: bool) {
     executor_globals.error_handling = EH_NORMAL;
     executor_globals.exception = ::core::ptr::null_mut::<zend_object>();
 }
-pub unsafe extern "C" fn shutdown_executor() {
+pub unsafe fn shutdown_executor() {
     let mut key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
     let mut zv: *mut zval = ::core::ptr::null_mut::<zval>();
     let mut fast_shutdown: bool =
@@ -2399,7 +2399,7 @@ pub unsafe extern "C" fn zval_update_constant_ex(
     };
     return zval_update_constant_with_ctx(p, scope, &raw mut ctx);
 }
-pub unsafe extern "C" fn zval_update_constant(mut pp: *mut zval) -> zend_result {
+pub unsafe fn zval_update_constant(mut pp: *mut zval) -> zend_result {
     return zval_update_constant_ex(
         pp,
         if crate::zend_type_core::ptr_is_present(executor_globals.current_execute_data.is_null()) {
@@ -3942,7 +3942,7 @@ pub unsafe fn zend_eval_string(
 ) -> zend_result {
     return zend_eval_stringl(str, strlen(str), retval_ptr, string_name);
 }
-pub unsafe extern "C" fn zend_eval_stringl_ex(
+pub unsafe fn zend_eval_stringl_ex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut retval_ptr: *mut zval,

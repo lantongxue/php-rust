@@ -1628,7 +1628,7 @@ unsafe fn zend_null_arg_deprecated(
     }
     return crate::zend_type_core::null_arg_deprecated_result(crate::zend_type_core::ptr_is_absent(executor_globals.exception.is_null()));
 }
-pub unsafe extern "C" fn zend_parse_arg_bool_weak(
+pub unsafe fn zend_parse_arg_bool_weak(
     mut arg: *const zval,
     mut dest: *mut bool,
     mut arg_num: uint32_t,
@@ -2019,7 +2019,7 @@ pub unsafe fn zend_parse_arg_number_or_str_slow(
     *dest = arg;
     return true_0 != 0;
 }
-pub unsafe extern "C" fn zend_parse_arg_str_weak(
+pub unsafe fn zend_parse_arg_str_weak(
     mut arg: *mut zval,
     mut dest: *mut *mut zend_string,
     mut arg_num: uint32_t,
@@ -6551,7 +6551,7 @@ unsafe fn clean_module_functions(mut module: *mut zend_module_entry) {
         module as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn module_destructor(mut module: *mut zend_module_entry) {
+pub unsafe fn module_destructor(mut module: *mut zend_module_entry) {
     if (*module).type_0 as ::core::ffi::c_int == MODULE_TEMPORARY {
         zend_clean_module_rsrc_dtors((*module).module_number);
         clean_module_constants((*module).module_number);
@@ -8938,7 +8938,7 @@ unsafe fn zend_is_callable_check_func(
 pub unsafe fn zend_get_callable_name(mut callable: *mut zval) -> *mut zend_string {
     return zend_get_callable_name_ex(callable, ::core::ptr::null_mut::<zend_object>());
 }
-pub unsafe extern "C" fn zend_is_callable_at_frame(
+pub unsafe fn zend_is_callable_at_frame(
     mut callable: *mut zval,
     mut object: *mut zend_object,
     mut frame: *mut zend_execute_data,
@@ -11763,7 +11763,7 @@ pub use crate::zend_va_list::VaListImpl; // pure-Rust line round 171: crates/zen
 // (zend_string_copy, zend_string_concat2, zend_hash_num_elements,
 // zend_hash_index_find_deref, zval_get_string_func,
 // zend_create_member_string) and the zend_known_strings extern static.
-pub unsafe extern "C" fn zend_get_callable_name_ex(
+pub unsafe fn zend_get_callable_name_ex(
     mut callable: *mut zval,
     mut object: *mut zend_object,
 ) -> *mut zend_string {

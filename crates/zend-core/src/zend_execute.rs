@@ -9480,7 +9480,7 @@ unsafe fn zend_fetch_this_var(
         }
     };
 }
-pub unsafe extern "C" fn execute_internal(
+pub unsafe fn execute_internal(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,
 ) {

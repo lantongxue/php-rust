@@ -228,7 +228,7 @@ pub const IS_STR_PERMANENT: ::core::ffi::c_int =
 pub const IS_STR_VALID_UTF8: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 #[inline(always)]
-pub extern "C" fn zend_gc_refcount(p: &zend_refcounted_h) -> uint32_t {
+pub fn zend_gc_refcount(p: &zend_refcounted_h) -> uint32_t {
     return (*p).refcount;
 }
 pub use php_zend_helpers::zend_gc_set_refcount;
@@ -236,7 +236,7 @@ pub use php_zend_helpers::zend_gc_delref;
 pub const ZSTR_COPYABLE_CONCAT_PROPERTIES: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 9 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
+pub unsafe fn zend_string_hash_val(mut s: *mut zend_string) -> zend_ulong {
     return if crate::zend_type_core::value_is_nonzero((*s).h) {
         (*s).h
     } else {
@@ -247,7 +247,7 @@ pub use php_zend_helpers::zend_string_delref;
 pub use php_zend_helpers::zend_string_falloc;
 pub use php_zend_helpers::zend_string_alloc;
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_safe_falloc(
+pub unsafe fn zend_string_safe_falloc(
     mut n: size_t,
     mut m: size_t,
     mut l: size_t,
@@ -326,7 +326,7 @@ pub unsafe fn zend_string_init(
     return ret;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_finit(
+pub unsafe fn zend_string_finit(
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
     mut persistent: bool,
@@ -355,7 +355,7 @@ pub unsafe extern "C" fn zend_string_finit(
 pub use php_zend_helpers::zend_string_release;
 pub use php_zend_helpers::zend_string_equals_cstr;
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_equal_content(
+pub unsafe fn zend_string_equal_content(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {
@@ -365,7 +365,7 @@ pub unsafe extern "C" fn zend_string_equal_content(
             != 0;
 }
 #[inline(always)]
-pub unsafe extern "C" fn zend_inline_hash_func(
+pub unsafe fn zend_inline_hash_func(
     str: *const ::core::ffi::c_char,
     len: size_t,
 ) -> zend_ulong {
@@ -1288,7 +1288,7 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
 // ---------------------------------------------------------------------------
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
+pub unsafe fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_string {
     // C (zend_string.h): if (!ZSTR_IS_INTERNED(s)) { GC_ADDREF(s); } return s;
     if crate::zend_type_core::flags_are_clear(zval_gc_flags((*s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
         (*s).gc.refcount = (*s).gc.refcount.wrapping_add(1);
@@ -1297,7 +1297,7 @@ pub unsafe extern "C" fn zend_string_copy(mut s: *mut zend_string) -> *mut zend_
 }
 
 #[inline(always)]
-pub unsafe extern "C" fn zend_string_dup(
+pub unsafe fn zend_string_dup(
     mut s: *mut zend_string,
     mut persistent: bool,
 ) -> *mut zend_string {

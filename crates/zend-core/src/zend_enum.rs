@@ -2212,7 +2212,7 @@ unsafe fn zend_enum_register_func(
         );
     }
 }
-pub unsafe extern "C" fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
+pub unsafe fn zend_enum_register_funcs(mut ce: *mut zend_class_entry) {
     let fn_flags: uint32_t =
         (ZEND_ACC_PUBLIC | ZEND_ACC_STATIC | ZEND_ACC_HAS_RETURN_TYPE | ZEND_ACC_ARENA_ALLOCATED)
             as uint32_t;

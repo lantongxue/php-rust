@@ -17,7 +17,7 @@ use crate::zend_iterators::zend_register_iterator_wrapper;
 use crate::zend_weakrefs::zend_register_weakref_ce;
 extern "C" {
 }
-pub unsafe extern "C" fn zend_register_default_classes() {
+pub unsafe fn zend_register_default_classes() {
     zend_register_interfaces();
     zend_register_default_exception();
     zend_register_iterator_wrapper();

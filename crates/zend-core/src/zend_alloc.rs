@@ -5515,7 +5515,7 @@ unsafe fn alloc_globals_ctor(mut alloc_globals_0: *mut zend_alloc_globals) {
         poison_enable((*alloc_globals_0).mm_heap, tmp);
     }
 }
-pub unsafe extern "C" fn start_memory_manager() {
+pub unsafe fn start_memory_manager() {
     _real_page_size = sysconf(_SC_PAGESIZE as ::core::ffi::c_int) as size_t;
     alloc_globals_ctor(&raw mut alloc_globals);
 }

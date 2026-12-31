@@ -569,7 +569,7 @@ pub unsafe fn clean_module_constants(mut module_number: ::core::ffi::c_int) {
         &raw mut module_number as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe extern "C" fn zend_startup_constants() {
+pub unsafe fn zend_startup_constants() {
     executor_globals.zend_constants =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     _zend_hash_init(
@@ -579,7 +579,7 @@ pub unsafe extern "C" fn zend_startup_constants() {
         true,
     );
 }
-pub unsafe extern "C" fn zend_register_standard_constants() {
+pub unsafe fn zend_register_standard_constants() {
     register_zend_constants_symbols(0 as ::core::ffi::c_int);
     true_const = zend_hash_str_find_ptr(
         executor_globals.zend_constants,
@@ -838,7 +838,7 @@ unsafe fn zend_get_halt_offset_constant(
         return ::core::ptr::null_mut::<zend_constant>();
     };
 }
-pub unsafe extern "C" fn _zend_get_special_const(
+pub unsafe fn _zend_get_special_const(
     mut name: *const ::core::ffi::c_char,
     mut len: size_t,
 ) -> *mut zend_constant {
@@ -855,7 +855,7 @@ pub unsafe extern "C" fn _zend_get_special_const(
         }
     }
 }
-pub unsafe extern "C" fn zend_verify_const_access(
+pub unsafe fn zend_verify_const_access(
     mut c: *mut zend_class_constant,
     mut scope: *mut zend_class_entry,
 ) -> bool {
@@ -919,7 +919,7 @@ pub unsafe fn zend_get_constant(mut name: *mut zend_string) -> *mut zval {
     }
     return ::core::ptr::null_mut::<zval>();
 }
-pub unsafe extern "C" fn zend_get_class_constant_ex(
+pub unsafe fn zend_get_class_constant_ex(
     mut class_name: *mut zend_string,
     mut constant_name: *mut zend_string,
     mut scope: *mut zend_class_entry,
@@ -1586,7 +1586,7 @@ pub unsafe fn zend_register_constant(mut c: *mut zend_constant) -> *mut zend_con
     }
     return ret;
 }
-pub unsafe extern "C" fn zend_constant_add_attributes(
+pub unsafe fn zend_constant_add_attributes(
     mut c: *mut zend_constant,
     mut attributes: *mut HashTable,
 ) {

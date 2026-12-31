@@ -1406,7 +1406,7 @@ unsafe fn xdebug_init_base_globals(mut xg: *mut xdebug_base_globals_t) {
     );
     xdebug_nanotime_init(xg);
 }
-pub unsafe extern "C" fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
+pub unsafe fn php_xdebug_init_globals(mut xg: *mut zend_xdebug_globals) {
     memset(
         &raw mut (*xg).globals as *mut ::core::ffi::c_void,
         0 as ::core::ffi::c_int,
@@ -2014,7 +2014,7 @@ pub unsafe fn xdebug_statement_call(mut frame: *mut zend_execute_data) {
     }
     xdebug_control_socket_dispatch();
 }
-pub unsafe extern "C" fn xdebug_zend_startup(
+pub unsafe fn xdebug_zend_startup(
     mut extension: *mut zend_extension,
 ) -> ::core::ffi::c_int {
     xdebug_library_zend_startup();
@@ -2040,7 +2040,7 @@ unsafe fn xdebug_post_startup() -> zend_result {
     xdebug_base_post_startup();
     return SUCCESS;
 }
-pub unsafe extern "C" fn xdebug_zend_shutdown(mut extension: *mut zend_extension) {
+pub unsafe fn xdebug_zend_shutdown(mut extension: *mut zend_extension) {
     xdebug_debugger_zend_shutdown();
     xdebug_library_zend_shutdown();
 }

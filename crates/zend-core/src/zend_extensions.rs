@@ -629,7 +629,7 @@ pub unsafe fn zend_get_op_array_extension_handles(
     );
     return handle;
 }
-pub unsafe extern "C" fn zend_get_internal_function_extension_handle(
+pub unsafe fn zend_get_internal_function_extension_handle(
     mut module_name: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {
     let fresh2 = zend_internal_function_extension_handles;

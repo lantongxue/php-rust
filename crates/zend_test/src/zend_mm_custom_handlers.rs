@@ -210,7 +210,7 @@ pub type zend_test_fiber = _zend_test_fiber;
 pub type _zend_zend_test_globals = php_zend_layout::ZendZendTestGlobals<zend_string, HashTable, zend_array, zend_mm_heap, zend_test_fiber>;
 pub type zend_zend_test_globals = _zend_zend_test_globals;
 pub const MODULE_TEMPORARY: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
-pub unsafe extern "C" fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
+pub unsafe fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c_void {
     let mut ptr: *mut ::core::ffi::c_void = NULL;
     if zend_test_globals.custom_malloc.is_some() {
         zend_mm_set_heap(zend_test_globals.original_heap);
@@ -226,7 +226,7 @@ pub unsafe extern "C" fn observe_malloc(mut size: size_t) -> *mut ::core::ffi::c
     );
     return ptr;
 }
-pub unsafe extern "C" fn observe_free(mut ptr: *mut ::core::ffi::c_void) {
+pub unsafe fn observe_free(mut ptr: *mut ::core::ffi::c_void) {
     if zend_test_globals.custom_free.is_some() {
         zend_mm_set_heap(zend_test_globals.original_heap);
         zend_test_globals.custom_free.expect("non-null function pointer")(ptr);
@@ -236,7 +236,7 @@ pub unsafe extern "C" fn observe_free(mut ptr: *mut ::core::ffi::c_void) {
     }
     printf(b"Freed memory at %p\n\0" as *const u8 as *const ::core::ffi::c_char, ptr);
 }
-pub unsafe extern "C" fn observe_realloc(
+pub unsafe fn observe_realloc(
     mut ptr: *mut ::core::ffi::c_void,
     mut size: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -261,7 +261,7 @@ pub unsafe extern "C" fn observe_realloc(
     );
     return new_ptr;
 }
-pub unsafe extern "C" fn observe_gc() -> size_t {
+pub unsafe fn observe_gc() -> size_t {
     let mut size: size_t = 0 as size_t;
     if zend_test_globals.custom_gc.is_some() {
         zend_mm_set_heap(zend_test_globals.original_heap);
@@ -276,7 +276,7 @@ pub unsafe extern "C" fn observe_gc() -> size_t {
     );
     return size;
 }
-pub unsafe extern "C" fn observe_shutdown(mut full: bool, mut silent: bool) {
+pub unsafe fn observe_shutdown(mut full: bool, mut silent: bool) {
     if zend_test_globals.custom_shutdown.is_some() {
         zend_mm_set_heap(zend_test_globals.original_heap);
         zend_test_globals

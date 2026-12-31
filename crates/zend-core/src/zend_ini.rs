@@ -455,7 +455,7 @@ unsafe fn free_ini_entry(mut zv: *mut zval) {
     }
     free(entry as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zend_ini_startup() {
+pub unsafe fn zend_ini_startup() {
     registered_zend_ini_directives =
         malloc(::core::mem::size_of::<HashTable>() as size_t) as *mut HashTable;
     executor_globals.ini_directives = registered_zend_ini_directives;
@@ -479,7 +479,7 @@ pub unsafe fn zend_ini_global_shutdown() {
     zend_hash_destroy(registered_zend_ini_directives);
     free(registered_zend_ini_directives as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn zend_ini_deactivate() {
+pub unsafe fn zend_ini_deactivate() {
     if crate::zend_type_core::ptr_is_present(executor_globals.modified_ini_directives.is_null()) {
         let mut ini_entry: *mut zend_ini_entry = ::core::ptr::null_mut::<zend_ini_entry>();
         let mut __ht: *const HashTable = executor_globals.modified_ini_directives;

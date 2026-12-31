@@ -621,7 +621,7 @@ pub unsafe fn gc_globals_ctor() {
 pub unsafe fn gc_globals_dtor() {
     root_buffer_dtor(&raw mut gc_globals);
 }
-pub unsafe extern "C" fn gc_reset() {
+pub unsafe fn gc_reset() {
     if crate::zend_type_core::ptr_is_present(gc_globals.buf.is_null()) {
         gc_globals.gc_active = false;
         gc_globals.gc_protected = false;
@@ -843,7 +843,7 @@ pub unsafe fn gc_protect(mut protect: bool) -> bool {
     gc_globals.gc_protected = protect;
     return old_protected;
 }
-pub unsafe extern "C" fn gc_protected() -> bool {
+pub unsafe fn gc_protected() -> bool {
     return gc_globals.gc_protected;
 }
 unsafe fn gc_grow_root_buffer() {
@@ -3139,7 +3139,7 @@ static mut gc_destructor_fiber: zend_internal_function = {
         reserved: [::core::ptr::null::<::core::ffi::c_void>() as *mut ::core::ffi::c_void; 6],
     }
 };
-pub unsafe extern "C" fn gc_init() {
+pub unsafe fn gc_init() {
     gc_destructor_fiber.function_name = zend_string_init_interned
         .expect("non-null function pointer")(
         b"gc_destructor_fiber\0" as *const u8 as *const ::core::ffi::c_char,

@@ -530,7 +530,7 @@ use php_zend_helpers::zend_parse_arg_zval_deref;
 pub const HASH_FLAG_PACKED: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 2 as ::core::ffi::c_int;
 #[inline(always)]
-pub unsafe extern "C" fn zend_hash_index_add_new_ptr(
+pub unsafe fn zend_hash_index_add_new_ptr(
     mut ht: *mut HashTable,
     mut h: zend_ulong,
     mut pData: *mut ::core::ffi::c_void,

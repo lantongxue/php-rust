@@ -1546,7 +1546,7 @@ unsafe extern "C" fn print_flat_hash(mut buf: *mut smart_str, mut ht: *mut HashT
         _count = _count.wrapping_sub(1);
     }
 }
-pub unsafe extern "C" fn zend_make_printable_zval(
+pub unsafe fn zend_make_printable_zval(
     mut expr: *mut zval,
     mut expr_copy: *mut zval,
 ) -> bool {
@@ -1583,7 +1583,7 @@ pub unsafe fn zend_print_zval(
     zend_tmp_string_release(tmp_str);
     return len;
 }
-pub unsafe extern "C" fn zend_print_flat_zval_r_to_buf(
+pub unsafe fn zend_print_flat_zval_r_to_buf(
     mut buf: *mut smart_str,
     mut expr: *mut zval,
 ) {
@@ -2145,7 +2145,7 @@ pub unsafe fn zend_shutdown() {
 pub unsafe fn zend_set_utility_values(mut utility_values: *mut zend_utility_values) {
     zend_uv = *utility_values;
 }
-pub unsafe extern "C" fn zenderror(mut error: *const ::core::ffi::c_char) {
+pub unsafe fn zenderror(mut error: *const ::core::ffi::c_char) {
     compiler_globals.parse_error = 0 as uint8_t;
     if !crate::zend_type_core::zenderror_throws(
         crate::zend_type_core::ptr_is_present(executor_globals.exception.is_null()),
