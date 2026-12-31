@@ -702,46 +702,7 @@ pub type func_mysqlnd_conn__dtor = php_zend_layout::FuncMysqlndConnDtor<MYSQLND>
 pub type func_mysqlnd_conn__clone_object = php_zend_layout::FuncMysqlndConnCloneObject<MYSQLND>;
 pub type func_mysqlnd_data__connect = php_zend_layout::FuncMysqlndDataConnect<MYSQLND, MYSQLND_CSTRING, enum_func_status>;
 pub type MYSQLND_CONN_DATA = st_mysqlnd_connection_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_connection_data {
-    pub protocol_frame_codec: *mut MYSQLND_PFC,
-    pub vio: *mut MYSQLND_VIO,
-    pub payload_decoder_factory: *mut MYSQLND_PROTOCOL_PAYLOAD_DECODER_FACTORY,
-    pub scheme: MYSQLND_STRING,
-    pub thread_id: uint64_t,
-    pub server_version: *mut ::core::ffi::c_char,
-    pub host_info: *mut ::core::ffi::c_char,
-    pub authentication_plugin_data: MYSQLND_STRING,
-    pub charset: *const MYSQLND_CHARSET,
-    pub greet_charset: *const MYSQLND_CHARSET,
-    pub infile: MYSQLND_INFILE,
-    pub protocol_version: ::core::ffi::c_uint,
-    pub port: ::core::ffi::c_uint,
-    pub server_capabilities: zend_ulong,
-    pub upsert_status: *mut MYSQLND_UPSERT_STATUS,
-    pub upsert_status_impl: MYSQLND_UPSERT_STATUS,
-    pub last_message: MYSQLND_STRING,
-    pub error_info: *mut MYSQLND_ERROR_INFO,
-    pub error_info_impl: MYSQLND_ERROR_INFO,
-    pub state: MYSQLND_CONNECTION_STATE,
-    pub last_query_type: enum_mysqlnd_query_type,
-    pub current_result: *mut MYSQLND_RES,
-    pub refcount: ::core::ffi::c_uint,
-    pub field_count: ::core::ffi::c_uint,
-    pub options: *mut MYSQLND_SESSION_OPTIONS,
-    pub options_impl: MYSQLND_SESSION_OPTIONS,
-    pub stats: *mut MYSQLND_STATS,
-    pub client_api_capabilities: size_t,
-    pub async_read_cb: zval,
-    pub async_err_cb: zval,
-    pub in_async_read_cb: bool,
-    pub in_async_err_cb: bool,
-    pub object_factory: st_mysqlnd_object_factory_methods,
-    pub command: *mut st_mysqlnd_command_methods,
-    pub m: *mut st_mysqlnd_conn_data_methods,
-    pub persistent: bool,
-}
+pub type st_mysqlnd_connection_data = php_zend_layout::NominalMysqlndConnectionData<MYSQLND_PFC, MYSQLND_VIO, MYSQLND_STRING, MYSQLND_CHARSET, MYSQLND_INFILE, MYSQLND_UPSERT_STATUS, MYSQLND_ERROR_INFO, MYSQLND_CONNECTION_STATE, enum_mysqlnd_query_type, MYSQLND_SESSION_OPTIONS, MYSQLND_STATS, zval, MYSQLND_CSTRING, smart_str, zend_string, st_mysqlnd_plugin_header, MYSQLND_PFC_DATA, enum_connection_close_type, enum_mysqlnd_res_type, MYSQLND_MEMORY_POOL, MYSQLND_FIELD, MYSQLND_FIELD_OFFSET, MYSQLND_ROW_BUFFER, MYSQLND_ROW_C, enum_mysqlnd_stmt_state, MYSQLND_PARAM_BIND, MYSQLND_RESULT_BIND, MYSQLND_CMD_BUFFER, HashTable>;
 pub type st_mysqlnd_conn_data_methods = php_zend_layout::StMysqlndConnDataMethods<func_mysqlnd_conn_data__connect, func_mysqlnd_conn_data__escape_string, func_mysqlnd_conn_data__set_charset, func_mysqlnd_conn_data__query, func_mysqlnd_conn_data__send_query, func_mysqlnd_conn_data__reap_query, func_mysqlnd_conn_data__use_result, func_mysqlnd_conn_data__store_result, func_mysqlnd_conn_data__next_result, func_mysqlnd_conn_data__more_results, func_mysqlnd_conn_data__stmt_init, func_mysqlnd_conn_data__refresh_server, func_mysqlnd_conn_data__ping, func_mysqlnd_conn_data__kill_connection, func_mysqlnd_conn_data__select_db, func_mysqlnd_conn_data__server_dump_debug_information, func_mysqlnd_conn_data__change_user, func_mysqlnd_conn_data__get_error_no, func_mysqlnd_conn_data__get_error_str, func_mysqlnd_conn_data__get_sqlstate, func_mysqlnd_conn_data__get_thread_id, func_mysqlnd_conn_data__get_statistics, func_mysqlnd_conn_data__get_server_version, func_mysqlnd_conn_data__get_server_information, func_mysqlnd_conn_data__get_server_statistics, func_mysqlnd_conn_data__get_host_information, func_mysqlnd_conn_data__get_protocol_information, func_mysqlnd_conn_data__get_last_message, func_mysqlnd_conn_data__charset_name, func_mysqlnd_conn_data__list_method, func_mysqlnd_conn_data__get_last_insert_id, func_mysqlnd_conn_data__get_affected_rows, func_mysqlnd_conn_data__get_warning_count, func_mysqlnd_conn_data__get_field_count, func_mysqlnd_conn_data__get_server_status, func_mysqlnd_conn_data__set_server_option, func_mysqlnd_conn_data__set_client_option, func_mysqlnd_conn_data__free_contents, func_mysqlnd_conn_data__free_options, func_mysqlnd_conn_data__dtor, func_mysqlnd_conn_data__query_read_result_set_header, func_mysqlnd_conn_data__get_reference, func_mysqlnd_conn_data__free_reference, func_mysqlnd_conn_data__restart_psession, func_mysqlnd_conn_data__end_psession, func_mysqlnd_conn_data__send_close, func_mysqlnd_conn_data__ssl_set, func_mysqlnd_conn_data__result_init, func_mysqlnd_conn_data__set_autocommit, func_mysqlnd_conn_data__tx_commit, func_mysqlnd_conn_data__tx_rollback, func_mysqlnd_conn_data__tx_begin, func_mysqlnd_conn_data__tx_commit_or_rollback, func_mysqlnd_conn_data__tx_cor_options_to_string, func_mysqlnd_conn_data__tx_savepoint, func_mysqlnd_conn_data__tx_savepoint_release, func_mysqlnd_conn_data__execute_init_commands, func_mysqlnd_conn_data__get_updated_connect_flags, func_mysqlnd_conn_data__connect_handshake, func_mysqlnd_conn_data__fetch_auth_plugin_by_name, func_mysqlnd_conn_data__set_client_option_2d, func_mysqlnd_conn_data__negotiate_client_api_capabilities, func_mysqlnd_conn_data__get_client_api_capabilities, func_mysqlnd_conn_data__get_scheme>;
 pub type func_mysqlnd_conn_data__get_scheme = php_zend_layout::FuncMysqlndConnDataGetScheme<MYSQLND_CONN_DATA, MYSQLND_CSTRING, MYSQLND_STRING>;
 pub type func_mysqlnd_conn_data__get_client_api_capabilities = php_zend_layout::FuncMysqlndConnDataGetClientApiCapabilities<MYSQLND_CONN_DATA>;
