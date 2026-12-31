@@ -3,6 +3,7 @@
 // for the pointer-only uses in this translation).
 
 use crate::zend_string::zend_string_init_interned;
+use php_zend_helpers::sys::{stderr};
 use crate::zend_extensions::zend_get_resource_handle;
 use crate::zend_inference::zend_get_return_info_from_signature_only;
 use php_zend_helpers::core_api::{zend_hash_find_known_hash};
@@ -42,7 +43,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    static mut stderr: *mut FILE;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -3,6 +3,7 @@
 // for the pointer-only uses in this translation).
 
 use crate::zend::zend_getenv;
+use php_zend_helpers::sys::{stderr};
 use crate::zend_string::zend_empty_string;
 use crate::zend::zend_error;
 use crate::zend::zend_get_configuration_directive;
@@ -57,7 +58,6 @@ extern "C" {
         __dest: *mut ::core::ffi::c_char,
         __src: *const ::core::ffi::c_char,
     ) -> *mut ::core::ffi::c_char;
-    static mut stderr: *mut FILE;
     static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;

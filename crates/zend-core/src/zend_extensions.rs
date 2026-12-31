@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_compile::compiler_globals;
+use php_zend_helpers::sys::{stderr};
 use crate::zend_llist::zend_llist_add_element;
 use crate::zend_llist::zend_llist_destroy;
 use crate::zend_llist::zend_llist_init;
@@ -58,7 +59,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    static mut stderr: *mut FILE;
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;

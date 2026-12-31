@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 use crate::zend_string::zend_known_strings;
+use php_zend_helpers::sys::{stderr};
 use crate::zend_compile::executor_globals;
 use crate::zend::_zend_bailout;
 use crate::zend::zend_error_zstr_at;
@@ -74,7 +75,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    static mut stderr: *mut FILE;
     fn vsnprintf(
         __s: *mut ::core::ffi::c_char,
         __maxlen: size_t,
