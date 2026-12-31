@@ -1,10 +1,12 @@
+use php_zend_core::zend_API::add_assoc_stringl_ex;
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
 use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use ::core::arch::asm;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_stringl_ex, php_error_docref};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{__ctype_b_loc, strtoll};
 use php_zend_helpers::sys::{memchr, memcmp, memcpy, strlen};
 // Opaque forward declaration (c2rust emitted this as an extern type,

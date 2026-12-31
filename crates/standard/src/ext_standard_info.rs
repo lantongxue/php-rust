@@ -1,3 +1,6 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::zend_hash_destroy;
+use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend::get_zend_version;
@@ -23,8 +26,8 @@ use php_zend_core::zend_multibyte::zend_multibyte_get_functions;
 
 use php_zend_helpers::core_api2::{php_output_write};
 use crate::ext_standard_html::php_escape_html_entities;
-use php_zend_helpers::core_api::{ap_php_snprintf, zend_hash_destroy, zend_hash_str_find};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{ap_php_snprintf};
+
 use php_zend_helpers::sys::{localtime_r};
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_zend_helpers::sys::{time};

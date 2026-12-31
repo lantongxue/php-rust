@@ -1,12 +1,13 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend::zend_value_error;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_helpers::decl7::{crypto_pwhash_str_alg};
 use php_c2rust_standard::ext_standard_password::php_password_algo_register;
-use php_zend_helpers::core_api::{zend_hash_str_find};
+
 use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{crypto_pwhash_str_needs_rehash, crypto_pwhash_str_verify};
 use php_zend_helpers::sys::{memcmp, strlen};

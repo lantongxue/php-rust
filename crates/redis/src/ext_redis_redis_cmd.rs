@@ -2,13 +2,14 @@
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_smart_str::_smart_string_alloc;
 use php_zend_core::zend_smart_str::_smart_string_alloc_persistent;
 use php_zend_core::zend_strtod::zend_gcvt;
 use crate::ext_redis_cluster_library::cluster_hash_key;
 use php_zend_helpers::core_api::{zend_error_noreturn};
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{rand};
 use php_zend_helpers::sys::{memchr, memset, strlen};
 pub type _IO_wide_data = php_zend_layout::IoWideData;

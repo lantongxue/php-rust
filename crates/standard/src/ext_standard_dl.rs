@@ -273,6 +273,7 @@ pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_FALSE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend::zend_error;
@@ -287,7 +288,7 @@ use php_zend_core::zend_alloc::_estrdup;
 
 use php_zend_helpers::zval_get_type;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row};
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{dlclose, dlerror, dlopen, dlsym};
 use php_zend_helpers::sys::{strchr, strcmp, strlen};
 

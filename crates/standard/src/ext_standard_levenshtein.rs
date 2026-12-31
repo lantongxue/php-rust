@@ -1,6 +1,7 @@
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_helpers::core_api3::{_safe_femalloc};
-use php_zend_helpers::alloc::{_efree};
+
 
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent

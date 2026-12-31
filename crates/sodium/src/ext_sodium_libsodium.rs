@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -26,7 +28,7 @@ use php_zend_core::zend_hash::_zend_new_array_0;
 
 
 use crate::ext_sodium_sodium_pwhash::zm_startup_sodium_password_hash;
-use php_zend_helpers::core_api::{_zend_new_array, php_info_print_table_row, zend_error_noreturn, zend_hash_find, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_info_print_table_row, zend_error_noreturn, zend_hash_find};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{crypto_pwhash_str_needs_rehash, crypto_pwhash_str_verify};

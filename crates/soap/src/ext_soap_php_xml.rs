@@ -1,8 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_estrndup;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_disable_entity_loader;
-use php_zend_helpers::alloc::{_estrndup};
+
 use php_zend_helpers::sys::{xmlResetLastError};
 use php_zend_helpers::sys::{strcmp, strrchr};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

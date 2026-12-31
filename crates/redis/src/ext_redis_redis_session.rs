@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_random::ext_random_csprng::php_random_bytes;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend::zend_strpprintf;
@@ -12,11 +16,11 @@ use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_alloc::_estrndup;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_string::zend_string_concat2;
-use php_zend_helpers::core_api3::{php_random_bytes};
+
 
 use php_c2rust_session::ext_session_session::php_session_create_id;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_error_noreturn, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref, zend_error_noreturn};
+
 use php_zend_helpers::sys::{__ctype_b_loc, gethostname};
 use php_zend_helpers::sys::{getpid, memcmp, memcpy, strcasecmp, strlen, strncasecmp, usleep};
 use php_c2rust_session::ext_session_session::php_session_valid_key;

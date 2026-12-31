@@ -280,9 +280,10 @@ pub const X86_CRC32: X86_CRC32_TYPE = 0;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_c2rust_main::main_streams::_php_stream_read;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
 use php_zend_core::zend_API::zend_wrong_parameters_count_error;
-use php_zend_helpers::core_api2::{_php_stream_read};
+
 use php_zend_helpers::zval_get_type;
 
 

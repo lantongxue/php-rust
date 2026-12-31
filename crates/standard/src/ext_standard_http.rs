@@ -1,3 +1,7 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_compile::zend_unmangle_property_name_ex;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_exceptions::zend_ce_request_parse_body_exception;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::zend_error;
@@ -18,10 +22,10 @@ use php_zend_core::zend_string::zend_string_concat2;
 use php_zend_core::zend_string::zend_string_concat3;
 use php_zend_helpers::decl4::{sapi_handle_post, sapi_read_post_data};
 
-use php_zend_helpers::core_api2::{zend_unmangle_property_name_ex};
+
 use crate::ext_standard_url::php_url_encode;
-use php_zend_helpers::core_api::{_zend_new_array, zend_argument_type_error, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{zend_argument_type_error};
+
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 use crate::ext_standard_url::php_raw_url_encode;
 use crate::ext_standard_url::php_url_encode_to_smart_str;

@@ -1,3 +1,5 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_value_error;
 use php_zend_core::zend_API::zend_zval_value_name;
@@ -6,8 +8,8 @@ use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_alloc::_ecalloc;
 
 use crate::ext_sockets_sockaddr_conv::php_set_inet46_addr;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_hash_str_find, zval_try_get_string_func};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zval_try_get_string_func};
+
 use php_zend_helpers::sys::{ioctl};
 use php_zend_helpers::sys::{__errno_location, if_nametoindex, inet_ntop, setsockopt};
 use php_zend_helpers::sys::{memcpy, strlen};

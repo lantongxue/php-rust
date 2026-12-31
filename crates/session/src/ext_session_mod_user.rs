@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend::_zend_bailout;
@@ -6,7 +7,7 @@ use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend::zend_type_error;
 use php_zend_core::zend_API::zend_zval_value_name;
 use crate::ext_session_session::php_session_create_id;
-use php_zend_helpers::core_api::{php_error_docref, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{__sigsetjmp, strlen};
 use crate::ext_session_session::php_session_validate_sid;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

@@ -1,6 +1,16 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_fopen_wrappers::expand_filepath;
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_zend_core::zend_API::add_assoc_bool_ex;
+use php_zend_core::zend_API::add_assoc_double_ex;
+use php_zend_core::zend_API::add_assoc_long_ex;
+use php_zend_core::zend_API::add_assoc_stringl_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_str_update;
 use php_zend_core::zend_virtual_cwd::realpath_cache_clean;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -9,10 +19,10 @@ use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_str_add_new;
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, expand_filepath};
+
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_bool_ex, add_assoc_double_ex, add_assoc_long_ex, add_assoc_stringl_ex, php_error_docref, zend_hash_next_index_insert, zend_hash_str_update};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::core_api::{php_error_docref, zend_hash_next_index_insert};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{chmod, fclose, fopen, getpwnam};
 use php_zend_helpers::sys::{__errno_location, chown, getgid, getgroups, getuid};
 use php_zend_helpers::sys::{access, memcpy, strerror, strlen, strncasecmp};

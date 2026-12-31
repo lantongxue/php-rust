@@ -1,3 +1,5 @@
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_safe_dtor;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_execute_API::get_active_function_name;
@@ -18,7 +20,7 @@ use php_zend_helpers::decl4::{sapi_header_op, sapi_send_headers};
 use php_zend_helpers::core_api3::{php_format_date, php_time, zend_parse_arg_long_slow};
 
 use php_c2rust_main::main_output::php_output_get_start_filename;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zval_ptr_safe_dtor};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{strpbrk};
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_main::main_output::php_output_get_start_lineno;

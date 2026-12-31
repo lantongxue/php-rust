@@ -1,6 +1,12 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_php_glob::php_glob;
+use php_c2rust_main::main_streams::_php_stream_seek;
+use php_c2rust_main::main_streams::php_file_le_stream;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_destroy;
 use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -24,12 +30,12 @@ use php_zend_core::zend_hash::zend_hash_next_index_insert_new;
 use php_zend_core::zend_list::zend_fetch_resource_ex;
 use php_zend_core::zend_list::zend_list_close;
 use php_zend_core::zend_list::zend_list_delete;
-use php_zend_helpers::decl7::{php_glob};
+
 use php_zend_helpers::core_api3::{php_le_stream_context};
-use php_zend_helpers::core_api2::{_php_stream_seek, php_file_le_stream, zend_objects_not_comparable};
+use php_zend_helpers::core_api2::{zend_objects_not_comparable};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_argument_type_error, zend_array_destroy};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error};
+
 use php_zend_helpers::sys::{stat};
 use crate::ext_standard_filestat::php_clear_stat_cache;
 use php_c2rust_main::main_php_glob::php_globfree;

@@ -223,13 +223,15 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const _IS_ERROR: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
 
+use php_zend_core::zend_hash::zend_hash_str_find;
+use php_zend_core::zend_hash::zend_hash_str_update;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend_objects::zend_objects_new;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{php_error_docref, zend_hash_str_find, zend_hash_str_update};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{memcpy};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
