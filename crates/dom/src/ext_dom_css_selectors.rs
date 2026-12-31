@@ -1,7 +1,10 @@
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_hash::zend_hash_next_index_insert_new;
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{_zend_new_array, object_init_ex, zend_argument_value_error, zend_array_destroy, zend_spprintf};
+use php_zend_helpers::core_api::{_zend_new_array, zend_array_destroy};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{memset};
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;

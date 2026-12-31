@@ -1,10 +1,21 @@
+use php_zend_core::zend_API::zend_argument_error;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend::zend_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_update_class_constants;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_operators::zend_str_tolower_dup_ex;
 use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 use php_zend_helpers::core_api2::{expand_filepath};
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_error, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_error, zend_hash_destroy, zend_parse_parameters, zend_throw_error, zend_value_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+use php_zend_helpers::core_api::{php_error_docref, zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree};
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, __xmlSaveNoEmptyTags, getcwd, xmlInitParser, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrEqual, xmlStrdup, xmlStrlen, xmlSubstituteEntitiesDefault};
 use php_zend_helpers::sys::{strlen, strncasecmp};
@@ -86,7 +97,6 @@ extern "C" {
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
-    fn zend_update_class_constants(class_type: *mut zend_class_entry) -> zend_result;
     static mut zend_empty_string: *mut zend_string;
     static mut executor_globals: zend_executor_globals;
     fn xmlOutputBufferCreateBuffer(

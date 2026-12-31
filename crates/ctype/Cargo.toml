@@ -10,6 +10,7 @@ name = "php_c2rust_ctype"
 path = "src/lib.rs"
 
 [dependencies]
+php-zend-core = { path = "../zend-core" } # pure-Rust line round 174
 php-zend-helpers = { path = "../zend-helpers" } # pure-Rust line round 111
 php-zend-layout = { path = "../zend-layout" } # pure-Rust line round 72
 php-zend-type-core = { path = "../zend-type-core" } # pure-Rust line round 61

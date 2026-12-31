@@ -1,3 +1,17 @@
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_class_implements;
+use php_zend_core::zend_API::zend_declare_typed_class_constant;
+use php_zend_core::zend_API::zend_declare_typed_property;
+use php_zend_core::zend::zend_illegal_container_offset;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_execute::zend_readonly_property_modification_error_ex;
+use php_zend_core::zend_API::zend_register_class_alias_ex;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend_API::zend_register_internal_interface;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_execute::zend_verify_property_type;
 use php_zend_core::zend_enum::zend_enum_add_case_cstr;
 use php_zend_core::zend_enum::zend_register_internal_enum;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
@@ -21,9 +35,9 @@ use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_objects::zend_objects_clone_members;
 use php_zend_helpers::decl2::{xmlCopyDtd, xmlDictCreate, xmlDictFree, xmlDocCopyNode, xmlFreeNode, xmlHasNsProp, xmlNewDocNode, xmlNewNs, xmlNodeAddContent, xmlNodeGetContent, xmlReconciliateNs, xmlSearchNs, xmlSearchNsByHref, xmlSetNsProp, xmlSetTreeDoc, xmlSplitQName2, xmlStrcat, xmlUnlinkNode, xmlValidateQName};
-use php_zend_helpers::core_api2::{zend_register_class_alias_ex, zend_register_internal_class_with_flags, zend_register_internal_interface};
+
 use crate::ext_dom_element::zim_DOMElement_getElementsByTagName;
-use php_zend_helpers::core_api::{ap_php_snprintf, object_init_ex, object_properties_init, php_info_print_table_row, zend_argument_type_error, zend_array_dup, zend_class_implements, zend_hash_destroy, zend_hash_update, zend_parse_parameters, zend_throw_error, zend_value_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_row, zend_argument_type_error, zend_array_dup, zend_hash_destroy, zend_hash_update, zval_ptr_dtor};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
 use crate::ext_dom_obj_map::php_dom_obj_map_get_ns_named_item_into_zval;
@@ -384,40 +398,10 @@ extern "C" {
     static php_dom_obj_map_noop: php_dom_obj_map_handler;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     static std_object_handlers: zend_object_handlers;
-    fn zend_illegal_container_offset(
-        container: *const zend_string,
-        offset: *const zval,
-        type_0: ::core::ffi::c_int,
-    );
-    fn zend_declare_typed_property(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        property: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_property_info;
-    fn zend_declare_typed_class_constant(
-        ce: *mut zend_class_entry,
-        name: *mut zend_string,
-        value: *mut zval,
-        access_type: ::core::ffi::c_int,
-        doc_comment: *mut zend_string,
-        type_0: zend_type,
-    ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
     static mut executor_globals: zend_executor_globals;
-    fn zend_readonly_property_modification_error_ex(
-        class_name: *const ::core::ffi::c_char,
-        prop_name: *const ::core::ffi::c_char,
-    );
-    fn zend_verify_property_type(
-        info: *const zend_property_info,
-        property: *mut zval,
-        strict: bool,
-    ) -> bool;
     static mut xmlFree: xmlFreeFunc;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
     static mut zend_ce_exception: *mut zend_class_entry;

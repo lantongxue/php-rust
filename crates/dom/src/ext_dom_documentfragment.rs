@@ -1,5 +1,8 @@
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
-use php_zend_helpers::core_api::{zend_parse_parameters, zend_throw_error, zend_wrong_parameters_none_error};
+
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlSubstituteEntitiesDefault};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;

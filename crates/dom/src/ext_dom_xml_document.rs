@@ -1,6 +1,8 @@
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_c2rust_main::main_streams::_php_stream_tell;
-use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters};
+
 use php_zend_helpers::sys::{strlen, strncmp, strstr, xmlStrdup};
 use crate::ext_dom_document::dom_document_parser;
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;

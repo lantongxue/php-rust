@@ -1,5 +1,6 @@
+use php_zend_core::zend_API::object_init_ex;
 use crate::ext_dom_domexception::php_dom_throw_error;
-use php_zend_helpers::core_api::{object_init_ex};
+
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_namednodemap_class_entry;

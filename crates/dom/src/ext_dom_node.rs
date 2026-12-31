@@ -1,13 +1,21 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
+use php_zend_core::zend_API::zend_zval_value_name;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_str_toupper;
 use php_zend_core::zend_hash::_zend_hash_init;
 
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{object_init_ex, php_error_docref, zend_argument_type_error, zend_argument_value_error, zend_hash_destroy, zend_parse_parameters, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zend_zval_value_name};
+use php_zend_helpers::core_api::{php_error_docref, zend_argument_type_error, zend_hash_destroy};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use php_zend_helpers::sys::{memcpy, strcmp, strlen, xmlStrEqual};

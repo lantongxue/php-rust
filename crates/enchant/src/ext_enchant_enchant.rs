@@ -1,14 +1,23 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::add_next_index_string;
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::object_properties_init;
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend::zend_value_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use php_zend_core::zend_constants::zend_register_string_constant;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
-use php_zend_helpers::core_api2::{zend_objects_not_comparable, zend_register_internal_class_with_flags};
+use php_zend_helpers::core_api2::{zend_objects_not_comparable};
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir;
-use php_zend_helpers::core_api::{_zend_new_array, add_next_index_string, object_init_ex, object_properties_init, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_parse_parameters, zend_throw_error, zend_value_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, php_info_print_table_row, zval_ptr_dtor};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{memcpy, memset, strlen};

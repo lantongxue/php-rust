@@ -1,5 +1,7 @@
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_helpers::sys::{time};
-use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters};
+
 use php_zend_helpers::sys::{localtime_r, mktime};
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent

@@ -1,6 +1,10 @@
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_throw_error;
 use php_zend_helpers::decl2::{xmlAddChild, xmlCreateIntSubset, xmlDocSetRootElement, xmlFreeDoc, xmlFreeURI, xmlNewDoc, xmlNewDocNode, xmlNewDocRawNode, xmlNewNs, xmlParseURI, xmlStrchr, xmlValidateQName};
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{php_error_docref, zend_argument_must_not_be_empty_error, zend_argument_value_error, zend_parse_parameters, zend_throw_error};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{strstr, xmlStrdup, xmlStrlen};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_doc_ref;
 use crate::ext_dom_document::php_dom_adopt_node;

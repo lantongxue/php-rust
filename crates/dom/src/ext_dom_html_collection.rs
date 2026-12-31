@@ -1,10 +1,14 @@
+use php_zend_core::zend::zend_illegal_container_offset;
+use php_zend_core::zend::zend_throw_error;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_object_handlers::zend_std_get_gc;
 use php_zend_core::zend_object_handlers::zend_std_get_properties;
 use php_zend_core::zend_gc::zend_get_gc_buffer_create;
 use php_zend_helpers::decl2::{xmlHasNsProp};
 
 use crate::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error};
+
 use crate::ext_dom_obj_map::php_dom_obj_map_get_item_into_zval;
 use crate::ext_dom_attr::dom_compare_value;
 use crate::ext_dom_obj_map::php_dom_get_nodelist_length;
@@ -23,11 +27,6 @@ extern "C" {
     fn dom_modern_nodelist_get_index(
         offset: *const zval,
     ) -> dom_nodelist_dimension_index;
-    fn zend_illegal_container_offset(
-        container: *const zend_string,
-        offset: *const zval,
-        type_0: ::core::ffi::c_int,
-    );
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

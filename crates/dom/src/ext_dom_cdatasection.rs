@@ -1,6 +1,7 @@
+use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_helpers::decl2::{xmlNewCDataBlock};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
-use php_zend_helpers::core_api::{zend_parse_parameters};
+
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_node_decrement_resource;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_php_dom::dom_object_get_node;

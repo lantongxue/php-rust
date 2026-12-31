@@ -1,5 +1,8 @@
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_value_error;
 use php_calendar_algorithms::{gregorian_to_sdn, unix};
-use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters, zend_value_error};
+
 use php_zend_helpers::sys::{localtime_r};
 use php_zend_helpers::sys::{time};
 // Opaque forward declarations (c2rust emitted these as extern types,

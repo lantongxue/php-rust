@@ -296,10 +296,19 @@ pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
-use php_zend_helpers::core_api3::{zend_declare_typed_property};
-use php_zend_helpers::core_api2::{zend_read_property, zend_register_internal_class_with_flags, zend_update_property_str, zend_update_property_string};
+
+
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::zend_declare_typed_property;
+use php_zend_core::zend_API::zend_read_property;
+use php_zend_core::zend_API::zend_register_internal_class_with_flags;
+use php_zend_core::zend_API::zend_update_property_str;
+use php_zend_core::zend_API::zend_update_property_string;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{object_init_ex, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
+
 use php_zend_helpers::sys::{memset, strlen};
 
 pub const Z_TYPE_FLAGS_MASK: ::core::ffi::c_int = 0xff00 as ::core::ffi::c_int;

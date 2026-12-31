@@ -1,5 +1,6 @@
+use php_zend_core::zend::zend_error;
 use crate::ext_dom_domexception::php_dom_throw_error;
-use php_zend_helpers::core_api::{zend_error};
+
 use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_globals;
 use crate::ext_dom_php_dom::dom_object_get_node;

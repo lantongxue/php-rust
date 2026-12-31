@@ -1,6 +1,8 @@
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend::zend_throw_error;
 use php_zend_helpers::decl2::{xmlNodeAddContent, xmlNodeSetContent, xmlNodeSetContentLen, xmlStrcat, xmlTextConcat, xmlUTF8Strlen, xmlUTF8Strndup, xmlUTF8Strsub};
 use crate::ext_dom_domexception::php_dom_throw_error;
-use php_zend_helpers::core_api::{zend_parse_parameters, zend_throw_error};
+
 use php_zend_helpers::sys::{strlen};
 use crate::ext_dom_php_dom::dom_get_strict_error;
 use crate::ext_dom_php_dom::dom_object_get_node;

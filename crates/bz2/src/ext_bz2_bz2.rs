@@ -1,6 +1,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_parse_parameters;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_zval_value_name;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_list::zend_fetch_resource2;
 use php_zend_core::zend_list::zend_fetch_resource2_ex;
@@ -8,7 +14,7 @@ use php_zend_core::zend_list::zend_list_delete;
 use php_zend_helpers::core_api3::{_safe_ferealloc, _safe_realloc};
 use php_zend_helpers::core_api2::{_php_stream_alloc, _php_stream_free, _php_stream_open_wrapper_ex, php_file_le_pstream, php_file_le_stream};
 use php_c2rust_standard::ext_standard_file::zif_fclose;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, php_error_docref, php_info_print_table_row, zend_argument_must_not_be_empty_error, zend_argument_type_error, zend_argument_value_error, zend_parse_parameters, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_value_name};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_new_array, php_error_docref, php_info_print_table_row, zend_argument_type_error};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;

@@ -1,6 +1,9 @@
+use php_zend_core::zend_API::object_init_ex;
+use php_zend_core::zend_API::zend_argument_value_error;
+use php_zend_core::zend_API::zend_zval_type_name;
 use php_zend_helpers::decl2::{xmlFreeNode, xmlNewDocFragment, xmlNewDocTextLen, xmlUnlinkNode};
 use crate::ext_dom_domexception::php_dom_throw_error_with_message;
-use php_zend_helpers::core_api::{object_init_ex, zend_argument_type_error, zend_argument_value_error, zend_zval_type_name};
+use php_zend_helpers::core_api::{zend_argument_type_error};
 use crate::ext_dom_obj_map::php_dom_create_obj_map;
 use crate::ext_dom_domexception::php_dom_throw_error;
 use crate::ext_dom_element::dom_get_prop_checked_offset;

@@ -222,8 +222,11 @@ pub const IS_TRUE: ::core::ffi::c_int = 3;
 pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_API::zend_wrong_parameter_error;
+use php_zend_core::zend_API::zend_wrong_parameters_count_error;
+use php_zend_core::zend_API::zend_zval_type_name;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_zval_type_name};
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start};
 use php_zend_helpers::sys::{__ctype_b_loc, isalnum, isalpha, iscntrl, isdigit, isgraph, islower, isprint, ispunct, isspace, isupper, isxdigit};
 
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
