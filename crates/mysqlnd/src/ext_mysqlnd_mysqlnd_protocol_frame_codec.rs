@@ -765,20 +765,7 @@ pub type func_mysqlnd_conn_data__tx_commit = php_zend_layout::FuncMysqlndConnDat
 pub type func_mysqlnd_conn_data__set_autocommit = php_zend_layout::FuncMysqlndConnDataSetAutocommit<MYSQLND_CONN_DATA, enum_func_status>;
 pub type func_mysqlnd_conn_data__result_init = php_zend_layout::FuncMysqlndConnDataResultInit<MYSQLND_RES>;
 pub type MYSQLND_RES = st_mysqlnd_res;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_res {
-    pub conn: *mut MYSQLND_CONN_DATA,
-    pub type_0: enum_mysqlnd_res_type,
-    pub field_count: ::core::ffi::c_uint,
-    pub row_data: *mut zval,
-    pub free_row_data: bool,
-    pub meta: *mut MYSQLND_RES_METADATA,
-    pub stored_data: *mut MYSQLND_RES_BUFFERED,
-    pub unbuf: *mut MYSQLND_RES_UNBUFFERED,
-    pub memory_pool: *mut MYSQLND_MEMORY_POOL,
-    pub m: st_mysqlnd_res_methods,
-}
+pub type st_mysqlnd_res = php_zend_layout::NominalMysqlndRes<MYSQLND_CONN_DATA, enum_mysqlnd_res_type, zval, MYSQLND_RES_BUFFERED, MYSQLND_RES_UNBUFFERED, MYSQLND_MEMORY_POOL, MYSQLND_FIELD, MYSQLND_FIELD_OFFSET, MYSQLND_ROW_BUFFER, MYSQLND_ROW_C, enum_mysqlnd_stmt_state, MYSQLND_PARAM_BIND, MYSQLND_RESULT_BIND, MYSQLND_UPSERT_STATUS, MYSQLND_ERROR_INFO, MYSQLND_STMT, MYSQLND_CMD_BUFFER>;
 pub type st_mysqlnd_res_methods = php_zend_layout::StMysqlndResMethods<mysqlnd_fetch_row_func, func_mysqlnd_res__use_result, func_mysqlnd_res__store_result, func_mysqlnd_res__fetch_into, func_mysqlnd_res__fetch_row_c, func_mysqlnd_res__num_rows, func_mysqlnd_res__num_fields, func_mysqlnd_res__skip_result, func_mysqlnd_res__seek_data, func_mysqlnd_res__seek_field, func_mysqlnd_res__field_tell, func_mysqlnd_res__fetch_field, func_mysqlnd_res__fetch_field_direct, func_mysqlnd_res__fetch_fields, func_mysqlnd_res__read_result_metadata, func_mysqlnd_res__fetch_lengths, func_mysqlnd_res__store_result_fetch_data, func_mysqlnd_res__free_result_buffers, func_mysqlnd_res__free_result, func_mysqlnd_res__free_result_contents, func_mysqlnd_res__result_meta_init>;
 pub type func_mysqlnd_res__result_meta_init = php_zend_layout::FuncMysqlndResResultMetaInit<MYSQLND_RES, MYSQLND_RES_METADATA>;
 pub type MYSQLND_RES_METADATA = st_mysqlnd_result_metadata;
@@ -872,19 +859,7 @@ pub type func_mysqlnd_stmt__prepare = php_zend_layout::FuncMysqlndStmtPrepare<MY
 pub type func_mysqlnd_res__use_result = php_zend_layout::FuncMysqlndResUseResult<MYSQLND_RES, MYSQLND_STMT_DATA>;
 pub type mysqlnd_fetch_row_func = php_zend_layout::MysqlndFetchRowFunc<MYSQLND_RES, zval, enum_func_status>;
 pub type MYSQLND_RES_UNBUFFERED = st_mysqlnd_unbuffered_result;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_unbuffered_result {
-    pub m: st_mysqlnd_result_unbuffered_methods,
-    pub row_count: uint64_t,
-    pub last_row_buffer: MYSQLND_ROW_BUFFER,
-    pub lengths: *mut size_t,
-    pub result_set_memory_pool: *mut MYSQLND_MEMORY_POOL,
-    pub row_packet: *mut st_mysqlnd_packet_row,
-    pub field_count: ::core::ffi::c_uint,
-    pub eof_reached: bool,
-    pub stmt: *mut MYSQLND_STMT_DATA,
-}
+pub type st_mysqlnd_unbuffered_result = php_zend_layout::NominalMysqlndUnbufferedResult<MYSQLND_ROW_BUFFER, MYSQLND_MEMORY_POOL, st_mysqlnd_packet_row, zval, MYSQLND_FIELD, MYSQLND_CONN_DATA, enum_mysqlnd_res_type, MYSQLND_ERROR_INFO, MYSQLND_FIELD_OFFSET, MYSQLND_ROW_C, enum_mysqlnd_stmt_state, MYSQLND_PARAM_BIND, MYSQLND_RESULT_BIND, MYSQLND_UPSERT_STATUS, MYSQLND_STMT, MYSQLND_CMD_BUFFER>;
 pub type st_mysqlnd_packet_row = php_zend_layout::StMysqlndPacketRowFull<MYSQLND_PACKET_HEADER, MYSQLND_ROW_BUFFER, MYSQLND_MEMORY_POOL, MYSQLND_FIELD, MYSQLND_ERROR_INFO>;
 pub type MYSQLND_PACKET_HEADER = st_mysqlnd_packet_header;
 pub type st_mysqlnd_packet_header = php_zend_layout::StMysqlndPacketHeader<mysqlnd_packet_methods>;
@@ -896,23 +871,7 @@ pub type func_mysqlnd_result_unbuffered__fetch_lengths = php_zend_layout::FuncMy
 pub type func_mysqlnd_result_unbuffered__num_rows = php_zend_layout::FuncMysqlndResultUnbufferedNumRows<MYSQLND_RES_UNBUFFERED>;
 pub type func_mysqlnd_res__row_decoder = php_zend_layout::FuncMysqlndResRowDecoder<MYSQLND_ROW_BUFFER, zval, MYSQLND_FIELD, MYSQLND_STATS, enum_func_status>;
 pub type MYSQLND_RES_BUFFERED = st_mysqlnd_buffered_result;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_buffered_result {
-    pub m: st_mysqlnd_result_buffered_methods,
-    pub row_buffers: *mut MYSQLND_ROW_BUFFER,
-    pub row_count: uint64_t,
-    pub lengths: *mut size_t,
-    pub result_set_memory_pool: *mut MYSQLND_MEMORY_POOL,
-    pub references: ::core::ffi::c_uint,
-    pub error_info: MYSQLND_ERROR_INFO,
-    pub field_count: ::core::ffi::c_uint,
-    pub stmt: *mut MYSQLND_STMT_DATA,
-    pub current_row: uint64_t,
-    pub unused1: *mut ::core::ffi::c_void,
-    pub unused2: *mut ::core::ffi::c_void,
-    pub unused3: *mut ::core::ffi::c_void,
-}
+pub type st_mysqlnd_buffered_result = php_zend_layout::NominalMysqlndBufferedResult<MYSQLND_ROW_BUFFER, MYSQLND_MEMORY_POOL, MYSQLND_ERROR_INFO, zval, MYSQLND_FIELD, MYSQLND_CONN_DATA, enum_mysqlnd_res_type, st_mysqlnd_packet_row, MYSQLND_FIELD_OFFSET, MYSQLND_ROW_C, enum_mysqlnd_stmt_state, MYSQLND_PARAM_BIND, MYSQLND_RESULT_BIND, MYSQLND_UPSERT_STATUS, MYSQLND_STMT, MYSQLND_CMD_BUFFER>;
 pub type st_mysqlnd_result_buffered_methods = php_zend_layout::StMysqlndResultBufferedMethods<mysqlnd_fetch_row_func, func_mysqlnd_res__row_decoder, func_mysqlnd_result_buffered__num_rows, func_mysqlnd_result_buffered__fetch_lengths, func_mysqlnd_result_buffered__data_seek, func_mysqlnd_result_buffered__free_result>;
 pub type func_mysqlnd_result_buffered__free_result = php_zend_layout::FuncMysqlndResultBufferedFreeResult<MYSQLND_RES_BUFFERED>;
 pub type func_mysqlnd_result_buffered__data_seek = php_zend_layout::FuncMysqlndResultBufferedDataSeek<MYSQLND_RES_BUFFERED, enum_func_status>;

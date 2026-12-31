@@ -22911,25 +22911,63 @@ pub struct NominalMysqlndProtocolFrameCodecData<Stream, ReadBuffer, CmdBuffer, V
     >,
 }
 #[derive(Copy, Clone)] #[repr(C)]
-pub struct NominalMysqlndRes<Conn, ResType, Zval, Meta, Buffered, Unbuffered, Pool, Methods> {
+pub struct NominalMysqlndRes<Conn, ResType, Zval, Buffered, Unbuffered, Pool, Field, FieldOffset, RowBuffer, RowC, StmtState, ParamBind, ResultBind, Upsert, ErrorInfo, Stmt, CmdBuffer> {
     pub conn: *mut Conn, pub type_0: ResType, pub field_count: core::ffi::c_uint,
-    pub row_data: *mut Zval, pub free_row_data: bool, pub meta: *mut Meta,
+    pub row_data: *mut Zval, pub free_row_data: bool, pub meta: *mut NominalMysqlndResultMetadata<Field, Self, Conn, FieldOffset, core::ffi::c_uint>,
     pub stored_data: *mut Buffered, pub unbuf: *mut Unbuffered,
-    pub memory_pool: *mut Pool, pub m: Methods,
+    pub memory_pool: *mut Pool,
+    pub m: StMysqlndResMethods<
+        MysqlndFetchRowFunc<Self, Zval, core::ffi::c_uint>,
+        FuncMysqlndResUseResult<Self, StMysqlndStmtData<Zval, Conn, StmtState, Self, ParamBind, ResultBind, Upsert, ErrorInfo, MysqlndStmtUseOrStoreFunc<Stmt, Self>, CmdBuffer>>,
+        FuncMysqlndResStoreResult<Self, Conn, StMysqlndStmtData<Zval, Conn, StmtState, Self, ParamBind, ResultBind, Upsert, ErrorInfo, MysqlndStmtUseOrStoreFunc<Stmt, Self>, CmdBuffer>>,
+        FuncMysqlndResFetchInto<Self, Zval>,
+        FuncMysqlndResFetchRowC<Self, RowC>,
+        FuncMysqlndResNumRows<Self>,
+        FuncMysqlndResNumFields<Self>,
+        FuncMysqlndResSkipResult<Self>,
+        FuncMysqlndResSeekData<Self, core::ffi::c_uint>,
+        FuncMysqlndResSeekField<Self, FieldOffset>,
+        FuncMysqlndResFieldTell<Self, FieldOffset>,
+        FuncMysqlndResFetchField<Self, Field>,
+        FuncMysqlndResFetchFieldDirect<Self, FieldOffset, Field>,
+        FuncMysqlndResFetchFields<Self, Field>,
+        FuncMysqlndResReadResultMetadata<Self, Conn, core::ffi::c_uint>,
+        FuncMysqlndResFetchLengths<Self>,
+        FuncMysqlndResStoreResultFetchData<Conn, Self, NominalMysqlndResultMetadata<Field, Self, Conn, FieldOffset, core::ffi::c_uint>, RowBuffer, core::ffi::c_uint>,
+        FuncMysqlndResFreeResultBuffers<Self>,
+        FuncMysqlndResFreeResult<Self, core::ffi::c_uint>,
+        FuncMysqlndResFreeResultContents<Self>,
+        FuncMysqlndResResultMetaInit<Self, NominalMysqlndResultMetadata<Field, Self, Conn, FieldOffset, core::ffi::c_uint>>,
+    >,
 }
 #[derive(Copy, Clone)] #[repr(C)]
-pub struct NominalMysqlndUnbufferedResult<Methods, RowBuffer, Pool, PacketRow, StmtData> {
-    pub m: Methods, pub row_count: u64, pub last_row_buffer: RowBuffer,
+pub struct NominalMysqlndUnbufferedResult<RowBuffer, Pool, PacketRow, Zval, Field, Conn, ResType, ErrorInfo, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer> {
+    pub m: StMysqlndResultUnbufferedMethods<
+        MysqlndFetchRowFunc<NominalMysqlndRes<Conn, ResType, Zval, NominalMysqlndBufferedResult<RowBuffer, Pool, ErrorInfo, Zval, Field, Conn, ResType, PacketRow, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer>, Self, Pool, Field, FieldOffset, RowBuffer, RowC, StmtState, ParamBind, ResultBind, Upsert, ErrorInfo, Stmt, CmdBuffer>, Zval, core::ffi::c_uint>,
+        FuncMysqlndResRowDecoder<RowBuffer, Zval, Field, StMysqlndStats, core::ffi::c_uint>,
+        FuncMysqlndResultUnbufferedNumRows<Self>,
+        FuncMysqlndResultUnbufferedFetchLengths<Self>,
+        FuncMysqlndResultUnbufferedFreeResult<Self, StMysqlndStats>,
+    >,
+    pub row_count: u64, pub last_row_buffer: RowBuffer,
     pub lengths: *mut usize, pub result_set_memory_pool: *mut Pool,
     pub row_packet: *mut PacketRow, pub field_count: core::ffi::c_uint,
-    pub eof_reached: bool, pub stmt: *mut StmtData,
+    pub eof_reached: bool, pub stmt: *mut StMysqlndStmtData<Zval, Conn, StmtState, NominalMysqlndRes<Conn, ResType, Zval, NominalMysqlndBufferedResult<RowBuffer, Pool, ErrorInfo, Zval, Field, Conn, ResType, PacketRow, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer>, Self, Pool, Field, FieldOffset, RowBuffer, RowC, StmtState, ParamBind, ResultBind, Upsert, ErrorInfo, Stmt, CmdBuffer>, ParamBind, ResultBind, Upsert, ErrorInfo, MysqlndStmtUseOrStoreFunc<Stmt, NominalMysqlndRes<Conn, ResType, Zval, NominalMysqlndBufferedResult<RowBuffer, Pool, ErrorInfo, Zval, Field, Conn, ResType, PacketRow, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer>, Self, Pool, Field, FieldOffset, RowBuffer, RowC, StmtState, ParamBind, ResultBind, Upsert, ErrorInfo, Stmt, CmdBuffer>>, CmdBuffer>,
 }
 #[derive(Copy, Clone)] #[repr(C)]
-pub struct NominalMysqlndBufferedResult<Methods, RowBuffer, Pool, ErrorInfo, StmtData> {
-    pub m: Methods, pub row_buffers: *mut RowBuffer, pub row_count: u64,
+pub struct NominalMysqlndBufferedResult<RowBuffer, Pool, ErrorInfo, Zval, Field, Conn, ResType, PacketRow, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer> {
+    pub m: StMysqlndResultBufferedMethods<
+        MysqlndFetchRowFunc<NominalMysqlndRes<Conn, ResType, Zval, Self, NominalMysqlndUnbufferedResult<RowBuffer, Pool, PacketRow, Zval, Field, Conn, ResType, ErrorInfo, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer>, Pool, Field, FieldOffset, RowBuffer, RowC, StmtState, ParamBind, ResultBind, Upsert, ErrorInfo, Stmt, CmdBuffer>, Zval, core::ffi::c_uint>,
+        FuncMysqlndResRowDecoder<RowBuffer, Zval, Field, StMysqlndStats, core::ffi::c_uint>,
+        FuncMysqlndResultBufferedNumRows<Self>,
+        FuncMysqlndResultBufferedFetchLengths<Self>,
+        FuncMysqlndResultBufferedDataSeek<Self, core::ffi::c_uint>,
+        FuncMysqlndResultBufferedFreeResult<Self>,
+    >,
+    pub row_buffers: *mut RowBuffer, pub row_count: u64,
     pub lengths: *mut usize, pub result_set_memory_pool: *mut Pool,
     pub references: core::ffi::c_uint, pub error_info: ErrorInfo,
-    pub field_count: core::ffi::c_uint, pub stmt: *mut StmtData,
+    pub field_count: core::ffi::c_uint, pub stmt: *mut StMysqlndStmtData<Zval, Conn, StmtState, NominalMysqlndRes<Conn, ResType, Zval, Self, NominalMysqlndUnbufferedResult<RowBuffer, Pool, PacketRow, Zval, Field, Conn, ResType, ErrorInfo, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer>, Pool, Field, FieldOffset, RowBuffer, RowC, StmtState, ParamBind, ResultBind, Upsert, ErrorInfo, Stmt, CmdBuffer>, ParamBind, ResultBind, Upsert, ErrorInfo, MysqlndStmtUseOrStoreFunc<Stmt, NominalMysqlndRes<Conn, ResType, Zval, Self, NominalMysqlndUnbufferedResult<RowBuffer, Pool, PacketRow, Zval, Field, Conn, ResType, ErrorInfo, FieldOffset, RowC, StmtState, ParamBind, ResultBind, Upsert, Stmt, CmdBuffer>, Pool, Field, FieldOffset, RowBuffer, RowC, StmtState, ParamBind, ResultBind, Upsert, ErrorInfo, Stmt, CmdBuffer>>, CmdBuffer>,
     pub current_row: u64, pub unused1: *mut core::ffi::c_void,
     pub unused2: *mut core::ffi::c_void, pub unused3: *mut core::ffi::c_void,
 }
