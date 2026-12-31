@@ -244,22 +244,7 @@ pub unsafe fn mbfl_memory_device_init(
         64 as size_t
     };
 }
-pub unsafe fn mbfl_memory_device_realloc(
-    mut device: *mut mbfl_memory_device,
-    mut initsz: size_t,
-    mut allocsz: size_t,
-) {
-    if initsz > (*device).length {
-        (*device).buffer = _erealloc((*device).buffer as *mut ::core::ffi::c_void, initsz)
-            as *mut ::core::ffi::c_uchar;
-        (*device).length = initsz;
-    }
-    (*device).allocsz = if allocsz > 64 as size_t {
-        allocsz
-    } else {
-        64 as size_t
-    };
-}
+
 pub unsafe fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_device) {
     if php_zend_type_core::ptr_is_present((*device).buffer.is_null()) {
         _efree((*device).buffer as *mut ::core::ffi::c_void);
@@ -268,14 +253,8 @@ pub unsafe fn mbfl_memory_device_clear(mut device: *mut mbfl_memory_device) {
     (*device).pos = 0 as size_t;
     (*device).length = (*device).pos;
 }
-pub unsafe fn mbfl_memory_device_reset(mut device: *mut mbfl_memory_device) {
-    (*device).pos = 0 as size_t;
-}
-pub unsafe fn mbfl_memory_device_unput(mut device: *mut mbfl_memory_device) {
-    if php_zend_type_core::value_is_positive((*device).pos) {
-        (*device).pos = (*device).pos.wrapping_sub(1);
-    }
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_memory_device_result(
     mut device: *mut mbfl_memory_device,
@@ -326,12 +305,7 @@ pub unsafe fn mbfl_memory_device_output(
     *(*device).buffer.offset(fresh0 as isize) = c as ::core::ffi::c_uchar;
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn mbfl_memory_device_strcat(
-    mut device: *mut mbfl_memory_device,
-    mut psrc: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return mbfl_memory_device_strncat(device, psrc, strlen(psrc));
-}
+
 pub unsafe fn mbfl_memory_device_strncat(
     mut device: *mut mbfl_memory_device,
     mut psrc: *const ::core::ffi::c_char,
@@ -380,73 +354,10 @@ pub unsafe fn mbfl_memory_device_strncat(
     (*device).pos = (*device).pos.wrapping_add(len);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn mbfl_memory_device_devcat(
-    mut dest: *mut mbfl_memory_device,
-    mut src: *mut mbfl_memory_device,
-) -> ::core::ffi::c_int {
-    return mbfl_memory_device_strncat(
-        dest,
-        (*src).buffer as *const ::core::ffi::c_char,
-        (*src).pos,
-    );
-}
-pub unsafe fn mbfl_wchar_device_init(mut device: *mut mbfl_wchar_device) {
-    (*device).buffer = ::core::ptr::null_mut::<::core::ffi::c_uint>();
-    (*device).length = 0 as size_t;
-    (*device).pos = 0 as size_t;
-    (*device).allocsz = MBFL_MEMORY_DEVICE_ALLOC_SIZE as size_t;
-}
-pub unsafe fn mbfl_wchar_device_clear(mut device: *mut mbfl_wchar_device) {
-    if php_zend_type_core::ptr_is_present((*device).buffer.is_null()) {
-        _efree((*device).buffer as *mut ::core::ffi::c_void);
-    }
-    (*device).buffer = ::core::ptr::null_mut::<::core::ffi::c_uint>();
-    (*device).pos = 0 as size_t;
-    (*device).length = (*device).pos;
-}
-pub unsafe fn mbfl_wchar_device_output(
-    mut c: ::core::ffi::c_int,
-    mut data: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    let mut device: *mut mbfl_wchar_device = data as *mut mbfl_wchar_device;
-    if (*device).pos >= (*device).length {
-        let mut newlen: size_t = 0;
-        if (*device).length > (SIZE_MAX as size_t).wrapping_sub((*device).allocsz) {
-            return -(1 as ::core::ffi::c_int);
-        }
-        newlen = (*device).length.wrapping_add((*device).allocsz);
-        if newlen
-            > (SIZE_MAX as usize)
-                .wrapping_div(::core::mem::size_of::<::core::ffi::c_int>() as usize)
-        {
-            return -(1 as ::core::ffi::c_int);
-        }
-        let mut newbuffer: *mut ::core::ffi::c_uint = (if true {
-            _safe_ferealloc(
-                (*device).buffer as *mut ::core::ffi::c_void,
-                newlen,
-                ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
-                0 as size_t,
-            )
-        } else {
-            _safe_erealloc(
-                (*device).buffer as *mut ::core::ffi::c_void,
-                newlen,
-                ::core::mem::size_of::<::core::ffi::c_int>() as size_t,
-                0 as size_t,
-            )
-        }) as *mut ::core::ffi::c_uint;
-        if php_zend_type_core::ptr_is_absent(newbuffer.is_null()) {
-            return -(1 as ::core::ffi::c_int);
-        }
-        (*device).buffer = newbuffer;
-        (*device).length = newlen;
-    }
-    let fresh1 = (*device).pos;
-    (*device).pos = (*device).pos.wrapping_add(1);
-    *(*device).buffer.offset(fresh1 as isize) = c as ::core::ffi::c_uint;
-    return 0 as ::core::ffi::c_int;
-}
+
+
+
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

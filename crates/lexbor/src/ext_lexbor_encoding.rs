@@ -431,142 +431,12 @@ pub unsafe extern "C" fn lxb_encoding_data_by_pre_name(
     }
     return (*entry).value as *const lxb_encoding_data_t;
 }
-pub unsafe fn lxb_encoding_prescan_validate(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> lxb_encoding_t {
-    let mut data: *const lxb_encoding_data_t = ::core::ptr::null::<
-        lxb_encoding_data_t,
-    >();
-    data = lxb_encoding_data_by_pre_name(name, length);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return LXB_ENCODING_DEFAULT;
-    }
-    if (*data).encoding as ::core::ffi::c_uint
-        == LXB_ENCODING_UTF_16BE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*data).encoding as ::core::ffi::c_uint
-            == LXB_ENCODING_UTF_16LE as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return LXB_ENCODING_UTF_8;
-    }
-    if (*data).encoding as ::core::ffi::c_uint
-        == LXB_ENCODING_X_USER_DEFINED as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return LXB_ENCODING_WINDOWS_1252;
-    }
-    return (*data).encoding;
-}
-pub unsafe fn lxb_encoding_data_prescan_validate(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_encoding_data_t {
-    let mut data: *const lxb_encoding_data_t = ::core::ptr::null::<
-        lxb_encoding_data_t,
-    >();
-    data = lxb_encoding_data_by_pre_name(name, length);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return ::core::ptr::null::<lxb_encoding_data_t>();
-    }
-    if (*data).encoding as ::core::ffi::c_uint
-        == LXB_ENCODING_UTF_16BE as ::core::ffi::c_int as ::core::ffi::c_uint
-        || (*data).encoding as ::core::ffi::c_uint
-            == LXB_ENCODING_UTF_16LE as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return lxb_encoding_data(LXB_ENCODING_UTF_8);
-    }
-    if (*data).encoding as ::core::ffi::c_uint
-        == LXB_ENCODING_X_USER_DEFINED as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return lxb_encoding_data(LXB_ENCODING_WINDOWS_1252);
-    }
-    return data;
-}
-pub unsafe fn lxb_encoding_bom_sniff(
-    mut begin: *const lxb_char_t,
-    mut length: size_t,
-) -> lxb_encoding_t {
-    if length >= 3 as size_t {
-        if *begin.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0xef as ::core::ffi::c_int
-            && *begin.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xbb as ::core::ffi::c_int
-            && *begin.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xbf as ::core::ffi::c_int
-        {
-            return LXB_ENCODING_UTF_8;
-        }
-    }
-    if length >= 2 as size_t {
-        if *begin.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0xfe as ::core::ffi::c_int
-            && *begin.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xff as ::core::ffi::c_int
-        {
-            return LXB_ENCODING_UTF_16BE;
-        }
-        if *begin.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0xff as ::core::ffi::c_int
-            && *begin.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xfe as ::core::ffi::c_int
-        {
-            return LXB_ENCODING_UTF_16LE;
-        }
-    }
-    return LXB_ENCODING_DEFAULT;
-}
-pub unsafe fn lxb_encoding_utf_8_skip_bom(
-    mut begin: *mut *const lxb_char_t,
-    mut length: *mut size_t,
-) {
-    let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    if *length >= 3 as size_t {
-        p = *begin;
-        if *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0xef as ::core::ffi::c_int
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xbb as ::core::ffi::c_int
-            && *p.offset(2 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xbf as ::core::ffi::c_int
-        {
-            *begin = p.offset(3 as ::core::ffi::c_int as isize);
-            *length = (*length).wrapping_sub(3 as size_t);
-        }
-    }
-}
-pub unsafe fn lxb_encoding_utf_16be_skip_bom(
-    mut begin: *mut *const lxb_char_t,
-    mut length: *mut size_t,
-) {
-    let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    if *length >= 2 as size_t {
-        p = *begin;
-        if *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0xfe as ::core::ffi::c_int
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xff as ::core::ffi::c_int
-        {
-            *begin = p.offset(2 as ::core::ffi::c_int as isize);
-            *length = (*length).wrapping_sub(2 as size_t);
-        }
-    }
-}
-pub unsafe fn lxb_encoding_utf_16le_skip_bom(
-    mut begin: *mut *const lxb_char_t,
-    mut length: *mut size_t,
-) {
-    let mut p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    if *length >= 2 as size_t {
-        p = *begin;
-        if *p.offset(0 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-            == 0xff as ::core::ffi::c_int
-            && *p.offset(1 as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-                == 0xfe as ::core::ffi::c_int
-        {
-            *begin = p.offset(2 as ::core::ffi::c_int as isize);
-            *length = (*length).wrapping_sub(2 as size_t);
-        }
-    }
-}
+
+
+
+
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_encoding_data_by_name(
     mut name: *const lxb_char_t,
@@ -618,172 +488,33 @@ pub unsafe fn lxb_encoding_decode_function(
     }
     return lxb_encoding_res_map[encoding as usize].decode;
 }
-pub unsafe fn lxb_encoding_encode_init_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut encoding_data: *const lxb_encoding_data_t,
-    mut buffer_out: *mut lxb_char_t,
-    mut buffer_length: size_t,
-) -> lxb_status_t {
-    return lxb_encoding_encode_init(encode, encoding_data, buffer_out, buffer_length);
-}
-pub unsafe fn lxb_encoding_encode_finish_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-) -> lxb_status_t {
-    return lxb_encoding_encode_finish(encode);
-}
-pub unsafe fn lxb_encoding_encode_buf_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-) -> *mut lxb_char_t {
-    return lxb_encoding_encode_buf(&*(encode));
-}
-pub unsafe fn lxb_encoding_encode_buf_set_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut buffer_out: *mut lxb_char_t,
-    mut buffer_length: size_t,
-) {
-    lxb_encoding_encode_buf_set(&mut *(encode), &mut *(buffer_out), buffer_length);
-}
-pub unsafe fn lxb_encoding_encode_buf_used_set_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut buffer_used: size_t,
-) {
-    lxb_encoding_encode_buf_used_set(&mut *(encode), buffer_used);
-}
-pub unsafe fn lxb_encoding_encode_buf_used_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-) -> size_t {
-    return lxb_encoding_encode_buf_used(&*(encode));
-}
-pub unsafe fn lxb_encoding_encode_replace_set_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut replace: *const lxb_char_t,
-    mut length: size_t,
-) -> lxb_status_t {
-    return lxb_encoding_encode_replace_set(encode, replace, length);
-}
-pub unsafe fn lxb_encoding_encode_buf_add_to_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut data: *mut lxb_char_t,
-    mut length: size_t,
-) -> lxb_status_t {
-    return lxb_encoding_encode_buf_add_to(encode, data, length);
-}
-pub unsafe fn lxb_encoding_decode_init_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut encoding_data: *const lxb_encoding_data_t,
-    mut buffer_out: *mut lxb_codepoint_t,
-    mut buffer_length: size_t,
-) -> lxb_status_t {
-    return lxb_encoding_decode_init(decode, encoding_data, buffer_out, buffer_length);
-}
-pub unsafe fn lxb_encoding_decode_finish_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> lxb_status_t {
-    return lxb_encoding_decode_finish(decode);
-}
-pub unsafe fn lxb_encoding_decode_buf_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> *mut lxb_codepoint_t {
-    return lxb_encoding_decode_buf(&*(decode));
-}
-pub unsafe fn lxb_encoding_decode_buf_set_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut buffer_out: *mut lxb_codepoint_t,
-    mut buffer_length: size_t,
-) {
-    lxb_encoding_decode_buf_set(&mut *(decode), &mut *(buffer_out), buffer_length);
-}
-pub unsafe fn lxb_encoding_decode_buf_used_set_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut buffer_used: size_t,
-) {
-    lxb_encoding_decode_buf_used_set(&mut *(decode), buffer_used);
-}
-pub unsafe fn lxb_encoding_decode_buf_used_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> size_t {
-    return lxb_encoding_decode_buf_used(&*(decode));
-}
-pub unsafe fn lxb_encoding_decode_replace_set_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut replace: *const lxb_codepoint_t,
-    mut length: size_t,
-) -> lxb_status_t {
-    return lxb_encoding_decode_replace_set(decode, replace, length);
-}
-pub unsafe fn lxb_encoding_decode_buf_add_to_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut data: *const lxb_codepoint_t,
-    mut length: size_t,
-) -> lxb_status_t {
-    return lxb_encoding_decode_buf_add_to(decode, data, length);
-}
-pub unsafe fn lxb_encoding_encode_init_single_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut encoding_data: *const lxb_encoding_data_t,
-) -> lxb_status_t {
-    return lxb_encoding_encode_init_single(encode, encoding_data);
-}
-pub unsafe fn lxb_encoding_encode_finish_single_noi(
-    mut encode: *mut lxb_encoding_encode_t,
-    mut data: *mut *mut lxb_char_t,
-    mut end: *const lxb_char_t,
-) -> int8_t {
-    return lxb_encoding_encode_finish_single(encode, data, end);
-}
-pub unsafe fn lxb_encoding_decode_init_single_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-    mut encoding_data: *const lxb_encoding_data_t,
-) -> lxb_status_t {
-    return lxb_encoding_decode_init_single(decode, encoding_data);
-}
-pub unsafe fn lxb_encoding_decode_finish_single_noi(
-    mut decode: *mut lxb_encoding_decode_t,
-) -> lxb_status_t {
-    return lxb_encoding_decode_finish_single(decode);
-}
-pub unsafe fn lxb_encoding_data_by_name_noi(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_encoding_data_t {
-    return lxb_encoding_data_by_name(name, length);
-}
-pub unsafe fn lxb_encoding_data_noi(
-    mut encoding: lxb_encoding_t,
-) -> *const lxb_encoding_data_t {
-    return lxb_encoding_data(encoding);
-}
-pub unsafe fn lxb_encoding_encode_function_noi(
-    mut encoding: lxb_encoding_t,
-) -> lxb_encoding_encode_f {
-    return lxb_encoding_encode_function(encoding);
-}
-pub unsafe fn lxb_encoding_decode_function_noi(
-    mut encoding: lxb_encoding_t,
-) -> lxb_encoding_decode_f {
-    return lxb_encoding_decode_function(encoding);
-}
-pub unsafe fn lxb_encoding_data_call_encode_noi(
-    mut encoding_data: *mut lxb_encoding_data_t,
-    mut ctx: *mut lxb_encoding_encode_t,
-    mut cp: *mut *const lxb_codepoint_t,
-    mut end: *const lxb_codepoint_t,
-) -> lxb_status_t {
-    return lxb_encoding_data_call_encode(encoding_data, ctx, cp, end);
-}
-pub unsafe fn lxb_encoding_data_call_decode_noi(
-    mut encoding_data: *mut lxb_encoding_data_t,
-    mut ctx: *mut lxb_encoding_decode_t,
-    mut data: *mut *const lxb_char_t,
-    mut end: *const lxb_char_t,
-) -> lxb_status_t {
-    return lxb_encoding_data_call_decode(encoding_data, ctx, data, end);
-}
-pub unsafe fn lxb_encoding_data_encoding_noi(
-    mut data: *mut lxb_encoding_data_t,
-) -> lxb_encoding_t {
-    return lxb_encoding_data_encoding(&*(data));
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 pub fn lxb_encoding_encode_t_sizeof() -> size_t {
     return ::core::mem::size_of::<lxb_encoding_encode_t>() as size_t;
 }

@@ -580,94 +580,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_new(
     );
     return filter;
 }
-pub unsafe fn mbfl_convert_filter_new2(
-    mut vtbl: *const mbfl_convert_vtbl,
-    mut output_function: output_function_t,
-    mut flush_function: flush_function_t,
-    mut data: *mut ::core::ffi::c_void,
-) -> *mut mbfl_convert_filter {
-    let mut from_encoding: *const mbfl_encoding = mbfl_no2encoding((*vtbl).from);
-    let mut to_encoding: *const mbfl_encoding = mbfl_no2encoding((*vtbl).to);
-    let mut filter: *mut mbfl_convert_filter = (if false {
-        if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 8 as usize {
-            _emalloc_8()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 16 as usize {
-            _emalloc_16()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 24 as usize {
-            _emalloc_24()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 32 as usize {
-            _emalloc_32()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 40 as usize {
-            _emalloc_40()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 48 as usize {
-            _emalloc_48()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 56 as usize {
-            _emalloc_56()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 64 as usize {
-            _emalloc_64()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 80 as usize {
-            _emalloc_80()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 96 as usize {
-            _emalloc_96()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 112 as usize {
-            _emalloc_112()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 128 as usize {
-            _emalloc_128()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 160 as usize {
-            _emalloc_160()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 192 as usize {
-            _emalloc_192()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 224 as usize {
-            _emalloc_224()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 256 as usize {
-            _emalloc_256()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 320 as usize {
-            _emalloc_320()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 384 as usize {
-            _emalloc_384()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 448 as usize {
-            _emalloc_448()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 512 as usize {
-            _emalloc_512()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 640 as usize {
-            _emalloc_640()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 768 as usize {
-            _emalloc_768()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 896 as usize {
-            _emalloc_896()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 1024 as usize {
-            _emalloc_1024()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 1280 as usize {
-            _emalloc_1280()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 1536 as usize {
-            _emalloc_1536()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 1792 as usize {
-            _emalloc_1792()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 2048 as usize {
-            _emalloc_2048()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 2560 as usize {
-            _emalloc_2560()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= 3072 as usize {
-            _emalloc_3072()
-        } else if ::core::mem::size_of::<mbfl_convert_filter>() as usize <= ZEND_MM_MAX_LARGE_SIZE {
-            _emalloc_large(::core::mem::size_of::<mbfl_convert_filter>() as size_t)
-        } else {
-            _emalloc_huge(::core::mem::size_of::<mbfl_convert_filter>() as size_t)
-        }
-    } else {
-        _emalloc(::core::mem::size_of::<mbfl_convert_filter>() as size_t)
-    }) as *mut mbfl_convert_filter;
-    mbfl_convert_filter_init(
-        filter,
-        from_encoding,
-        to_encoding,
-        vtbl,
-        output_function,
-        flush_function,
-        data,
-    );
-    return filter;
-}
+
 pub unsafe fn mbfl_convert_filter_delete(mut filter: *mut mbfl_convert_filter) {
     if (*filter).filter_dtor.is_some() {
         Some((*filter).filter_dtor.expect("non-null function pointer"))
@@ -675,17 +588,7 @@ pub unsafe fn mbfl_convert_filter_delete(mut filter: *mut mbfl_convert_filter) {
     }
     _efree(filter as *mut ::core::ffi::c_void);
 }
-pub unsafe fn mbfl_convert_filter_feed(
-    mut c: ::core::ffi::c_int,
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    return Some(
-        (*filter)
-            .filter_function
-            .expect("non-null function pointer"),
-    )
-    .expect("non-null function pointer")(c, filter);
-}
+
 pub unsafe fn mbfl_convert_filter_feed_string(
     mut filter: *mut mbfl_convert_filter,
     mut p: *mut ::core::ffi::c_uchar,
@@ -712,36 +615,8 @@ pub unsafe fn mbfl_convert_filter_feed_string(
     }
     return p;
 }
-pub unsafe fn mbfl_convert_filter_flush(
-    mut filter: *mut mbfl_convert_filter,
-) -> ::core::ffi::c_int {
-    Some((*filter).filter_flush.expect("non-null function pointer"))
-        .expect("non-null function pointer")(filter);
-    return 0 as ::core::ffi::c_int;
-}
-pub unsafe fn mbfl_convert_filter_reset(
-    mut filter: *mut mbfl_convert_filter,
-    mut from: *const mbfl_encoding,
-    mut to: *const mbfl_encoding,
-) {
-    if (*filter).filter_dtor.is_some() {
-        Some((*filter).filter_dtor.expect("non-null function pointer"))
-            .expect("non-null function pointer")(filter);
-    }
-    let mut vtbl: *const mbfl_convert_vtbl = mbfl_convert_filter_get_vtbl(from, to);
-    if php_zend_type_core::ptr_is_absent(vtbl.is_null()) {
-        vtbl = &raw const vtbl_pass;
-    }
-    mbfl_convert_filter_init(
-        filter,
-        from,
-        to,
-        vtbl,
-        (*filter).output_function,
-        (*filter).flush_function,
-        (*filter).data,
-    );
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn mbfl_convert_filter_copy(
     mut src: *mut mbfl_convert_filter,
@@ -753,12 +628,7 @@ pub unsafe extern "C" fn mbfl_convert_filter_copy(
     }
     *dest = *src;
 }
-pub unsafe fn mbfl_convert_filter_devcat(
-    mut filter: *mut mbfl_convert_filter,
-    mut src: *mut mbfl_memory_device,
-) {
-    mbfl_convert_filter_feed_string(filter, (*src).buffer, (*src).pos);
-}
+
 pub unsafe fn mbfl_convert_filter_strcat(
     mut filter: *mut mbfl_convert_filter,
     mut p: *const ::core::ffi::c_uchar,

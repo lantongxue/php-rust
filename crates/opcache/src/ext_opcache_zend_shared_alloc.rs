@@ -805,12 +805,7 @@ unsafe fn _zend_shared_memdup(
     }
     return retval;
 }
-pub unsafe fn zend_shared_memdup_get_put_free(
-    mut source: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> *mut ::core::ffi::c_void {
-    return _zend_shared_memdup(source, size, true_0 != 0, true_0 != 0, true_0 != 0);
-}
+
 pub unsafe fn zend_shared_memdup_put_free(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,
@@ -823,12 +818,7 @@ pub unsafe fn zend_shared_memdup_free(
 ) -> *mut ::core::ffi::c_void {
     return _zend_shared_memdup(source, size, false_0 != 0, false_0 != 0, true_0 != 0);
 }
-pub unsafe fn zend_shared_memdup_get_put(
-    mut source: *mut ::core::ffi::c_void,
-    mut size: size_t,
-) -> *mut ::core::ffi::c_void {
-    return _zend_shared_memdup(source, size, true_0 != 0, true_0 != 0, false_0 != 0);
-}
+
 pub unsafe fn zend_shared_memdup_put(
     mut source: *mut ::core::ffi::c_void,
     mut size: size_t,

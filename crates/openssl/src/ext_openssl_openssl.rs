@@ -1773,10 +1773,7 @@ static mut php_openssl_request_object_handlers: zend_object_handlers = _zend_obj
     compare: None,
     get_properties_for: None,
 };
-pub unsafe fn php_openssl_is_request_ce(mut val: *mut zval) -> bool {
-    return zval_get_type(val) as ::core::ffi::c_int == IS_OBJECT
-        && (*(*val).value.obj).ce == php_openssl_request_ce;
-}
+
 unsafe fn php_openssl_request_create_object(
     mut class_type: *mut zend_class_entry,
 ) -> *mut zend_object {

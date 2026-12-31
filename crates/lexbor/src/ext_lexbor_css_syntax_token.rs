@@ -1177,15 +1177,7 @@ pub unsafe fn lxb_css_syntax_token_consume(
         lexbor_dobject_free((*tkz).tokens, token as *mut ::core::ffi::c_void);
     }
 }
-pub unsafe fn lxb_css_syntax_token_consume_n(
-    mut tkz: *mut lxb_css_syntax_tokenizer_t,
-    mut count: ::core::ffi::c_uint,
-) {
-    while count != 0 as ::core::ffi::c_uint {
-        count = count.wrapping_sub(1);
-        lxb_css_syntax_token_consume(tkz);
-    }
-}
+
 pub unsafe fn lxb_css_syntax_token_string_dup(
     mut token: *mut lxb_css_syntax_token_string_t,
     mut str: *mut lexbor_str_t,
@@ -1396,21 +1388,7 @@ pub fn lxb_css_syntax_token_type_name_by_id(
         }
     };
 }
-pub unsafe fn lxb_css_syntax_token_type_id_by_name(
-    mut type_name: *const lxb_char_t,
-    mut len: size_t,
-) -> lxb_css_syntax_token_type_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_syntax_token_res_name_shs_map as *const lexbor_shs_entry_t,
-        type_name,
-        len,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return LXB_CSS_SYNTAX_TOKEN_UNDEF;
-    }
-    return (*entry).value as uintptr_t as lxb_css_syntax_token_type_t;
-}
+
 pub unsafe fn lxb_css_syntax_token_serialize(
     mut token: *const lxb_css_syntax_token_t,
     mut cb: lxb_css_syntax_token_cb_f,
@@ -2026,29 +2004,8 @@ unsafe fn lxb_css_syntax_token_encode_utf_8(
     }
     return 0 as int8_t;
 }
-pub unsafe fn lxb_css_syntax_token_create_noi(
-    mut dobj: *mut lexbor_dobject_t,
-) -> *mut lxb_css_syntax_token_t {
-    return lxb_css_syntax_token_create(dobj);
-}
-pub unsafe fn lxb_css_syntax_token_clean_noi(
-    mut token: *mut lxb_css_syntax_token_t,
-) {
-    lxb_css_syntax_token_clean(token);
-}
-pub unsafe fn lxb_css_syntax_token_destroy_noi(
-    mut token: *mut lxb_css_syntax_token_t,
-    mut dobj: *mut lexbor_dobject_t,
-) -> *mut lxb_css_syntax_token_t {
-    return lxb_css_syntax_token_destroy(token, dobj);
-}
-pub unsafe fn lxb_css_syntax_token_type_name_noi(
-    mut token: *mut lxb_css_syntax_token_t,
-) -> *const lxb_char_t {
-    return lxb_css_syntax_token_type_name(&*(token));
-}
-pub unsafe fn lxb_css_syntax_token_type_noi(
-    mut token: *mut lxb_css_syntax_token_t,
-) -> lxb_css_syntax_token_type_t {
-    return lxb_css_syntax_token_type(&*(token));
-}
+
+
+
+
+

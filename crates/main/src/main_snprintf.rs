@@ -2273,21 +2273,7 @@ pub unsafe extern "C" fn ap_php_slprintf(
     }
     return cc as ::core::ffi::c_int;
 }
-pub unsafe fn ap_php_vslprintf(
-    mut buf: *mut ::core::ffi::c_char,
-    mut len: size_t,
-    mut format: *const ::core::ffi::c_char,
-    mut ap: ::core::ffi::VaList,
-) -> ::core::ffi::c_int {
-    let mut ap = VaListImpl::from_va_list(ap);
 
-    let mut cc: size_t = strx_printv(buf, len, format, ap.as_va_list());
-    if cc >= len {
-        cc = len.wrapping_sub(1 as size_t);
-        *buf.offset(cc as isize) = '\0' as i32 as ::core::ffi::c_char;
-    }
-    return cc as ::core::ffi::c_int;
-}
 #[no_mangle]
 pub unsafe extern "C" fn ap_php_snprintf(
     mut buf: *mut ::core::ffi::c_char,

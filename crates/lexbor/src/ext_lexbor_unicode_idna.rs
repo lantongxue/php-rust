@@ -626,24 +626,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_ascii(
         false_0 != 0,
     );
 }
-pub unsafe fn lxb_unicode_idna_to_ascii_cp(
-    mut idna: *mut lxb_unicode_idna_t,
-    mut cps: *const lxb_codepoint_t,
-    mut length: size_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut flags: lxb_unicode_idna_flag_t,
-) -> lxb_status_t {
-    return lxb_unicode_idna_to_ascii_body(
-        idna,
-        cps as *const ::core::ffi::c_void,
-        length,
-        cb,
-        ctx,
-        flags,
-        true_0 != 0,
-    );
-}
+
 unsafe fn lxb_unicode_idna_to_ascii_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,
@@ -785,18 +768,7 @@ unsafe fn lxb_unicode_idna_ascii_puny_cb(
     *(*asc).p = 0 as lxb_char_t;
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_unicode_idna_validity_criteria(
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-    mut flags: lxb_unicode_idna_flag_t,
-) -> bool {
-    return lxb_unicode_idna_validity_criteria_h(
-        data as *const ::core::ffi::c_void,
-        length,
-        flags,
-        false_0 != 0,
-    );
-}
+
 pub unsafe fn lxb_unicode_idna_validity_criteria_cp(
     mut data: *const lxb_codepoint_t,
     mut length: size_t,
@@ -966,24 +938,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_to_unicode(
         false_0 != 0,
     );
 }
-pub unsafe fn lxb_unicode_idna_to_unicode_cp(
-    mut idna: *mut lxb_unicode_idna_t,
-    mut cps: *const lxb_codepoint_t,
-    mut length: size_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-    mut flags: lxb_unicode_idna_flag_t,
-) -> lxb_status_t {
-    return lxb_unicode_idna_to_unicode_body(
-        idna,
-        cps as *const ::core::ffi::c_void,
-        length,
-        cb,
-        ctx,
-        flags,
-        true_0 != 0,
-    );
-}
+
 unsafe fn lxb_unicode_idna_to_unicode_body(
     mut idna: *mut lxb_unicode_idna_t,
     mut data: *const ::core::ffi::c_void,

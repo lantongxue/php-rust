@@ -1345,39 +1345,7 @@ unsafe extern "C" fn ir_hashtab_key_cmp(
         .wrapping_sub((*(b2 as *const ir_hashtab_bucket)).key) as c_int
 }
 
-pub unsafe fn ir_hashtab_key_sort(tab: *mut ir_hashtab) {
-    if php_zend_type_core::value_is_zero((*tab).count) {
-        return;
-    }
-    libc::qsort(
-        (*tab).data,
-        (*tab).count as usize,
-        ::core::mem::size_of::<ir_hashtab_bucket>(),
-        Some(ir_hashtab_key_cmp),
-    );
-    let hash_size = ir_hashtab_hash_size((*tab).size);
-    libc::memset(
-        ((*tab).data as *mut c_char)
-            .sub(hash_size as usize * ::core::mem::size_of::<u32>())
-            as *mut c_void,
-        -1,
-        hash_size as usize * ::core::mem::size_of::<u32>(),
-    );
-    let mut i = (*tab).count;
-    let mut pos: u32 = 0;
-    let mut p = (*tab).data as *mut ir_hashtab_bucket;
-    loop {
-        let key = (*p).key | (*tab).mask;
-        (*p).next = *hashtab_slot((*tab).data as *mut c_char, key);
-        *hashtab_slot((*tab).data as *mut c_char, key) = pos;
-        pos += ::core::mem::size_of::<ir_hashtab_bucket>() as u32;
-        p = p.add(1);
-        i -= 1;
-        if php_zend_type_core::value_is_zero(i) {
-            break;
-        }
-    }
-}
+
 
 unsafe fn ir_addrtab_resize(tab: *mut ir_hashtab) {
     let old_hash_size = (-((*tab).mask as i32)) as u32;
@@ -1421,76 +1389,13 @@ unsafe fn ir_addrtab_resize(tab: *mut ir_hashtab) {
     }
 }
 
-pub unsafe fn ir_addrtab_init(tab: *mut ir_hashtab, size: u32) {
-    debug_assert!(php_zend_type_core::value_is_positive(size));
-    let hash_size = ir_hashtab_hash_size(size);
-    let data = ir_mem_malloc(
-        hash_size as usize * ::core::mem::size_of::<u32>()
-            + size as usize * ::core::mem::size_of::<ir_addrtab_bucket>(),
-    ) as *mut c_char;
-    libc::memset(
-        data as *mut c_void,
-        -1,
-        hash_size as usize * ::core::mem::size_of::<u32>(),
-    );
-    (*tab).data =
-        data.add(hash_size as usize * ::core::mem::size_of::<u32>()) as *mut c_void;
-    (*tab).mask = (-(hash_size as i32)) as u32;
-    (*tab).size = size;
-    (*tab).count = 0;
-    (*tab).pos = 0;
-}
 
-pub unsafe fn ir_addrtab_free(tab: *mut ir_hashtab) {
-    let hash_size = (-((*tab).mask as i32)) as u32;
-    let data = ((*tab).data as *mut c_char)
-        .sub(hash_size as usize * ::core::mem::size_of::<u32>());
-    ir_mem_free(data as *mut c_void);
-    (*tab).data = ::core::ptr::null_mut();
-}
 
-pub unsafe fn ir_addrtab_find(tab: *const ir_hashtab, key: u64) -> ir_ref {
-    let data = (*tab).data as *const c_char;
-    let mut pos = *hashtab_slot(data as *mut c_char, key as u32 | (*tab).mask);
-    while pos != IR_INVALID_IDX {
-        let p = data.add(pos as usize) as *mut ir_addrtab_bucket;
-        if (*p).key == key {
-            return (*p).val;
-        }
-        pos = (*p).next;
-    }
-    IR_INVALID_VAL as ir_ref
-}
 
-pub unsafe fn ir_addrtab_set(
-    tab: *mut ir_hashtab,
-    mut key: u64,
-    val: ir_ref,
-) {
-    let mut data = (*tab).data as *mut c_char;
-    let mut pos = *hashtab_slot(data, key as u32 | (*tab).mask);
-    while pos != IR_INVALID_IDX {
-        let p = data.add(pos as usize) as *mut ir_addrtab_bucket;
-        if (*p).key == key {
-            (*p).val = val;
-            return;
-        }
-        pos = (*p).next;
-    }
-    if (*tab).count >= (*tab).size {
-        ir_addrtab_resize(tab);
-        data = (*tab).data as *mut c_char;
-    }
-    pos = (*tab).pos;
-    (*tab).pos += ::core::mem::size_of::<ir_addrtab_bucket>() as u32;
-    (*tab).count += 1;
-    let p = data.add(pos as usize) as *mut ir_addrtab_bucket;
-    (*p).key = key;
-    (*p).val = val;
-    key = (key as u32 | (*tab).mask) as u64;
-    (*p).next = *hashtab_slot(data, key as u32);
-    *hashtab_slot(data, key as u32) = pos;
-}
+
+
+
+
 
 /*** Memory API (ir.c:1868-1975, non-Windows, no pkey) ***/
 pub unsafe fn ir_mem_mmap(size: usize) -> *mut c_void {
@@ -2260,53 +2165,15 @@ pub unsafe fn ir_const_addr(ctx: *mut ir_ctx, c: usize) -> ir_ref {
     ir_const(ctx, val, IR_ADDR)
 }
 
-pub unsafe fn ir_const_func_addr(
-    ctx: *mut ir_ctx,
-    c: usize,
-    proto: ir_ref,
-) -> ir_ref {
-    if php_zend_type_core::value_is_zero(c) {
-        return IR_NULL;
-    }
-    let val = ir_val { u64_: c as u64 };
-    debug_assert!(php_zend_type_core::value_is_nonnegative(proto) && proto < 0xffff);
-    ir_const_ex(
-        ctx,
-        val,
-        IR_ADDR,
-        ir_optx(IR_FUNC_ADDR as u32, IR_ADDR as u32, proto as u32),
-    )
-}
 
-pub unsafe fn ir_const_func(
-    ctx: *mut ir_ctx,
-    str_: ir_ref,
-    proto: ir_ref,
-) -> ir_ref {
-    let val = ir_val { u64_: str_ as i64 as u64 };
-    debug_assert!(php_zend_type_core::value_is_nonnegative(proto) && proto < 0xffff);
-    ir_const_ex(
-        ctx,
-        val,
-        IR_ADDR,
-        ir_optx(IR_FUNC as u32, IR_ADDR as u32, proto as u32),
-    )
-}
 
-pub unsafe fn ir_const_sym(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
-    let val = ir_val { u64_: str_ as i64 as u64 };
-    ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_SYM as u32, IR_ADDR as u32, 0))
-}
 
-pub unsafe fn ir_const_str(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
-    let val = ir_val { u64_: str_ as i64 as u64 };
-    ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_STR as u32, IR_ADDR as u32, 0))
-}
 
-pub unsafe fn ir_const_label(ctx: *mut ir_ctx, str_: ir_ref) -> ir_ref {
-    let val = ir_val { u64_: str_ as i64 as u64 };
-    ir_const_ex(ctx, val, IR_ADDR, ir_optx(IR_LABEL as u32, IR_ADDR as u32, 0))
-}
+
+
+
+
+
 
 /*** Protos (ir.c:736-826); offsetof(param_types) == 3 ***/
 
@@ -2326,21 +2193,8 @@ unsafe fn ir_proto_bytes(
     ir_strl(ctx, proto.as_ptr() as *const c_char, 3 + params.len())
 }
 
-pub unsafe fn ir_proto_0(
-    ctx: *mut ir_ctx,
-    flags: u8,
-    ret_type: ir_type,
-) -> ir_ref {
-    ir_proto_bytes(ctx, flags, ret_type, &[])
-}
-pub unsafe fn ir_proto_1(
-    ctx: *mut ir_ctx,
-    flags: u8,
-    ret_type: ir_type,
-    t1: ir_type,
-) -> ir_ref {
-    ir_proto_bytes(ctx, flags, ret_type, &[t1])
-}
+
+
 pub unsafe fn ir_proto_2(
     ctx: *mut ir_ctx,
     flags: u8,
@@ -2350,62 +2204,11 @@ pub unsafe fn ir_proto_2(
 ) -> ir_ref {
     ir_proto_bytes(ctx, flags, ret_type, &[t1, t2])
 }
-pub unsafe fn ir_proto_3(
-    ctx: *mut ir_ctx,
-    flags: u8,
-    ret_type: ir_type,
-    t1: ir_type,
-    t2: ir_type,
-    t3: ir_type,
-) -> ir_ref {
-    ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3])
-}
-pub unsafe fn ir_proto_4(
-    ctx: *mut ir_ctx,
-    flags: u8,
-    ret_type: ir_type,
-    t1: ir_type,
-    t2: ir_type,
-    t3: ir_type,
-    t4: ir_type,
-) -> ir_ref {
-    ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3, t4])
-}
-pub unsafe fn ir_proto_5(
-    ctx: *mut ir_ctx,
-    flags: u8,
-    ret_type: ir_type,
-    t1: ir_type,
-    t2: ir_type,
-    t3: ir_type,
-    t4: ir_type,
-    t5: ir_type,
-) -> ir_ref {
-    ir_proto_bytes(ctx, flags, ret_type, &[t1, t2, t3, t4, t5])
-}
 
-pub unsafe fn ir_proto(
-    ctx: *mut ir_ctx,
-    flags: u8,
-    ret_type: ir_type,
-    params_count: u32,
-    param_types: *mut u8,
-) -> ir_ref {
-    // C: alloca(offsetof(param_types) + params_count)
-    debug_assert!(params_count <= IR_MAX_PROTO_PARAMS);
-    let mut proto = [0u8; 3 + IR_MAX_PROTO_PARAMS as usize];
-    proto[0] = flags;
-    proto[1] = ret_type as u8;
-    proto[2] = params_count as u8;
-    if php_zend_type_core::value_is_nonzero(params_count) {
-        libc::memcpy(
-            proto.as_mut_ptr().add(3) as *mut c_void,
-            param_types as *const c_void,
-            params_count as usize,
-        );
-    }
-    ir_strl(ctx, proto.as_ptr() as *const c_char, 3 + params_count as usize)
-}
+
+
+
+
 
 /*** Emit (ir.c:828-859) ***/
 
@@ -2475,10 +2278,7 @@ pub unsafe fn ir_set_op(ctx: *mut ir_ctx, ref_: ir_ref, n: i32, val: ir_ref) {
     ir_insn_set_op(insn, n, val);
 }
 
-pub unsafe fn ir_get_op(ctx: *const ir_ctx, ref_: ir_ref, n: i32) -> ir_ref {
-    let insn = base_insn(&*(ctx), ref_);
-    ir_insn_op(insn, n)
-}
+
 
 pub unsafe fn ir_param(
     ctx: *mut ir_ctx,
@@ -2701,24 +2501,7 @@ pub unsafe fn ir_use_list_replace_one(
     }
 }
 
-pub unsafe fn ir_use_list_replace_all(
-    ctx: *mut ir_ctx,
-    ref_: ir_ref,
-    use_: ir_ref,
-    new_use: ir_ref,
-) {
-    debug_assert!(php_zend_type_core::value_is_positive(ref_));
-    let use_list = (*ctx).use_lists.offset(ref_ as isize);
-    let mut n = (*use_list).count;
-    let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    while php_zend_type_core::value_is_positive(n) {
-        if *p == use_ {
-            *p = new_use;
-        }
-        p = p.add(1);
-        n -= 1;
-    }
-}
+
 
 pub unsafe fn ir_use_list_add(
     ctx: *mut ir_ctx,
@@ -2775,61 +2558,9 @@ pub unsafe fn ir_use_list_add(
     true
 }
 
-pub unsafe fn ir_replace(ctx: *mut ir_ctx, ref_: ir_ref, new_ref: ir_ref) {
-    debug_assert!(ref_ != new_ref);
-    let mut use_list = (*ctx).use_lists.offset(ref_ as isize);
-    let mut n = (*use_list).count;
-    let mut p = (*ctx).use_edges.offset((*use_list).refs as isize);
-    if php_zend_type_core::value_is_nonpositive(new_ref) {
-        while php_zend_type_core::value_is_nonzero(n) {
-            let use_ = *p;
-            debug_assert!(use_ != ref_);
-            let insn = base_insn(&*(ctx), use_);
-            let j = ir_insn_find_op(insn, ref_) as i32;
-            debug_assert!(php_zend_type_core::value_is_positive(j));
-            ir_insn_set_op(insn, j, new_ref);
-            p = p.add(1);
-            n -= 1;
-        }
-    } else {
-        let mut i = 0;
-        while i < n {
-            let use_ = *p;
-            debug_assert!(use_ != ref_);
-            let insn = base_insn(&*(ctx), use_);
-            let j = ir_insn_find_op(insn, ref_) as i32;
-            debug_assert!(php_zend_type_core::value_is_positive(j));
-            ir_insn_set_op(insn, j, new_ref);
-            if ir_use_list_add(ctx, new_ref, use_) {
-                use_list = (*ctx).use_lists.offset(ref_ as isize);
-                n = (*use_list).count;
-                p = (*ctx)
-                    .use_edges
-                    .offset(((*use_list).refs + i) as isize);
-            }
-            p = p.add(1);
-            i += 1;
-        }
-    }
-}
 
-pub unsafe fn ir_update_op(
-    ctx: *mut ir_ctx,
-    ref_: ir_ref,
-    idx: u32,
-    new_val: ir_ref,
-) {
-    let insn = base_insn(&*(ctx), ref_);
-    let old_val = ir_insn_op(insn, idx as i32);
-    debug_assert!(old_val != new_val);
-    if php_zend_type_core::value_is_positive(new_val) {
-        ir_use_list_add(ctx, new_val, ref_);
-    }
-    ir_insn_set_op(insn, idx as i32, new_val);
-    if php_zend_type_core::value_is_positive(old_val) {
-        ir_use_list_remove_one(ctx, old_val, ref_);
-    }
-}
+
+
 
 /*** Array / list helpers (ir.c:1504-1568, ir_private.h:653-789) ***/
 
@@ -3024,23 +2755,8 @@ pub unsafe fn ir_sparse_set_add(set: *mut ir_sparse_set, n: u32) {
     *(*set).data.add(idx as usize) = n;
     *(*set).data.offset(-1 - n as i32 as isize) = idx;
 }
-pub unsafe fn ir_sparse_set_del(set: *mut ir_sparse_set, n: u32) {
-    debug_assert!(ir_sparse_set_in(set, n));
-    let last = *(*set).data.add(((*set).len - 1) as usize);
-    if last != n {
-        let idx = *(*set).data.offset(-1 - n as i32 as isize);
-        *(*set).data.add(idx as usize) = last;
-        *(*set).data.offset(-1 - last as i32 as isize) = idx;
-    }
-    (*set).len -= 1;
-}
-pub unsafe fn ir_sparse_set_pop(set: *mut ir_sparse_set) -> u32 {
-    if php_zend_type_core::value_is_positive((*set).len) {
-        (*set).len -= 1;
-        return *(*set).data.add((*set).len as usize);
-    }
-    u32::MAX // -1: empty set
-}
+
+
 
 pub unsafe fn ir_array_grow(a: *mut ir_array, mut size: u32) {
     debug_assert!(size > (*a).size);
@@ -3060,63 +2776,15 @@ pub unsafe fn ir_array_grow(a: *mut ir_array, mut size: u32) {
     (*a).size = size;
 }
 
-pub unsafe fn ir_array_insert(a: *mut ir_array, i: u32, val: ir_ref) {
-    debug_assert!(i < (*a).size);
-    if *(*a).refs.add(((*a).size - 1) as usize) != 0 {
-        ir_array_grow(a, (*a).size + 1);
-    }
-    libc::memmove(
-        (*a).refs.add((i + 1) as usize) as *mut c_void,
-        (*a).refs.add(i as usize) as *const c_void,
-        ((*a).size - i - 1) as usize * ::core::mem::size_of::<ir_ref>(),
-    );
-    *(*a).refs.add(i as usize) = val;
-}
 
-pub unsafe fn ir_array_remove(a: *mut ir_array, i: u32) {
-    debug_assert!(i < (*a).size);
-    libc::memmove(
-        (*a).refs.add(i as usize) as *mut c_void,
-        (*a).refs.add((i + 1) as usize) as *const c_void,
-        ((*a).size - i - 1) as usize * ::core::mem::size_of::<ir_ref>(),
-    );
-    *(*a).refs.add(((*a).size - 1) as usize) = IR_UNUSED;
-}
 
-pub unsafe fn ir_list_insert(l: *mut ir_list, i: u32, val: ir_ref) {
-    debug_assert!(i < (*l).len);
-    if (*l).len >= (*l).a.size {
-        ir_array_grow(&mut (*l).a, (*l).a.size + 1);
-    }
-    libc::memmove(
-        (*l).a.refs.add((i + 1) as usize) as *mut c_void,
-        (*l).a.refs.add(i as usize) as *const c_void,
-        ((*l).len - i) as usize * ::core::mem::size_of::<ir_ref>(),
-    );
-    *(*l).a.refs.add(i as usize) = val;
-    (*l).len += 1;
-}
 
-pub unsafe fn ir_list_remove(l: *mut ir_list, i: u32) {
-    debug_assert!(i < (*l).len);
-    libc::memmove(
-        (*l).a.refs.add(i as usize) as *mut c_void,
-        (*l).a.refs.add((i + 1) as usize) as *const c_void,
-        ((*l).len - i) as usize * ::core::mem::size_of::<ir_ref>(),
-    );
-    (*l).len -= 1;
-}
 
-pub unsafe fn ir_list_find(l: *const ir_list, val: ir_ref) -> u32 {
-    let mut i = 0;
-    while i < (*l).len {
-        if ir_array_at(&(*l).a, i) == val {
-            return i;
-        }
-        i += 1;
-    }
-    u32::MAX
-}
+
+
+
+
+
 
 /*** Alias analyses (ir.c:1977-2448; ir_check_aliasing is #if 0) ***/
 

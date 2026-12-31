@@ -790,39 +790,7 @@ pub const ZEND_HASH_APPLY_KEEP: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const MYSQLND_NET_CMD_BUFFER_MIN_SIZE: ::core::ffi::c_int = 4096 as ::core::ffi::c_int;
-pub unsafe fn mysqlnd_minfo_print_hash(mut values: *mut zval) {
-    let mut values_entry: *mut zval = ::core::ptr::null_mut::<zval>();
-    let mut string_key: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut __ht: *const HashTable = (*values).value.arr;
-    let mut _p: *mut Bucket = (*__ht)
-        .c2rust_unnamed
-        .arData
-        .offset(0 as ::core::ffi::c_int as isize);
-    let mut _end: *const Bucket = (*__ht)
-        .c2rust_unnamed
-        .arData
-        .offset((*__ht).nNumUsed as isize);
-    while _p != _end as *mut Bucket {
-        let mut _z: *mut zval = &raw mut (*_p).val;
-        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
-            _z = (*_z).value.zv as *mut zval;
-        }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
-        {
-            string_key = (*_p).key as *mut zend_string;
-            values_entry = _z;
-            if zval_get_type(values_entry) as ::core::ffi::c_int != IS_STRING {
-                _convert_to_string(values_entry as *mut zval);
-            }
-            php_info_print_table_row(
-                2 as ::core::ffi::c_int,
-                &raw mut (*string_key).val as *mut ::core::ffi::c_char,
-                &raw mut (*(*values_entry).value.str_0).val as *mut ::core::ffi::c_char,
-            );
-        }
-        _p = _p.offset(1);
-    }
-}
+
 unsafe fn mysqlnd_minfo_dump_loaded_plugins(
     mut el: *mut zval,
     mut buf: *mut ::core::ffi::c_void,

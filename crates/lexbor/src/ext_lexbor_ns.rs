@@ -324,24 +324,7 @@ pub unsafe fn lxb_ns_append(
     (*data).ns_id = data as lxb_ns_id_t;
     return data;
 }
-pub unsafe fn lxb_ns_by_id(
-    mut hash: *mut lexbor_hash_t,
-    mut ns_id: lxb_ns_id_t,
-    mut length: *mut size_t,
-) -> *const lxb_char_t {
-    let mut data: *const lxb_ns_data_t = ::core::ptr::null::<lxb_ns_data_t>();
-    data = lxb_ns_data_by_id(hash, ns_id);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        if php_zend_type_core::ptr_is_present(length.is_null()) {
-            *length = 0 as size_t;
-        }
-        return ::core::ptr::null::<lxb_char_t>();
-    }
-    if php_zend_type_core::ptr_is_present(length.is_null()) {
-        *length = (*data).entry.length;
-    }
-    return lexbor_hash_entry_str(&raw const (*data).entry);
-}
+
 pub unsafe fn lxb_ns_data_by_id(
     mut hash: *mut lexbor_hash_t,
     mut ns_id: lxb_ns_id_t,

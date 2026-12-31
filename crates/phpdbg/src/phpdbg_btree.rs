@@ -655,9 +655,7 @@ pub unsafe fn phpdbg_btree_branch_dump(
         }
     }
 }
-pub unsafe fn phpdbg_btree_dump(mut tree: *mut phpdbg_btree) {
-    phpdbg_btree_branch_dump((*tree).branch, (*tree).depth);
-}
+
 pub const PHPDBG_BTREE_INSERT: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHPDBG_BTREE_UPDATE: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<

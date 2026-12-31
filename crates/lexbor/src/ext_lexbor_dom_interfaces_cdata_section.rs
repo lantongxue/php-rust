@@ -132,24 +132,7 @@ pub unsafe fn lxb_dom_cdata_section_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_CDATA_SECTION;
     return element;
 }
-pub unsafe fn lxb_dom_cdata_section_interface_clone(
-    mut document: *mut lxb_dom_document_t,
-    mut cdata: *const lxb_dom_cdata_section_t,
-) -> *mut lxb_dom_cdata_section_t {
-    let mut status: lxb_status_t = 0;
-    let mut new: *mut lxb_dom_cdata_section_t = ::core::ptr::null_mut::<
-        lxb_dom_cdata_section_t,
-    >();
-    new = lxb_dom_cdata_section_interface_create(document);
-    if php_zend_type_core::ptr_is_absent(new.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_cdata_section_t>();
-    }
-    status = lxb_dom_text_interface_copy(&raw mut (*new).text, &raw const (*cdata).text);
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return lxb_dom_cdata_section_interface_destroy(new);
-    }
-    return new;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_cdata_section_interface_destroy(
     mut cdata_section: *mut lxb_dom_cdata_section_t,

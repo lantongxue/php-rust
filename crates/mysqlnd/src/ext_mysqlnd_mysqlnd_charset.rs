@@ -3684,10 +3684,6 @@ static mut mysqlnd_plugin_charsets_plugin: st_mysqlnd_plugin_charsets = {
         },
     }
 };
-pub unsafe fn mysqlnd_charsets_plugin_register() {
-    mysqlnd_plugin_register_ex(
-        &raw mut mysqlnd_plugin_charsets_plugin as *mut st_mysqlnd_plugin_header,
-    );
-}
+
 pub const PHP_VERSION_ID: ::core::ffi::c_int = 80514 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

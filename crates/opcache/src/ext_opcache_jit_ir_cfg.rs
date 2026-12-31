@@ -2334,35 +2334,7 @@ pub unsafe fn ir_skip_empty_target_blocks(ctx: *const ir_ctx, b: u32) -> u32 {
     _ir_skip_empty_blocks(ctx, b)
 }
 
-pub unsafe fn ir_next_block(ctx: *const ir_ctx, mut b: u32) -> u32 {
-    if php_zend_type_core::ptr_is_present((*ctx).cfg_schedule.is_null()) {
-        b += 1;
-        let mut ret = *(*ctx).cfg_schedule.add(b as usize);
-        /* Check for empty ENTRY block */
-        while php_zend_type_core::value_is_nonzero(ret)
-            && (*(*ctx).cfg_blocks.add(ret as usize)).flags & (IR_BB_START | IR_BB_EMPTY)
-                == IR_BB_EMPTY
-        {
-            b += 1;
-            ret = *(*ctx).cfg_schedule.add(b as usize);
-        }
-        return ret;
-    }
 
-    b += 1;
-    loop {
-        if b > (*ctx).cfg_blocks_count {
-            return 0;
-        }
-        let bb = (*ctx).cfg_blocks.add(b as usize);
-        if (*bb).flags & (IR_BB_START | IR_BB_EMPTY) == IR_BB_EMPTY {
-            b += 1;
-        } else {
-            break;
-        }
-    }
-    b
-}
 
 pub unsafe fn ir_get_true_false_blocks(
     ctx: *const ir_ctx,

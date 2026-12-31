@@ -798,50 +798,7 @@ pub unsafe fn phpdbg_get_function(
     zend_string_release(lfname as *mut zend_string);
     return func;
 }
-pub unsafe fn phpdbg_trim(
-    mut str: *const ::core::ffi::c_char,
-    mut len: size_t,
-    mut new_len: *mut size_t,
-) -> *mut ::core::ffi::c_char {
-    let mut p: *const ::core::ffi::c_char = str;
-    let mut new: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    while *(*__ctype_b_loc())
-        .offset(*p as ::core::ffi::c_uchar as ::core::ffi::c_int as isize)
-        as ::core::ffi::c_int
-        & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort as ::core::ffi::c_int
-        != 0
-    {
-        p = p.offset(1);
-        len = len.wrapping_sub(1);
-    }
-    while php_zend_type_core::value_is_nonzero(*p as ::core::ffi::c_int)
-        && *(*__ctype_b_loc())
-            .offset(
-                *p.offset(len.wrapping_sub(1 as size_t) as isize) as ::core::ffi::c_uchar
-                    as ::core::ffi::c_int as isize,
-            ) as ::core::ffi::c_int
-            & _ISspace as ::core::ffi::c_int as ::core::ffi::c_ushort
-                as ::core::ffi::c_int != 0
-    {
-        len = len.wrapping_sub(1);
-    }
-    if php_zend_type_core::value_is_zero(len) {
-        new = _estrndup(
-            b"\0" as *const u8 as *const ::core::ffi::c_char,
-            ::core::mem::size_of::<[::core::ffi::c_char; 1]>() as size_t,
-        );
-        *new_len = 0 as size_t;
-    } else {
-        new = _estrndup(p, len);
-        *new.offset(len as isize) = '\0' as i32 as ::core::ffi::c_char;
-        if php_zend_type_core::ptr_is_present(new_len.is_null()) {
-            *new_len = len;
-        }
-    }
-    return new;
-}
+
 pub unsafe fn phpdbg_get_color(
     mut name: *const ::core::ffi::c_char,
     mut name_length: size_t,
@@ -1029,12 +986,7 @@ pub unsafe fn phpdbg_get_terminal_height() -> uint32_t {
     }) as uint32_t;
     return lines;
 }
-pub unsafe fn phpdbg_set_async_io(mut fd: ::core::ffi::c_int) {
-    let mut flags: ::core::ffi::c_int = 0;
-    fcntl(STDIN_FILENO, F_SETOWN, getpid());
-    flags = fcntl(STDIN_FILENO, F_GETFL);
-    fcntl(STDIN_FILENO, F_SETFL, flags | FASYNC);
-}
+
 pub unsafe fn phpdbg_safe_class_lookup(
     mut name: *const ::core::ffi::c_char,
     mut name_length: ::core::ffi::c_int,

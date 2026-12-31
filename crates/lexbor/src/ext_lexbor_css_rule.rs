@@ -679,39 +679,7 @@ pub unsafe fn lxb_css_rule_serialize(
     }
     return LXB_STATUS_ERROR_WRONG_ARGS as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_rule_serialize_chain(
-    mut rule: *const lxb_css_rule_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut status: lxb_status_t = 0;
-    static ws_str: [lxb_char_t; 2] = { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as lxb_char_t; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as lxb_char_t; __i += 1; } __a };
-    status = lxb_css_rule_serialize(rule, cb, ctx);
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return status;
-    }
-    rule = (*rule).next;
-    while php_zend_type_core::ptr_is_present(rule.is_null()) {
-        status = cb
-            .expect(
-                "non-null function pointer",
-            )(
-            &raw const ws_str as *const lxb_char_t as *mut lxb_char_t,
-            (::core::mem::size_of::<[lxb_char_t; 2]>() as size_t)
-                .wrapping_sub(1 as size_t),
-            ctx,
-        );
-        if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-            return status;
-        }
-        status = lxb_css_rule_serialize(rule, cb, ctx);
-        if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-            return status;
-        }
-        rule = (*rule).next;
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_list_destroy(
     mut list: *mut lxb_css_rule_list_t,
@@ -980,18 +948,7 @@ pub unsafe fn lxb_css_rule_at_serialize(
     }
     return (*data).serialize.expect("non-null function pointer")((*at).u.user, cb, ctx);
 }
-pub unsafe fn lxb_css_rule_at_serialize_name(
-    mut at: *const lxb_css_rule_at_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    return lxb_css_at_rule_serialize_name(
-        (*at).u.user,
-        (*at).type_0 as lxb_css_at_rule_type_t,
-        cb,
-        ctx,
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_rule_style_destroy(
     mut style: *mut lxb_css_rule_style_t,
@@ -1358,15 +1315,4 @@ pub unsafe fn lxb_css_rule_declaration_serialize(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_rule_declaration_serialize_name(
-    mut declr: *const lxb_css_rule_declaration_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    return lxb_css_property_serialize_name(
-        (*declr).u.user,
-        (*declr).type_0 as lxb_css_property_type_t,
-        cb,
-        ctx,
-    );
-}
+

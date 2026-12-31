@@ -229,23 +229,7 @@ pub unsafe fn php_add_tick_function(
         &raw mut tmp as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe fn php_remove_tick_function(
-    mut func: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_void, ()>,
-    mut arg: *mut ::core::ffi::c_void,
-) {
-    let mut tmp: st_tick_function = st_tick_function {
-        func: func,
-        arg: arg,
-    };
-    zend_llist_del_element(
-        &raw mut core_globals.tick_functions,
-        &raw mut tmp as *mut ::core::ffi::c_void,
-        Some(
-            php_compare_tick_functions
-               ,
-        ),
-    );
-}
+
 unsafe fn php_tick_iterator(
     mut d: *mut ::core::ffi::c_void,
     mut arg: *mut ::core::ffi::c_void,

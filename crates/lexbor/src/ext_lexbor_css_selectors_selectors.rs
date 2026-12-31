@@ -502,42 +502,9 @@ pub unsafe fn lxb_css_selectors_parse_complex_list(
         length,
     );
 }
-pub unsafe fn lxb_css_selectors_parse_compound_list(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_selector_list_t {
-    return lxb_css_selectors_parse_list(
-        parser,
-        &raw const lxb_css_selectors_compound_list_cb as *const _,
-        data,
-        length,
-    );
-}
-pub unsafe fn lxb_css_selectors_parse_simple_list(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_selector_list_t {
-    return lxb_css_selectors_parse_list(
-        parser,
-        &raw const lxb_css_selectors_simple_list_cb as *const _,
-        data,
-        length,
-    );
-}
-pub unsafe fn lxb_css_selectors_parse_relative_list(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_selector_list_t {
-    return lxb_css_selectors_parse_list(
-        parser,
-        &raw const lxb_css_selectors_relative_list_cb as *const _,
-        data,
-        length,
-    );
-}
+
+
+
 unsafe fn lxb_css_selectors_parse_prepare(
     mut parser: *mut lxb_css_parser_t,
 ) -> lxb_status_t {
@@ -660,51 +627,7 @@ unsafe fn lxb_css_selectors_components_end(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_selectors_parse_complex(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_selector_list_t {
-    return lxb_css_selectors_parse_list(
-        parser,
-        &raw const lxb_css_selectors_complex_cb as *const _,
-        data,
-        length,
-    );
-}
-pub unsafe fn lxb_css_selectors_parse_compound(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_selector_list_t {
-    return lxb_css_selectors_parse_list(
-        parser,
-        &raw const lxb_css_selectors_compound_cb as *const _,
-        data,
-        length,
-    );
-}
-pub unsafe fn lxb_css_selectors_parse_simple(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_selector_list_t {
-    return lxb_css_selectors_parse_list(
-        parser,
-        &raw const lxb_css_selectors_simple_cb as *const _,
-        data,
-        length,
-    );
-}
-pub unsafe fn lxb_css_selectors_parse_relative(
-    mut parser: *mut lxb_css_parser_t,
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_css_selector_list_t {
-    return lxb_css_selectors_parse_list(
-        parser,
-        &raw const lxb_css_selectors_relative_cb as *const _,
-        data,
-        length,
-    );
-}
+
+
+
+

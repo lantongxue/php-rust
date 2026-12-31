@@ -240,9 +240,7 @@ pub unsafe fn mysqlnd_plugin_subsystem_end() {
     );
     zend_hash_destroy(&raw mut mysqlnd_registered_plugins);
 }
-pub unsafe fn mysqlnd_plugin_register() -> ::core::ffi::c_uint {
-    return mysqlnd_plugin_register_ex(::core::ptr::null_mut::<st_mysqlnd_plugin_header>());
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn mysqlnd_plugin_register_ex(
     mut plugin: *mut st_mysqlnd_plugin_header,

@@ -2049,26 +2049,7 @@ pub unsafe fn _php_stream_getc(mut stream: *mut php_stream) -> ::core::ffi::c_in
     }
     return EOF;
 }
-pub unsafe fn _php_stream_puts(
-    mut stream: *mut php_stream,
-    mut buf: *const ::core::ffi::c_char,
-) -> bool {
-    let mut len: size_t = 0;
-    let mut newline: [::core::ffi::c_char; 2] =
-        { const __S: &[u8; 2] = b"\n\0"; let mut __a = [0 as ::core::ffi::c_char; 2]; let mut __i = 0usize; while __i < 2 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
-    len = strlen(buf);
-    if php_zend_type_core::value_is_positive(len)
-        && _php_stream_write(stream, buf, len) > 0 as ssize_t
-        && _php_stream_write(
-            stream,
-            &raw mut newline as *mut ::core::ffi::c_char,
-            1 as size_t,
-        ) > 0 as ssize_t
-    {
-        return true;
-    }
-    return false;
-}
+
 pub unsafe fn _php_stream_stat(
     mut stream: *mut php_stream,
     mut ssb: *mut php_stream_statbuf,
@@ -3234,21 +3215,7 @@ pub unsafe fn _php_stream_copy_to_stream_ex(
     *len = haveread;
     return SUCCESS;
 }
-pub unsafe fn _php_stream_copy_to_stream(
-    mut src: *mut php_stream,
-    mut dest: *mut php_stream,
-    mut maxlen: size_t,
-) -> size_t {
-    let mut len: size_t = 0;
-    let mut ret: zend_result = _php_stream_copy_to_stream_ex(src, dest, maxlen, &raw mut len);
-    if ret as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int
-        && php_zend_type_core::value_is_zero(len)
-        && php_zend_type_core::value_is_nonzero(maxlen)
-    {
-        return 1 as size_t;
-    }
-    return len;
-}
+
 unsafe fn stream_resource_regular_dtor(mut rsrc: *mut zend_resource) {
     let mut stream: *mut php_stream = (*rsrc).ptr as *mut php_stream;
     file_globals.pclose_ret = _php_stream_free(

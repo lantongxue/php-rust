@@ -1858,12 +1858,7 @@ static lxb_url_scheme_res: php_zend_helpers::SyncStatic<[lxb_url_scheme_data_t; 
 static lxb_url_scheme_length: size_t = (::core::mem::size_of::<[lxb_url_scheme_data_t; 8]>()
         as size_t)
         .wrapping_div(::core::mem::size_of::<lxb_url_scheme_data_t>() as size_t);
-pub unsafe fn lxb_url_parser_create() -> *mut lxb_url_parser_t {
-    return lexbor_calloc(
-        1 as size_t,
-        ::core::mem::size_of::<lxb_url_parser_t>() as size_t,
-    ) as *mut lxb_url_parser_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_parser_init(
     mut parser: *mut lxb_url_parser_t,
@@ -1928,11 +1923,7 @@ pub unsafe extern "C" fn lxb_url_parser_destroy(
     }
     return parser;
 }
-pub unsafe fn lxb_url_parser_memory_destroy(
-    mut parser: *mut lxb_url_parser_t,
-) {
-    (*parser).mraw = lexbor_mraw_destroy((*parser).mraw, true_0 != 0);
-}
+
 unsafe fn lxb_url_log_append(
     mut parser: *mut lxb_url_parser_t,
     mut pos: *const lxb_char_t,
@@ -2384,11 +2375,7 @@ fn lxb_url_port_set(url: &mut lxb_url_t, mut port: uint16_t) {
     (*url).port = port;
     (*url).has_port = true_0 != 0;
 }
-pub unsafe fn lxb_url_query_set_null(mut url: *mut lxb_url_t) {
-    if php_zend_type_core::ptr_is_present((*url).query.data.is_null()) {
-        lexbor_str_destroy(&raw mut (*url).query, (*url).mraw, false_0 != 0);
-    }
-}
+
 pub unsafe fn lxb_url_fragment_set_null(mut url: *mut lxb_url_t) {
     if php_zend_type_core::ptr_is_present((*url).fragment.data.is_null()) {
         lexbor_str_destroy(&raw mut (*url).fragment, (*url).mraw, false_0 != 0);
@@ -6608,9 +6595,7 @@ pub unsafe extern "C" fn lxb_url_destroy(mut url: *mut lxb_url_t) -> *mut lxb_ur
     return lexbor_mraw_free((*url).mraw, url as *mut ::core::ffi::c_void)
         as *mut lxb_url_t;
 }
-pub unsafe fn lxb_url_memory_destroy(mut url: *mut lxb_url_t) {
-    lexbor_mraw_destroy((*url).mraw, true_0 != 0);
-}
+
 unsafe fn lxb_url_path_part_by_index(
     mut url: *const lxb_url_t,
     mut index: size_t,
@@ -6638,55 +6623,7 @@ unsafe fn lxb_url_path_part_by_index(
     *out_length = 0 as size_t;
     return ::core::ptr::null::<lxb_char_t>();
 }
-pub unsafe fn lxb_url_api_href_set(
-    mut url: *mut lxb_url_t,
-    mut parser: *mut lxb_url_parser_t,
-    mut href: *const lxb_char_t,
-    mut length: size_t,
-) -> lxb_status_t {
-    let mut status: lxb_status_t = 0;
-    let mut origin_mraw: *mut lexbor_mraw_t = ::core::ptr::null_mut::<lexbor_mraw_t>();
-    let mut self_parser: lxb_url_parser_t = lxb_url_parser_t {
-        url: ::core::ptr::null_mut::<lxb_url_t>(),
-        mraw: ::core::ptr::null_mut::<lexbor_mraw_t>(),
-        log: ::core::ptr::null_mut::<lexbor_plog_t>(),
-        idna: ::core::ptr::null_mut::<lxb_unicode_idna_t>(),
-        buffer: ::core::ptr::null_mut::<lxb_char_t>(),
-    };
-    let tmp: [lxb_char_t; 1] = (*b"\0");
-    if php_zend_type_core::ptr_is_absent(href.is_null()) {
-        href = &raw const tmp as *const lxb_char_t;
-        length = 0 as size_t;
-    }
-    if php_zend_type_core::ptr_is_absent(parser.is_null()) {
-        parser = &raw mut self_parser;
-        (*parser).log = ::core::ptr::null_mut::<lexbor_plog_t>();
-        (*parser).idna = ::core::ptr::null_mut::<lxb_unicode_idna_t>();
-        (*parser).buffer = ::core::ptr::null_mut::<lxb_char_t>();
-    }
-    origin_mraw = (*parser).mraw;
-    (*parser).mraw = (*url).mraw;
-    status = lxb_url_parse_basic_h(
-        parser,
-        ::core::ptr::null_mut::<lxb_url_t>(),
-        ::core::ptr::null::<lxb_url_t>(),
-        href,
-        length,
-        LXB_URL_STATE__UNDEF,
-        LXB_ENCODING_AUTO,
-    );
-    (*parser).mraw = origin_mraw;
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        (*parser).url = lxb_url_destroy((*parser).url);
-    } else {
-        lxb_url_erase(url);
-        *url = *(*parser).url;
-    }
-    if parser == &raw mut self_parser {
-        lxb_url_parser_destroy(parser, false_0 != 0);
-    }
-    return status;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_api_protocol_set(
     mut url: *mut lxb_url_t,
@@ -6773,14 +6710,7 @@ pub unsafe extern "C" fn lxb_url_api_password_set(
         false_0 != 0,
     );
 }
-pub unsafe fn lxb_url_api_host_set(
-    mut url: *mut lxb_url_t,
-    mut parser: *mut lxb_url_parser_t,
-    mut host: *const lxb_char_t,
-    mut length: size_t,
-) -> lxb_status_t {
-    return lxb_url_host_set_h(url, parser, host, length, LXB_URL_STATE_HOST_STATE);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_api_hostname_set(
     mut url: *mut lxb_url_t,
@@ -7211,40 +7141,9 @@ pub unsafe extern "C" fn lxb_url_serialize_idna(
 ) -> lxb_status_t {
     return lxb_url_serialize_body(idna, url, cb, ctx, exclude_fragment);
 }
-pub unsafe fn lxb_url_serialize_scheme(
-    mut url: *const lxb_url_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut str: *const lexbor_str_t = &raw const (*url).scheme.name;
-    return cb.expect("non-null function pointer")((*str).data, (*str).length, ctx);
-}
-pub unsafe fn lxb_url_serialize_username(
-    mut url: *const lxb_url_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    if lxb_url_includes_credentials(url) {
-        return cb
-            .expect(
-                "non-null function pointer",
-            )((*url).username.data, (*url).username.length, ctx);
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
-pub unsafe fn lxb_url_serialize_password(
-    mut url: *const lxb_url_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    if lxb_url_includes_credentials(url) {
-        return cb
-            .expect(
-                "non-null function pointer",
-            )((*url).password.data, (*url).password.length, ctx);
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
+
+
 pub unsafe fn lxb_url_serialize_host(
     mut host: *const lxb_url_host_t,
     mut cb: lexbor_serialize_cb_f,
@@ -7478,34 +7377,7 @@ pub unsafe fn lxb_url_serialize_host_ipv6(
         ctx,
     );
 }
-pub unsafe fn lxb_url_serialize_port(
-    mut url: *const lxb_url_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut buf: [lxb_char_t; 128] = [0; 128];
-    if (*url).has_port {
-        p = (&raw mut buf as *mut lxb_char_t)
-            .offset(
-                lexbor_conv_int64_to_data(
-                    (*url).port as int64_t,
-                    &raw mut buf as *mut lxb_char_t,
-                    LXB_URL_BUFFER_NUM_SIZE as size_t,
-                ) as isize,
-            );
-        return cb
-            .expect(
-                "non-null function pointer",
-            )(
-            &raw mut buf as *mut lxb_char_t,
-            p.offset_from(&raw mut buf as *mut lxb_char_t) as ::core::ffi::c_long
-                as size_t,
-            ctx,
-        );
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 pub unsafe fn lxb_url_serialize_path(
     mut path: *const lxb_url_path_t,
     mut cb: lexbor_serialize_cb_f,
@@ -7516,32 +7388,8 @@ pub unsafe fn lxb_url_serialize_path(
             "non-null function pointer",
         )((*path).str_0.data, (*path).str_0.length, ctx);
 }
-pub unsafe fn lxb_url_serialize_query(
-    mut url: *const lxb_url_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    if php_zend_type_core::ptr_is_present((*url).query.data.is_null()) {
-        return cb
-            .expect(
-                "non-null function pointer",
-            )((*url).query.data, (*url).query.length, ctx);
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
-pub unsafe fn lxb_url_serialize_fragment(
-    mut url: *const lxb_url_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    if php_zend_type_core::ptr_is_present((*url).fragment.data.is_null()) {
-        return cb
-            .expect(
-                "non-null function pointer",
-            )((*url).fragment.data, (*url).fragment.length, ctx);
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_url_clone(
     mut mraw: *mut lexbor_mraw_t,
@@ -7610,30 +7458,7 @@ pub unsafe extern "C" fn lxb_url_clone(
     lxb_url_destroy(new_url);
     return ::core::ptr::null_mut::<lxb_url_t>();
 }
-pub unsafe fn lxb_url_search_params_init(
-    mut mraw: *mut lexbor_mraw_t,
-    mut query: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lxb_url_search_params_t {
-    let mut status: lxb_status_t = 0;
-    let mut sp: *mut lxb_url_search_params_t = ::core::ptr::null_mut::<
-        lxb_url_search_params_t,
-    >();
-    sp = lexbor_mraw_calloc(
-        mraw,
-        ::core::mem::size_of::<lxb_url_search_params_t>() as size_t,
-    ) as *mut lxb_url_search_params_t;
-    if php_zend_type_core::ptr_is_absent(sp.is_null()) {
-        return ::core::ptr::null_mut::<lxb_url_search_params_t>();
-    }
-    (*sp).mraw = mraw;
-    (*sp).length = 0 as size_t;
-    status = lxb_url_search_params_parse(sp, query, length);
-    if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-        return lxb_url_search_params_destroy(sp);
-    }
-    return sp;
-}
+
 #[inline]
 unsafe fn lxb_url_search_params_entry(
     mut search_params: *mut lxb_url_search_params_t,
@@ -7922,26 +7747,7 @@ unsafe fn lxb_url_search_params_delete_cb(
     (*sp).length = (*sp).length.wrapping_sub(1 as size_t);
     return LEXBOR_ACTION_OK;
 }
-pub unsafe fn lxb_url_search_params_delete(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut name: *const lxb_char_t,
-    mut name_length: size_t,
-    mut value: *const lxb_char_t,
-    mut value_length: size_t,
-) {
-    lxb_url_search_params_match(
-        search_params,
-        name,
-        name_length,
-        value,
-        value_length,
-        Some(
-            lxb_url_search_params_delete_cb
-               ,
-        ),
-        NULL,
-    );
-}
+
 pub unsafe fn lxb_url_search_params_get_entry(
     mut search_params: *mut lxb_url_search_params_t,
     mut name: *const lxb_char_t,
@@ -7967,20 +7773,7 @@ pub unsafe fn lxb_url_search_params_get_entry(
     }
     return ::core::ptr::null_mut::<lxb_url_search_entry_t>();
 }
-pub unsafe fn lxb_url_search_params_get(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *mut lexbor_str_t {
-    let mut entry: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    entry = lxb_url_search_params_get_entry(search_params, name, length);
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null_mut::<lexbor_str_t>();
-    }
-    return &raw mut (*entry).value;
-}
+
 unsafe fn lxb_url_search_params_get_all_cb(
     mut sp: *mut lxb_url_search_params_t,
     mut entry: *mut lxb_url_search_entry_t,
@@ -7996,35 +7789,7 @@ unsafe fn lxb_url_search_params_get_all_cb(
     (*ctx).out_length = (*ctx).out_length.wrapping_add(1 as size_t);
     return LEXBOR_ACTION_OK;
 }
-pub unsafe fn lxb_url_search_params_get_all(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-    mut out_buf: *mut *mut lexbor_str_t,
-    mut out_size: size_t,
-) -> size_t {
-    let mut ctx: lxb_url_search_params_ctx_t = lxb_url_search_params_ctx_t {
-        out_buf: ::core::ptr::null_mut::<*mut lexbor_str_t>(),
-        out_length: 0,
-        out_size: 0,
-    };
-    ctx.out_buf = out_buf;
-    ctx.out_length = 0 as size_t;
-    ctx.out_size = out_size;
-    lxb_url_search_params_match(
-        search_params,
-        name,
-        length,
-        ::core::ptr::null::<lxb_char_t>(),
-        0 as size_t,
-        Some(
-            lxb_url_search_params_get_all_cb
-               ,
-        ),
-        &raw mut ctx as *mut ::core::ffi::c_void,
-    );
-    return ctx.out_length;
-}
+
 unsafe fn lxb_url_search_params_get_count_cb(
     mut sp: *mut lxb_url_search_params_t,
     mut entry: *mut lxb_url_search_entry_t,
@@ -8034,66 +7799,8 @@ unsafe fn lxb_url_search_params_get_count_cb(
     *count = (*count).wrapping_add(1 as size_t);
     return LEXBOR_ACTION_OK;
 }
-pub unsafe fn lxb_url_search_params_get_count(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> size_t {
-    let mut count: size_t = 0 as size_t;
-    lxb_url_search_params_match(
-        search_params,
-        name,
-        length,
-        ::core::ptr::null::<lxb_char_t>(),
-        0 as size_t,
-        Some(
-            lxb_url_search_params_get_count_cb
-               ,
-        ),
-        &raw mut count as *mut ::core::ffi::c_void,
-    );
-    return count;
-}
-pub unsafe fn lxb_url_search_params_match_entry(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut name: *const lxb_char_t,
-    mut name_length: size_t,
-    mut value: *const lxb_char_t,
-    mut value_length: size_t,
-    mut entry: *mut lxb_url_search_entry_t,
-) -> *mut lxb_url_search_entry_t {
-    let mut str: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        entry = (*search_params).first;
-    }
-    while php_zend_type_core::ptr_is_present(entry.is_null()) {
-        str = &raw mut (*entry).name;
-        if (*str).length == name_length
-            && memcmp(
-                (*str).data as *const ::core::ffi::c_void,
-                name as *const ::core::ffi::c_void,
-                name_length,
-            ) == 0 as ::core::ffi::c_int
-        {
-            if php_zend_type_core::ptr_is_present(value.is_null()) {
-                str = &raw mut (*entry).value;
-                if (*str).length == value_length
-                    && memcmp(
-                        (*str).data as *const ::core::ffi::c_void,
-                        value as *const ::core::ffi::c_void,
-                        value_length,
-                    ) == 0 as ::core::ffi::c_int
-                {
-                    return entry;
-                }
-            } else {
-                return entry
-            }
-        }
-        entry = (*entry).next;
-    }
-    return ::core::ptr::null_mut::<lxb_url_search_entry_t>();
-}
+
+
 pub unsafe fn lxb_url_search_params_match(
     mut search_params: *mut lxb_url_search_params_t,
     mut name: *const lxb_char_t,
@@ -8162,132 +7869,8 @@ unsafe fn lxb_url_search_params_has_cb(
     *is = true_0 != 0;
     return LEXBOR_ACTION_STOP;
 }
-pub unsafe fn lxb_url_search_params_has(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut name: *const lxb_char_t,
-    mut name_length: size_t,
-    mut value: *const lxb_char_t,
-    mut value_length: size_t,
-) -> bool {
-    let mut is: bool = false_0 != 0;
-    lxb_url_search_params_match(
-        search_params,
-        name,
-        name_length,
-        value,
-        value_length,
-        Some(
-            lxb_url_search_params_has_cb
-               ,
-        ),
-        &raw mut is as *mut ::core::ffi::c_void,
-    );
-    return is;
-}
-pub unsafe fn lxb_url_search_params_set(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut name: *const lxb_char_t,
-    mut name_length: size_t,
-    mut value: *const lxb_char_t,
-    mut value_length: size_t,
-) -> *mut lxb_url_search_entry_t {
-    let mut current_block: u64;
-    let mut changed: bool = false;
-    let mut status: lxb_status_t = 0;
-    let mut str: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
-    let mut str_name: lexbor_str_t = lexbor_str_t {
-        data: ::core::ptr::null_mut::<lxb_char_t>(),
-        length: 0,
-    };
-    let mut str_value: lexbor_str_t = lexbor_str_t {
-        data: ::core::ptr::null_mut::<lxb_char_t>(),
-        length: 0,
-    };
-    let mut mraw: *mut lexbor_mraw_t = ::core::ptr::null_mut::<lexbor_mraw_t>();
-    let mut entry: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    let mut next: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    let mut root: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    mraw = (*search_params).mraw;
-    entry = (*search_params).first;
-    changed = false_0 != 0;
-    root = ::core::ptr::null_mut::<lxb_url_search_entry_t>();
-    loop {
-        if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-            current_block = 2838571290723028321;
-            break;
-        }
-        str = &raw mut (*entry).name;
-        next = (*entry).next;
-        if (*str).length == name_length
-            && memcmp(
-                (*str).data as *const ::core::ffi::c_void,
-                name as *const ::core::ffi::c_void,
-                name_length,
-            ) == 0 as ::core::ffi::c_int
-        {
-            if changed {
-                lxb_url_search_params_delete_cb(search_params, entry, NULL);
-                entry = next;
-                continue;
-            } else {
-                str_name = (*entry).name;
-                str_value = (*entry).value;
-                status = lxb_url_search_params_to_str(
-                    &raw mut (*entry).name,
-                    mraw,
-                    name,
-                    name_length,
-                );
-                if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-                    current_block = 5272064768486493221;
-                    break;
-                }
-                status = lxb_url_search_params_to_str(
-                    &raw mut (*entry).value,
-                    mraw,
-                    value,
-                    value_length,
-                );
-                if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-                    lexbor_str_destroy(&raw mut (*entry).name, mraw, false_0 != 0);
-                    current_block = 5272064768486493221;
-                    break;
-                } else {
-                    lexbor_str_destroy(&raw mut str_name, mraw, false_0 != 0);
-                    lexbor_str_destroy(&raw mut str_value, mraw, false_0 != 0);
-                    changed = true_0 != 0;
-                    root = entry;
-                }
-            }
-        }
-        entry = next;
-    }
-    match current_block {
-        5272064768486493221 => {
-            (*entry).name = str_name;
-            (*entry).value = str_value;
-            return ::core::ptr::null_mut::<lxb_url_search_entry_t>();
-        }
-        _ => {
-            if !changed {
-                return lxb_url_search_params_append(
-                    search_params,
-                    name,
-                    name_length,
-                    value,
-                    value_length,
-                );
-            }
-            return root;
-        }
-    };
-}
+
+
 #[inline]
 unsafe fn lxb_url_search_params_compare(
     mut first: *mut lxb_url_search_entry_t,
@@ -8298,56 +7881,7 @@ unsafe fn lxb_url_search_params_compare(
         (*second).name.data as *const ::core::ffi::c_char,
     );
 }
-pub unsafe fn lxb_url_search_params_sort(
-    mut search_params: *mut lxb_url_search_params_t,
-) {
-    let mut root: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    let mut new_root: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    let mut node: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    let mut current: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    root = (*search_params).first;
-    if php_zend_type_core::ptr_is_absent(root.is_null()) {
-        return;
-    }
-    node = root;
-    root = (*root).next;
-    (*node).next = ::core::ptr::null_mut::<lxb_url_search_entry_t>();
-    new_root = node;
-    while php_zend_type_core::ptr_is_present(root.is_null()) {
-        node = root;
-        root = (*root).next;
-        if lxb_url_search_params_compare(node, new_root) < 0 as ::core::ffi::c_int {
-            (*node).next = new_root;
-            (*new_root).prev = node;
-            new_root = node;
-        } else {
-            current = new_root;
-            while php_zend_type_core::ptr_is_present((*current).next.is_null())
-                && lxb_url_search_params_compare(node, (*current).next)
-                    >= 0 as ::core::ffi::c_int
-            {
-                current = (*current).next;
-            }
-            (*node).next = (*current).next;
-            if php_zend_type_core::ptr_is_present((*current).next.is_null()) {
-                (*(*current).next).prev = node;
-            }
-            (*current).next = node;
-            (*node).prev = current;
-        }
-    }
-    (*new_root).prev = ::core::ptr::null_mut::<lxb_url_search_entry_t>();
-    (*search_params).first = new_root;
-    (*search_params).last = if php_zend_type_core::ptr_is_present((*node).next.is_null()) { (*node).next } else { node };
-}
+
 unsafe fn lxb_url_search_params_length(
     mut str: *const lexbor_str_t,
 ) -> size_t {
@@ -8404,74 +7938,7 @@ unsafe fn lxb_url_search_params_to_buf(
     }
     return buf;
 }
-pub unsafe fn lxb_url_search_params_serialize(
-    mut search_params: *mut lxb_url_search_params_t,
-    mut cb: lexbor_callback_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut length: size_t = 0;
-    let mut status: lxb_status_t = 0;
-    let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut begin: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut entry: *mut lxb_url_search_entry_t = ::core::ptr::null_mut::<
-        lxb_url_search_entry_t,
-    >();
-    let mut buf: [lxb_char_t; 1024] = [0; 1024];
-    entry = (*search_params).first;
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        buf[0 as ::core::ffi::c_int as usize] = '\0' as i32 as lxb_char_t;
-        return cb
-            .expect(
-                "non-null function pointer",
-            )(&raw mut buf as *mut lxb_char_t, 0 as size_t, ctx);
-    }
-    length = 0 as size_t;
-    while php_zend_type_core::ptr_is_present(entry.is_null()) {
-        length = length
-            .wrapping_add(lxb_url_search_params_length(&raw mut (*entry).name));
-        length = length
-            .wrapping_add(lxb_url_search_params_length(&raw mut (*entry).value));
-        length = length.wrapping_add(2 as size_t);
-        entry = (*entry).next;
-    }
-    if length < ::core::mem::size_of::<[lxb_char_t; 1024]>() as usize {
-        p = &raw mut buf as *mut lxb_char_t;
-    } else {
-        p = lexbor_malloc(length) as *mut lxb_char_t;
-        if php_zend_type_core::ptr_is_absent(p.is_null()) {
-            return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-                as lxb_status_t;
-        }
-    }
-    begin = p;
-    entry = (*search_params).first;
-    p = lxb_url_search_params_to_buf(&raw mut (*entry).name, p);
-    let fresh42 = p;
-    p = p.offset(1);
-    *fresh42 = '=' as i32 as lxb_char_t;
-    p = lxb_url_search_params_to_buf(&raw mut (*entry).value, p);
-    entry = (*entry).next;
-    while php_zend_type_core::ptr_is_present(entry.is_null()) {
-        let fresh43 = p;
-        p = p.offset(1);
-        *fresh43 = '&' as i32 as lxb_char_t;
-        p = lxb_url_search_params_to_buf(&raw mut (*entry).name, p);
-        let fresh44 = p;
-        p = p.offset(1);
-        *fresh44 = '=' as i32 as lxb_char_t;
-        p = lxb_url_search_params_to_buf(&raw mut (*entry).value, p);
-        entry = (*entry).next;
-    }
-    *p = '\0' as i32 as lxb_char_t;
-    status = cb
-        .expect(
-            "non-null function pointer",
-        )(begin, p.offset_from(begin) as ::core::ffi::c_long as size_t, ctx);
-    if &raw mut buf as *mut lxb_char_t != begin {
-        lexbor_free(begin as *mut ::core::ffi::c_void);
-    }
-    return status;
-}
+
 pub const LEXBOR_SWAR_ONES: size_t = (!(0 as ::core::ffi::c_int as size_t))
     .wrapping_div(0xff as size_t);
 pub const LEXBOR_SWAR_IS_LITTLE_ENDIAN: ::core::ffi::c_uchar = 1;

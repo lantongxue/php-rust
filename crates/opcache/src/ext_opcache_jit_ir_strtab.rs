@@ -303,31 +303,7 @@ pub unsafe fn ir_strtab_lookup(
     val
 }
 
-pub unsafe fn ir_strtab_update(
-    strtab: *mut ir_strtab,
-    str_: *const c_char,
-    len: u32,
-    val: ir_ref,
-) -> ir_ref {
-    let h = ir_str_hash(str_, len as usize);
-    let data = (*strtab).data as *mut c_char;
-    let mut pos = *slot(&mut *(data), h, (*strtab).mask);
-    let mut p: *mut ir_strtab_bucket;
 
-    while pos != IR_INVALID_IDX {
-        p = data.add(pos as usize) as *mut ir_strtab_bucket;
-        if (*p).h == h
-            && (*p).len == len
-            && libc::memcmp((*p).str_ as *const c_void, str_ as *const c_void, len as usize)
-                == 0
-        {
-            (*p).val = val;
-            return val;
-        }
-        pos = (*p).next;
-    }
-    0
-}
 
 pub unsafe fn ir_strtab_str(
     strtab: *const ir_strtab,
@@ -360,14 +336,4 @@ pub unsafe fn ir_strtab_free(strtab: *mut ir_strtab) {
     }
 }
 
-pub unsafe fn ir_strtab_apply(
-    strtab: *const ir_strtab,
-    func: ir_strtab_apply_t,
-) {
-    let mut i: u32 = 0;
-    while i < (*strtab).count {
-        let b = &*((*strtab).data as *const ir_strtab_bucket).add(i as usize);
-        func(b.str_, b.len, b.val);
-        i += 1;
-    }
-}
+

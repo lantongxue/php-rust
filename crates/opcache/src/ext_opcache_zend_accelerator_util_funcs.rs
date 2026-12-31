@@ -1451,46 +1451,7 @@ pub unsafe fn zend_adler32(
     }
     return s2 << 16 as ::core::ffi::c_int | s1;
 }
-pub unsafe fn zend_accel_script_checksum(
-    mut persistent_script: *mut zend_persistent_script,
-) -> ::core::ffi::c_uint {
-    let mut mem: *mut ::core::ffi::c_uchar = (*persistent_script).mem as *mut ::core::ffi::c_uchar;
-    let mut size: size_t = (*persistent_script).size;
-    let mut persistent_script_check_block_size: size_t =
-        (&raw mut (*persistent_script).dynamic_members as *mut ::core::ffi::c_char)
-            .offset_from(persistent_script as *mut ::core::ffi::c_char)
-            as ::core::ffi::c_long as size_t;
-    let mut checksum: ::core::ffi::c_uint = ADLER32_INIT as ::core::ffi::c_uint;
-    if mem < persistent_script as *mut ::core::ffi::c_uchar {
-        checksum = zend_adler32(
-            checksum,
-            mem,
-            (persistent_script as *mut ::core::ffi::c_uchar).offset_from(mem) as ::core::ffi::c_long
-                as uint32_t,
-        );
-        size = size.wrapping_sub(
-            (persistent_script as *mut ::core::ffi::c_uchar).offset_from(mem) as ::core::ffi::c_long
-                as size_t,
-        );
-        mem = mem.offset(
-            (persistent_script as *mut ::core::ffi::c_uchar).offset_from(mem) as ::core::ffi::c_long
-                as isize,
-        );
-    }
-    zend_adler32(
-        checksum,
-        mem,
-        persistent_script_check_block_size as uint32_t,
-    );
-    mem = mem.offset(::core::mem::size_of::<zend_persistent_script>() as usize as isize);
-    size = (size as ::core::ffi::c_ulong).wrapping_sub(
-        ::core::mem::size_of::<zend_persistent_script>() as usize as ::core::ffi::c_ulong,
-    ) as size_t as size_t;
-    if php_zend_type_core::value_is_positive(size) {
-        checksum = zend_adler32(checksum, mem, size as uint32_t);
-    }
-    return checksum;
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_long;

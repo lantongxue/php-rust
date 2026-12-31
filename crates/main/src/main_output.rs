@@ -822,15 +822,7 @@ pub unsafe fn php_output_flush() -> zend_result {
     }
     return FAILURE;
 }
-pub unsafe fn php_output_flush_all() {
-    if php_zend_type_core::ptr_is_present(output_globals.active.is_null()) {
-        php_output_op(
-            PHP_OUTPUT_HANDLER_FLUSH,
-            ::core::ptr::null::<::core::ffi::c_char>(),
-            0 as size_t,
-        );
-    }
-}
+
 pub unsafe fn php_output_clean() -> zend_result {
     let mut context: php_output_context = _php_output_context {
         op: 0,
@@ -859,37 +851,7 @@ pub unsafe fn php_output_clean() -> zend_result {
     }
     return FAILURE;
 }
-pub unsafe fn php_output_clean_all() {
-    let mut context: php_output_context = _php_output_context {
-        op: 0,
-        in_0: _php_output_buffer {
-            data: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            size: 0,
-            used: 0,
-            free__reserved: [0; 4],
-            c2rust_padding: [0; 4],
-        },
-        out: _php_output_buffer {
-            data: ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            size: 0,
-            used: 0,
-            free__reserved: [0; 4],
-            c2rust_padding: [0; 4],
-        },
-    };
-    if php_zend_type_core::ptr_is_present(output_globals.active.is_null()) {
-        php_output_context_init(&raw mut context, PHP_OUTPUT_HANDLER_CLEAN);
-        zend_stack_apply_with_argument(
-            &raw mut output_globals.handlers,
-            ZEND_STACK_APPLY_TOPDOWN,
-            Some(
-                php_output_stack_apply_clean
-                   ,
-            ),
-            &raw mut context as *mut ::core::ffi::c_void,
-        );
-    }
-}
+
 pub unsafe fn php_output_end() -> zend_result {
     if php_output_stack_pop(PHP_OUTPUT_POP_TRY) != 0 {
         return SUCCESS;
@@ -952,9 +914,7 @@ pub unsafe fn php_output_get_length(mut p: *mut zval) -> zend_result {
         return FAILURE;
     };
 }
-pub unsafe fn php_output_get_active_handler() -> *mut php_output_handler {
-    return output_globals.active;
-}
+
 pub unsafe fn php_output_start_default() -> zend_result {
     let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
     handler = php_output_handler_create_internal(
@@ -973,24 +933,7 @@ pub unsafe fn php_output_start_default() -> zend_result {
     php_output_handler_free(&raw mut handler);
     return FAILURE;
 }
-pub unsafe fn php_output_start_devnull() -> zend_result {
-    let mut handler: *mut php_output_handler = ::core::ptr::null_mut::<php_output_handler>();
-    handler = php_output_handler_create_internal(
-        &raw const php_output_devnull_handler_name as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t).wrapping_sub(1 as size_t),
-        Some(
-            php_output_handler_devnull_func
-               ,
-        ),
-        PHP_OUTPUT_HANDLER_DEFAULT_SIZE as size_t,
-        0 as ::core::ffi::c_int,
-    );
-    if SUCCESS as ::core::ffi::c_int == php_output_handler_start(handler) as ::core::ffi::c_int {
-        return SUCCESS;
-    }
-    php_output_handler_free(&raw mut handler);
-    return FAILURE;
-}
+
 pub unsafe fn php_output_start_user(
     mut output_handler: *mut zval,
     mut chunk_size: size_t,
@@ -1339,95 +1282,7 @@ pub unsafe fn php_output_handler_conflict_register(
     zend_string_release_ex(str as *mut zend_string, true);
     return SUCCESS;
 }
-pub unsafe fn php_output_handler_reverse_conflict_register(
-    mut name: *const ::core::ffi::c_char,
-    mut name_len: size_t,
-    mut check_func: php_output_handler_conflict_check_t,
-) -> zend_result {
-    let mut rev: HashTable = _zend_array {
-        gc: _zend_refcounted_h {
-            refcount: 0,
-            u: C2RustUnnamed_5 { type_info: 0 },
-        },
-        u: C2RustUnnamed_6 {
-            v: C2RustUnnamed_7 {
-                flags: 0,
-                _unused: 0,
-                nIteratorsCount: 0,
-                _unused2: 0,
-            },
-        },
-        nTableMask: 0,
-        c2rust_unnamed: C2RustUnnamed_4 {
-            arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-        },
-        nNumUsed: 0,
-        nNumOfElements: 0,
-        nTableSize: 0,
-        nInternalPointer: 0,
-        nNextFreeElement: 0,
-        pDestructor: None,
-    };
-    let mut rev_ptr: *mut HashTable = ::core::ptr::null_mut::<HashTable>();
-    if php_zend_type_core::ptr_is_absent(executor_globals.current_module.is_null()) {
-        zend_error_noreturn(
-            E_ERROR,
-            b"Cannot register a reverse output handler conflict outside of MINIT\0" as *const u8
-                as *const ::core::ffi::c_char,
-        );
-    }
-    rev_ptr = zend_hash_str_find_ptr(
-        &raw mut php_output_handler_reverse_conflicts,
-        name,
-        name_len,
-    ) as *mut HashTable;
-    if php_zend_type_core::ptr_is_present(rev_ptr.is_null()) {
-        return (if !zend_hash_next_index_insert_ptr(
-            rev_ptr,
-            ::core::mem::transmute::<php_output_handler_conflict_check_t, *mut ::core::ffi::c_void>(
-                check_func,
-            ),
-        )
-        .is_null()
-        {
-            SUCCESS as ::core::ffi::c_int
-        } else {
-            FAILURE as ::core::ffi::c_int
-        }) as zend_result;
-    } else {
-        let mut str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-        _zend_hash_init(
-            &raw mut rev,
-            8 as uint32_t,
-            None,
-            true,
-        );
-        if zend_hash_next_index_insert_ptr(
-            &raw mut rev,
-            ::core::mem::transmute::<php_output_handler_conflict_check_t, *mut ::core::ffi::c_void>(
-                check_func,
-            ),
-        )
-        .is_null()
-        {
-            zend_hash_destroy(&raw mut rev);
-            return FAILURE;
-        }
-        str = zend_string_init_interned.expect("non-null function pointer")(
-            name,
-            name_len,
-            true,
-        ) as *mut zend_string;
-        zend_hash_update_mem(
-            &raw mut php_output_handler_reverse_conflicts,
-            str as *mut zend_string,
-            &raw mut rev as *mut ::core::ffi::c_void,
-            ::core::mem::size_of::<HashTable>() as size_t,
-        );
-        zend_string_release_ex(str as *mut zend_string, true);
-        return SUCCESS;
-    };
-}
+
 pub unsafe fn php_output_handler_alias(
     mut name: *const ::core::ffi::c_char,
     mut name_len: size_t,

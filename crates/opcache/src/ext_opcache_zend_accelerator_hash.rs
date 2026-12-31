@@ -418,42 +418,7 @@ pub unsafe fn zend_accel_hash_find_entry(
     return zend_accel_hash_find_ex(accel_hash, key, 0 as ::core::ffi::c_int)
         as *mut zend_accel_hash_entry;
 }
-pub unsafe fn zend_accel_hash_unlink(
-    mut accel_hash: *mut zend_accel_hash,
-    mut key: *mut zend_string,
-) -> ::core::ffi::c_int {
-    let mut hash_value: zend_ulong = 0;
-    let mut index: zend_ulong = 0;
-    let mut entry: *mut zend_accel_hash_entry = ::core::ptr::null_mut::<zend_accel_hash_entry>();
-    let mut last_entry: *mut zend_accel_hash_entry =
-        ::core::ptr::null_mut::<zend_accel_hash_entry>();
-    hash_value = zend_string_hash_val(key as *mut zend_string);
-    hash_value ^= accel_globals.root_hash;
-    index = hash_value.wrapping_rem((*accel_hash).max_num_entries as zend_ulong);
-    entry = zend_accel_hash_load_entry((*accel_hash).hash_table.offset(index as isize));
-    while php_zend_type_core::ptr_is_present(entry.is_null()) {
-        if (*entry).hash_value == hash_value
-            && php_zend_type_core::value_is_nonzero(zend_string_equals((*entry).key, key) as ::core::ffi::c_int)
-        {
-            if php_zend_type_core::flags_are_clear(zend_accel_hash_load_data(entry), ZEND_ACCEL_HASH_INDIRECT) {
-                (*accel_hash).num_direct_entries =
-                    (*accel_hash).num_direct_entries.wrapping_sub(1);
-            }
-            if php_zend_type_core::ptr_is_present(last_entry.is_null()) {
-                (*last_entry).next = (*entry).next;
-            } else {
-                zend_accel_hash_store_entry(
-                    (*accel_hash).hash_table.offset(index as isize),
-                    (*entry).next,
-                );
-            }
-            return SUCCESS as ::core::ffi::c_int;
-        }
-        last_entry = entry;
-        entry = (*entry).next;
-    }
-    return FAILURE as ::core::ffi::c_int;
-}
+
 pub const ACCEL_LOG_FATAL: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 use php_zend_helpers::zend_string_hash_val;

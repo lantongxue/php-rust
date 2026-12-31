@@ -1531,11 +1531,7 @@ pub unsafe fn lxb_css_syntax_tokenizer_lookup_declaration_ws_end(
     }
     return false_0 != 0;
 }
-pub unsafe fn lxb_css_syntax_tokenizer_status_noi(
-    mut tkz: *mut lxb_css_syntax_tokenizer_t,
-) -> lxb_status_t {
-    return lxb_css_syntax_tokenizer_status(&*(tkz));
-}
+
 unsafe fn run_static_initializers() {
     length = (::core::mem::size_of::<[lxb_char_t; 10]>() as size_t)
         .wrapping_sub(1 as size_t);

@@ -302,36 +302,8 @@ pub unsafe fn lxb_css_unit_absolute_relative_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe fn lxb_css_unit_absolute_by_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_css_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_unit_absolute_shs as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null::<lxb_css_data_t>();
-    }
-    return (*entry).value as *const lxb_css_data_t;
-}
-pub unsafe fn lxb_css_unit_relative_by_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_css_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_unit_relative_shs as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null::<lxb_css_data_t>();
-    }
-    return (*entry).value as *const lxb_css_data_t;
-}
+
+
 pub unsafe fn lxb_css_unit_angle_by_name(
     mut name: *const lxb_char_t,
     mut length: size_t,
@@ -347,51 +319,9 @@ pub unsafe fn lxb_css_unit_angle_by_name(
     }
     return (*entry).value as *const lxb_css_data_t;
 }
-pub unsafe fn lxb_css_unit_frequency_by_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_css_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_unit_frequency_shs as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null::<lxb_css_data_t>();
-    }
-    return (*entry).value as *const lxb_css_data_t;
-}
-pub unsafe fn lxb_css_unit_resolution_by_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_css_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_unit_resolution_shs as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null::<lxb_css_data_t>();
-    }
-    return (*entry).value as *const lxb_css_data_t;
-}
-pub unsafe fn lxb_css_unit_duration_by_name(
-    mut name: *const lxb_char_t,
-    mut length: size_t,
-) -> *const lxb_css_data_t {
-    let mut entry: *const lexbor_shs_entry_t = ::core::ptr::null::<lexbor_shs_entry_t>();
-    entry = lexbor_shs_entry_get_lower_static(
-        &raw const lxb_css_unit_duration_shs as *const lexbor_shs_entry_t,
-        name,
-        length,
-    );
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null::<lxb_css_data_t>();
-    }
-    return (*entry).value as *const lxb_css_data_t;
-}
+
+
+
 pub unsafe fn lxb_css_unit_by_id(
     mut id: lxb_css_type_t,
 ) -> *const lxb_css_data_t {

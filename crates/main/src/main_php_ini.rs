@@ -1770,19 +1770,7 @@ pub unsafe fn cfg_get_long(
     *result = zval_get_long(tmp);
     return SUCCESS;
 }
-pub unsafe fn cfg_get_double(
-    mut varname: *const ::core::ffi::c_char,
-    mut result: *mut ::core::ffi::c_double,
-) -> zend_result {
-    let mut tmp: *mut zval = ::core::ptr::null_mut::<zval>();
-    tmp = zend_hash_str_find(&raw mut configuration_hash, varname, strlen(varname)) as *mut zval;
-    if php_zend_type_core::ptr_is_absent(tmp.is_null()) {
-        *result = 0 as ::core::ffi::c_int as ::core::ffi::c_double;
-        return FAILURE;
-    }
-    *result = zval_get_double(tmp);
-    return SUCCESS;
-}
+
 pub unsafe fn cfg_get_string(
     mut varname: *const ::core::ffi::c_char,
     mut result: *mut *mut ::core::ffi::c_char,

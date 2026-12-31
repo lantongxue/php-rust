@@ -199,9 +199,4 @@ pub unsafe fn lxb_dom_processing_instruction_copy(
         &raw const (*src).char_data,
     );
 }
-pub unsafe fn lxb_dom_processing_instruction_target_noi(
-    mut pi: *mut lxb_dom_processing_instruction_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    return lxb_dom_processing_instruction_target(pi, len);
-}
+

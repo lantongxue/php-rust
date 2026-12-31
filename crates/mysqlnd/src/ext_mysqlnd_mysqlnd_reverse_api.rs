@@ -797,50 +797,7 @@ pub unsafe fn mysqlnd_reverse_api_register_api(mut apiext: *const MYSQLND_REVERS
         apiext as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe fn zval_to_mysqlnd(
-    mut zv: *mut zval,
-    client_api_capabilities: ::core::ffi::c_uint,
-    mut save_client_api_capabilities: *mut ::core::ffi::c_uint,
-) -> *mut MYSQLND {
-    let mut api: *mut MYSQLND_REVERSE_API = ::core::ptr::null_mut::<MYSQLND_REVERSE_API>();
-    let mut __ht: *const HashTable = &raw mut mysqlnd_api_ext_ht;
-    let mut _p: *mut Bucket = (*__ht)
-        .c2rust_unnamed
-        .arData
-        .offset(0 as ::core::ffi::c_int as isize);
-    let mut _end: *const Bucket = (*__ht)
-        .c2rust_unnamed
-        .arData
-        .offset((*__ht).nNumUsed as isize);
-    while _p != _end as *mut Bucket {
-        let mut _z: *mut zval = &raw mut (*_p).val;
-        if false && zval_get_type(_z) as ::core::ffi::c_int == IS_INDIRECT {
-            _z = (*_z).value.zv as *mut zval;
-        }
-        if !((php_zend_type_core::value_is_zero(zval_get_type(_z) as ::core::ffi::c_int)))
-        {
-            api = (*_z).value.ptr as *mut MYSQLND_REVERSE_API;
-            if (*api).conversion_cb.is_some() {
-                let mut retval: *mut MYSQLND =
-                    (*api).conversion_cb.expect("non-null function pointer")(zv);
-                if php_zend_type_core::ptr_is_present(retval.is_null()) {
-                    if php_zend_type_core::ptr_is_present((*retval).data.is_null()) {
-                        *save_client_api_capabilities = (*(*(*retval).data).m)
-                            .negotiate_client_api_capabilities
-                            .expect("non-null function pointer")(
-                            (*retval).data,
-                            client_api_capabilities as size_t,
-                        )
-                            as ::core::ffi::c_uint;
-                    }
-                    return retval;
-                }
-            }
-        }
-        _p = _p.offset(1);
-    }
-    return ::core::ptr::null_mut::<MYSQLND>();
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 

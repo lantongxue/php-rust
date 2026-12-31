@@ -1451,108 +1451,9 @@ pub unsafe fn lxb_css_selector_serialize_chain(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_selector_serialize_chain_char(
-    mut selector: *mut lxb_css_selector_t,
-    mut out_length: *mut size_t,
-) -> *mut lxb_char_t {
-    let mut length: size_t = 0 as size_t;
-    let mut status: lxb_status_t = 0;
-    let mut str: lexbor_str_t = lexbor_str_t {
-        data: ::core::ptr::null_mut::<lxb_char_t>(),
-        length: 0,
-    };
-    status = lxb_css_selector_serialize_chain(
-        selector,
-        Some(
-            lexbor_serialize_length_cb
-               ,
-        ),
-        &raw mut length as *mut ::core::ffi::c_void,
-    );
-    if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-        str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
-            str.length = 0 as size_t;
-            status = lxb_css_selector_serialize_chain(
-                selector,
-                Some(
-                    lexbor_serialize_copy_cb
-                       ,
-                ),
-                &raw mut str as *mut ::core::ffi::c_void,
-            );
-            if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-                lexbor_free(str.data as *mut ::core::ffi::c_void);
-            } else {
-                *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                    *out_length = str.length;
-                }
-                return str.data;
-            }
-        }
-    }
-    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-        *out_length = 0 as size_t;
-    }
-    return ::core::ptr::null_mut::<lxb_char_t>();
-}
-pub unsafe fn lxb_css_selector_serialize_list(
-    mut list: *mut lxb_css_selector_list_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    if php_zend_type_core::ptr_is_present(list.is_null()) {
-        return lxb_css_selector_serialize_chain((*list).first, cb, ctx);
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
-pub unsafe fn lxb_css_selector_serialize_list_char(
-    mut list: *mut lxb_css_selector_list_t,
-    mut out_length: *mut size_t,
-) -> *mut lxb_char_t {
-    let mut length: size_t = 0 as size_t;
-    let mut status: lxb_status_t = 0;
-    let mut str: lexbor_str_t = lexbor_str_t {
-        data: ::core::ptr::null_mut::<lxb_char_t>(),
-        length: 0,
-    };
-    status = lxb_css_selector_serialize_list_chain(
-        list,
-        Some(
-            lexbor_serialize_length_cb
-               ,
-        ),
-        &raw mut length as *mut ::core::ffi::c_void,
-    );
-    if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-        str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
-            str.length = 0 as size_t;
-            status = lxb_css_selector_serialize_list_chain(
-                list,
-                Some(
-                    lexbor_serialize_copy_cb
-                       ,
-                ),
-                &raw mut str as *mut ::core::ffi::c_void,
-            );
-            if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-                lexbor_free(str.data as *mut ::core::ffi::c_void);
-            } else {
-                *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                    *out_length = str.length;
-                }
-                return str.data;
-            }
-        }
-    }
-    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-        *out_length = 0 as size_t;
-    }
-    return ::core::ptr::null_mut::<lxb_char_t>();
-}
+
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain(
     mut list: *mut lxb_css_selector_list_t,
@@ -1588,52 +1489,7 @@ pub unsafe extern "C" fn lxb_css_selector_serialize_list_chain(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_css_selector_serialize_list_chain_char(
-    mut list: *mut lxb_css_selector_list_t,
-    mut out_length: *mut size_t,
-) -> *mut lxb_char_t {
-    let mut length: size_t = 0 as size_t;
-    let mut status: lxb_status_t = 0;
-    let mut str: lexbor_str_t = lexbor_str_t {
-        data: ::core::ptr::null_mut::<lxb_char_t>(),
-        length: 0,
-    };
-    status = lxb_css_selector_serialize_list_chain(
-        list,
-        Some(
-            lexbor_serialize_length_cb
-               ,
-        ),
-        &raw mut length as *mut ::core::ffi::c_void,
-    );
-    if !(status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t) {
-        str.data = lexbor_malloc(length.wrapping_add(1 as size_t)) as *mut lxb_char_t;
-        if php_zend_type_core::ptr_is_present(str.data.is_null()) {
-            str.length = 0 as size_t;
-            status = lxb_css_selector_serialize_list_chain(
-                list,
-                Some(
-                    lexbor_serialize_copy_cb
-                       ,
-                ),
-                &raw mut str as *mut ::core::ffi::c_void,
-            );
-            if status != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t {
-                lexbor_free(str.data as *mut ::core::ffi::c_void);
-            } else {
-                *str.data.offset(str.length as isize) = '\0' as i32 as lxb_char_t;
-                if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-                    *out_length = str.length;
-                }
-                return str.data;
-            }
-        }
-    }
-    if php_zend_type_core::ptr_is_present(out_length.is_null()) {
-        *out_length = 0 as size_t;
-    }
-    return ::core::ptr::null_mut::<lxb_char_t>();
-}
+
 fn lxb_css_selector_serialize_undef(
     mut selector: *mut lxb_css_selector_t,
     mut cb: lexbor_serialize_cb_f,
@@ -2239,18 +2095,7 @@ pub unsafe fn lxb_css_selector_combinator(
         }
     };
 }
-pub unsafe fn lxb_css_selector_list_append(
-    mut list: *mut lxb_css_selector_list_t,
-    mut selector: *mut lxb_css_selector_t,
-) {
-    (*selector).prev = (*list).last;
-    if php_zend_type_core::ptr_is_present((*list).last.is_null()) {
-        (*(*list).last).next = selector;
-    } else {
-        (*list).first = selector;
-    }
-    (*list).last = selector;
-}
+
 pub unsafe fn lxb_css_selector_append_next(
     mut dist: *mut lxb_css_selector_t,
     mut src: *mut lxb_css_selector_t,

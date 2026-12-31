@@ -123,10 +123,5 @@ pub unsafe fn mbfl_string_init_set(
 pub unsafe fn mbfl_string_init(mut string: *mut mbfl_string) {
     mbfl_string_init_set(string, &raw const mbfl_encoding_pass);
 }
-pub unsafe fn mbfl_string_clear(mut string: *mut mbfl_string) {
-    if php_zend_type_core::ptr_is_present((*string).val.is_null()) {
-        _efree((*string).val as *mut ::core::ffi::c_void);
-    }
-    mbfl_string_init_set(string, ::core::ptr::null::<mbfl_encoding>());
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();

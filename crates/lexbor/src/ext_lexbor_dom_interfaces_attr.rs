@@ -840,56 +840,7 @@ pub unsafe fn lxb_dom_attr_set_name(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_dom_attr_set_name_ns(
-    mut attr: *mut lxb_dom_attr_t,
-    mut link: *const lxb_char_t,
-    mut link_length: size_t,
-    mut name: *const lxb_char_t,
-    mut name_length: size_t,
-    mut to_lowercase: bool,
-) -> lxb_status_t {
-    let mut length: size_t = 0;
-    let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut ns_data: *const lxb_ns_data_t = ::core::ptr::null::<lxb_ns_data_t>();
-    let mut data: *mut lxb_dom_attr_data_t = ::core::ptr::null_mut::<
-        lxb_dom_attr_data_t,
-    >();
-    let mut doc: *mut lxb_dom_document_t = (*(attr as *mut lxb_dom_node_t))
-        .owner_document;
-    ns_data = lxb_ns_append((*doc).ns, link, link_length);
-    if php_zend_type_core::ptr_is_absent(ns_data.is_null())
-        || (*ns_data).ns_id == LXB_NS__UNDEF as ::core::ffi::c_int as lxb_ns_id_t
-    {
-        return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
-    }
-    (*attr).node.ns = (*ns_data).ns_id as uintptr_t;
-    p = memchr(name as *const ::core::ffi::c_void, ':' as i32, name_length)
-        as *mut lxb_char_t;
-    if php_zend_type_core::ptr_is_absent(p.is_null()) {
-        return lxb_dom_attr_set_name(attr, name, name_length, to_lowercase);
-    }
-    length = p.offset_from(name) as ::core::ffi::c_long as size_t;
-    data = lxb_dom_attr_local_name_append(
-        (*doc).attrs,
-        name.offset(length.wrapping_add(1 as size_t) as isize) as *const lxb_char_t,
-        name_length.wrapping_sub(length.wrapping_add(1 as size_t)),
-    );
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int as lxb_status_t;
-    }
-    (*attr).node.local_name = data as lxb_dom_attr_id_t as uintptr_t;
-    data = lxb_dom_attr_qualified_name_append((*doc).attrs, name, name_length);
-    if php_zend_type_core::ptr_is_absent(data.is_null()) {
-        return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
-    }
-    (*attr).qualified_name = data as lxb_dom_attr_id_t;
-    (*attr).node.prefix = lxb_ns_prefix_append((*doc).ns, name, length)
-        as lxb_ns_prefix_id_t as uintptr_t;
-    if php_zend_type_core::value_is_zero((*attr).node.prefix) {
-        return LXB_STATUS_ERROR as ::core::ffi::c_int as lxb_status_t;
-    }
-    return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
-}
+
 pub unsafe fn lxb_dom_attr_set_value(
     mut attr: *mut lxb_dom_attr_t,
     mut value: *const lxb_char_t,
@@ -1096,11 +1047,7 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name_append(
     (*data).attr_id = data as uintptr_t as lxb_dom_attr_id_t;
     return data;
 }
-pub unsafe fn lxb_dom_attr_data_undef() -> *const lxb_dom_attr_data_t {
-    return (&raw const lxb_dom_attr_res_data_default as *const lxb_dom_attr_data_t)
-        .offset(LXB_DOM_ATTR__UNDEF as ::core::ffi::c_int as isize)
-        as *const lxb_dom_attr_data_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_attr_data_by_id(
     mut hash: *mut lexbor_hash_t,
@@ -1181,18 +1128,8 @@ pub unsafe extern "C" fn lxb_dom_attr_qualified_name(
     }
     return lexbor_hash_entry_str(&raw const (*data).entry);
 }
-pub unsafe fn lxb_dom_attr_local_name_noi(
-    mut attr: *mut lxb_dom_attr_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    return lxb_dom_attr_local_name(attr, len);
-}
-pub unsafe fn lxb_dom_attr_value_noi(
-    mut attr: *mut lxb_dom_attr_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    return lxb_dom_attr_value(attr, len);
-}
+
+
 unsafe fn run_static_initializers() {
     lxb_dom_attr_res_shs_data = [
         lexbor_shs_entry_t {

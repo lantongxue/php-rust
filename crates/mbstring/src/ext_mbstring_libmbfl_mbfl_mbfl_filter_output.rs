@@ -106,18 +106,7 @@ pub type flush_function_t = php_zend_layout::FlushFunctionT;
 pub type output_function_t = php_zend_layout::OutputFunctionT;
 pub type filter_flush_t = php_zend_layout::FilterFlushT<mbfl_convert_filter>;
 pub type mbfl_convert_filter = _mbfl_convert_filter;
-pub unsafe fn mbfl_filter_output_pipe(
-    mut c: ::core::ffi::c_int,
-    mut data: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    let mut filter: *mut mbfl_convert_filter = data as *mut mbfl_convert_filter;
-    return Some(
-        (*filter)
-            .filter_function
-            .expect("non-null function pointer"),
-    )
-    .expect("non-null function pointer")(c, filter);
-}
+
 #[no_mangle]
 pub fn mbfl_filter_output_null(
     mut c: ::core::ffi::c_int,

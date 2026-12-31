@@ -1095,26 +1095,7 @@ pub unsafe extern "C" fn _php_stream_temp_create(
         ::core::ptr::null::<::core::ffi::c_char>(),
     );
 }
-pub unsafe fn _php_stream_temp_open(
-    mut mode: ::core::ffi::c_int,
-    mut max_memory_usage: size_t,
-    mut buf: *const ::core::ffi::c_char,
-    mut length: size_t,
-) -> *mut php_stream {
-    let mut stream: *mut php_stream = ::core::ptr::null_mut::<php_stream>();
-    let mut ts: *mut php_stream_temp_data = ::core::ptr::null_mut::<php_stream_temp_data>();
-    let mut newoffs: zend_off_t = 0;
-    stream = _php_stream_temp_create(mode, max_memory_usage);
-    if php_zend_type_core::ptr_is_present(stream.is_null()) {
-        if php_zend_type_core::value_is_nonzero(length) {
-            php_stream_temp_write(stream, buf, length);
-            php_stream_temp_seek(stream, 0 as zend_off_t, SEEK_SET, &raw mut newoffs);
-        }
-        ts = (*stream).abstract_0 as *mut php_stream_temp_data;
-        (*ts).mode = mode;
-    }
-    return stream;
-}
+
 pub static php_stream_rfc2397_ops: php_zend_helpers::SyncStatic<php_stream_ops> = php_zend_helpers::SyncStatic({
     _php_stream_ops {
         write: None,

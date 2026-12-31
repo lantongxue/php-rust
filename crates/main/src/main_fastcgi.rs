@@ -804,9 +804,7 @@ unsafe fn fcgi_setup_signals() {
         sigaction(SIGPIPE, &raw mut new_sa, ::core::ptr::null_mut::<sigaction>());
     }
 }
-pub unsafe fn fcgi_set_in_shutdown(mut new_value: ::core::ffi::c_int) {
-    in_shutdown = new_value;
-}
+
 pub unsafe fn fcgi_in_shutdown() -> ::core::ffi::c_int {
     return in_shutdown;
 }

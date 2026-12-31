@@ -140,24 +140,7 @@ pub unsafe fn lxb_dom_character_data_interface_create(
     (*node).type_0 = LXB_DOM_NODE_TYPE_CHARACTER_DATA;
     return element;
 }
-pub unsafe fn lxb_dom_character_data_interface_clone(
-    mut document: *mut lxb_dom_document_t,
-    mut ch_data: *const lxb_dom_character_data_t,
-) -> *mut lxb_dom_character_data_t {
-    let mut new: *mut lxb_dom_character_data_t = ::core::ptr::null_mut::<
-        lxb_dom_character_data_t,
-    >();
-    new = lxb_dom_character_data_interface_create(document);
-    if php_zend_type_core::ptr_is_absent(new.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_character_data_t>();
-    }
-    if lxb_dom_character_data_interface_copy(new, ch_data)
-        != LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t
-    {
-        return lxb_dom_character_data_interface_destroy(new);
-    }
-    return new;
-}
+
 pub unsafe fn lxb_dom_character_data_interface_destroy(
     mut character_data: *mut lxb_dom_character_data_t,
 ) -> *mut lxb_dom_character_data_t {

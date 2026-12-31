@@ -467,20 +467,7 @@ pub unsafe extern "C" fn lxb_dom_document_interface_destroy(
     lxb_dom_node_interface_destroy(document as *mut lxb_dom_node_t);
     return ::core::ptr::null_mut::<lxb_dom_document_t>();
 }
-pub unsafe fn lxb_dom_document_create(
-    mut owner: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_document_t {
-    if php_zend_type_core::ptr_is_present(owner.is_null()) {
-        return lexbor_mraw_calloc(
-            (*owner).mraw,
-            ::core::mem::size_of::<lxb_dom_document_t>() as size_t,
-        ) as *mut lxb_dom_document_t;
-    }
-    return lexbor_calloc(
-        1 as size_t,
-        ::core::mem::size_of::<lxb_dom_document_t>() as size_t,
-    ) as *mut lxb_dom_document_t;
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_init(
     mut document: *mut lxb_dom_document_t,
@@ -674,11 +661,7 @@ pub unsafe extern "C" fn lxb_dom_document_destroy_element(
 ) -> *mut lxb_dom_element_t {
     return lxb_dom_element_destroy(element);
 }
-pub unsafe fn lxb_dom_document_create_document_fragment(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_document_fragment_t {
-    return lxb_dom_document_fragment_interface_create(document);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_create_text_node(
     mut document: *mut lxb_dom_document_t,
@@ -698,157 +681,10 @@ pub unsafe extern "C" fn lxb_dom_document_create_text_node(
     lexbor_str_append(&raw mut (*text).char_data.data, (*document).text, data, len);
     return text;
 }
-pub unsafe fn lxb_dom_document_create_cdata_section(
-    mut document: *mut lxb_dom_document_t,
-    mut data: *const lxb_char_t,
-    mut len: size_t,
-) -> *mut lxb_dom_cdata_section_t {
-    if (*document).type_0 as ::core::ffi::c_uint
-        != LXB_DOM_DOCUMENT_DTYPE_HTML as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        return ::core::ptr::null_mut::<lxb_dom_cdata_section_t>();
-    }
-    let mut end: *const lxb_char_t = data.offset(len as isize);
-    let mut ch: *const lxb_char_t = memchr(
-        data as *const ::core::ffi::c_void,
-        ']' as i32,
-        (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(len),
-    ) as *const lxb_char_t;
-    while php_zend_type_core::ptr_is_present(ch.is_null()) {
-        if (end.offset_from(ch) as ::core::ffi::c_long) < 3 as ::core::ffi::c_long {
-            break;
-        }
-        if memcmp(
-            ch as *const ::core::ffi::c_void,
-            b"]]>\0" as *const u8 as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            3 as size_t,
-        ) == 0 as ::core::ffi::c_int
-        {
-            return ::core::ptr::null_mut::<lxb_dom_cdata_section_t>();
-        }
-        ch = ch.offset(1);
-        ch = memchr(
-            ch as *const ::core::ffi::c_void,
-            ']' as i32,
-            (::core::mem::size_of::<lxb_char_t>() as size_t)
-                .wrapping_mul(end.offset_from(ch) as ::core::ffi::c_long as size_t),
-        ) as *const lxb_char_t;
-    }
-    let mut cdata: *mut lxb_dom_cdata_section_t = ::core::ptr::null_mut::<
-        lxb_dom_cdata_section_t,
-    >();
-    cdata = lxb_dom_cdata_section_interface_create(document);
-    if php_zend_type_core::ptr_is_absent(cdata.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_cdata_section_t>();
-    }
-    lexbor_str_init(&raw mut (*cdata).text.char_data.data, (*document).text, len);
-    if php_zend_type_core::ptr_is_absent((*cdata).text.char_data.data.data.is_null()) {
-        return lxb_dom_cdata_section_interface_destroy(cdata);
-    }
-    lexbor_str_append(
-        &raw mut (*cdata).text.char_data.data,
-        (*document).text,
-        data,
-        len,
-    );
-    return cdata;
-}
-pub unsafe fn lxb_dom_document_create_processing_instruction(
-    mut document: *mut lxb_dom_document_t,
-    mut target: *const lxb_char_t,
-    mut target_len: size_t,
-    mut data: *const lxb_char_t,
-    mut data_len: size_t,
-) -> *mut lxb_dom_processing_instruction_t {
-    let mut end: *const lxb_char_t = data.offset(data_len as isize);
-    let mut ch: *const lxb_char_t = memchr(
-        data as *const ::core::ffi::c_void,
-        '?' as i32,
-        (::core::mem::size_of::<lxb_char_t>() as size_t).wrapping_mul(data_len),
-    ) as *const lxb_char_t;
-    while php_zend_type_core::ptr_is_present(ch.is_null()) {
-        if (end.offset_from(ch) as ::core::ffi::c_long) < 2 as ::core::ffi::c_long {
-            break;
-        }
-        if memcmp(
-            ch as *const ::core::ffi::c_void,
-            b"?>\0" as *const u8 as *const ::core::ffi::c_char
-                as *const ::core::ffi::c_void,
-            2 as size_t,
-        ) == 0 as ::core::ffi::c_int
-        {
-            return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
-        }
-        ch = ch.offset(1);
-        ch = memchr(
-            ch as *const ::core::ffi::c_void,
-            '?' as i32,
-            (::core::mem::size_of::<lxb_char_t>() as size_t)
-                .wrapping_mul(end.offset_from(ch) as ::core::ffi::c_long as size_t),
-        ) as *const lxb_char_t;
-    }
-    let mut pi: *mut lxb_dom_processing_instruction_t = ::core::ptr::null_mut::<
-        lxb_dom_processing_instruction_t,
-    >();
-    pi = lxb_dom_processing_instruction_interface_create(document);
-    if php_zend_type_core::ptr_is_absent(pi.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_processing_instruction_t>();
-    }
-    lexbor_str_init(&raw mut (*pi).char_data.data, (*document).text, data_len);
-    if php_zend_type_core::ptr_is_absent((*pi).char_data.data.data.is_null()) {
-        return lxb_dom_processing_instruction_interface_destroy(pi);
-    }
-    lexbor_str_init(&raw mut (*pi).target, (*document).text, target_len);
-    if php_zend_type_core::ptr_is_absent((*pi).target.data.is_null()) {
-        lexbor_str_destroy(
-            &raw mut (*pi).char_data.data,
-            (*document).text,
-            false_0 != 0,
-        );
-        return lxb_dom_processing_instruction_interface_destroy(pi);
-    }
-    lexbor_str_append(&raw mut (*pi).char_data.data, (*document).text, data, data_len);
-    lexbor_str_append(&raw mut (*pi).target, (*document).text, target, target_len);
-    return pi;
-}
-pub unsafe fn lxb_dom_document_create_comment(
-    mut document: *mut lxb_dom_document_t,
-    mut data: *const lxb_char_t,
-    mut len: size_t,
-) -> *mut lxb_dom_comment_t {
-    let mut comment: *mut lxb_dom_comment_t = ::core::ptr::null_mut::<
-        lxb_dom_comment_t,
-    >();
-    comment = lxb_dom_document_create_interface(document, LXB_TAG__EM_COMMENT as ::core::ffi::c_int as lxb_tag_id_t, LXB_NS_HTML as ::core::ffi::c_int as lxb_ns_id_t) as *mut lxb_dom_comment_t;
-    if php_zend_type_core::ptr_is_absent(comment.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_comment_t>();
-    }
-    lexbor_str_init(&raw mut (*comment).char_data.data, (*document).text, len);
-    if php_zend_type_core::ptr_is_absent((*comment).char_data.data.data.is_null()) {
-        return lxb_dom_document_destroy_interface(comment as *mut ::core::ffi::c_void)
-            as *mut lxb_dom_comment_t;
-    }
-    lexbor_str_append(&raw mut (*comment).char_data.data, (*document).text, data, len);
-    return comment;
-}
-pub unsafe fn lxb_dom_document_root(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_node_t {
-    let mut node: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    if (*document).type_0 as ::core::ffi::c_uint
-        == LXB_DOM_DOCUMENT_DTYPE_HTML as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        node = (*document).node.first_child;
-        while php_zend_type_core::ptr_is_present(node.is_null()) {
-            if (*node).local_name == LXB_TAG_HTML as ::core::ffi::c_int as uintptr_t {
-                return node;
-            }
-            node = (*node).next;
-        }
-    }
-    return (*document).node.first_child;
-}
+
+
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_import_node(
     mut doc: *mut lxb_dom_document_t,
@@ -897,60 +733,13 @@ pub unsafe extern "C" fn lxb_dom_document_import_node(
     }
     return new;
 }
-pub unsafe fn lxb_dom_document_set_default_node_cb(
-    mut document: *mut lxb_dom_document_t,
-) {
-    (*document).node_cb = &raw const lxb_dom_document_node_cbs;
-}
-pub unsafe fn lxb_dom_document_create_interface_noi(
-    mut document: *mut lxb_dom_document_t,
-    mut tag_id: lxb_tag_id_t,
-    mut ns: lxb_ns_id_t,
-) -> *mut ::core::ffi::c_void {
-    return lxb_dom_document_create_interface(document, tag_id, ns);
-}
-pub unsafe fn lxb_dom_document_destroy_interface_noi(
-    mut intrfc: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return lxb_dom_document_destroy_interface(intrfc);
-}
-pub unsafe fn lxb_dom_document_create_struct_noi(
-    mut document: *mut lxb_dom_document_t,
-    mut struct_size: size_t,
-) -> *mut ::core::ffi::c_void {
-    return lxb_dom_document_create_struct(document, struct_size);
-}
-pub unsafe fn lxb_dom_document_destroy_struct_noi(
-    mut document: *mut lxb_dom_document_t,
-    mut structure: *mut ::core::ffi::c_void,
-) -> *mut ::core::ffi::c_void {
-    return lxb_dom_document_destroy_struct(document, structure);
-}
-pub unsafe fn lxb_dom_document_create_text_noi(
-    mut document: *mut lxb_dom_document_t,
-    mut len: size_t,
-) -> *mut lxb_char_t {
-    return lxb_dom_document_create_text(document, len);
-}
-pub unsafe fn lxb_dom_document_destroy_text_noi(
-    mut document: *mut lxb_dom_document_t,
-    mut text: *mut lxb_char_t,
-) -> *mut ::core::ffi::c_void {
-    return lxb_dom_document_destroy_text(document, text);
-}
-pub unsafe fn lxb_dom_document_element_noi(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_element_t {
-    return lxb_dom_document_element(&*(document));
-}
-pub unsafe fn lxb_dom_document_scripting_noi(
-    mut document: *mut lxb_dom_document_t,
-) -> bool {
-    return lxb_dom_document_scripting(&*(document));
-}
-pub unsafe fn lxb_dom_document_scripting_set_noi(
-    mut document: *mut lxb_dom_document_t,
-    mut scripting: bool,
-) {
-    lxb_dom_document_scripting_set(&mut *(document), scripting);
-}
+
+
+
+
+
+
+
+
+
+

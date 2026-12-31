@@ -880,69 +880,7 @@ pub unsafe extern "C" fn lxb_dom_node_clone(
 ) -> *mut lxb_dom_node_t {
     return lxb_dom_document_import_node((*node).owner_document, node, deep);
 }
-pub unsafe fn lxb_dom_node_name(
-    mut node: *mut lxb_dom_node_t,
-    mut len: *mut size_t,
-) -> *const lxb_char_t {
-    match (*node).type_0 as ::core::ffi::c_uint {
-        1 => return lxb_dom_element_tag_name(node as *mut lxb_dom_element_t, len),
-        2 => return lxb_dom_attr_qualified_name(node as *mut lxb_dom_attr_t, len),
-        3 => {
-            if php_zend_type_core::ptr_is_present(len.is_null()) {
-                *len = (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as usize)
-                    .wrapping_sub(1 as usize) as size_t;
-            }
-            return b"#text\0" as *const u8 as *const ::core::ffi::c_char
-                as *const lxb_char_t;
-        }
-        4 => {
-            if php_zend_type_core::ptr_is_present(len.is_null()) {
-                *len = (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as usize)
-                    .wrapping_sub(1 as usize) as size_t;
-            }
-            return b"#cdata-section\0" as *const u8 as *const ::core::ffi::c_char
-                as *const lxb_char_t;
-        }
-        7 => {
-            return lxb_dom_processing_instruction_target(
-                node as *mut lxb_dom_processing_instruction_t,
-                len,
-            );
-        }
-        8 => {
-            if php_zend_type_core::ptr_is_present(len.is_null()) {
-                *len = (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as usize)
-                    .wrapping_sub(1 as usize) as size_t;
-            }
-            return b"#comment\0" as *const u8 as *const ::core::ffi::c_char
-                as *const lxb_char_t;
-        }
-        9 => {
-            if php_zend_type_core::ptr_is_present(len.is_null()) {
-                *len = (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as usize)
-                    .wrapping_sub(1 as usize) as size_t;
-            }
-            return b"#document\0" as *const u8 as *const ::core::ffi::c_char
-                as *const lxb_char_t;
-        }
-        10 => {
-            return lxb_dom_document_type_name(node as *mut lxb_dom_document_type_t, len);
-        }
-        11 => {
-            if php_zend_type_core::ptr_is_present(len.is_null()) {
-                *len = (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as usize)
-                    .wrapping_sub(1 as usize) as size_t;
-            }
-            return b"#document-fragment\0" as *const u8 as *const ::core::ffi::c_char
-                as *const lxb_char_t;
-        }
-        _ => {}
-    }
-    if php_zend_type_core::ptr_is_present(len.is_null()) {
-        *len = 0 as size_t;
-    }
-    return ::core::ptr::null::<lxb_char_t>();
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_insert_child_wo_events(
     mut to: *mut lxb_dom_node_t,
@@ -1010,17 +948,7 @@ pub unsafe fn lxb_dom_node_insert_after_wo_events(
     (*node).prev = to;
     (*to).next = node;
 }
-pub unsafe fn lxb_dom_node_insert_after(
-    mut to: *mut lxb_dom_node_t,
-    mut node: *mut lxb_dom_node_t,
-) {
-    lxb_dom_node_insert_after_wo_events(to, node);
-    if (*(*(*node).owner_document).node_cb).insert.is_some() {
-        (*(*(*node).owner_document).node_cb)
-            .insert
-            .expect("non-null function pointer")(node);
-    }
-}
+
 pub unsafe fn lxb_dom_node_pre_insert_validity(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
@@ -1241,13 +1169,7 @@ pub unsafe fn lxb_dom_node_insert(
     }
     return LXB_DOM_EXCEPTION_OK;
 }
-pub unsafe fn lxb_dom_node_insert_before_spec(
-    mut dst: *mut lxb_dom_node_t,
-    mut node: *mut lxb_dom_node_t,
-    mut child: *mut lxb_dom_node_t,
-) -> lxb_dom_exception_code_t {
-    return lxb_dom_node_pre_insert(dst, node, child);
-}
+
 pub unsafe fn lxb_dom_node_append_child(
     mut parent: *mut lxb_dom_node_t,
     mut node: *mut lxb_dom_node_t,
@@ -1258,55 +1180,8 @@ pub unsafe fn lxb_dom_node_append_child(
         ::core::ptr::null_mut::<lxb_dom_node_t>(),
     );
 }
-pub unsafe fn lxb_dom_node_remove_child(
-    mut parent: *mut lxb_dom_node_t,
-    mut child: *mut lxb_dom_node_t,
-) -> lxb_dom_exception_code_t {
-    if parent != (*child).parent {
-        return LXB_DOM_EXCEPTION_NOT_FOUND_ERR;
-    }
-    return lxb_dom_node_remove_spec(child, false_0 != 0);
-}
-pub unsafe fn lxb_dom_node_replace_child(
-    mut parent: *mut lxb_dom_node_t,
-    mut node: *mut lxb_dom_node_t,
-    mut child: *mut lxb_dom_node_t,
-) -> lxb_dom_exception_code_t {
-    let mut tmp: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    let mut next: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    let mut before: *mut lxb_dom_node_t = ::core::ptr::null_mut::<lxb_dom_node_t>();
-    let mut code: lxb_dom_exception_code_t = LXB_DOM_EXCEPTION_ERR;
-    code = lxb_dom_node_pre_insert_validity(parent, node, child);
-    if code as ::core::ffi::c_int != LXB_DOM_EXCEPTION_OK as ::core::ffi::c_int {
-        return code;
-    }
-    before = (*child).prev;
-    if php_zend_type_core::ptr_is_absent(before.is_null()) {
-        before = (*child).next;
-    }
-    if php_zend_type_core::ptr_is_present((*child).parent.is_null()) {
-        code = lxb_dom_node_remove_spec(child, true_0 != 0);
-        if code as ::core::ffi::c_int != LXB_DOM_EXCEPTION_OK as ::core::ffi::c_int {
-            return code;
-        }
-    }
-    if (*node).type_0 as ::core::ffi::c_uint
-        != LXB_DOM_NODE_TYPE_DOCUMENT_FRAGMENT as ::core::ffi::c_int
-            as ::core::ffi::c_uint
-    {
-        return lxb_dom_node_insert_node(parent, node, before, true_0 != 0);
-    }
-    tmp = (*node).first_child;
-    while php_zend_type_core::ptr_is_present(tmp.is_null()) {
-        next = (*tmp).next;
-        code = lxb_dom_node_insert_node(parent, tmp, before, true_0 != 0);
-        if code as ::core::ffi::c_int != LXB_DOM_EXCEPTION_OK as ::core::ffi::c_int {
-            return code;
-        }
-        tmp = next;
-    }
-    return LXB_DOM_EXCEPTION_OK;
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_node_replace_all_spec(
     mut parent: *mut lxb_dom_node_t,
@@ -2133,107 +2008,7 @@ unsafe fn lxb_dom_node_by_attr_cmp_contain_case(
     }
     return php_zend_type_core::ptr_is_absent((*attr).value.is_null()) && php_zend_type_core::value_is_zero((*ctx).value_length);
 }
-pub unsafe fn lxb_dom_node_text_content(
-    mut node: *mut lxb_dom_node_t,
-    mut len: *mut size_t,
-) -> *mut lxb_char_t {
-    let mut current_block: u64;
-    let mut text: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut length: size_t = 0 as size_t;
-    match (*node).type_0 as ::core::ffi::c_uint {
-        11 | 1 => {
-            lxb_dom_node_simple_walk(
-                node,
-                Some(
-                    lxb_dom_node_text_content_size
-                       ,
-                ),
-                &raw mut length as *mut ::core::ffi::c_void,
-            );
-            text = lxb_dom_document_create_text(
-                (*node).owner_document,
-                length.wrapping_add(1 as size_t),
-            );
-            if php_zend_type_core::ptr_is_absent(text.is_null()) {
-                current_block = 14960865908694110361;
-            } else {
-                lxb_dom_node_simple_walk(
-                    node,
-                    Some(
-                        lxb_dom_node_text_content_concatenate
-                           ,
-                    ),
-                    &raw mut text as *mut ::core::ffi::c_void,
-                );
-                text = text.offset(-(length as isize));
-                current_block = 6057473163062296781;
-            }
-        }
-        2 => {
-            let mut attr_text: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-            attr_text = lxb_dom_attr_value(node as *mut lxb_dom_attr_t, &raw mut length);
-            if php_zend_type_core::ptr_is_absent(attr_text.is_null()) {
-                current_block = 14960865908694110361;
-            } else {
-                text = lxb_dom_document_create_text(
-                    (*node).owner_document,
-                    length.wrapping_add(1 as size_t),
-                );
-                if php_zend_type_core::ptr_is_absent(text.is_null()) {
-                    current_block = 14960865908694110361;
-                } else {
-                    memcpy(
-                        text as *mut ::core::ffi::c_void,
-                        attr_text as *const ::core::ffi::c_void,
-                        (::core::mem::size_of::<lxb_char_t>() as size_t)
-                            .wrapping_mul(length.wrapping_add(1 as size_t)),
-                    );
-                    current_block = 6057473163062296781;
-                }
-            }
-        }
-        3 | 7 | 8 => {
-            let mut ch_data: *mut lxb_dom_character_data_t = ::core::ptr::null_mut::<
-                lxb_dom_character_data_t,
-            >();
-            ch_data = node as *mut lxb_dom_character_data_t;
-            length = (*ch_data).data.length;
-            text = lxb_dom_document_create_text(
-                (*node).owner_document,
-                length.wrapping_add(1 as size_t),
-            );
-            if php_zend_type_core::ptr_is_absent(text.is_null()) {
-                current_block = 14960865908694110361;
-            } else {
-                memcpy(
-                    text as *mut ::core::ffi::c_void,
-                    (*ch_data).data.data as *const ::core::ffi::c_void,
-                    (::core::mem::size_of::<lxb_char_t>() as size_t)
-                        .wrapping_mul(length.wrapping_add(1 as size_t)),
-                );
-                current_block = 6057473163062296781;
-            }
-        }
-        _ => {
-            current_block = 14960865908694110361;
-        }
-    }
-    match current_block {
-        14960865908694110361 => {
-            if php_zend_type_core::ptr_is_present(len.is_null()) {
-                *len = 0 as size_t;
-            }
-            return ::core::ptr::null_mut::<lxb_char_t>();
-        }
-        _ => {
-            if php_zend_type_core::ptr_is_present(len.is_null()) {
-                *len = length;
-            }
-            *text.offset(length as isize) = 0 as lxb_char_t;
-            return text;
-        }
-    };
-}
+
 unsafe fn lxb_dom_node_text_content_size(
     mut node: *mut lxb_dom_node_t,
     mut ctx: *mut ::core::ffi::c_void,
@@ -2316,48 +2091,7 @@ pub unsafe extern "C" fn lxb_dom_node_text_content_set(
     }
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
-pub unsafe fn lxb_dom_node_is_empty(mut root: *const lxb_dom_node_t) -> bool {
-    let mut chr: lxb_char_t = 0;
-    let mut str: *mut lexbor_str_t = ::core::ptr::null_mut::<lexbor_str_t>();
-    let mut data: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut node: *mut lxb_dom_node_t = (*root).first_child;
-    while php_zend_type_core::ptr_is_present(node.is_null()) {
-        if (*node).local_name != LXB_TAG__EM_COMMENT as ::core::ffi::c_int as uintptr_t {
-            if (*node).local_name != LXB_TAG__TEXT as ::core::ffi::c_int as uintptr_t {
-                return false_0 != 0;
-            }
-            str = &raw mut (*(node as *mut lxb_dom_text_t)).char_data.data;
-            data = (*str).data;
-            end = data.offset((*str).length as isize);
-            while data < end {
-                let fresh1 = data;
-                data = data.offset(1);
-                chr = *fresh1;
-                if chr as ::core::ffi::c_int != ' ' as i32
-                    && chr as ::core::ffi::c_int != '\t' as i32
-                    && chr as ::core::ffi::c_int != '\n' as i32
-                    && chr as ::core::ffi::c_int != '\u{c}' as i32
-                    && chr as ::core::ffi::c_int != '\r' as i32
-                {
-                    return false_0 != 0;
-                }
-            }
-        }
-        if php_zend_type_core::ptr_is_present((*node).first_child.is_null()) {
-            node = (*node).first_child;
-        } else {
-            while node != root as *mut lxb_dom_node_t && php_zend_type_core::ptr_is_absent((*node).next.is_null()) {
-                node = (*node).parent;
-            }
-            if node == root as *mut lxb_dom_node_t {
-                break;
-            }
-            node = (*node).next;
-        }
-    }
-    return true_0 != 0;
-}
+
 pub unsafe fn lxb_dom_node_host_including_inclusive_ancestor(
     mut node: *const lxb_dom_node_t,
     mut parent: *const lxb_dom_node_t,
@@ -2392,38 +2126,10 @@ pub unsafe fn lxb_dom_node_adopt(
     }
     return LXB_DOM_EXCEPTION_OK;
 }
-pub unsafe fn lxb_dom_node_tag_id_noi(
-    mut node: *mut lxb_dom_node_t,
-) -> lxb_tag_id_t {
-    return lxb_dom_node_tag_id(&mut *(node));
-}
-pub unsafe fn lxb_dom_node_next_noi(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_next(&*(node));
-}
-pub unsafe fn lxb_dom_node_prev_noi(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_prev(&*(node));
-}
-pub unsafe fn lxb_dom_node_parent_noi(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_parent(&*(node));
-}
-pub unsafe fn lxb_dom_node_first_child_noi(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_first_child(&*(node));
-}
-pub unsafe fn lxb_dom_node_last_child_noi(
-    mut node: *mut lxb_dom_node_t,
-) -> *mut lxb_dom_node_t {
-    return lxb_dom_node_last_child(&*(node));
-}
-pub unsafe fn lxb_dom_node_type_noi(
-    mut node: *mut lxb_dom_node_t,
-) -> lxb_dom_node_type_t {
-    return lxb_dom_node_type(&*(node));
-}
+
+
+
+
+
+
+

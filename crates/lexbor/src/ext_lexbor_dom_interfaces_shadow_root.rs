@@ -108,29 +108,5 @@ use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
 use php_lexbor_helpers::decl::{lxb_dom_document_fragment_interface_destroy};
 use php_lexbor_helpers::lxb_dom_document_owner;
 
-pub unsafe fn lxb_dom_shadow_root_interface_create(
-    mut document: *mut lxb_dom_document_t,
-) -> *mut lxb_dom_shadow_root_t {
-    let mut element: *mut lxb_dom_shadow_root_t = ::core::ptr::null_mut::<
-        lxb_dom_shadow_root_t,
-    >();
-    element = lexbor_mraw_calloc(
-        (*document).mraw,
-        ::core::mem::size_of::<lxb_dom_shadow_root_t>() as size_t,
-    ) as *mut lxb_dom_shadow_root_t;
-    if php_zend_type_core::ptr_is_absent(element.is_null()) {
-        return ::core::ptr::null_mut::<lxb_dom_shadow_root_t>();
-    }
-    let mut node: *mut lxb_dom_node_t = element as *mut lxb_dom_node_t;
-    (*node).owner_document = lxb_dom_document_owner(document);
-    (*node).type_0 = LXB_DOM_NODE_TYPE_SHADOW_ROOT;
-    return element;
-}
-pub unsafe fn lxb_dom_shadow_root_interface_destroy(
-    mut shadow_root: *mut lxb_dom_shadow_root_t,
-) -> *mut lxb_dom_shadow_root_t {
-    lxb_dom_document_fragment_interface_destroy(
-        shadow_root as *mut lxb_dom_document_fragment_t,
-    );
-    return ::core::ptr::null_mut::<lxb_dom_shadow_root_t>();
-}
+
+

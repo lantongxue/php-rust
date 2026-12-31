@@ -405,118 +405,7 @@ unsafe fn lxb_punycode_encode_body(
     }
     return status;
 }
-pub unsafe fn lxb_punycode_encode(
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-    mut cb: lxb_punycode_encode_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut current_block: u64;
-    let mut cp_length: size_t = 0;
-    let mut len: uint8_t = 0;
-    let mut p: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut buf: *mut lxb_char_t = ::core::ptr::null_mut::<lxb_char_t>();
-    let mut status: lxb_status_t = 0;
-    let mut cp: lxb_codepoint_t = 0;
-    let mut cps: *mut lxb_codepoint_t = ::core::ptr::null_mut::<lxb_codepoint_t>();
-    let mut cps_p: *mut lxb_codepoint_t = ::core::ptr::null_mut::<lxb_codepoint_t>();
-    let mut data_p: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut data_end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut end: *const lxb_char_t = ::core::ptr::null::<lxb_char_t>();
-    let mut cps_end: *const lxb_codepoint_t = ::core::ptr::null::<lxb_codepoint_t>();
-    let mut buffer: [lxb_char_t; 4096] = [0; 4096];
-    let mut input: [lxb_codepoint_t; 4096] = [0; 4096];
-    input[0 as ::core::ffi::c_int as usize] = 0 as lxb_codepoint_t;
-    p = &raw mut buffer as *mut lxb_char_t;
-    buf = &raw mut buffer as *mut lxb_char_t;
-    end = (&raw mut buffer as *mut lxb_char_t)
-        .offset(::core::mem::size_of::<[lxb_char_t; 4096]>() as usize as isize);
-    data_p = data;
-    data_end = data.offset(length as isize);
-    cp_length = 0 as size_t;
-    while data_p < data_end {
-        len = lxb_encoding_decode_utf_8_length(*data_p);
-        if php_zend_type_core::value_is_zero(len as ::core::ffi::c_int) {
-            return LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
-                as lxb_status_t;
-        }
-        data_p = data_p.offset(len as ::core::ffi::c_int as isize);
-        cp_length = cp_length.wrapping_add(1 as size_t);
-    }
-    if cp_length
-        <= (::core::mem::size_of::<[lxb_codepoint_t; 4096]>() as usize)
-            .wrapping_div(::core::mem::size_of::<lxb_codepoint_t>() as usize)
-    {
-        cps = &raw mut input as *mut lxb_codepoint_t;
-    } else {
-        cps = lexbor_malloc(
-            cp_length.wrapping_mul(::core::mem::size_of::<lxb_codepoint_t>() as size_t),
-        ) as *mut lxb_codepoint_t;
-        if php_zend_type_core::ptr_is_absent(cps.is_null()) {
-            return LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-                as lxb_status_t;
-        }
-    }
-    data_p = data;
-    cps_p = cps;
-    cps_end = cps.offset(cp_length as isize);
-    loop {
-        if !(data_p < data_end) {
-            current_block = 2891135413264362348;
-            break;
-        }
-        cp = lxb_encoding_decode_valid_utf_8_single(&raw mut data_p, data_end);
-        if cp == LXB_ENCODING_DECODE_ERROR as ::core::ffi::c_int as lxb_codepoint_t {
-            status = LXB_STATUS_ERROR_UNEXPECTED_DATA as ::core::ffi::c_int
-                as lxb_status_t;
-            current_block = 12906628529023513253;
-            break;
-        } else {
-            let fresh0 = cps_p;
-            cps_p = cps_p.offset(1);
-            *fresh0 = cp;
-            if !(cp < 0x80 as lxb_codepoint_t) {
-                continue;
-            }
-            if p >= end as *mut lxb_char_t {
-                p = lxb_punycode_encode_realloc(
-                    p,
-                    &raw mut buf,
-                    &raw mut end,
-                    &raw mut buffer as *mut lxb_char_t,
-                );
-                if php_zend_type_core::ptr_is_absent(p.is_null()) {
-                    status = LXB_STATUS_ERROR_MEMORY_ALLOCATION as ::core::ffi::c_int
-                        as lxb_status_t;
-                    current_block = 12906628529023513253;
-                    break;
-                }
-            }
-            let fresh1 = p;
-            p = p.offset(1);
-            *fresh1 = cp as lxb_char_t;
-        }
-    }
-    match current_block {
-        2891135413264362348 => {
-            status = lxb_punycode_encode_body(
-                cps,
-                cps_end,
-                p,
-                buf,
-                end,
-                &raw mut buffer as *mut lxb_char_t,
-                cb,
-                ctx,
-            );
-        }
-        _ => {}
-    }
-    if cps != &raw mut input as *mut lxb_codepoint_t {
-        lexbor_free(cps as *mut ::core::ffi::c_void);
-    }
-    return status;
-}
+
 pub unsafe fn lxb_punycode_encode_cp(
     mut cps: *const lxb_codepoint_t,
     mut length: size_t,
@@ -569,28 +458,7 @@ pub unsafe fn lxb_punycode_encode_cp(
         ctx,
     );
 }
-pub unsafe fn lxb_punycode_decode(
-    mut data: *const lxb_char_t,
-    mut length: size_t,
-    mut cb: lexbor_serialize_cb_f,
-    mut ctx: *mut ::core::ffi::c_void,
-) -> lxb_status_t {
-    let mut nctx: lexbor_serialize_ctx_t = lexbor_serialize_ctx_t {
-        cb: cb,
-        ctx: ctx,
-        opt: 0,
-        count: 0,
-    };
-    return lxb_punycode_decode_cb_cp(
-        data,
-        length,
-        Some(
-            lxb_punycode_callback_cp
-               ,
-        ),
-        &raw mut nctx as *mut ::core::ffi::c_void,
-    );
-}
+
 unsafe fn lxb_punycode_callback_cp(
     mut cps: *const lxb_codepoint_t,
     mut len: size_t,
