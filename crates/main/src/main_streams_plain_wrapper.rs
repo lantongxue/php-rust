@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
 use php_zend_core::zend_execute_API::zend_is_executing;
 use php_zend_core::zend::zend_spprintf;
@@ -84,7 +85,6 @@ extern "C" {
     fn fsync(__fd: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fdatasync(__fildes: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    static mut executor_globals: zend_executor_globals;
     fn php_get_uid_by_name(name: *const ::core::ffi::c_char, uid: *mut uid_t)
         -> ::core::ffi::c_int;
     fn php_get_gid_by_name(name: *const ::core::ffi::c_char, gid: *mut gid_t)

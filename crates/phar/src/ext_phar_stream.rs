@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend::zend_strpprintf_unchecked;
@@ -46,7 +47,6 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    static mut zend_empty_string: *mut zend_string;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,

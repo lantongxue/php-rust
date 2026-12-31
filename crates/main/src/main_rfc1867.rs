@@ -7,6 +7,8 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_core::zend_operators::zend_str_tolower;
@@ -82,8 +84,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut zend_empty_string: *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

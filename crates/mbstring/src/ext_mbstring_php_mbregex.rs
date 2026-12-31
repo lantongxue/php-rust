@@ -7,7 +7,6 @@ extern "C" {
     ) -> bool;
     static mut mbstring_globals: zend_mbstring_globals;
     fn mbfl_name2encoding(name: *const ::core::ffi::c_char) -> *const mbfl_encoding;
-    static mut executor_globals: zend_executor_globals;
     static mut OnigEncodingASCII: OnigEncodingType;
     static mut OnigEncodingISO_8859_1: OnigEncodingType;
     static mut OnigEncodingISO_8859_2: OnigEncodingType;
@@ -588,6 +587,7 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_index_bool;
 use php_zend_core::zend_API::add_index_stringl;
 use php_zend_core::zend_API::add_next_index_long;

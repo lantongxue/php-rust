@@ -1,3 +1,8 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_opcode::destroy_op_array;
 use php_zend_core::zend_exceptions::zend_exception_error;
 use php_zend_core::zend_exceptions::zend_throw_error_exception;
@@ -204,7 +209,6 @@ extern "C" {
         retval: *mut zval,
         file_handle: *mut zend_file_handle,
     ) -> zend_result;
-    static mut module_registry: HashTable;
     fn zend_register_functions(
         scope: *mut zend_class_entry,
         functions: *const zend_function_entry,
@@ -217,10 +221,6 @@ extern "C" {
     fn zend_startup_modules();
     fn zend_collect_module_handlers();
     fn zend_disable_functions(function_list: *const ::core::ffi::c_char);
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
     fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
     fn zend_unset_timeout();

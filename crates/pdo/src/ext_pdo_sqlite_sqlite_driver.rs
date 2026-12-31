@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
@@ -25,7 +26,6 @@ use crate::ext_pdo_sqlite_sqlite_sql_parser::pdo_sqlite_scanner;
 extern "C" {
     static sqlite_stmt_methods: pdo_stmt_methods;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_exec(

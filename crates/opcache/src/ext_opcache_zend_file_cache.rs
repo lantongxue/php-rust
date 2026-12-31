@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_opcode::destroy_zend_class;
 use php_zend_core::zend_opcode::zend_function_dtor;
 use php_zend_core::zend_property_hooks::zend_hooked_object_get_iterator;
@@ -39,8 +41,6 @@ extern "C" {
     fn zend_map_ptr_extend(last: size_t);
     fn zend_alloc_ce_cache(type_name: *mut zend_string);
     fn mkdir(__path: *const ::core::ffi::c_char, __mode: __mode_t) -> ::core::ffi::c_int;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn zend_serialize_opcode_handler(op: *mut zend_op);
     fn zend_deserialize_opcode_handler(op: *mut zend_op);
     static mut zend_system_id: [::core::ffi::c_char; 32];

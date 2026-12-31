@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_declare_typed_class_constant;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend::zend_throw_error;
@@ -34,7 +35,6 @@ extern "C" {
         doc_comment: *mut zend_string,
     ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

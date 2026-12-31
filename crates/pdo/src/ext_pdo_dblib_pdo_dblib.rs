@@ -16,7 +16,6 @@ extern "C" {
     static mut pdo_dbh_ce: *mut zend_class_entry;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
     fn dberrhandle(handler: EHANDLEFUNC) -> EHANDLEFUNC;
     fn dbexit();
     fn dbgetuserdata(dbproc: *mut DBPROCESS) -> *mut BYTE;
@@ -391,6 +390,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const Z_TYPE_FLAGS_SHIFT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_declare_typed_class_constant;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend_alloc::_estrdup;

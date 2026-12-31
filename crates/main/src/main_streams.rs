@@ -1,6 +1,9 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend::zend_value_error;
 use php_zend_core::zend::zend_vspprintf;
 use php_zend_core::zend_operators::zend_str_tolower;
@@ -111,9 +114,6 @@ extern "C" {
         __flags: ::core::ffi::c_uint,
     ) -> ssize_t;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     fn php_get_stream_filters_hash_global() -> *mut HashTable;
     fn php_stream_xport_get_hash() -> *mut HashTable;

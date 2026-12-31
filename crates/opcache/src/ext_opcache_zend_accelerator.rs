@@ -1,4 +1,9 @@
 
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_opcode::destroy_op_array;
 use php_zend_core::zend_opcode::init_op_array;
 use php_zend_core::zend_exceptions::zend_exception_error;
@@ -154,7 +159,6 @@ extern "C" {
     fn zend_emit_recorded_errors();
     fn zend_emit_recorded_errors_ex(num_errors: uint32_t, errors: *mut *mut zend_error_info);
     fn zend_free_recorded_errors();
-    static mut module_registry: HashTable;
     fn zend_update_class_constant(
         c: *mut zend_class_constant,
         name: *const zend_string,
@@ -164,11 +168,7 @@ extern "C" {
     fn zend_map_ptr_extend(last: size_t);
     static mut zend_map_ptr_static_last: size_t;
     static mut zend_map_ptr_static_size: size_t;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn zend_shutdown_executor_values(fast_shutdown: bool);
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn php_stream_xport_get_hash() -> *mut HashTable;

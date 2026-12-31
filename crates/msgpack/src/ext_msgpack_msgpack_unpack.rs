@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend_API::object_init;
 use php_zend_core::zend_API::object_init_ex;
@@ -23,9 +26,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

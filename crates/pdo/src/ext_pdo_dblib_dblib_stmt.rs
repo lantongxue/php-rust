@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_operators::zend_str_toupper;
 use php_zend_core::zend_hash::_zend_new_array_0;
@@ -18,7 +19,6 @@ pub struct tds_dblib_loginrec {
 }
 pub type tds_dblib_dbprocess = php_zend_layout::TdsDblibDbprocess;
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
     fn dbcancel(dbproc: *mut DBPROCESS) -> RETCODE;
     fn dbcmd(dbproc: *mut DBPROCESS, cmdstring: *const ::core::ffi::c_char) -> RETCODE;
     fn dbcollen(dbproc: *mut DBPROCESS, column: ::core::ffi::c_int) -> DBINT;

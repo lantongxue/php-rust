@@ -6,9 +6,6 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -495,6 +492,9 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend::zend_throw_error;

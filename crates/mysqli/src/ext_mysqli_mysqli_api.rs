@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_property_str_ex;
 use php_zend_core::zend_API::add_property_stringl_ex;
@@ -47,7 +48,6 @@ extern "C" {
         size: size_t,
         offset: size_t,
     ) -> *mut ::core::ffi::c_void;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

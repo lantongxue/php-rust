@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_null;
 use php_zend_core::zend_API::add_next_index_str;
@@ -89,8 +92,6 @@ extern "C" {
         named_params: *mut HashTable,
     );
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -99,7 +100,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
 }
 pub type size_t = usize;

@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_ini::OnUpdateBool;
@@ -81,7 +82,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
     static mut ps_globals: zend_ps_globals;
-    static mut zend_empty_string: *mut zend_string;
     static mut core_globals: _php_core_globals;
 }
 pub type __uint128_t = u128;

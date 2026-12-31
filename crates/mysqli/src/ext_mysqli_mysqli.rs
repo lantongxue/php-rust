@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -180,10 +183,7 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
     static mut zend_ce_aggregate: *mut zend_class_entry;
 }
 pub type __uint8_t = u8;

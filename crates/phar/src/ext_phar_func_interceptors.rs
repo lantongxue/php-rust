@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
 use php_zend_core::zend_API::zend_parse_parameters;
@@ -29,8 +31,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut zend_empty_string: *mut zend_string;
     static mut phar_globals: zend_phar_globals;
     static mut file_globals: php_file_globals;
 }

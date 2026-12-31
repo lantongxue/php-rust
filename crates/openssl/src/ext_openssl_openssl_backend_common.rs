@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::add_next_index_str;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_API::add_next_index_stringl;
@@ -302,7 +303,6 @@ extern "C" {
         ctx: *mut EVP_PKEY_CTX,
         param_enc: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut zend_ce_exception: *mut zend_class_entry;
     fn EVP_CIPHER_get_nid(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;
     fn EVP_CIPHER_get_block_size(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;
     fn EVP_CIPHER_get_key_length(cipher: *const EVP_CIPHER) -> ::core::ffi::c_int;

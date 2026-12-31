@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_index_bool;
 use php_zend_core::zend_API::add_index_string;
 use php_zend_core::zend_API::add_next_index_string;
@@ -211,9 +214,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
     fn OPENSSL_sk_value(
         _: *const OPENSSL_STACK,

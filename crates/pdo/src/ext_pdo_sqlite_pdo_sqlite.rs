@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
 use php_zend_core::zend_API::zend_declare_typed_class_constant;
@@ -42,7 +43,6 @@ extern "C" {
         doc_comment: *mut zend_string,
     ) -> *mut zend_class_constant;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
     fn sqlite3_db_config(_: *mut sqlite3, op: ::core::ffi::c_int, ...) -> ::core::ffi::c_int;
     fn sqlite3_errmsg(_: *mut sqlite3) -> *const ::core::ffi::c_char;
     fn sqlite3_load_extension(

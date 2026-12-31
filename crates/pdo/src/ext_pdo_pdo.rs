@@ -1,3 +1,5 @@
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_API::add_next_index_stringl;
 use php_zend_core::zend_API::zend_declare_typed_property;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
@@ -24,9 +26,7 @@ use crate::ext_pdo_pdo_sqlstate::pdo_sqlstate_init_error_table;
 use crate::ext_pdo_pdo_stmt::pdo_stmt_init;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut module_registry: HashTable;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

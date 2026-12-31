@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_alloc::_estrndup;
@@ -17,7 +18,6 @@ use php_zend_helpers::sys::{strchr, strlen};
 extern "C" {
     static mut mbstring_globals: zend_mbstring_globals;
     static mbfl_encoding_pass: mbfl_encoding;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

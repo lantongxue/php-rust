@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::free_estring;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend::zend_spprintf;
@@ -69,7 +70,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     fn scandir(
         __dir: *const ::core::ffi::c_char,

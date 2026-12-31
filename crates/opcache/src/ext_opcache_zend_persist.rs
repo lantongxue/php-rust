@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_class_implements_interface;
 use php_zend_core::zend_constants::zend_get_constant_str;
@@ -31,9 +34,6 @@ extern "C" {
     fn zend_map_ptr_new_static() -> *mut ::core::ffi::c_void;
     fn zend_map_ptr_extend(last: size_t);
     static mut zend_map_ptr_static_last: size_t;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_ce_aggregate: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
     static mut zend_func_info_rid: ::core::ffi::c_int;

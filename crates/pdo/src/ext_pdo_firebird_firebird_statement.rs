@@ -9,7 +9,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
     fn php_firebird_commit_transaction(dbh: *mut pdo_dbh_t, retain: bool) -> bool;
-    static mut zend_empty_string: *mut zend_string;
     static zend_empty_array: HashTable;
     fn isc_blob_info(
         _: *mut ISC_STATUS,
@@ -582,6 +581,7 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend::zend_strpprintf_unchecked;
 use php_zend_core::zend::zend_value_error;

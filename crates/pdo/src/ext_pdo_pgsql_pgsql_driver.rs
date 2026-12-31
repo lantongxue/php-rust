@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_index_string;
 use php_zend_core::zend_API::add_next_index_long;
@@ -56,7 +57,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
     fn pdo_get_bool_param(bval: *mut bool, value: *const zval) -> bool;
-    static mut executor_globals: zend_executor_globals;
     static mut file_globals: php_file_globals;
     fn PQconnectdb(conninfo: *const ::core::ffi::c_char) -> *mut PGconn;
     fn PQfinish(conn: *mut PGconn);

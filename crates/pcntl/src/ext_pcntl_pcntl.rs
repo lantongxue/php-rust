@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
@@ -83,7 +84,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn __libc_current_sigrtmin() -> ::core::ffi::c_int;
     fn __libc_current_sigrtmax() -> ::core::ffi::c_int;
-    static mut executor_globals: zend_executor_globals;
     fn wait(__stat_loc: *mut ::core::ffi::c_int) -> __pid_t;
     fn waitid(
         __idtype: idtype_t,

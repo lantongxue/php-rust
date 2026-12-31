@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_next_index_str;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_API::add_next_index_stringl;
@@ -149,10 +151,8 @@ extern "C" {
         res: *mut ::core::ffi::c_char,
     ) -> *const mbfl_encoding;
     fn display_ini_entries(module: *mut zend_module_entry);
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mbfl_encoding_utf8: mbfl_encoding;

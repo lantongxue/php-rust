@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_strpprintf;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_alloc::_estrndup;
@@ -89,7 +90,6 @@ pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,

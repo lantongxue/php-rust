@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
 use php_zend_core::zend::zend_spprintf;
@@ -133,10 +136,7 @@ extern "C" {
     static mut zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
     static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
-    static mut module_registry: HashTable;
     fn display_ini_entries(module: *mut zend_module_entry);
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,

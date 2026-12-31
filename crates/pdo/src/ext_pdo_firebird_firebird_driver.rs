@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::add_next_index_stringl;
 use php_zend_core::zend::zend_value_error;
@@ -63,7 +64,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static firebird_stmt_methods: pdo_stmt_methods;
-    static mut executor_globals: zend_executor_globals;
     fn isc_attach_database(
         _: *mut ISC_STATUS,
         _: ::core::ffi::c_short,

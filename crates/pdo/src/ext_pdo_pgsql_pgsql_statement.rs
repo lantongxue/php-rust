@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_operators::_convert_to_string;
 use php_zend_core::zend_operators::zend_is_true;
@@ -40,7 +41,6 @@ extern "C" {
         file: *const ::core::ffi::c_char,
         line: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut zend_empty_string: *mut zend_string;
     fn PQgetCancel(conn: *mut PGconn) -> *mut PGcancel;
     fn PQfreeCancel(cancel: *mut PGcancel);
     fn PQcancel(

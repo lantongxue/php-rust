@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
 use php_zend_core::zend_alloc::_estrndup;
@@ -52,7 +53,6 @@ extern "C" {
         fmt: *const ::core::ffi::c_char,
         ...
     );
-    static mut zend_empty_string: *mut zend_string;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_base64_decode_ex(_: *const ::core::ffi::c_uchar, _: size_t, _: bool)
         -> *mut zend_string;

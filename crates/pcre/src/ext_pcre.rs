@@ -33,8 +33,6 @@ extern "C" {
         arg_num: uint32_t,
     ) -> bool;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
-    static mut zend_empty_string: *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     #[link_name = "pcre2_compile_context_create_8"]
     fn php_pcre2_compile_context_create(
         _: *mut pcre2_general_context_8,
@@ -477,6 +475,8 @@ pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
 pub const IS_PTR: ::core::ffi::c_int = 13 as ::core::ffi::c_int;
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_execute_API::zend_call_function;
 use php_zend_core::zend_API::zend_is_callable_ex;

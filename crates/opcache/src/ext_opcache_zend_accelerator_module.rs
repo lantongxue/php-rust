@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_API::add_next_index_str;
 use php_zend_core::zend_API::add_next_index_stringl;
 use php_zend_core::zend::zend_error;
@@ -63,10 +66,7 @@ extern "C" {
     static mut accel_globals: zend_accel_globals;
     static mut zend_resolve_path:
         php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    static mut module_registry: HashTable;
     fn display_ini_entries(module: *mut zend_module_entry);
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
     fn php_format_date(
