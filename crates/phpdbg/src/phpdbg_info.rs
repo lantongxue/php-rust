@@ -1,3 +1,4 @@
+use php_zend_core::zend_alloc::is_zend_mm;
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -37,7 +38,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn is_zend_mm() -> bool;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

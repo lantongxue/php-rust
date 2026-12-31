@@ -2079,8 +2079,7 @@ unsafe fn firebird_handle_manually_begin(mut dbh: *mut pdo_dbh_t) -> bool {
     (*H).in_manually_txn = true;
     return true_0 != 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_firebird_commit_transaction(
+pub unsafe fn php_firebird_commit_transaction(
     mut dbh: *mut pdo_dbh_t,
     mut retain: bool,
 ) -> bool {

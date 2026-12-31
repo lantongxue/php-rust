@@ -1,3 +1,5 @@
+use crate::ext_pdo_pdo_dbh::php_pdo_stmt_valid_db_obj_handle;
+use crate::ext_pdo_pgsql_pgsql_driver::_pdo_pgsql_error;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -37,16 +39,8 @@ pub struct pg_cancel {
     _private: [u8; 0],
 }
 extern "C" {
-    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
-    fn _pdo_pgsql_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        errcode: ::core::ffi::c_int,
-        sqlstate: *const ::core::ffi::c_char,
-        msg: *const ::core::ffi::c_char,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
+
+
     fn PQgetCancel(conn: *mut PGconn) -> *mut PGcancel;
     fn PQfreeCancel(cancel: *mut PGcancel);
     fn PQcancel(

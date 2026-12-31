@@ -914,8 +914,7 @@ pub unsafe fn pdo_throw_exception(
     zval_ptr_dtor(&raw mut error_info);
     zend_throw_exception_object(&raw mut pdo_exception);
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_pdo_stmt_valid_db_obj_handle(mut stmt: *const pdo_stmt_t) -> bool {
+pub unsafe fn php_pdo_stmt_valid_db_obj_handle(mut stmt: *const pdo_stmt_t) -> bool {
     return php_zend_type_core::ptr_is_present((*stmt).database_object_handle.is_null())
         && *executor_globals.objects_store.object_buckets.offset((*(*stmt).database_object_handle).handle as isize) as uintptr_t & OBJ_BUCKET_INVALID as uintptr_t == 0
         && php_zend_type_core::flags_are_clear(zval_gc_flags((*(*stmt).database_object_handle).gc.u.type_info), IS_OBJ_FREE_CALLED as uint32_t);

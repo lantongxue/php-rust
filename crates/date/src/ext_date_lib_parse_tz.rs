@@ -1,3 +1,6 @@
+use crate::ext_date_lib_timelib::timelib_strcasecmp;
+use crate::ext_date_lib_timelib::timelib_time_ctor;
+use crate::ext_date_lib_timelib::timelib_time_offset_ctor;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -44,12 +47,9 @@ use php_zend_helpers::sys::{memcmp, memcpy, strcmp, strlen};
 use crate::ext_date_lib_parse_posix::timelib_parse_posix_str;
 use crate::ext_date_lib_parse_posix::timelib_fetch_posix_timezone_offset;
 extern "C" {
-    fn timelib_time_offset_ctor() -> *mut timelib_time_offset;
-    fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
+
+
+
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

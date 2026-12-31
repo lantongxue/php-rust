@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo_dbh::php_pdo_stmt_valid_db_obj_handle;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -92,7 +93,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
+
     fn SQLBindCol(
         StatementHandle: SQLHSTMT,
         ColumnNumber: SQLUSMALLINT,

@@ -1,3 +1,6 @@
+use crate::ext_date_lib_parse_date_scan_a::timelib_parse_zone;
+use crate::ext_date_lib_timelib::timelib_strcasecmp;
+use crate::ext_date_lib_timelib::timelib_time_ctor;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -48,19 +51,9 @@ use crate::ext_date_lib_parse_tz::timelib_tzinfo_clone;
 use crate::ext_date_lib_timelib::timelib_strncasecmp;
 use crate::ext_date_lib_tm2unixtime::timelib_do_normalize;
 extern "C" {
-    fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_parse_zone(
-        ptr: *mut *const ::core::ffi::c_char,
-        dst: *mut ::core::ffi::c_int,
-        t: *mut timelib_time,
-        tz_not_found: *mut ::core::ffi::c_int,
-        tzdb: *const timelib_tzdb,
-        tz_wrapper: timelib_tz_get_wrapper,
-    ) -> timelib_long;
-    fn timelib_strcasecmp(
-        s1: *const ::core::ffi::c_char,
-        s2: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
+
+
+
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

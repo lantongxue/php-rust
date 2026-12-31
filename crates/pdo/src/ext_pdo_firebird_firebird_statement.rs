@@ -1,3 +1,5 @@
+use crate::ext_pdo_firebird_firebird_driver::php_firebird_commit_transaction;
+use crate::ext_pdo_pdo_dbh::php_pdo_stmt_valid_db_obj_handle;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -7,8 +9,8 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
-    fn php_firebird_commit_transaction(dbh: *mut pdo_dbh_t, retain: bool) -> bool;
+
+
     fn isc_blob_info(
         _: *mut ISC_STATUS,
         _: *mut isc_blob_handle,

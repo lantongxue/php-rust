@@ -1,3 +1,6 @@
+use crate::ext_intl_intl_convert::intl_convert_utf8_to_utf16;
+use crate::ext_intl_intl_error::intl_error_set_code;
+use crate::ext_intl_intl_error::intl_error_set_custom_msg;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_API::zend_argument_value_error;
 
@@ -47,17 +50,11 @@ const UCOL_OFF: i32 = 16;
 extern "C" {
     // access it through the exported intl_globals symbol.
     static mut intl_globals: [usize; 8];
-    fn intl_error_set_custom_msg(err: *mut intl_error, msg: *const ::core::ffi::c_char);
+
     // ext_intl_intl_error.rs (c2rust of intl_error.c)
-    fn intl_error_set_code(err: *mut intl_error, err_code: UErrorCode);
+
     // ext_intl_intl_convert.rs (c2rust of intl_convert.c)
-    fn intl_convert_utf8_to_utf16(
-        target: *mut *mut u16,
-        target_len: *mut i32,
-        src: *const ::core::ffi::c_char,
-        src_len: usize,
-        status: *mut UErrorCode,
-    );
+
     // ext_intl_php_intl.rs: INTL_G(grapheme_iterator) lives at a
     // fixed offset in zend_intl_globals { current_collator,
     // default_locale, compare_func, grapheme_iterator, ... };

@@ -1,3 +1,6 @@
+use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_ensure_html_ns;
+use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_get_ns_raw_prefix_string;
+use crate::ext_dom_private_data::php_dom_private_data_create;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
@@ -28,16 +31,9 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
-    fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
-        mapper: *mut php_dom_libxml_ns_mapper,
-        prefix: *const xmlChar,
-        prefix_len: size_t,
-        uri: *mut zend_string,
-    ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_ensure_html_ns(
-        mapper: *mut php_dom_libxml_ns_mapper,
-    ) -> xmlNsPtr;
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

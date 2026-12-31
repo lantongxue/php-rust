@@ -1,3 +1,4 @@
+use crate::ext_date_lib_parse_tz::timelib_get_time_zone_info;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_estrdup;
 use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
@@ -5,10 +6,7 @@ use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
 use crate::ext_date_lib_timelib::timelib_time_offset_dtor;
 use crate::ext_date_lib_timelib::timelib_time_tz_abbr_update;
 extern "C" {
-    fn timelib_get_time_zone_info(
-        ts: timelib_sll,
-        tz: *mut timelib_tzinfo,
-    ) -> *mut timelib_time_offset;
+
 }
 pub type __int32_t = i32;
 pub type __uint32_t = u32;

@@ -1,3 +1,4 @@
+use crate::main_streams::php_stream_wrapper_log_error;
 use php_zend_core::zend_API::add_assoc_stringl_ex;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -84,12 +85,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
+
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
     fn php_base64_decode_ex(_: *const ::core::ffi::c_uchar, _: size_t, _: bool)
         -> *mut zend_string;

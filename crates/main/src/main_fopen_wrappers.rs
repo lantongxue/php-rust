@@ -1,3 +1,4 @@
+use crate::main_streams::php_stream_locate_url_wrapper;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -94,11 +95,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn php_stream_locate_url_wrapper(
-        path: *const ::core::ffi::c_char,
-        path_for_open: *mut *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_stream_wrapper;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

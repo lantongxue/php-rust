@@ -1,3 +1,5 @@
+use crate::ext_date_lib_timelib::timelib_rel_time_ctor;
+use crate::ext_date_lib_timelib::timelib_time_ctor;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -42,8 +44,8 @@ use crate::ext_date_lib_timelib::timelib_rel_time_dtor;
 use crate::ext_date_lib_timelib::timelib_time_dtor;
 use php_zend_helpers::sys::{__ctype_b_loc};
 extern "C" {
-    fn timelib_time_ctor() -> *mut timelib_time;
-    fn timelib_rel_time_ctor() -> *mut timelib_rel_time;
+
+
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

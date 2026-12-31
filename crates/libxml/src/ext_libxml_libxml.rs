@@ -1,3 +1,6 @@
+use crate::ext_libxml_mime_sniff::php_libxml_sniff_charset_from_stream;
+use php_c2rust_main::main_streams::php_stream_locate_url_wrapper;
+use php_c2rust_standard::ext_standard_file::php_le_stream_context;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{xmlFree, xmlMalloc};
 use php_zend_core::sapi_globals::sapi_module;
@@ -139,13 +142,9 @@ pub type _xmlAutomata = php_xml_layout::Xmlautomata;
 pub type _xmlValidState = php_xml_layout::Xmlvalidstate;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 extern "C" {
-    fn php_libxml_sniff_charset_from_stream(s: *const php_stream) -> *mut zend_string;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
-        path: *const ::core::ffi::c_char,
-        path_for_open: *mut *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_stream_wrapper;
+
+
+
     fn xmlStrncmp(
         str1: *const xmlChar,
         str2: *const xmlChar,

@@ -1,3 +1,6 @@
+use crate::ext_dom_namespace_compat::php_dom_get_ns_mapper;
+use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_ensure_html_ns;
+use crate::ext_dom_namespace_compat::php_dom_libxml_ns_mapper_get_ns_raw_prefix_string;
 use php_dom_helpers::dom_node_class_entry;
 use php_zend_helpers::sys::{xmlFree};
 use php_dom_helpers::dom_modern_node_class_entry;
@@ -95,16 +98,9 @@ pub struct _xmlSchemaValidCtxt {
     _private: [u8; 0],
 }
 extern "C" {
-    fn php_dom_libxml_ns_mapper_get_ns_raw_prefix_string(
-        mapper: *mut php_dom_libxml_ns_mapper,
-        prefix: *const xmlChar,
-        prefix_len: size_t,
-        uri: *mut zend_string,
-    ) -> xmlNsPtr;
-    fn php_dom_libxml_ns_mapper_ensure_html_ns(
-        mapper: *mut php_dom_libxml_ns_mapper,
-    ) -> xmlNsPtr;
-    fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
+
+
+
     fn xmlOutputBufferCreateBuffer(
         buffer: xmlBufferPtr,
         encoder: xmlCharEncodingHandlerPtr,

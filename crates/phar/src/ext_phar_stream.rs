@@ -1,3 +1,5 @@
+use php_c2rust_main::main_streams::_php_stream_stat_path;
+use php_c2rust_main::main_streams::php_stream_wrapper_log_error;
 use crate::ext_phar_phar::phar_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -47,18 +49,8 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn _php_stream_stat_path(
-        path: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        ssb: *mut php_stream_statbuf,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

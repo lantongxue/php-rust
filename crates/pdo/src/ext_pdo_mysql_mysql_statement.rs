@@ -1,12 +1,10 @@
+use crate::ext_pdo_mysql_mysql_driver::_pdo_mysql_error;
+use crate::ext_pdo_pdo_dbh::php_pdo_stmt_valid_db_obj_handle;
+use crate::ext_pdo_pdo_stmt::php_pdo_stmt_set_column_count;
 extern "C" {
-    fn php_pdo_stmt_valid_db_obj_handle(stmt: *const pdo_stmt_t) -> bool;
-    fn php_pdo_stmt_set_column_count(stmt: *mut pdo_stmt_t, new_count: ::core::ffi::c_int);
-    fn _pdo_mysql_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

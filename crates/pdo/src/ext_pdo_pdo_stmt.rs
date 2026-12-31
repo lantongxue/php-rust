@@ -1078,8 +1078,7 @@ unsafe fn pdo_stmt_reset_columns(mut stmt: *mut pdo_stmt_t) {
     (*stmt).columns = ::core::ptr::null_mut::<pdo_column_data>();
     (*stmt).column_count = 0 as ::core::ffi::c_int as int32_t;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_pdo_stmt_set_column_count(
+pub unsafe fn php_pdo_stmt_set_column_count(
     mut stmt: *mut pdo_stmt_t,
     mut new_count: ::core::ffi::c_int,
 ) {

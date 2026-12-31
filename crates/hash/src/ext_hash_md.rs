@@ -1,4 +1,5 @@
 
+use crate::ext_hash_hash::php_hash_unserialize_spec;
 use crate::ext_hash_hash::php_hash_copy;
 use crate::ext_hash_hash::php_hash_serialize;
 use crate::ext_hash_hash::php_hash_unserialize;
@@ -16,11 +17,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_hash_unserialize_spec(
-        hash: *mut php_hashcontext_object,
-        zv: *const zval,
-        spec: *const ::core::ffi::c_char,
-    ) -> hash_spec_result;
+
 
 
 

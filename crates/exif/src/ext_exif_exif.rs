@@ -1,3 +1,5 @@
+use php_zend_core::zend_alloc::_safe_femalloc;
+use php_zend_core::zend_alloc::_safe_ferealloc;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -101,17 +103,8 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     fn expf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
     fn logf(__x: ::core::ffi::c_float) -> ::core::ffi::c_float;
-    fn _safe_femalloc(
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn _safe_ferealloc(
-        ptr: *mut ::core::ffi::c_void,
-        nmemb: size_t,
-        size: size_t,
-        offset: size_t,
-    ) -> *mut ::core::ffi::c_void;
+
+
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

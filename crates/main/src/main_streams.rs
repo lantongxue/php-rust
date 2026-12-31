@@ -1,3 +1,6 @@
+use crate::main_streams_filter::php_get_stream_filters_hash_global;
+use crate::main_streams_transports::php_stream_xport_get_hash;
+use php_zend_core::zend_alloc::_femalloc;
 use crate::main_output::php_output_write;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -149,7 +152,7 @@ use crate::zend_API::VaListImpl;
 
 extern "C" {
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
+
     fn copy_file_range(
         __infd: ::core::ffi::c_int,
         __pinoff: *mut __off64_t,
@@ -159,8 +162,8 @@ extern "C" {
         __flags: ::core::ffi::c_uint,
     ) -> ssize_t;
     fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_get_stream_filters_hash_global() -> *mut HashTable;
-    fn php_stream_xport_get_hash() -> *mut HashTable;
+
+
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

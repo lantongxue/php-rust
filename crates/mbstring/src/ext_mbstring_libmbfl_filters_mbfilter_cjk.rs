@@ -13280,8 +13280,7 @@ pub unsafe fn mbfilter_sjis_emoji_sb2unicode(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mbfilter_unicode2sjis_emoji_docomo(
+pub unsafe fn mbfilter_unicode2sjis_emoji_docomo(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -13354,8 +13353,7 @@ pub unsafe extern "C" fn mbfilter_unicode2sjis_emoji_docomo(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mbfilter_unicode2sjis_emoji_kddi_sjis(
+pub unsafe fn mbfilter_unicode2sjis_emoji_kddi_sjis(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,
@@ -13469,8 +13467,7 @@ pub unsafe extern "C" fn mbfilter_unicode2sjis_emoji_kddi_sjis(
     }
     return 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mbfilter_unicode2sjis_emoji_sb(
+pub unsafe fn mbfilter_unicode2sjis_emoji_sb(
     mut c: ::core::ffi::c_int,
     mut s1: *mut ::core::ffi::c_int,
     mut filter: *mut mbfl_convert_filter,

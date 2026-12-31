@@ -1,8 +1,10 @@
+use crate::ext_intl_intl_error::intl_error_get_code;
+use crate::ext_intl_intl_error::intl_error_get_message;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn intl_error_get_message(err: *mut intl_error) -> *mut zend_string;
-    fn intl_error_get_code(err: *mut intl_error) -> UErrorCode;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

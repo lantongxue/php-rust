@@ -1,3 +1,4 @@
+use crate::ext_dom_node::dom_modern_node_child_nodes_read;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_helpers::decl2::{xmlGetDocEntity, xmlNewReference, xmlValidateName};
 use php_c2rust_libxml::ext_libxml_libxml::php_libxml_increment_node_ptr;
@@ -12,10 +13,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn dom_modern_node_child_nodes_read(
-        obj: *mut dom_object,
-        retval: *mut zval,
-    ) -> zend_result;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,10 +1,12 @@
+use crate::ext_date_lib_dow::timelib_day_of_week;
+use crate::ext_date_lib_unixtime2tm::timelib_set_timezone;
 use crate::ext_date_lib_parse_tz::timelib_get_time_zone_offset_info;
 use php_zend_helpers::sys::{abs, memset};
 use crate::ext_date_lib_timelib::timelib_hms_to_seconds;
 use crate::ext_date_lib_unixtime2tm::timelib_date_from_epoch_days;
 extern "C" {
-    fn timelib_set_timezone(t: *mut timelib_time, tz: *mut timelib_tzinfo);
-    fn timelib_day_of_week(y: timelib_sll, m: timelib_sll, d: timelib_sll) -> timelib_sll;
+
+
 }
 pub type size_t = usize;
 pub type __int32_t = i32;

@@ -1046,8 +1046,7 @@ unsafe fn one_to_buffer(
         *buf = val as ::core::ffi::c_uchar;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_hash_serialize_spec(
+pub unsafe fn php_hash_serialize_spec(
     mut hash: *const php_hashcontext_object,
     mut zv: *mut zval,
     mut spec: *const ::core::ffi::c_char,
@@ -1130,8 +1129,7 @@ pub unsafe extern "C" fn php_hash_serialize_spec(
     }
     return HASH_SPEC_SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_hash_unserialize_spec(
+pub unsafe fn php_hash_unserialize_spec(
     mut hash: *mut php_hashcontext_object,
     mut zv: *const zval,
     mut spec: *const ::core::ffi::c_char,

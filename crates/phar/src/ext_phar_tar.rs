@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams_filter::php_stream_filter_create;
 use crate::ext_phar_phar::phar_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
@@ -85,11 +86,7 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn php_stream_filter_create(
-        filtername: *const ::core::ffi::c_char,
-        filterparams: *mut zval,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

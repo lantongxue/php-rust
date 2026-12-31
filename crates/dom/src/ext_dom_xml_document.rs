@@ -1,3 +1,5 @@
+use crate::ext_dom_private_data::php_dom_private_data_create;
+use crate::ext_dom_xml_serializer::dom_xml_serialize;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_helpers::sys::{xmlFree};
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -28,15 +30,8 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlSaveCtxt = php_zend_layout::Xmlsavectxt;
 extern "C" {
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
-    fn dom_xml_serialize(
-        ctx: xmlSaveCtxtPtr,
-        out: xmlOutputBufferPtr,
-        node: xmlNodePtr,
-        format: bool,
-        require_well_formed: bool,
-        private_data: *mut php_dom_private_data,
-    ) -> ::core::ffi::c_int;
+
+
     fn xmlStrcat(cur: *mut xmlChar, add: *const xmlChar) -> *mut xmlChar;
     fn xmlOutputBufferCreateFilename(
         URI: *const ::core::ffi::c_char,

@@ -1,5 +1,6 @@
+use crate::ext_date_lib_tm2unixtime::timelib_update_ts;
 extern "C" {
-    fn timelib_update_ts(time: *mut timelib_time, tzi: *mut timelib_tzinfo);
+
 }
 pub type size_t = usize;
 pub type __int32_t = i32;
@@ -526,8 +527,7 @@ static timelib_tolower_map: [::core::ffi::c_uchar; 256] = [
     0xfe as ::core::ffi::c_int as ::core::ffi::c_uchar,
     0xff as ::core::ffi::c_int as ::core::ffi::c_uchar,
 ];
-#[no_mangle]
-pub unsafe extern "C" fn timelib_strcasecmp(
+pub unsafe fn timelib_strcasecmp(
     mut s1: *const ::core::ffi::c_char,
     mut s2: *const ::core::ffi::c_char,
 ) -> ::core::ffi::c_int {

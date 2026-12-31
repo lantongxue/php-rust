@@ -13476,8 +13476,7 @@ pub unsafe fn zif_mb_get_info(
         return;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_mb_check_encoding(
+pub unsafe fn php_mb_check_encoding(
     mut input: *const ::core::ffi::c_char,
     mut length: size_t,
     mut encoding: *const mbfl_encoding,
@@ -14792,8 +14791,7 @@ unsafe fn php_mb_populate_current_detect_order_list() {
 unsafe fn php_mb_encoding_translation() -> ::core::ffi::c_int {
     return mbstring_globals.encoding_translation as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn php_mb_mbchar_bytes(
+pub unsafe fn php_mb_mbchar_bytes(
     mut s: *const ::core::ffi::c_char,
     mut enc: *const mbfl_encoding,
 ) -> size_t {

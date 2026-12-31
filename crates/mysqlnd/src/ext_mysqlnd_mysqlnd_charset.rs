@@ -1,5 +1,6 @@
+use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_register_ex;
 extern "C" {
-    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
+
 }
 pub type size_t = usize;
 pub type __uint32_t = u32;

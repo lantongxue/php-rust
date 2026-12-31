@@ -6,6 +6,8 @@
     unused_assignments,
     unused_mut
 )]
+use php_zend_core::zend_API::zend_flf_parse_arg_str_slow;
+use php_zend_core::zend_alloc::_femalloc;
 // Opaque C types (round 14): c2rust emitted these as extern
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
@@ -27,12 +29,8 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
     static mut basic_globals: php_basic_globals;
     fn display_ini_entries(module: *mut zend_module_entry);
-    fn zend_flf_parse_arg_str_slow(
-        arg: *mut zval,
-        dest: *mut *mut zend_string,
-        arg_num: uint32_t,
-    ) -> bool;
-    fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
+
+
     #[link_name = "pcre2_compile_context_create_8"]
     fn php_pcre2_compile_context_create(
         _: *mut pcre2_general_context_8,

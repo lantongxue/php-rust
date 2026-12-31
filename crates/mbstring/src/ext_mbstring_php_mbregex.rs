@@ -1,12 +1,11 @@
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_encoding::mbfl_name2encoding;
+use crate::ext_mbstring_mbstring::php_mb_check_encoding;
+use crate::ext_mbstring_mbstring::php_mb_mbchar_bytes;
 extern "C" {
-    fn php_mb_mbchar_bytes(s: *const ::core::ffi::c_char, enc: *const mbfl_encoding) -> size_t;
-    fn php_mb_check_encoding(
-        input: *const ::core::ffi::c_char,
-        length: size_t,
-        encoding: *const mbfl_encoding,
-    ) -> bool;
+
+
     static mut mbstring_globals: zend_mbstring_globals;
-    fn mbfl_name2encoding(name: *const ::core::ffi::c_char) -> *const mbfl_encoding;
+
     static mut OnigEncodingASCII: OnigEncodingType;
     static mut OnigEncodingISO_8859_1: OnigEncodingType;
     static mut OnigEncodingISO_8859_2: OnigEncodingType;

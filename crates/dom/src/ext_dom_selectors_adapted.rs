@@ -1,3 +1,4 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_fast;
 use php_zend_core::zend_operators::zend_tolower_map;
 use php_zend_helpers::sys::{xmlFree};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp;
@@ -26,10 +27,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
+
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
 }
 pub type xmlChar = ::core::ffi::c_uchar;

@@ -1,3 +1,4 @@
+use crate::zlog::zlog_stream_set_wrapping;
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
@@ -29,7 +30,7 @@ use crate::zlog::zlog_stream_str;
 use crate::zlog::zlog_stream_finish;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 extern "C" {
-    fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
+
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

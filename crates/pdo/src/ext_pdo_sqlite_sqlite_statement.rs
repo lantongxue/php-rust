@@ -1,11 +1,8 @@
+use crate::ext_pdo_pdo_stmt::php_pdo_stmt_set_column_count;
+use crate::ext_pdo_sqlite_sqlite_driver::_pdo_sqlite_error;
 extern "C" {
-    fn php_pdo_stmt_set_column_count(stmt: *mut pdo_stmt_t, new_count: ::core::ffi::c_int);
-    fn _pdo_sqlite_error(
-        dbh: *mut pdo_dbh_t,
-        stmt: *mut pdo_stmt_t,
-        file: *const ::core::ffi::c_char,
-        line: ::core::ffi::c_int,
-    ) -> ::core::ffi::c_int;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

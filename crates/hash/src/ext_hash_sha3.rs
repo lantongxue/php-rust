@@ -1,3 +1,5 @@
+use crate::ext_hash_hash::php_hash_serialize_spec;
+use crate::ext_hash_hash::php_hash_unserialize_spec;
 use crate::ext_hash_hash::php_hash_copy;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
@@ -10,16 +12,8 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_hash_unserialize_spec(
-        hash: *mut php_hashcontext_object,
-        zv: *const zval,
-        spec: *const ::core::ffi::c_char,
-    ) -> hash_spec_result;
-    fn php_hash_serialize_spec(
-        context: *const php_hashcontext_object,
-        zv: *mut zval,
-        spec: *const ::core::ffi::c_char,
-    ) -> hash_spec_result;
+
+
 
 }
 pub type size_t = usize;

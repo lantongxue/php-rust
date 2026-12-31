@@ -1,5 +1,6 @@
+use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_register_ex;
 extern "C" {
-    fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
+
 }
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;

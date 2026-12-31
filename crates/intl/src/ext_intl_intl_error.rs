@@ -1,13 +1,10 @@
+use crate::ext_intl_intl_convert::intl_convert_utf16_to_utf8;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type UBreakIterator = php_zend_layout::Ubreakiterator;
 pub type UCollator = php_zend_layout::Ucollator;
 extern "C" {
-    fn intl_convert_utf16_to_utf8(
-        src: *const UChar,
-        src_len: int32_t,
-        status: *mut UErrorCode,
-    ) -> *mut zend_string;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

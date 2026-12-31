@@ -731,8 +731,7 @@ pub const SQLITE_BLOB: ::core::ffi::c_int = 4;
 pub const SQLITE_NULL: ::core::ffi::c_int = 5;
 pub const SQLITE3_TEXT: ::core::ffi::c_int = 3;
 pub const SQLITE_UTF8: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn _pdo_sqlite_error(
+pub unsafe fn _pdo_sqlite_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut file: *const ::core::ffi::c_char,

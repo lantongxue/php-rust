@@ -1,3 +1,5 @@
+use crate::main_streams::php_stream_get_url_stream_wrappers_hash_global;
+use crate::main_streams::php_stream_wrapper_log_error;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -105,13 +107,8 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
-    fn php_stream_get_url_stream_wrappers_hash_global() -> *mut HashTable;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1059,8 +1059,7 @@ fn PDO_DBG_INF(mut msg: *mut ::core::ffi::c_char) {}
 unsafe extern "C" fn PDO_DBG_INF_FMT(mut format: *mut ::core::ffi::c_char, mut args: ...) {}
 #[inline]
 fn PDO_DBG_ENTER(mut func_name: *mut ::core::ffi::c_char) {}
-#[no_mangle]
-pub unsafe extern "C" fn _pdo_mysql_error(
+pub unsafe fn _pdo_mysql_error(
     mut dbh: *mut pdo_dbh_t,
     mut stmt: *mut pdo_stmt_t,
     mut file: *const ::core::ffi::c_char,
