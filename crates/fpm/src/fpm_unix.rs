@@ -119,7 +119,7 @@ unsafe fn fpm_unix_is_id(mut name: *const ::core::ffi::c_char) -> bool {
         == strspn(name, b"0123456789\0" as *const u8 as *const ::core::ffi::c_char)
             as size_t;
 }
-unsafe extern "C" fn fpm_unix_parse_uid(
+unsafe fn fpm_unix_parse_uid(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut uid: *mut uid_t,
@@ -157,7 +157,7 @@ unsafe extern "C" fn fpm_unix_parse_uid(
     *uid = value as uid_t;
     return true_0 != 0;
 }
-unsafe extern "C" fn fpm_unix_parse_gid(
+unsafe fn fpm_unix_parse_gid(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut gid: *mut gid_t,
@@ -195,7 +195,7 @@ unsafe extern "C" fn fpm_unix_parse_gid(
     *gid = value as gid_t;
     return true_0 != 0;
 }
-unsafe extern "C" fn fpm_unix_get_passwd(
+unsafe fn fpm_unix_get_passwd(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -216,7 +216,7 @@ unsafe extern "C" fn fpm_unix_get_passwd(
     return pwd;
 }
 #[inline]
-unsafe extern "C" fn fpm_unix_check_listen_address(
+unsafe fn fpm_unix_check_listen_address(
     mut wp: *mut fpm_worker_pool_s,
     mut address: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -264,7 +264,7 @@ unsafe fn fpm_unix_check_passwd(
     }
     return !fpm_unix_get_passwd(wp, name, flags).is_null();
 }
-unsafe extern "C" fn fpm_unix_get_group(
+unsafe fn fpm_unix_get_group(
     mut wp: *mut fpm_worker_pool_s,
     mut name: *const ::core::ffi::c_char,
     mut flags: ::core::ffi::c_int,
@@ -411,7 +411,7 @@ pub extern "C" fn fpm_unix_free_socket_permissions(
 ) -> ::core::ffi::c_int {
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_unix_conf_wp(
+unsafe fn fpm_unix_conf_wp(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
     let mut pwd: *mut passwd = ::core::ptr::null_mut::<passwd>();

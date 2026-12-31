@@ -1007,7 +1007,7 @@ use php_zend_helpers::instanceof_function;
 use php_zend_helpers::zend_dval_to_lval;
 
 #[inline(always)]
-extern "C" fn zend_dval_to_lval_cap(
+fn zend_dval_to_lval_cap(
     mut d: ::core::ffi::c_double,
     mut s: *const zend_string,
 ) -> zend_long {

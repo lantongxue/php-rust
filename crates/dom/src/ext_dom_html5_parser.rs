@@ -926,7 +926,7 @@ unsafe fn lxb_dom_attr_value(
 }
 
 #[inline]
-unsafe extern "C" fn lexbor_array_obj_get(
+unsafe fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -1686,7 +1686,7 @@ pub unsafe extern "C" fn lexbor_libxml2_bridge_report_errors(
     }
     *error_index_offset_tree = index;
 }
-extern "C" fn dom_translate_quirks_mode(
+fn dom_translate_quirks_mode(
     mut quirks_mode: lxb_dom_document_cmode_t,
 ) -> php_libxml_quirks_mode {
     match crate::dom_core::translate_quirks_mode(quirks_mode as ::core::ffi::c_uint) {

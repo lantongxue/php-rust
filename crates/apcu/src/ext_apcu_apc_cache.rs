@@ -10290,7 +10290,7 @@ pub(crate) unsafe fn apc_cache_rlock(mut cache: *mut apc_cache_t) -> zend_bool {
     return true;
 }
 #[inline]
-unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
+unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
     if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
         let fresh3 = zend_signal_globals.depth;

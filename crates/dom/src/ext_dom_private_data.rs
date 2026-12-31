@@ -845,7 +845,7 @@ pub unsafe fn dom_add_element_ns_hook(
     php_libxml_set_old_ns((*element).doc as xmlDocPtr, ns);
 }
 #[inline(always)]
-extern "C" fn dom_mangle_pointer_for_key(
+fn dom_mangle_pointer_for_key(
     mut ptr: *const ::core::ffi::c_void,
 ) -> zend_long {
     let mut value: zend_ulong = ptr as uintptr_t as zend_ulong;

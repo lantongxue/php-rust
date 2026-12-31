@@ -127,7 +127,7 @@ pub unsafe extern "C" fn file_is_tar(
     }
     return 1 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn is_tar(
+unsafe fn is_tar(
     mut buf: *const ::core::ffi::c_uchar,
     mut nbytes: size_t,
 ) -> ::core::ffi::c_int {

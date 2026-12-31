@@ -318,7 +318,7 @@ use php_zend_helpers::php_event_replace_callback;
 use php_zend_helpers::php_event_base_fetch_object;
 
 #[inline(always)]
-pub(crate) extern "C" fn php_event_http_fetch_object(
+pub(crate) fn php_event_http_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_http_t {
     return if !obj.is_null() {
@@ -370,7 +370,7 @@ unsafe fn _new_http_cb(
     return cb;
 }
 #[inline(always)]
-unsafe extern "C" fn get_base(mut cb: *mut php_event_http_cb_t) -> *mut event_base {
+unsafe fn get_base(mut cb: *mut php_event_http_cb_t) -> *mut event_base {
     let mut b: *mut php_event_base_t = if !(&raw mut (*cb).base).is_null()
     {
         php_event_base_fetch_object((*cb).base.value.obj as *mut zend_object)

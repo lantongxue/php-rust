@@ -1076,7 +1076,7 @@ unsafe extern "C" fn collator_icu_compare_function(
 }
 
 /// bucket_compare_func_t: Bucket val at offset 0.
-unsafe extern "C" fn collator_compare_func(f: *mut zval, s: *mut zval) -> i32 {
+unsafe fn collator_compare_func(f: *mut zval, s: *mut zval) -> i32 {
     let mut result = zval { value: zend_value { lval: 0 }, u1: IS_NULL, u2: 0 };
     if globals_compare_func()(&raw mut result, f, s) == FAILURE {
         return 0;
@@ -1199,7 +1199,7 @@ struct CollatorSortKeyIndex {
     key: *mut ::core::ffi::c_char,
     zstr: *mut zval,
 }
-unsafe extern "C" fn collator_cmp_sort_keys(
+unsafe fn collator_cmp_sort_keys(
     p1: *const ::core::ffi::c_void,
     p2: *const ::core::ffi::c_void,
 ) -> i32 {
@@ -1207,7 +1207,7 @@ unsafe extern "C" fn collator_cmp_sort_keys(
     let key2 = (*(p2 as *const CollatorSortKeyIndex)).key;
     libc_strcmp(key1, key2)
 }
-unsafe extern "C" fn collator_sortkey_swap(
+unsafe fn collator_sortkey_swap(
     p: *mut CollatorSortKeyIndex,
     q: *mut CollatorSortKeyIndex,
 ) {

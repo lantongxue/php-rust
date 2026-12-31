@@ -29,10 +29,10 @@ static m_table_leap: [::core::ffi::c_int; 13] = [
     3 as ::core::ffi::c_int,
     5 as ::core::ffi::c_int,
 ];
-extern "C" fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sll {
+fn positive_mod(mut x: timelib_sll, mut y: timelib_sll) -> timelib_sll {
     return crate::date_core::positive_mod(x, y);
 }
-extern "C" fn century_value(mut j: timelib_sll) -> timelib_sll {
+fn century_value(mut j: timelib_sll) -> timelib_sll {
     return crate::date_core::century_value(j);
 }
 fn timelib_day_of_week_ex(

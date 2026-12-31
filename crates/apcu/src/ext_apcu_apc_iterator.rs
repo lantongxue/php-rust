@@ -532,7 +532,7 @@ use php_zend_helpers::zend_string_release;
 
 use crate::ext_apcu_apc_cache::apc_cache_rlock as apc_cache_rlock;
 #[inline]
-unsafe extern "C" fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
+unsafe fn apc_cache_runlock(mut cache: *mut apc_cache_t) {
     if php_zend_type_core::value_is_zero(apcu_globals.entry_level) {
         apc_lock_runlock(&raw mut (*(*cache).header).lock);
         let fresh0 = zend_signal_globals.depth;

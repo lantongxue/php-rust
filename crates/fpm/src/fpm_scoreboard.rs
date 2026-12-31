@@ -430,7 +430,7 @@ unsafe fn fpm_scoreboard_readers_decrement(
         0 as ::core::ffi::c_ulong as atomic_t,
     );
 }
-unsafe extern "C" fn fpm_scoreboard_get_for_update(
+unsafe fn fpm_scoreboard_get_for_update(
     mut scoreboard: *mut fpm_scoreboard_s,
 ) -> *mut fpm_scoreboard_s {
     if php_zend_type_core::ptr_is_absent(scoreboard.is_null()) {

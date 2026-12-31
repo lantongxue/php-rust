@@ -1759,7 +1759,7 @@ pub static mut ext_functions: [zend_function_entry; 188] = [_zend_function_entry
     frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
     doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
 }; 188];
-unsafe extern "C" fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
+unsafe fn register_php_intl_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_long_constant(
         b"INTL_MAX_LOCALE_LEN\0" as *const u8 as *const ::core::ffi::c_char,
         (::core::mem::size_of::<[::core::ffi::c_char; 20]>() as size_t)

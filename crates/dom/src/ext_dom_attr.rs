@@ -506,7 +506,7 @@ pub unsafe fn dom_compare_value(
 use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn dom_mark_document_cache_as_modified_since_parsing(
+pub(crate) unsafe fn dom_mark_document_cache_as_modified_since_parsing(
     mut doc_ptr: *mut php_libxml_ref_obj,
 ) {
     if php_zend_type_core::ptr_is_present(doc_ptr.is_null()) {

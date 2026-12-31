@@ -84,7 +84,7 @@ static mut days_in_month: [::core::ffi::c_int; 13] = [
     30 as ::core::ffi::c_int,
     31 as ::core::ffi::c_int,
 ];
-extern "C" fn do_range_limit(
+fn do_range_limit(
     mut start: timelib_sll,
     mut end: timelib_sll,
     mut adj: timelib_sll,

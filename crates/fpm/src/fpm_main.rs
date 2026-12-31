@@ -1297,7 +1297,7 @@ unsafe fn sapi_cgibin_ub_write(
     }
     return str_length;
 }
-unsafe extern "C" fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_void) {
+unsafe fn sapi_cgibin_flush(mut server_context: *mut ::core::ffi::c_void) {
     if php_zend_type_core::value_is_nonzero(fpm_is_running) {
         let mut request: *mut fcgi_request = server_context as *mut fcgi_request;
         if php_zend_type_core::value_is_zero(parent) && php_zend_type_core::ptr_is_present(request.is_null()) {

@@ -116,7 +116,7 @@ unsafe fn state_free(state: *mut BreakState) {
     }
 }
 
-unsafe extern "C" fn bi_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn bi_free_obj(object: *mut ::core::ffi::c_void) {
     let bio = bio_from_zo(&mut *(object));
     zval_ptr_dtor(&raw mut (*bio).text);
     if php_zend_type_core::ptr_is_present((*bio).biter.is_null()) {
@@ -130,7 +130,7 @@ unsafe extern "C" fn bi_free_obj(object: *mut ::core::ffi::c_void) {
     intl_error_reset(bio_err(&mut *(bio)) as *mut intl_error);
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn bi_create_object(
+unsafe fn bi_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(BI_OBJECT_SIZE, BI_ZO_OFFSET, ce);
@@ -179,7 +179,7 @@ unsafe fn state_clone(state: *mut BreakState) -> *mut BreakState {
     }
 }
 
-unsafe extern "C" fn bi_clone_obj(
+unsafe fn bi_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let orig = bio_from_zo(&mut *(object));

@@ -256,7 +256,7 @@ use php_zend_helpers::php_imagick_fetch_object;
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
 #[inline]
-extern "C" fn php_imagickpixeliterator_fetch_object(
+fn php_imagickpixeliterator_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_imagickpixeliterator_object {
     return (obj as *mut ::core::ffi::c_char)

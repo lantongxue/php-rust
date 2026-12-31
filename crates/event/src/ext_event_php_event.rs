@@ -9103,7 +9103,7 @@ use php_zend_helpers::php_event_bevent_fetch_object;
 use php_zend_helpers::php_event_dns_base_fetch_object;
 
 #[inline(always)]
-extern "C" fn php_event_listener_fetch_object(
+fn php_event_listener_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_listener_t {
     return if !obj.is_null() {
@@ -9114,7 +9114,7 @@ extern "C" fn php_event_listener_fetch_object(
     };
 }
 #[inline(always)]
-extern "C" fn php_event_http_fetch_object(
+fn php_event_http_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_http_t {
     return if !obj.is_null() {
@@ -9133,7 +9133,7 @@ use php_zend_helpers::php_event_release_base;
 use php_zend_helpers::php_event_unbind_base_obj;
 
 #[inline(always)]
-unsafe extern "C" fn php_event_base_zval_release(mut zv: *mut zval) {
+unsafe fn php_event_base_zval_release(mut zv: *mut zval) {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT {
         let mut base_obj: *mut zend_object = (*zv).value.obj as *mut zend_object;
         (*zv).u1.type_info = IS_UNDEF as uint32_t;

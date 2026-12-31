@@ -1857,7 +1857,7 @@ unsafe fn php_date_short_day_name(
     }
     return day_short_names[day_of_week as usize];
 }
-unsafe extern "C" fn date_format(
+unsafe fn date_format(
     mut format: *const ::core::ffi::c_char,
     mut format_len: size_t,
     mut t: *const timelib_time,
@@ -13565,7 +13565,7 @@ pub unsafe fn zim_DateInterval_createFromDateString(
     timelib_time_dtor(time_0);
     timelib_error_container_dtor(err);
 }
-unsafe extern "C" fn date_interval_format(
+unsafe fn date_interval_format(
     mut format: *const ::core::ffi::c_char,
     mut format_len: size_t,
     mut t: *mut timelib_rel_time,

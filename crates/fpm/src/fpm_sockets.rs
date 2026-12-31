@@ -286,7 +286,7 @@ unsafe fn fpm_array_init(
     return a;
 }
 #[inline]
-unsafe extern "C" fn fpm_array_item(
+unsafe fn fpm_array_item(
     mut a: *mut fpm_array_s,
     mut n: ::core::ffi::c_uint,
 ) -> *mut ::core::ffi::c_void {
@@ -316,7 +316,7 @@ unsafe fn fpm_array_item_remove(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn fpm_array_push(
+unsafe fn fpm_array_push(
     mut a: *mut fpm_array_s,
 ) -> *mut ::core::ffi::c_void {
     let mut ret: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
@@ -344,7 +344,7 @@ unsafe extern "C" fn fpm_array_push(
     return ret;
 }
 #[inline]
-unsafe extern "C" fn fpm_array_free(mut a: *mut fpm_array_s) {
+unsafe fn fpm_array_free(mut a: *mut fpm_array_s) {
     free((*a).data);
     (*a).data = ::core::ptr::null_mut::<::core::ffi::c_void>();
     (*a).sz = 0 as size_t;
@@ -607,7 +607,7 @@ unsafe fn fpm_sockets_hash_op(
     }
     return -(1 as ::core::ffi::c_int);
 }
-unsafe extern "C" fn fpm_sockets_new_listening_socket(
+unsafe fn fpm_sockets_new_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
     mut sa: *mut sockaddr,
     mut socklen: ::core::ffi::c_int,
@@ -766,7 +766,7 @@ pub unsafe fn fpm_sockets_domain_from_address(
     }
     return FPM_AF_UNIX;
 }
-unsafe extern "C" fn fpm_socket_af_inet_socket_by_addr(
+unsafe fn fpm_socket_af_inet_socket_by_addr(
     mut wp: *mut fpm_worker_pool_s,
     mut addr: *const ::core::ffi::c_char,
     mut port: *const ::core::ffi::c_char,
@@ -848,7 +848,7 @@ unsafe extern "C" fn fpm_socket_af_inet_socket_by_addr(
     freeaddrinfo(servinfo);
     return sock;
 }
-unsafe extern "C" fn fpm_socket_af_inet_listening_socket(
+unsafe fn fpm_socket_af_inet_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
     let mut dup_address: *mut ::core::ffi::c_char = strdup(
@@ -929,7 +929,7 @@ unsafe extern "C" fn fpm_socket_af_inet_listening_socket(
     free(dup_address as *mut ::core::ffi::c_void);
     return sock;
 }
-unsafe extern "C" fn fpm_socket_af_unix_listening_socket(
+unsafe fn fpm_socket_af_unix_listening_socket(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
     let mut sa_un: sockaddr_un = sockaddr_un {

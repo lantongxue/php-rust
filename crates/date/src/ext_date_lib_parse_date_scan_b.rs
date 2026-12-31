@@ -777,7 +777,7 @@ use crate::ext_date_lib_parse_date_core::timelib_eat_spaces as timelib_eat_space
 use crate::ext_date_lib_parse_date_core::timelib_lookup_relunit as timelib_lookup_relunit;
 
 use crate::ext_date_lib_parse_date_scan_a::add_with_overflow as add_with_overflow;
-unsafe extern "C" fn timelib_set_relative(
+unsafe fn timelib_set_relative(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut amount: timelib_sll,
     mut behavior: ::core::ffi::c_int,

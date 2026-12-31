@@ -1405,7 +1405,7 @@ pub const XXH3_MIDSIZE_LASTOFFSET: ::core::ffi::c_int = 17 as ::core::ffi::c_int
 pub const XXH_STRIPE_LEN: ::core::ffi::c_int = 64 as ::core::ffi::c_int;
 pub const XXH_SECRET_CONSUME_RATE: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 #[inline(always)]
-unsafe extern "C" fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: xxh_u64) {
+unsafe fn XXH_writeLE64(mut dst: *mut ::core::ffi::c_void, mut v64: xxh_u64) {
     if php_zend_type_core::value_is_zero(XXH_CPU_LITTLE_ENDIAN) {
         v64 = XXH_swap64(v64);
     }

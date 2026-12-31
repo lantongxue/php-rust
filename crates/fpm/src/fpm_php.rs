@@ -462,7 +462,7 @@ pub unsafe fn fpm_php_apply_defines_ex(
     }
     return FPM_PHP_INI_APPLIED;
 }
-unsafe extern "C" fn fpm_php_apply_defines(
+unsafe fn fpm_php_apply_defines(
     mut wp: *mut fpm_worker_pool_s,
 ) -> ::core::ffi::c_int {
     let mut kv: *mut key_value_s = ::core::ptr::null_mut::<key_value_s>();

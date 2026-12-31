@@ -1417,7 +1417,7 @@ pub unsafe fn dom_unlink_ns_decls(mut links: *mut HashTable) {
 pub const DOM_XHTML_NS_URI: [::core::ffi::c_char; 29] = { const __S: &[u8; 29] = b"http://www.w3.org/1999/xhtml\0"; let mut __a = [0 as ::core::ffi::c_char; 29]; let mut __i = 0usize; while __i < 29 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const DOM_XMLNS_NS_URI: [::core::ffi::c_char; 30] = { const __S: &[u8; 30] = b"http://www.w3.org/2000/xmlns/\0"; let mut __a = [0 as ::core::ffi::c_char; 30]; let mut __i = 0usize; while __i < 30 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-extern "C" fn dom_mangle_pointer_for_key(
+fn dom_mangle_pointer_for_key(
     mut ptr: *const ::core::ffi::c_void,
 ) -> zend_long {
     let mut value: zend_ulong = ptr as uintptr_t as zend_ulong;

@@ -422,7 +422,7 @@ pub const AF_INET: ::core::ffi::c_int = PF_INET;
 pub const AF_INET6: ::core::ffi::c_int = PF_INET6;
 pub const PHP_EVENT_SUN_PREFIX: [::core::ffi::c_char; 6] = { const __S: &[u8; 6] = b"unix:\0"; let mut __a = [0 as ::core::ffi::c_char; 6]; let mut __i = 0usize; while __i < 6 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 #[inline(always)]
-pub(crate) extern "C" fn php_event_init_callback(cb: &mut php_event_callback_t) {
+pub(crate) fn php_event_init_callback(cb: &mut php_event_callback_t) {
     (*cb).func_name.u1.type_info = IS_UNDEF as uint32_t;
     (*cb).fci_cache = empty_fcall_info_cache;
 }
@@ -449,7 +449,7 @@ use php_zend_helpers::php_event_release_base;
 use php_zend_helpers::php_event_base_zval_copy;
 
 #[inline(always)]
-pub(crate) unsafe extern "C" fn php_event_base_zval_release(mut zv: *mut zval) {
+pub(crate) unsafe fn php_event_base_zval_release(mut zv: *mut zval) {
     if zval_get_type(zv) as ::core::ffi::c_int == IS_OBJECT {
         let mut base_obj: *mut zend_object = (*zv).value.obj as *mut zend_object;
         (*zv).u1.type_info = IS_UNDEF as uint32_t;
@@ -459,7 +459,7 @@ pub(crate) unsafe extern "C" fn php_event_base_zval_release(mut zv: *mut zval) {
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe extern "C" fn get_base(mut bev: *mut php_event_bevent_t) -> *mut event_base {
+unsafe fn get_base(mut bev: *mut php_event_bevent_t) -> *mut event_base {
     let mut b: *mut php_event_base_t = ::core::ptr::null_mut::<php_event_base_t>();
     if bev.is_null() {
         return ::core::ptr::null_mut::<event_base>();
@@ -481,7 +481,7 @@ unsafe extern "C" fn get_base(mut bev: *mut php_event_bevent_t) -> *mut event_ba
     return (*b).base;
 }
 #[inline(always)]
-unsafe extern "C" fn call_function(
+unsafe fn call_function(
     mut fci: *mut zend_fcall_info,
     mut fcc: *mut zend_fcall_info_cache,
     mut bev: *mut php_event_bevent_t,
@@ -733,7 +733,7 @@ unsafe fn bevent_event_cb(
     }
 }
 #[inline(always)]
-extern "C" fn is_valid_ssl_state(mut state: zend_long) -> zend_bool {
+fn is_valid_ssl_state(mut state: zend_long) -> zend_bool {
     return crate::event_core::is_valid_ssl_state(state);
 }
 pub unsafe fn zim_EventBufferEvent___construct(

@@ -3643,7 +3643,7 @@ unsafe fn igbinary_serialize_get_sleep_props(
     return retval;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_serialize_object_name(
+unsafe fn igbinary_serialize_object_name(
     mut igsd: *mut igbinary_serialize_data,
     mut class_name: *mut zend_string,
 ) -> ::core::ffi::c_int {
@@ -3779,7 +3779,7 @@ unsafe fn igbinary_serialize_object_as_null(
     }
     return IGBINARY_SERIALIZED_AS_NULL;
 }
-unsafe extern "C" fn igbinary_serialize_object_old_serializer_class(
+unsafe fn igbinary_serialize_object_old_serializer_class(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -4284,7 +4284,7 @@ unsafe fn igbinary_serialize_check_stack_limit() -> bool {
     }
     return false_0 != 0;
 }
-unsafe extern "C" fn igbinary_serialize_zval(
+unsafe fn igbinary_serialize_zval(
     mut igsd: *mut igbinary_serialize_data,
     mut z: *mut zval,
 ) -> ::core::ffi::c_int {
@@ -4912,7 +4912,7 @@ unsafe fn igbinary_unserialize_header_emit_warning(
     );
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_header(
+unsafe fn igbinary_unserialize_header(
     mut igsd: *mut igbinary_unserialize_data,
 ) -> ::core::ffi::c_int {
     let mut version: uint32_t = 0;
@@ -4997,7 +4997,7 @@ unsafe fn igbinary_unserialize64(
     return ret;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_long(
+unsafe fn igbinary_unserialize_long(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
     mut ret: *mut zend_long,
@@ -5109,7 +5109,7 @@ unsafe extern "C" fn igbinary_unserialize_long(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_double(
+unsafe fn igbinary_unserialize_double(
     mut igsd: *mut igbinary_unserialize_data,
     mut ret: *mut ::core::ffi::c_double,
 ) -> ::core::ffi::c_int {
@@ -5129,7 +5129,7 @@ unsafe extern "C" fn igbinary_unserialize_double(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_string(
+unsafe fn igbinary_unserialize_string(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
 ) -> *mut zend_string {
@@ -5259,7 +5259,7 @@ unsafe fn igbinary_unserialize_extremely_long_chararray(
     return zstr;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_chararray(
+unsafe fn igbinary_unserialize_chararray(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
     mut check_interned: zend_bool,
@@ -5535,7 +5535,7 @@ unsafe fn igbinary_unserialize_enter_nested(
     return 0 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_array(
+unsafe fn igbinary_unserialize_array(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
     z: *mut zval,
@@ -6170,7 +6170,7 @@ unsafe fn igbinary_unserialize_restore_prop_default(
     (*data).u2.extra = (*default_value).u2.extra;
 }
 #[inline]
-unsafe extern "C" fn igbinary_unserialize_object_properties(
+unsafe fn igbinary_unserialize_object_properties(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
     z: *mut zval,
@@ -6687,7 +6687,7 @@ unsafe extern "C" fn igbinary_unserialize_object_properties(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_unserialize_object_ser(
+unsafe fn igbinary_unserialize_object_ser(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
     z: *mut zval,
@@ -6811,7 +6811,7 @@ unsafe extern "C" fn igbinary_unserialize_object_ser(
     (*igsd).buffer_ptr = (*igsd).buffer_ptr.offset(n as isize);
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_unserialize_object_enum_case(
+unsafe fn igbinary_unserialize_object_enum_case(
     mut igsd: *mut igbinary_unserialize_data,
     z: *mut zval,
     mut ce: *mut zend_class_entry,
@@ -6935,7 +6935,7 @@ unsafe fn igbinary_unserialize_invalid_class_name(
     return 1 as ::core::ffi::c_int;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_object(
+unsafe fn igbinary_unserialize_object(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
     mut z: *mut zval,
@@ -8003,7 +8003,7 @@ unsafe extern "C" fn igbinary_unserialize_object(
     return r;
 }
 #[inline(always)]
-unsafe extern "C" fn igbinary_unserialize_ref(
+unsafe fn igbinary_unserialize_ref(
     mut igsd: *mut igbinary_unserialize_data,
     mut t: igbinary_type,
     z: *mut zval,
@@ -8609,7 +8609,7 @@ unsafe extern "C" fn igbinary_unserialize_ref(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn igbinary_unserialize_zval(
+unsafe fn igbinary_unserialize_zval(
     mut igsd: *mut igbinary_unserialize_data,
     z: *mut zval,
     mut flags: ::core::ffi::c_int,

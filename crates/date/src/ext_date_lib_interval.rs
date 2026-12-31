@@ -332,7 +332,7 @@ pub unsafe extern "C" fn timelib_sub(
     (*t).have_relative = 0 as ::core::ffi::c_uint;
     return t;
 }
-extern "C" fn do_range_limit(
+fn do_range_limit(
     mut start: timelib_sll,
     mut end: timelib_sll,
     mut adj: timelib_sll,

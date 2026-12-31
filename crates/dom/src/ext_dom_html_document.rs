@@ -999,7 +999,7 @@ use php_dom_helpers::php_dom_get_private_data;
 use php_dom_helpers::php_dom_next_in_tree_order;
 
 #[inline]
-unsafe extern "C" fn lexbor_array_obj_get(
+unsafe fn lexbor_array_obj_get(
     mut array: *const lexbor_array_obj_t,
     mut idx: size_t,
 ) -> *mut ::core::ffi::c_void {
@@ -2115,7 +2115,7 @@ unsafe fn dom_parse_decode_encode_finish(
     }
     return true_0 != 0;
 }
-unsafe extern "C" fn check_options_validity(
+unsafe fn check_options_validity(
     mut arg_num: uint32_t,
     mut options: zend_long,
 ) -> bool {

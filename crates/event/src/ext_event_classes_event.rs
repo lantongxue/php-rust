@@ -324,7 +324,7 @@ unsafe fn event_break_cleanup(mut data: *mut ::core::ffi::c_void) {
     event_del((*e).event);
 }
 #[inline(always)]
-unsafe extern "C" fn call_function(
+unsafe fn call_function(
     mut fci: *mut zend_fcall_info,
     mut e: *mut php_event_t,
 ) {

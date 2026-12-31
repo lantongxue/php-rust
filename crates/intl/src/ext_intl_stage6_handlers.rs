@@ -60,7 +60,7 @@ unsafe fn rb_free_obj(object: *mut ::core::ffi::c_void) {
     }
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn rb_create_object(
+unsafe fn rb_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(RB_OBJECT_SIZE, RB_ZO_OFFSET, ce);
@@ -821,7 +821,7 @@ unsafe fn dtpg_free_obj(object: *mut ::core::ffi::c_void) {
     intl_error_reset(err_ptr(&mut *(co)) as *mut intl_error);
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn dtpg_create_object(
+unsafe fn dtpg_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
@@ -1091,7 +1091,7 @@ unsafe fn spoof_free_obj(object: *mut ::core::ffi::c_void) {
     zend_object_std_dtor(object);
     spoof_destroy(co);
 }
-unsafe extern "C" fn spoof_create_object(
+unsafe fn spoof_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(SPOOF_OBJECT_SIZE, SPOOF_ZO_OFFSET, ce);

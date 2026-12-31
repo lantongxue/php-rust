@@ -57,7 +57,7 @@ pub union myword {
 static rcsid: [::core::ffi::c_char; 63] = { const __S: &[u8; 63] = b"@(#)$File: is_simh.c,v 1.10 2023/07/27 19:39:55 christos Exp $\0"; let mut __a = [0 as ::core::ffi::c_char; 63]; let mut __i = 0usize; while __i < 63 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 pub const SIMH_TAPEMARKS: ::core::ffi::c_int = 10 as ::core::ffi::c_int;
 static mut simh_bo: myword = myword { s: [0; 4] };
-unsafe extern "C" fn swap4(mut sv: uint32_t) -> uint32_t {
+unsafe fn swap4(mut sv: uint32_t) -> uint32_t {
     let mut d: myword = myword { s: [0; 4] };
     let mut s: myword = myword { s: [0; 4] };
     s.u = sv;

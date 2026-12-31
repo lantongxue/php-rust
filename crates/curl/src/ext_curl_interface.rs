@@ -2556,7 +2556,7 @@ unsafe fn php_curl_call_callback(
     }
     (*ch).in_callback = was_in_callback;
 }
-unsafe extern "C" fn curl_write(
+unsafe fn curl_write(
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nmemb: size_t,
@@ -2639,7 +2639,7 @@ unsafe extern "C" fn curl_write(
     }
     return length;
 }
-unsafe extern "C" fn curl_fnmatch(
+unsafe fn curl_fnmatch(
     mut ctx: *mut ::core::ffi::c_void,
     mut pattern: *const ::core::ffi::c_char,
     mut string: *const ::core::ffi::c_char,
@@ -2709,7 +2709,7 @@ unsafe extern "C" fn curl_fnmatch(
     );
     return rval;
 }
-unsafe extern "C" fn curl_progress(
+unsafe fn curl_progress(
     mut clientp: *mut ::core::ffi::c_void,
     mut dltotal: ::core::ffi::c_double,
     mut dlnow: ::core::ffi::c_double,
@@ -2771,7 +2771,7 @@ unsafe extern "C" fn curl_progress(
     );
     return rval;
 }
-unsafe extern "C" fn curl_xferinfo(
+unsafe fn curl_xferinfo(
     mut clientp: *mut ::core::ffi::c_void,
     mut dltotal: curl_off_t,
     mut dlnow: curl_off_t,
@@ -2833,7 +2833,7 @@ unsafe extern "C" fn curl_xferinfo(
     );
     return rval;
 }
-unsafe extern "C" fn curl_prereqfunction(
+unsafe fn curl_prereqfunction(
     mut clientp: *mut ::core::ffi::c_void,
     mut conn_primary_ip: *mut ::core::ffi::c_char,
     mut conn_local_ip: *mut ::core::ffi::c_char,
@@ -2931,7 +2931,7 @@ unsafe extern "C" fn curl_prereqfunction(
     );
     return rval;
 }
-unsafe extern "C" fn curl_ssh_hostkeyfunction(
+unsafe fn curl_ssh_hostkeyfunction(
     mut clientp: *mut ::core::ffi::c_void,
     mut keytype: ::core::ffi::c_int,
     mut key: *const ::core::ffi::c_char,
@@ -3015,7 +3015,7 @@ unsafe extern "C" fn curl_ssh_hostkeyfunction(
     );
     return rval;
 }
-unsafe extern "C" fn curl_read(
+unsafe fn curl_read(
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nmemb: size_t,
@@ -3106,7 +3106,7 @@ unsafe extern "C" fn curl_read(
     }
     return length;
 }
-unsafe extern "C" fn curl_write_header(
+unsafe fn curl_write_header(
     mut data: *mut ::core::ffi::c_char,
     mut size: size_t,
     mut nmemb: size_t,
@@ -3182,7 +3182,7 @@ unsafe extern "C" fn curl_write_header(
     }
     return length;
 }
-unsafe extern "C" fn curl_debug(
+unsafe fn curl_debug(
     mut handle: *mut ::core::ffi::c_void,
     mut type_0: curl_infotype,
     mut data: *mut ::core::ffi::c_char,
@@ -8425,12 +8425,12 @@ pub const PHP_CURL_RETURN: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const PHP_CURL_IGNORE: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const CURLOPT_SAFE_UPLOAD: zend_long = -1 as zend_long;
 #[inline]
-pub(crate) extern "C" fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
+pub(crate) fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(624 as ::core::ffi::c_ulong as isize)) as *mut php_curl;
 }
 #[inline]
-pub(crate) extern "C" fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh {
+pub(crate) fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_curlsh;
 }

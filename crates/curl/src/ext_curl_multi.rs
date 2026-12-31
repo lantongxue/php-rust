@@ -2066,7 +2066,7 @@ pub unsafe fn zif_curl_multi_strerror(
         return;
     };
 }
-unsafe extern "C" fn _php_server_push_callback(
+unsafe fn _php_server_push_callback(
     mut parent_ch: *mut ::core::ffi::c_void,
     mut easy: *mut ::core::ffi::c_void,
     mut num_headers: size_t,
@@ -2513,7 +2513,7 @@ pub const CURL_PUSH_OK: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const CURL_PUSH_DENY: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const PHP_CURL_RETURN: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 #[inline]
-extern "C" fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
+fn curl_from_obj(mut obj: *mut zend_object) -> *mut php_curl {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(624 as ::core::ffi::c_ulong as isize)) as *mut php_curl;
 }

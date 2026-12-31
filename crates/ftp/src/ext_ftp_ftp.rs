@@ -3101,7 +3101,7 @@ unsafe fn ftp_getdata(mut ftp: *mut ftpbuf_t) -> *mut databuf_t {
     _efree(data as *mut ::core::ffi::c_void);
     return ::core::ptr::null_mut::<databuf_t>();
 }
-unsafe extern "C" fn data_accept(
+unsafe fn data_accept(
     mut data: *mut databuf_t,
     mut ftp: *mut ftpbuf_t,
 ) -> *mut databuf_t {

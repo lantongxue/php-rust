@@ -251,7 +251,7 @@ pub unsafe fn fpm_child_find(mut pid: pid_t) -> *mut fpm_child_s {
     }
     return child;
 }
-unsafe extern "C" fn fpm_child_cloexec() -> ::core::ffi::c_int {
+unsafe fn fpm_child_cloexec() -> ::core::ffi::c_int {
     let mut attrs: ::core::ffi::c_int = fcntl(fpm_globals.listening_socket, F_GETFD);
     if 0 as ::core::ffi::c_int > attrs {
         zlog_ex(
@@ -278,7 +278,7 @@ unsafe extern "C" fn fpm_child_cloexec() -> ::core::ffi::c_int {
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_child_init(mut wp: *mut fpm_worker_pool_s) {
+unsafe fn fpm_child_init(mut wp: *mut fpm_worker_pool_s) {
     fpm_globals.max_requests = (*(*wp).config).pm_max_requests;
     fpm_globals.listening_socket = dup((*wp).listening_socket);
     if 0 as ::core::ffi::c_int > fpm_stdio_init_child(wp)
@@ -506,7 +506,7 @@ pub unsafe fn fpm_children_bury() {
         }
     };
 }
-unsafe extern "C" fn fpm_resources_prepare(
+unsafe fn fpm_resources_prepare(
     mut wp: *mut fpm_worker_pool_s,
 ) -> *mut fpm_child_s {
     let mut c: *mut fpm_child_s = ::core::ptr::null_mut::<fpm_child_s>();

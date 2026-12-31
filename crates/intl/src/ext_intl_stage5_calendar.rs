@@ -90,7 +90,7 @@ pub unsafe fn calendar_object_create(object: *mut zval, cal: *mut UCalendar) {
     (*co).handle = cal as *mut ::core::ffi::c_void;
 }
 
-unsafe extern "C" fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
+unsafe fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
     let co = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;
     if php_zend_type_core::ptr_is_present((*co).handle.is_null()) {
         ucal_close((*co).handle as *mut UCalendar);
@@ -99,7 +99,7 @@ unsafe extern "C" fn calendar_free_obj(object: *mut ::core::ffi::c_void) {
     intl_error_reset(&raw mut (*co).err as *mut intl_error);
     zend_object_std_dtor(object);
 }
-unsafe extern "C" fn calendar_create_object(
+unsafe fn calendar_create_object(
     ce: *mut zend_class_entry,
 ) -> *mut ::core::ffi::c_void {
     let obj = alloc_object(INTL_OBJECT_SIZE, INTL_OBJECT_ZO_OFFSET, ce);
@@ -110,7 +110,7 @@ unsafe extern "C" fn calendar_create_object(
     set_handlers(zo, &raw const CALENDAR_HANDLERS);
     zo as *mut ::core::ffi::c_void
 }
-unsafe extern "C" fn calendar_clone_obj(
+unsafe fn calendar_clone_obj(
     object: *mut ::core::ffi::c_void,
 ) -> *mut ::core::ffi::c_void {
     let co_orig = (object as *mut u8).sub(INTL_OBJECT_ZO_OFFSET) as *mut intl_object_layout;

@@ -331,7 +331,7 @@ use php_zend_helpers::php_event_replace_zval;
 use php_zend_helpers::php_event_base_fetch_object;
 
 #[inline(always)]
-pub(crate) extern "C" fn php_event_listener_fetch_object(
+pub(crate) fn php_event_listener_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_event_listener_t {
     return if !obj.is_null() {

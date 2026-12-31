@@ -396,7 +396,7 @@ pub const FILTER_FLAG_HOSTNAME: ::core::ffi::c_int = 0x100000 as ::core::ffi::c_
 pub const FILTER_FLAG_EMAIL_UNICODE: ::core::ffi::c_int = 0x100000 as ::core::ffi::c_int;
 pub const FORMAT_IPV4: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 pub const FORMAT_IPV6: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
-unsafe extern "C" fn php_filter_parse_int(
+unsafe fn php_filter_parse_int(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ret: *mut zend_long,
@@ -410,7 +410,7 @@ unsafe extern "C" fn php_filter_parse_int(
         None => false_0 != 0,
     }
 }
-unsafe extern "C" fn php_filter_parse_octal(
+unsafe fn php_filter_parse_octal(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ret: *mut zend_long,
@@ -424,7 +424,7 @@ unsafe extern "C" fn php_filter_parse_octal(
         None => false_0 != 0,
     }
 }
-unsafe extern "C" fn php_filter_parse_hex(
+unsafe fn php_filter_parse_hex(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ret: *mut zend_long,
@@ -1199,7 +1199,7 @@ pub unsafe fn php_filter_validate_regexp(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn php_filter_validate_domain_ex(
+unsafe fn php_filter_validate_domain_ex(
     mut domain: *const zend_string,
     mut flags: zend_long,
 ) -> bool {
@@ -1242,7 +1242,7 @@ pub unsafe fn php_filter_validate_domain(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn is_userinfo_valid(mut str: *const zend_string) -> bool {
+unsafe fn is_userinfo_valid(mut str: *const zend_string) -> bool {
     let slice = ::core::slice::from_raw_parts(
         &raw const (*str).val as *const u8,
         (*str).len,
@@ -1258,7 +1258,7 @@ unsafe extern "C" fn is_userinfo_valid(mut str: *const zend_string) -> bool {
         pred(_ISxdigit as ::core::ffi::c_int as ::core::ffi::c_ushort),
     )
 }
-unsafe extern "C" fn php_filter_is_valid_ipv6_hostname(
+unsafe fn php_filter_is_valid_ipv6_hostname(
     mut s: *const zend_string,
 ) -> bool {
     let slice = ::core::slice::from_raw_parts(
@@ -1521,7 +1521,7 @@ pub unsafe fn php_filter_validate_email(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn _php_filter_validate_ipv4(
+unsafe fn _php_filter_validate_ipv4(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ip: *mut ::core::ffi::c_int,
@@ -1530,7 +1530,7 @@ unsafe extern "C" fn _php_filter_validate_ipv4(
     let out = ::core::slice::from_raw_parts_mut(ip, 4);
     crate::validate_core::validate_ipv4(slice, out)
 }
-unsafe extern "C" fn _php_filter_validate_ipv6(
+unsafe fn _php_filter_validate_ipv6(
     mut str: *const ::core::ffi::c_char,
     mut str_len: size_t,
     mut ip: *mut ::core::ffi::c_int,
@@ -1543,7 +1543,7 @@ unsafe extern "C" fn _php_filter_validate_ipv6(
     };
     crate::validate_core::validate_ipv6(slice, out)
 }
-unsafe extern "C" fn ipv4_get_status_flags(
+unsafe fn ipv4_get_status_flags(
     mut ip: *const ::core::ffi::c_int,
     mut global: *mut bool,
     mut reserved: *mut bool,
@@ -1556,7 +1556,7 @@ unsafe extern "C" fn ipv4_get_status_flags(
     *private = p;
     ret
 }
-unsafe extern "C" fn ipv6_get_status_flags(
+unsafe fn ipv6_get_status_flags(
     mut ip: *const ::core::ffi::c_int,
     mut global: *mut bool,
     mut reserved: *mut bool,

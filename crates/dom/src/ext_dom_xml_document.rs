@@ -531,7 +531,7 @@ use php_dom_helpers::php_dom_get_private_data;
 
 use php_dom_helpers::php_dom_next_in_tree_order;
 
-unsafe extern "C" fn check_options_validity(
+unsafe fn check_options_validity(
     mut arg_num: uint32_t,
     mut options: zend_long,
 ) -> bool {

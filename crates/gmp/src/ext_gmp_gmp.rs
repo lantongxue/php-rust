@@ -1660,7 +1660,7 @@ unsafe fn convert_zstr_to_gmp(
     }
     return SUCCESS;
 }
-unsafe extern "C" fn gmp_strval(
+unsafe fn gmp_strval(
     mut result: *mut zval,
     mut gmpnum: *mut __mpz_struct,
     mut base: ::core::ffi::c_int,
@@ -7496,7 +7496,7 @@ pub unsafe fn zim_GMP___unserialize(
 }
 pub const PHP_GMP_VERSION: [::core::ffi::c_char; 11] = PHP_VERSION;
 #[inline]
-unsafe extern "C" fn php_gmp_object_from_zend_object(
+unsafe fn php_gmp_object_from_zend_object(
     mut zobj: *mut zend_object,
 ) -> *mut gmp_object {
     return (zobj as *mut ::core::ffi::c_char)

@@ -218,7 +218,7 @@ unsafe fn fpm_pctl_timeout_set(
     );
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn fpm_pctl_exit() {
+unsafe fn fpm_pctl_exit() {
     zlog_ex(
         b"fpm_pctl_exit\0" as *const u8 as *const ::core::ffi::c_char,
         69 as ::core::ffi::c_int,
@@ -229,7 +229,7 @@ unsafe extern "C" fn fpm_pctl_exit() {
     fpm_cleanups_run(FPM_CLEANUP_PARENT_EXIT_MAIN as ::core::ffi::c_int);
     exit(FPM_EXIT_OK);
 }
-unsafe extern "C" fn fpm_pctl_exec() {
+unsafe fn fpm_pctl_exec() {
     zlog_ex(
         b"fpm_pctl_exec\0" as *const u8 as *const ::core::ffi::c_char,
         80 as ::core::ffi::c_int,
@@ -704,7 +704,7 @@ unsafe fn fpm_pctl_kill_idle_child(mut child: *mut fpm_child_s) {
         fpm_pctl_kill((*child).pid, FPM_PCTL_QUIT as ::core::ffi::c_int);
     };
 }
-unsafe extern "C" fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
+unsafe fn fpm_pctl_perform_idle_server_maintenance(mut now: *mut timeval) {
     let mut wp: *mut fpm_worker_pool_s = ::core::ptr::null_mut::<fpm_worker_pool_s>();
     wp = fpm_worker_all_pools;
     while php_zend_type_core::ptr_is_present(wp.is_null()) {

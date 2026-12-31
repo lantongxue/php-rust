@@ -257,7 +257,7 @@ use php_zend_helpers::zend_string_release_ex;
 
 use php_zend_helpers::zend_print_ulong_to_buf;
 
-unsafe extern "C" fn php_filter_encode_html(
+unsafe fn php_filter_encode_html(
     mut value: *mut zval,
     mut chars: *const ::core::ffi::c_uchar,
 ) -> bool {
@@ -304,7 +304,7 @@ unsafe extern "C" fn php_filter_encode_html(
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
     return true_0 != 0;
 }
-unsafe extern "C" fn php_filter_encode_url(
+unsafe fn php_filter_encode_url(
     mut value: *mut zval,
     mut chars: *const ::core::ffi::c_uchar,
     char_len: ::core::ffi::c_int,
@@ -343,7 +343,7 @@ unsafe extern "C" fn php_filter_encode_url(
     (*__z_0).value.str_0 = __s_0 as *mut zend_string;
     (*__z_0).u1.type_info = IS_STRING_EX as uint32_t;
 }
-unsafe extern "C" fn php_filter_strip(mut value: *mut zval, mut flags: zend_long) {
+unsafe fn php_filter_strip(mut value: *mut zval, mut flags: zend_long) {
     if flags
         & (FILTER_FLAG_STRIP_LOW | FILTER_FLAG_STRIP_HIGH | FILTER_FLAG_STRIP_BACKTICK)
             as zend_long == 0
@@ -384,7 +384,7 @@ unsafe fn filter_map_init(mut map: *mut filter_map) {
         ::core::mem::size_of::<filter_map>() as size_t,
     );
 }
-unsafe extern "C" fn filter_map_update(
+unsafe fn filter_map_update(
     mut map: *mut filter_map,
     mut flag: ::core::ffi::c_int,
     mut allowed_list: *const ::core::ffi::c_uchar,
@@ -399,7 +399,7 @@ unsafe extern "C" fn filter_map_update(
         allowed,
     );
 }
-unsafe extern "C" fn filter_map_apply(mut value: *mut zval, mut map: *const filter_map) {
+unsafe fn filter_map_apply(mut value: *mut zval, mut map: *const filter_map) {
     let src = ::core::slice::from_raw_parts(
         &raw const (*(*value).value.str_0).val as *const u8,
         (*(*value).value.str_0).len,

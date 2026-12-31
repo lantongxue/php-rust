@@ -2810,7 +2810,7 @@ unsafe fn restore_cont(mut ms: *mut magic_set, mut c: *mut cont) {
     _efree((*ms).c.li as *mut ::core::ffi::c_void);
     (*ms).c = *c;
 }
-unsafe extern "C" fn mget(
+unsafe fn mget(
     mut ms: *mut magic_set,
     mut m: *mut magic,
     mut b: *const buffer,

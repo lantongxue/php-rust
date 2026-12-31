@@ -125,7 +125,7 @@ pub const EOI: ::core::ffi::c_int = 257 as ::core::ffi::c_int;
 pub const TIMELIB_PERIOD: ::core::ffi::c_int = 260 as ::core::ffi::c_int;
 pub const TIMELIB_ISO_DATE: ::core::ffi::c_int = 261 as ::core::ffi::c_int;
 pub const TIMELIB_MAX_ERRORS: ::core::ffi::c_int = 1000 as ::core::ffi::c_int;
-unsafe extern "C" fn add_error(mut s: *mut Scanner, mut error: *const ::core::ffi::c_char) {
+unsafe fn add_error(mut s: *mut Scanner, mut error: *const ::core::ffi::c_char) {
     if (*(*s).errors).error_count >= TIMELIB_MAX_ERRORS {
         return;
     }
@@ -157,7 +157,7 @@ unsafe extern "C" fn add_error(mut s: *mut Scanner, mut error: *const ::core::ff
     .message;
     *fresh0 = _estrdup(error);
 }
-unsafe extern "C" fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
+unsafe fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
     let mut tmp: *mut ::core::ffi::c_char = _ecalloc(
         1 as size_t,
         ((*s).cur.offset_from((*s).tok) as ::core::ffi::c_long
@@ -171,7 +171,7 @@ unsafe extern "C" fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_
     return tmp;
 }
 
-unsafe extern "C" fn timelib_get_nr(
+unsafe fn timelib_get_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut max_length: ::core::ffi::c_int,
 ) -> timelib_sll {

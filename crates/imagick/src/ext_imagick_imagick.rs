@@ -2324,7 +2324,7 @@ use php_zend_helpers::php_imagickdraw_fetch_object;
 use php_zend_helpers::php_imagickpixel_fetch_object;
 
 #[inline]
-pub(crate) extern "C" fn php_imagickpixeliterator_fetch_object(
+pub(crate) fn php_imagickpixeliterator_fetch_object(
     mut obj: *mut zend_object,
 ) -> *mut php_imagickpixeliterator_object {
     return (obj as *mut ::core::ffi::c_char)

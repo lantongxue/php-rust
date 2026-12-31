@@ -285,7 +285,7 @@ use php_zend_helpers::php_event_base_zval_copy;
 use php_zend_helpers::php_event_ssl_context_fetch_object;
 
 #[inline(always)]
-unsafe extern "C" fn get_base(mut evcon: *mut php_event_http_conn_t) -> *mut event_base {
+unsafe fn get_base(mut evcon: *mut php_event_http_conn_t) -> *mut event_base {
     if evcon.is_null() {
         return ::core::ptr::null_mut::<event_base>();
     }

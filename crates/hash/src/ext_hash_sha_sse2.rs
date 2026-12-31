@@ -137,7 +137,7 @@ unsafe fn s1_128_high(mut a: __m128i) -> __m128i {
     return c;
 }
 #[inline]
-unsafe extern "C" fn s1_128_low(mut a: __m128i) -> __m128i {
+unsafe fn s1_128_low(mut a: __m128i) -> __m128i {
     // Hand-written (round 14): c2rust dropped this function
     // (Unimplemented builtin __builtin_ia32_psrldqi128_byteshift).
     // Faithful port of ext/hash/hash_sha_sse2.c s1_128_low; the
@@ -152,7 +152,7 @@ unsafe extern "C" fn s1_128_low(mut a: __m128i) -> __m128i {
     return c;
 }
 #[inline]
-unsafe extern "C" fn MSG4(
+unsafe fn MSG4(
     mut X0: __m128i,
     mut X1: __m128i,
     mut X2: __m128i,

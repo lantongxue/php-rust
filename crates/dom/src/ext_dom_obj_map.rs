@@ -350,7 +350,7 @@ unsafe fn php_dom_first_child_of_container_node(
     };
 }
 #[inline(always)]
-pub(crate) extern "C" fn php_libxml_is_cache_tag_stale(
+pub(crate) fn php_libxml_is_cache_tag_stale(
     object_tag: &php_libxml_cache_tag,
     cache_tag: &php_libxml_cache_tag,
 ) -> bool {

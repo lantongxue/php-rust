@@ -5745,7 +5745,7 @@ use php_dom_helpers::dom_minimum_modification_nr_since_parsing;
 use crate::ext_dom_attr::dom_mark_document_cache_as_modified_since_parsing as dom_mark_document_cache_as_modified_since_parsing;
 use crate::ext_dom_attr::dom_mark_ids_modified as dom_mark_ids_modified;
 #[inline]
-pub(crate) extern "C" fn php_dom_token_list_from_obj(
+pub(crate) fn php_dom_token_list_from_obj(
     obj: &mut zend_object,
 ) -> *mut dom_token_list_object {
     return ((obj as *mut zend_object) as *mut ::core::ffi::c_char)

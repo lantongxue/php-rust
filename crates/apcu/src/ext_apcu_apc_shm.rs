@@ -40,7 +40,7 @@ pub const IPC_CREAT: ::core::ffi::c_int = 0o1000 as ::core::ffi::c_int;
 pub const IPC_RMID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IPC_PRIVATE: __key_t = 0 as ::core::ffi::c_int;
 pub const SHM_A: ::core::ffi::c_int = 0o222 as ::core::ffi::c_int;
-unsafe extern "C" fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
+unsafe fn apc_shm_create(mut size: size_t) -> ::core::ffi::c_int {
     let mut shmid: ::core::ffi::c_int = 0;
     let mut oflag: ::core::ffi::c_int = 0;
     let mut key: key_t = IPC_PRIVATE;

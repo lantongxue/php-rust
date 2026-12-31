@@ -7843,7 +7843,7 @@ use crate::ext_date_lib_parse_date_core::alloc_error_message as alloc_error_mess
 use crate::ext_date_lib_parse_date_core::add_warning as add_warning;
 use crate::ext_date_lib_parse_date_core::add_error as add_error;
 
-pub(crate) unsafe extern "C" fn timelib_meridian(
+pub(crate) unsafe fn timelib_meridian(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut h: timelib_sll,
 ) -> timelib_sll {
@@ -7935,7 +7935,7 @@ pub(crate) unsafe extern "C" fn timelib_meridian(
     }
     return retval;
 }
-pub(crate) unsafe extern "C" fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
+pub(crate) unsafe fn timelib_string(mut s: *mut Scanner) -> *mut ::core::ffi::c_char {
     let mut tmp: *mut ::core::ffi::c_char = _ecalloc(
         1 as size_t,
         ((*s).cur.offset_from((*s).tok) as ::core::ffi::c_long
@@ -7954,7 +7954,7 @@ use crate::ext_date_lib_parse_date_core::timelib_get_nr_ex as timelib_get_nr_ex;
 use crate::ext_date_lib_parse_date_core::timelib_get_nr as timelib_get_nr;
 
 use crate::ext_date_lib_parse_date_core::timelib_skip_day_suffix as timelib_skip_day_suffix;
-pub(crate) unsafe extern "C" fn timelib_get_frac_nr(
+pub(crate) unsafe fn timelib_get_frac_nr(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_sll {
     let mut begin: *const ::core::ffi::c_char = ::core::ptr::null::<
@@ -8012,7 +8012,7 @@ use crate::ext_date_lib_parse_date_core::timelib_get_signed_nr as timelib_get_si
 
 use crate::ext_date_lib_parse_date_core::timelib_lookup_month as timelib_lookup_month;
 
-pub(crate) unsafe extern "C" fn timelib_get_month(
+pub(crate) unsafe fn timelib_get_month(
     mut ptr: *mut *const ::core::ffi::c_char,
 ) -> timelib_long {
     while **ptr as ::core::ffi::c_int == ' ' as i32
@@ -8029,7 +8029,7 @@ use crate::ext_date_lib_parse_date_core::timelib_eat_spaces as timelib_eat_space
 
 use crate::ext_date_lib_parse_date_core::timelib_lookup_relunit as timelib_lookup_relunit;
 
-pub(crate) unsafe extern "C" fn add_with_overflow(
+pub(crate) unsafe fn add_with_overflow(
     mut s: *mut Scanner,
     mut e: *mut timelib_sll,
     mut amount: timelib_sll,
@@ -8054,7 +8054,7 @@ pub(crate) unsafe extern "C" fn add_with_overflow(
         _ => {}
     };
 }
-unsafe extern "C" fn timelib_set_relative(
+unsafe fn timelib_set_relative(
     mut ptr: *mut *const ::core::ffi::c_char,
     mut amount: timelib_sll,
     mut behavior: ::core::ffi::c_int,

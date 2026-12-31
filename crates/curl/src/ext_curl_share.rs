@@ -353,7 +353,7 @@ use php_zend_helpers::zend_object_properties_size;
 use php_zend_helpers::zend_object_alloc;
 
 #[inline]
-extern "C" fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh {
+fn curl_share_from_obj(mut obj: *mut zend_object) -> *mut php_curlsh {
     return (obj as *mut ::core::ffi::c_char)
         .wrapping_offset(-(16 as ::core::ffi::c_ulong as isize)) as *mut php_curlsh;
 }

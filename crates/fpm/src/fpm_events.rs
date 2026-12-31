@@ -307,7 +307,7 @@ unsafe fn fpm_event_queue_isset(
     }
     return ::core::ptr::null_mut::<fpm_event_s>();
 }
-unsafe extern "C" fn fpm_event_queue_add(
+unsafe fn fpm_event_queue_add(
     mut queue: *mut *mut fpm_event_queue_s,
     mut ev: *mut fpm_event_s,
 ) -> ::core::ffi::c_int {

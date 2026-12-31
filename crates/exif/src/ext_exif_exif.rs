@@ -5702,7 +5702,7 @@ unsafe fn exif_alloc_image_info_data(
     (*info_list).count = (*info_list).count + 1;
     return (*info_list).list.offset(fresh4 as isize) as *mut image_info_data;
 }
-unsafe extern "C" fn exif_iif_add_value(
+unsafe fn exif_iif_add_value(
     mut image_info: *mut image_info_type,
     mut section_index: ::core::ffi::c_int,
     mut name: *const ::core::ffi::c_char,
