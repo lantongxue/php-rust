@@ -1,11 +1,14 @@
+use php_zend_core::zend_API::add_assoc_string_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::decl2::{xdebug_hash_add_or_update, xdebug_hash_extended_find, xdebug_show_fname};
 use crate::ext_xdebug_lib_hash::xdebug_hash_alloc;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_string_ex};
-use php_zend_helpers::alloc::{_efree};
+
+
 use php_zend_helpers::sys::{free, malloc, strdup, strlen};
 use crate::ext_xdebug_lib_hash::xdebug_hash_destroy;
 use crate::ext_xdebug_lib_lib::xdebug_disable_opcache_optimizer;

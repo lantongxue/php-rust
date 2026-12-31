@@ -246,6 +246,7 @@ pub const Z_EXPECTED_BOOL: _zend_expected_type = 2;
 pub const Z_EXPECTED_LONG_OR_NULL: _zend_expected_type = 1;
 pub const Z_EXPECTED_LONG: _zend_expected_type = 0;
 pub type zend_uchar = ::core::ffi::c_uchar;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
@@ -259,7 +260,7 @@ use php_zend_core::zend_objects::zend_objects_new;
 use php_zend_helpers::core_api3::{zend_parse_arg_number_slow};
 
 use php_zend_helpers::zend_atomic_bool_store_ex;
-use php_zend_helpers::core_api::{zval_ptr_dtor};
+
 use php_zend_helpers::sys::{memcpy, memset, strlen};
 
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;

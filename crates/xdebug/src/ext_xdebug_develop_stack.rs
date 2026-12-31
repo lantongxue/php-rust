@@ -1,4 +1,14 @@
 
+use php_zend_core::zend_API::add_assoc_double_ex;
+use php_zend_core::zend_API::add_assoc_long_ex;
+use php_zend_core::zend_API::add_assoc_str_ex;
+use php_zend_core::zend_API::add_assoc_string_ex;
+use php_zend_core::zend_API::add_assoc_stringl_ex;
+use php_zend_core::zend_API::add_assoc_zval_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_str_find;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_exceptions::zend_ce_throwable;
 use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_compile::executor_globals;
@@ -23,8 +33,8 @@ use php_zend_helpers::decl4::{sapi_header_op};
 
 
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_double_ex, add_assoc_long_ex, add_assoc_null_ex, add_assoc_str_ex, add_assoc_string_ex, add_assoc_stringl_ex, add_assoc_zval_ex, zend_hash_str_find, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{add_assoc_null_ex};
+
 use php_zend_helpers::sys::{fflush, fputs};
 use php_zend_helpers::sys::{strncpy};
 use php_zend_helpers::sys::{calloc, exit, free, strchr, strcmp, strdup, strlen, strncmp, strstr};

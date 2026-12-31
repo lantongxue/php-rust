@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
@@ -53,8 +56,8 @@ use php_zend_core::zend_objects::zend_object_std_init;
 
 
 use php_c2rust_dom::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_ctor;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_info_print_table_row, zend_hash_destroy};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_row};
+
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use crate::ext_xsl_xsltprocessor::xsl_ext_function_object_php;

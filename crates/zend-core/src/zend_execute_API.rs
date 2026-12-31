@@ -2042,8 +2042,7 @@ pub unsafe extern "C" fn get_active_class_name(
                 .as_ptr() as *const ::core::ffi::c_char;
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn get_active_function_name() -> *const ::core::ffi::c_char {
+pub unsafe fn get_active_function_name() -> *const ::core::ffi::c_char {
     let mut func: *mut zend_function = ::core::ptr::null_mut::<zend_function>();
     if !zend_is_executing() {
         return ::core::ptr::null::<::core::ffi::c_char>();

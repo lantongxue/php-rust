@@ -1,7 +1,8 @@
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_record_if_active;
-use php_zend_helpers::core_api::{zval_ptr_dtor};
+
 use crate::ext_xdebug_develop_monitor::xdebug_monitored_function_dtor;
 use crate::ext_xdebug_develop_php_functions::zif_xdebug_var_dump;
 use crate::ext_xdebug_develop_superglobals::xdebug_superglobals_dump_dtor;

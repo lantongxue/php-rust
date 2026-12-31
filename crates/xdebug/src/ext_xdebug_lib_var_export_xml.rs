@@ -1,3 +1,6 @@
+use php_zend_core::zend_alloc::_emalloc_56;
+use php_zend_core::zend_compile::zend_unmangle_property_name_ex;
+use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_closures::zend_ce_closure;
 use php_zend_core::zend_compile::compiler_globals;
@@ -10,10 +13,10 @@ use php_zend_core::zend_hash::_zend_hash_init;
 use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
 use php_zend_helpers::decl2::{xdebug_str_new, xdebug_strndup, xdebug_xml_add_child, xdebug_xml_node_init_ex};
 
-use php_zend_helpers::core_api2::{zend_unmangle_property_name_ex};
+
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
-use php_zend_helpers::core_api::{zend_hash_destroy};
-use php_zend_helpers::alloc::{_emalloc_56};
+
+
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use crate::ext_xdebug_lib_xml::xdebug_xml_add_text_ex;
 use php_zend_helpers::sys::{calloc, free, malloc, memchr, strcmp, strdup, strlen};

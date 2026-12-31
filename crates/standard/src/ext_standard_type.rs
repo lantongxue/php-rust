@@ -319,6 +319,9 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
+use php_zend_core::zend_API::zend_is_iterable;
+use php_zend_core::zend_variables::zval_ptr_dtor;
+use php_zend_core::zend_variables::zval_ptr_safe_dtor;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_is_callable_ex;
@@ -340,10 +343,10 @@ use php_zend_core::zend_operators::convert_to_object;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_operators::zend_is_true;
 use php_zend_core::zend_list::zend_rsrc_list_get_rsrc_type;
-use php_zend_helpers::core_api3::{zend_is_iterable};
+
 
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{zval_ptr_dtor, zval_ptr_safe_dtor};
+
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{strlen};
 

@@ -1,3 +1,4 @@
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_execute_API::zend_get_executed_filename;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
 use php_zend_core::zend_execute_API::zend_get_executed_lineno;
@@ -7,7 +8,7 @@ use php_zend_helpers::decl2::{xdebug_str_add_fmt, xdebug_str_new};
 
 
 use php_c2rust_standard::ext_standard_string::php_str_to_str;
-use php_zend_helpers::alloc::{_efree};
+
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free};
 use php_c2rust_standard::ext_standard_string::php_addcslashes;

@@ -11025,8 +11025,7 @@ pub unsafe fn zend_hash_move_backwards_ex(
         return FAILURE;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_hash_get_current_key_ex(
+pub unsafe fn zend_hash_get_current_key_ex(
     mut ht: *const HashTable,
     mut str_index: *mut *mut zend_string,
     mut num_index: *mut zend_ulong,

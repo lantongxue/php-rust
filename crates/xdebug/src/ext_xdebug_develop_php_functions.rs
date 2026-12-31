@@ -1,3 +1,5 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend::zend_error;
@@ -11,8 +13,8 @@ use php_zend_core::zend_alloc::zend_memory_usage;
 
 use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_main::main_printf::php_printf;
-use php_zend_helpers::core_api::{_zend_new_array};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{printf};
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free};

@@ -1,7 +1,9 @@
+use php_c2rust_main::main_php_glob::php_glob;
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_virtual_cwd::virtual_getcwd_ex;
-use php_zend_helpers::decl7::{php_glob};
+
 use crate::ext_xdebug_lib_arg::xdebug_arg_ctor;
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{stat};
 use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_helpers::sys::{free, strcmp};

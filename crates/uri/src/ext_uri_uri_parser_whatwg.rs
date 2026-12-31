@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -17,7 +19,7 @@ use php_zend_core::zend_alloc::zend_handle_delayed_oom;
 
 
 use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_destroy;
-use php_zend_helpers::core_api::{_zend_new_array, zval_ptr_dtor};
+
 use php_zend_helpers::sys::{memset};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init_append;
 use php_c2rust_lexbor::ext_lexbor_url::lxb_url_serialize_host_ipv4;

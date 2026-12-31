@@ -2036,8 +2036,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
     zend_ini_startup();
     zend_optimizer_startup();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_register_standard_ini_entries() {
+pub unsafe fn zend_register_standard_ini_entries() {
     zend_register_ini_entries_ex(
         &raw const ini_entries as *const zend_ini_entry_def,
         0 as ::core::ffi::c_int,
@@ -2224,8 +2223,7 @@ pub unsafe extern "C" fn zend_append_version_info(mut extension: *const zend_ext
     zend_version_info_length = zend_version_info_length.wrapping_add(new_info_length);
     free(new_info as *mut ::core::ffi::c_void);
 }
-#[no_mangle]
-pub unsafe extern "C" fn get_zend_version() -> *const ::core::ffi::c_char {
+pub unsafe fn get_zend_version() -> *const ::core::ffi::c_char {
     return zend_version_info;
 }
 pub unsafe fn zend_activate() {

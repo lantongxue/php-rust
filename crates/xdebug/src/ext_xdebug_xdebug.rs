@@ -1,3 +1,4 @@
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend::zend_write;
 use php_zend_core::zend::zend_post_startup_cb;
 use php_zend_core::zend_compile::executor_globals;
@@ -17,7 +18,7 @@ use php_zend_core::zend_alloc::_estrndup;
 
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{php_info_print_table_header};
-use php_zend_helpers::alloc::{_efree};
+
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_dispatch;
 use php_c2rust_main::main_php_ini::display_ini_entries;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

@@ -1,9 +1,13 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_main::main_streams::_php_stream_eof;
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_c2rust_main::main_streams::_php_stream_read;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
 use php_zend_core::zend_API::zend_wrong_parameters_count_error;
-use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_open_wrapper_ex, _php_stream_read};
+
 use crate::ext_standard_md5::make_digest_ex;
 
 pub type _IO_wide_data = php_zend_layout::IoWideData;

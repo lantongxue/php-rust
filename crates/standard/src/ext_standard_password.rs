@@ -1,6 +1,10 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_destroy;
+use php_zend_core::zend_hash::zend_hash_str_find;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_str;
@@ -19,7 +23,7 @@ use php_zend_core::zend_string::zend_string_concat2;
 use php_zend_helpers::core_api3::{php_crypt, php_random_bytes};
 
 use php_c2rust_main::main_safe_bcmp::php_safe_bcmp;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, php_error_docref, zend_hash_destroy, zend_hash_find, zend_hash_str_find, zval_ptr_dtor};
+use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref, zend_hash_find};
 use php_zend_helpers::sys::{sscanf};
 use php_zend_helpers::sys::{memchr, memcmp, strchr, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

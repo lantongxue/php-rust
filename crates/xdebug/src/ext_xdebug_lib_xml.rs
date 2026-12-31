@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::_efree;
 use crate::ext_xdebug_lib_compat::xdebug_base64_encode;
-use php_zend_helpers::alloc::{_efree};
+
 use crate::ext_xdebug_lib_str::xdebug_str_free;
 use php_zend_helpers::sys::{free, malloc, strcmp, strlen, strstr};
 use crate::ext_xdebug_lib_str::xdebug_str_add;

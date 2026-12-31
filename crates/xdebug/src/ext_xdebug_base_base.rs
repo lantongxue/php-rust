@@ -1,3 +1,6 @@
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_hash::zend_hash_str_find;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
 use php_zend_core::zend_execute_API::zend_get_executed_lineno;
 use php_zend_core::zend_API::zend_read_property;
@@ -13,7 +16,7 @@ use php_zend_core::zend_observer::zend_observer_fcall_register;
 use php_zend_core::zend_observer::zend_observer_fiber_switch_register;
 
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_setup;
-use php_zend_helpers::core_api::{zend_array_dup, zend_hash_str_find, zval_ptr_dtor};
+
 use php_zend_helpers::sys::{free, malloc, memset, realloc, strcmp, strdup, strlen, strncmp, strstr};
 use crate::ext_xdebug_base_ctrl_socket::xdebug_control_socket_teardown;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_compile_file;

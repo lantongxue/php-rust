@@ -1,3 +1,5 @@
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_API::add_next_index_stringl;
@@ -8,8 +10,8 @@ use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_highlight::zend_html_puts;
 use php_zend_helpers::core_api2::{php_output_write};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_colspan_header;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, php_info_print_table_header, php_info_print_table_row};
-use php_zend_helpers::alloc::{_efree};
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_header, php_info_print_table_row};
+
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{fclose, fflush, stat};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;

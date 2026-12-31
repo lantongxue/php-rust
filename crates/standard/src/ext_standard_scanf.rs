@@ -207,6 +207,10 @@ pub const IS_LONG: ::core::ffi::c_int = 4;
 pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
+use php_zend_core::zend_variables::zval_ptr_safe_dtor;
 use php_zend_core::zend_API::add_index_double;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_index_string;
@@ -221,8 +225,8 @@ use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_strtod::zend_strtod;
 
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_new_array, ap_php_snprintf, zval_ptr_dtor, zval_ptr_safe_dtor};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::core_api::{ap_php_snprintf};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{__ctype_b_loc, strtoll};
 use php_zend_helpers::sys::{memset, strlen};
 

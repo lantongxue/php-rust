@@ -1,3 +1,10 @@
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_zend_core::zend_API::add_assoc_stringl_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_hash_add_new;
+use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_next_index_str;
@@ -10,10 +17,10 @@ use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_list::zend_fetch_resource_ex;
 use php_zend_helpers::core_api3::{php_le_stream_context};
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex};
+
 use php_c2rust_main::main_streams::php_stream_context_alloc;
-use php_zend_helpers::core_api::{_zend_new_array, add_assoc_stringl_ex, zend_hash_add_new, zend_hash_str_find};
-use php_zend_helpers::alloc::{_efree};
+
+
 use php_zend_helpers::sys::{__ctype_b_loc};
 use php_zend_helpers::sys::{strchr, strlen};
 #[cfg(target_arch = "x86")]

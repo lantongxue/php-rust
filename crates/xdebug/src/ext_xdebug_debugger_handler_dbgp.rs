@@ -1,3 +1,9 @@
+use php_c2rust_main::main_streams::_php_stream_eof;
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_get_line;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_execute_API::zend_fetch_class;
@@ -9,10 +15,10 @@ use php_zend_core::zend_constants::zend_get_constant_str;
 use php_zend_core::zend_hash::zend_hash_apply_with_arguments;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 
-use php_zend_helpers::core_api2::{_php_stream_eof, _php_stream_free, _php_stream_get_line, _php_stream_open_wrapper_ex};
+
 use php_c2rust_main::main_network::php_socket_strerror;
-use php_zend_helpers::core_api::{zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree};
+
+
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{__errno_location, log2, recv, strtol};
 use php_zend_helpers::sys::{calloc, free, getenv, malloc, memchr, memcmp, memcpy, read, realloc, strcmp, strdup, strerror, strlen, strncmp, strstr, write};

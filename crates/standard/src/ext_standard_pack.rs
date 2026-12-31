@@ -303,6 +303,9 @@ pub union Copy64_0 {
     pub i: uint64_t,
 }
 
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_destroy;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_value_error;
@@ -311,8 +314,8 @@ use php_zend_core::zend_API::zend_wrong_parameters_count_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_core::zend_string::zend_string_concat2;
 use php_zend_helpers::atoi;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zend_array_destroy, zend_hash_index_update};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::core_api::{php_error_docref, zend_hash_index_update};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{__errno_location, strtol};
 use php_zend_helpers::sys::{memcpy, memset};
 

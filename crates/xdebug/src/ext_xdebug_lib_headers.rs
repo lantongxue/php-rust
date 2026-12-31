@@ -1,7 +1,8 @@
+use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use crate::ext_xdebug_lib_llist::xdebug_llist_insert_next;
-use php_zend_helpers::core_api::{_zend_new_array};
+
 use php_zend_helpers::sys::{strchr, strdup, strlen, strncasecmp};
 use crate::ext_xdebug_lib_llist::xdebug_llist_remove;
 use crate::ext_xdebug_lib_llist::xdebug_llist_empty;

@@ -10868,8 +10868,7 @@ pub unsafe fn zend_update_property_str(
         }) as uint32_t;
     zend_update_property(scope, object, name, name_length, &raw mut tmp);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_update_property_string(
+pub unsafe fn zend_update_property_string(
     mut scope: *const zend_class_entry,
     mut object: *mut zend_object,
     mut name: *const ::core::ffi::c_char,
@@ -11108,8 +11107,7 @@ pub unsafe fn zend_read_property_ex(
     executor_globals.fake_scope = old_scope;
     return value;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_read_property(
+pub unsafe fn zend_read_property(
     mut scope: *mut zend_class_entry,
     mut object: *mut zend_object,
     mut name: *const ::core::ffi::c_char,

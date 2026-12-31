@@ -1,6 +1,13 @@
 // Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
+use php_c2rust_main::main_fopen_wrappers::expand_filepath;
+use php_c2rust_main::main_streams::_php_stream_read;
+use php_c2rust_main::main_streams::php_file_le_pstream;
+use php_c2rust_main::main_streams::php_file_le_stream;
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_hash::zend_hash_destroy;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend::zend_post_startup_cb;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -36,9 +43,9 @@ use php_zend_core::zend_list::zend_fetch_resource2;
 use php_zend_core::zend_list::zend_list_delete;
 use php_zend_core::zend_virtual_cwd::tsrm_realpath;
 
-use php_zend_helpers::core_api2::{_php_stream_read, expand_filepath, php_file_le_pstream, php_file_le_stream};
+
 use php_c2rust_dom::ext_dom_php_dom::php_dom_create_object;
-use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_array_dup, zend_hash_destroy, zend_hash_update, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_hash_update};
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, getcwd, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrEqual, xmlSubstituteEntitiesDefault};
