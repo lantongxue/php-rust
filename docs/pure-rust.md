@@ -7188,3 +7188,54 @@ standard offset 2880。php-test
   offset 2440 起。可并行分片：dl 登记表、
   handler 按扩展、tc 按 crate；应用验证推送
   单线。php-test 不刷新。
+- 第 192 轮（2027-01-01）：跨 crate tc 直引 +
+  extern 声明改 use 定义整批剥导出，6 批 +
+  docs。b1 跨 crate helpers tc 直引候选误认
+  helpers/layout canonical 声明为定义、use
+  插入 //! 前等首验失败保留后收窄，净
+  transmute_const 988→986，offset2480 双边
+  同 18 过/14 失败/8 跳，171a1e04d。b2
+  lexbor 系 extern 声明改 use 723 处逐波
+  恢复净 13 文件 + strip no_mangle/extern
+  233，offset2520 双边同 37 过/3 跳，
+  fce0248e3。b3 redis 声明改 use 402 逐波
+  + strip 60，strip 后 wave 恢复文件带回
+  extern 声明致链接 undefined 35 名逐名
+  恢复导出（首验保留），offset2560 双边同
+  37/3，1f0da1bc6。b4 zend-core 声明改
+  use 净 7 文件 + strip 1（服务重启丢锁
+  一次、树完好重获 HELD 只续 b4），
+  offset2600 双边同 37/3，e4c3a449e。b5
+  全树声明改 use 2,695/305 文件逐波恢复
+  净 105 文件 + strip 120（opcache
+  zend_alloc 私有 use 改 pub(crate)、redis
+  undefined 35 名再恢复，首验保留），
+  offset2640 双边同 38 过/2 跳，33c5dc792。
+  b6 fixpoint 再改 2,406/216 逐波净 9 文件
+  + strip 40（redis undefined 再恢复），
+  offset2680 双边同 37 过/1 失败/2 跳，
+  57fa2a61b。各批 Rust 独有失败 0，php -m
+  79 行差仅 oracle 缺 PECL，zend-type-core
+  测试 239。度量拆分（git grep 口径）：
+  unsafe 本身 26,321 持平（声明改 use/剥
+  导出不消 unsafe 定义，不冒充消除）；
+  extern "C" 3,215→3,079；no_mangle
+  3,011→2,665；static mut 2,602、
+  export_name 83 持平；transmute
+  1,927→1,925、transmute_const 988→986；
+  *mut 242,880→242,177；forbid 15+64、
+  crate 98。VPS 剩 12G/target 908M。尚未
+  真正纯 Rust。登记：extern 定义仍约
+  1,900、no_mangle 多为 extern 声明/值使用
+  回调型/handler 表引用；strip 必须在 wave
+  恢复之后、且 redis 35 名须入排除表防
+  反复剥/恢复；dl 217 登记不变（静态
+  199/不做 6/评估 12），get_module 导出
+  仅 dl_test/skeleton；handler 表型仍
+  OptRustFn 2,475/NominalZifHandler 525，
+  窄片推进；下一轮 dl 集成、handler 表型/
+  引用化、剩余 extern 值使用回调型 Rust
+  化、声明改 use 剩余锚点；standard
+  offset 2720 起。可并行分片：dl 登记表、
+  handler 按扩展、声明改 use 按 crate；
+  应用验证推送单线。php-test 不刷新。
