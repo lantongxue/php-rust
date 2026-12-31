@@ -26,6 +26,7 @@
 //! the real implementations take over. `php_printf` /
 //! `php_printf_unchecked` stay: main_main.rs only declares them extern.
 
+use php_zend_core::zend::zend_write;
 use php_zend_core::zend::zend_vspprintf;
 use ::core::ffi::{c_char, c_void};
 use php_zend_helpers::alloc::{_efree};
@@ -37,7 +38,6 @@ pub type zend_write_func_t =
     php_zend_layout::OptRustFn2<*const c_char, size_t, size_t>;
 
 extern "C" {
-    static mut zend_write: zend_write_func_t;
 }
 
 pub unsafe extern "C" fn php_printf(

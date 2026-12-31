@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_alloc::_erealloc;
@@ -22,7 +23,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;

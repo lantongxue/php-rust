@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend::zend_strpprintf;
@@ -55,7 +56,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;

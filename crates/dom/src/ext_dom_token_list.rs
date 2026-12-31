@@ -1,3 +1,4 @@
+use php_zend_core::zend_exceptions::zend_ce_type_error;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_illegal_container_offset;
 use php_zend_core::zend::zend_throw_error;
@@ -39,7 +40,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
     static mut xmlFree: xmlFreeFunc;
-    static mut zend_ce_type_error: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

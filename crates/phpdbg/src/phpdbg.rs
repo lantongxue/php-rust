@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_execute_API::zend_execute_ex;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend::_zend_bailout;
@@ -147,7 +148,6 @@ extern "C" {
         _realloc: *mut php_zend_layout::OptRustFn2<*mut ::core::ffi::c_void, size_t, *mut ::core::ffi::c_void>,
     );
     fn signal(__sig: ::core::ffi::c_int, __handler: __sighandler_t) -> __sighandler_t;
-    static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn zend_objects_store_mark_destructed(objects: *mut zend_objects_store);
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;

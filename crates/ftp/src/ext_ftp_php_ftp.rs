@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_exceptions::zend_ce_value_error;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_known_strings;
@@ -183,8 +185,6 @@ extern "C" {
         response: *mut *mut zend_string,
     ) -> bool;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_ce_value_error: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

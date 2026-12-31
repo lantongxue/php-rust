@@ -1,3 +1,6 @@
+use php_zend_core::zend::zend_resolve_path;
+use php_zend_core::zend_closures::zend_ce_closure;
+use php_zend_core::zend_func_info::zend_func_info_rid;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_API::module_registry;
@@ -64,8 +67,6 @@ extern "C" {
         type_0: ::core::ffi::c_int,
     ) -> *mut zend_op_array;
     static mut accel_globals: zend_accel_globals;
-    static mut zend_resolve_path:
-        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn display_ini_entries(module: *mut zend_module_entry);
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
@@ -4759,8 +4760,6 @@ pub type _sym_node = php_zend_layout::SymNode;
 // ext/opcache/zend_accelerator_module.c.
 // ---------------------------------------------------------------------------
 extern "C" {
-    static mut zend_ce_closure: *mut zend_class_entry;
-    static mut zend_func_info_rid: ::core::ffi::c_int;
 }
 
 // Head of Zend/Optimizer/zend_func_info.h's _zend_func_info

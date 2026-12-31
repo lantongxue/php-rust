@@ -1,3 +1,5 @@
+use php_zend_core::zend_observer::zend_observer_function_declared_observed;
+use php_zend_core::zend_observer::zend_observer_class_linked_observed;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_compile::zend_bind_class_in_slot;
@@ -34,8 +36,6 @@ pub use ::core::arch::x86_64::{
 pub type __m128i_u = __m128i;
 extern "C" {
     static mut accel_globals: zend_accel_globals;
-    static mut zend_observer_function_declared_observed: bool;
-    static mut zend_observer_class_linked_observed: bool;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,7 @@
+use php_zend_core::zend::zend_post_shutdown_cb;
+use php_zend_core::zend_compile::zend_compile_file;
+use php_zend_core::zend_list::le_index_ptr;
+use php_zend_core::zend_observer::zend_observer_fcall_op_array_extension;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -194,10 +198,8 @@ extern "C" {
     fn zend_activate_modules();
     fn zend_deactivate_modules();
     fn zend_post_deactivate_modules();
-    static mut zend_post_shutdown_cb: php_zend_layout::OptRustFn0<()>;
     fn shutdown_compiler();
     fn zend_init_compiler_data_structures();
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn zend_execute_scripts(
         type_0: ::core::ffi::c_int,
         retval: *mut zval,
@@ -224,7 +226,6 @@ extern "C" {
     fn get_active_class_name(space: *mut *const ::core::ffi::c_char) -> *const ::core::ffi::c_char;
     fn zend_set_timeout(seconds: zend_long, reset_signals: bool);
     fn zend_unset_timeout();
-    static mut le_index_ptr: ::core::ffi::c_int;
     fn getpwuid(__uid: __uid_t) -> *mut passwd;
     fn OnChangeBrowscap(
         entry: *mut zend_ini_entry,
@@ -271,7 +272,6 @@ extern "C" {
         bytes: *mut ::core::ffi::c_void,
         size: size_t,
     );
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn zend_startup_system_id();
     fn zend_finalize_system_id();
 }

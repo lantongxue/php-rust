@@ -1,3 +1,5 @@
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_interfaces::zend_ce_iterator;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_interfaces::zend_ce_countable;
@@ -591,7 +593,6 @@ pub type _DrawingWand = php_zend_layout::Drawingwand;
 pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn CloneMagickWand(_: *const MagickWand) -> *mut MagickWand;
     fn NewMagickWand() -> *mut MagickWand;
     fn DestroyMagickWand(_: *mut MagickWand) -> *mut MagickWand;
@@ -612,7 +613,6 @@ extern "C" {
     fn MagickGetNumberImages(_: *mut MagickWand) -> size_t;
     fn MagickGetImageWidth(_: *mut MagickWand) -> size_t;
     fn MagickGetImageHeight(_: *mut MagickWand) -> size_t;
-    static mut zend_ce_iterator: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

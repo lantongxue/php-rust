@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_interfaces::zend_ce_iterator;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::object_properties_init;
@@ -69,7 +71,6 @@ extern "C" {
     fn apc_cache_entry_incref(cache: *mut apc_cache_t, entry: *mut apc_cache_entry_t);
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     #[link_name = "pcre2_match_data_create_from_pattern_8"]
     fn php_pcre2_match_data_create_from_pattern(
         _: *const pcre2_code_8,
@@ -87,7 +88,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     #[link_name = "pcre2_match_data_free_8"]
     fn php_pcre2_match_data_free(_: *mut pcre2_match_data_8);
-    static mut zend_ce_iterator: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

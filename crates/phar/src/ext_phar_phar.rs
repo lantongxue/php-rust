@@ -1,3 +1,7 @@
+use php_zend_core::zend::zend_stream_open_function;
+use php_zend_core::zend::zend_resolve_path;
+use php_zend_core::zend_compile::zend_compile_file;
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_API::module_registry;
@@ -133,11 +137,7 @@ extern "C" {
         chain: *mut php_stream_filter_chain,
         filter: *mut php_stream_filter,
     );
-    static mut zend_stream_open_function: php_zend_layout::OptRustFn1<*mut zend_file_handle, zend_result>;
-    static mut zend_resolve_path: php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
-    static mut zend_compile_file: php_zend_layout::OptRustFn2<*mut zend_file_handle, ::core::ffi::c_int, *mut zend_op_array>;
     fn display_ini_entries(module: *mut zend_module_entry);
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,

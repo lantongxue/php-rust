@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_resolve_path;
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_string::zend_known_strings;
@@ -102,8 +104,6 @@ use crate::zend_API::VaListImpl;
 
 extern "C" {
     fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    static mut zend_resolve_path:
-        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn _femalloc(size: size_t) -> *mut ::core::ffi::c_void;
     fn copy_file_range(
         __infd: ::core::ffi::c_int,
@@ -113,7 +113,6 @@ extern "C" {
         __length: size_t,
         __flags: ::core::ffi::c_uint,
     ) -> ssize_t;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn php_le_stream_context() -> ::core::ffi::c_int;
     fn php_get_stream_filters_hash_global() -> *mut HashTable;
     fn php_stream_xport_get_hash() -> *mut HashTable;

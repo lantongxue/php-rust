@@ -1,3 +1,5 @@
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_exceptions::zend_ce_value_error;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_known_strings;
@@ -213,7 +215,6 @@ extern "C" {
         extension: *mut PHP_OPENSSL_X509_EXTENSION,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn OPENSSL_sk_num(_: *const OPENSSL_STACK) -> ::core::ffi::c_int;
     fn OPENSSL_sk_value(
         _: *const OPENSSL_STACK,
@@ -688,7 +689,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn CMS_get1_certs(cms: *mut CMS_ContentInfo) -> *mut stack_st_X509;
     fn CMS_get1_crls(cms: *mut CMS_ContentInfo) -> *mut stack_st_X509_CRL;
-    static mut zend_ce_value_error: *mut zend_class_entry;
     fn OBJ_obj2nid(o: *const ASN1_OBJECT) -> ::core::ffi::c_int;
     fn OBJ_obj2txt(
         buf: *mut ::core::ffi::c_char,

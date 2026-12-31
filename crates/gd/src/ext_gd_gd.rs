@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_index_double;
@@ -67,7 +68,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn gdSetErrorMethod(_: gdErrorMethod);
     fn gdImageCreate(sx: ::core::ffi::c_int, sy: ::core::ffi::c_int) -> gdImagePtr;
     fn gdImageCreateTrueColor(

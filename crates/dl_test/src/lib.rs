@@ -9,6 +9,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_API::zend_declare_typed_property;
 use php_zend_core::zend_API::zend_register_functions;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
@@ -41,7 +42,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static mut stderr: *mut FILE;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

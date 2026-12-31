@@ -23,7 +23,6 @@ extern "C" {
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static __gmp_version: *const ::core::ffi::c_char;
     fn __gmp_randinit_mt(_: gmp_randstate_ptr);
     fn __gmp_randseed(_: gmp_randstate_ptr, _: mpz_srcptr);
@@ -118,8 +117,6 @@ extern "C" {
     fn __gmpz_xor(_: mpz_ptr, _: mpz_srcptr, _: mpz_srcptr);
     fn __gmpn_perfect_square_p(_: mp_srcptr, _: mp_size_t) -> ::core::ffi::c_int;
     fn __gmpn_popcount(_: mp_srcptr, _: mp_size_t) -> mp_bitcnt_t;
-    static mut zend_ce_value_error: *mut zend_class_entry;
-    static mut zend_ce_division_by_zero_error: *mut zend_class_entry;
     fn php_random_generate_fallback_seed() -> uint64_t;
 }
 pub type size_t = usize;
@@ -436,6 +433,9 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const _IS_NUMBER: ::core::ffi::c_int = 19;
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_exceptions::zend_ce_value_error;
+use php_zend_core::zend_exceptions::zend_ce_division_by_zero_error;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_properties_init;

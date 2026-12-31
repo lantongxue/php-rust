@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_standard_class_def;
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -132,7 +134,6 @@ extern "C" {
         _: *mut pcre2_code_8,
     ) -> *mut pcre2_match_data_8;
     static std_object_handlers: zend_object_handlers;
-    static mut zend_standard_class_def: *mut zend_class_entry;
     fn display_ini_entries(module: *mut zend_module_entry);
     fn display_link_numbers(ini_entry: *mut zend_ini_entry, type_0: ::core::ffi::c_int);
     fn zend_call_known_function(
@@ -144,7 +145,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
     #[link_name = "pcre2_match_8"]

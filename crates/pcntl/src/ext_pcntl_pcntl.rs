@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_interrupt_function;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend_API::add_next_index_long;
@@ -50,7 +51,6 @@ extern "C" {
         func: Option<Sigfunc>,
         restart: ::core::ffi::c_int,
     ) -> Option<Sigfunc>;
-    static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     fn alarm(__seconds: ::core::ffi::c_uint) -> ::core::ffi::c_uint;
     fn execve(
         __path: *const ::core::ffi::c_char,

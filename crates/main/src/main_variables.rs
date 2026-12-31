@@ -28,7 +28,6 @@ extern "C" {
     ) -> ssize_t;
     fn _php_stream_eof(stream: *mut php_stream) -> bool;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
@@ -452,6 +451,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_compile::zend_activate_auto_globals;

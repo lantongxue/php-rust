@@ -7,6 +7,7 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_exceptions::zend_ce_request_parse_body_exception;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend::zend_spprintf;
@@ -87,7 +88,6 @@ extern "C" {
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
-    static mut zend_ce_request_parse_body_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

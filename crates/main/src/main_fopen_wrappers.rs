@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend::zend_resolve_path;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
 use php_zend_core::zend_execute_API::zend_is_executing;
@@ -57,8 +58,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut zend_resolve_path:
-        php_zend_layout::OptRustFn1<*mut zend_string, *mut zend_string>;
     fn php_stream_locate_url_wrapper(
         path: *const ::core::ffi::c_char,
         path_for_open: *mut *const ::core::ffi::c_char,

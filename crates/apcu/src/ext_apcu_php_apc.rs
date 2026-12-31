@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_new_interned_string;
 use php_zend_core::zend_API::zend_try_assign_typed_ref_bool;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
 use php_zend_core::zend_API::zend_wrong_parameters_count_error;
@@ -61,7 +62,6 @@ extern "C" {
     fn apc_sma_get_avail_mem(sma: *mut apc_sma_t) -> size_t;
     fn apc_sma_free_info(sma: *mut apc_sma_t, info: *mut apc_sma_info_t);
     fn apc_cache_delete(cache: *mut apc_cache_t, key: *mut zend_string) -> zend_bool;
-    static mut zend_new_interned_string: zend_new_interned_string_func_t;
     static mut sapi_module: sapi_module_struct;
 }
 pub type size_t = usize;

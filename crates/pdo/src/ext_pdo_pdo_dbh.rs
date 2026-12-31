@@ -1,3 +1,5 @@
+use php_zend_core::zend_string::zend_string_init_interned;
+use php_zend_core::zend_observer::zend_observer_fcall_op_array_extension;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_exceptions::zend_ce_exception;
@@ -91,7 +93,6 @@ extern "C" {
         params: *mut zval,
         named_params: *mut HashTable,
     );
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn zend_add_attribute(
         attributes: *mut *mut HashTable,
         name: *mut zend_string,
@@ -100,7 +101,6 @@ extern "C" {
         offset: uint32_t,
         lineno: uint32_t,
     ) -> *mut zend_attribute;
-    static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

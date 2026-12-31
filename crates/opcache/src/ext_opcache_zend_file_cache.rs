@@ -1,3 +1,4 @@
+use php_zend_core::zend_enum::zend_enum_object_handlers;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_opcode::destroy_zend_class;
@@ -44,7 +45,6 @@ extern "C" {
     fn zend_serialize_opcode_handler(op: *mut zend_op);
     fn zend_deserialize_opcode_handler(op: *mut zend_op);
     static mut zend_system_id: [::core::ffi::c_char; 32];
-    static mut zend_enum_object_handlers: zend_object_handlers;
     static mut jit_globals: zend_jit_globals;
     fn writev(
         __fd: ::core::ffi::c_int,

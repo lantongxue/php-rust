@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::object_properties_init;
@@ -259,7 +260,6 @@ pub struct stack_st_void {
 extern "C" {
     fn _php_event_free_http_cb(cb: *mut php_event_http_cb_t);
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn event_config_free(cfg: *mut event_config);
     fn event_base_free(_: *mut event_base);
     fn event_set_log_callback(cb: event_log_cb);

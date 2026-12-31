@@ -22,6 +22,7 @@
 // - IntlIterator_object { intl_error err;
 //   zend_object_iterator *iterator; zend_object zo; } zo@24.
 
+pub use php_zend_core::zend_interfaces::zend_ce_iterator;
 use crate::ext_intl_stage2_common::*;
 use crate::ext_intl_stage3_common::*;
 use crate::ext_intl_stage4_common::*;
@@ -407,7 +408,6 @@ extern "C" {
     pub fn zend_hash_destroy(ht: *mut zend_array);
     pub fn zval_add_ref(zv: *mut zval);
     pub fn zend_iterator_init(iter: *mut ::core::ffi::c_void);
-    pub static mut zend_ce_iterator: *mut zend_class_entry;
 }
 
 // ---- UTF-16 helpers ----

@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_next_index_string;
@@ -36,7 +37,6 @@ pub struct str_enchant_dict {
 }
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    static mut zend_string_init_interned: zend_string_init_interned_func_t;
     fn enchant_get_version() -> *const ::core::ffi::c_char;
     fn enchant_broker_init() -> *mut EnchantBroker;
     fn enchant_broker_free(broker: *mut EnchantBroker);
