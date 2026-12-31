@@ -239,7 +239,7 @@ pub unsafe fn lexbor_mem_chunk_length_noi(
 ) -> size_t {
     return lexbor_mem_chunk_length(&*(mem));
 }
-pub unsafe fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
+pub fn lexbor_mem_align_noi(mut size: size_t) -> size_t {
     return lexbor_mem_align(size);
 }
 pub fn lexbor_mem_align_floor_noi(mut size: size_t) -> size_t {

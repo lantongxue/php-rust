@@ -587,12 +587,12 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteA(
     }
     return uriRemoveDotSegmentsExA(uri, ABSOLUTE, (*uri).owner, memory);
 }
-pub unsafe fn uriHexdigToIntA(
+pub fn uriHexdigToIntA(
     mut hexdig: ::core::ffi::c_char,
 ) -> ::core::ffi::c_uchar {
     return crate::uriparser_core::hexdig_to_int(hexdig as ::core::ffi::c_int);
 }
-pub unsafe fn uriHexToLetterExA(
+pub fn uriHexToLetterExA(
     mut value: ::core::ffi::c_uint,
     mut uppercase: UriBool,
 ) -> ::core::ffi::c_char {
@@ -1380,7 +1380,7 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteW(
     }
     return uriRemoveDotSegmentsExW(uri, ABSOLUTE, (*uri).owner, memory);
 }
-pub unsafe fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
+pub fn uriHexdigToIntW(mut hexdig: wchar_t) -> ::core::ffi::c_uchar {
     match hexdig {
         48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 => {
             return (9 as wchar_t).wrapping_add(hexdig).wrapping_sub('9' as i32)
