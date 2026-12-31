@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_empty_array;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -100,7 +101,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    static zend_empty_array: HashTable;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

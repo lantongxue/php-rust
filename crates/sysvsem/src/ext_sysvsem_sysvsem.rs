@@ -4,7 +4,6 @@
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
     fn semctl(
         __semid: ::core::ffi::c_int,
         __semnum: ::core::ffi::c_int,
@@ -252,6 +251,7 @@ pub const ZEND_ACC_NOT_SERIALIZABLE: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 29 as ::core::ffi::c_int;
 pub const ZEND_MODULE_API_NO: ::core::ffi::c_int = 20250925 as ::core::ffi::c_int;
 pub const USING_ZTS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;

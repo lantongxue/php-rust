@@ -6,6 +6,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend::zend_interrupt_function;
 use php_zend_core::zend::zend_standard_class_def;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -195,8 +197,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static mut stderr: *mut FILE;
-    static std_object_handlers: zend_object_handlers;
-    static zend_empty_array: HashTable;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;

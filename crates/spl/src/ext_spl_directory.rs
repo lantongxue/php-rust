@@ -11,6 +11,7 @@
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_interfaces::zend_ce_stringable;
 use php_zend_core::zend_compile::executor_globals;
@@ -107,7 +108,6 @@ extern "C" {
         escape_str: *const zend_string,
         arg_num: uint32_t,
     ) -> ::core::ffi::c_int;
-    static std_object_handlers: zend_object_handlers;
     static mut zend_one_char_string: [*mut zend_string; 256];
     fn php_le_stream_context() -> ::core::ffi::c_int;
     static mut file_globals: php_file_globals;

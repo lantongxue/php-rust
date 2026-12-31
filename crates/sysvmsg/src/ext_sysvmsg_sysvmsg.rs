@@ -24,7 +24,6 @@ extern "C" {
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    static std_object_handlers: zend_object_handlers;
     fn msgctl(
         __msqid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
@@ -296,6 +295,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_init_ex;

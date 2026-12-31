@@ -1,3 +1,5 @@
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_c2rust_standard::ext_standard_filestat::php_clear_stat_cache;
 use php_c2rust_main::main_php_glob::php_globfree;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -97,8 +99,6 @@ extern "C" {
         mode: *const ::core::ffi::c_char,
         flags: zip_flags_t,
     ) -> *mut php_stream;
-    static std_object_handlers: zend_object_handlers;
-    static zend_empty_array: HashTable;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,

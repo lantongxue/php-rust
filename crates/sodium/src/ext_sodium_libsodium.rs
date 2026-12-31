@@ -1,6 +1,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -36,8 +38,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
-    static zend_empty_array: HashTable;
     fn sodium_version_string() -> *const ::core::ffi::c_char;
     fn sodium_library_version_major() -> ::core::ffi::c_int;
     fn sodium_library_version_minor() -> ::core::ffi::c_int;

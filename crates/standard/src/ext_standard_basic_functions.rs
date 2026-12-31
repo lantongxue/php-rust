@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_exceptions::zend_ce_error;
 use php_zend_core::zend_compile::executor_globals;
@@ -742,7 +743,6 @@ extern "C" {
         __loadavg: *mut ::core::ffi::c_double,
         __nelem: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static std_object_handlers: zend_object_handlers;
     static mut environ: *mut *mut ::core::ffi::c_char;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static mut sapi_module: sapi_module_struct;

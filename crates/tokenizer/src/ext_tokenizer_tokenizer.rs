@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_language_scanner::language_scanner_globals;
 use php_zend_core::zend_interfaces::zend_ce_stringable;
@@ -39,7 +40,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
     static mut zend_one_char_string: [*mut zend_string; 256];
 }
 pub type size_t = usize;

@@ -1,3 +1,5 @@
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
@@ -84,8 +86,6 @@ use php_zend_helpers::sys::{__sigsetjmp, sqlite3_free, sqlite3_libversion};
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strlen, strncmp};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
-    static zend_empty_array: HashTable;
     static mut core_globals: _php_core_globals;
     fn sqlite3_libversion_number() -> ::core::ffi::c_int;
     fn sqlite3_close(_: *mut sqlite3) -> ::core::ffi::c_int;

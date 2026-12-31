@@ -24,7 +24,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -224,6 +223,7 @@ pub type zend_executor_globals = _zend_executor_globals;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const _IS_ERROR: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
 
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend::zend_throw_error;

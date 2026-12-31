@@ -6,6 +6,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_execute::zend_pass_function;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
@@ -41,8 +43,6 @@ pub type _zend_mm_heap = php_zend_layout::ZendMmHeap;
 pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
-    static zend_pass_function: zend_internal_function;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

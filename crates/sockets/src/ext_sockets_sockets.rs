@@ -1,3 +1,5 @@
+use php_zend_core::zend_hash::zend_empty_array;
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_init_ex;
@@ -74,8 +76,6 @@ extern "C" {
         string: *mut zend_string,
         php_sock: *mut php_socket,
     ) -> ::core::ffi::c_int;
-    static std_object_handlers: zend_object_handlers;
-    static zend_empty_array: HashTable;
     fn bind(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,

@@ -1,6 +1,7 @@
 // Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend::zend_post_startup_cb;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_observer::zend_observer_fcall_op_array_extension;
@@ -65,7 +66,6 @@ pub struct _xmlRelaxNGParserCtxt {
     _private: [u8; 0],
 }
 extern "C" {
-    static std_object_handlers: zend_object_handlers;
     fn xmlParserInputBufferCreateMem(
         mem: *const ::core::ffi::c_char,
         size: ::core::ffi::c_int,

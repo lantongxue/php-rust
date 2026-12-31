@@ -1,3 +1,4 @@
+use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_compile::compiler_globals;
@@ -95,7 +96,6 @@ extern "C" {
     fn php_XML_GetCurrentColumnNumber(_: XML_Parser) -> ::core::ffi::c_int;
     fn php_XML_GetCurrentByteIndex(_: XML_Parser) -> ::core::ffi::c_long;
     fn XML_GetUserData(_: XML_Parser) -> *mut ::core::ffi::c_void;
-    static std_object_handlers: zend_object_handlers;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
