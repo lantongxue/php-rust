@@ -5836,15 +5836,501 @@ static arginfo_class_XMLReader_expand: php_zend_helpers::SyncStatic<[zend_intern
             default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-static mut class_XMLReader_methods: [zend_function_entry; 29] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 29];
+static class_XMLReader_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 29]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_close
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_close.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_getAttribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_getAttribute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getAttributeNo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_getAttributeNo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_getAttributeNo.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_getAttributeNs
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_getAttributeNs.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getParserProperty\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_getParserProperty
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_getParserProperty.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"isValid\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_isValid
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_isValid.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"lookupNamespace\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_lookupNamespace
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_lookupNamespace.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"moveToAttribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_moveToAttribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_moveToAttribute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"moveToAttributeNo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_moveToAttributeNo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_moveToAttributeNo.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"moveToAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_moveToAttributeNs
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_moveToAttributeNs.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"moveToElement\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_moveToElement
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_isValid.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"moveToFirstAttribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_moveToFirstAttribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_isValid.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"moveToNextAttribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_moveToNextAttribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_isValid.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_read
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_isValid.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_next
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_next.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"open\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_open
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_open.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"fromUri\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_fromUri
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_fromUri.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"fromStream\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_fromStream
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_fromStream.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"readInnerXml\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_readInnerXml
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_readInnerXml.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"readOuterXml\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_readOuterXml
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_readInnerXml.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"readString\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_readString
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_readInnerXml.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"setSchema\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_setSchema
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_setSchema.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"setParserProperty\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_setParserProperty
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_setParserProperty.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"setRelaxNGSchema\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_setRelaxNGSchema
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_setSchema.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"setRelaxNGSchemaSource\0" as *const u8
+                as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_setRelaxNGSchemaSource
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_setRelaxNGSchemaSource.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"XML\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_XML
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_XML.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"fromString\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_fromString
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_fromString.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"expand\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_XMLReader_expand
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_XMLReader_expand.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_class_XMLReader() -> *mut zend_class_entry {
     let mut ce: zend_class_entry = _zend_class_entry {
         type_0: 0,
@@ -7002,501 +7488,6 @@ pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
 pub const PHP_VERSION: [::core::ffi::c_char; 11] = { const __S: &[u8; 11] = b"8.5.15-dev\0"; let mut __a = [0 as ::core::ffi::c_char; 11]; let mut __i = 0usize; while __i < 11 { __a[__i] = __S[__i] as ::core::ffi::c_char; __i += 1; } __a };
 unsafe fn run_static_initializers() {
-    class_XMLReader_methods = [
-        _zend_function_entry {
-            fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_close
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_close.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_getAttribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_getAttribute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getAttributeNo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_getAttributeNo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_getAttributeNo.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_getAttributeNs
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_getAttributeNs.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getParserProperty\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_getParserProperty
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_getParserProperty.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"isValid\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_isValid
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_isValid.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"lookupNamespace\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_lookupNamespace
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_lookupNamespace.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"moveToAttribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_moveToAttribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_moveToAttribute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"moveToAttributeNo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_moveToAttributeNo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_moveToAttributeNo.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"moveToAttributeNs\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_moveToAttributeNs
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_moveToAttributeNs.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"moveToElement\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_moveToElement
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_isValid.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"moveToFirstAttribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_moveToFirstAttribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_isValid.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"moveToNextAttribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_moveToNextAttribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_isValid.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_read
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_isValid.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_next
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_next.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"open\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_open
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_open.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"fromUri\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_fromUri
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_fromUri.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"fromStream\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_fromStream
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_fromStream.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"readInnerXml\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_readInnerXml
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_readInnerXml.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"readOuterXml\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_readOuterXml
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_readInnerXml.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"readString\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_readString
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_readInnerXml.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"setSchema\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_setSchema
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_setSchema.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"setParserProperty\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_setParserProperty
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_setParserProperty.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"setRelaxNGSchema\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_setRelaxNGSchema
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_setSchema.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"setRelaxNGSchemaSource\0" as *const u8
-                as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_setRelaxNGSchemaSource
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_setRelaxNGSchemaSource.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"XML\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_XML
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_XML.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"fromString\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_fromString
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_fromString.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"expand\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_XMLReader_expand
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_XMLReader_expand.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

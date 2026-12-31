@@ -8320,15 +8320,316 @@ static arginfo_class_PDOStatement_getIterator: php_zend_helpers::SyncStatic<[zen
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }]);
-static mut class_PDOStatement_methods: [zend_function_entry; 21] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 21];
+static class_PDOStatement_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 21]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"bindColumn\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_bindColumn
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_bindColumn.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"bindParam\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_bindParam
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_bindParam.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"bindValue\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_bindValue
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_bindValue.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"closeCursor\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_closeCursor
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_closeCursor.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"columnCount\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_columnCount
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_columnCount.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"debugDumpParams\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_debugDumpParams
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_debugDumpParams.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"errorCode\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_errorCode
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_errorCode.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"errorInfo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_errorInfo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_errorInfo.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"execute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_execute
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_execute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"fetch\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_fetch
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_fetch.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"fetchAll\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_fetchAll
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_fetchAll.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"fetchColumn\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_fetchColumn
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_fetchColumn.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"fetchObject\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_fetchObject
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_fetchObject.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_getAttribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_getAttribute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getColumnMeta\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_getColumnMeta
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_getColumnMeta.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"nextRowset\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_nextRowset
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_closeCursor.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"rowCount\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_rowCount
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_columnCount.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"setAttribute\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_setAttribute
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_setAttribute.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"setFetchMode\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_setFetchMode
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_setFetchMode.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_PDOStatement_getIterator
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_PDOStatement_getIterator.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_class_PDOStatement(
     mut class_entry_IteratorAggregate: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -8705,316 +9006,6 @@ pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const ZEND_MM_MAX_LARGE_SIZE: size_t =
     ZEND_MM_CHUNK_SIZE.wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
 unsafe fn run_static_initializers() {
-    class_PDOStatement_methods = [
-        _zend_function_entry {
-            fname: b"bindColumn\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_bindColumn
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_bindColumn.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"bindParam\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_bindParam
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_bindParam.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 6]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"bindValue\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_bindValue
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_bindValue.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"closeCursor\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_closeCursor
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_closeCursor.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"columnCount\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_columnCount
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_columnCount.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"debugDumpParams\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_debugDumpParams
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_debugDumpParams.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"errorCode\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_errorCode
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_errorCode.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"errorInfo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_errorInfo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_errorInfo.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"execute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_execute
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_execute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"fetch\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_fetch
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_fetch.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"fetchAll\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_fetchAll
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_fetchAll.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"fetchColumn\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_fetchColumn
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_fetchColumn.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"fetchObject\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_fetchObject
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_fetchObject.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getAttribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_getAttribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_getAttribute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getColumnMeta\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_getColumnMeta
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_getColumnMeta.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"nextRowset\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_nextRowset
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_closeCursor.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"rowCount\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_rowCount
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_columnCount.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"setAttribute\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_setAttribute
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_setAttribute.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"setFetchMode\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_setFetchMode
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_setFetchMode.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getIterator\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_PDOStatement_getIterator
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_PDOStatement_getIterator.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

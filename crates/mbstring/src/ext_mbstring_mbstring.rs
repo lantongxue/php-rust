@@ -1512,11 +1512,62 @@ static php_mb_default_identify_list_ua: [mbfl_no_encoding; 3] = [
 ];
 static mut php_mb_default_identify_list_neut: [mbfl_no_encoding; 2] =
     [mbfl_no_encoding_ascii, mbfl_no_encoding_utf8];
-static mut php_mb_default_identify_list: [php_mb_nls_ident_list; 9] = [_php_mb_nls_ident_list {
-    lang: mbfl_no_language_neutral,
-    list: ::core::ptr::null::<mbfl_no_encoding>(),
-    list_size: 0,
-}; 9];
+static php_mb_default_identify_list: php_zend_helpers::SyncStatic<[php_mb_nls_ident_list; 9]> = php_zend_helpers::SyncStatic([
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_japanese,
+            list: &raw const php_mb_default_identify_list_ja as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 5]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_korean,
+            list: &raw const php_mb_default_identify_list_kr as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_traditional_chinese,
+            list: &raw const php_mb_default_identify_list_tw_hk as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_simplified_chinese,
+            list: &raw const php_mb_default_identify_list_cn as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_russian,
+            list: &raw const php_mb_default_identify_list_ru as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 5]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_armenian,
+            list: &raw const php_mb_default_identify_list_hy as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 3]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_turkish,
+            list: &raw const php_mb_default_identify_list_tr as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_ukrainian,
+            list: &raw const php_mb_default_identify_list_ua as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 3]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+        _php_mb_nls_ident_list {
+            lang: mbfl_no_language_neutral,
+            list: &raw const php_mb_default_identify_list_neut as *const mbfl_no_encoding,
+            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 2]>() as size_t)
+                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
+        },
+    ]);
 static mbstring_deps: php_zend_helpers::SyncStatic<[zend_module_dep; 2]> = php_zend_helpers::SyncStatic([
     _zend_module_dep {
         name: b"pcre\0" as *const u8 as *const ::core::ffi::c_char,
@@ -27428,62 +27479,6 @@ pub const MBFL_ENCTYPE_GL_UNSAFE: ::core::ffi::c_int = 0x4000 as ::core::ffi::c_
 pub const MBFL_BAD_INPUT: ::core::ffi::c_int = -(1 as ::core::ffi::c_int);
 pub const MBFL_OUTPUTFILTER_ILLEGAL_MODE_BADUTF8: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
 unsafe fn run_static_initializers() {
-    php_mb_default_identify_list = [
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_japanese,
-            list: &raw const php_mb_default_identify_list_ja as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 5]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_korean,
-            list: &raw const php_mb_default_identify_list_kr as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_traditional_chinese,
-            list: &raw const php_mb_default_identify_list_tw_hk as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_simplified_chinese,
-            list: &raw const php_mb_default_identify_list_cn as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_russian,
-            list: &raw const php_mb_default_identify_list_ru as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 5]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_armenian,
-            list: &raw const php_mb_default_identify_list_hy as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 3]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_turkish,
-            list: &raw const php_mb_default_identify_list_tr as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 4]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_ukrainian,
-            list: &raw const php_mb_default_identify_list_ua as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 3]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-        _php_mb_nls_ident_list {
-            lang: mbfl_no_language_neutral,
-            list: &raw const php_mb_default_identify_list_neut as *const mbfl_no_encoding,
-            list_size: (::core::mem::size_of::<[mbfl_no_encoding; 2]>() as size_t)
-                .wrapping_div(::core::mem::size_of::<mbfl_no_encoding>() as size_t),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

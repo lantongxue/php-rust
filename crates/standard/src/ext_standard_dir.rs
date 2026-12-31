@@ -2077,15 +2077,58 @@ static arginfo_class_Directory_read: php_zend_helpers::SyncStatic<[zend_internal
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }]);
-static mut class_Directory_methods: [zend_function_entry; 4] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 4];
+static class_Directory_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 4]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Directory_close
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Directory_close.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Directory_rewind
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Directory_close.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Directory_read,
+            ),
+            arg_info: &raw const arginfo_class_Directory_read.0 as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_dir_symbols(mut module_number: ::core::ffi::c_int) {
     zend_register_string_constant(
         b"DIRECTORY_SEPARATOR\0" as *const u8 as *const ::core::ffi::c_char,
@@ -2411,58 +2454,6 @@ pub const __S_IFMT: ::core::ffi::c_int = 0o170000 as ::core::ffi::c_int;
 pub const __S_IFDIR: ::core::ffi::c_int = 0o40000 as ::core::ffi::c_int;
 pub const MAXPATHLEN: ::core::ffi::c_int = PATH_MAX;
 unsafe fn run_static_initializers() {
-    class_Directory_methods = [
-        _zend_function_entry {
-            fname: b"close\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Directory_close
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Directory_close.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Directory_rewind
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Directory_close.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"read\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Directory_read,
-            ),
-            arg_info: &raw const arginfo_class_Directory_read.0 as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

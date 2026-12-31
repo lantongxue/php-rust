@@ -44364,2147 +44364,7 @@ static arginfo_class_Redis_zscan: php_zend_helpers::SyncStatic<[zend_internal_ar
             default_value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-static mut class_Redis_methods: [zend_function_entry; 304] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 304];
-static mut class_RedisBlessScanIterator_methods: [zend_function_entry; 6] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 6];
-unsafe fn register_class_Redis() -> *mut zend_class_entry {
-    let mut ce: zend_class_entry = _zend_class_entry {
-        type_0: 0,
-        name: ::core::ptr::null_mut::<zend_string>(),
-        c2rust_unnamed: C2RustUnnamed_13 {
-            parent: ::core::ptr::null_mut::<zend_class_entry>(),
-        },
-        refcount: 0,
-        ce_flags: 0,
-        default_properties_count: 0,
-        default_static_members_count: 0,
-        default_properties_table: ::core::ptr::null_mut::<zval>(),
-        default_static_members_table: ::core::ptr::null_mut::<zval>(),
-        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
-        function_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        properties_info: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        constants_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
-        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
-        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
-        constructor: ::core::ptr::null_mut::<zend_function>(),
-        destructor: ::core::ptr::null_mut::<zend_function>(),
-        clone: ::core::ptr::null_mut::<zend_function>(),
-        __get: ::core::ptr::null_mut::<zend_function>(),
-        __set: ::core::ptr::null_mut::<zend_function>(),
-        __unset: ::core::ptr::null_mut::<zend_function>(),
-        __isset: ::core::ptr::null_mut::<zend_function>(),
-        __call: ::core::ptr::null_mut::<zend_function>(),
-        __callstatic: ::core::ptr::null_mut::<zend_function>(),
-        __tostring: ::core::ptr::null_mut::<zend_function>(),
-        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
-        __serialize: ::core::ptr::null_mut::<zend_function>(),
-        __unserialize: ::core::ptr::null_mut::<zend_function>(),
-        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
-        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
-        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
-        c2rust_unnamed_0: C2RustUnnamed_12 {
-            create_object: None,
-        },
-        get_iterator: None,
-        get_static_method: None,
-        serialize: None,
-        unserialize: None,
-        num_interfaces: 0,
-        num_traits: 0,
-        num_hooked_props: 0,
-        num_hooked_prop_variance_checks: 0,
-        c2rust_unnamed_1: C2RustUnnamed_11 {
-            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
-        },
-        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
-        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
-        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
-        attributes: ::core::ptr::null_mut::<HashTable>(),
-        enum_backing_type: 0,
-        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
-        doc_comment: ::core::ptr::null_mut::<zend_string>(),
-        info: C2RustUnnamed_8 {
-            user: C2RustUnnamed_10 {
-                filename: ::core::ptr::null_mut::<zend_string>(),
-                line_start: 0,
-                line_end: 0,
-            },
-        },
-    };
-    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
-        zend_class_entry,
-    >();
-    memset(
-        &raw mut ce as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<zend_class_entry>() as size_t,
-    );
-    ce.name = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"Redis\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"Redis\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_Redis_methods
-        as *const zend_function_entry as *const _zend_function_entry;
-    class_entry = zend_register_internal_class_with_flags(
-        &raw mut ce,
-        ::core::ptr::null_mut::<zend_class_entry>(),
-        ZEND_ACC_NOT_SERIALIZABLE as uint32_t,
-    );
-    let mut const_REDIS_NOT_FOUND_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z: *mut zval = &raw mut const_REDIS_NOT_FOUND_value;
-    (*__z).value.lval = 0 as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_NOT_FOUND_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_NOT_FOUND\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_NOT_FOUND_name,
-        &raw mut const_REDIS_NOT_FOUND_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_NOT_FOUND_name as *mut zend_string);
-    let mut const_REDIS_STRING_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_0: *mut zval = &raw mut const_REDIS_STRING_value;
-    (*__z_0).value.lval = 1 as zend_long;
-    (*__z_0).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_STRING_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_STRING\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_STRING_name,
-        &raw mut const_REDIS_STRING_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_STRING_name as *mut zend_string);
-    let mut const_REDIS_SET_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_1: *mut zval = &raw mut const_REDIS_SET_value;
-    (*__z_1).value.lval = 2 as zend_long;
-    (*__z_1).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_SET_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_SET\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_SET_name,
-        &raw mut const_REDIS_SET_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_SET_name as *mut zend_string);
-    let mut const_REDIS_LIST_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_2: *mut zval = &raw mut const_REDIS_LIST_value;
-    (*__z_2).value.lval = 3 as zend_long;
-    (*__z_2).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_LIST_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_LIST\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_LIST_name,
-        &raw mut const_REDIS_LIST_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_LIST_name as *mut zend_string);
-    let mut const_REDIS_ZSET_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_3: *mut zval = &raw mut const_REDIS_ZSET_value;
-    (*__z_3).value.lval = 4 as zend_long;
-    (*__z_3).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_ZSET_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_ZSET\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_ZSET_name,
-        &raw mut const_REDIS_ZSET_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_ZSET_name as *mut zend_string);
-    let mut const_REDIS_HASH_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_4: *mut zval = &raw mut const_REDIS_HASH_value;
-    (*__z_4).value.lval = 5 as zend_long;
-    (*__z_4).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_HASH_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_HASH\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_HASH_name,
-        &raw mut const_REDIS_HASH_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_HASH_name as *mut zend_string);
-    let mut const_REDIS_STREAM_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_5: *mut zval = &raw mut const_REDIS_STREAM_value;
-    (*__z_5).value.lval = 6 as zend_long;
-    (*__z_5).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_STREAM_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_STREAM\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_STREAM_name,
-        &raw mut const_REDIS_STREAM_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_STREAM_name as *mut zend_string);
-    let mut const_REDIS_VECTORSET_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_6: *mut zval = &raw mut const_REDIS_VECTORSET_value;
-    (*__z_6).value.lval = 7 as zend_long;
-    (*__z_6).u1.type_info = IS_LONG as uint32_t;
-    let mut const_REDIS_VECTORSET_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"REDIS_VECTORSET\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_REDIS_VECTORSET_name,
-        &raw mut const_REDIS_VECTORSET_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_REDIS_VECTORSET_name as *mut zend_string);
-    let mut const_ATOMIC_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_7: *mut zval = &raw mut const_ATOMIC_value;
-    (*__z_7).value.lval = 0 as zend_long;
-    (*__z_7).u1.type_info = IS_LONG as uint32_t;
-    let mut const_ATOMIC_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"ATOMIC\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_ATOMIC_name,
-        &raw mut const_ATOMIC_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_ATOMIC_name as *mut zend_string);
-    let mut const_MULTI_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_8: *mut zval = &raw mut const_MULTI_value;
-    (*__z_8).value.lval = 1 as zend_long;
-    (*__z_8).u1.type_info = IS_LONG as uint32_t;
-    let mut const_MULTI_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"MULTI\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_MULTI_name,
-        &raw mut const_MULTI_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_MULTI_name as *mut zend_string);
-    let mut const_PIPELINE_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_9: *mut zval = &raw mut const_PIPELINE_value;
-    (*__z_9).value.lval = 2 as zend_long;
-    (*__z_9).u1.type_info = IS_LONG as uint32_t;
-    let mut const_PIPELINE_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"PIPELINE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_PIPELINE_name,
-        &raw mut const_PIPELINE_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_PIPELINE_name as *mut zend_string);
-    let mut const_OPT_SERIALIZER_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_10: *mut zval = &raw mut const_OPT_SERIALIZER_value;
-    (*__z_10).value.lval = 1 as zend_long;
-    (*__z_10).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_SERIALIZER_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_SERIALIZER\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_SERIALIZER_name,
-        &raw mut const_OPT_SERIALIZER_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_SERIALIZER_name as *mut zend_string);
-    let mut const_OPT_PREFIX_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_11: *mut zval = &raw mut const_OPT_PREFIX_value;
-    (*__z_11).value.lval = 2 as zend_long;
-    (*__z_11).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_PREFIX_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_PREFIX\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_PREFIX_name,
-        &raw mut const_OPT_PREFIX_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_PREFIX_name as *mut zend_string);
-    let mut const_OPT_READ_TIMEOUT_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_12: *mut zval = &raw mut const_OPT_READ_TIMEOUT_value;
-    (*__z_12).value.lval = 3 as zend_long;
-    (*__z_12).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_READ_TIMEOUT_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_READ_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_READ_TIMEOUT_name,
-        &raw mut const_OPT_READ_TIMEOUT_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_READ_TIMEOUT_name as *mut zend_string);
-    let mut const_OPT_TCP_KEEPALIVE_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_13: *mut zval = &raw mut const_OPT_TCP_KEEPALIVE_value;
-    (*__z_13).value.lval = 6 as zend_long;
-    (*__z_13).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_TCP_KEEPALIVE_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_TCP_KEEPALIVE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_TCP_KEEPALIVE_name,
-        &raw mut const_OPT_TCP_KEEPALIVE_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_TCP_KEEPALIVE_name as *mut zend_string);
-    let mut const_OPT_COMPRESSION_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_14: *mut zval = &raw mut const_OPT_COMPRESSION_value;
-    (*__z_14).value.lval = 7 as zend_long;
-    (*__z_14).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_COMPRESSION_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_COMPRESSION\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_COMPRESSION_name,
-        &raw mut const_OPT_COMPRESSION_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_COMPRESSION_name as *mut zend_string);
-    let mut const_OPT_REPLY_LITERAL_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_15: *mut zval = &raw mut const_OPT_REPLY_LITERAL_value;
-    (*__z_15).value.lval = 8 as zend_long;
-    (*__z_15).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_REPLY_LITERAL_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_REPLY_LITERAL\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_REPLY_LITERAL_name,
-        &raw mut const_OPT_REPLY_LITERAL_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_REPLY_LITERAL_name as *mut zend_string);
-    let mut const_OPT_COMPRESSION_LEVEL_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_16: *mut zval = &raw mut const_OPT_COMPRESSION_LEVEL_value;
-    (*__z_16).value.lval = 9 as zend_long;
-    (*__z_16).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_COMPRESSION_LEVEL_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_COMPRESSION_LEVEL\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_COMPRESSION_LEVEL_name,
-        &raw mut const_OPT_COMPRESSION_LEVEL_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_COMPRESSION_LEVEL_name as *mut zend_string);
-    let mut const_OPT_NULL_MULTIBULK_AS_NULL_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_17: *mut zval = &raw mut const_OPT_NULL_MULTIBULK_AS_NULL_value;
-    (*__z_17).value.lval = 10 as zend_long;
-    (*__z_17).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_NULL_MULTIBULK_AS_NULL_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_NULL_MULTIBULK_AS_NULL\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_NULL_MULTIBULK_AS_NULL_name,
-        &raw mut const_OPT_NULL_MULTIBULK_AS_NULL_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_NULL_MULTIBULK_AS_NULL_name as *mut zend_string);
-    let mut const_OPT_PACK_IGNORE_NUMBERS_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_18: *mut zval = &raw mut const_OPT_PACK_IGNORE_NUMBERS_value;
-    (*__z_18).value.lval = 15 as zend_long;
-    (*__z_18).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_PACK_IGNORE_NUMBERS_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_PACK_IGNORE_NUMBERS\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_PACK_IGNORE_NUMBERS_name,
-        &raw mut const_OPT_PACK_IGNORE_NUMBERS_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_PACK_IGNORE_NUMBERS_name as *mut zend_string);
-    let mut const_SERIALIZER_NONE_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_19: *mut zval = &raw mut const_SERIALIZER_NONE_value;
-    (*__z_19).value.lval = REDIS_SERIALIZER_NONE as ::core::ffi::c_int as zend_long;
-    (*__z_19).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_NONE_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SERIALIZER_NONE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SERIALIZER_NONE_name,
-        &raw mut const_SERIALIZER_NONE_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SERIALIZER_NONE_name as *mut zend_string);
-    let mut const_SERIALIZER_PHP_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_20: *mut zval = &raw mut const_SERIALIZER_PHP_value;
-    (*__z_20).value.lval = REDIS_SERIALIZER_PHP as ::core::ffi::c_int as zend_long;
-    (*__z_20).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_PHP_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SERIALIZER_PHP\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SERIALIZER_PHP_name,
-        &raw mut const_SERIALIZER_PHP_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SERIALIZER_PHP_name as *mut zend_string);
-    let mut const_SERIALIZER_IGBINARY_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_igbinary: *mut zval = &raw mut const_SERIALIZER_IGBINARY_value;
-    (*__z_igbinary).value.lval = REDIS_SERIALIZER_IGBINARY as ::core::ffi::c_int as zend_long;
-    (*__z_igbinary).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_IGBINARY_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SERIALIZER_IGBINARY\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 20]>()
-            as size_t)
-            .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SERIALIZER_IGBINARY_name,
-        &raw mut const_SERIALIZER_IGBINARY_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SERIALIZER_IGBINARY_name as *mut zend_string);
-    let mut const_SERIALIZER_MSGPACK_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_msgpack: *mut zval = &raw mut const_SERIALIZER_MSGPACK_value;
-    (*__z_msgpack).value.lval = REDIS_SERIALIZER_MSGPACK as ::core::ffi::c_int as zend_long;
-    (*__z_msgpack).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_MSGPACK_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SERIALIZER_MSGPACK\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>()
-            as size_t)
-            .wrapping_sub(1 as size_t),
-        1 as ::core::ffi::c_int != 0,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SERIALIZER_MSGPACK_name,
-        &raw mut const_SERIALIZER_MSGPACK_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SERIALIZER_MSGPACK_name as *mut zend_string);
-    let mut const_SERIALIZER_JSON_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_21: *mut zval = &raw mut const_SERIALIZER_JSON_value;
-    (*__z_21).value.lval = REDIS_SERIALIZER_JSON as ::core::ffi::c_int as zend_long;
-    (*__z_21).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SERIALIZER_JSON_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SERIALIZER_JSON\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SERIALIZER_JSON_name,
-        &raw mut const_SERIALIZER_JSON_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SERIALIZER_JSON_name as *mut zend_string);
-    let mut const_COMPRESSION_NONE_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_22: *mut zval = &raw mut const_COMPRESSION_NONE_value;
-    (*__z_22).value.lval = 0 as zend_long;
-    (*__z_22).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_NONE_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"COMPRESSION_NONE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_COMPRESSION_NONE_name,
-        &raw mut const_COMPRESSION_NONE_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_COMPRESSION_NONE_name as *mut zend_string);
-    let mut const_COMPRESSION_LZF_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_23: *mut zval = &raw mut const_COMPRESSION_LZF_value;
-    (*__z_23).value.lval = 1 as zend_long;
-    (*__z_23).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_LZF_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"COMPRESSION_LZF\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_COMPRESSION_LZF_name,
-        &raw mut const_COMPRESSION_LZF_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_COMPRESSION_LZF_name as *mut zend_string);
-    let mut const_COMPRESSION_ZSTD_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_24: *mut zval = &raw mut const_COMPRESSION_ZSTD_value;
-    (*__z_24).value.lval = 2 as zend_long;
-    (*__z_24).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"COMPRESSION_ZSTD\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_COMPRESSION_ZSTD_name,
-        &raw mut const_COMPRESSION_ZSTD_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_COMPRESSION_ZSTD_name as *mut zend_string);
-    let mut const_COMPRESSION_ZSTD_DEFAULT_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_25: *mut zval = &raw mut const_COMPRESSION_ZSTD_DEFAULT_value;
-    (*__z_25).value.lval = 3 as zend_long;
-    (*__z_25).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_DEFAULT_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"COMPRESSION_ZSTD_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_COMPRESSION_ZSTD_DEFAULT_name,
-        &raw mut const_COMPRESSION_ZSTD_DEFAULT_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_COMPRESSION_ZSTD_DEFAULT_name as *mut zend_string);
-    let mut const_COMPRESSION_ZSTD_MIN_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_26: *mut zval = &raw mut const_COMPRESSION_ZSTD_MIN_value;
-    (*__z_26).value.lval = ZSTD_minCLevel() as zend_long;
-    (*__z_26).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_MIN_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"COMPRESSION_ZSTD_MIN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_COMPRESSION_ZSTD_MIN_name,
-        &raw mut const_COMPRESSION_ZSTD_MIN_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_COMPRESSION_ZSTD_MIN_name as *mut zend_string);
-    let mut const_COMPRESSION_ZSTD_MAX_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_27: *mut zval = &raw mut const_COMPRESSION_ZSTD_MAX_value;
-    (*__z_27).value.lval = ZSTD_maxCLevel() as zend_long;
-    (*__z_27).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_ZSTD_MAX_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"COMPRESSION_ZSTD_MAX\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_COMPRESSION_ZSTD_MAX_name,
-        &raw mut const_COMPRESSION_ZSTD_MAX_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_COMPRESSION_ZSTD_MAX_name as *mut zend_string);
-    let mut const_COMPRESSION_LZ4_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_28: *mut zval = &raw mut const_COMPRESSION_LZ4_value;
-    (*__z_28).value.lval = 3 as zend_long;
-    (*__z_28).u1.type_info = IS_LONG as uint32_t;
-    let mut const_COMPRESSION_LZ4_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"COMPRESSION_LZ4\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_COMPRESSION_LZ4_name,
-        &raw mut const_COMPRESSION_LZ4_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_COMPRESSION_LZ4_name as *mut zend_string);
-    let mut const_OPT_SCAN_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_29: *mut zval = &raw mut const_OPT_SCAN_value;
-    (*__z_29).value.lval = 4 as zend_long;
-    (*__z_29).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_SCAN_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_SCAN\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_SCAN_name,
-        &raw mut const_OPT_SCAN_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_SCAN_name as *mut zend_string);
-    let mut const_SCAN_RETRY_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_30: *mut zval = &raw mut const_SCAN_RETRY_value;
-    (*__z_30).value.lval = 1 as zend_long;
-    (*__z_30).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_RETRY_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SCAN_RETRY\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SCAN_RETRY_name,
-        &raw mut const_SCAN_RETRY_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SCAN_RETRY_name as *mut zend_string);
-    let mut const_SCAN_NORETRY_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_31: *mut zval = &raw mut const_SCAN_NORETRY_value;
-    (*__z_31).value.lval = 0 as zend_long;
-    (*__z_31).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_NORETRY_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SCAN_NORETRY\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SCAN_NORETRY_name,
-        &raw mut const_SCAN_NORETRY_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SCAN_NORETRY_name as *mut zend_string);
-    let mut const_SCAN_PREFIX_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_32: *mut zval = &raw mut const_SCAN_PREFIX_value;
-    (*__z_32).value.lval = 2 as zend_long;
-    (*__z_32).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_PREFIX_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SCAN_PREFIX\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SCAN_PREFIX_name,
-        &raw mut const_SCAN_PREFIX_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SCAN_PREFIX_name as *mut zend_string);
-    let mut const_SCAN_NOPREFIX_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_33: *mut zval = &raw mut const_SCAN_NOPREFIX_value;
-    (*__z_33).value.lval = 3 as zend_long;
-    (*__z_33).u1.type_info = IS_LONG as uint32_t;
-    let mut const_SCAN_NOPREFIX_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SCAN_NOPREFIX\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_SCAN_NOPREFIX_name,
-        &raw mut const_SCAN_NOPREFIX_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_SCAN_NOPREFIX_name as *mut zend_string);
-    let mut const_BEFORE_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut const_BEFORE_value_str: *mut zend_string = zend_string_init(
-        b"before\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"before\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    let mut __z_34: *mut zval = &raw mut const_BEFORE_value;
-    let mut __s: *mut zend_string = const_BEFORE_value_str;
-    (*__z_34).value.str_0 = __s as *mut zend_string;
-    (*__z_34).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-    {
-        IS_INTERNED_STRING_EX
-    } else {
-        IS_STRING_EX
-    }) as uint32_t;
-    let mut const_BEFORE_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BEFORE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BEFORE_name,
-        &raw mut const_BEFORE_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_BEFORE_name as *mut zend_string);
-    let mut const_AFTER_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut const_AFTER_value_str: *mut zend_string = zend_string_init(
-        b"after\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"after\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    let mut __z_35: *mut zval = &raw mut const_AFTER_value;
-    let mut __s_0: *mut zend_string = const_AFTER_value_str;
-    (*__z_35).value.str_0 = __s_0 as *mut zend_string;
-    (*__z_35).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-    {
-        IS_INTERNED_STRING_EX
-    } else {
-        IS_STRING_EX
-    }) as uint32_t;
-    let mut const_AFTER_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"AFTER\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_AFTER_name,
-        &raw mut const_AFTER_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_AFTER_name as *mut zend_string);
-    let mut const_LEFT_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut const_LEFT_value_str: *mut zend_string = zend_string_init(
-        b"left\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"left\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    let mut __z_36: *mut zval = &raw mut const_LEFT_value;
-    let mut __s_1: *mut zend_string = const_LEFT_value_str;
-    (*__z_36).value.str_0 = __s_1 as *mut zend_string;
-    (*__z_36).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-    {
-        IS_INTERNED_STRING_EX
-    } else {
-        IS_STRING_EX
-    }) as uint32_t;
-    let mut const_LEFT_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"LEFT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_LEFT_name,
-        &raw mut const_LEFT_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_LEFT_name as *mut zend_string);
-    let mut const_RIGHT_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut const_RIGHT_value_str: *mut zend_string = zend_string_init(
-        b"right\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"right\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    let mut __z_37: *mut zval = &raw mut const_RIGHT_value;
-    let mut __s_2: *mut zend_string = const_RIGHT_value_str;
-    (*__z_37).value.str_0 = __s_2 as *mut zend_string;
-    (*__z_37).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
-    {
-        IS_INTERNED_STRING_EX
-    } else {
-        IS_STRING_EX
-    }) as uint32_t;
-    let mut const_RIGHT_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"RIGHT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_RIGHT_name,
-        &raw mut const_RIGHT_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_RIGHT_name as *mut zend_string);
-    let mut const_OPT_MAX_RETRIES_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_38: *mut zval = &raw mut const_OPT_MAX_RETRIES_value;
-    (*__z_38).value.lval = 11 as zend_long;
-    (*__z_38).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_MAX_RETRIES_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_MAX_RETRIES\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_MAX_RETRIES_name,
-        &raw mut const_OPT_MAX_RETRIES_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_MAX_RETRIES_name as *mut zend_string);
-    let mut const_OPT_BACKOFF_ALGORITHM_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_39: *mut zval = &raw mut const_OPT_BACKOFF_ALGORITHM_value;
-    (*__z_39).value.lval = 12 as zend_long;
-    (*__z_39).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_BACKOFF_ALGORITHM_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_BACKOFF_ALGORITHM\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_BACKOFF_ALGORITHM_name,
-        &raw mut const_OPT_BACKOFF_ALGORITHM_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_BACKOFF_ALGORITHM_name as *mut zend_string);
-    let mut const_BACKOFF_ALGORITHM_DEFAULT_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_40: *mut zval = &raw mut const_BACKOFF_ALGORITHM_DEFAULT_value;
-    (*__z_40).value.lval = 0 as zend_long;
-    (*__z_40).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_DEFAULT_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BACKOFF_ALGORITHM_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BACKOFF_ALGORITHM_DEFAULT_name,
-        &raw mut const_BACKOFF_ALGORITHM_DEFAULT_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_BACKOFF_ALGORITHM_DEFAULT_name as *mut zend_string);
-    let mut const_BACKOFF_ALGORITHM_CONSTANT_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_41: *mut zval = &raw mut const_BACKOFF_ALGORITHM_CONSTANT_value;
-    (*__z_41).value.lval = 6 as zend_long;
-    (*__z_41).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_CONSTANT_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BACKOFF_ALGORITHM_CONSTANT\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BACKOFF_ALGORITHM_CONSTANT_name,
-        &raw mut const_BACKOFF_ALGORITHM_CONSTANT_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_BACKOFF_ALGORITHM_CONSTANT_name as *mut zend_string);
-    let mut const_BACKOFF_ALGORITHM_UNIFORM_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_42: *mut zval = &raw mut const_BACKOFF_ALGORITHM_UNIFORM_value;
-    (*__z_42).value.lval = 5 as zend_long;
-    (*__z_42).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_UNIFORM_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BACKOFF_ALGORITHM_UNIFORM\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BACKOFF_ALGORITHM_UNIFORM_name,
-        &raw mut const_BACKOFF_ALGORITHM_UNIFORM_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_BACKOFF_ALGORITHM_UNIFORM_name as *mut zend_string);
-    let mut const_BACKOFF_ALGORITHM_EXPONENTIAL_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_43: *mut zval = &raw mut const_BACKOFF_ALGORITHM_EXPONENTIAL_value;
-    (*__z_43).value.lval = 4 as zend_long;
-    (*__z_43).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_EXPONENTIAL_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BACKOFF_ALGORITHM_EXPONENTIAL\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BACKOFF_ALGORITHM_EXPONENTIAL_name,
-        &raw mut const_BACKOFF_ALGORITHM_EXPONENTIAL_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_BACKOFF_ALGORITHM_EXPONENTIAL_name as *mut zend_string);
-    let mut const_BACKOFF_ALGORITHM_FULL_JITTER_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_44: *mut zval = &raw mut const_BACKOFF_ALGORITHM_FULL_JITTER_value;
-    (*__z_44).value.lval = 2 as zend_long;
-    (*__z_44).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_FULL_JITTER_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BACKOFF_ALGORITHM_FULL_JITTER\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BACKOFF_ALGORITHM_FULL_JITTER_name,
-        &raw mut const_BACKOFF_ALGORITHM_FULL_JITTER_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_BACKOFF_ALGORITHM_FULL_JITTER_name as *mut zend_string);
-    let mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_45: *mut zval = &raw mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_value;
-    (*__z_45).value.lval = 3 as zend_long;
-    (*__z_45).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BACKOFF_ALGORITHM_EQUAL_JITTER\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BACKOFF_ALGORITHM_EQUAL_JITTER_name,
-        &raw mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_BACKOFF_ALGORITHM_EQUAL_JITTER_name as *mut zend_string);
-    let mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_46: *mut zval = &raw mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_value;
-    (*__z_46).value.lval = 1 as zend_long;
-    (*__z_46).u1.type_info = IS_LONG as uint32_t;
-    let mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"BACKOFF_ALGORITHM_DECORRELATED_JITTER\0" as *const u8
-            as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 38]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name,
-        &raw mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(
-        const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name as *mut zend_string,
-    );
-    let mut const_OPT_BACKOFF_BASE_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_47: *mut zval = &raw mut const_OPT_BACKOFF_BASE_value;
-    (*__z_47).value.lval = 13 as zend_long;
-    (*__z_47).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_BACKOFF_BASE_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_BACKOFF_BASE\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_BACKOFF_BASE_name,
-        &raw mut const_OPT_BACKOFF_BASE_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_BACKOFF_BASE_name as *mut zend_string);
-    let mut const_OPT_BACKOFF_CAP_value: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    let mut __z_48: *mut zval = &raw mut const_OPT_BACKOFF_CAP_value;
-    (*__z_48).value.lval = 14 as zend_long;
-    (*__z_48).u1.type_info = IS_LONG as uint32_t;
-    let mut const_OPT_BACKOFF_CAP_name: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"OPT_BACKOFF_CAP\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_declare_class_constant_ex(
-        class_entry,
-        const_OPT_BACKOFF_CAP_name,
-        &raw mut const_OPT_BACKOFF_CAP_value,
-        ZEND_ACC_PUBLIC,
-        ::core::ptr::null_mut::<zend_string>(),
-    );
-    zend_string_release(const_OPT_BACKOFF_CAP_name as *mut zend_string);
-    let mut attribute_name_SensitiveParameter_func___construct_arg0_0: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_add_parameter_attribute(
-        zend_hash_str_find_ptr(
-            &raw mut (*class_entry).function_table,
-            b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as *mut zend_function,
-        0 as uint32_t,
-        attribute_name_SensitiveParameter_func___construct_arg0_0,
-        0 as uint32_t,
-    );
-    zend_string_release(
-        attribute_name_SensitiveParameter_func___construct_arg0_0 as *mut zend_string,
-    );
-    let mut attribute_name_SensitiveParameter_func_auth_arg0_0: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_add_parameter_attribute(
-        zend_hash_str_find_ptr(
-            &raw mut (*class_entry).function_table,
-            b"auth\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as *mut zend_function,
-        0 as uint32_t,
-        attribute_name_SensitiveParameter_func_auth_arg0_0,
-        0 as uint32_t,
-    );
-    zend_string_release(
-        attribute_name_SensitiveParameter_func_auth_arg0_0 as *mut zend_string,
-    );
-    let mut attribute_name_SensitiveParameter_func_connect_arg6_0: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_add_parameter_attribute(
-        zend_hash_str_find_ptr(
-            &raw mut (*class_entry).function_table,
-            b"connect\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as *mut zend_function,
-        6 as uint32_t,
-        attribute_name_SensitiveParameter_func_connect_arg6_0,
-        0 as uint32_t,
-    );
-    zend_string_release(
-        attribute_name_SensitiveParameter_func_connect_arg6_0 as *mut zend_string,
-    );
-    let mut attribute_name_SensitiveParameter_func_migrate_arg7_0: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_add_parameter_attribute(
-        zend_hash_str_find_ptr(
-            &raw mut (*class_entry).function_table,
-            b"migrate\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as *mut zend_function,
-        7 as uint32_t,
-        attribute_name_SensitiveParameter_func_migrate_arg7_0,
-        0 as uint32_t,
-    );
-    zend_string_release(
-        attribute_name_SensitiveParameter_func_migrate_arg7_0 as *mut zend_string,
-    );
-    let mut attribute_name_SensitiveParameter_func_open_arg6_0: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_add_parameter_attribute(
-        zend_hash_str_find_ptr(
-            &raw mut (*class_entry).function_table,
-            b"open\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as *mut zend_function,
-        6 as uint32_t,
-        attribute_name_SensitiveParameter_func_open_arg6_0,
-        0 as uint32_t,
-    );
-    zend_string_release(
-        attribute_name_SensitiveParameter_func_open_arg6_0 as *mut zend_string,
-    );
-    let mut attribute_name_SensitiveParameter_func_pconnect_arg6_0: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_add_parameter_attribute(
-        zend_hash_str_find_ptr(
-            &raw mut (*class_entry).function_table,
-            b"pconnect\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as *mut zend_function,
-        6 as uint32_t,
-        attribute_name_SensitiveParameter_func_pconnect_arg6_0,
-        0 as uint32_t,
-    );
-    zend_string_release(
-        attribute_name_SensitiveParameter_func_pconnect_arg6_0 as *mut zend_string,
-    );
-    let mut attribute_name_SensitiveParameter_func_popen_arg6_0: *mut zend_string = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
-        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
-            .wrapping_sub(1 as size_t),
-        true,
-    ) as *mut zend_string;
-    zend_add_parameter_attribute(
-        zend_hash_str_find_ptr(
-            &raw mut (*class_entry).function_table,
-            b"popen\0" as *const u8 as *const ::core::ffi::c_char,
-            (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
-                .wrapping_sub(1 as size_t),
-        ) as *mut zend_function,
-        6 as uint32_t,
-        attribute_name_SensitiveParameter_func_popen_arg6_0,
-        0 as uint32_t,
-    );
-    zend_string_release(
-        attribute_name_SensitiveParameter_func_popen_arg6_0 as *mut zend_string,
-    );
-    return class_entry;
-}
-unsafe fn register_class_RedisBlessScanIterator(
-    mut class_entry_Iterator: *mut zend_class_entry,
-) -> *mut zend_class_entry {
-    let mut ce: zend_class_entry = _zend_class_entry {
-        type_0: 0,
-        name: ::core::ptr::null_mut::<zend_string>(),
-        c2rust_unnamed: C2RustUnnamed_13 {
-            parent: ::core::ptr::null_mut::<zend_class_entry>(),
-        },
-        refcount: 0,
-        ce_flags: 0,
-        default_properties_count: 0,
-        default_static_members_count: 0,
-        default_properties_table: ::core::ptr::null_mut::<zval>(),
-        default_static_members_table: ::core::ptr::null_mut::<zval>(),
-        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
-        function_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        properties_info: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        constants_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
-        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
-        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
-        constructor: ::core::ptr::null_mut::<zend_function>(),
-        destructor: ::core::ptr::null_mut::<zend_function>(),
-        clone: ::core::ptr::null_mut::<zend_function>(),
-        __get: ::core::ptr::null_mut::<zend_function>(),
-        __set: ::core::ptr::null_mut::<zend_function>(),
-        __unset: ::core::ptr::null_mut::<zend_function>(),
-        __isset: ::core::ptr::null_mut::<zend_function>(),
-        __call: ::core::ptr::null_mut::<zend_function>(),
-        __callstatic: ::core::ptr::null_mut::<zend_function>(),
-        __tostring: ::core::ptr::null_mut::<zend_function>(),
-        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
-        __serialize: ::core::ptr::null_mut::<zend_function>(),
-        __unserialize: ::core::ptr::null_mut::<zend_function>(),
-        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
-        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
-        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
-        c2rust_unnamed_0: C2RustUnnamed_12 {
-            create_object: None,
-        },
-        get_iterator: None,
-        get_static_method: None,
-        serialize: None,
-        unserialize: None,
-        num_interfaces: 0,
-        num_traits: 0,
-        num_hooked_props: 0,
-        num_hooked_prop_variance_checks: 0,
-        c2rust_unnamed_1: C2RustUnnamed_11 {
-            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
-        },
-        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
-        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
-        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
-        attributes: ::core::ptr::null_mut::<HashTable>(),
-        enum_backing_type: 0,
-        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
-        doc_comment: ::core::ptr::null_mut::<zend_string>(),
-        info: C2RustUnnamed_8 {
-            user: C2RustUnnamed_10 {
-                filename: ::core::ptr::null_mut::<zend_string>(),
-                line_start: 0,
-                line_end: 0,
-            },
-        },
-    };
-    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
-        zend_class_entry,
-    >();
-    memset(
-        &raw mut ce as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<zend_class_entry>() as size_t,
-    );
-    ce.name = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"RedisBlessScanIterator\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"RedisBlessScanIterator\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = &raw const class_RedisBlessScanIterator_methods
-        as *const zend_function_entry as *const _zend_function_entry;
-    class_entry = zend_register_internal_class_with_flags(
-        &raw mut ce,
-        ::core::ptr::null_mut::<zend_class_entry>(),
-        (ZEND_ACC_FINAL | ZEND_ACC_NOT_SERIALIZABLE) as uint32_t,
-    );
-    zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Iterator);
-    return class_entry;
-}
-unsafe fn register_class_RedisException(
-    mut class_entry_RuntimeException: *mut zend_class_entry,
-) -> *mut zend_class_entry {
-    let mut ce: zend_class_entry = _zend_class_entry {
-        type_0: 0,
-        name: ::core::ptr::null_mut::<zend_string>(),
-        c2rust_unnamed: C2RustUnnamed_13 {
-            parent: ::core::ptr::null_mut::<zend_class_entry>(),
-        },
-        refcount: 0,
-        ce_flags: 0,
-        default_properties_count: 0,
-        default_static_members_count: 0,
-        default_properties_table: ::core::ptr::null_mut::<zval>(),
-        default_static_members_table: ::core::ptr::null_mut::<zval>(),
-        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
-        function_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        properties_info: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        constants_table: _zend_array {
-            gc: _zend_refcounted_h {
-                refcount: 0,
-                u: C2RustUnnamed_5 { type_info: 0 },
-            },
-            u: C2RustUnnamed_6 {
-                v: C2RustUnnamed_7 {
-                    flags: 0,
-                    _unused: 0,
-                    nIteratorsCount: 0,
-                    _unused2: 0,
-                },
-            },
-            nTableMask: 0,
-            c2rust_unnamed: C2RustUnnamed_4 {
-                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
-            },
-            nNumUsed: 0,
-            nNumOfElements: 0,
-            nTableSize: 0,
-            nInternalPointer: 0,
-            nNextFreeElement: 0,
-            pDestructor: None,
-        },
-        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
-        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
-        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
-        constructor: ::core::ptr::null_mut::<zend_function>(),
-        destructor: ::core::ptr::null_mut::<zend_function>(),
-        clone: ::core::ptr::null_mut::<zend_function>(),
-        __get: ::core::ptr::null_mut::<zend_function>(),
-        __set: ::core::ptr::null_mut::<zend_function>(),
-        __unset: ::core::ptr::null_mut::<zend_function>(),
-        __isset: ::core::ptr::null_mut::<zend_function>(),
-        __call: ::core::ptr::null_mut::<zend_function>(),
-        __callstatic: ::core::ptr::null_mut::<zend_function>(),
-        __tostring: ::core::ptr::null_mut::<zend_function>(),
-        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
-        __serialize: ::core::ptr::null_mut::<zend_function>(),
-        __unserialize: ::core::ptr::null_mut::<zend_function>(),
-        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
-        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
-        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
-        c2rust_unnamed_0: C2RustUnnamed_12 {
-            create_object: None,
-        },
-        get_iterator: None,
-        get_static_method: None,
-        serialize: None,
-        unserialize: None,
-        num_interfaces: 0,
-        num_traits: 0,
-        num_hooked_props: 0,
-        num_hooked_prop_variance_checks: 0,
-        c2rust_unnamed_1: C2RustUnnamed_11 {
-            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
-        },
-        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
-        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
-        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
-        attributes: ::core::ptr::null_mut::<HashTable>(),
-        enum_backing_type: 0,
-        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
-        doc_comment: ::core::ptr::null_mut::<zend_string>(),
-        info: C2RustUnnamed_8 {
-            user: C2RustUnnamed_10 {
-                filename: ::core::ptr::null_mut::<zend_string>(),
-                line_start: 0,
-                line_end: 0,
-            },
-        },
-    };
-    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
-        zend_class_entry,
-    >();
-    memset(
-        &raw mut ce as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<zend_class_entry>() as size_t,
-    );
-    ce.name = zend_string_init_interned
-        .expect(
-            "non-null function pointer",
-        )(
-        b"RedisException\0" as *const u8 as *const ::core::ffi::c_char,
-        strlen(b"RedisException\0" as *const u8 as *const ::core::ffi::c_char),
-        true,
-    ) as *mut zend_string;
-    ce.default_object_handlers = &raw const std_object_handlers as *const _;
-    ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
-    class_entry = zend_register_internal_class_with_flags(
-        &raw mut ce,
-        class_entry_RuntimeException,
-        0 as uint32_t,
-    );
-    return class_entry;
-}
-pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
-pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 0 as ::core::ffi::c_long;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 0 as ::core::ffi::c_int;
-use php_zend_helpers::zend_add_parameter_attribute;
-
-pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
-    class_RedisBlessScanIterator_methods = [
-        _zend_function_entry {
-            fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_RedisBlessScanIterator_current
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Redis_getAuth.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_RedisBlessScanIterator_key
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Redis_getAuth.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_RedisBlessScanIterator_next
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Redis_clearTransferredBytes.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_RedisBlessScanIterator_rewind
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Redis_clearTransferredBytes.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_RedisBlessScanIterator_valid
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Redis_clearLastError.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<
-                zend_frameless_function_info,
-            >(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    class_Redis_methods = [
+static class_Redis_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 304]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -51675,7 +49535,2129 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
+static class_RedisBlessScanIterator_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 6]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"current\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_RedisBlessScanIterator_current
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Redis_getAuth.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"key\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_RedisBlessScanIterator_key
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Redis_getAuth.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"next\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_RedisBlessScanIterator_next
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Redis_clearTransferredBytes.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"rewind\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_RedisBlessScanIterator_rewind
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Redis_clearTransferredBytes.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"valid\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_RedisBlessScanIterator_valid
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Redis_clearLastError.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<
+                zend_frameless_function_info,
+            >(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
+unsafe fn register_class_Redis() -> *mut zend_class_entry {
+    let mut ce: zend_class_entry = _zend_class_entry {
+        type_0: 0,
+        name: ::core::ptr::null_mut::<zend_string>(),
+        c2rust_unnamed: C2RustUnnamed_13 {
+            parent: ::core::ptr::null_mut::<zend_class_entry>(),
+        },
+        refcount: 0,
+        ce_flags: 0,
+        default_properties_count: 0,
+        default_static_members_count: 0,
+        default_properties_table: ::core::ptr::null_mut::<zval>(),
+        default_static_members_table: ::core::ptr::null_mut::<zval>(),
+        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
+        function_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        properties_info: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        constants_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
+        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
+        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
+        constructor: ::core::ptr::null_mut::<zend_function>(),
+        destructor: ::core::ptr::null_mut::<zend_function>(),
+        clone: ::core::ptr::null_mut::<zend_function>(),
+        __get: ::core::ptr::null_mut::<zend_function>(),
+        __set: ::core::ptr::null_mut::<zend_function>(),
+        __unset: ::core::ptr::null_mut::<zend_function>(),
+        __isset: ::core::ptr::null_mut::<zend_function>(),
+        __call: ::core::ptr::null_mut::<zend_function>(),
+        __callstatic: ::core::ptr::null_mut::<zend_function>(),
+        __tostring: ::core::ptr::null_mut::<zend_function>(),
+        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
+        __serialize: ::core::ptr::null_mut::<zend_function>(),
+        __unserialize: ::core::ptr::null_mut::<zend_function>(),
+        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
+        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
+        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
+        c2rust_unnamed_0: C2RustUnnamed_12 {
+            create_object: None,
+        },
+        get_iterator: None,
+        get_static_method: None,
+        serialize: None,
+        unserialize: None,
+        num_interfaces: 0,
+        num_traits: 0,
+        num_hooked_props: 0,
+        num_hooked_prop_variance_checks: 0,
+        c2rust_unnamed_1: C2RustUnnamed_11 {
+            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
+        },
+        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
+        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
+        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
+        attributes: ::core::ptr::null_mut::<HashTable>(),
+        enum_backing_type: 0,
+        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
+        doc_comment: ::core::ptr::null_mut::<zend_string>(),
+        info: C2RustUnnamed_8 {
+            user: C2RustUnnamed_10 {
+                filename: ::core::ptr::null_mut::<zend_string>(),
+                line_start: 0,
+                line_end: 0,
+            },
+        },
+    };
+    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
+        zend_class_entry,
+    >();
+    memset(
+        &raw mut ce as *mut ::core::ffi::c_void,
+        0 as ::core::ffi::c_int,
+        ::core::mem::size_of::<zend_class_entry>() as size_t,
+    );
+    ce.name = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"Redis\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"Redis\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = &raw const class_Redis_methods
+        as *const zend_function_entry as *const _zend_function_entry;
+    class_entry = zend_register_internal_class_with_flags(
+        &raw mut ce,
+        ::core::ptr::null_mut::<zend_class_entry>(),
+        ZEND_ACC_NOT_SERIALIZABLE as uint32_t,
+    );
+    let mut const_REDIS_NOT_FOUND_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z: *mut zval = &raw mut const_REDIS_NOT_FOUND_value;
+    (*__z).value.lval = 0 as zend_long;
+    (*__z).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_NOT_FOUND_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_NOT_FOUND\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_NOT_FOUND_name,
+        &raw mut const_REDIS_NOT_FOUND_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_NOT_FOUND_name as *mut zend_string);
+    let mut const_REDIS_STRING_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_0: *mut zval = &raw mut const_REDIS_STRING_value;
+    (*__z_0).value.lval = 1 as zend_long;
+    (*__z_0).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_STRING_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_STRING\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_STRING_name,
+        &raw mut const_REDIS_STRING_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_STRING_name as *mut zend_string);
+    let mut const_REDIS_SET_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_1: *mut zval = &raw mut const_REDIS_SET_value;
+    (*__z_1).value.lval = 2 as zend_long;
+    (*__z_1).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_SET_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_SET\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 10]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_SET_name,
+        &raw mut const_REDIS_SET_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_SET_name as *mut zend_string);
+    let mut const_REDIS_LIST_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_2: *mut zval = &raw mut const_REDIS_LIST_value;
+    (*__z_2).value.lval = 3 as zend_long;
+    (*__z_2).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_LIST_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_LIST\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_LIST_name,
+        &raw mut const_REDIS_LIST_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_LIST_name as *mut zend_string);
+    let mut const_REDIS_ZSET_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_3: *mut zval = &raw mut const_REDIS_ZSET_value;
+    (*__z_3).value.lval = 4 as zend_long;
+    (*__z_3).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_ZSET_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_ZSET\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_ZSET_name,
+        &raw mut const_REDIS_ZSET_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_ZSET_name as *mut zend_string);
+    let mut const_REDIS_HASH_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_4: *mut zval = &raw mut const_REDIS_HASH_value;
+    (*__z_4).value.lval = 5 as zend_long;
+    (*__z_4).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_HASH_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_HASH\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_HASH_name,
+        &raw mut const_REDIS_HASH_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_HASH_name as *mut zend_string);
+    let mut const_REDIS_STREAM_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_5: *mut zval = &raw mut const_REDIS_STREAM_value;
+    (*__z_5).value.lval = 6 as zend_long;
+    (*__z_5).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_STREAM_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_STREAM\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_STREAM_name,
+        &raw mut const_REDIS_STREAM_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_STREAM_name as *mut zend_string);
+    let mut const_REDIS_VECTORSET_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_6: *mut zval = &raw mut const_REDIS_VECTORSET_value;
+    (*__z_6).value.lval = 7 as zend_long;
+    (*__z_6).u1.type_info = IS_LONG as uint32_t;
+    let mut const_REDIS_VECTORSET_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"REDIS_VECTORSET\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_REDIS_VECTORSET_name,
+        &raw mut const_REDIS_VECTORSET_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_REDIS_VECTORSET_name as *mut zend_string);
+    let mut const_ATOMIC_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_7: *mut zval = &raw mut const_ATOMIC_value;
+    (*__z_7).value.lval = 0 as zend_long;
+    (*__z_7).u1.type_info = IS_LONG as uint32_t;
+    let mut const_ATOMIC_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"ATOMIC\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_ATOMIC_name,
+        &raw mut const_ATOMIC_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_ATOMIC_name as *mut zend_string);
+    let mut const_MULTI_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_8: *mut zval = &raw mut const_MULTI_value;
+    (*__z_8).value.lval = 1 as zend_long;
+    (*__z_8).u1.type_info = IS_LONG as uint32_t;
+    let mut const_MULTI_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"MULTI\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_MULTI_name,
+        &raw mut const_MULTI_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_MULTI_name as *mut zend_string);
+    let mut const_PIPELINE_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_9: *mut zval = &raw mut const_PIPELINE_value;
+    (*__z_9).value.lval = 2 as zend_long;
+    (*__z_9).u1.type_info = IS_LONG as uint32_t;
+    let mut const_PIPELINE_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"PIPELINE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_PIPELINE_name,
+        &raw mut const_PIPELINE_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_PIPELINE_name as *mut zend_string);
+    let mut const_OPT_SERIALIZER_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_10: *mut zval = &raw mut const_OPT_SERIALIZER_value;
+    (*__z_10).value.lval = 1 as zend_long;
+    (*__z_10).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_SERIALIZER_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_SERIALIZER\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_SERIALIZER_name,
+        &raw mut const_OPT_SERIALIZER_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_SERIALIZER_name as *mut zend_string);
+    let mut const_OPT_PREFIX_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_11: *mut zval = &raw mut const_OPT_PREFIX_value;
+    (*__z_11).value.lval = 2 as zend_long;
+    (*__z_11).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_PREFIX_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_PREFIX\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_PREFIX_name,
+        &raw mut const_OPT_PREFIX_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_PREFIX_name as *mut zend_string);
+    let mut const_OPT_READ_TIMEOUT_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_12: *mut zval = &raw mut const_OPT_READ_TIMEOUT_value;
+    (*__z_12).value.lval = 3 as zend_long;
+    (*__z_12).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_READ_TIMEOUT_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_READ_TIMEOUT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_READ_TIMEOUT_name,
+        &raw mut const_OPT_READ_TIMEOUT_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_READ_TIMEOUT_name as *mut zend_string);
+    let mut const_OPT_TCP_KEEPALIVE_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_13: *mut zval = &raw mut const_OPT_TCP_KEEPALIVE_value;
+    (*__z_13).value.lval = 6 as zend_long;
+    (*__z_13).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_TCP_KEEPALIVE_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_TCP_KEEPALIVE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_TCP_KEEPALIVE_name,
+        &raw mut const_OPT_TCP_KEEPALIVE_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_TCP_KEEPALIVE_name as *mut zend_string);
+    let mut const_OPT_COMPRESSION_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_14: *mut zval = &raw mut const_OPT_COMPRESSION_value;
+    (*__z_14).value.lval = 7 as zend_long;
+    (*__z_14).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_COMPRESSION_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_COMPRESSION\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_COMPRESSION_name,
+        &raw mut const_OPT_COMPRESSION_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_COMPRESSION_name as *mut zend_string);
+    let mut const_OPT_REPLY_LITERAL_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_15: *mut zval = &raw mut const_OPT_REPLY_LITERAL_value;
+    (*__z_15).value.lval = 8 as zend_long;
+    (*__z_15).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_REPLY_LITERAL_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_REPLY_LITERAL\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 18]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_REPLY_LITERAL_name,
+        &raw mut const_OPT_REPLY_LITERAL_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_REPLY_LITERAL_name as *mut zend_string);
+    let mut const_OPT_COMPRESSION_LEVEL_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_16: *mut zval = &raw mut const_OPT_COMPRESSION_LEVEL_value;
+    (*__z_16).value.lval = 9 as zend_long;
+    (*__z_16).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_COMPRESSION_LEVEL_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_COMPRESSION_LEVEL\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_COMPRESSION_LEVEL_name,
+        &raw mut const_OPT_COMPRESSION_LEVEL_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_COMPRESSION_LEVEL_name as *mut zend_string);
+    let mut const_OPT_NULL_MULTIBULK_AS_NULL_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_17: *mut zval = &raw mut const_OPT_NULL_MULTIBULK_AS_NULL_value;
+    (*__z_17).value.lval = 10 as zend_long;
+    (*__z_17).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_NULL_MULTIBULK_AS_NULL_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_NULL_MULTIBULK_AS_NULL\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_NULL_MULTIBULK_AS_NULL_name,
+        &raw mut const_OPT_NULL_MULTIBULK_AS_NULL_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_NULL_MULTIBULK_AS_NULL_name as *mut zend_string);
+    let mut const_OPT_PACK_IGNORE_NUMBERS_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_18: *mut zval = &raw mut const_OPT_PACK_IGNORE_NUMBERS_value;
+    (*__z_18).value.lval = 15 as zend_long;
+    (*__z_18).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_PACK_IGNORE_NUMBERS_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_PACK_IGNORE_NUMBERS\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 24]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_PACK_IGNORE_NUMBERS_name,
+        &raw mut const_OPT_PACK_IGNORE_NUMBERS_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_PACK_IGNORE_NUMBERS_name as *mut zend_string);
+    let mut const_SERIALIZER_NONE_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_19: *mut zval = &raw mut const_SERIALIZER_NONE_value;
+    (*__z_19).value.lval = REDIS_SERIALIZER_NONE as ::core::ffi::c_int as zend_long;
+    (*__z_19).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SERIALIZER_NONE_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SERIALIZER_NONE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SERIALIZER_NONE_name,
+        &raw mut const_SERIALIZER_NONE_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SERIALIZER_NONE_name as *mut zend_string);
+    let mut const_SERIALIZER_PHP_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_20: *mut zval = &raw mut const_SERIALIZER_PHP_value;
+    (*__z_20).value.lval = REDIS_SERIALIZER_PHP as ::core::ffi::c_int as zend_long;
+    (*__z_20).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SERIALIZER_PHP_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SERIALIZER_PHP\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 15]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SERIALIZER_PHP_name,
+        &raw mut const_SERIALIZER_PHP_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SERIALIZER_PHP_name as *mut zend_string);
+    let mut const_SERIALIZER_IGBINARY_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_igbinary: *mut zval = &raw mut const_SERIALIZER_IGBINARY_value;
+    (*__z_igbinary).value.lval = REDIS_SERIALIZER_IGBINARY as ::core::ffi::c_int as zend_long;
+    (*__z_igbinary).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SERIALIZER_IGBINARY_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SERIALIZER_IGBINARY\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 20]>()
+            as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as ::core::ffi::c_int != 0,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SERIALIZER_IGBINARY_name,
+        &raw mut const_SERIALIZER_IGBINARY_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SERIALIZER_IGBINARY_name as *mut zend_string);
+    let mut const_SERIALIZER_MSGPACK_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_msgpack: *mut zval = &raw mut const_SERIALIZER_MSGPACK_value;
+    (*__z_msgpack).value.lval = REDIS_SERIALIZER_MSGPACK as ::core::ffi::c_int as zend_long;
+    (*__z_msgpack).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SERIALIZER_MSGPACK_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SERIALIZER_MSGPACK\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>()
+            as size_t)
+            .wrapping_sub(1 as size_t),
+        1 as ::core::ffi::c_int != 0,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SERIALIZER_MSGPACK_name,
+        &raw mut const_SERIALIZER_MSGPACK_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SERIALIZER_MSGPACK_name as *mut zend_string);
+    let mut const_SERIALIZER_JSON_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_21: *mut zval = &raw mut const_SERIALIZER_JSON_value;
+    (*__z_21).value.lval = REDIS_SERIALIZER_JSON as ::core::ffi::c_int as zend_long;
+    (*__z_21).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SERIALIZER_JSON_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SERIALIZER_JSON\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SERIALIZER_JSON_name,
+        &raw mut const_SERIALIZER_JSON_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SERIALIZER_JSON_name as *mut zend_string);
+    let mut const_COMPRESSION_NONE_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_22: *mut zval = &raw mut const_COMPRESSION_NONE_value;
+    (*__z_22).value.lval = 0 as zend_long;
+    (*__z_22).u1.type_info = IS_LONG as uint32_t;
+    let mut const_COMPRESSION_NONE_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"COMPRESSION_NONE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_COMPRESSION_NONE_name,
+        &raw mut const_COMPRESSION_NONE_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_COMPRESSION_NONE_name as *mut zend_string);
+    let mut const_COMPRESSION_LZF_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_23: *mut zval = &raw mut const_COMPRESSION_LZF_value;
+    (*__z_23).value.lval = 1 as zend_long;
+    (*__z_23).u1.type_info = IS_LONG as uint32_t;
+    let mut const_COMPRESSION_LZF_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"COMPRESSION_LZF\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_COMPRESSION_LZF_name,
+        &raw mut const_COMPRESSION_LZF_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_COMPRESSION_LZF_name as *mut zend_string);
+    let mut const_COMPRESSION_ZSTD_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_24: *mut zval = &raw mut const_COMPRESSION_ZSTD_value;
+    (*__z_24).value.lval = 2 as zend_long;
+    (*__z_24).u1.type_info = IS_LONG as uint32_t;
+    let mut const_COMPRESSION_ZSTD_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"COMPRESSION_ZSTD\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_COMPRESSION_ZSTD_name,
+        &raw mut const_COMPRESSION_ZSTD_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_COMPRESSION_ZSTD_name as *mut zend_string);
+    let mut const_COMPRESSION_ZSTD_DEFAULT_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_25: *mut zval = &raw mut const_COMPRESSION_ZSTD_DEFAULT_value;
+    (*__z_25).value.lval = 3 as zend_long;
+    (*__z_25).u1.type_info = IS_LONG as uint32_t;
+    let mut const_COMPRESSION_ZSTD_DEFAULT_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"COMPRESSION_ZSTD_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 25]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_COMPRESSION_ZSTD_DEFAULT_name,
+        &raw mut const_COMPRESSION_ZSTD_DEFAULT_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_COMPRESSION_ZSTD_DEFAULT_name as *mut zend_string);
+    let mut const_COMPRESSION_ZSTD_MIN_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_26: *mut zval = &raw mut const_COMPRESSION_ZSTD_MIN_value;
+    (*__z_26).value.lval = ZSTD_minCLevel() as zend_long;
+    (*__z_26).u1.type_info = IS_LONG as uint32_t;
+    let mut const_COMPRESSION_ZSTD_MIN_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"COMPRESSION_ZSTD_MIN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_COMPRESSION_ZSTD_MIN_name,
+        &raw mut const_COMPRESSION_ZSTD_MIN_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_COMPRESSION_ZSTD_MIN_name as *mut zend_string);
+    let mut const_COMPRESSION_ZSTD_MAX_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_27: *mut zval = &raw mut const_COMPRESSION_ZSTD_MAX_value;
+    (*__z_27).value.lval = ZSTD_maxCLevel() as zend_long;
+    (*__z_27).u1.type_info = IS_LONG as uint32_t;
+    let mut const_COMPRESSION_ZSTD_MAX_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"COMPRESSION_ZSTD_MAX\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 21]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_COMPRESSION_ZSTD_MAX_name,
+        &raw mut const_COMPRESSION_ZSTD_MAX_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_COMPRESSION_ZSTD_MAX_name as *mut zend_string);
+    let mut const_COMPRESSION_LZ4_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_28: *mut zval = &raw mut const_COMPRESSION_LZ4_value;
+    (*__z_28).value.lval = 3 as zend_long;
+    (*__z_28).u1.type_info = IS_LONG as uint32_t;
+    let mut const_COMPRESSION_LZ4_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"COMPRESSION_LZ4\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_COMPRESSION_LZ4_name,
+        &raw mut const_COMPRESSION_LZ4_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_COMPRESSION_LZ4_name as *mut zend_string);
+    let mut const_OPT_SCAN_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_29: *mut zval = &raw mut const_OPT_SCAN_value;
+    (*__z_29).value.lval = 4 as zend_long;
+    (*__z_29).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_SCAN_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_SCAN\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_SCAN_name,
+        &raw mut const_OPT_SCAN_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_SCAN_name as *mut zend_string);
+    let mut const_SCAN_RETRY_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_30: *mut zval = &raw mut const_SCAN_RETRY_value;
+    (*__z_30).value.lval = 1 as zend_long;
+    (*__z_30).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SCAN_RETRY_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SCAN_RETRY\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 11]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SCAN_RETRY_name,
+        &raw mut const_SCAN_RETRY_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SCAN_RETRY_name as *mut zend_string);
+    let mut const_SCAN_NORETRY_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_31: *mut zval = &raw mut const_SCAN_NORETRY_value;
+    (*__z_31).value.lval = 0 as zend_long;
+    (*__z_31).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SCAN_NORETRY_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SCAN_NORETRY\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 13]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SCAN_NORETRY_name,
+        &raw mut const_SCAN_NORETRY_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SCAN_NORETRY_name as *mut zend_string);
+    let mut const_SCAN_PREFIX_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_32: *mut zval = &raw mut const_SCAN_PREFIX_value;
+    (*__z_32).value.lval = 2 as zend_long;
+    (*__z_32).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SCAN_PREFIX_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SCAN_PREFIX\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SCAN_PREFIX_name,
+        &raw mut const_SCAN_PREFIX_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SCAN_PREFIX_name as *mut zend_string);
+    let mut const_SCAN_NOPREFIX_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_33: *mut zval = &raw mut const_SCAN_NOPREFIX_value;
+    (*__z_33).value.lval = 3 as zend_long;
+    (*__z_33).u1.type_info = IS_LONG as uint32_t;
+    let mut const_SCAN_NOPREFIX_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SCAN_NOPREFIX\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_SCAN_NOPREFIX_name,
+        &raw mut const_SCAN_NOPREFIX_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_SCAN_NOPREFIX_name as *mut zend_string);
+    let mut const_BEFORE_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut const_BEFORE_value_str: *mut zend_string = zend_string_init(
+        b"before\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"before\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    let mut __z_34: *mut zval = &raw mut const_BEFORE_value;
+    let mut __s: *mut zend_string = const_BEFORE_value_str;
+    (*__z_34).value.str_0 = __s as *mut zend_string;
+    (*__z_34).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t)
+    {
+        IS_INTERNED_STRING_EX
+    } else {
+        IS_STRING_EX
+    }) as uint32_t;
+    let mut const_BEFORE_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BEFORE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 7]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BEFORE_name,
+        &raw mut const_BEFORE_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_BEFORE_name as *mut zend_string);
+    let mut const_AFTER_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut const_AFTER_value_str: *mut zend_string = zend_string_init(
+        b"after\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"after\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    let mut __z_35: *mut zval = &raw mut const_AFTER_value;
+    let mut __s_0: *mut zend_string = const_AFTER_value_str;
+    (*__z_35).value.str_0 = __s_0 as *mut zend_string;
+    (*__z_35).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_0).gc.u.type_info), IS_STR_INTERNED as uint32_t)
+    {
+        IS_INTERNED_STRING_EX
+    } else {
+        IS_STRING_EX
+    }) as uint32_t;
+    let mut const_AFTER_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"AFTER\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_AFTER_name,
+        &raw mut const_AFTER_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_AFTER_name as *mut zend_string);
+    let mut const_LEFT_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut const_LEFT_value_str: *mut zend_string = zend_string_init(
+        b"left\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"left\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    let mut __z_36: *mut zval = &raw mut const_LEFT_value;
+    let mut __s_1: *mut zend_string = const_LEFT_value_str;
+    (*__z_36).value.str_0 = __s_1 as *mut zend_string;
+    (*__z_36).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_1).gc.u.type_info), IS_STR_INTERNED as uint32_t)
+    {
+        IS_INTERNED_STRING_EX
+    } else {
+        IS_STRING_EX
+    }) as uint32_t;
+    let mut const_LEFT_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"LEFT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_LEFT_name,
+        &raw mut const_LEFT_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_LEFT_name as *mut zend_string);
+    let mut const_RIGHT_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut const_RIGHT_value_str: *mut zend_string = zend_string_init(
+        b"right\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"right\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    let mut __z_37: *mut zval = &raw mut const_RIGHT_value;
+    let mut __s_2: *mut zend_string = const_RIGHT_value_str;
+    (*__z_37).value.str_0 = __s_2 as *mut zend_string;
+    (*__z_37).u1.type_info = (if php_zend_type_core::flags_any_set(zval_gc_flags((*__s_2).gc.u.type_info), IS_STR_INTERNED as uint32_t)
+    {
+        IS_INTERNED_STRING_EX
+    } else {
+        IS_STRING_EX
+    }) as uint32_t;
+    let mut const_RIGHT_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"RIGHT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_RIGHT_name,
+        &raw mut const_RIGHT_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_RIGHT_name as *mut zend_string);
+    let mut const_OPT_MAX_RETRIES_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_38: *mut zval = &raw mut const_OPT_MAX_RETRIES_value;
+    (*__z_38).value.lval = 11 as zend_long;
+    (*__z_38).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_MAX_RETRIES_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_MAX_RETRIES\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_MAX_RETRIES_name,
+        &raw mut const_OPT_MAX_RETRIES_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_MAX_RETRIES_name as *mut zend_string);
+    let mut const_OPT_BACKOFF_ALGORITHM_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_39: *mut zval = &raw mut const_OPT_BACKOFF_ALGORITHM_value;
+    (*__z_39).value.lval = 12 as zend_long;
+    (*__z_39).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_BACKOFF_ALGORITHM_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_BACKOFF_ALGORITHM\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 22]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_BACKOFF_ALGORITHM_name,
+        &raw mut const_OPT_BACKOFF_ALGORITHM_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_BACKOFF_ALGORITHM_name as *mut zend_string);
+    let mut const_BACKOFF_ALGORITHM_DEFAULT_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_40: *mut zval = &raw mut const_BACKOFF_ALGORITHM_DEFAULT_value;
+    (*__z_40).value.lval = 0 as zend_long;
+    (*__z_40).u1.type_info = IS_LONG as uint32_t;
+    let mut const_BACKOFF_ALGORITHM_DEFAULT_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BACKOFF_ALGORITHM_DEFAULT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BACKOFF_ALGORITHM_DEFAULT_name,
+        &raw mut const_BACKOFF_ALGORITHM_DEFAULT_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_BACKOFF_ALGORITHM_DEFAULT_name as *mut zend_string);
+    let mut const_BACKOFF_ALGORITHM_CONSTANT_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_41: *mut zval = &raw mut const_BACKOFF_ALGORITHM_CONSTANT_value;
+    (*__z_41).value.lval = 6 as zend_long;
+    (*__z_41).u1.type_info = IS_LONG as uint32_t;
+    let mut const_BACKOFF_ALGORITHM_CONSTANT_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BACKOFF_ALGORITHM_CONSTANT\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 27]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BACKOFF_ALGORITHM_CONSTANT_name,
+        &raw mut const_BACKOFF_ALGORITHM_CONSTANT_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_BACKOFF_ALGORITHM_CONSTANT_name as *mut zend_string);
+    let mut const_BACKOFF_ALGORITHM_UNIFORM_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_42: *mut zval = &raw mut const_BACKOFF_ALGORITHM_UNIFORM_value;
+    (*__z_42).value.lval = 5 as zend_long;
+    (*__z_42).u1.type_info = IS_LONG as uint32_t;
+    let mut const_BACKOFF_ALGORITHM_UNIFORM_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BACKOFF_ALGORITHM_UNIFORM\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 26]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BACKOFF_ALGORITHM_UNIFORM_name,
+        &raw mut const_BACKOFF_ALGORITHM_UNIFORM_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_BACKOFF_ALGORITHM_UNIFORM_name as *mut zend_string);
+    let mut const_BACKOFF_ALGORITHM_EXPONENTIAL_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_43: *mut zval = &raw mut const_BACKOFF_ALGORITHM_EXPONENTIAL_value;
+    (*__z_43).value.lval = 4 as zend_long;
+    (*__z_43).u1.type_info = IS_LONG as uint32_t;
+    let mut const_BACKOFF_ALGORITHM_EXPONENTIAL_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BACKOFF_ALGORITHM_EXPONENTIAL\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BACKOFF_ALGORITHM_EXPONENTIAL_name,
+        &raw mut const_BACKOFF_ALGORITHM_EXPONENTIAL_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_BACKOFF_ALGORITHM_EXPONENTIAL_name as *mut zend_string);
+    let mut const_BACKOFF_ALGORITHM_FULL_JITTER_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_44: *mut zval = &raw mut const_BACKOFF_ALGORITHM_FULL_JITTER_value;
+    (*__z_44).value.lval = 2 as zend_long;
+    (*__z_44).u1.type_info = IS_LONG as uint32_t;
+    let mut const_BACKOFF_ALGORITHM_FULL_JITTER_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BACKOFF_ALGORITHM_FULL_JITTER\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 30]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BACKOFF_ALGORITHM_FULL_JITTER_name,
+        &raw mut const_BACKOFF_ALGORITHM_FULL_JITTER_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_BACKOFF_ALGORITHM_FULL_JITTER_name as *mut zend_string);
+    let mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_45: *mut zval = &raw mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_value;
+    (*__z_45).value.lval = 3 as zend_long;
+    (*__z_45).u1.type_info = IS_LONG as uint32_t;
+    let mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BACKOFF_ALGORITHM_EQUAL_JITTER\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 31]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BACKOFF_ALGORITHM_EQUAL_JITTER_name,
+        &raw mut const_BACKOFF_ALGORITHM_EQUAL_JITTER_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_BACKOFF_ALGORITHM_EQUAL_JITTER_name as *mut zend_string);
+    let mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_46: *mut zval = &raw mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_value;
+    (*__z_46).value.lval = 1 as zend_long;
+    (*__z_46).u1.type_info = IS_LONG as uint32_t;
+    let mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"BACKOFF_ALGORITHM_DECORRELATED_JITTER\0" as *const u8
+            as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 38]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name,
+        &raw mut const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(
+        const_BACKOFF_ALGORITHM_DECORRELATED_JITTER_name as *mut zend_string,
+    );
+    let mut const_OPT_BACKOFF_BASE_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_47: *mut zval = &raw mut const_OPT_BACKOFF_BASE_value;
+    (*__z_47).value.lval = 13 as zend_long;
+    (*__z_47).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_BACKOFF_BASE_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_BACKOFF_BASE\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 17]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_BACKOFF_BASE_name,
+        &raw mut const_OPT_BACKOFF_BASE_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_BACKOFF_BASE_name as *mut zend_string);
+    let mut const_OPT_BACKOFF_CAP_value: zval = _zval_struct {
+        value: _zend_value { lval: 0 },
+        u1: C2RustUnnamed_0 { type_info: 0 },
+        u2: C2RustUnnamed { next: 0 },
+    };
+    let mut __z_48: *mut zval = &raw mut const_OPT_BACKOFF_CAP_value;
+    (*__z_48).value.lval = 14 as zend_long;
+    (*__z_48).u1.type_info = IS_LONG as uint32_t;
+    let mut const_OPT_BACKOFF_CAP_name: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"OPT_BACKOFF_CAP\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 16]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_declare_class_constant_ex(
+        class_entry,
+        const_OPT_BACKOFF_CAP_name,
+        &raw mut const_OPT_BACKOFF_CAP_value,
+        ZEND_ACC_PUBLIC,
+        ::core::ptr::null_mut::<zend_string>(),
+    );
+    zend_string_release(const_OPT_BACKOFF_CAP_name as *mut zend_string);
+    let mut attribute_name_SensitiveParameter_func___construct_arg0_0: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_add_parameter_attribute(
+        zend_hash_str_find_ptr(
+            &raw mut (*class_entry).function_table,
+            b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 12]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as *mut zend_function,
+        0 as uint32_t,
+        attribute_name_SensitiveParameter_func___construct_arg0_0,
+        0 as uint32_t,
+    );
+    zend_string_release(
+        attribute_name_SensitiveParameter_func___construct_arg0_0 as *mut zend_string,
+    );
+    let mut attribute_name_SensitiveParameter_func_auth_arg0_0: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_add_parameter_attribute(
+        zend_hash_str_find_ptr(
+            &raw mut (*class_entry).function_table,
+            b"auth\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as *mut zend_function,
+        0 as uint32_t,
+        attribute_name_SensitiveParameter_func_auth_arg0_0,
+        0 as uint32_t,
+    );
+    zend_string_release(
+        attribute_name_SensitiveParameter_func_auth_arg0_0 as *mut zend_string,
+    );
+    let mut attribute_name_SensitiveParameter_func_connect_arg6_0: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_add_parameter_attribute(
+        zend_hash_str_find_ptr(
+            &raw mut (*class_entry).function_table,
+            b"connect\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as *mut zend_function,
+        6 as uint32_t,
+        attribute_name_SensitiveParameter_func_connect_arg6_0,
+        0 as uint32_t,
+    );
+    zend_string_release(
+        attribute_name_SensitiveParameter_func_connect_arg6_0 as *mut zend_string,
+    );
+    let mut attribute_name_SensitiveParameter_func_migrate_arg7_0: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_add_parameter_attribute(
+        zend_hash_str_find_ptr(
+            &raw mut (*class_entry).function_table,
+            b"migrate\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 8]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as *mut zend_function,
+        7 as uint32_t,
+        attribute_name_SensitiveParameter_func_migrate_arg7_0,
+        0 as uint32_t,
+    );
+    zend_string_release(
+        attribute_name_SensitiveParameter_func_migrate_arg7_0 as *mut zend_string,
+    );
+    let mut attribute_name_SensitiveParameter_func_open_arg6_0: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_add_parameter_attribute(
+        zend_hash_str_find_ptr(
+            &raw mut (*class_entry).function_table,
+            b"open\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as *mut zend_function,
+        6 as uint32_t,
+        attribute_name_SensitiveParameter_func_open_arg6_0,
+        0 as uint32_t,
+    );
+    zend_string_release(
+        attribute_name_SensitiveParameter_func_open_arg6_0 as *mut zend_string,
+    );
+    let mut attribute_name_SensitiveParameter_func_pconnect_arg6_0: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_add_parameter_attribute(
+        zend_hash_str_find_ptr(
+            &raw mut (*class_entry).function_table,
+            b"pconnect\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 9]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as *mut zend_function,
+        6 as uint32_t,
+        attribute_name_SensitiveParameter_func_pconnect_arg6_0,
+        0 as uint32_t,
+    );
+    zend_string_release(
+        attribute_name_SensitiveParameter_func_pconnect_arg6_0 as *mut zend_string,
+    );
+    let mut attribute_name_SensitiveParameter_func_popen_arg6_0: *mut zend_string = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"SensitiveParameter\0" as *const u8 as *const ::core::ffi::c_char,
+        (::core::mem::size_of::<[::core::ffi::c_char; 19]>() as size_t)
+            .wrapping_sub(1 as size_t),
+        true,
+    ) as *mut zend_string;
+    zend_add_parameter_attribute(
+        zend_hash_str_find_ptr(
+            &raw mut (*class_entry).function_table,
+            b"popen\0" as *const u8 as *const ::core::ffi::c_char,
+            (::core::mem::size_of::<[::core::ffi::c_char; 6]>() as size_t)
+                .wrapping_sub(1 as size_t),
+        ) as *mut zend_function,
+        6 as uint32_t,
+        attribute_name_SensitiveParameter_func_popen_arg6_0,
+        0 as uint32_t,
+    );
+    zend_string_release(
+        attribute_name_SensitiveParameter_func_popen_arg6_0 as *mut zend_string,
+    );
+    return class_entry;
+}
+unsafe fn register_class_RedisBlessScanIterator(
+    mut class_entry_Iterator: *mut zend_class_entry,
+) -> *mut zend_class_entry {
+    let mut ce: zend_class_entry = _zend_class_entry {
+        type_0: 0,
+        name: ::core::ptr::null_mut::<zend_string>(),
+        c2rust_unnamed: C2RustUnnamed_13 {
+            parent: ::core::ptr::null_mut::<zend_class_entry>(),
+        },
+        refcount: 0,
+        ce_flags: 0,
+        default_properties_count: 0,
+        default_static_members_count: 0,
+        default_properties_table: ::core::ptr::null_mut::<zval>(),
+        default_static_members_table: ::core::ptr::null_mut::<zval>(),
+        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
+        function_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        properties_info: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        constants_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
+        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
+        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
+        constructor: ::core::ptr::null_mut::<zend_function>(),
+        destructor: ::core::ptr::null_mut::<zend_function>(),
+        clone: ::core::ptr::null_mut::<zend_function>(),
+        __get: ::core::ptr::null_mut::<zend_function>(),
+        __set: ::core::ptr::null_mut::<zend_function>(),
+        __unset: ::core::ptr::null_mut::<zend_function>(),
+        __isset: ::core::ptr::null_mut::<zend_function>(),
+        __call: ::core::ptr::null_mut::<zend_function>(),
+        __callstatic: ::core::ptr::null_mut::<zend_function>(),
+        __tostring: ::core::ptr::null_mut::<zend_function>(),
+        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
+        __serialize: ::core::ptr::null_mut::<zend_function>(),
+        __unserialize: ::core::ptr::null_mut::<zend_function>(),
+        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
+        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
+        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
+        c2rust_unnamed_0: C2RustUnnamed_12 {
+            create_object: None,
+        },
+        get_iterator: None,
+        get_static_method: None,
+        serialize: None,
+        unserialize: None,
+        num_interfaces: 0,
+        num_traits: 0,
+        num_hooked_props: 0,
+        num_hooked_prop_variance_checks: 0,
+        c2rust_unnamed_1: C2RustUnnamed_11 {
+            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
+        },
+        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
+        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
+        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
+        attributes: ::core::ptr::null_mut::<HashTable>(),
+        enum_backing_type: 0,
+        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
+        doc_comment: ::core::ptr::null_mut::<zend_string>(),
+        info: C2RustUnnamed_8 {
+            user: C2RustUnnamed_10 {
+                filename: ::core::ptr::null_mut::<zend_string>(),
+                line_start: 0,
+                line_end: 0,
+            },
+        },
+    };
+    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
+        zend_class_entry,
+    >();
+    memset(
+        &raw mut ce as *mut ::core::ffi::c_void,
+        0 as ::core::ffi::c_int,
+        ::core::mem::size_of::<zend_class_entry>() as size_t,
+    );
+    ce.name = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"RedisBlessScanIterator\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"RedisBlessScanIterator\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = &raw const class_RedisBlessScanIterator_methods
+        as *const zend_function_entry as *const _zend_function_entry;
+    class_entry = zend_register_internal_class_with_flags(
+        &raw mut ce,
+        ::core::ptr::null_mut::<zend_class_entry>(),
+        (ZEND_ACC_FINAL | ZEND_ACC_NOT_SERIALIZABLE) as uint32_t,
+    );
+    zend_class_implements(class_entry, 1 as ::core::ffi::c_int, class_entry_Iterator);
+    return class_entry;
+}
+unsafe fn register_class_RedisException(
+    mut class_entry_RuntimeException: *mut zend_class_entry,
+) -> *mut zend_class_entry {
+    let mut ce: zend_class_entry = _zend_class_entry {
+        type_0: 0,
+        name: ::core::ptr::null_mut::<zend_string>(),
+        c2rust_unnamed: C2RustUnnamed_13 {
+            parent: ::core::ptr::null_mut::<zend_class_entry>(),
+        },
+        refcount: 0,
+        ce_flags: 0,
+        default_properties_count: 0,
+        default_static_members_count: 0,
+        default_properties_table: ::core::ptr::null_mut::<zval>(),
+        default_static_members_table: ::core::ptr::null_mut::<zval>(),
+        static_members_table__ptr: ::core::ptr::null_mut::<zval>(),
+        function_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        properties_info: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        constants_table: _zend_array {
+            gc: _zend_refcounted_h {
+                refcount: 0,
+                u: C2RustUnnamed_5 { type_info: 0 },
+            },
+            u: C2RustUnnamed_6 {
+                v: C2RustUnnamed_7 {
+                    flags: 0,
+                    _unused: 0,
+                    nIteratorsCount: 0,
+                    _unused2: 0,
+                },
+            },
+            nTableMask: 0,
+            c2rust_unnamed: C2RustUnnamed_4 {
+                arHash: ::core::ptr::null::<uint32_t>() as *mut uint32_t,
+            },
+            nNumUsed: 0,
+            nNumOfElements: 0,
+            nTableSize: 0,
+            nInternalPointer: 0,
+            nNextFreeElement: 0,
+            pDestructor: None,
+        },
+        mutable_data__ptr: ::core::ptr::null_mut::<zend_class_mutable_data>(),
+        inheritance_cache: ::core::ptr::null_mut::<zend_inheritance_cache_entry>(),
+        properties_info_table: ::core::ptr::null_mut::<*mut _zend_property_info>(),
+        constructor: ::core::ptr::null_mut::<zend_function>(),
+        destructor: ::core::ptr::null_mut::<zend_function>(),
+        clone: ::core::ptr::null_mut::<zend_function>(),
+        __get: ::core::ptr::null_mut::<zend_function>(),
+        __set: ::core::ptr::null_mut::<zend_function>(),
+        __unset: ::core::ptr::null_mut::<zend_function>(),
+        __isset: ::core::ptr::null_mut::<zend_function>(),
+        __call: ::core::ptr::null_mut::<zend_function>(),
+        __callstatic: ::core::ptr::null_mut::<zend_function>(),
+        __tostring: ::core::ptr::null_mut::<zend_function>(),
+        __debugInfo: ::core::ptr::null_mut::<zend_function>(),
+        __serialize: ::core::ptr::null_mut::<zend_function>(),
+        __unserialize: ::core::ptr::null_mut::<zend_function>(),
+        default_object_handlers: ::core::ptr::null::<zend_object_handlers>(),
+        iterator_funcs_ptr: ::core::ptr::null_mut::<zend_class_iterator_funcs>(),
+        arrayaccess_funcs_ptr: ::core::ptr::null_mut::<zend_class_arrayaccess_funcs>(),
+        c2rust_unnamed_0: C2RustUnnamed_12 {
+            create_object: None,
+        },
+        get_iterator: None,
+        get_static_method: None,
+        serialize: None,
+        unserialize: None,
+        num_interfaces: 0,
+        num_traits: 0,
+        num_hooked_props: 0,
+        num_hooked_prop_variance_checks: 0,
+        c2rust_unnamed_1: C2RustUnnamed_11 {
+            interfaces: ::core::ptr::null_mut::<*mut zend_class_entry>(),
+        },
+        trait_names: ::core::ptr::null_mut::<zend_class_name>(),
+        trait_aliases: ::core::ptr::null_mut::<*mut zend_trait_alias>(),
+        trait_precedences: ::core::ptr::null_mut::<*mut zend_trait_precedence>(),
+        attributes: ::core::ptr::null_mut::<HashTable>(),
+        enum_backing_type: 0,
+        backed_enum_table: ::core::ptr::null_mut::<HashTable>(),
+        doc_comment: ::core::ptr::null_mut::<zend_string>(),
+        info: C2RustUnnamed_8 {
+            user: C2RustUnnamed_10 {
+                filename: ::core::ptr::null_mut::<zend_string>(),
+                line_start: 0,
+                line_end: 0,
+            },
+        },
+    };
+    let mut class_entry: *mut zend_class_entry = ::core::ptr::null_mut::<
+        zend_class_entry,
+    >();
+    memset(
+        &raw mut ce as *mut ::core::ffi::c_void,
+        0 as ::core::ffi::c_int,
+        ::core::mem::size_of::<zend_class_entry>() as size_t,
+    );
+    ce.name = zend_string_init_interned
+        .expect(
+            "non-null function pointer",
+        )(
+        b"RedisException\0" as *const u8 as *const ::core::ffi::c_char,
+        strlen(b"RedisException\0" as *const u8 as *const ::core::ffi::c_char),
+        true,
+    ) as *mut zend_string;
+    ce.default_object_handlers = &raw const std_object_handlers as *const _;
+    ce.info.internal.builtin_functions = ::core::ptr::null::<_zend_function_entry>();
+    class_entry = zend_register_internal_class_with_flags(
+        &raw mut ce,
+        class_entry_RuntimeException,
+        0 as uint32_t,
+    );
+    return class_entry;
+}
+pub const ZEND_DEBUG: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
+pub const E_ERROR: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 0 as ::core::ffi::c_long;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 1 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 0 as ::core::ffi::c_int;
+use php_zend_helpers::zend_add_parameter_attribute;
+
+pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

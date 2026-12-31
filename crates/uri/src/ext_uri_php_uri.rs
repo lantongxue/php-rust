@@ -6166,15 +6166,514 @@ static arginfo_class_Uri_WhatWg_Url_resolve: php_zend_helpers::SyncStatic<[zend_
             default_value: b"null\0" as *const u8 as *const ::core::ffi::c_char,
         },
     ]);
-static mut class_Uri_Rfc3986_Uri_methods: [zend_function_entry; 34] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 34];
+static class_Uri_Rfc3986_Uri_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 34]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"parse\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_parse
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_parse.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
+                as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri___construct
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___construct.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getScheme\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getScheme
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawScheme\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawScheme
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withScheme\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withScheme
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getUserInfo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawUserInfo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withUserInfo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withUserInfo.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getUsername\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getUsername
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawUsername\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawUsername
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getPassword\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getPassword
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawPassword\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawPassword
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getHost\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getHost
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawHost\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawHost
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withHost\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withHost
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withHost.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getPort\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getPort
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPort.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withPort\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withPort
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPort.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getPath
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawPath\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawPath
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withPath\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withPath
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getQuery\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getQuery
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawQuery\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawQuery
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withQuery\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withQuery
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withQuery.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getFragment\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getFragment
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getRawFragment\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getRawFragment
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withFragment\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withFragment
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withFragment.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_equals
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_equals.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"toString\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_toString
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"toRawString\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_toRawString
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resolve\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_resolve
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_resolve.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri___serialize
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri___unserialize
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___unserialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri___debugInfo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 static mut class_Uri_WhatWg_InvalidUrlException_methods: [zend_function_entry; 2] =
     [_zend_function_entry {
         fname: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -6195,15 +6694,409 @@ static mut class_Uri_WhatWg_UrlValidationError_methods: [zend_function_entry; 2]
         frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
         doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
     }; 2];
-static mut class_Uri_WhatWg_Url_methods: [zend_function_entry; 27] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 27];
+static class_Uri_WhatWg_Url_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 27]> = php_zend_helpers::SyncStatic([
+        _zend_function_entry {
+            fname: b"parse\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_parse
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_parse.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
+                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
+                as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url___construct
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_WhatWg_Url___construct.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getScheme\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_getScheme
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withScheme\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_withScheme
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getUsername\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getUsername
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withUsername\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_withUsername
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withUsername.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getPassword\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getPassword
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withPassword\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_withPassword
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withPassword.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getAsciiHost\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_getAsciiHost
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getUnicodeHost\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_getUnicodeHost
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withHost\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withHost
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withHost.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getPort\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getPort
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPort.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withPort\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withPort
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPort.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getPath
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withPath\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withPath
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getQuery\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getQuery
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withQuery\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withQuery
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withQuery.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"getFragment\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_getFragment
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"withFragment\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_Rfc3986_Uri_withFragment
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withFragment.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_equals
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_equals.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"toAsciiString\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_toAsciiString
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"toUnicodeString\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_toUnicodeString
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"resolve\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url_resolve
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_resolve.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url___serialize
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url___unserialize
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___unserialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
+            handler: Some(
+                zim_Uri_WhatWg_Url___debugInfo
+                   ,
+            ),
+            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
+                as *const _zend_internal_arg_info,
+            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
+                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
+                .wrapping_sub(1 as usize) as uint32_t,
+            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+        _zend_function_entry {
+            fname: ::core::ptr::null::<::core::ffi::c_char>(),
+            handler: None,
+            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
+            num_args: 0 as uint32_t,
+            flags: 0 as uint32_t,
+            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
+            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
+        },
+    ]);
 unsafe fn register_class_Uri_UriException(
     mut class_entry_Exception: *mut zend_class_entry,
 ) -> *mut zend_class_entry {
@@ -7646,917 +8539,6 @@ unsafe fn run_static_initializers() {
             arg_info: &raw const arginfo_class_Uri_WhatWg_InvalidUrlException___construct.0
                 as *const _zend_internal_arg_info,
             num_args: (::core::mem::size_of::<[zend_internal_arg_info; 5]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    class_Uri_WhatWg_Url_methods = [
-        _zend_function_entry {
-            fname: b"parse\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_parse
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_parse.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
-                as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url___construct
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_WhatWg_Url___construct.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 4]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getScheme\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_getScheme
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withScheme\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_withScheme
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getUsername\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getUsername
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withUsername\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_withUsername
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withUsername.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getPassword\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getPassword
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withPassword\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_withPassword
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_withPassword.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getAsciiHost\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_getAsciiHost
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getUnicodeHost\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_getUnicodeHost
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withHost\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withHost
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withHost.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getPort\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getPort
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPort.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withPort\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withPort
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPort.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getPath
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withPath\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withPath
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getQuery\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getQuery
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withQuery\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withQuery
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withQuery.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getFragment\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getFragment
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withFragment\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withFragment
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withFragment.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_equals
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_equals.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"toAsciiString\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_toAsciiString
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"toUnicodeString\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_toUnicodeString
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"resolve\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url_resolve
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_WhatWg_Url_resolve.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url___serialize
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url___unserialize
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___unserialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_WhatWg_Url___debugInfo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: ::core::ptr::null::<::core::ffi::c_char>(),
-            handler: None,
-            arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-            num_args: 0 as uint32_t,
-            flags: 0 as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-    ];
-    class_Uri_Rfc3986_Uri_methods = [
-        _zend_function_entry {
-            fname: b"parse\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_parse
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_parse.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int
-                | (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int)
-                as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__construct\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri___construct
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___construct.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getScheme\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getScheme
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawScheme\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawScheme
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withScheme\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withScheme
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getUserInfo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawUserInfo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withUserInfo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withUserInfo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withUserInfo.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getUsername\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getUsername
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawUsername\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawUsername
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getPassword\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getPassword
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawPassword\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawPassword
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getHost\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getHost
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawHost\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawHost
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withHost\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withHost
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withHost.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getPort\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getPort
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPort.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withPort\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withPort
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPort.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getPath\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getPath
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawPath\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawPath
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withPath\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withPath
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getQuery\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getQuery
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawQuery\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawQuery
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withQuery\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withQuery
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withQuery.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getFragment\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getFragment
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"getRawFragment\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_getRawFragment
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getScheme.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"withFragment\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_withFragment
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_withFragment.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"equals\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_equals
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_equals.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 3]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"toString\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_toString
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"toRawString\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_toRawString
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_getPath.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"resolve\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri_resolve
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri_resolve.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__serialize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri___serialize
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__unserialize\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri___unserialize
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___unserialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 2]>() as usize)
-                .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
-                .wrapping_sub(1 as usize) as uint32_t,
-            flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,
-            frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-            doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        _zend_function_entry {
-            fname: b"__debugInfo\0" as *const u8 as *const ::core::ffi::c_char,
-            handler: Some(
-                zim_Uri_Rfc3986_Uri___debugInfo
-                   ,
-            ),
-            arg_info: &raw const arginfo_class_Uri_Rfc3986_Uri___serialize.0
-                as *const _zend_internal_arg_info,
-            num_args: (::core::mem::size_of::<[zend_internal_arg_info; 1]>() as usize)
                 .wrapping_div(::core::mem::size_of::<_zend_internal_arg_info>() as usize)
                 .wrapping_sub(1 as usize) as uint32_t,
             flags: ((1 as ::core::ffi::c_int) << 0 as ::core::ffi::c_int) as uint32_t,

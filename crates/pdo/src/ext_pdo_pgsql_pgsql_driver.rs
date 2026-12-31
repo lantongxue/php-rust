@@ -5345,46 +5345,7 @@ static arginfo_class_PDO_PGSql_Ext_pgsqlGetPid: php_zend_helpers::SyncStatic<[ze
             default_value: ::core::ptr::null::<::core::ffi::c_char>(),
         },
     ]);
-static mut class_PDO_PGSql_Ext_methods: [zend_function_entry; 10] = [_zend_function_entry {
-    fname: ::core::ptr::null::<::core::ffi::c_char>(),
-    handler: None,
-    arg_info: ::core::ptr::null::<_zend_internal_arg_info>(),
-    num_args: 0,
-    flags: 0,
-    frameless_function_infos: ::core::ptr::null::<zend_frameless_function_info>(),
-    doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
-}; 10];
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
-pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
-    << 1 as ::core::ffi::c_long;
-pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
-pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
-    * 1024 as ::core::ffi::c_int;
-pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
-    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
-pub const EINVAL: ::core::ffi::c_int = 22 as ::core::ffi::c_int;
-pub const ERANGE: ::core::ffi::c_int = 34 as ::core::ffi::c_int;
-pub const POLLIN: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
-pub const POLLERR: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
-pub const POLLHUP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
-pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
-pub const INV_WRITE: ::core::ffi::c_int = 0x20000 as ::core::ffi::c_int;
-pub const INV_READ: ::core::ffi::c_int = 0x40000 as ::core::ffi::c_int;
-unsafe fn run_static_initializers() {
-    class_PDO_PGSql_Ext_methods = [
+static class_PDO_PGSql_Ext_methods: php_zend_helpers::SyncStatic<[zend_function_entry; 10]> = php_zend_helpers::SyncStatic([
         _zend_function_entry {
             fname: b"pgsqlCopyFromArray\0" as *const u8 as *const ::core::ffi::c_char,
             handler: Some(
@@ -5549,7 +5510,37 @@ unsafe fn run_static_initializers() {
             >(),
             doc_comment: ::core::ptr::null::<::core::ffi::c_char>(),
         },
-    ];
+    ]);
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_0: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const NULL_1: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+pub const INT_MAX: ::core::ffi::c_int = __INT_MAX__;
+pub const E_WARNING: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
+    << 1 as ::core::ffi::c_long;
+pub const ZEND_MM_CHUNK_SIZE: size_t = (2 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;
+pub const ZEND_MM_PAGE_SIZE: ::core::ffi::c_int = 4 as ::core::ffi::c_int
+    * 1024 as ::core::ffi::c_int;
+pub const ZEND_MM_FIRST_PAGE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
+pub const ZEND_MM_MAX_LARGE_SIZE: size_t = ZEND_MM_CHUNK_SIZE
+    .wrapping_sub((ZEND_MM_PAGE_SIZE * ZEND_MM_FIRST_PAGE) as size_t);
+pub const EINVAL: ::core::ffi::c_int = 22 as ::core::ffi::c_int;
+pub const ERANGE: ::core::ffi::c_int = 34 as ::core::ffi::c_int;
+pub const POLLIN: ::core::ffi::c_int = 0x1 as ::core::ffi::c_int;
+pub const POLLERR: ::core::ffi::c_int = 0x8 as ::core::ffi::c_int;
+pub const POLLHUP: ::core::ffi::c_int = 0x10 as ::core::ffi::c_int;
+pub const __INT_MAX__: ::core::ffi::c_int = 2147483647 as ::core::ffi::c_int;
+pub const INV_WRITE: ::core::ffi::c_int = 0x20000 as ::core::ffi::c_int;
+pub const INV_READ: ::core::ffi::c_int = 0x40000 as ::core::ffi::c_int;
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

@@ -198,10 +198,11 @@ pub const LXB_ENCODING_AUTO: lxb_encoding_t = 1;
 pub const LXB_ENCODING_DEFAULT: lxb_encoding_t = 0;
 pub type C2RustUnnamed_2 = ::core::ffi::c_uint;
 pub const LXB_ENCODING_DECODE_CONTINUE: C2RustUnnamed_2 = 3145727;
-static mut prefix: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
+static prefix: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
+        data: b"xn--\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
+        length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
+            .wrapping_sub(1 as size_t),
+    });
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
@@ -1079,11 +1080,6 @@ unsafe fn lxb_unicode_idna_to_unicode_cb(
     return LXB_STATUS_OK as ::core::ffi::c_int as lxb_status_t;
 }
 unsafe fn run_static_initializers() {
-    prefix = lexbor_str_t {
-        data: b"xn--\0" as *const u8 as *const ::core::ffi::c_char as *mut lxb_char_t,
-        length: (::core::mem::size_of::<[::core::ffi::c_char; 5]>() as size_t)
-            .wrapping_sub(1 as size_t),
-    };
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

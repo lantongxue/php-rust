@@ -66,44 +66,13 @@ pub const LXB_HTML_TOKENIZER_ERROR_ABDOSYID: lxb_html_tokenizer_error_id_t = 2;
 pub const LXB_HTML_TOKENIZER_ERROR_ABDOPUID: lxb_html_tokenizer_error_id_t = 1;
 pub const LXB_HTML_TOKENIZER_ERROR_ABCLOFEMCO: lxb_html_tokenizer_error_id_t = 0;
 pub type lxb_html_tokenizer_error_t = php_lexbor_layout::LxbHtmlTokenizerError<lxb_char_t, lxb_html_tokenizer_error_id_t>;
-static mut unknown: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut errors: [lexbor_str_t; 49] = [lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-}; 49];
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-#[no_mangle]
-pub unsafe extern "C" fn lxb_html_tokenizer_error_add(
-    mut parse_errors: *mut lexbor_array_obj_t,
-    mut pos: *const lxb_char_t,
-    mut id: lxb_html_tokenizer_error_id_t,
-) -> *mut lxb_html_tokenizer_error_t {
-    if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_tokenizer_error_t>();
-    }
-    let mut entry: *mut lxb_html_tokenizer_error_t = lexbor_array_obj_push(parse_errors)
-        as *mut lxb_html_tokenizer_error_t;
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_tokenizer_error_t>();
-    }
-    (*entry).id = id;
-    (*entry).pos = pos;
-    return entry;
-}
-
-unsafe fn run_static_initializers() {
-    unknown = lexbor_str_t {
+static unknown: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
         data: b"unknown error\0" as *const u8 as *const ::core::ffi::c_char
             as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
-    };
-    errors = [
+    });
+static errors: php_zend_helpers::SyncStatic<[lexbor_str_t; 49]> = php_zend_helpers::SyncStatic([
         lexbor_str_t {
             data: b"abrupt closing of empty comment\0" as *const u8
                 as *const ::core::ffi::c_char as *mut lxb_char_t,
@@ -398,7 +367,30 @@ unsafe fn run_static_initializers() {
             length: (::core::mem::size_of::<[::core::ffi::c_char; 34]>() as size_t)
                 .wrapping_sub(1 as size_t),
         },
-    ];
+    ]);
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+#[no_mangle]
+pub unsafe extern "C" fn lxb_html_tokenizer_error_add(
+    mut parse_errors: *mut lexbor_array_obj_t,
+    mut pos: *const lxb_char_t,
+    mut id: lxb_html_tokenizer_error_id_t,
+) -> *mut lxb_html_tokenizer_error_t {
+    if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
+        return ::core::ptr::null_mut::<lxb_html_tokenizer_error_t>();
+    }
+    let mut entry: *mut lxb_html_tokenizer_error_t = lexbor_array_obj_push(parse_errors)
+        as *mut lxb_html_tokenizer_error_t;
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
+        return ::core::ptr::null_mut::<lxb_html_tokenizer_error_t>();
+    }
+    (*entry).id = id;
+    (*entry).pos = pos;
+    return entry;
+}
+
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]

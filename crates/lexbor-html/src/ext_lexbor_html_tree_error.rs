@@ -71,46 +71,13 @@ pub const LXB_HTML_RULES_ERROR_NUCH: lxb_html_tree_error_id_t = 2;
 pub const LXB_HTML_RULES_ERROR_UNCLTO: lxb_html_tree_error_id_t = 1;
 pub const LXB_HTML_RULES_ERROR_UNTO: lxb_html_tree_error_id_t = 0;
 pub type lxb_html_tree_error_t = php_lexbor_layout::LxbHtmlTreeError<lxb_html_tree_error_id_t>;
-static mut unknown: lexbor_str_t = lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-};
-static mut errors: [lexbor_str_t; 42] = [lexbor_str_t {
-    data: ::core::ptr::null::<lxb_char_t>() as *mut lxb_char_t,
-    length: 0,
-}; 42];
-pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
-    ::core::ffi::c_void,
->();
-pub unsafe fn lxb_html_tree_error_add(
-    mut parse_errors: *mut lexbor_array_obj_t,
-    mut token: *mut lxb_html_token_t,
-    mut id: lxb_html_tree_error_id_t,
-) -> *mut lxb_html_tree_error_t {
-    if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_tree_error_t>();
-    }
-    let mut entry: *mut lxb_html_tree_error_t = lexbor_array_obj_push(parse_errors)
-        as *mut lxb_html_tree_error_t;
-    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
-        return ::core::ptr::null_mut::<lxb_html_tree_error_t>();
-    }
-    (*entry).id = id;
-    (*entry).line = (*token).line;
-    (*entry).column = (*token).column;
-    (*entry).length = (*token).end.offset_from((*token).begin) as ::core::ffi::c_long
-        as size_t;
-    return entry;
-}
-
-unsafe fn run_static_initializers() {
-    unknown = lexbor_str_t {
+static unknown: php_zend_helpers::SyncStatic<lexbor_str_t> = php_zend_helpers::SyncStatic(lexbor_str_t {
         data: b"unknown error\0" as *const u8 as *const ::core::ffi::c_char
             as *mut lxb_char_t,
         length: (::core::mem::size_of::<[::core::ffi::c_char; 14]>() as size_t)
             .wrapping_sub(1 as size_t),
-    };
-    errors = [
+    });
+static errors: php_zend_helpers::SyncStatic<[lexbor_str_t; 42]> = php_zend_helpers::SyncStatic([
         lexbor_str_t {
             data: b"unexpected token\0" as *const u8 as *const ::core::ffi::c_char
                 as *mut lxb_char_t,
@@ -363,7 +330,32 @@ unsafe fn run_static_initializers() {
             length: (::core::mem::size_of::<[::core::ffi::c_char; 42]>() as size_t)
                 .wrapping_sub(1 as size_t),
         },
-    ];
+    ]);
+pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
+    ::core::ffi::c_void,
+>();
+pub unsafe fn lxb_html_tree_error_add(
+    mut parse_errors: *mut lexbor_array_obj_t,
+    mut token: *mut lxb_html_token_t,
+    mut id: lxb_html_tree_error_id_t,
+) -> *mut lxb_html_tree_error_t {
+    if php_zend_type_core::ptr_is_absent(parse_errors.is_null()) {
+        return ::core::ptr::null_mut::<lxb_html_tree_error_t>();
+    }
+    let mut entry: *mut lxb_html_tree_error_t = lexbor_array_obj_push(parse_errors)
+        as *mut lxb_html_tree_error_t;
+    if php_zend_type_core::ptr_is_absent(entry.is_null()) {
+        return ::core::ptr::null_mut::<lxb_html_tree_error_t>();
+    }
+    (*entry).id = id;
+    (*entry).line = (*token).line;
+    (*entry).column = (*token).column;
+    (*entry).length = (*token).end.offset_from((*token).begin) as ::core::ffi::c_long
+        as size_t;
+    return entry;
+}
+
+unsafe fn run_static_initializers() {
 }
 #[used]
 #[cfg_attr(target_os = "linux", link_section = ".init_array")]
