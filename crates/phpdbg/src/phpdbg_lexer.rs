@@ -353,7 +353,7 @@ use php_zend_helpers::sys::{strtoul};
 use php_zend_helpers::sys::{strlen};
 #[no_mangle]
 
-pub unsafe extern "C" fn phpdbg_init_lexer(
+pub unsafe fn phpdbg_init_lexer(
     mut stack: *mut phpdbg_param_t,
     mut input: *mut ::core::ffi::c_char,
 ) {

@@ -1491,7 +1491,7 @@ pub unsafe extern "C" fn _php_stream_free(
     }
     return ret;
 }
-pub unsafe extern "C" fn _php_stream_fill_read_buffer(
+pub unsafe fn _php_stream_fill_read_buffer(
     mut stream: *mut php_stream,
     mut size: size_t,
 ) -> zend_result {
@@ -3246,7 +3246,7 @@ pub unsafe fn php_shutdown_stream_hashes() {
         file_globals.wrapper_errors = ::core::ptr::null_mut::<HashTable>();
     }
 }
-pub unsafe extern "C" fn php_init_stream_wrappers(
+pub unsafe fn php_init_stream_wrappers(
     mut module_number: ::core::ffi::c_int,
 ) -> zend_result {
     le_stream = zend_register_list_destructors_ex(
@@ -4094,7 +4094,7 @@ pub unsafe fn php_stream_context_free(mut context: *mut php_stream_context) {
     }
     _efree(context as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn php_stream_context_alloc() -> *mut php_stream_context {
+pub unsafe fn php_stream_context_alloc() -> *mut php_stream_context {
     let mut context: *mut php_stream_context = ::core::ptr::null_mut::<php_stream_context>();
     context = _ecalloc(
         1 as size_t,
@@ -4128,7 +4128,7 @@ pub unsafe fn php_stream_notification_free(mut notifier: *mut php_stream_notifie
     }
     _efree(notifier as *mut ::core::ffi::c_void);
 }
-pub unsafe extern "C" fn php_stream_context_get_option(
+pub unsafe fn php_stream_context_get_option(
     mut context: *const php_stream_context,
     mut wrappername: *const ::core::ffi::c_char,
     mut optionname: *const ::core::ffi::c_char,

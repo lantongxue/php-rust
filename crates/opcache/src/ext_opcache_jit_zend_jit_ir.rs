@@ -1425,7 +1425,7 @@ pub unsafe fn _add_trace_const(t: *mut zend_jit_trace_info, val: i64) -> i32 {
     i
 }
 
-pub unsafe extern "C" fn zend_jit_duplicate_exit_point(
+pub unsafe fn zend_jit_duplicate_exit_point(
     ctx: *mut ir_ctx,
     t: *mut zend_jit_trace_info,
     exit_point: u32,
@@ -1547,7 +1547,7 @@ pub fn zend_jit_ref_snapshot_equals(
     (*a).reg == (*b).reg && (!ir_reg_spilled((*a).reg) || (*a).ref_ == (*b).ref_)
 }
 
-pub unsafe extern "C" fn zend_jit_snapshot_handler(
+pub unsafe fn zend_jit_snapshot_handler(
     ctx: *mut ir_ctx,
     snapshot_ref: ir_ref,
     snapshot: *mut ir_insn,
@@ -58349,7 +58349,7 @@ pub unsafe fn zend_jit_dump_exit_info(
 
 // zend_jit_trace.c:8150-8291. Real body replacing
 // the jit_deferred_abort! stub (module line 3156).
-pub unsafe extern "C" fn zend_jit_trace_hot_root(
+pub unsafe fn zend_jit_trace_hot_root(
     mut execute_data: *mut zend_execute_data,
     mut opline: *const zend_op,
 ) -> c_int {
@@ -59132,7 +59132,7 @@ pub unsafe fn zend_jit_compile_side_trace(
 }
 
 // zend_jit_trace.c:8520-8689.
-pub unsafe extern "C" fn zend_jit_trace_hot_side(
+pub unsafe fn zend_jit_trace_hot_side(
     mut execute_data: *mut zend_execute_data,
     parent_num: u32,
     exit_num: u32,
@@ -59918,7 +59918,7 @@ fn trace_counter_handler_ptr(
 // on x86_64 SysV. Real body replacing the module's
 // loud abort stub of the same signature (integrator
 // deletes the stub).
-pub unsafe extern "C" fn zend_jit_trace_exit(
+pub unsafe fn zend_jit_trace_exit(
     exit_num: u32,
     regs: *mut zend_jit_registers_buf,
 ) -> c_int {

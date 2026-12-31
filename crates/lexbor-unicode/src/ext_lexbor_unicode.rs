@@ -1138,7 +1138,7 @@ pub unsafe extern "C" fn lxb_unicode_idna_type(
     idna = lxb_unicode_idna_entry(entry);
     return (*idna).type_0;
 }
-pub unsafe extern "C" fn lxb_unicode_entry(
+pub unsafe fn lxb_unicode_entry(
     mut cp: lxb_codepoint_t,
 ) -> *const lxb_unicode_entry_t {
     if cp > 0x10fffe as lxb_codepoint_t {

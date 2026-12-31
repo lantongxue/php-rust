@@ -11865,7 +11865,7 @@ use php_zend_helpers::zend_string_release_ex;
 use php_zend_helpers::zend_string_equals_cstr;
 
 #[inline(always)]
-unsafe extern "C" fn zend_string_equal_val(
+unsafe fn zend_string_equal_val(
     mut s1: *const zend_string,
     mut s2: *const zend_string,
 ) -> bool {

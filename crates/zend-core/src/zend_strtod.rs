@@ -777,7 +777,7 @@ unsafe fn cmp(
     }
     return 0 as ::core::ffi::c_int;
 }
-unsafe extern "C" fn diff(
+unsafe fn diff(
     mut a: *mut _zend_strtod_bigint,
     mut b: *mut _zend_strtod_bigint,
 ) -> *mut _zend_strtod_bigint {

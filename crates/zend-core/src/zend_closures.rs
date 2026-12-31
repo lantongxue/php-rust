@@ -3574,7 +3574,7 @@ pub unsafe fn zim_Closure_bind(
 }
 #[no_mangle]
 
-pub unsafe extern "C" fn zend_closure_from_frame(
+pub unsafe fn zend_closure_from_frame(
     mut return_value: *mut zval,
     mut call: *mut zend_execute_data,
 ) {
