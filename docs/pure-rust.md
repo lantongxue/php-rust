@@ -7098,3 +7098,46 @@ standard offset 2880。php-test
   standard offset 2000 起。可并行分片：dl 登记
   表、死定义按 crate；应用验证推送单线。
   php-test 不刷新。
+- 第 190 轮（2027-01-01）：count=2 死定义分类 +
+  死 const/static/type/struct 删除 5 批 + docs。
+  开工前 VPS 持锁清理 target，盘 7.2G→14G。
+  count=2 普查：unsafe 定义另一处为 value_ref
+  7,085（zim/zif/zm handler 表 3,202）、call
+  2,831、comment/use/dup 仅约 52、extern 声明
+  类 0（定义+声明+调用必 ≥3）——原假设不成立
+  如实登记。b1 删 comment/use/dup 定义 52 +
+  不动点 5，首验误删同名 test（xxh streaming）
+  与 alias use 目标恢复保留，offset2000 双边同
+  37 过/2 失败/1 跳，8917376ff。b2 恢复 b1 误删
+  test 4（239 回满）+ 死 const 2,296/static 52/
+  type 36/struct 29 不动点删除，offset2040
+  双边同 37 过/3 跳，841409790。b3 干净体签名
+  safe 化不动点净 2 文件（hash/mbstring SIMD、
+  zlib、opcache eg alias 首验恢复保留）+ 死
+  定义 5，offset2080 双边同 32 过/8 跳，
+  8e9f41e82。b4 count=2 dup/comment/use
+  const/type/struct 删 1,197，type/struct dup
+  误分类（as *const 型/字段型）逐波恢复
+  lexbor-layout/opcache/tidy/dba/apcu 文件保留，
+  offset2120 双边同 21 过/8 失败/11 跳，
+  c66ce26ac。b5 死不动点尾 1+2，offset2160
+  双边同 32 过/8 跳，17e8c2613。各批 Rust 独有
+  失败 0，php -m 79 行差仅 oracle 缺 PECL，
+  zend-type-core 测试 239。度量拆分（git grep
+  口径）：unsafe 本身 26,382→26,321（-61：
+  死定义删除为主、签名 safe 化 2，真消除）；
+  extern "C" 3,224→3,221；no_mangle 3,093、
+  export_name 83 持平（strip 重试 0/0）；static
+  mut 2,612→2,602；transmute 3,343→3,327、
+  transmute_const 2,404→2,388；*mut
+  243,920→243,523；forbid 15+64、crate 98。
+  VPS 剩 13G/target 893M。尚未真正纯 Rust。
+  登记：count=2 剩余全为 live call/value_ref
+  （handler 表为主）；export_name 83 为 JIT ir
+  符号+zend_ast macro 隔离；dl 217 登记不变
+  （静态 199/不做 6/评估 12），get_module 导出
+  仅 dl_test/skeleton；下一轮 dl 集成、handler
+  表型/引用化评估、剩余 extern 值使用回调型
+  Rust 化；standard offset 2200 起。可并行
+  分片：dl 登记表、handler 按扩展；应用验证
+  推送单线。php-test 不刷新。
