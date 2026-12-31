@@ -6707,3 +6707,23 @@ standard offset 2880。php-test
   offset 3480 起。可并行分片：锚点
   按 crate、dl 登记表；应用验证
   推送单线。php-test 不刷新。
+
+- 第 179 轮（2026-12-31）：b1 static 声明锚点过滤 + 新增无环依赖边
+  （phpdbg→sapi，sapi_globals/module 直引）净 3 处/3 文件，
+  063c44931 offset3480 双边同 35 过/2 失败/3 跳。b2 跨 crate fn
+  锚点过滤候选 33 逐波恢复净 0 登记；helpers/lexhelpers/same-crate
+  直引二遍与 prune 均净 0；transmute_const 解包候选 357 逐波恢复
+  净 0（服务重启丢锁一次，重取 HELD 续跑）。b3 剥 static
+  no_mangle 1 处，548507edc offset3520 双边同 32 过/8 跳。各批
+  Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，zend-type-core
+  测试 239。度量拆分（git grep 口径）：unsafe 本身 27,402 持平
+  （声明转换/剥导出不消 unsafe 定义，不冒充消除），extern "C"
+  5,073 持平，no_mangle 3,110→3,109，static mut 2,888→2,885，
+  *mut 248,525→248,524，transmute 3,386、transmute_const 2,404、
+  export_name 83 持平，forbid 15+64、crate 98。VPS 剩 8.6G/target
+  5.7G。尚未真正纯 Rust。登记：声明转换/解包杠杆已耗尽净≈0，
+  剩余为锚点型不匹配与 sapi 顶层反依赖；dl 217 登记不变（静态
+  199/不做 6/评估 12）；mysqlnd/html_tree 名义别名环仍阻断整簇，
+  下一轮须整簇名义化或 sapi 全局定义下移 zend-core 评估；
+  standard offset 3560 起。可并行分片：锚点按 crate、dl 登记表；
+  应用验证推送单线。php-test 不刷新。
