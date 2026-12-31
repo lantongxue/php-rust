@@ -1,3 +1,4 @@
+use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::zend_hash::zend_array_dup;
@@ -93,7 +94,6 @@ extern "C" {
         num_key: ::core::ffi::c_ulong,
         p: *const ::core::ffi::c_void,
     ) -> ::core::ffi::c_int;
-    static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_filter_run(fse: *mut function_stack_entry);
     fn xdebug_debugger_register_eval(fse: *mut function_stack_entry);
