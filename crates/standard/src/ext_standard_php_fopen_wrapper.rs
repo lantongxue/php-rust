@@ -1,3 +1,4 @@
+use php_zend_core::sapi_globals::sapi_module;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_helpers::sys::{stdin, stdout, stderr};
 use php_zend_core::zend_alloc::_efree;
@@ -129,7 +130,6 @@ extern "C" {
         close_options: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
     fn php_url_decode(str: *mut ::core::ffi::c_char, len: size_t) -> size_t;
-    static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
 }
 pub type size_t = usize;
