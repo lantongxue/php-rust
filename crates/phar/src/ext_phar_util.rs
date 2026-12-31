@@ -399,21 +399,7 @@ pub type php_stream_dirent = _php_stream_dirent;
 pub type _php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
 pub type arg_separators = _arg_separators;
 pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _spl_filesystem_object {
-    pub oth: *mut ::core::ffi::c_void,
-    pub oth_handler: *const spl_other_handler,
-    pub path: *mut zend_string,
-    pub orig_path: *mut zend_string,
-    pub file_name: *mut zend_string,
-    pub type_0: SPL_FS_OBJ_TYPE,
-    pub flags: zend_long,
-    pub file_class: *mut zend_class_entry,
-    pub info_class: *mut zend_class_entry,
-    pub u: C2RustUnnamed_15,
-    pub std: zend_object,
-}
+pub type _spl_filesystem_object = php_c2rust_spl::ext_spl_directory::_spl_filesystem_object;
 pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V34<C2RustUnnamed_17, C2RustUnnamed_16>;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V40<zend_string, zval, php_stream, php_stream_context, zend_function>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V36<zend_string, php_stream, zend_function, php_stream_dirent>;

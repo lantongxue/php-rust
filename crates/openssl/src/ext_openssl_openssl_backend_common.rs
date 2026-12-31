@@ -687,20 +687,7 @@ pub type OSSL_LIB_CTX = ossl_lib_ctx_st;
 pub type lhash_st_CONF_VALUE = php_zend_layout::LhashStConfValue<lh_CONF_VALUE_dummy>;
 pub type lh_CONF_VALUE_dummy = php_zend_layout::LhConfValueDummy;
 pub type CONF_METHOD = conf_method_st;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct conf_method_st {
-    pub name: *const ::core::ffi::c_char,
-    pub create: php_zend_layout::OptRustFn1<*mut CONF_METHOD, *mut CONF>,
-    pub init: php_zend_layout::OptRustFn1<*mut CONF, ::core::ffi::c_int>,
-    pub destroy: php_zend_layout::OptRustFn1<*mut CONF, ::core::ffi::c_int>,
-    pub destroy_data: php_zend_layout::OptRustFn1<*mut CONF, ::core::ffi::c_int>,
-    pub load_bio: php_zend_layout::OptRustFn3<*mut CONF, *mut BIO, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
-    pub dump: php_zend_layout::OptRustFn2<*const CONF, *mut BIO, ::core::ffi::c_int>,
-    pub is_number: php_zend_layout::OptRustFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
-    pub to_int: php_zend_layout::OptRustFn2<*const CONF, ::core::ffi::c_char, ::core::ffi::c_int>,
-    pub load: php_zend_layout::OptRustFn3<*mut CONF, *const ::core::ffi::c_char, *mut ::core::ffi::c_long, ::core::ffi::c_int>,
-}
+pub type conf_method_st = crate::ext_openssl_openssl::conf_method_st;
 pub type CONF = conf_st;
 pub type ENGINE = engine_st;
 pub type GENERAL_NAMES = stack_st_GENERAL_NAME;

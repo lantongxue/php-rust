@@ -488,52 +488,8 @@ pub type PGcancel = pg_cancel;
 pub type pdo_pgsql_error_info = php_zend_layout::PdoPgsqlErrorInfo;
 pub type pdo_pgsql_stmt = php_zend_layout::PdoPgsqlStmtV2<zend_string, pdo_pgsql_db_handle, PGresult, pdo_pgsql_column, Oid>;
 pub type pdo_pgsql_column = php_zend_layout::PdoPgsqlColumn<Oid>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct pdo_pgsql_db_handle {
-    pub server: *mut PGconn,
-    pub attached_in_stmt_dtor__reserved: [u8; 4],
-    pub c2rust_padding: [u8; 4],
-    pub einfo: pdo_pgsql_error_info,
-    pub pgoid: Oid,
-    pub stmt_counter: ::core::ffi::c_uint,
-    pub emulate_prepares: bool,
-    pub disable_prepares: bool,
-    pub lob_streams: *mut HashTable,
-    pub notice_callback: *mut zend_fcall_info_cache,
-    pub default_fetching_laziness: bool,
-    pub running_stmt: *mut pdo_pgsql_stmt,
-}
+pub type pdo_pgsql_db_handle = crate::ext_pdo_pgsql_pdo_pgsql::pdo_pgsql_db_handle;
 // Hand-written bitfield accessors (round 528, after round 514): c2rust-bitfields derive dropped, layout mirrors C.
-impl pdo_pgsql_db_handle {
-    pub fn attached(&self) -> u32 {
-        ((u32::from_le_bytes(self.attached_in_stmt_dtor__reserved) >> 0) & 1) as u32
-    }
-    pub fn set_attached(&mut self, value: u32) {
-        let value = value as u32;
-        let mut bits = u32::from_le_bytes(self.attached_in_stmt_dtor__reserved);
-        bits = (bits & !(1 << 0)) | ((value & 1) << 0);
-        self.attached_in_stmt_dtor__reserved = bits.to_le_bytes();
-    }
-    pub fn in_stmt_dtor(&self) -> u32 {
-        ((u32::from_le_bytes(self.attached_in_stmt_dtor__reserved) >> 1) & 1) as u32
-    }
-    pub fn set_in_stmt_dtor(&mut self, value: u32) {
-        let value = value as u32;
-        let mut bits = u32::from_le_bytes(self.attached_in_stmt_dtor__reserved);
-        bits = (bits & !(1 << 1)) | ((value & 1) << 1);
-        self.attached_in_stmt_dtor__reserved = bits.to_le_bytes();
-    }
-    pub fn _reserved(&self) -> u32 {
-        ((u32::from_le_bytes(self.attached_in_stmt_dtor__reserved) >> 2) & 1073741823) as u32
-    }
-    pub fn set__reserved(&mut self, value: u32) {
-        let value = value as u32;
-        let mut bits = u32::from_le_bytes(self.attached_in_stmt_dtor__reserved);
-        bits = (bits & !(1073741823 << 2)) | ((value & 1073741823) << 2);
-        self.attached_in_stmt_dtor__reserved = bits.to_le_bytes();
-    }
-}
 #[derive(Copy, Clone)]
 #[repr(C)]
 pub struct pdo_pgsql_bound_param {

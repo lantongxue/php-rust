@@ -508,21 +508,7 @@ pub type _arg_separators = php_zend_layout::ArgSeparators<zend_string>;
 pub type _cwd_state = php_zend_layout::CwdState;
 pub type cwd_state = _cwd_state;
 pub type verify_path_func = php_zend_layout::VerifyPathFunc<cwd_state>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct _spl_filesystem_object {
-    pub oth: *mut ::core::ffi::c_void,
-    pub oth_handler: *const spl_other_handler,
-    pub path: *mut zend_string,
-    pub orig_path: *mut zend_string,
-    pub file_name: *mut zend_string,
-    pub type_0: SPL_FS_OBJ_TYPE,
-    pub flags: zend_long,
-    pub file_class: *mut zend_class_entry,
-    pub info_class: *mut zend_class_entry,
-    pub u: C2RustUnnamed_16,
-    pub std: zend_object,
-}
+pub type _spl_filesystem_object = php_c2rust_spl::ext_spl_directory::_spl_filesystem_object;
 pub type C2RustUnnamed_16 = php_zend_layout::C2rustunnamed16V23<C2RustUnnamed_18, C2RustUnnamed_17>;
 pub type C2RustUnnamed_17 = php_zend_layout::C2rustunnamed17V16<zend_string, zval, php_stream, php_stream_context, zend_function>;
 pub type C2RustUnnamed_18 = php_zend_layout::C2rustunnamed18V13<zend_string, php_stream, zend_function, php_stream_dirent>;
