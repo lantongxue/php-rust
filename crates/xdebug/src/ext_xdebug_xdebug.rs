@@ -531,7 +531,6 @@ pub const PHP_INI_STAGE_ACTIVATE: ::core::ffi::c_int = ZEND_INI_STAGE_ACTIVATE;
 pub const ZEND_EXTENSION_API_NO: ::core::ffi::c_int = 420250925 as ::core::ffi::c_int;
 static mut xdebug_orig_post_startup_cb: php_zend_layout::OptRustFn0<zend_result> = None;
 pub static mut zend_xdebug_initialised: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
 pub static mut xdebug_global_mode: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub static mut xdebug_module_entry: zend_module_entry = {
     _zend_module_entry {

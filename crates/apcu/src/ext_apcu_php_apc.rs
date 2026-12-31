@@ -505,7 +505,6 @@ pub static mut apcu_globals: zend_apcu_globals = _zend_apcu_globals {
         as *mut ::core::ffi::c_char,
     entry_level: 0,
 };
-#[no_mangle]
 pub static mut apc_user_cache: *mut apc_cache_t = ::core::ptr::null::<apc_cache_t>()
     as *mut apc_cache_t;
 pub static mut apc_sma: apc_sma_t = _apc_sma_t {
