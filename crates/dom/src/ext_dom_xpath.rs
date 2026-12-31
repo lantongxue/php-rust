@@ -1,3 +1,4 @@
+use crate::ext_dom_obj_map::php_dom_obj_map_nodeset;
 use php_dom_helpers::dom_node_class_entry;
 use php_dom_helpers::dom_modern_node_class_entry;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
@@ -91,7 +92,6 @@ extern "C" {
         node: *const xmlNode,
         ignore_elements: bool,
     ) -> php_dom_in_scope_ns;
-    static php_dom_obj_map_nodeset: php_dom_obj_map_handler;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn xmlDocGetRootElement(doc: *const xmlDoc) -> xmlNodePtr;
     fn xmlXPathFreeObject(obj: xmlXPathObjectPtr);

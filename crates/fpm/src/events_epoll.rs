@@ -2,12 +2,12 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm::fpm_globals;
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_events::fpm_event_fire;
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{close, free, getpid, malloc, memset};
 extern "C" {
-    static mut fpm_globals: fpm_globals_s;
     fn epoll_create(__size: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn epoll_ctl(
         __epfd: ::core::ffi::c_int,

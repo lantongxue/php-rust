@@ -1,3 +1,4 @@
+use crate::ext_mysqli_mysqli::mysqli_globals;
 use php_zend_core::zend_API::add_assoc_long_ex;
 use php_zend_core::zend_API::add_assoc_string_ex;
 use php_zend_core::zend_alloc::_efree;
@@ -82,7 +83,6 @@ extern "C" {
         resource_status: ::core::ffi::c_int,
     );
     fn php_get_warnings(mysql: *mut MYSQLND_CONN_DATA) -> *mut MYSQLI_WARNING;
-    static mut mysqli_globals: zend_mysqli_globals;
 }
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

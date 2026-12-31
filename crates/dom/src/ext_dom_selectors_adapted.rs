@@ -1,3 +1,4 @@
+use php_zend_core::zend_operators::zend_tolower_map;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncasecmp;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_data_ncmp;
 use php_zend_core::zend_compile::executor_globals;
@@ -29,7 +30,6 @@ extern "C" {
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
-    static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static mut xmlFree: xmlFreeFunc;
 }
 pub type xmlChar = ::core::ffi::c_uchar;

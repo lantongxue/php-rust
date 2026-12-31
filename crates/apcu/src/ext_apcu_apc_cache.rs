@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -102,7 +103,6 @@ extern "C" {
         max: *const ::core::ffi::c_uchar,
         var_hash: *mut php_unserialize_data_t,
     ) -> ::core::ffi::c_int;
-    static mut basic_globals: php_basic_globals;
     fn scandir(
         __dir: *const ::core::ffi::c_char,
         __namelist: *mut *mut *mut dirent,

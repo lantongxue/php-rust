@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_sapi::zend_alloc_shim_generated::sapi_globals;
 use php_c2rust_standard::ext_standard_html::php_escape_html_entities_ex;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::_zend_new_array;
@@ -45,7 +46,6 @@ extern "C" {
         key_len: size_t,
     ) -> bool;
     fn fpm_clock_get(tv: *mut timeval) -> ::core::ffi::c_int;
-    static mut sapi_globals: sapi_globals_struct;
     fn sapi_add_header_ex(
         header_line: *const ::core::ffi::c_char,
         header_line_len: size_t,

@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm::fpm_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend::zend_spprintf;
@@ -42,7 +43,6 @@ extern "C" {
     fn fpm_stdio_open_error_log(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn fpm_log_write(log_format: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fpm_log_open(reopen: ::core::ffi::c_int) -> ::core::ffi::c_int;
-    static mut fpm_globals: fpm_globals_s;
     fn fpm_event_pre_init(mechanism: *mut ::core::ffi::c_char) -> ::core::ffi::c_int;
     fn fpm_event_mechanism_name() -> *const ::core::ffi::c_char;
     fn creat(__file: *const ::core::ffi::c_char, __mode: mode_t) -> ::core::ffi::c_int;

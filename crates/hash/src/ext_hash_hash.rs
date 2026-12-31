@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_read;
@@ -189,7 +190,6 @@ extern "C" {
     static php_hash_3haval192_ops: php_hash_ops;
     static php_hash_3haval160_ops: php_hash_ops;
     static php_hash_3haval128_ops: php_hash_ops;
-    static mut file_globals: php_file_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

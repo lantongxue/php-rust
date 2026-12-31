@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_fileinfo_libmagic_apprentice::file_names;
 use crate::ext_fileinfo_libmagic_apprentice::file_nnames;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_error_docref};
 use php_zend_helpers::sys::{fprintf};
@@ -15,7 +16,6 @@ pub type _IO_wide_data = php_zend_layout::IoWideData;
 pub type _IO_codecvt = php_zend_layout::IoCodecvt;
 pub type _IO_marker = php_zend_layout::IoMarker;
 extern "C" {
-    static mut file_names: [*const ::core::ffi::c_char; 0];
     fn strtoull(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

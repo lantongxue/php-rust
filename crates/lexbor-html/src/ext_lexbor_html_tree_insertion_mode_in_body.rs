@@ -17,7 +17,6 @@ extern "C" {
         qualified_name: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_dom_attr_t;
-    static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256];
     fn lexbor_str_destroy(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,
@@ -694,6 +693,7 @@ pub const true_0: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const false_0: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const LEXBOR_STR_RES_MAP_CHAR_WHITESPACE: ::core::ffi::c_int = 0x2
     as ::core::ffi::c_int;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_tokenizer_chars_map;
 use php_lexbor_helpers::lexbor_array_get;
 
 use php_lexbor_helpers::lexbor_array_obj_length;

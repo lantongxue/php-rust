@@ -1,3 +1,5 @@
+use php_c2rust_session::ext_session_session::ps_globals;
+use php_c2rust_standard::ext_standard_basic_functions::basic_globals;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_core::zend_alloc::_efree;
@@ -132,10 +134,8 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 extern "C" {
-    static mut ps_globals: zend_ps_globals;
     fn php_var_unserialize_init() -> php_unserialize_data_t;
     fn php_var_unserialize_destroy(d: php_unserialize_data_t);
-    static mut basic_globals: php_basic_globals;
     fn hash_si_ptr_set(h: *mut hash_si_ptr, key: uintptr_t, value: uint32_t);
     fn hash_si_ptr_init(h: *mut hash_si_ptr, size: size_t) -> ::core::ffi::c_int;
     fn hash_si_ptr_find_or_insert(

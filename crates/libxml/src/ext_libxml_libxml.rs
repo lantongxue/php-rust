@@ -1,3 +1,4 @@
+use php_c2rust_standard::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_free;
 use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
 use php_c2rust_main::main_streams::_php_stream_write;
@@ -144,7 +145,6 @@ extern "C" {
     ) -> *mut php_stream_wrapper;
     static mut sapi_module: sapi_module_struct;
     static mut core_globals: _php_core_globals;
-    static mut file_globals: php_file_globals;
     fn xmlStrncmp(
         str1: *const xmlChar,
         str2: *const xmlChar,

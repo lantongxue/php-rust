@@ -1,3 +1,4 @@
+use crate::ext_mysqli_mysqli::mysqli_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_read_property;
@@ -10,9 +11,7 @@ use php_zend_core::zend_exceptions::zend_throw_exception_object;
 use crate::ext_mysqli_mysqli::mysqli_exception_class_entry;
 use php_zend_helpers::core_api::{php_error_docref};
 
-extern "C" {
-    static mut mysqli_globals: zend_mysqli_globals;
-}
+
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type __uint8_t = u8;

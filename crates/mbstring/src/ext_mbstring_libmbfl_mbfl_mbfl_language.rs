@@ -1,17 +1,17 @@
+use crate::ext_mbstring_libmbfl_nls_nls_en::mbfl_language_english;
+use crate::ext_mbstring_libmbfl_nls_nls_hy::mbfl_language_armenian;
+use crate::ext_mbstring_libmbfl_nls_nls_ja::mbfl_language_japanese;
+use crate::ext_mbstring_libmbfl_nls_nls_kr::mbfl_language_korean;
+use crate::ext_mbstring_libmbfl_nls_nls_neutral::mbfl_language_neutral;
+use crate::ext_mbstring_libmbfl_nls_nls_ru::mbfl_language_russian;
+use crate::ext_mbstring_libmbfl_nls_nls_tr::mbfl_language_turkish;
+use crate::ext_mbstring_libmbfl_nls_nls_ua::mbfl_language_ukrainian;
+use crate::ext_mbstring_libmbfl_nls_nls_zh::mbfl_language_simplified_chinese;
+use crate::ext_mbstring_libmbfl_nls_nls_zh::mbfl_language_traditional_chinese;
 use php_zend_helpers::sys::{strcasecmp};
 extern "C" {
-    static mbfl_language_neutral: mbfl_language;
-    static mbfl_language_ukrainian: mbfl_language;
-    static mbfl_language_turkish: mbfl_language;
-    static mbfl_language_russian: mbfl_language;
     static mbfl_language_german: mbfl_language;
-    static mbfl_language_english: mbfl_language;
-    static mbfl_language_armenian: mbfl_language;
     static mbfl_language_uni: mbfl_language;
-    static mbfl_language_traditional_chinese: mbfl_language;
-    static mbfl_language_simplified_chinese: mbfl_language;
-    static mbfl_language_korean: mbfl_language;
-    static mbfl_language_japanese: mbfl_language;
 }
 pub type mbfl_no_encoding = ::core::ffi::c_int;
 pub const mbfl_no_encoding_charset_max: mbfl_no_encoding = 82;

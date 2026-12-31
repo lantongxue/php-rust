@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_php_mysqlnd::mysqlnd_globals;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
@@ -44,9 +45,7 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_global_stats;
 use php_zend_helpers::sys::{free, memcpy};
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_header_name;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::mysqlnd_read_body_name;
-extern "C" {
-    static mut mysqlnd_globals: zend_mysqlnd_globals;
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;

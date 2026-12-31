@@ -1,3 +1,5 @@
+use crate::ext_dom_obj_map::php_dom_obj_map_attributes;
+use crate::ext_dom_obj_map::php_dom_obj_map_child_nodes;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
 use php_zend_core::zend_alloc::_emalloc_112;
@@ -46,8 +48,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    static php_dom_obj_map_child_nodes: php_dom_obj_map_handler;
-    static php_dom_obj_map_attributes: php_dom_obj_map_handler;
     static mut xmlMalloc: xmlMallocFunc;
 }
 pub type size_t = usize;

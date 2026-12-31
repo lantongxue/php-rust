@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend::zend_spprintf;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
@@ -20,7 +21,6 @@ extern "C" {
         session_options: *const MYSQLND_SESSION_OPTIONS,
         mysql_flags: zend_ulong,
     ) -> enum_func_status;
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

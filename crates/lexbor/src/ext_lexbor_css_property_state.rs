@@ -6,13 +6,13 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_lowercase;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_token::lxb_css_syntax_token_serialize_str;
 use crate::ext_lexbor_css_unit::lxb_css_unit_absolute_relative_by_name;
 use crate::ext_lexbor_css_unit::lxb_css_unit_angle_by_name;
 extern "C" {
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
     fn lexbor_str_init(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,

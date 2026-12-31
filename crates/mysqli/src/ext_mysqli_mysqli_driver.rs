@@ -1,11 +1,10 @@
+use crate::ext_mysqli_mysqli::mysqli_globals;
 use php_zend_core::zend::zend_error;
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 
 use php_zend_helpers::sys::{strlen};
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_version;
-extern "C" {
-    static mut mysqli_globals: zend_mysqli_globals;
-}
+
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
 pub type __uint32_t = u32;

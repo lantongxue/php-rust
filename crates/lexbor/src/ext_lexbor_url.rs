@@ -1,3 +1,7 @@
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alpha_character;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alphanumeric_character;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_num;
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_int64_to_data;
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
 use php_zend_helpers::sys::{memcmp, memcpy, memset, strcmp};
@@ -28,10 +32,6 @@ extern "C" {
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    static lexbor_str_res_map_num: [lxb_char_t; 256];
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
-    static lexbor_str_res_alphanumeric_character: [size_t; 256];
-    static lexbor_str_res_alpha_character: [size_t; 256];
     fn lexbor_str_realloc(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,

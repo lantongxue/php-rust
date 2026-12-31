@@ -6,15 +6,14 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_realloc;
 use php_lexbor_helpers::decl::{lexbor_str_data_casecmp};
 use php_c2rust_lexbor_ext::ext_lexbor_strtod::lexbor_strtod_internal;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_syntax::lxb_css_syntax_codepoint_to_ascii;
 use crate::ext_lexbor_css_syntax_tokenizer_error::lxb_css_syntax_tokenizer_error_add;
-extern "C" {
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint32_t = u32;

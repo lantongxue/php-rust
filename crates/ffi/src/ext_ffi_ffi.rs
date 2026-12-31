@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_one_char_string;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
 use php_zend_core::zend_alloc::__zend_malloc;
 use php_zend_core::zend_alloc::_efree;
@@ -116,7 +117,6 @@ extern "C" {
         __endptr: *mut *mut ::core::ffi::c_char,
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut sapi_module: sapi_module_struct;
     static mut ffi_type_void: ffi_type;
     static mut ffi_type_uint8: ffi_type;

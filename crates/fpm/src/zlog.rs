@@ -2,15 +2,14 @@
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve
 // from the main crate at link time, as in the C build.
+use crate::fpm::fpm_globals;
 use php_c2rust_main::main_php_syslog::php_syslog;
 use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{gettimeofday, localtime_r, strftime};
 use php_zend_helpers::sys::{__errno_location};
 use php_zend_helpers::sys::{free, getpid, malloc, memcpy, memset, realloc, strerror, strlen, write};
 use php_c2rust_main::main_snprintf::ap_php_vsnprintf;
-extern "C" {
-    static mut fpm_globals: fpm_globals_s;
-}
+
 pub type __builtin_va_list = [__va_list_tag; 1];
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type size_t = usize;

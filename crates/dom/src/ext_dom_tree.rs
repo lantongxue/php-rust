@@ -1,3 +1,5 @@
+use crate::ext_dom_obj_map::php_dom_obj_map_child_elements;
+use crate::ext_dom_php_dom::dom_html_collection_class_entry;
 use php_zend_core::zend_gc::gc_possible_root;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -24,8 +26,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    static php_dom_obj_map_child_elements: php_dom_obj_map_handler;
-    static mut dom_html_collection_class_entry: *mut zend_class_entry;
     static mut xmlFree: xmlFreeFunc;
 }
 pub type size_t = usize;

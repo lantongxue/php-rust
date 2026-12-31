@@ -5,7 +5,9 @@
     non_upper_case_globals,
     unused_assignments,
     unused_mut
-)]use php_zend_helpers::sys::{memcmp};
+)]use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_tokenizer_chars_map;
+use php_zend_helpers::sys::{memcmp};
 
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -21,8 +23,6 @@ extern "C" {
         lname: *const lxb_char_t,
         lname_len: size_t,
     ) -> lxb_status_t;
-    static lexbor_tokenizer_chars_map: [::core::ffi::c_uchar; 256];
-    static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
     fn lexbor_str_destroy(
         str: *mut lexbor_str_t,
         mraw: *mut lexbor_mraw_t,

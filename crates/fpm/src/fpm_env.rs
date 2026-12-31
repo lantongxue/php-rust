@@ -5,6 +5,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm::fpm_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend::zend_spprintf;
 use crate::fpm_cleanup::fpm_cleanup_add;
@@ -20,7 +21,6 @@ pub struct fpm_child_s {
 }
 extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    static mut fpm_globals: fpm_globals_s;
     fn clearenv() -> ::core::ffi::c_int;
     static mut environ: *mut *mut ::core::ffi::c_char;
 }

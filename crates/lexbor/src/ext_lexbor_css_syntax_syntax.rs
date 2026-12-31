@@ -6,12 +6,12 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_char_to_two_hex_value_lowercase;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_state::lxb_css_syntax_res_name_map;
 extern "C" {
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
-    static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
     fn lexbor_realloc(
         dst: *mut ::core::ffi::c_void,
         size: size_t,

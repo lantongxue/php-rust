@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_one_char_string;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
 use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
 use php_zend_core::zend_alloc::_efree;
@@ -196,7 +197,6 @@ extern "C" {
         arg: *mut zval,
         res: *mut ::core::ffi::c_char,
     ) -> *const mbfl_encoding;
-    static mut zend_one_char_string: [*mut zend_string; 256];
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mbfl_encoding_utf8: mbfl_encoding;

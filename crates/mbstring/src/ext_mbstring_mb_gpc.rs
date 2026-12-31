@@ -1,3 +1,4 @@
+use crate::ext_mbstring_mbstring::mbstring_globals;
 use php_c2rust_main::main_streams::_php_stream_copy_to_mem;
 use php_c2rust_main::main_streams::_php_stream_seek;
 use php_zend_core::zend_alloc::_efree;
@@ -20,7 +21,6 @@ use php_c2rust_main::main_variables::php_register_variable_safe;
 use php_zend_helpers::sys::{strtok_r};
 use php_zend_helpers::sys::{strchr, strlen};
 extern "C" {
-    static mut mbstring_globals: zend_mbstring_globals;
     static mbfl_encoding_pass: mbfl_encoding;
     static mut core_globals: _php_core_globals;
     static mut sapi_module: sapi_module_struct;

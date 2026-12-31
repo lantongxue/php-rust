@@ -1,11 +1,4 @@
 extern "C" {
-    static vtbl_uuencode_8bit: mbfl_convert_vtbl;
-    static vtbl_qprint_8bit: mbfl_convert_vtbl;
-    static vtbl_pass: mbfl_convert_vtbl;
-    static vtbl_b64_8bit: mbfl_convert_vtbl;
-    static vtbl_8bit_qprint: mbfl_convert_vtbl;
-    static vtbl_8bit_b64: mbfl_convert_vtbl;
-    static mbfl_encoding_wchar: mbfl_encoding;
     static mbfl_encoding_uuencode: mbfl_encoding;
     static mbfl_encoding_qprint: mbfl_encoding;
     static mbfl_encoding_base64: mbfl_encoding;
@@ -131,6 +124,13 @@ pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const GC_NOT_COLLECTABLE: ::core::ffi::c_int =
     (1 as ::core::ffi::c_int) << 4 as ::core::ffi::c_int;
 pub const GC_STRING: ::core::ffi::c_int = IS_STRING | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_base64::vtbl_8bit_b64;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_base64::vtbl_b64_8bit;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_qprint::vtbl_8bit_qprint;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_qprint::vtbl_qprint_8bit;
+use crate::ext_mbstring_libmbfl_filters_mbfilter_uuencode::vtbl_uuencode_8bit;
+use crate::ext_mbstring_libmbfl_mbfl_mbfilter_pass::vtbl_pass;
+use crate::ext_mbstring_libmbfl_mbfl_mbfilter_wchar::mbfl_encoding_wchar;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;

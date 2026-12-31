@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_zend_core::zend::zend_spprintf;
 use php_zend_core::zend_alloc::zend_strndup;
 use php_zend_helpers::decl5::{PHP_SHA1Final, PHP_SHA1InitArgs, PHP_SHA1Update};
@@ -11,7 +12,6 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_server_gone;
 extern "C" {
     fn mysqlnd_plugin_register_ex(plugin: *mut st_mysqlnd_plugin_header) -> ::core::ffi::c_uint;
     fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
-    static mut mysqlnd_allocator: st_mysqlnd_allocator_methods;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -5,6 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm::fpm_globals;
+use crate::fpm_conf::fpm_global_config;
 use php_zend_helpers::core_api2::{zlog_ex};
 use php_c2rust_main::main_php_syslog::php_openlog;
 use php_zend_helpers::sys::{fcntl, open};
@@ -28,8 +30,6 @@ use crate::zlog::zlog_stream_finish;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
 extern "C" {
     fn zlog_stream_set_wrapping(stream: *mut zlog_stream, wrap: zlog_bool);
-    static mut fpm_globals: fpm_globals_s;
-    static mut fpm_global_config: fpm_global_config_s;
 }
 pub type size_t = usize;
 pub type __uid_t = ::core::ffi::c_uint;

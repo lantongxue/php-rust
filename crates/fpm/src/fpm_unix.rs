@@ -5,6 +5,8 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::fpm::fpm_globals;
+use crate::fpm_conf::fpm_global_config;
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_cleanup::fpm_cleanups_run;
 use php_zend_helpers::sys::{__errno_location, chdir, chown, chroot, fork, geteuid, getpwnam, getuid, initgroups, pipe, select, setgid, setsid, setuid, strspn, strtoul};
@@ -18,8 +20,6 @@ pub struct fpm_child_s {
 }
 extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
-    static mut fpm_globals: fpm_globals_s;
-    static mut fpm_global_config: fpm_global_config_s;
     fn strtoumax(
         __nptr: *const ::core::ffi::c_char,
         __endptr: *mut *mut ::core::ffi::c_char,

@@ -1,3 +1,7 @@
+use crate::ext_dom_obj_map::php_dom_obj_map_by_class_name;
+use crate::ext_dom_obj_map::php_dom_obj_map_by_tag_name;
+use crate::ext_dom_obj_map::php_dom_obj_map_noop;
+use crate::ext_dom_php_dom::dom_html_collection_class_entry;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -156,9 +160,6 @@ extern "C" {
         nodep: *const xmlNode,
         magic_token: *const php_dom_ns_magic_token,
     ) -> bool;
-    static php_dom_obj_map_by_tag_name: php_dom_obj_map_handler;
-    static php_dom_obj_map_by_class_name: php_dom_obj_map_handler;
-    static mut dom_html_collection_class_entry: *mut zend_class_entry;
     fn php_dom_libxml_ns_mapper_get_ns_raw_strings_nullsafe(
         mapper: *mut php_dom_libxml_ns_mapper,
         prefix: *const ::core::ffi::c_char,
@@ -173,7 +174,6 @@ extern "C" {
     fn php_dom_libxml_ns_mapper_ensure_html_ns(
         mapper: *mut php_dom_libxml_ns_mapper,
     ) -> xmlNsPtr;
-    static php_dom_obj_map_noop: php_dom_obj_map_handler;
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn php_dom_get_ns_mapper(object: *mut dom_object) -> *mut php_dom_libxml_ns_mapper;
     fn xmlStrndup(cur: *const xmlChar, len: ::core::ffi::c_int) -> *mut xmlChar;

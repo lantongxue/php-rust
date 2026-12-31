@@ -1,3 +1,5 @@
+use crate::ext_dom_obj_map::php_dom_obj_map_entities;
+use crate::ext_dom_obj_map::php_dom_obj_map_notations;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_init_ex;
 use crate::ext_dom_domexception::php_dom_throw_error;
@@ -15,8 +17,6 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 extern "C" {
-    static php_dom_obj_map_notations: php_dom_obj_map_handler;
-    static php_dom_obj_map_entities: php_dom_obj_map_handler;
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferGetContent(out: xmlOutputBufferPtr) -> *const xmlChar;
     fn xmlOutputBufferGetSize(out: xmlOutputBufferPtr) -> size_t;

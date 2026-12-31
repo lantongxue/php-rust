@@ -1,3 +1,4 @@
+use php_c2rust_session::ext_session_session::ps_globals;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_string::zend_empty_string;
@@ -83,7 +84,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 extern "C" {
-    static mut ps_globals: zend_ps_globals;
     static mut core_globals: _php_core_globals;
 }
 pub type __uint128_t = u128;

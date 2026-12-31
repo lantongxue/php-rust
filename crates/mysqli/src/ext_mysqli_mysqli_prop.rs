@@ -1,6 +1,4 @@
-extern "C" {
-    static mut mysqli_globals: zend_mysqli_globals;
-}
+
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
 pub type __uint32_t = u32;
@@ -908,6 +906,7 @@ pub const IS_STRING_EX: ::core::ffi::c_int = IS_STRING | IS_TYPE_REFCOUNTED << Z
 pub const IS_ARRAY_EX: ::core::ffi::c_int =
     IS_ARRAY | IS_TYPE_REFCOUNTED << Z_TYPE_FLAGS_SHIFT | IS_TYPE_COLLECTABLE << Z_TYPE_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
+use crate::ext_mysqli_mysqli::mysqli_globals;
 use php_zend_core::zend_API::add_assoc_long_ex;
 use php_zend_core::zend_API::add_assoc_string_ex;
 use php_zend_core::zend_hash::_zend_new_array;

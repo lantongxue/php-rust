@@ -6,19 +6,18 @@
     unused_assignments,
     unused_mut
 )]
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alpha_character;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alphanumeric_character;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_num;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_replacement_character;
 use php_lexbor_helpers::decl::{lexbor_mraw_alloc, lexbor_str_data_ncasecmp, lexbor_str_data_ncasecmp_first, lexbor_str_data_ncmp, lxb_dom_attr_local_name_append, lxb_html_token_attr_append, lxb_html_tokenizer_attr_last_duplicate, lxb_html_tokenizer_current_namespace, lxb_html_tokenizer_error_add, lxb_html_tokenizer_validate_close_tag, lxb_tag_append_lower};
 use crate::ext_lexbor_html_tokenizer_state_comment::lxb_html_tokenizer_state_comment_before_start;
 use php_zend_helpers::sys::{memcpy, memmove};
 use crate::ext_lexbor_html_tokenizer_state_doctype::lxb_html_tokenizer_state_doctype_before;
 pub type lxb_html_tree = php_lexbor_layout::LxbHtmlTreeOpaque;
-extern "C" {
-    static lexbor_str_res_replacement_character: [size_t; 160];
-    static lexbor_str_res_map_num: [lxb_char_t; 256];
-    static lexbor_str_res_map_hex: [lxb_char_t; 256];
-    static lexbor_str_res_ansi_replacement_character: [lxb_char_t; 4];
-    static lexbor_str_res_alphanumeric_character: [size_t; 256];
-    static lexbor_str_res_alpha_character: [size_t; 256];
-}
+
 pub type size_t = usize;
 pub type __uint8_t = u8;
 pub type __uint16_t = u16;
