@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_parser::lxb_css_parser_clean;
 use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_selectors_remove;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_calloc};
 use crate::ext_lexbor_css_css::lxb_css_memory_create;
@@ -66,7 +67,6 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
     fn lxb_css_selector_list_destroy(list: *mut lxb_css_selector_list_t);
-    fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

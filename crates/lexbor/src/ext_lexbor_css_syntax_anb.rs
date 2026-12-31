@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_parser::lxb_css_parser_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc};
 use php_zend_helpers::sys::{memset};
@@ -42,7 +43,6 @@ extern "C" {
     ) -> bool;
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
-    fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

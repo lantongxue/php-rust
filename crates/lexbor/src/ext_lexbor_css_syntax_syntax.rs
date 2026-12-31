@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_parser::lxb_css_parser_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
 use php_lexbor_helpers::decl::{lexbor_realloc};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
@@ -74,7 +75,6 @@ extern "C" {
         list: *mut lxb_css_rule_declaration_list_t,
         self_destroy: bool,
     ) -> *mut lxb_css_rule_declaration_list_t;
-    fn lxb_css_parser_clean(parser: *mut lxb_css_parser_t);
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
