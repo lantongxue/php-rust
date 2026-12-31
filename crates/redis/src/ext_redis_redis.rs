@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use crate::ext_redis_redis_cluster::redis_cluster_exception_ce;
 use php_c2rust_random::ext_random_csprng::php_random_bytes;
 use php_zend_core::zend_API::zend_declare_class_constant_ex;
 use php_zend_core::zend_alloc::_efree;
@@ -106,7 +107,6 @@ extern "C" {
         status_strings: ::core::ffi::c_int,
         z_ret: *mut zval,
     ) -> ::core::ffi::c_int;
-    static mut redis_cluster_exception_ce: *mut zend_class_entry;
     fn redis_boolean_response_impl(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
