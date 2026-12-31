@@ -24,6 +24,7 @@ extern "C" {
         op_array: *const zend_op_array,
     ) -> *mut *mut zend_call_info;
 }
+use crate::sapi_globals::core_globals;
 use crate::zend_API::module_registry;
 use crate::zend_compile::executor_globals;
 use crate::zend_func_info::zend_func_info_rid;
@@ -97,7 +98,6 @@ extern "C" {
         op2_info: uint32_t,
         res_info: uint32_t,
     );
-    static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

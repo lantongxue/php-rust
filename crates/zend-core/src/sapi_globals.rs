@@ -33,5 +33,4 @@ pub static mut sapi_globals: sapi_globals_struct = unsafe { ::core::mem::zeroed(
 #[no_mangle]
 pub static mut sapi_module: sapi_module_struct = unsafe { ::core::mem::zeroed() };
 pub type php_core_globals = php_zend_layout::PhpCoreGlobals<zend_string, HashTable, zval>;
-#[no_mangle]
 pub static mut core_globals: php_core_globals = unsafe { ::core::mem::zeroed() };
