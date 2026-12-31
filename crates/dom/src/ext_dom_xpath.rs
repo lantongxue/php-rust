@@ -1,3 +1,5 @@
+use php_dom_helpers::dom_node_class_entry;
+use php_dom_helpers::dom_modern_node_class_entry;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_variables::zval_ptr_dtor;
@@ -110,8 +112,6 @@ extern "C" {
         ns_uri: *const xmlChar,
         f: xmlXPathFunction,
     ) -> ::core::ffi::c_int;
-    static mut dom_node_class_entry: *mut zend_class_entry;
-    static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

@@ -1,3 +1,5 @@
+use php_dom_helpers::dom_modern_node_class_entry;
+use php_dom_helpers::dom_node_class_entry;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_emalloc;
 use php_zend_core::zend_alloc::_emalloc_1024;
@@ -1036,14 +1038,6 @@ pub const ZEND_ATTRIBUTE_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_i
     << 0 as ::core::ffi::c_int;
 use php_zend_helpers::zend_add_global_constant_attribute;
 
-#[no_mangle]
-pub static mut dom_node_class_entry: *mut zend_class_entry = ::core::ptr::null::<
-    zend_class_entry,
->() as *mut zend_class_entry;
-#[no_mangle]
-pub static mut dom_modern_node_class_entry: *mut zend_class_entry = ::core::ptr::null::<
-    zend_class_entry,
->() as *mut zend_class_entry;
 pub static mut dom_domexception_class_entry: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;

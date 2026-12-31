@@ -1,6 +1,8 @@
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
+use php_dom_helpers::dom_node_class_entry;
+use php_dom_helpers::dom_modern_node_class_entry;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_destroy;
 use php_zend_core::zend_compile::executor_globals;
@@ -167,8 +169,6 @@ extern "C" {
         prefix: *const xmlChar,
         ns_uri: *const xmlChar,
     ) -> ::core::ffi::c_int;
-    static mut dom_node_class_entry: *mut zend_class_entry;
-    static mut dom_modern_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

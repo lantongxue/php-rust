@@ -125,7 +125,7 @@ pub unsafe fn php_dom_next_in_tree_order(
     };
 }
 
-pub unsafe extern "C" fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
+pub unsafe fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_entry {
     return if php_zend_type_core::value_is_nonzero(modern as ::core::ffi::c_int) {
         dom_modern_node_class_entry
     } else {
@@ -133,7 +133,7 @@ pub unsafe extern "C" fn dom_get_node_ce(mut modern: bool) -> *mut zend_class_en
     };
 }
 
-pub unsafe extern "C" fn php_dom_get_private_data(
+pub unsafe fn php_dom_get_private_data(
     mut intern: *mut dom_object,
 ) -> *mut php_dom_private_data {
     return (*(*intern).document).private_data as *mut php_dom_private_data;
@@ -163,8 +163,6 @@ pub type xmlNodePtr = *mut xmlNode;
 pub type xmlParserCtxtPtr = *mut xmlParserCtxt;
 pub type zend_class_entry = php_zend_layout::NominalClassEntry;
 pub type zend_object = php_zend_layout::NominalObject;
-extern "C" {
-}
 pub type _php_libxml_class_type = ::core::ffi::c_uint;
 pub type _dom_object = php_zend_layout::DomObject<php_libxml_ref_obj, HashTable, zend_object>;
 pub type HashTable = php_zend_layout::NominalArray;
@@ -309,7 +307,7 @@ pub type uint16_t = __uint16_t;
 pub type __uint16_t = u16;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_layout::{OptRustFn1, OptRustFn3, OptRustFn4};
-extern "C" {
-    static mut dom_node_class_entry: *mut zend_class_entry;
-    static mut dom_modern_node_class_entry: *mut zend_class_entry;
-}
+pub static mut dom_node_class_entry: *mut zend_class_entry =
+    ::core::ptr::null_mut();
+pub static mut dom_modern_node_class_entry: *mut zend_class_entry =
+    ::core::ptr::null_mut();

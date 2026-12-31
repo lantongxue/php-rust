@@ -1,3 +1,5 @@
+use php_dom_helpers::dom_node_class_entry;
+use php_dom_helpers::dom_modern_node_class_entry;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_destroy;
@@ -255,8 +257,6 @@ extern "C" {
         encoding: *const ::core::ffi::c_char,
         format: ::core::ffi::c_int,
     );
-    static mut dom_node_class_entry: *mut zend_class_entry;
-    static mut dom_modern_node_class_entry: *mut zend_class_entry;
     fn xmlRelaxNGNewParserCtxt(
         URL: *const ::core::ffi::c_char,
     ) -> xmlRelaxNGParserCtxtPtr;

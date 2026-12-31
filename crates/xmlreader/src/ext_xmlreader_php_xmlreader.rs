@@ -1,6 +1,7 @@
 // Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
+use php_dom_helpers::dom_node_class_entry;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_read;
 use php_c2rust_main::main_streams::php_file_le_pstream;
@@ -209,7 +210,6 @@ extern "C" {
     );
     fn xmlRelaxNGParse(ctxt: xmlRelaxNGParserCtxtPtr) -> xmlRelaxNGPtr;
     fn xmlRelaxNGFree(schema: xmlRelaxNGPtr);
-    static mut dom_node_class_entry: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
