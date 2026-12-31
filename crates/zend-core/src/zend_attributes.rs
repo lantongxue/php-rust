@@ -1321,12 +1321,7 @@ unsafe fn get_attribute_str(
     }
     return ::core::ptr::null_mut::<zend_attribute>();
 }
-pub unsafe fn zend_get_attribute(
-    mut attributes: *mut HashTable,
-    mut lcname: *mut zend_string,
-) -> *mut zend_attribute {
-    return get_attribute(attributes, lcname, 0 as uint32_t);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_get_attribute_str(
     mut attributes: *mut HashTable,
@@ -1335,13 +1330,7 @@ pub unsafe extern "C" fn zend_get_attribute_str(
 ) -> *mut zend_attribute {
     return get_attribute_str(attributes, str, len, 0 as uint32_t);
 }
-pub unsafe fn zend_get_parameter_attribute(
-    mut attributes: *mut HashTable,
-    mut lcname: *mut zend_string,
-    mut offset: uint32_t,
-) -> *mut zend_attribute {
-    return get_attribute(attributes, lcname, offset.wrapping_add(1 as uint32_t));
-}
+
 pub unsafe fn zend_get_parameter_attribute_str(
     mut attributes: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
@@ -2405,19 +2394,7 @@ pub unsafe fn zend_mark_internal_attribute(
             as *const ::core::ffi::c_char,
     );
 }
-pub unsafe fn zend_internal_attribute_register(
-    mut ce: *mut zend_class_entry,
-    mut flags: uint32_t,
-) -> *mut zend_internal_attribute {
-    let mut attr: *mut zend_attribute =
-        zend_add_class_attribute(ce, (*zend_ce_attribute).name, 1 as uint32_t);
-    let mut __z: *mut zval = &raw mut (*(&raw mut (*attr).args as *mut zend_attribute_arg)
-        .offset(0 as ::core::ffi::c_int as isize))
-    .value;
-    (*__z).value.lval = flags as zend_long;
-    (*__z).u1.type_info = IS_LONG as uint32_t;
-    return zend_mark_internal_attribute(ce);
-}
+
 pub unsafe fn zend_internal_attribute_get(
     mut lcname: *mut zend_string,
 ) -> *mut zend_internal_attribute {

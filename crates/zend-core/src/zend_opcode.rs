@@ -817,16 +817,7 @@ pub unsafe fn init_op_array(
         );
     }
 }
-pub unsafe fn destroy_zend_function(mut function: *mut zend_function) {
-    let mut tmp: zval = _zval_struct {
-        value: _zend_value { lval: 0 },
-        u1: C2RustUnnamed_0 { type_info: 0 },
-        u2: C2RustUnnamed { next: 0 },
-    };
-    tmp.value.ptr = function as *mut ::core::ffi::c_void;
-    tmp.u1.type_info = IS_PTR as uint32_t;
-    zend_function_dtor(&raw mut tmp);
-}
+
 pub unsafe fn zend_type_release(mut type_0: zend_type, mut persistent: bool) {
     if type_0.type_mask & _ZEND_TYPE_LIST_BIT as uint32_t != 0 as uint32_t {
         let mut list_type: *mut zend_type = ::core::ptr::null_mut::<zend_type>();
@@ -1523,14 +1514,7 @@ pub unsafe fn destroy_zend_class(mut zv: *mut zval) {
         _ => {}
     };
 }
-pub unsafe fn zend_class_add_ref(mut zv: *mut zval) {
-    let mut ce: *mut zend_class_entry = (*zv).value.ptr as *mut zend_class_entry;
-    if zval_get_type(zv) as ::core::ffi::c_int != IS_ALIAS_PTR
-        && crate::zend_type_core::flags_are_clear((*ce).ce_flags, ZEND_ACC_IMMUTABLE as uint32_t)
-    {
-        (*ce).refcount += 1;
-    }
-}
+
 pub unsafe fn zend_destroy_static_vars(mut op_array: *mut zend_op_array) {
     if crate::zend_type_core::ptr_is_present((*op_array).static_variables_ptr__ptr.is_null()) {
         let mut ht: *mut HashTable = (if (*op_array).static_variables_ptr__ptr as uintptr_t

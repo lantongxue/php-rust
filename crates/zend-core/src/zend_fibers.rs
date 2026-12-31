@@ -1045,21 +1045,7 @@ pub unsafe fn zend_fiber_resume(
         return_value,
     );
 }
-pub unsafe fn zend_fiber_resume_exception(
-    mut fiber: *mut zend_fiber,
-    mut exception: *mut zval,
-    mut return_value: *mut zval,
-) {
-    (*(*fiber).stack_bottom).prev_execute_data =
-        executor_globals.current_execute_data as *mut zend_execute_data;
-    let mut transfer: zend_fiber_transfer =
-        zend_fiber_resume_internal(fiber, exception, true_0 != 0);
-    zend_fiber_delegate_transfer_result(
-        &raw mut transfer,
-        executor_globals.current_execute_data as *mut zend_execute_data,
-        return_value,
-    );
-}
+
 pub unsafe fn zend_fiber_suspend(
     mut fiber: *mut zend_fiber,
     mut value: *mut zval,

@@ -1979,13 +1979,7 @@ pub unsafe fn zend_vm_stack_init() {
     executor_globals.vm_stack_top = (*executor_globals.vm_stack).top;
     executor_globals.vm_stack_end = (*executor_globals.vm_stack).end;
 }
-pub unsafe fn zend_vm_stack_init_ex(mut page_size: size_t) {
-    executor_globals.vm_stack_page_size = page_size;
-    executor_globals.vm_stack =
-        zend_vm_stack_new_page(page_size, ::core::ptr::null_mut::<_zend_vm_stack>());
-    executor_globals.vm_stack_top = (*executor_globals.vm_stack).top;
-    executor_globals.vm_stack_end = (*executor_globals.vm_stack).end;
-}
+
 pub unsafe fn zend_vm_stack_destroy() {
     let mut stack: zend_vm_stack = executor_globals.vm_stack;
     while crate::zend_type_core::ptr_is_present(stack.is_null()) {
@@ -2018,13 +2012,7 @@ pub unsafe extern "C" fn zend_vm_stack_extend(mut size: size_t) -> *mut ::core::
     executor_globals.vm_stack_end = (*stack).end;
     return ptr;
 }
-pub unsafe fn zend_get_compiled_variable_value(
-    mut execute_data: *const zend_execute_data,
-    mut var: uint32_t,
-) -> *mut zval {
-    return (execute_data as *mut ::core::ffi::c_char).offset(var as ::core::ffi::c_int as isize)
-        as *mut zval;
-}
+
 pub fn zend_gcc_global_regs() -> bool {
     return crate::zend_type_core::c_bool_is_true(1);
 }
@@ -9886,20 +9874,7 @@ pub unsafe fn zend_init_code_execute_data(
         executor_globals.current_execute_data as *mut zend_execute_data;
     i_init_code_execute_data(execute_data, op_array, return_value);
 }
-pub unsafe fn zend_init_execute_data(
-    mut execute_data: *mut zend_execute_data,
-    mut op_array: *mut zend_op_array,
-    mut return_value: *mut zval,
-) {
-    if crate::zend_type_core::init_dispatch_is_code(
-        (*execute_data).This.u1.type_info,
-        ZEND_CALL_HAS_SYMBOL_TABLE as uint32_t,
-    ) {
-        zend_init_code_execute_data(execute_data, op_array, return_value);
-    } else {
-        zend_init_func_execute_data(execute_data, op_array, return_value);
-    };
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_vm_stack_copy_call_frame(
     mut call: *mut zend_execute_data,
@@ -10435,13 +10410,7 @@ pub unsafe extern "C" fn zend_cleanup_unfinished_execution(
     cleanup_unfinished_calls(execute_data, op_num);
     cleanup_live_vars(execute_data, op_num, catch_op_num);
 }
-pub unsafe fn zend_unfinished_execution_gc(
-    mut execute_data: *mut zend_execute_data,
-    mut call: *mut zend_execute_data,
-    mut gc_buffer: *mut zend_get_gc_buffer,
-) -> *mut HashTable {
-    return zend_unfinished_execution_gc_ex(execute_data, call, gc_buffer, crate::zend_type_core::c_bool_is_true(false_0));
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_unfinished_execution_gc_ex(
     mut execute_data: *mut zend_execute_data,

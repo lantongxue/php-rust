@@ -351,9 +351,7 @@ unsafe fn i_smart_str_erealloc(
     }
     return true_0 != 0;
 }
-pub unsafe fn smart_str_erealloc(mut str: *mut smart_str, mut len: size_t) {
-    i_smart_str_erealloc(str, len, false_0 != 0);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn smart_str_ferealloc(
     mut str: *mut smart_str,
@@ -439,9 +437,7 @@ unsafe fn i_smart_str_realloc(
     }
     return true_0 != 0;
 }
-pub unsafe fn smart_str_realloc(mut str: *mut smart_str, mut len: size_t) {
-    i_smart_str_realloc(str, len, false_0 != 0);
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn smart_str_frealloc(
     mut str: *mut smart_str,

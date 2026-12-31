@@ -989,24 +989,7 @@ pub unsafe fn zend_llist_get_next_ex(
     }
     return NULL;
 }
-pub unsafe fn zend_llist_get_prev_ex(
-    mut l: *mut zend_llist,
-    mut pos: *mut zend_llist_position,
-) -> *mut ::core::ffi::c_void {
-    let mut current: *mut zend_llist_position = if crate::zend_type_core::ptr_is_present(pos.is_null()) {
-        pos
-    } else {
-        &raw mut (*l).traverse_ptr
-    };
-    if crate::zend_type_core::ptr_is_present((*current).is_null()) {
-        *current = (**current).prev as zend_llist_position;
-        if crate::zend_type_core::ptr_is_present((*current).is_null()) {
-            return &raw mut (**current).data as *mut ::core::ffi::c_char
-                as *mut ::core::ffi::c_void;
-        }
-    }
-    return NULL;
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<::core::ffi::c_void>();
 pub const ZEND_MM_CHUNK_SIZE: size_t =
     (2 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int * 1024 as ::core::ffi::c_int) as size_t;

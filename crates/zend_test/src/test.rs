@@ -8459,32 +8459,16 @@ pub static mut zend_test_module_entry: zend_module_entry = unsafe {
 pub fn get_module() -> *mut zend_module_entry {
     return &raw mut zend_test_module_entry;
 }
-pub unsafe fn bug78270(
-    mut str: *const ::core::ffi::c_char,
-    mut str_len: size_t,
-) -> ::core::ffi::c_int {
-    let mut copy: *mut ::core::ffi::c_char = zend_strndup(str, str_len);
-    let mut r: ::core::ffi::c_int = atoll(copy) as ::core::ffi::c_int;
-    free(copy as *mut ::core::ffi::c_void);
-    return r;
-}
+
 pub fn bug79096() -> bug79096 {
     let mut b: bug79096 = bug79096 { a: 0, b: 0 };
     b.a = 1 as uint64_t;
     b.b = 1 as uint64_t;
     return b;
 }
-pub unsafe fn bug79532(mut array: *mut off_t, mut elems: size_t) {
-    let mut i: size_t = 0 as size_t;
-    while i < elems {
-        *array.offset(i as isize) = i as off_t;
-        i = i.wrapping_add(1);
-    }
-}
+
 pub static bug79177_cb: php_zend_layout::OptRustFn0<*mut ::core::ffi::c_int> = None;
-pub unsafe fn bug79177() {
-    bug79177_cb.expect("non-null function pointer")();
-}
+
 pub fn ffi_bug80847(mut s: bug80847_02) -> bug80847_02 {
     s.a.b = s.a.b.wrapping_add(10 as uint64_t);
     s.a.c -= 10.0f64;
@@ -8497,19 +8481,8 @@ pub static mut bug_gh9090_void_int_char_var_ptr: Option<
 > = None;
 pub static bug_gh9090_void_char_int_ptr: php_zend_layout::OptRustFn2<*mut ::core::ffi::c_char, ::core::ffi::c_int, ()> = None;
 pub static bug_gh9090_int_int_char_ptr: php_zend_layout::OptRustFn2<::core::ffi::c_int, *mut ::core::ffi::c_char, ::core::ffi::c_int> = None;
-pub unsafe fn bug_gh9090_void_none() {
-    php_printf(b"bug_gh9090_none\n\0" as *const u8 as *const ::core::ffi::c_char);
-}
-pub unsafe fn bug_gh9090_void_int_char(
-    mut i: ::core::ffi::c_int,
-    mut s: *mut ::core::ffi::c_char,
-) {
-    php_printf(
-        b"bug_gh9090_int_char %d %s\n\0" as *const u8 as *const ::core::ffi::c_char,
-        i,
-        s,
-    );
-}
+
+
 pub unsafe extern "C" fn bug_gh9090_void_int_char_var(
     mut i: ::core::ffi::c_int,
     mut fmt: *mut ::core::ffi::c_char,

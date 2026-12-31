@@ -1472,18 +1472,8 @@ unsafe fn zend_atol_internal(
     };
     return crate::zend_ini_quantity_core::atol_apply_suffix(retval, last) as zend_long;
 }
-pub unsafe fn zend_atol(
-    mut str: *const ::core::ffi::c_char,
-    mut str_len: size_t,
-) -> zend_long {
-    return zend_atol_internal(str, str_len);
-}
-pub unsafe fn zend_atoi(
-    mut str: *const ::core::ffi::c_char,
-    mut str_len: size_t,
-) -> ::core::ffi::c_int {
-    return zend_atol_internal(str, str_len) as ::core::ffi::c_int;
-}
+
+
 pub unsafe fn convert_scalar_to_number(mut op: *mut zval) {
     use crate::zend_type_core::ScalarToNumberDecision::*;
     loop {
@@ -2528,13 +2518,7 @@ pub unsafe extern "C" fn zend_oob_double_to_long_error(mut d: ::core::ffi::c_dou
         d,
     );
 }
-pub unsafe fn zend_oob_string_to_long_error(mut s: *const zend_string) {
-    zend_error_unchecked(
-        E_WARNING,
-        crate::zend_type_core::oob_string_to_long_format().as_ptr() as *const ::core::ffi::c_char,
-        &raw const (*s).val as *const ::core::ffi::c_char,
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_nan_coerced_to_type_warning(mut type_0: uint8_t) {
     zend_error(
@@ -5185,41 +5169,7 @@ pub unsafe fn concat_function(
     }
     return SUCCESS;
 }
-pub unsafe fn string_compare_function_ex(
-    mut op1: *mut zval,
-    mut op2: *mut zval,
-    mut case_insensitive: bool,
-) -> ::core::ffi::c_int {
-    let mut tmp_str1: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut tmp_str2: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut str1: *mut zend_string = zval_get_tmp_string(
-        op1 as *mut zval,
-        &raw mut tmp_str1,
-    );
-    let mut str2: *mut zend_string = zval_get_tmp_string(
-        op2 as *mut zval,
-        &raw mut tmp_str2,
-    );
-    let mut ret: ::core::ffi::c_int = 0;
-    if case_insensitive {
-        ret = zend_binary_strcasecmp(
-            &raw mut (*str1).val as *mut ::core::ffi::c_char,
-            (*str1).len,
-            &raw mut (*str2).val as *mut ::core::ffi::c_char,
-            (*str2).len,
-        );
-    } else {
-        ret = zend_binary_strcmp(
-            &raw mut (*str1).val as *mut ::core::ffi::c_char,
-            (*str1).len,
-            &raw mut (*str2).val as *mut ::core::ffi::c_char,
-            (*str2).len,
-        );
-    }
-    zend_tmp_string_release(tmp_str1);
-    zend_tmp_string_release(tmp_str2);
-    return ret;
-}
+
 pub unsafe fn string_compare_function(
     mut op1: *mut zval,
     mut op2: *mut zval,
@@ -6525,84 +6475,7 @@ pub unsafe fn zend_str_tolower_dup(
         length,
     );
 }
-pub unsafe fn zend_str_toupper_dup(
-    mut source: *const ::core::ffi::c_char,
-    mut length: size_t,
-) -> *mut ::core::ffi::c_char {
-    return zend_str_toupper_copy(
-        (if false {
-            if length.wrapping_add(1 as size_t) <= 8 as size_t {
-                _emalloc_8()
-            } else if length.wrapping_add(1 as size_t) <= 16 as size_t {
-                _emalloc_16()
-            } else if length.wrapping_add(1 as size_t) <= 24 as size_t {
-                _emalloc_24()
-            } else if length.wrapping_add(1 as size_t) <= 32 as size_t {
-                _emalloc_32()
-            } else if length.wrapping_add(1 as size_t) <= 40 as size_t {
-                _emalloc_40()
-            } else if length.wrapping_add(1 as size_t) <= 48 as size_t {
-                _emalloc_48()
-            } else if length.wrapping_add(1 as size_t) <= 56 as size_t {
-                _emalloc_56()
-            } else if length.wrapping_add(1 as size_t) <= 64 as size_t {
-                _emalloc_64()
-            } else if length.wrapping_add(1 as size_t) <= 80 as size_t {
-                _emalloc_80()
-            } else if length.wrapping_add(1 as size_t) <= 96 as size_t {
-                _emalloc_96()
-            } else if length.wrapping_add(1 as size_t) <= 112 as size_t {
-                _emalloc_112()
-            } else if length.wrapping_add(1 as size_t) <= 128 as size_t {
-                _emalloc_128()
-            } else if length.wrapping_add(1 as size_t) <= 160 as size_t {
-                _emalloc_160()
-            } else if length.wrapping_add(1 as size_t) <= 192 as size_t {
-                _emalloc_192()
-            } else if length.wrapping_add(1 as size_t) <= 224 as size_t {
-                _emalloc_224()
-            } else if length.wrapping_add(1 as size_t) <= 256 as size_t {
-                _emalloc_256()
-            } else if length.wrapping_add(1 as size_t) <= 320 as size_t {
-                _emalloc_320()
-            } else if length.wrapping_add(1 as size_t) <= 384 as size_t {
-                _emalloc_384()
-            } else if length.wrapping_add(1 as size_t) <= 448 as size_t {
-                _emalloc_448()
-            } else if length.wrapping_add(1 as size_t) <= 512 as size_t {
-                _emalloc_512()
-            } else if length.wrapping_add(1 as size_t) <= 640 as size_t {
-                _emalloc_640()
-            } else if length.wrapping_add(1 as size_t) <= 768 as size_t {
-                _emalloc_768()
-            } else if length.wrapping_add(1 as size_t) <= 896 as size_t {
-                _emalloc_896()
-            } else if length.wrapping_add(1 as size_t) <= 1024 as size_t {
-                _emalloc_1024()
-            } else if length.wrapping_add(1 as size_t) <= 1280 as size_t {
-                _emalloc_1280()
-            } else if length.wrapping_add(1 as size_t) <= 1536 as size_t {
-                _emalloc_1536()
-            } else if length.wrapping_add(1 as size_t) <= 1792 as size_t {
-                _emalloc_1792()
-            } else if length.wrapping_add(1 as size_t) <= 2048 as size_t {
-                _emalloc_2048()
-            } else if length.wrapping_add(1 as size_t) <= 2560 as size_t {
-                _emalloc_2560()
-            } else if length.wrapping_add(1 as size_t) <= 3072 as size_t {
-                _emalloc_3072()
-            } else if length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE {
-                _emalloc_large(length.wrapping_add(1 as size_t))
-            } else {
-                _emalloc_huge(length.wrapping_add(1 as size_t))
-            }
-        } else {
-            _emalloc(length.wrapping_add(1 as size_t))
-        }) as *mut ::core::ffi::c_char,
-        source,
-        length,
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_str_tolower(
     mut str: *mut ::core::ffi::c_char,
@@ -6723,113 +6596,7 @@ pub unsafe fn zend_str_tolower_dup_ex(
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe fn zend_str_toupper_dup_ex(
-    mut source: *const ::core::ffi::c_char,
-    mut length: size_t,
-) -> *mut ::core::ffi::c_char {
-    // pure-Rust line: scan in forbid zend_case_core; allocation
-    // and prefix copy stay in this adapter.
-    let mut p: *const ::core::ffi::c_uchar = source as *const ::core::ffi::c_uchar;
-    let mut end: *const ::core::ffi::c_uchar = p.offset(length as isize);
-    if let Some(first) = crate::zend_case_core::first_case_change(
-        ::core::slice::from_raw_parts(source as *const u8, length),
-        false,
-    ) {
-        p = p.offset(first as isize);
-        {
-            let mut res: *mut ::core::ffi::c_char = (if false {
-                if length.wrapping_add(1 as size_t) <= 8 as size_t {
-                    _emalloc_8()
-                } else if length.wrapping_add(1 as size_t) <= 16 as size_t {
-                    _emalloc_16()
-                } else if length.wrapping_add(1 as size_t) <= 24 as size_t {
-                    _emalloc_24()
-                } else if length.wrapping_add(1 as size_t) <= 32 as size_t {
-                    _emalloc_32()
-                } else if length.wrapping_add(1 as size_t) <= 40 as size_t {
-                    _emalloc_40()
-                } else if length.wrapping_add(1 as size_t) <= 48 as size_t {
-                    _emalloc_48()
-                } else if length.wrapping_add(1 as size_t) <= 56 as size_t {
-                    _emalloc_56()
-                } else if length.wrapping_add(1 as size_t) <= 64 as size_t {
-                    _emalloc_64()
-                } else if length.wrapping_add(1 as size_t) <= 80 as size_t {
-                    _emalloc_80()
-                } else if length.wrapping_add(1 as size_t) <= 96 as size_t {
-                    _emalloc_96()
-                } else if length.wrapping_add(1 as size_t) <= 112 as size_t {
-                    _emalloc_112()
-                } else if length.wrapping_add(1 as size_t) <= 128 as size_t {
-                    _emalloc_128()
-                } else if length.wrapping_add(1 as size_t) <= 160 as size_t {
-                    _emalloc_160()
-                } else if length.wrapping_add(1 as size_t) <= 192 as size_t {
-                    _emalloc_192()
-                } else if length.wrapping_add(1 as size_t) <= 224 as size_t {
-                    _emalloc_224()
-                } else if length.wrapping_add(1 as size_t) <= 256 as size_t {
-                    _emalloc_256()
-                } else if length.wrapping_add(1 as size_t) <= 320 as size_t {
-                    _emalloc_320()
-                } else if length.wrapping_add(1 as size_t) <= 384 as size_t {
-                    _emalloc_384()
-                } else if length.wrapping_add(1 as size_t) <= 448 as size_t {
-                    _emalloc_448()
-                } else if length.wrapping_add(1 as size_t) <= 512 as size_t {
-                    _emalloc_512()
-                } else if length.wrapping_add(1 as size_t) <= 640 as size_t {
-                    _emalloc_640()
-                } else if length.wrapping_add(1 as size_t) <= 768 as size_t {
-                    _emalloc_768()
-                } else if length.wrapping_add(1 as size_t) <= 896 as size_t {
-                    _emalloc_896()
-                } else if length.wrapping_add(1 as size_t) <= 1024 as size_t {
-                    _emalloc_1024()
-                } else if length.wrapping_add(1 as size_t) <= 1280 as size_t {
-                    _emalloc_1280()
-                } else if length.wrapping_add(1 as size_t) <= 1536 as size_t {
-                    _emalloc_1536()
-                } else if length.wrapping_add(1 as size_t) <= 1792 as size_t {
-                    _emalloc_1792()
-                } else if length.wrapping_add(1 as size_t) <= 2048 as size_t {
-                    _emalloc_2048()
-                } else if length.wrapping_add(1 as size_t) <= 2560 as size_t {
-                    _emalloc_2560()
-                } else if length.wrapping_add(1 as size_t) <= 3072 as size_t {
-                    _emalloc_3072()
-                } else if length.wrapping_add(1 as size_t) <= ZEND_MM_MAX_LARGE_SIZE {
-                    _emalloc_large(length.wrapping_add(1 as size_t))
-                } else {
-                    _emalloc_huge(length.wrapping_add(1 as size_t))
-                }
-            } else {
-                _emalloc(length.wrapping_add(1 as size_t))
-            }) as *mut ::core::ffi::c_char;
-            let mut r: *mut ::core::ffi::c_uchar = ::core::ptr::null_mut::<
-                ::core::ffi::c_uchar,
-            >();
-            if p != source as *const ::core::ffi::c_uchar {
-                memcpy(
-                    res as *mut ::core::ffi::c_void,
-                    source as *const ::core::ffi::c_void,
-                    p.offset_from(source as *const ::core::ffi::c_uchar)
-                        as ::core::ffi::c_long as size_t,
-                );
-            }
-            r = (p as *mut ::core::ffi::c_uchar)
-                .offset(res.offset_from(source) as ::core::ffi::c_long as isize);
-            zend_str_toupper_impl(
-                r as *mut ::core::ffi::c_char,
-                p as *const ::core::ffi::c_char,
-                end.offset_from(p) as ::core::ffi::c_long as size_t,
-            );
-            *res.offset(length as isize) = '\0' as i32 as ::core::ffi::c_char;
-            return res;
-        }
-    }
-    return ::core::ptr::null_mut::<::core::ffi::c_char>();
-}
+
 #[inline(always)]
 unsafe fn _zend_string_ftolower_ex(
     mut str: *mut zend_string,
@@ -6966,69 +6733,10 @@ pub unsafe fn zend_binary_strncasecmp(
         &tolower,
     );
 }
-pub unsafe fn zend_binary_strcasecmp_l(
-    mut s1: *const ::core::ffi::c_char,
-    mut len1: size_t,
-    mut s2: *const ::core::ffi::c_char,
-    mut len2: size_t,
-) -> ::core::ffi::c_int {
-    if s1 == s2 {
-        return 0 as ::core::ffi::c_int;
-    }
-    // Locale tolower via __ctype_tolower_loc, as the C code.
-    let tolower = |c: u8| -> ::core::ffi::c_int {
-        *(*__ctype_tolower_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-    };
-    return crate::zend_binary_strcmp_core::binary_strcasecmp(
-        ::core::slice::from_raw_parts(s1 as *const u8, len1),
-        ::core::slice::from_raw_parts(s2 as *const u8, len2),
-        &tolower,
-    );
-}
-pub unsafe fn zend_binary_strncasecmp_l(
-    mut s1: *const ::core::ffi::c_char,
-    mut len1: size_t,
-    mut s2: *const ::core::ffi::c_char,
-    mut len2: size_t,
-    mut length: size_t,
-) -> ::core::ffi::c_int {
-    if s1 == s2 {
-        return 0 as ::core::ffi::c_int;
-    }
-    let tolower = |c: u8| -> ::core::ffi::c_int {
-        *(*__ctype_tolower_loc()).offset(c as ::core::ffi::c_int as isize) as ::core::ffi::c_int
-    };
-    return crate::zend_binary_strcmp_core::binary_strncasecmp(
-        ::core::slice::from_raw_parts(s1 as *const u8, len1),
-        ::core::slice::from_raw_parts(s2 as *const u8, len2),
-        length,
-        &tolower,
-    );
-}
-pub unsafe fn zend_binary_zval_strcmp(
-    mut s1: *mut zval,
-    mut s2: *mut zval,
-) -> ::core::ffi::c_int {
-    return zend_binary_strcmp(
-        &raw mut (*(*s1).value.str_0).val as *mut ::core::ffi::c_char,
-        (*(*s1).value.str_0).len,
-        &raw mut (*(*s2).value.str_0).val as *mut ::core::ffi::c_char,
-        (*(*s2).value.str_0).len,
-    );
-}
-pub unsafe fn zend_binary_zval_strncmp(
-    mut s1: *mut zval,
-    mut s2: *mut zval,
-    mut s3: *mut zval,
-) -> ::core::ffi::c_int {
-    return zend_binary_strncmp(
-        &raw mut (*(*s1).value.str_0).val as *mut ::core::ffi::c_char,
-        (*(*s1).value.str_0).len,
-        &raw mut (*(*s2).value.str_0).val as *mut ::core::ffi::c_char,
-        (*(*s2).value.str_0).len,
-        (*s3).value.lval as size_t,
-    );
-}
+
+
+
+
 pub unsafe fn zendi_smart_streq(
     mut s1: *mut zend_string,
     mut s2: *mut zend_string,

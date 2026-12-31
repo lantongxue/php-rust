@@ -2227,29 +2227,7 @@ static trampoline_arg_info: php_zend_helpers::SyncStatic<[zend_internal_arg_info
         },
         default_value: ::core::ptr::null::<::core::ffi::c_char>(),
     }]);
-pub unsafe fn zend_closure_bind_var(
-    mut closure_zv: *mut zval,
-    mut var_name: *mut zend_string,
-    mut var: *mut zval,
-) {
-    let mut closure: *mut zend_closure = (*closure_zv).value.obj as *mut zend_closure;
-    let mut static_variables: *mut HashTable =
-        (if (*closure).func.op_array.static_variables_ptr__ptr as uintptr_t
-            & 1 as ::core::ffi::c_long as uintptr_t
-            != 0
-        {
-            *((compiler_globals.map_ptr_base as *mut ::core::ffi::c_char)
-                .offset((*closure).func.op_array.static_variables_ptr__ptr as intptr_t as isize)
-                as *mut *mut ::core::ffi::c_void)
-        } else {
-            (*closure).func.op_array.static_variables_ptr__ptr as *mut ::core::ffi::c_void
-        }) as *mut HashTable;
-    zend_hash_update(
-        static_variables,
-        var_name as *mut zend_string,
-        var as *mut zval,
-    );
-}
+
 pub unsafe fn zend_closure_bind_var_ex(
     mut closure_zv: *mut zval,
     mut offset: uint32_t,

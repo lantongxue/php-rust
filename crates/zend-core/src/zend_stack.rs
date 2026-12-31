@@ -76,44 +76,7 @@ pub unsafe fn zend_stack_base(mut stack: *const zend_stack) -> *mut ::core::ffi:
 pub unsafe fn zend_stack_count(mut stack: *const zend_stack) -> ::core::ffi::c_int {
     return (*stack).top;
 }
-pub unsafe fn zend_stack_apply(
-    mut stack: *mut zend_stack,
-    mut type_0: ::core::ffi::c_int,
-    mut apply_function: php_zend_layout::OptRustFn1<*mut ::core::ffi::c_void, ::core::ffi::c_int>,
-) {
-    let mut i: ::core::ffi::c_int = 0;
-    match type_0 {
-        0 => {
-            i = (*stack).top - 1 as ::core::ffi::c_int;
-            while i >= 0 as ::core::ffi::c_int {
-                if apply_function.expect("non-null function pointer")(
-                    ((*stack).elements as *mut ::core::ffi::c_char)
-                        .offset(((*stack).size * i) as isize)
-                        as *mut ::core::ffi::c_void,
-                ) != 0
-                {
-                    break;
-                }
-                i -= 1;
-            }
-        }
-        1 => {
-            i = 0 as ::core::ffi::c_int;
-            while i < (*stack).top {
-                if apply_function.expect("non-null function pointer")(
-                    ((*stack).elements as *mut ::core::ffi::c_char)
-                        .offset(((*stack).size * i) as isize)
-                        as *mut ::core::ffi::c_void,
-                ) != 0
-                {
-                    break;
-                }
-                i += 1;
-            }
-        }
-        _ => {}
-    };
-}
+
 pub unsafe fn zend_stack_apply_with_argument(
     mut stack: *mut zend_stack,
     mut type_0: zend_stack_apply_direction,

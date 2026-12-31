@@ -5109,43 +5109,7 @@ pub unsafe fn zend_get_compiled_variable_name(
             .wrapping_sub(ZEND_CALL_FRAME_SLOT as usize) as uint32_t as isize,
     ) as *mut zend_string;
 }
-pub unsafe fn zend_ast_append_str(
-    mut left_ast: *mut zend_ast,
-    mut right_ast: *mut zend_ast,
-) -> *mut zend_ast {
-    let mut left_zv: *mut zval = zend_ast_get_zval(left_ast) as *mut zval;
-    let mut left: *mut zend_string = (*left_zv).value.str_0 as *mut zend_string;
-    let mut right: *mut zend_string = zend_ast_get_str(right_ast) as *mut zend_string;
-    let mut result: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut left_len: size_t = (*left).len;
-    let mut len: size_t = left_len
-        .wrapping_add((*right).len)
-        .wrapping_add(1 as size_t);
-    result = zend_string_extend(left as *mut zend_string, len, crate::zend_type_core::c_bool_is_true(0))
-        as *mut zend_string;
-    *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(left_len as isize) =
-        '\\' as i32 as ::core::ffi::c_char;
-    memcpy(
-        (&raw mut (*result).val as *mut ::core::ffi::c_char)
-            .offset(left_len.wrapping_add(1 as size_t) as isize) as *mut ::core::ffi::c_char
-            as *mut ::core::ffi::c_void,
-        &raw mut (*right).val as *mut ::core::ffi::c_char as *const ::core::ffi::c_void,
-        (*right).len,
-    );
-    *(&raw mut (*result).val as *mut ::core::ffi::c_char).offset(len as isize) =
-        '\0' as i32 as ::core::ffi::c_char;
-    zend_string_release_ex(right as *mut zend_string, crate::zend_type_core::c_bool_is_true(0));
-    let mut __z: *mut zval = left_zv;
-    let mut __s: *mut zend_string = result;
-    (*__z).value.str_0 = __s as *mut zend_string;
-    (*__z).u1.type_info =
-        (if crate::zend_type_core::flags_any_set(zval_gc_flags((*__s).gc.u.type_info), IS_STR_INTERNED as uint32_t) {
-            IS_INTERNED_STRING_EX
-        } else {
-            IS_STRING_EX
-        }) as uint32_t;
-    return left_ast;
-}
+
 pub unsafe fn zend_negate_num_string(mut ast: *mut zend_ast) -> *mut zend_ast {
     let mut zv: *mut zval = zend_ast_get_zval(ast) as *mut zval;
     if zval_get_type(zv) as ::core::ffi::c_int == IS_LONG {

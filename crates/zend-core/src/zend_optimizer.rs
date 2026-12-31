@@ -3674,9 +3674,7 @@ pub unsafe fn zend_optimizer_register_pass(
     zend_optimizer_registered_passes.pass[fresh0 as usize] = pass;
     return zend_optimizer_registered_passes.last;
 }
-pub unsafe fn zend_optimizer_unregister_pass(mut idx: ::core::ffi::c_int) {
-    zend_optimizer_registered_passes.pass[(idx - 1 as ::core::ffi::c_int) as usize] = None;
-}
+
 pub unsafe fn zend_optimizer_startup() -> zend_result {
     return zend_func_info_startup();
 }
