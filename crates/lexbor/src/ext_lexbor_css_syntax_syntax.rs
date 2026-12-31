@@ -7,15 +7,12 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
+use php_lexbor_helpers::decl::{lexbor_realloc};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_char_to_two_hex_value_lowercase;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_state::lxb_css_syntax_res_name_map;
 extern "C" {
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_syntax_parser_qualified_push(
         parser: *mut lxb_css_parser_t,

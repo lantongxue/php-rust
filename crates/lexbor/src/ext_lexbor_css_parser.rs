@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_css_css::lxb_css_memory_clean;
+use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc, lexbor_realloc};
 use php_zend_helpers::sys::{memset};
 use crate::ext_lexbor_css_log::lxb_css_log_create;
 use crate::ext_lexbor_css_log::lxb_css_log_init;
@@ -17,13 +18,6 @@ use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_init;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_clean;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_destroy;
 extern "C" {
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_token_error(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,

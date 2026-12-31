@@ -1,4 +1,5 @@
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alpha_character;
+use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc, lexbor_realloc};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alphanumeric_character;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_num;
@@ -58,10 +59,6 @@ extern "C" {
         data: *const lxb_char_t,
         length: size_t,
     ) -> *mut lxb_char_t;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
     fn lexbor_mraw_free(
         mraw: *mut lexbor_mraw_t,
         data: *mut ::core::ffi::c_void,
@@ -70,9 +67,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lxb_unicode_idna_to_unicode(
         idna: *mut lxb_unicode_idna_t,

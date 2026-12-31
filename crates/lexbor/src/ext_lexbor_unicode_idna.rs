@@ -1,4 +1,5 @@
 use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
+use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_realloc};
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_punycode::lxb_punycode_encode_cp;
 use crate::ext_lexbor_punycode::lxb_punycode_decode_cp;
@@ -44,12 +45,6 @@ extern "C" {
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,
     ) -> lxb_codepoint_t;
-    fn lexbor_realloc(
-        dst: *mut ::core::ffi::c_void,
-        size: size_t,
-    ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

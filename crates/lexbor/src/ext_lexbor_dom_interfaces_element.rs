@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_interface_clone;
+use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc};
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_name;
 use crate::ext_lexbor_dom_interfaces_attr::lxb_dom_attr_set_value;
@@ -63,8 +64,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lxb_dom_node_interface_copy(
         dst: *mut lxb_dom_node_t,
         src: *const lxb_dom_node_t,

@@ -7,6 +7,7 @@
     unused_mut
 )]
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
+use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc};
 use php_zend_helpers::sys::{memset};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_data_to_long;
 use php_c2rust_lexbor_ext::ext_lexbor_serialize::lexbor_serialize_length_cb;
@@ -17,8 +18,6 @@ extern "C" {
         sec: *const lxb_char_t,
         size: size_t,
     ) -> bool;
-    fn lexbor_malloc(size: size_t) -> *mut ::core::ffi::c_void;
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_token_error(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,

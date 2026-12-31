@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use php_lexbor_helpers::decl::{lexbor_free, lexbor_calloc};
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_body_element = php_lexbor_layout::LxbHtmlBodyElementOpaque;
@@ -22,8 +23,6 @@ extern "C" {
         document: *mut lxb_dom_document_t,
         element: *mut lxb_dom_element_t,
     );
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lexbor_array_push(
         array: *mut lexbor_array_t,
         value: *mut ::core::ffi::c_void,

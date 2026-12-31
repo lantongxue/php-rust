@@ -7,6 +7,7 @@
     unused_mut
 )]
 use crate::ext_lexbor_html_interfaces_title_element::lxb_html_title_element_text;
+use php_lexbor_helpers::decl::{lexbor_calloc};
 use crate::ext_lexbor_html_interfaces_title_element::lxb_html_title_element_strict_text;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -60,7 +61,6 @@ extern "C" {
         mraw: *mut lexbor_mraw_t,
         size: size_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_parser_unref(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;
     fn lxb_html_parser_init(parser: *mut lxb_html_parser_t) -> lxb_status_t;
     fn lxb_html_parser_destroy(parser: *mut lxb_html_parser_t) -> *mut lxb_html_parser_t;

@@ -7,12 +7,11 @@
     unused_mut
 )]
 use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_selectors_remove;
+use php_lexbor_helpers::decl::{lexbor_free, lexbor_calloc};
 use crate::ext_lexbor_css_css::lxb_css_memory_create;
 use crate::ext_lexbor_css_css::lxb_css_memory_init;
 use crate::ext_lexbor_css_css::lxb_css_memory_destroy;
 extern "C" {
-    fn lexbor_free(dst: *mut ::core::ffi::c_void) -> *mut ::core::ffi::c_void;
-    fn lexbor_calloc(num: size_t, size: size_t) -> *mut ::core::ffi::c_void;
     fn lxb_css_syntax_parser_run(parser: *mut lxb_css_parser_t) -> lxb_status_t;
     fn lxb_css_syntax_parser_components_push(
         parser: *mut lxb_css_parser_t,
