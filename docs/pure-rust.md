@@ -6652,3 +6652,58 @@ standard offset 2880。php-test
   offset 3320 起。可并行分片：锚点
   按 crate、dl 登记表；应用验证
   推送单线。php-test 不刷新。
+- 第 178 轮（2026-12-31）：dom-helpers
+  声明直引 + static 声明锚点过滤
+  新杠杆。b1 dom_node/modern_node
+  class_entry 静态定义迁入
+  dom-helpers，dom/xmlreader 声明
+  改 use，剥 dom_get_node_ce/
+  php_dom_get_private_data extern
+  与空 extern 块 `7e67c9427`
+  offset3320 oracle 35 过/5 跳、
+  Rust 34 过/1 失败（已知
+  crypt_blowfish 抖动首跑保留）。
+  b2 同 crate fn 锚点过滤候选 75
+  逐波恢复 31 文件全恢复净 0 登记
+  （safe 过滤仍不足，勿盲目重跑）。
+  b3 static 声明锚点过滤（型文本
+  一致 + 型非本地 struct 锚点 +
+  同 crate/已有依赖跨 crate）候选
+  584 逐波恢复净 447 处/240 文件
+  `6186e4062` offset3360 双边同
+  34 过/6 跳。b4 无 extern 声明
+  引用的 static no_mangle 剥 68 处
+  `df3a8a3bb` offset3400 双边同
+  38 过/2 跳。docs offset3440。
+  各批 Rust 独有失败 0（b1 已知
+  抖动除外），php -m 79 行差仅
+  oracle 缺 PECL，zend-type-core
+  测试 239。度量拆分（git grep
+  口径）：unsafe 本身
+  27,403→27,402（声明转换/剥导出
+  不消 unsafe 定义，不冒充消除），
+  extern "C" 5,158→5,073，
+  no_mangle 3,180→3,110，
+  static mut 3,265→2,888，
+  *mut 248,681→248,525，
+  transmute 3,386、transmute_const
+  2,404、export_name 83 持平，
+  forbid 15+64、crate 98。VPS 剩
+  8.9G/target 5.5G。尚未真正纯
+  Rust。登记：static 声明余 252
+  候选大头 sapi 顶层 crate
+  （sapi_globals/module 56，声明
+  crate 不能反依赖）与 wave 恢复
+  锚点文件；core_globals 63 定义
+  在 main、compiler_globals 36
+  锚点型不匹配；dl get_module
+  导出 dl_test/skeleton/redis，
+  dl 217 登记不变（静态 199/
+  不做 6/评估 12）；mysqlnd/
+  html_tree 名义别名环仍阻断整簇。
+  下一轮：锚点整簇名义化
+  （mysqlnd/lexbor）、fn 声明锚点
+  过滤二遍评估、dl 集成；standard
+  offset 3480 起。可并行分片：锚点
+  按 crate、dl 登记表；应用验证
+  推送单线。php-test 不刷新。
