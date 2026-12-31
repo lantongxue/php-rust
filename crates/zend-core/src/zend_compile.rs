@@ -1,3 +1,4 @@
+use crate::zend_execute::execute_ex;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -250,7 +251,7 @@ extern "C" {
     fn zend_vm_set_opcode_handler(opcode: *mut zend_op);
     static mut zend_execute_internal:
         php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
-    fn execute_ex(execute_data: *mut zend_execute_data);
+
     fn zend_get_called_scope(ex: *mut zend_execute_data) -> *mut zend_class_entry;
 }
 pub type size_t = usize;

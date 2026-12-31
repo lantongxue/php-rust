@@ -6,6 +6,10 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_tokenizer_state::lxb_html_tokenizer_state_plaintext_before;
+use crate::ext_lexbor_html_tokenizer_state_rawtext::lxb_html_tokenizer_state_rawtext_before;
+use crate::ext_lexbor_html_tokenizer_state_rcdata::lxb_html_tokenizer_state_rcdata_before;
+use crate::ext_lexbor_html_tokenizer_state_script::lxb_html_tokenizer_state_script_data_before;
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc};
 use php_c2rust_lexbor_ext::ext_lexbor_array_obj::lexbor_array_obj_clean;
@@ -40,26 +44,10 @@ extern "C" {
         self_destroy: bool,
     ) -> *mut lexbor_array_obj_t;
     fn lexbor_array_obj_create() -> *mut lexbor_array_obj_t;
-    fn lxb_html_tokenizer_state_script_data_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_rcdata_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_rawtext_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
-    fn lxb_html_tokenizer_state_plaintext_before(
-        tkz: *mut lxb_html_tokenizer_t,
-        data: *const lxb_char_t,
-        end: *const lxb_char_t,
-    ) -> *const lxb_char_t;
+
+
+
+
     fn lxb_html_tokenizer_state_data_before(
         tkz: *mut lxb_html_tokenizer_t,
         data: *const lxb_char_t,
@@ -1406,21 +1394,21 @@ pub unsafe extern "C" fn lxb_html_tokenizer_set_state_by_tag(
         188 | 182 => {
             (*tkz).tmp_tag_id = tag_id;
             (*tkz).state = Some(
-                lxb_html_tokenizer_state_rcdata_before
+                php_zend_helpers::transmute_const(lxb_html_tokenizer_state_rcdata_before as *const ())
                    ,
             );
         }
         173 | 197 | 103 | 137 | 138 => {
             (*tkz).tmp_tag_id = tag_id;
             (*tkz).state = Some(
-                lxb_html_tokenizer_state_rawtext_before
+                php_zend_helpers::transmute_const(lxb_html_tokenizer_state_rawtext_before as *const ())
                    ,
             );
         }
         161 => {
             (*tkz).tmp_tag_id = tag_id;
             (*tkz).state = Some(
-                lxb_html_tokenizer_state_script_data_before
+                php_zend_helpers::transmute_const(lxb_html_tokenizer_state_script_data_before as *const ())
                    ,
             );
         }
@@ -1428,7 +1416,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_set_state_by_tag(
             if scripting {
                 (*tkz).tmp_tag_id = tag_id;
                 (*tkz).state = Some(
-                    lxb_html_tokenizer_state_rawtext_before
+                    php_zend_helpers::transmute_const(lxb_html_tokenizer_state_rawtext_before as *const ())
                        ,
                 );
                 return;
@@ -1440,7 +1428,7 @@ pub unsafe extern "C" fn lxb_html_tokenizer_set_state_by_tag(
         }
         149 => {
             (*tkz).state = Some(
-                lxb_html_tokenizer_state_plaintext_before
+                php_zend_helpers::transmute_const(lxb_html_tokenizer_state_plaintext_before as *const ())
                    ,
             );
         }

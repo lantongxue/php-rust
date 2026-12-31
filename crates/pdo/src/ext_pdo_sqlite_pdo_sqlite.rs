@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo_dbh::pdo_dbh_new;
 use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_zend_core::zend_API::zend_release_fcall_info_cache;
@@ -72,7 +73,7 @@ extern "C" {
     fn php_pdo_get_exception() -> *mut zend_class_entry;
     fn php_pdo_get_dbh_ce() -> *mut zend_class_entry;
     static pdo_sqlite_driver: pdo_driver_t;
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
+
     fn zend_declare_class_constant_ex(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

@@ -1,3 +1,5 @@
+use crate::ext_soap_php_encoding::to_xml_user;
+use crate::ext_soap_php_encoding::to_zval_user;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -199,17 +201,8 @@ extern "C" {
         filterparams: *mut zval,
         persistent: uint8_t,
     ) -> *mut php_stream_filter;
-    fn to_zval_user(
-        ret: *mut zval,
-        type_0: encodeTypePtr,
-        node: xmlNodePtr,
-    ) -> *mut zval;
-    fn to_xml_user(
-        type_0: encodeTypePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
+
+
     fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
     fn node_is_equal_ex(
         node: xmlNodePtr,

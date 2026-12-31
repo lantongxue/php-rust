@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_ps_codec::mysqlnd_stmt_execute_generate_request;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_variables::zval_ptr_safe_dtor;
@@ -16,12 +17,7 @@ use php_zend_helpers::sys::{memcpy, memset};
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_sync;
 use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 extern "C" {
-    fn mysqlnd_stmt_execute_generate_request(
-        s: *mut MYSQLND_STMT,
-        request: *mut *mut zend_uchar,
-        request_len: *mut size_t,
-        free_buffer: *mut bool,
-    ) -> enum_func_status;
+
     fn mysqlnd_result_unbuffered_init(
         result: *mut MYSQLND_RES,
         field_count: ::core::ffi::c_uint,
@@ -4405,7 +4401,7 @@ pub static mut mysqlnd_mysqlnd_stmt_methods: st_mysqlnd_stmt_methods = {
                ,
         ),
         generate_execute_request: Some(
-            php_zend_helpers::transmute_const(mysqlnd_stmt_execute_generate_request as *const ())
+            mysqlnd_stmt_execute_generate_request
                ,
         ),
         parse_execute_response: Some(

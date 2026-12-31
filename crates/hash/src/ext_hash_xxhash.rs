@@ -1,3 +1,5 @@
+use crate::ext_hash_hash::php_hash_serialize;
+use crate::ext_hash_hash::php_hash_unserialize;
 use php_zend_core::zend::zend_throw_error;
 use ::core::arch::asm;
 use php_zend_helpers::core_api::{php_error_docref};
@@ -31,16 +33,8 @@ extern "C" {
         zv: *const zval,
         spec: *const ::core::ffi::c_char,
     ) -> hash_spec_result;
-    fn php_hash_unserialize(
-        context: *mut php_hashcontext_object,
-        magic: zend_long,
-        zv: *const zval,
-    ) -> hash_spec_result;
-    fn php_hash_serialize(
-        context: *const php_hashcontext_object,
-        magic: *mut zend_long,
-        zv: *mut zval,
-    ) -> hash_spec_result;
+
+
 }
 pub type __uint128_t = u128;
 pub type size_t = usize;
@@ -350,7 +344,7 @@ pub static php_hash_xxh32_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
                    ,
             )),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
@@ -479,7 +473,7 @@ pub static php_hash_xxh64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_
                    ,
             )),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
@@ -587,11 +581,11 @@ pub static php_hash_xxh3_64_ops: php_zend_helpers::SyncStatic<php_hash_ops> = ph
                    ,
             )),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),
@@ -804,11 +798,11 @@ pub static php_hash_xxh3_128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: ::core::ptr::null::<::core::ffi::c_char>(),

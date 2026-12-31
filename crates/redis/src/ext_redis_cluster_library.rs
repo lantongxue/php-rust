@@ -1,3 +1,4 @@
+use crate::ext_redis_library::redis_read_acl_log_reply;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -191,11 +192,7 @@ extern "C" {
         no_retry: zend_bool,
         no_throw: zend_bool,
     ) -> ::core::ffi::c_int;
-    fn redis_read_acl_log_reply(
-        redis_sock: *mut RedisSock,
-        zret: *mut zval,
-        count: ::core::ffi::c_long,
-    ) -> ::core::ffi::c_int;
+
     fn redis_unpack(
         redis_sock: *const RedisSock,
         val: *const ::core::ffi::c_char,
@@ -6965,7 +6962,7 @@ pub unsafe fn cluster_acl_log_resp(
         c,
         ctx,
         Some(
-            php_zend_helpers::transmute_const(redis_read_acl_log_reply as *const ())
+            redis_read_acl_log_reply
                ,
         ),
     );

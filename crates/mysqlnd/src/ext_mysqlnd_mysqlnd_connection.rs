@@ -1,4 +1,6 @@
 
+use crate::ext_mysqlnd_mysqlnd_result::mysqlnd_query_read_result_set_header;
+use crate::ext_mysqlnd_mysqlnd_result::mysqlnd_result_init;
 use crate::ext_mysqlnd_mysqlnd_loaddata::mysqlnd_local_infile_default;
 use crate::ext_mysqlnd_mysqlnd_protocol_frame_codec::mysqlnd_pfc_free;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_end;
@@ -45,11 +47,8 @@ extern "C" {
         silent: bool,
         is_change_user: bool,
     ) -> enum_func_status;
-    fn mysqlnd_result_init(field_count: ::core::ffi::c_uint) -> *mut MYSQLND_RES;
-    fn mysqlnd_query_read_result_set_header(
-        conn: *mut MYSQLND_CONN_DATA,
-        stmt: *mut MYSQLND_STMT,
-    ) -> enum_func_status;
+
+
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
     fn mysqlnd_cset_escape_slashes(
         cset: *const MYSQLND_CHARSET,

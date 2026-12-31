@@ -6,6 +6,8 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_interface::lxb_html_interface_destroy;
+use crate::ext_lexbor_html_tree_insertion_mode_in_template::lxb_html_tree_insertion_mode_in_template;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_calloc};
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
@@ -30,10 +32,7 @@ extern "C" {
     fn lexbor_array_obj_push(array: *mut lexbor_array_obj_t) -> *mut ::core::ffi::c_void;
     fn lxb_html_tree_unref(tree: *mut lxb_html_tree_t) -> *mut lxb_html_tree_t;
     fn lxb_html_tree_reset_insertion_mode_appropriately(tree: *mut lxb_html_tree_t);
-    fn lxb_html_tree_insertion_mode_in_template(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
+
     fn lxb_html_tree_init(
         tree: *mut lxb_html_tree_t,
         tkz: *mut lxb_html_tokenizer_t,
@@ -63,9 +62,7 @@ extern "C" {
         size: size_t,
     ) -> lxb_status_t;
     fn lxb_html_tokenizer_begin(tkz: *mut lxb_html_tokenizer_t) -> lxb_status_t;
-    fn lxb_html_interface_destroy(
-        intrfc: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
+
     fn lxb_html_interface_create(
         document: *mut lxb_html_document_t,
         tag_id: lxb_tag_id_t,

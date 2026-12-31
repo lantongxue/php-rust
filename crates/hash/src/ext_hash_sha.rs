@@ -1,3 +1,6 @@
+use crate::ext_hash_hash::php_hash_copy;
+use crate::ext_hash_hash::php_hash_serialize;
+use crate::ext_hash_hash::php_hash_unserialize;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -14,21 +17,9 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_hash_unserialize(
-        context: *mut php_hashcontext_object,
-        magic: zend_long,
-        zv: *const zval,
-    ) -> hash_spec_result;
-    fn php_hash_serialize(
-        context: *const php_hashcontext_object,
-        magic: *mut zend_long,
-        zv: *mut zval,
-    ) -> hash_spec_result;
-    fn php_hash_copy(
-        ops: *const ::core::ffi::c_void,
-        orig_context: *const ::core::ffi::c_void,
-        dest_context: *mut ::core::ffi::c_void,
-    ) -> zend_result;
+
+
+
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
     fn SHA256_Transform_shani(state: *mut uint32_t, block: *const uint8_t);
     #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
@@ -482,15 +473,15 @@ pub static php_hash_sha1_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php_z
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_SHA1_SPEC.as_ptr(),
@@ -530,15 +521,15 @@ pub static php_hash_sha256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_SHA256_SPEC.as_ptr(),
@@ -578,15 +569,15 @@ pub static php_hash_sha224_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_SHA224_SPEC.as_ptr(),
@@ -1089,15 +1080,15 @@ pub static php_hash_sha384_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_SHA384_SPEC.as_ptr(),
@@ -1315,15 +1306,15 @@ pub static php_hash_sha512_ops: php_zend_helpers::SyncStatic<php_hash_ops> = php
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_SHA512_SPEC.as_ptr(),
@@ -1363,15 +1354,15 @@ pub static php_hash_sha512_256_ops: php_zend_helpers::SyncStatic<php_hash_ops> =
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_SHA512_SPEC.as_ptr(),
@@ -1411,15 +1402,15 @@ pub static php_hash_sha512_224_ops: php_zend_helpers::SyncStatic<php_hash_ops> =
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_SHA512_SPEC.as_ptr(),

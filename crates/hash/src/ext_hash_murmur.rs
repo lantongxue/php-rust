@@ -1,3 +1,5 @@
+use crate::ext_hash_hash::php_hash_serialize;
+use crate::ext_hash_hash::php_hash_unserialize;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -15,16 +17,8 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_hash_unserialize(
-        context: *mut php_hashcontext_object,
-        magic: zend_long,
-        zv: *const zval,
-    ) -> hash_spec_result;
-    fn php_hash_serialize(
-        context: *const php_hashcontext_object,
-        magic: *mut zend_long,
-        zv: *mut zval,
-    ) -> hash_spec_result;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -261,11 +255,11 @@ pub static php_hash_murmur3a_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_MURMUR3A_SPEC.as_ptr(),
@@ -383,11 +377,11 @@ pub static php_hash_murmur3c_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_MURMUR3C_SPEC.as_ptr(),
@@ -578,11 +572,11 @@ pub static php_hash_murmur3f_ops: php_zend_helpers::SyncStatic<php_hash_ops> = p
                    ,
             )),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_MURMUR3F_SPEC.as_ptr(),

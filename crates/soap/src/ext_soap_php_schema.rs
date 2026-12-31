@@ -1,3 +1,5 @@
+use crate::ext_soap_php_encoding::sdl_guess_convert_xml;
+use crate::ext_soap_php_encoding::sdl_guess_convert_zval;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -61,17 +63,8 @@ extern "C" {
     fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
     fn sdl_set_uri_credentials(ctx: *mut sdlCtx, uri: *mut ::core::ffi::c_char);
     fn sdl_restore_uri_credentials(ctx: *mut sdlCtx);
-    fn sdl_guess_convert_zval(
-        ret: *mut zval,
-        enc: encodeTypePtr,
-        data: xmlNodePtr,
-    ) -> *mut zval;
-    fn sdl_guess_convert_xml(
-        enc: encodeTypePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
+
+
     fn get_node_ex(
         node: xmlNodePtr,
         name: *const ::core::ffi::c_char,

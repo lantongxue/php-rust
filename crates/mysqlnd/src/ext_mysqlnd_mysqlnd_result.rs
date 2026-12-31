@@ -1,3 +1,4 @@
+use crate::ext_mysqlnd_mysqlnd_result_meta::mysqlnd_result_meta_init;
 use php_zend_core::zend_hash::_zend_new_array;
 use php_zend_core::zend_hash::zend_hash_index_add;
 use php_zend_core::zend_operators::_convert_to_string;
@@ -15,10 +16,7 @@ use crate::ext_mysqlnd_mysqlnd_connection::mysqlnd_out_of_memory;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_binary_protocol;
 use crate::ext_mysqlnd_mysqlnd_wireprotocol::php_mysqlnd_rowp_read_text_protocol;
 extern "C" {
-    fn mysqlnd_result_meta_init(
-        result: *mut MYSQLND_RES,
-        field_count: ::core::ffi::c_uint,
-    ) -> *mut MYSQLND_RES_METADATA;
+
     static mut mysqlnd_plugin_methods_xetters: st_mysqlnd_plugin_methods_xetters;
     fn mysqlnd_plugin_count() -> ::core::ffi::c_uint;
     fn mysqlnd_mempool_create(arena_size: size_t) -> *mut MYSQLND_MEMORY_POOL;

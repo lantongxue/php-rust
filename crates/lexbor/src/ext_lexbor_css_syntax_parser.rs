@@ -6,6 +6,9 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_state::lxb_css_state_blank;
+use crate::ext_lexbor_css_state::lxb_css_state_stop;
+use crate::ext_lexbor_css_state::lxb_css_state_success;
 use crate::ext_lexbor_css_log::lxb_css_log_format;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_colon;
 use crate::ext_lexbor_css_syntax_tokenizer::lxb_css_syntax_tokenizer_lookup_important;
@@ -19,21 +22,9 @@ extern "C" {
         parser: *mut lxb_css_parser_t,
         count: size_t,
     ) -> lxb_status_t;
-    fn lxb_css_state_success(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_state_stop(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_state_blank(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
+
+
     fn lxb_css_parser_types_push(
         parser: *mut lxb_css_parser_t,
         type_0: lxb_css_syntax_token_type_t,
@@ -285,7 +276,7 @@ unsafe fn lxb_css_syntax_parser_call_back(
     rules = (*parser).rules;
     if (*parser).rules <= (*parser).rules_begin {
         (*rules).state = Some(
-            php_zend_helpers::transmute_const(lxb_css_state_stop as *const ())
+            lxb_css_state_stop
                ,
         );
         return token;
@@ -389,7 +380,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_list_rules_push(
                ,
         ),
         state: Some(
-            php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
+            lxb_css_state_blank
                ,
         ),
         back: Some(
@@ -537,7 +528,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_block_push(
                ,
         ),
         state: Some(
-            php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
+            lxb_css_state_blank
                ,
         ),
         back: Some(
@@ -597,7 +588,7 @@ pub unsafe extern "C" fn lxb_css_syntax_parser_declarations_push(
     *rule = lxb_css_syntax_rule {
         phase: phase,
         state: Some(
-            php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
+            lxb_css_state_blank
                ,
         ),
         back: Some(
@@ -1128,7 +1119,7 @@ unsafe fn lxb_css_syntax_parser_at_prelude_end(
            ,
     );
     (*rule).state = Some(
-        php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
+        lxb_css_state_success
            ,
     );
     status = (*at_rule)
@@ -1835,7 +1826,7 @@ unsafe fn lxb_css_syntax_parser_qualified_prelude_end(
            ,
     );
     (*rule).state = Some(
-        php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
+        lxb_css_state_success
            ,
     );
     return lxb_css_syntax_token_parser_do_phase_again(&mut *(parser));
@@ -3115,7 +3106,7 @@ unsafe fn lxb_css_syntax_parser_declarations_next(
     let mut name: lxb_css_syntax_declaration_name_f = None;
     if (*rule).state
         != Some(
-            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
+            lxb_css_state_success
                ,
         )
     {
@@ -3252,7 +3243,7 @@ unsafe fn lxb_css_syntax_parser_declaration_end_handler(
     let mut status: lxb_status_t = 0;
     if (*rule).state
         != Some(
-            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
+            lxb_css_state_success
                ,
         )
     {
@@ -3695,7 +3686,7 @@ unsafe fn lxb_css_syntax_parser_end_back(
            ,
     );
     (*rule).state = Some(
-        php_zend_helpers::transmute_const(lxb_css_state_blank as *const ())
+        lxb_css_state_blank
            ,
     );
     return token;
@@ -3712,7 +3703,7 @@ pub unsafe fn lxb_css_syntax_parser_end(
     (*rule).skip_consume = true_0 != 0;
     if (*rule).state
         != Some(
-            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
+            lxb_css_state_success
                ,
         )
     {
@@ -3742,7 +3733,7 @@ pub unsafe fn lxb_css_syntax_parser_end_consume_token(
     (*rule).skip_consume = true_0 != 0;
     if (*rule).state
         != Some(
-            php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
+            lxb_css_state_success
                ,
         )
     {

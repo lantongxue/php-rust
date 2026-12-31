@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_tree_insertion_mode_before_head::lxb_html_tree_insertion_mode_before_head;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_document_type = php_lexbor_layout::LxbDomDocumentTypeOpaque;
 pub type lxb_html_form_element = php_lexbor_layout::LxbHtmlFormElementOpaque;
@@ -35,10 +36,7 @@ extern "C" {
         token: *mut lxb_html_token_t,
         id: lxb_html_tree_error_id_t,
     );
-    fn lxb_html_tree_insertion_mode_before_head(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
+
     fn lxb_html_tree_insert_comment(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,

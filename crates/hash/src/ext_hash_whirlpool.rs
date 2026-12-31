@@ -1,3 +1,5 @@
+use crate::ext_hash_hash::php_hash_copy;
+use crate::ext_hash_hash::php_hash_serialize;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -14,16 +16,8 @@ extern "C" {
         zv: *const zval,
         spec: *const ::core::ffi::c_char,
     ) -> hash_spec_result;
-    fn php_hash_serialize(
-        context: *const php_hashcontext_object,
-        magic: *mut zend_long,
-        zv: *mut zval,
-    ) -> hash_spec_result;
-    fn php_hash_copy(
-        ops: *const ::core::ffi::c_void,
-        orig_context: *const ::core::ffi::c_void,
-        dest_context: *mut ::core::ffi::c_void,
-    ) -> zend_result;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -288,11 +282,11 @@ pub static php_hash_whirlpool_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(

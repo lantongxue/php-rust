@@ -1,3 +1,9 @@
+use crate::ext_redis_library::redis_boolean_response;
+use crate::ext_redis_library::redis_long_response;
+use crate::ext_redis_library::redis_mbulk_reply_raw;
+use crate::ext_redis_library::redis_mbulk_reply_zipped_raw;
+use crate::ext_redis_library::redis_string_response;
+use crate::ext_redis_sentinel_library::sentinel_mbulk_reply_zipped_assoc;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -18,20 +24,8 @@ pub type _IO_marker = php_zend_layout::IoMarker;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn sentinel_mbulk_reply_zipped_assoc(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_string_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
     fn redis_sentinel_str_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -46,20 +40,8 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_mbulk_reply_raw(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_long_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
     fn redis_empty_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -67,13 +49,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_boolean_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_sock_create(
         type_0: RedisSockType,
         host: *const ::core::ffi::c_char,
@@ -89,13 +65,7 @@ extern "C" {
         redis_sock: *mut RedisSock,
         opts: *mut HashTable,
     ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_zipped_raw(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -588,7 +558,7 @@ pub unsafe fn zim_RedisSentinel_ckquorum(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -608,7 +578,7 @@ pub unsafe fn zim_RedisSentinel_failover(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -628,7 +598,7 @@ pub unsafe fn zim_RedisSentinel_flushconfig(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -648,7 +618,7 @@ pub unsafe fn zim_RedisSentinel_getMasterAddrByName(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_raw as *const ())
+            redis_mbulk_reply_raw
                ,
         ),
     );
@@ -668,7 +638,7 @@ pub unsafe fn zim_RedisSentinel_master(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_raw as *const ())
+            redis_mbulk_reply_zipped_raw
                ,
         ),
     );
@@ -688,7 +658,7 @@ pub unsafe fn zim_RedisSentinel_masters(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(sentinel_mbulk_reply_zipped_assoc as *const ())
+            sentinel_mbulk_reply_zipped_assoc
                ,
         ),
     );
@@ -708,7 +678,7 @@ pub unsafe fn zim_RedisSentinel_myid(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -728,7 +698,7 @@ pub unsafe fn zim_RedisSentinel_ping(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -748,7 +718,7 @@ pub unsafe fn zim_RedisSentinel_reset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -768,7 +738,7 @@ pub unsafe fn zim_RedisSentinel_sentinels(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(sentinel_mbulk_reply_zipped_assoc as *const ())
+            sentinel_mbulk_reply_zipped_assoc
                ,
         ),
     );
@@ -788,7 +758,7 @@ pub unsafe fn zim_RedisSentinel_slaves(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(sentinel_mbulk_reply_zipped_assoc as *const ())
+            sentinel_mbulk_reply_zipped_assoc
                ,
         ),
     );

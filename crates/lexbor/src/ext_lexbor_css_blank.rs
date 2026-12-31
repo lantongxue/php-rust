@@ -6,16 +6,13 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_state::lxb_css_state_failed;
 extern "C" {
     fn lxb_css_syntax_parser_token(
         parser: *mut lxb_css_parser_t,
     ) -> *const lxb_css_syntax_token_t;
     fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_state_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
 }
 pub type size_t = usize;
@@ -272,7 +269,7 @@ static lxb_css_blank_block: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_block
     lxb_css_syntax_cb_block {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
+                lxb_css_state_failed
                    ,
             ),
             end: Some(

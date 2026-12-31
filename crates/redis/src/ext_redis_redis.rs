@@ -1,3 +1,54 @@
+use crate::ext_redis_library::redis_1_response;
+use crate::ext_redis_library::redis_acl_response;
+use crate::ext_redis_library::redis_boolean_response;
+use crate::ext_redis_library::redis_bulk_double_response;
+use crate::ext_redis_library::redis_bulk_withmeta_response;
+use crate::ext_redis_library::redis_client_response;
+use crate::ext_redis_library::redis_command_response;
+use crate::ext_redis_library::redis_config_response;
+use crate::ext_redis_library::redis_function_response;
+use crate::ext_redis_library::redis_geosearch_response;
+use crate::ext_redis_library::redis_hello_server_response;
+use crate::ext_redis_library::redis_hello_version_response;
+use crate::ext_redis_library::redis_himport_response;
+use crate::ext_redis_library::redis_hrandfield_response;
+use crate::ext_redis_library::redis_increx_response;
+use crate::ext_redis_library::redis_info_response;
+use crate::ext_redis_library::redis_long_response;
+use crate::ext_redis_library::redis_lpos_response;
+use crate::ext_redis_library::redis_mbulk_reply_assoc;
+use crate::ext_redis_library::redis_mbulk_reply_double;
+use crate::ext_redis_library::redis_mbulk_reply_raw;
+use crate::ext_redis_library::redis_mbulk_reply_zipped_keys_dbl;
+use crate::ext_redis_library::redis_mbulk_reply_zipped_vals;
+use crate::ext_redis_library::redis_mpop_response;
+use crate::ext_redis_library::redis_object_response;
+use crate::ext_redis_library::redis_ping_response;
+use crate::ext_redis_library::redis_pop_response;
+use crate::ext_redis_library::redis_pubsub_response;
+use crate::ext_redis_library::redis_randmember_response;
+use crate::ext_redis_library::redis_read_raw_variant_reply;
+use crate::ext_redis_library::redis_read_variant_reply;
+use crate::ext_redis_library::redis_read_variant_reply_strings;
+use crate::ext_redis_library::redis_select_response;
+use crate::ext_redis_library::redis_set_response;
+use crate::ext_redis_library::redis_sock_read_multibulk_reply;
+use crate::ext_redis_library::redis_string_response;
+use crate::ext_redis_library::redis_subscribe_response;
+use crate::ext_redis_library::redis_type_response;
+use crate::ext_redis_library::redis_unsubscribe_response;
+use crate::ext_redis_library::redis_vemb_reply;
+use crate::ext_redis_library::redis_vgetattr_reply;
+use crate::ext_redis_library::redis_vinfo_reply;
+use crate::ext_redis_library::redis_vlinks_reply;
+use crate::ext_redis_library::redis_xclaim_reply;
+use crate::ext_redis_library::redis_xinfo_reply;
+use crate::ext_redis_library::redis_xrange_reply;
+use crate::ext_redis_library::redis_xread_reply;
+use crate::ext_redis_library::redis_zadd_response;
+use crate::ext_redis_library::redis_zdiff_response;
+use crate::ext_redis_library::redis_zrandmember_response;
+use crate::ext_redis_library::redis_zrange_response;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -122,13 +173,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_zrange_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_zrange_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -136,13 +181,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_zrandmember_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_zrandmember_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -172,25 +211,13 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_zdiff_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_zdiff_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_zadd_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_zadd_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -206,25 +233,13 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_xread_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_xread_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_xrange_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_xrange_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -237,13 +252,7 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_xinfo_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_xinfo_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -259,13 +268,7 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_xclaim_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_xclaim_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -313,44 +316,20 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_vlinks_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_vlinks_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_vinfo_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_vgetattr_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
     fn redis_vgetattr_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_vemb_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_vemb_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -368,32 +347,14 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_unsubscribe_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_type_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
     fn redis_sunioncard_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_subscribe_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_subscribe_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -401,13 +362,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_string_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_str_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -422,13 +377,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_sock_read_multibulk_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        _z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_smove_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -444,25 +393,13 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_set_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_set_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_select_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_select_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -490,34 +427,10 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_read_variant_reply_strings(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_variant_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_read_raw_variant_reply(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_randmember_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
+
+
     fn redis_randmember_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -525,25 +438,13 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_pubsub_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_pubsub_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_pop_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_pop_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -551,13 +452,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_ping_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_pfmerge_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -580,13 +475,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_object_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_object_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -604,13 +493,7 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_mpop_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_mpop_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -628,65 +511,23 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_mbulk_reply_zipped_vals(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_zipped_keys_dbl(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_raw(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_double(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_assoc(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
+
+
+
     fn redis_lrem_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_lpos_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_lpos_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_long_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_long_long_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -816,25 +657,13 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_info_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_info_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_increx_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_increx_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -872,13 +701,7 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_hrandfield_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_hrandfield_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -904,13 +727,7 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_himport_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_himport_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -933,20 +750,8 @@ extern "C" {
         kw: *const ::core::ffi::c_char,
         kw_len: size_t,
     ) -> *mut RedisCmd;
-    fn redis_hello_version_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_hello_server_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
     fn redis_hdel_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -962,13 +767,7 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_geosearch_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_geosearch_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -1010,13 +809,7 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_function_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_function_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -1087,68 +880,32 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_config_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_config_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_command_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_command_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_client_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_client_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_bulk_withmeta_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
-    fn redis_bulk_double_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
+
     fn redis_brpoplpush_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_boolean_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_blocking_pop_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -1193,25 +950,13 @@ extern "C" {
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_acl_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_acl_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
         redis_sock: *mut RedisSock,
     ) -> *mut RedisCmd;
-    fn redis_1_response(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
     fn redis_unsubscribe_cmd(
         execute_data: *mut zend_execute_data,
         return_value: *mut zval,
@@ -4185,7 +3930,7 @@ pub unsafe fn zim_Redis_sPop(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(redis_string_response as *const ())
+                redis_string_response
                    ,
             ),
         );
@@ -4201,7 +3946,7 @@ pub unsafe fn zim_Redis_sPop(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+                redis_sock_read_multibulk_reply
                    ,
             ),
         );
@@ -4577,7 +4322,7 @@ pub unsafe fn zim_Redis_zPopMax(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_keys_dbl as *const ())
+                redis_mbulk_reply_zipped_keys_dbl
                    ,
             ),
         );
@@ -4593,7 +4338,7 @@ pub unsafe fn zim_Redis_zPopMax(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_keys_dbl as *const ())
+                redis_mbulk_reply_zipped_keys_dbl
                    ,
             ),
         );
@@ -4617,7 +4362,7 @@ pub unsafe fn zim_Redis_zPopMin(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_keys_dbl as *const ())
+                redis_mbulk_reply_zipped_keys_dbl
                    ,
             ),
         );
@@ -4633,7 +4378,7 @@ pub unsafe fn zim_Redis_zPopMin(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_keys_dbl as *const ())
+                redis_mbulk_reply_zipped_keys_dbl
                    ,
             ),
         );
@@ -5851,7 +5596,7 @@ pub unsafe fn zim_Redis_serverName(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_hello_server_response as *const ())
+            redis_hello_server_response
                ,
         ),
     );
@@ -5906,7 +5651,7 @@ pub unsafe fn zim_Redis_serverVersion(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_hello_version_response as *const ())
+            redis_hello_version_response
                ,
         ),
     );
@@ -6680,7 +6425,7 @@ pub unsafe fn zim_Redis_acl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_acl_response as *const ())
+            redis_acl_response
                ,
         ),
     );
@@ -6697,7 +6442,7 @@ pub unsafe fn zim_Redis_auth(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -6714,7 +6459,7 @@ pub unsafe fn zim_Redis_bitcount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -6731,7 +6476,7 @@ pub unsafe fn zim_Redis_bitop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -6748,7 +6493,7 @@ pub unsafe fn zim_Redis_bitpos(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -6765,7 +6510,7 @@ pub unsafe fn zim_Redis_bitrangeintarray(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -6808,7 +6553,7 @@ pub unsafe fn zim_Redis_bless(
                    ,
             ),
             Some(
-                php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+                redis_read_raw_variant_reply
                    ,
             ),
         );
@@ -6870,7 +6615,7 @@ pub unsafe fn zim_Redis_brpoplpush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -6887,7 +6632,7 @@ pub unsafe fn zim_Redis_client(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_client_response as *const ())
+            redis_client_response
                ,
         ),
     );
@@ -6904,7 +6649,7 @@ pub unsafe fn zim_Redis_command(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_command_response as *const ())
+            redis_command_response
                ,
         ),
     );
@@ -6921,7 +6666,7 @@ pub unsafe fn zim_Redis_config(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_config_response as *const ())
+            redis_config_response
                ,
         ),
     );
@@ -6938,7 +6683,7 @@ pub unsafe fn zim_Redis_copy(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -6955,7 +6700,7 @@ pub unsafe fn zim_Redis_decr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -6972,7 +6717,7 @@ pub unsafe fn zim_Redis_delex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -6989,7 +6734,7 @@ pub unsafe fn zim_Redis_expiremember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7006,7 +6751,7 @@ pub unsafe fn zim_Redis_expirememberat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7023,7 +6768,7 @@ pub unsafe fn zim_Redis_failover(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -7040,7 +6785,7 @@ pub unsafe fn zim_Redis_function(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_function_response as *const ())
+            redis_function_response
                ,
         ),
     );
@@ -7057,7 +6802,7 @@ pub unsafe fn zim_Redis_gcra(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7074,7 +6819,7 @@ pub unsafe fn zim_Redis_geoadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7091,7 +6836,7 @@ pub unsafe fn zim_Redis_geodist(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_double_response as *const ())
+            redis_bulk_double_response
                ,
         ),
     );
@@ -7108,7 +6853,7 @@ pub unsafe fn zim_Redis_geosearch(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_geosearch_response as *const ())
+            redis_geosearch_response
                ,
         ),
     );
@@ -7125,7 +6870,7 @@ pub unsafe fn zim_Redis_geosearchstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7142,7 +6887,7 @@ pub unsafe fn zim_Redis_getEx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -7159,7 +6904,7 @@ pub unsafe fn zim_Redis_hDel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7176,7 +6921,7 @@ pub unsafe fn zim_Redis_hIncrBy(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7193,7 +6938,7 @@ pub unsafe fn zim_Redis_hIncrByFloat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_double_response as *const ())
+            redis_bulk_double_response
                ,
         ),
     );
@@ -7210,7 +6955,7 @@ pub unsafe fn zim_Redis_hMget(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_assoc as *const ())
+            redis_mbulk_reply_assoc
                ,
         ),
     );
@@ -7227,7 +6972,7 @@ pub unsafe fn zim_Redis_hMset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -7244,7 +6989,7 @@ pub unsafe fn zim_Redis_hRandField(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_hrandfield_response as *const ())
+            redis_hrandfield_response
                ,
         ),
     );
@@ -7261,7 +7006,7 @@ pub unsafe fn zim_Redis_hSet(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7278,7 +7023,7 @@ pub unsafe fn zim_Redis_hSetNx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -7295,7 +7040,7 @@ pub unsafe fn zim_Redis_hStrLen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7312,7 +7057,7 @@ pub unsafe fn zim_Redis_hgetdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_assoc as *const ())
+            redis_mbulk_reply_assoc
                ,
         ),
     );
@@ -7329,7 +7074,7 @@ pub unsafe fn zim_Redis_himport(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_himport_response as *const ())
+            redis_himport_response
                ,
         ),
     );
@@ -7346,7 +7091,7 @@ pub unsafe fn zim_Redis_hgetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_assoc as *const ())
+            redis_mbulk_reply_assoc
                ,
         ),
     );
@@ -7363,7 +7108,7 @@ pub unsafe fn zim_Redis_hsetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7380,7 +7125,7 @@ pub unsafe fn zim_Redis_incr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7397,7 +7142,7 @@ pub unsafe fn zim_Redis_incrEx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_increx_response as *const ())
+            redis_increx_response
                ,
         ),
     );
@@ -7414,7 +7159,7 @@ pub unsafe fn zim_Redis_info(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_info_response as *const ())
+            redis_info_response
                ,
         ),
     );
@@ -7431,7 +7176,7 @@ pub unsafe fn zim_Redis_lInsert(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7448,7 +7193,7 @@ pub unsafe fn zim_Redis_lPos(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_lpos_response as *const ())
+            redis_lpos_response
                ,
         ),
     );
@@ -7465,7 +7210,7 @@ pub unsafe fn zim_Redis_lcs(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7482,7 +7227,7 @@ pub unsafe fn zim_Redis_lrem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7499,7 +7244,7 @@ pub unsafe fn zim_Redis_mget(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -7516,7 +7261,7 @@ pub unsafe fn zim_Redis_migrate(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -7533,7 +7278,7 @@ pub unsafe fn zim_Redis_msetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7550,7 +7295,7 @@ pub unsafe fn zim_Redis_object(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_object_response as *const ())
+            redis_object_response
                ,
         ),
     );
@@ -7567,7 +7312,7 @@ pub unsafe fn zim_Redis_pfadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7584,7 +7329,7 @@ pub unsafe fn zim_Redis_pfcount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7601,7 +7346,7 @@ pub unsafe fn zim_Redis_pfmerge(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -7618,7 +7363,7 @@ pub unsafe fn zim_Redis_pubsub(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_pubsub_response as *const ())
+            redis_pubsub_response
                ,
         ),
     );
@@ -7635,7 +7380,7 @@ pub unsafe fn zim_Redis_rawcommand(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+            redis_read_raw_variant_reply
                ,
         ),
     );
@@ -7652,7 +7397,7 @@ pub unsafe fn zim_Redis_restore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -7669,7 +7414,7 @@ pub unsafe fn zim_Redis_sMove(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -7686,7 +7431,7 @@ pub unsafe fn zim_Redis_script(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7703,7 +7448,7 @@ pub unsafe fn zim_Redis_select(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_select_response as *const ())
+            redis_select_response
                ,
         ),
     );
@@ -7720,7 +7465,7 @@ pub unsafe fn zim_Redis_set(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_set_response as *const ())
+            redis_set_response
                ,
         ),
     );
@@ -7737,7 +7482,7 @@ pub unsafe fn zim_Redis_setBit(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7754,7 +7499,7 @@ pub unsafe fn zim_Redis_slowlog(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7771,7 +7516,7 @@ pub unsafe fn zim_Redis_sortAsc(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7788,7 +7533,7 @@ pub unsafe fn zim_Redis_sortAscAlpha(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7805,7 +7550,7 @@ pub unsafe fn zim_Redis_sortDesc(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7822,7 +7567,7 @@ pub unsafe fn zim_Redis_sortDescAlpha(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7839,7 +7584,7 @@ pub unsafe fn zim_Redis_sunioncard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7856,7 +7601,7 @@ pub unsafe fn zim_Redis_sdiffcard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7873,7 +7618,7 @@ pub unsafe fn zim_Redis_vadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7890,7 +7635,7 @@ pub unsafe fn zim_Redis_vemb(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_vemb_reply as *const ())
+            redis_vemb_reply
                ,
         ),
     );
@@ -7907,7 +7652,7 @@ pub unsafe fn zim_Redis_vgetattr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_vgetattr_reply as *const ())
+            redis_vgetattr_reply
                ,
         ),
     );
@@ -7924,7 +7669,7 @@ pub unsafe fn zim_Redis_vlinks(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_vlinks_reply as *const ())
+            redis_vlinks_reply
                ,
         ),
     );
@@ -7941,7 +7686,7 @@ pub unsafe fn zim_Redis_vsetattr(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -7958,7 +7703,7 @@ pub unsafe fn zim_Redis_vsim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zrange_response as *const ())
+            redis_zrange_response
                ,
         ),
     );
@@ -7975,7 +7720,7 @@ pub unsafe fn zim_Redis_waitaof(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -7992,7 +7737,7 @@ pub unsafe fn zim_Redis_xack(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8009,7 +7754,7 @@ pub unsafe fn zim_Redis_xackdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -8026,7 +7771,7 @@ pub unsafe fn zim_Redis_xadd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -8043,7 +7788,7 @@ pub unsafe fn zim_Redis_xautoclaim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_xclaim_reply as *const ())
+            redis_xclaim_reply
                ,
         ),
     );
@@ -8060,7 +7805,7 @@ pub unsafe fn zim_Redis_xclaim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_xclaim_reply as *const ())
+            redis_xclaim_reply
                ,
         ),
     );
@@ -8077,7 +7822,7 @@ pub unsafe fn zim_Redis_xdelex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -8094,7 +7839,7 @@ pub unsafe fn zim_Redis_xgroup(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -8111,7 +7856,7 @@ pub unsafe fn zim_Redis_xinfo(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_xinfo_reply as *const ())
+            redis_xinfo_reply
                ,
         ),
     );
@@ -8128,7 +7873,7 @@ pub unsafe fn zim_Redis_xpending(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply_strings as *const ())
+            redis_read_variant_reply_strings
                ,
         ),
     );
@@ -8145,7 +7890,7 @@ pub unsafe fn zim_Redis_xread(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_xread_reply as *const ())
+            redis_xread_reply
                ,
         ),
     );
@@ -8162,7 +7907,7 @@ pub unsafe fn zim_Redis_xreadgroup(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_xread_reply as *const ())
+            redis_xread_reply
                ,
         ),
     );
@@ -8179,7 +7924,7 @@ pub unsafe fn zim_Redis_xtrim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8196,7 +7941,7 @@ pub unsafe fn zim_Redis_zAdd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zadd_response as *const ())
+            redis_zadd_response
                ,
         ),
     );
@@ -8213,7 +7958,7 @@ pub unsafe fn zim_Redis_zIncrBy(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_double_response as *const ())
+            redis_bulk_double_response
                ,
         ),
     );
@@ -8230,7 +7975,7 @@ pub unsafe fn zim_Redis_zRandMember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zrandmember_response as *const ())
+            redis_zrandmember_response
                ,
         ),
     );
@@ -8247,7 +7992,7 @@ pub unsafe fn zim_Redis_zdiff(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zdiff_response as *const ())
+            redis_zdiff_response
                ,
         ),
     );
@@ -8264,7 +8009,7 @@ pub unsafe fn zim_Redis_zdiffstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8284,7 +8029,7 @@ pub unsafe fn zim_Redis_append(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8304,7 +8049,7 @@ pub unsafe fn zim_Redis_bgSave(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -8324,7 +8069,7 @@ pub unsafe fn zim_Redis_bgrewriteaof(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -8344,7 +8089,7 @@ pub unsafe fn zim_Redis_blPop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -8364,7 +8109,7 @@ pub unsafe fn zim_Redis_blmove(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -8384,7 +8129,7 @@ pub unsafe fn zim_Redis_blmovem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -8404,7 +8149,7 @@ pub unsafe fn zim_Redis_blmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mpop_response as *const ())
+            redis_mpop_response
                ,
         ),
     );
@@ -8424,7 +8169,7 @@ pub unsafe fn zim_Redis_brPop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -8444,7 +8189,7 @@ pub unsafe fn zim_Redis_bzPopMax(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -8464,7 +8209,7 @@ pub unsafe fn zim_Redis_bzPopMin(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -8484,7 +8229,7 @@ pub unsafe fn zim_Redis_bzmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mpop_response as *const ())
+            redis_mpop_response
                ,
         ),
     );
@@ -8504,7 +8249,7 @@ pub unsafe fn zim_Redis_dbSize(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8524,7 +8269,7 @@ pub unsafe fn zim_Redis_debug(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -8544,7 +8289,7 @@ pub unsafe fn zim_Redis_decrBy(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8564,7 +8309,7 @@ pub unsafe fn zim_Redis_del(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8584,7 +8329,7 @@ pub unsafe fn zim_Redis_delifeq(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8604,7 +8349,7 @@ pub unsafe fn zim_Redis_digest(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_ping_response as *const ())
+            redis_ping_response
                ,
         ),
     );
@@ -8624,7 +8369,7 @@ pub unsafe fn zim_Redis_dump(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -8644,7 +8389,7 @@ pub unsafe fn zim_Redis_echo(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -8664,7 +8409,7 @@ pub unsafe fn zim_Redis_eval(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+            redis_read_raw_variant_reply
                ,
         ),
     );
@@ -8684,7 +8429,7 @@ pub unsafe fn zim_Redis_eval_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+            redis_read_raw_variant_reply
                ,
         ),
     );
@@ -8704,7 +8449,7 @@ pub unsafe fn zim_Redis_evalsha(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+            redis_read_raw_variant_reply
                ,
         ),
     );
@@ -8724,7 +8469,7 @@ pub unsafe fn zim_Redis_evalsha_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+            redis_read_raw_variant_reply
                ,
         ),
     );
@@ -8744,7 +8489,7 @@ pub unsafe fn zim_Redis_exists(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8764,7 +8509,7 @@ pub unsafe fn zim_Redis_expire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -8784,7 +8529,7 @@ pub unsafe fn zim_Redis_expireAt(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -8804,7 +8549,7 @@ pub unsafe fn zim_Redis_expiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -8824,7 +8569,7 @@ pub unsafe fn zim_Redis_fcall(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+            redis_read_raw_variant_reply
                ,
         ),
     );
@@ -8844,7 +8589,7 @@ pub unsafe fn zim_Redis_fcall_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_raw_variant_reply as *const ())
+            redis_read_raw_variant_reply
                ,
         ),
     );
@@ -8864,7 +8609,7 @@ pub unsafe fn zim_Redis_flushAll(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -8884,7 +8629,7 @@ pub unsafe fn zim_Redis_flushDB(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -8904,7 +8649,7 @@ pub unsafe fn zim_Redis_geohash(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_raw as *const ())
+            redis_mbulk_reply_raw
                ,
         ),
     );
@@ -8924,7 +8669,7 @@ pub unsafe fn zim_Redis_geopos(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -8944,7 +8689,7 @@ pub unsafe fn zim_Redis_georadius(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -8964,7 +8709,7 @@ pub unsafe fn zim_Redis_georadius_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -8984,7 +8729,7 @@ pub unsafe fn zim_Redis_georadiusbymember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9004,7 +8749,7 @@ pub unsafe fn zim_Redis_georadiusbymember_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9024,7 +8769,7 @@ pub unsafe fn zim_Redis_get(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -9044,7 +8789,7 @@ pub unsafe fn zim_Redis_getBit(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9064,7 +8809,7 @@ pub unsafe fn zim_Redis_getDel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -9084,7 +8829,7 @@ pub unsafe fn zim_Redis_getRange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -9104,7 +8849,7 @@ pub unsafe fn zim_Redis_getWithMeta(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_withmeta_response as *const ())
+            redis_bulk_withmeta_response
                ,
         ),
     );
@@ -9124,7 +8869,7 @@ pub unsafe fn zim_Redis_getset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -9144,7 +8889,7 @@ pub unsafe fn zim_Redis_hExists(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -9164,7 +8909,7 @@ pub unsafe fn zim_Redis_hGet(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -9184,7 +8929,7 @@ pub unsafe fn zim_Redis_hGetAll(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_zipped_vals as *const ())
+            redis_mbulk_reply_zipped_vals
                ,
         ),
     );
@@ -9204,7 +8949,7 @@ pub unsafe fn zim_Redis_hGetWithMeta(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_withmeta_response as *const ())
+            redis_bulk_withmeta_response
                ,
         ),
     );
@@ -9224,7 +8969,7 @@ pub unsafe fn zim_Redis_hKeys(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_raw as *const ())
+            redis_mbulk_reply_raw
                ,
         ),
     );
@@ -9244,7 +8989,7 @@ pub unsafe fn zim_Redis_hLen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9264,7 +9009,7 @@ pub unsafe fn zim_Redis_hVals(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -9284,7 +9029,7 @@ pub unsafe fn zim_Redis_hexpire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9304,7 +9049,7 @@ pub unsafe fn zim_Redis_hexpireat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9324,7 +9069,7 @@ pub unsafe fn zim_Redis_hexpiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9344,7 +9089,7 @@ pub unsafe fn zim_Redis_hpersist(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9364,7 +9109,7 @@ pub unsafe fn zim_Redis_hpexpire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9384,7 +9129,7 @@ pub unsafe fn zim_Redis_hpexpireat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9404,7 +9149,7 @@ pub unsafe fn zim_Redis_hpexpiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9424,7 +9169,7 @@ pub unsafe fn zim_Redis_hpttl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9444,7 +9189,7 @@ pub unsafe fn zim_Redis_httl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9464,7 +9209,7 @@ pub unsafe fn zim_Redis_incrBy(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9484,7 +9229,7 @@ pub unsafe fn zim_Redis_incrByFloat(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_double_response as *const ())
+            redis_bulk_double_response
                ,
         ),
     );
@@ -9504,7 +9249,7 @@ pub unsafe fn zim_Redis_keys(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_raw as *const ())
+            redis_mbulk_reply_raw
                ,
         ),
     );
@@ -9524,7 +9269,7 @@ pub unsafe fn zim_Redis_lLen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9544,7 +9289,7 @@ pub unsafe fn zim_Redis_lMove(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -9564,7 +9309,7 @@ pub unsafe fn zim_Redis_lmovem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -9584,7 +9329,7 @@ pub unsafe fn zim_Redis_lPop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_pop_response as *const ())
+            redis_pop_response
                ,
         ),
     );
@@ -9604,7 +9349,7 @@ pub unsafe fn zim_Redis_lPush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9624,7 +9369,7 @@ pub unsafe fn zim_Redis_lPushx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9644,7 +9389,7 @@ pub unsafe fn zim_Redis_lSet(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -9664,7 +9409,7 @@ pub unsafe fn zim_Redis_lastSave(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9684,7 +9429,7 @@ pub unsafe fn zim_Redis_lindex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -9704,7 +9449,7 @@ pub unsafe fn zim_Redis_lmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mpop_response as *const ())
+            redis_mpop_response
                ,
         ),
     );
@@ -9724,7 +9469,7 @@ pub unsafe fn zim_Redis_lrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -9744,7 +9489,7 @@ pub unsafe fn zim_Redis_ltrim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -9764,7 +9509,7 @@ pub unsafe fn zim_Redis_move(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -9784,7 +9529,7 @@ pub unsafe fn zim_Redis_mset(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -9804,7 +9549,7 @@ pub unsafe fn zim_Redis_msetnx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -9824,7 +9569,7 @@ pub unsafe fn zim_Redis_persist(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -9844,7 +9589,7 @@ pub unsafe fn zim_Redis_pexpire(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -9864,7 +9609,7 @@ pub unsafe fn zim_Redis_pexpireAt(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -9884,7 +9629,7 @@ pub unsafe fn zim_Redis_pexpiretime(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9904,7 +9649,7 @@ pub unsafe fn zim_Redis_ping(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -9924,7 +9669,7 @@ pub unsafe fn zim_Redis_psetex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -9944,7 +9689,7 @@ pub unsafe fn zim_Redis_psubscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_subscribe_response as *const ())
+            redis_subscribe_response
                ,
         ),
     );
@@ -9964,7 +9709,7 @@ pub unsafe fn zim_Redis_pttl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -9984,7 +9729,7 @@ pub unsafe fn zim_Redis_publish(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10004,7 +9749,7 @@ pub unsafe fn zim_Redis_punsubscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_unsubscribe_response as *const ())
+            redis_unsubscribe_response
                ,
         ),
     );
@@ -10024,7 +9769,7 @@ pub unsafe fn zim_Redis_rPop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_pop_response as *const ())
+            redis_pop_response
                ,
         ),
     );
@@ -10044,7 +9789,7 @@ pub unsafe fn zim_Redis_rPush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10064,7 +9809,7 @@ pub unsafe fn zim_Redis_rPushx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10084,7 +9829,7 @@ pub unsafe fn zim_Redis_randomKey(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_ping_response as *const ())
+            redis_ping_response
                ,
         ),
     );
@@ -10104,7 +9849,7 @@ pub unsafe fn zim_Redis_rename(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -10124,7 +9869,7 @@ pub unsafe fn zim_Redis_renameNx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -10144,7 +9889,7 @@ pub unsafe fn zim_Redis_replicaof(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -10164,7 +9909,7 @@ pub unsafe fn zim_Redis_role(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -10184,7 +9929,7 @@ pub unsafe fn zim_Redis_rpoplpush(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_string_response as *const ())
+            redis_string_response
                ,
         ),
     );
@@ -10204,7 +9949,7 @@ pub unsafe fn zim_Redis_sAdd(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10224,7 +9969,7 @@ pub unsafe fn zim_Redis_sAddArray(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10244,7 +9989,7 @@ pub unsafe fn zim_Redis_sDiff(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -10264,7 +10009,7 @@ pub unsafe fn zim_Redis_sDiffStore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10284,7 +10029,7 @@ pub unsafe fn zim_Redis_sInter(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -10304,7 +10049,7 @@ pub unsafe fn zim_Redis_sInterStore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10324,7 +10069,7 @@ pub unsafe fn zim_Redis_sMembers(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -10344,7 +10089,7 @@ pub unsafe fn zim_Redis_sMisMember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -10364,7 +10109,7 @@ pub unsafe fn zim_Redis_sRandMember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_randmember_response as *const ())
+            redis_randmember_response
                ,
         ),
     );
@@ -10384,7 +10129,7 @@ pub unsafe fn zim_Redis_sUnion(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -10404,7 +10149,7 @@ pub unsafe fn zim_Redis_sUnionStore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10424,7 +10169,7 @@ pub unsafe fn zim_Redis_save(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -10444,7 +10189,7 @@ pub unsafe fn zim_Redis_scard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10464,7 +10209,7 @@ pub unsafe fn zim_Redis_setRange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10484,7 +10229,7 @@ pub unsafe fn zim_Redis_setex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -10504,7 +10249,7 @@ pub unsafe fn zim_Redis_setnx(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -10524,7 +10269,7 @@ pub unsafe fn zim_Redis_sintercard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10544,7 +10289,7 @@ pub unsafe fn zim_Redis_sismember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -10564,7 +10309,7 @@ pub unsafe fn zim_Redis_slaveof(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -10584,7 +10329,7 @@ pub unsafe fn zim_Redis_sort(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -10604,7 +10349,7 @@ pub unsafe fn zim_Redis_sort_ro(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_read_variant_reply as *const ())
+            redis_read_variant_reply
                ,
         ),
     );
@@ -10624,7 +10369,7 @@ pub unsafe fn zim_Redis_srem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10644,7 +10389,7 @@ pub unsafe fn zim_Redis_ssubscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_subscribe_response as *const ())
+            redis_subscribe_response
                ,
         ),
     );
@@ -10664,7 +10409,7 @@ pub unsafe fn zim_Redis_strlen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10684,7 +10429,7 @@ pub unsafe fn zim_Redis_subscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_subscribe_response as *const ())
+            redis_subscribe_response
                ,
         ),
     );
@@ -10704,7 +10449,7 @@ pub unsafe fn zim_Redis_sunsubscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_unsubscribe_response as *const ())
+            redis_unsubscribe_response
                ,
         ),
     );
@@ -10724,7 +10469,7 @@ pub unsafe fn zim_Redis_swapdb(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_boolean_response as *const ())
+            redis_boolean_response
                ,
         ),
     );
@@ -10744,7 +10489,7 @@ pub unsafe fn zim_Redis_time(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_raw as *const ())
+            redis_mbulk_reply_raw
                ,
         ),
     );
@@ -10764,7 +10509,7 @@ pub unsafe fn zim_Redis_touch(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10784,7 +10529,7 @@ pub unsafe fn zim_Redis_ttl(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10804,7 +10549,7 @@ pub unsafe fn zim_Redis_type(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_type_response as *const ())
+            redis_type_response
                ,
         ),
     );
@@ -10824,7 +10569,7 @@ pub unsafe fn zim_Redis_unlink(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10844,7 +10589,7 @@ pub unsafe fn zim_Redis_unsubscribe(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_unsubscribe_response as *const ())
+            redis_unsubscribe_response
                ,
         ),
     );
@@ -10884,7 +10629,7 @@ pub unsafe fn zim_Redis_vcard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10904,7 +10649,7 @@ pub unsafe fn zim_Redis_vdim(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -10924,7 +10669,7 @@ pub unsafe fn zim_Redis_vinfo(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_vinfo_reply as *const ())
+            redis_vinfo_reply
                ,
         ),
     );
@@ -10944,7 +10689,7 @@ pub unsafe fn zim_Redis_vismember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_1_response as *const ())
+            redis_1_response
                ,
         ),
     );
@@ -10964,7 +10709,7 @@ pub unsafe fn zim_Redis_vrandmember(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_randmember_response as *const ())
+            redis_randmember_response
                ,
         ),
     );
@@ -10984,7 +10729,7 @@ pub unsafe fn zim_Redis_vrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -11004,7 +10749,7 @@ pub unsafe fn zim_Redis_vrem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11024,7 +10769,7 @@ pub unsafe fn zim_Redis_wait(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11064,7 +10809,7 @@ pub unsafe fn zim_Redis_xdel(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11084,7 +10829,7 @@ pub unsafe fn zim_Redis_xlen(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11104,7 +10849,7 @@ pub unsafe fn zim_Redis_xrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_xrange_reply as *const ())
+            redis_xrange_reply
                ,
         ),
     );
@@ -11124,7 +10869,7 @@ pub unsafe fn zim_Redis_xrevrange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_xrange_reply as *const ())
+            redis_xrange_reply
                ,
         ),
     );
@@ -11144,7 +10889,7 @@ pub unsafe fn zim_Redis_zCard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11164,7 +10909,7 @@ pub unsafe fn zim_Redis_zCount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11184,7 +10929,7 @@ pub unsafe fn zim_Redis_zLexCount(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11204,7 +10949,7 @@ pub unsafe fn zim_Redis_zMscore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mbulk_reply_double as *const ())
+            redis_mbulk_reply_double
                ,
         ),
     );
@@ -11224,7 +10969,7 @@ pub unsafe fn zim_Redis_zRange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zrange_response as *const ())
+            redis_zrange_response
                ,
         ),
     );
@@ -11244,7 +10989,7 @@ pub unsafe fn zim_Redis_zRangeByLex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -11264,7 +11009,7 @@ pub unsafe fn zim_Redis_zRangeByScore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zrange_response as *const ())
+            redis_zrange_response
                ,
         ),
     );
@@ -11284,7 +11029,7 @@ pub unsafe fn zim_Redis_zRank(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11304,7 +11049,7 @@ pub unsafe fn zim_Redis_zRem(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11324,7 +11069,7 @@ pub unsafe fn zim_Redis_zRemRangeByLex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11344,7 +11089,7 @@ pub unsafe fn zim_Redis_zRemRangeByRank(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11364,7 +11109,7 @@ pub unsafe fn zim_Redis_zRemRangeByScore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11384,7 +11129,7 @@ pub unsafe fn zim_Redis_zRevRange(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zrange_response as *const ())
+            redis_zrange_response
                ,
         ),
     );
@@ -11404,7 +11149,7 @@ pub unsafe fn zim_Redis_zRevRangeByLex(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_sock_read_multibulk_reply as *const ())
+            redis_sock_read_multibulk_reply
                ,
         ),
     );
@@ -11424,7 +11169,7 @@ pub unsafe fn zim_Redis_zRevRangeByScore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zrange_response as *const ())
+            redis_zrange_response
                ,
         ),
     );
@@ -11444,7 +11189,7 @@ pub unsafe fn zim_Redis_zRevRank(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11464,7 +11209,7 @@ pub unsafe fn zim_Redis_zScore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_bulk_double_response as *const ())
+            redis_bulk_double_response
                ,
         ),
     );
@@ -11484,7 +11229,7 @@ pub unsafe fn zim_Redis_zinter(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zdiff_response as *const ())
+            redis_zdiff_response
                ,
         ),
     );
@@ -11504,7 +11249,7 @@ pub unsafe fn zim_Redis_zintercard(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11524,7 +11269,7 @@ pub unsafe fn zim_Redis_zinterstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11544,7 +11289,7 @@ pub unsafe fn zim_Redis_zmpop(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_mpop_response as *const ())
+            redis_mpop_response
                ,
         ),
     );
@@ -11564,7 +11309,7 @@ pub unsafe fn zim_Redis_zrangestore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );
@@ -11584,7 +11329,7 @@ pub unsafe fn zim_Redis_zunion(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_zdiff_response as *const ())
+            redis_zdiff_response
                ,
         ),
     );
@@ -11604,7 +11349,7 @@ pub unsafe fn zim_Redis_zunionstore(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(redis_long_response as *const ())
+            redis_long_response
                ,
         ),
     );

@@ -6,6 +6,9 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_complex_list;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_relative_list;
+use crate::ext_lexbor_css_state::lxb_css_state_failed;
 use crate::ext_lexbor_css_parser::lxb_css_parser_clean;
 use crate::ext_lexbor_css_selectors_selector::lxb_css_selector_list_selectors_remove;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_calloc};
@@ -21,11 +24,7 @@ extern "C" {
         ctx: *mut ::core::ffi::c_void,
         stop: lxb_css_syntax_token_type_t,
     ) -> *mut lxb_css_syntax_rule_t;
-    fn lxb_css_state_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
     fn lxb_css_selectors_state_simple_list(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -36,11 +35,7 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lxb_css_selectors_state_relative_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
     fn lxb_css_selectors_state_relative(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -56,11 +51,7 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         ctx: *mut ::core::ffi::c_void,
     ) -> bool;
-    fn lxb_css_selectors_state_complex_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
     fn lxb_css_selectors_state_complex(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -289,7 +280,7 @@ static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_s
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
+                lxb_css_state_failed
                    ,
             ),
             end: Some(
@@ -298,7 +289,7 @@ static lxb_css_selectors_complex_list_cb: php_zend_helpers::SyncStatic<lxb_css_s
             ),
         },
         prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
+            lxb_css_selectors_state_complex_list
                ,
         ),
     }

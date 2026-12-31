@@ -6,6 +6,8 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_html_interface::lxb_html_interface_clone;
+use crate::ext_lexbor_html_interface::lxb_html_interface_destroy;
 use crate::ext_lexbor_html_interfaces_title_element::lxb_html_title_element_text;
 use php_lexbor_helpers::decl::{lexbor_calloc};
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
@@ -89,18 +91,13 @@ extern "C" {
         document: *mut lxb_html_document_t,
     ) -> lxb_status_t;
     fn lxb_html_parse_chunk_end(parser: *mut lxb_html_parser_t) -> lxb_status_t;
-    fn lxb_html_interface_destroy(
-        intrfc: *mut ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
+
     fn lxb_html_interface_create(
         document: *mut lxb_html_document_t,
         tag_id: lxb_tag_id_t,
         ns: lxb_ns_id_t,
     ) -> *mut ::core::ffi::c_void;
-    fn lxb_html_interface_clone(
-        document: *mut lxb_dom_document_t,
-        intrfc: *const ::core::ffi::c_void,
-    ) -> *mut ::core::ffi::c_void;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -578,7 +575,7 @@ pub unsafe extern "C" fn lxb_html_document_interface_create(
                ,
         ),
         Some(
-            php_zend_helpers::transmute_const(lxb_html_interface_destroy as *const ())
+            lxb_html_interface_destroy
                ,
         ),
         LXB_DOM_DOCUMENT_DTYPE_HTML,

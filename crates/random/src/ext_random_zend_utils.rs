@@ -7,11 +7,12 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use crate::ext_random_csprng::php_random_bytes_ex;
+use crate::ext_random_engine_xoshiro256starstar::php_random_algo_xoshiro256starstar;
 // Opaque C types (round 14): c2rust emitted these as extern
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
 // below), so zero-sized structs are exactly equivalent.
-use crate::ext_random_engine_xoshiro256starstar::php_random_algo_xoshiro256starstar;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
@@ -25,12 +26,7 @@ extern "C" {
     );
     fn php_random_generate_fallback_seed_ex(state: *mut php_random_fallback_seed_state)
         -> uint64_t;
-    fn php_random_bytes_ex(
-        bytes: *mut ::core::ffi::c_void,
-        size: size_t,
-        errstr: *mut ::core::ffi::c_char,
-        errstr_size: size_t,
-    ) -> zend_result;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

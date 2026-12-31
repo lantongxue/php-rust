@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]use php_zend_helpers::sys::{strncmp};
+use crate::ext_lexbor_html_tree_insertion_mode_before_html::lxb_html_tree_insertion_mode_before_html;
 
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
@@ -34,10 +35,7 @@ extern "C" {
         token: *mut lxb_html_token_t,
         id: lxb_html_tree_error_id_t,
     );
-    fn lxb_html_tree_insertion_mode_before_html(
-        tree: *mut lxb_html_tree_t,
-        token: *mut lxb_html_token_t,
-    ) -> bool;
+
     fn lxb_html_tree_insert_comment(
         tree: *mut lxb_html_tree_t,
         token: *mut lxb_html_token_t,

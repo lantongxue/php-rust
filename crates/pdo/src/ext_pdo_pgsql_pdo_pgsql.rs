@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo_dbh::pdo_dbh_new;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -78,7 +79,7 @@ extern "C" {
     static pdo_pgsql_driver: pdo_driver_t;
     fn pdo_pgsql_cleanup_notice_callback(H: *mut pdo_pgsql_db_handle);
     fn pdo_handle_error(dbh: *mut pdo_dbh_t, stmt: *mut pdo_stmt_t);
-    fn pdo_dbh_new(ce: *mut zend_class_entry) -> *mut zend_object;
+
     fn _pdo_pgsql_error(
         dbh: *mut pdo_dbh_t,
         stmt: *mut pdo_stmt_t,

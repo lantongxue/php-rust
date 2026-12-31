@@ -1,3 +1,4 @@
+use crate::phpdbg_help::phpdbg_do_help;
 // Round 550: sapi/phpdbg TU translated mechanically with
 // c2rust (see NOTES.md); one of 19 modules of crates/phpdbg,
 // linked into the phpdbg bin target. Engine/PHP symbols resolve
@@ -183,7 +184,7 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     fn phpdbg_do_list_method(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
     fn phpdbg_do_list_lines(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
-    fn phpdbg_do_help(param: *const phpdbg_param_t) -> ::core::ffi::c_int;
+
     fn phpdbg_destroy_input(input: *mut *mut ::core::ffi::c_char);
     fn phpdbg_create_var_watchpoint(
         input: *mut ::core::ffi::c_char,

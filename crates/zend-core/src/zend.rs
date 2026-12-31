@@ -1,3 +1,4 @@
+use crate::zend_execute::execute_ex;
 use crate::zend_API::module_registry;
 use crate::zend_exceptions::zend_ce_error;
 use crate::zend_string::zend_empty_string;
@@ -205,7 +206,7 @@ extern "C" {
     static mut zend_execute_internal:
         php_zend_layout::OptRustFn2<*mut zend_execute_data, *mut zval, ()>;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
-    fn execute_ex(execute_data: *mut zend_execute_data);
+
     fn zend_is_executing() -> bool;
     static mut zend_ce_type_error: *mut zend_class_entry;
     static mut zend_ce_value_error: *mut zend_class_entry;

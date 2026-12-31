@@ -1,3 +1,5 @@
+use crate::ext_soap_php_encoding::sdl_guess_convert_xml;
+use crate::ext_soap_php_encoding::sdl_guess_convert_zval;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -60,17 +62,8 @@ pub type UConverter = php_zend_layout::Uconverter;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
     fn soap_xmlParseFile(filename: *const ::core::ffi::c_char) -> xmlDocPtr;
-    fn sdl_guess_convert_zval(
-        ret: *mut zval,
-        enc: encodeTypePtr,
-        data: xmlNodePtr,
-    ) -> *mut zval;
-    fn sdl_guess_convert_xml(
-        enc: encodeTypePtr,
-        data: *mut zval,
-        style: ::core::ffi::c_int,
-        parent: xmlNodePtr,
-    ) -> xmlNodePtr;
+
+
     fn schema_pass2(ctx: *mut sdlCtx);
     fn node_is_equal_ex(
         node: xmlNodePtr,

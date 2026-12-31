@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_state::lxb_css_state_failed;
 use crate::ext_lexbor_css_parser::lxb_css_parser_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc};
@@ -36,11 +37,7 @@ extern "C" {
         stop: lxb_css_syntax_token_type_t,
     ) -> *mut lxb_css_syntax_rule_t;
     fn lxb_css_syntax_parser_consume(parser: *mut lxb_css_parser_t);
-    fn lxb_css_state_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
     fn lxb_css_parser_success(parser: *mut lxb_css_parser_t) -> bool;
     fn lxb_css_parser_memory_fail(parser: *mut lxb_css_parser_t) -> bool;
 }

@@ -6,6 +6,7 @@
     unused_assignments,
     unused_mut
 )]
+use crate::ext_lexbor_css_state::lxb_css_state_success;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc, lexbor_realloc};
 use php_zend_helpers::sys::{memset};
 use crate::ext_lexbor_css_log::lxb_css_log_create;
@@ -22,11 +23,7 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         module_name: *const ::core::ffi::c_char,
     ) -> *mut lxb_css_log_message_t;
-    fn lxb_css_state_success(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
     fn lxb_css_selectors_init(selectors: *mut lxb_css_selectors_t) -> lxb_status_t;
     fn lxb_css_selectors_destroy(
         selectors: *mut lxb_css_selectors_t,
@@ -675,7 +672,7 @@ pub unsafe extern "C" fn lxb_css_parser_success(
     mut parser: *mut lxb_css_parser_t,
 ) -> bool {
     (*(*parser).rules).state = Some(
-        php_zend_helpers::transmute_const(lxb_css_state_success as *const ())
+        lxb_css_state_success
            ,
     );
     return true_0 != 0;

@@ -1,3 +1,4 @@
+use crate::ext_redis_library::redis_mbulk_reply_zipped_raw;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -18,13 +19,7 @@ extern "C" {
         force: ::core::ffi::c_int,
         is_reset_mode: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    fn redis_mbulk_reply_zipped_raw(
-        execute_data: *mut zend_execute_data,
-        return_value: *mut zval,
-        redis_sock: *mut RedisSock,
-        z_tab: *mut zval,
-        ctx: RedisCmdCtx,
-    ) -> ::core::ffi::c_int;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

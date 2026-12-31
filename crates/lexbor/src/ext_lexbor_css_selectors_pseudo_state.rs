@@ -6,6 +6,9 @@
     unused_assignments,
     unused_mut
 )]use php_zend_helpers::sys::{memcpy};
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_complex_list;
+use crate::ext_lexbor_css_selectors_state::lxb_css_selectors_state_relative_list;
+use crate::ext_lexbor_css_state::lxb_css_state_failed;
 
 extern "C" {
     fn lexbor_str_data_ncasecmp(
@@ -39,21 +42,9 @@ extern "C" {
         token: *const lxb_css_syntax_token_t,
         anb: *mut lxb_css_syntax_anb_t,
     ) -> lxb_status_t;
-    fn lxb_css_state_failed(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_relative_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
-    fn lxb_css_selectors_state_complex_list(
-        parser: *mut lxb_css_parser_t,
-        token: *const lxb_css_syntax_token_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> bool;
+
+
+
     fn lxb_css_parser_unexpected_data(
         parser: *mut lxb_css_parser_t,
         token: *const lxb_css_syntax_token_t,
@@ -291,7 +282,7 @@ static lxb_css_selectors_comp: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_co
     lxb_css_syntax_cb_components {
         cb: lxb_css_syntax_cb_base {
             failed: Some(
-                php_zend_helpers::transmute_const(lxb_css_state_failed as *const ())
+                lxb_css_state_failed
                    ,
             ),
             end: Some(
@@ -300,7 +291,7 @@ static lxb_css_selectors_comp: php_zend_helpers::SyncStatic<lxb_css_syntax_cb_co
             ),
         },
         prelude: Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
+            lxb_css_selectors_state_complex_list
                ,
         ),
     }
@@ -340,7 +331,7 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_current(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
+            lxb_css_selectors_state_complex_list
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -367,7 +358,7 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_has(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_relative_list as *const ())
+            lxb_css_selectors_state_relative_list
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -383,7 +374,7 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_is(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
+            lxb_css_selectors_state_complex_list
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -410,7 +401,7 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_not(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
+            lxb_css_selectors_state_complex_list
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -474,7 +465,7 @@ pub unsafe fn lxb_css_selectors_state_pseudo_class_function_where(
     mut ctx: *mut ::core::ffi::c_void,
 ) -> bool {
     lxb_css_parser_state_set(parser, Some(
-            php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
+            lxb_css_selectors_state_complex_list
                ,
         ));
     (*(*parser).selectors).list = ::core::ptr::null_mut::<lxb_css_selector_list_t>();
@@ -770,7 +761,7 @@ unsafe fn lxb_css_selectors_state_pseudo_of_begin(
                 return lxb_css_parser_memory_fail(parser);
             }
             lxb_css_parser_state_set(parser, Some(
-                    php_zend_helpers::transmute_const(lxb_css_selectors_state_complex_list as *const ())
+                    lxb_css_selectors_state_complex_list
                        ,
                 ));
             return true_0 != 0;

@@ -1,13 +1,9 @@
+use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_single;
 use crate::ext_lexbor_encoding_encode::lxb_encoding_encode_utf_8_length;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_realloc};
 use php_zend_helpers::sys::{memcpy, memmove};
 extern "C" {
-    fn lxb_encoding_encode_utf_8_single(
-        ctx: *mut lxb_encoding_encode_t,
-        data: *mut *mut lxb_char_t,
-        end: *const lxb_char_t,
-        cp: lxb_codepoint_t,
-    ) -> int8_t;
+
     fn lxb_encoding_decode_valid_utf_8_single(
         data: *mut *const lxb_char_t,
         end: *const lxb_char_t,

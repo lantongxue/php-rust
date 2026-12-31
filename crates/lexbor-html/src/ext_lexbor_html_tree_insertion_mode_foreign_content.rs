@@ -6,6 +6,8 @@
     unused_assignments,
     unused_mut
 )]use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_ansi_replacement_character;
+use crate::ext_lexbor_html_tree::lxb_html_tree_adjust_attributes_mathml;
+use crate::ext_lexbor_html_tree::lxb_html_tree_adjust_attributes_svg;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_tokenizer_chars_map;
 use php_zend_helpers::sys::{memcmp};
 
@@ -57,16 +59,8 @@ extern "C" {
         ret_node: *mut *mut lxb_dom_node_t,
     ) -> lxb_status_t;
     fn lxb_html_tree_html_integration_point(node: *mut lxb_dom_node_t) -> bool;
-    fn lxb_html_tree_adjust_attributes_svg(
-        tree: *mut lxb_html_tree_t,
-        attr: *mut lxb_dom_attr_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
-    fn lxb_html_tree_adjust_attributes_mathml(
-        tree: *mut lxb_html_tree_t,
-        attr: *mut lxb_dom_attr_t,
-        ctx: *mut ::core::ffi::c_void,
-    ) -> lxb_status_t;
+
+
     fn lxb_html_token_make_text_replace_null(
         token: *mut lxb_html_token_t,
         str: *mut lexbor_str_t,
