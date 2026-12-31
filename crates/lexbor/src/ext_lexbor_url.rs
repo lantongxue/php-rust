@@ -1,3 +1,4 @@
+use crate::ext_lexbor_unicode_idna::lxb_unicode_idna_clean;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alpha_character;
 use php_lexbor_helpers::decl::{lexbor_free, lexbor_malloc, lexbor_calloc, lexbor_realloc};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_alphanumeric_character;
@@ -23,7 +24,6 @@ extern "C" {
         idna: *mut lxb_unicode_idna_t,
         self_destroy: bool,
     ) -> *mut lxb_unicode_idna_t;
-    fn lxb_unicode_idna_clean(idna: *mut lxb_unicode_idna_t);
     fn lxb_encoding_data(encoding: lxb_encoding_t) -> *const lxb_encoding_data_t;
     fn lexbor_plog_destroy(
         plog: *mut lexbor_plog_t,

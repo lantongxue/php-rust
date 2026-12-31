@@ -1,3 +1,4 @@
+use crate::ext_dom_xpath_callbacks::php_dom_xpath_callbacks_clean_argument_stack;
 use crate::ext_dom_obj_map::php_dom_obj_map_nodeset;
 use php_dom_helpers::dom_node_class_entry;
 use php_dom_helpers::dom_modern_node_class_entry;
@@ -67,10 +68,6 @@ extern "C" {
         name_validation: php_dom_xpath_callback_name_validation,
         register_func: php_dom_xpath_callbacks_register_func_ctx,
     ) -> zend_result;
-    fn php_dom_xpath_callbacks_clean_argument_stack(
-        ctxt: xmlXPathParserContextPtr,
-        num_args: uint32_t,
-    );
     fn php_dom_xpath_callbacks_call_php_ns(
         xpath_callbacks: *mut php_dom_xpath_callbacks,
         ctxt: xmlXPathParserContextPtr,
