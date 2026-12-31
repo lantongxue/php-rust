@@ -562,6 +562,56 @@ const _: () = {
     assert!(core::mem::size_of::<LxbHtmlTree<u8, u8, u8, u8, u8, u8>>() == 128);
     assert!(core::mem::offset_of!(LxbHtmlTree<u8, u8, u8, u8, u8, u8>, mode) == 88);
 };
+/// Nominal lxb_html_document (round 185): parse_cb Self-cluster.
+#[repr(C)]
+pub struct NominalLxbHtmlDocument<DomDoc, Head, Body, Tree, Node> {
+    pub dom_document: DomDoc,
+    pub iframe_srcdoc: *mut core::ffi::c_void,
+    pub head: *mut Head,
+    pub body: *mut Body,
+    pub parse_cb: *const LxbHtmlDocumentParseCb<Tree, Node>,
+    pub done: Option<unsafe extern "C" fn(*mut Self) -> core::ffi::c_uint>,
+    pub ready_state: core::ffi::c_uint,
+    pub opt: core::ffi::c_uint,
+}
+impl<DomDoc: Copy, Head, Body, Tree, Node> Copy for NominalLxbHtmlDocument<DomDoc, Head, Body, Tree, Node> {}
+impl<DomDoc: Copy, Head, Body, Tree, Node> Clone for NominalLxbHtmlDocument<DomDoc, Head, Body, Tree, Node> {
+    fn clone(&self) -> Self { *self }
+}
+/// Nominal lxb_html_tree concrete cluster (round 185): tokenizer
+/// Self-constructed breaking tree<->tokenizer alias cycle.
+#[repr(C)]
+pub struct NominalLxbHtmlTree<DomDoc, Head, Body, Node, Form, Token, Attr> {
+    pub tkz_ref: *mut LxbHtmlTokenizer<Token, Self, LexborSbstEntryStatic>,
+    pub document: *mut NominalLxbHtmlDocument<DomDoc, Head, Body, Self, Node>,
+    pub fragment: *mut Node,
+    pub form: *mut Form,
+    pub open_elements: *mut LexborArray,
+    pub active_formatting: *mut LexborArray,
+    pub template_insertion_modes: *mut LexborArrayObj,
+    pub pending_table: LxbHtmlTreePendingTable,
+    pub parse_errors: *mut LexborArrayObj,
+    pub foster_parenting: bool,
+    pub frameset_ok: bool,
+    pub scripting: bool,
+    pub has_explicit_html_tag: bool,
+    pub has_explicit_head_tag: bool,
+    pub has_explicit_body_tag: bool,
+    pub mode: Option<unsafe fn(*mut Self, *mut Token) -> bool>,
+    pub original_mode: Option<unsafe fn(*mut Self, *mut Token) -> bool>,
+    pub before_append_attr: Option<unsafe fn(*mut Self, *mut Attr, *mut core::ffi::c_void) -> core::ffi::c_uint>,
+    pub status: core::ffi::c_uint,
+    pub ref_count: usize,
+}
+impl<DomDoc, Head, Body, Node, Form, Token, Attr> Copy for NominalLxbHtmlTree<DomDoc, Head, Body, Node, Form, Token, Attr> {}
+impl<DomDoc, Head, Body, Node, Form, Token, Attr> Clone for NominalLxbHtmlTree<DomDoc, Head, Body, Node, Form, Token, Attr> {
+    fn clone(&self) -> Self { *self }
+}
+const _: () = {
+    assert!(core::mem::size_of::<NominalLxbHtmlTree<u8, u8, u8, u8, u8, u8, u8>>() == 128);
+    assert!(core::mem::offset_of!(NominalLxbHtmlTree<u8, u8, u8, u8, u8, u8, u8>, mode) == 88);
+};
+
 /// lxb_css_syntax_token (shared layout, round 80).
 #[repr(C)]
 pub struct LxbCssSyntaxToken<LxbCssSyntaxTokenU, LxbCssSyntaxTokenType, Uintptr> {

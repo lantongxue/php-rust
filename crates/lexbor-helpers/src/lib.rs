@@ -198,7 +198,7 @@ pub type lexbor_hash_entry = php_lexbor_layout::LexborHashEntry;
 pub type lxb_dom_attr = php_lexbor_layout::LxbDomAttr<lxb_dom_document_t, php_lexbor_layout::LexborStr, lxb_dom_element_t>;
 pub type lxb_dom_document = php_lexbor_layout::LxbDomDocument<lxb_dom_document_type_t, php_lexbor_layout::LexborStr, php_lexbor_layout::LexborAvlNode, lexbor_mraw_t, lexbor_hash_t, lxb_dom_document_css_t>;
 pub type lxb_dom_node = php_lexbor_layout::LxbDomNode<lxb_dom_document_t>;
-pub type lxb_html_document = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;
+pub type lxb_html_document = php_lexbor_layout::NominalLxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_tree_t, lxb_dom_node_t>;
 pub type lxb_html_token_attr_t = lxb_html_token_attr;
 pub type uintptr_t = usize;
 pub type __uint8_t = u8;
@@ -323,7 +323,7 @@ pub mod decl {
     pub type lxb_html_dialog_element_t = c_void;
     pub type lxb_html_directory_element_t = c_void;
     pub type lxb_html_div_element_t = c_void;
-    pub type lxb_html_document_t = php_lexbor_layout::LxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_document_parse_cb_t>;
+    pub type lxb_html_document_t = php_lexbor_layout::NominalLxbHtmlDocument<lxb_dom_document_t, lxb_html_head_element_t, lxb_html_body_element_t, lxb_html_tree_t, lxb_dom_node_t>;
     pub type lxb_html_element_t = php_lexbor_layout::LxbHtmlElement<lxb_dom_element_t>;
     pub type lxb_html_embed_element_t = c_void;
     pub type lxb_html_encoding_t = c_void;
