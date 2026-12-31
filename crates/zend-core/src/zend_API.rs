@@ -1436,8 +1436,7 @@ pub unsafe fn zend_unexpected_extra_named_error() {
         get_active_function_name(),
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_argument_error_variadic(
+pub unsafe fn zend_argument_error_variadic(
     mut error_ce: *mut zend_class_entry,
     mut arg_num: uint32_t,
     mut format: *const ::core::ffi::c_char,

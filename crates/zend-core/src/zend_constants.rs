@@ -1187,8 +1187,7 @@ pub unsafe extern "C" fn zend_get_class_constant_ex(
     }
     return ret_constant;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_constant_ex(
+pub unsafe fn zend_get_constant_ex(
     mut cname: *mut zend_string,
     mut scope: *mut zend_class_entry,
     mut flags: uint32_t,

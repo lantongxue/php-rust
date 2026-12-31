@@ -3379,8 +3379,7 @@ pub unsafe fn zend_add_member_modifier(
     }
     return new_flags;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_create_member_string(
+pub unsafe fn zend_create_member_string(
     mut class_name: *mut zend_string,
     mut member_name: *mut zend_string,
 ) -> *mut zend_string {

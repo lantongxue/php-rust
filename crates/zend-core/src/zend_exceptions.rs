@@ -1961,8 +1961,7 @@ unsafe fn _build_trace_string(
     }
     smart_str_appends(str, b")\n\0" as *const u8 as *const ::core::ffi::c_char);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_trace_to_string(
+pub unsafe fn zend_trace_to_string(
     mut trace: *const HashTable,
     mut include_main: bool,
 ) -> *mut zend_string {

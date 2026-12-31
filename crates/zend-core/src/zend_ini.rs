@@ -1300,8 +1300,7 @@ pub unsafe fn zend_ini_parse_quantity(
     return zend_ini_parse_quantity_internal(value, ZEND_INI_PARSE_QUANTITY_SIGNED, errstr)
         as zend_long;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_ini_parse_uquantity(
+pub unsafe fn zend_ini_parse_uquantity(
     mut value: *mut zend_string,
     mut errstr: *mut *mut zend_string,
 ) -> zend_ulong {

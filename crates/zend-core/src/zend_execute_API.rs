@@ -3937,8 +3937,7 @@ pub unsafe extern "C" fn zend_eval_stringl(
     zend_string_release(code_str as *mut zend_string);
     return retval;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_eval_string(
+pub unsafe fn zend_eval_string(
     mut str: *const ::core::ffi::c_char,
     mut retval_ptr: *mut zval,
     mut string_name: *const ::core::ffi::c_char,

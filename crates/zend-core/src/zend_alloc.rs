@@ -4810,8 +4810,7 @@ unsafe fn zend_mm_update_hard_limit(mut heap: *mut zend_mm_heap) {
     }
     (*heap).hard_limit = hard_limit;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_set_memory_limit(mut memory_limit: size_t) -> zend_result {
+pub unsafe fn zend_set_memory_limit(mut memory_limit: size_t) -> zend_result {
     let mut heap: *mut zend_mm_heap = alloc_globals.mm_heap;
     if memory_limit > ZEND_MM_LIMIT_MAX {
         memory_limit = ZEND_MM_LIMIT_MAX;
@@ -4893,8 +4892,7 @@ pub unsafe fn zend_mm_set_max_allocs(mut max_allocs: uint64_t) {
 pub unsafe fn zend_mm_max_allocs_hit() -> bool {
     return zend_mm_max_allocs_reached;
 }
-#[no_mangle]
-pub unsafe extern "C" fn shutdown_memory_manager(
+pub unsafe fn shutdown_memory_manager(
     mut silent: bool,
     mut full_shutdown: bool,
 ) {

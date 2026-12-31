@@ -830,8 +830,7 @@ pub unsafe fn zend_parse_ini_file(
         return FAILURE;
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_parse_ini_string(
+pub unsafe fn zend_parse_ini_string(
     mut str: *const ::core::ffi::c_char,
     mut unbuffered_errors: bool,
     mut scanner_mode: ::core::ffi::c_int,
