@@ -1,3 +1,7 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_next_index_long;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
@@ -92,10 +96,6 @@ extern "C" {
     fn XML_GetUserData(_: XML_Parser) -> *mut ::core::ffi::c_void;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

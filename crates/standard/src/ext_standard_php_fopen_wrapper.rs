@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend_alloc::_ecalloc;
@@ -123,7 +124,6 @@ extern "C" {
     static mut stdout: *mut FILE;
     static mut stderr: *mut FILE;
     fn getdtablesize() -> ::core::ffi::c_int;
-    static mut executor_globals: zend_executor_globals;
     fn _php_stream_free(
         stream: *mut php_stream,
         close_options: ::core::ffi::c_int,

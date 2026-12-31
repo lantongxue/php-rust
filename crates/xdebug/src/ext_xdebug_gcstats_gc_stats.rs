@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_gc::gc_enabled;
@@ -30,7 +31,6 @@ extern "C" {
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

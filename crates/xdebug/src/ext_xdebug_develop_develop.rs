@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_constants::zend_register_long_constant;
 use crate::ext_xdebug_coverage_code_coverage::xdebug_coverage_record_if_active;
 use php_zend_helpers::core_api::{zval_ptr_dtor};
@@ -21,7 +22,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    static mut compiler_globals: _zend_compiler_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

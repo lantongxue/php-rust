@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::add_index_long;
 use php_zend_core::zend_API::add_index_str;
 use php_zend_core::zend_API::add_index_stringl;
@@ -123,14 +126,11 @@ extern "C" {
         dest: *mut *mut zend_string,
         arg_num: uint32_t,
     ) -> bool;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
     static zend_empty_array: HashTable;
     fn rc_dtor_func(p: *mut zend_refcounted);
     static zend_tolower_map: [::core::ffi::c_uchar; 256];
     static zend_toupper_map: [::core::ffi::c_uchar; 256];
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn localeconv() -> *mut lconv;
     static mut sapi_module: sapi_module_struct;
     fn nl_langinfo(__item: nl_item) -> *mut ::core::ffi::c_char;

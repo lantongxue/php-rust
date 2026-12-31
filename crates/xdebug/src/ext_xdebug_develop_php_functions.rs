@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_API::zend_get_parameters_array_ex;
@@ -40,7 +41,6 @@ extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

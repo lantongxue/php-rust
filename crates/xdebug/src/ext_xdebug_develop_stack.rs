@@ -1,4 +1,5 @@
 
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::add_index_null;
 use php_zend_core::zend_API::add_index_stringl;
@@ -86,7 +87,6 @@ extern "C" {
     static mut xdebug_global_mode: ::core::ffi::c_int;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     static mut stderr: *mut FILE;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mut zend_ce_throwable: *mut zend_class_entry;

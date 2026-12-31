@@ -1,6 +1,7 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_value_error;
@@ -92,7 +93,6 @@ extern "C" {
         persistent_id: *const ::core::ffi::c_char,
     ) -> *mut php_stream;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    static mut zend_known_strings: *mut *mut zend_string;
     static mut file_globals: php_file_globals;
     fn posix_spawn(
         __pid: *mut pid_t,

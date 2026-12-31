@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend::get_zend_version;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_get_module_version;
@@ -74,9 +76,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    static mut module_registry: HashTable;
     static mut environ: *mut *mut ::core::ffi::c_char;
-    static mut executor_globals: zend_executor_globals;
     fn php_stream_xport_get_hash() -> *mut HashTable;
     static mut sapi_module: sapi_module_struct;
     fn uname(__name: *mut utsname) -> ::core::ffi::c_int;

@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrndup;
@@ -23,7 +24,6 @@ pub struct internal_state {
     _private: [u8; 0],
 }
 extern "C" {
-    static mut executor_globals: zend_executor_globals;
     fn deflate(strm: z_streamp, flush: ::core::ffi::c_int) -> ::core::ffi::c_int;
     fn deflateEnd(strm: z_streamp) -> ::core::ffi::c_int;
     fn deflateInit2_(

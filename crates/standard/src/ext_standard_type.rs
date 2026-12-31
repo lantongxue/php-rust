@@ -9,7 +9,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    static mut zend_known_strings: *mut *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
@@ -320,6 +319,7 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const IS_RESOURCE: ::core::ffi::c_int = 9;
 pub const IS_INDIRECT: ::core::ffi::c_int = 12 as ::core::ffi::c_int;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_API::zend_is_callable_ex;
 use php_zend_core::zend_API::zend_is_countable;

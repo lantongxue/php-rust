@@ -1,6 +1,9 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_exceptions::zend_ce_exception;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -55,8 +58,6 @@ pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
     fn tidySetMallocCall(fmalloc: TidyMalloc) -> Bool;
     fn tidySetReallocCall(frealloc: TidyRealloc) -> Bool;
     fn tidySetFreeCall(ffree: TidyFree) -> Bool;
@@ -116,7 +117,6 @@ extern "C" {
     fn tidyBufInit(buf: *mut TidyBuffer);
     fn tidyBufFree(buf: *mut TidyBuffer);
     fn tidyBufAttach(buf: *mut TidyBuffer, bp: *mut byte, size: uint);
-    static mut zend_ce_exception: *mut zend_class_entry;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

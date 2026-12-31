@@ -1,3 +1,4 @@
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_compile::zend_get_compiled_variable_name;
 use php_zend_core::zend_alloc::_estrndup;
 
@@ -8,7 +9,6 @@ use php_c2rust_standard::ext_standard_string::php_str_to_str;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    static mut zend_empty_string: *mut zend_string;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

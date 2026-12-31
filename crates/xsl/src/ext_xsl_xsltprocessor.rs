@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -98,7 +99,6 @@ extern "C" {
     ) -> bool;
     fn xsl_free_sheet(intern: *mut xsl_object);
     fn php_xsl_set_object(wrapper: *mut zval, obj: *mut ::core::ffi::c_void);
-    static mut executor_globals: zend_executor_globals;
     fn xsltParseStylesheetDoc(doc: xmlDocPtr) -> xsltStylesheetPtr;
     static mut xmlMalloc: xmlMallocFunc;
     static mut xmlFree: xmlFreeFunc;

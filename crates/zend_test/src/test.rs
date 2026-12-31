@@ -6,6 +6,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_interfaces::zend_ce_countable;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_API::add_next_index_long;
@@ -188,16 +193,11 @@ extern "C" {
     static mut zend_interrupt_function: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut zend_standard_class_def: *mut zend_class_entry;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_execute_ex: php_zend_layout::OptRustFn1<*mut zend_execute_data, ()>;
     static mut core_globals: _php_core_globals;
     static mut zend_ce_traversable: *mut zend_class_entry;
     static mut zend_ce_iterator: *mut zend_class_entry;
-    static mut zend_ce_countable: *mut zend_class_entry;
     static mut sapi_module: sapi_module_struct;
     static mut sapi_globals: sapi_globals_struct;
 }

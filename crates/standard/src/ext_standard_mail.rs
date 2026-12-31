@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend_execute_API::zend_get_executed_filename;
 use php_zend_core::zend_execute_API::zend_get_executed_lineno;
@@ -66,7 +67,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
     fn strsignal(__sig: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

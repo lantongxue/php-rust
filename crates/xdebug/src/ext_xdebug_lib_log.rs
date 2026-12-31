@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_API::module_registry;
 use php_zend_core::zend_API::add_next_index_stringl;
 use php_zend_core::zend::zend_vspprintf;
 use php_zend_core::zend_API::zend_wrong_parameter_error;
@@ -40,8 +42,6 @@ pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
     static mut xdebug_global_mode: ::core::ffi::c_int;
-    static mut module_registry: HashTable;
-    static mut executor_globals: zend_executor_globals;
     static mut sapi_module: sapi_module_struct;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

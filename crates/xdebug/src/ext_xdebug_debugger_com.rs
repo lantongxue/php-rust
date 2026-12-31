@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_execute_API::zend_set_timeout;
 use php_zend_core::zend_execute_API::zend_unset_timeout;
 use php_zend_core::zend_operators::_convert_to_string;
@@ -54,7 +55,6 @@ extern "C" {
         __format: *const ::core::ffi::c_char,
         ...
     ) -> ::core::ffi::c_int;
-    static mut executor_globals: zend_executor_globals;
     fn connect(
         __fd: ::core::ffi::c_int,
         __addr: __CONST_SOCKADDR_ARG,

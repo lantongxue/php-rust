@@ -1,3 +1,8 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
+use php_zend_core::zend_interfaces::zend_ce_countable;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
@@ -91,11 +96,7 @@ extern "C" {
     ) -> *mut php_stream;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
     static zend_empty_array: HashTable;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
     fn _php_stream_stat_path(
         path: *const ::core::ffi::c_char,
         flags: ::core::ffi::c_int,
@@ -313,7 +314,6 @@ extern "C" {
         method: zip_uint16_t,
         encode: ::core::ffi::c_int,
     ) -> ::core::ffi::c_int;
-    static mut zend_ce_countable: *mut zend_class_entry;
     fn php_glob(
         _: *const ::core::ffi::c_char,
         _: ::core::ffi::c_int,

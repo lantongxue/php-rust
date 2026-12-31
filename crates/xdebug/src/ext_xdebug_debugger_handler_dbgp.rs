@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend_execute_API::zend_fetch_class;
 use php_zend_core::zend_execute_API::zend_get_executed_filename_ex;
@@ -137,7 +138,6 @@ extern "C" {
     fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
     fn xdebug_declared_var_hash_from_llist(list: *mut xdebug_llist) -> *mut xdebug_hash;
     fn xdebug_debugger_set_has_line_breakpoints(fse: *mut function_stack_entry);
-    static mut executor_globals: zend_executor_globals;
 }
 pub type __va_list_tag = php_zend_layout::VaListTag;
 pub type __uint8_t = u8;

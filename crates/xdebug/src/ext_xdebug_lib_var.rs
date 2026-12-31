@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend_exceptions::zend_clear_exception;
 use php_zend_core::zend_object_handlers::zend_class_init_statics;
 use php_zend_core::zend_object_handlers::zend_get_properties_for;
@@ -39,9 +41,7 @@ extern "C" {
         __base: ::core::ffi::c_int,
     ) -> ::core::ffi::c_ulonglong;
     fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
     static mut zend_ce_closure: *mut zend_class_entry;
-    static mut executor_globals: zend_executor_globals;
     fn zend_fetch_class(
         class_name: *mut zend_string,
         fetch_type: uint32_t,

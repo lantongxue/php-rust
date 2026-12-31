@@ -24,7 +24,6 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 
 extern "C" {
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __int8_t = i8;
@@ -304,6 +303,7 @@ pub union Copy64_0 {
     pub i: uint64_t,
 }
 
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_argument_value_error;
 use php_zend_core::zend::zend_value_error;
 use php_zend_core::zend_API::zend_wrong_parameter_error;

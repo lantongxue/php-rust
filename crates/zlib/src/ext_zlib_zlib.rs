@@ -1,4 +1,7 @@
 // The format strings below need a static, NUL-terminated status message.
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::add_index_string;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
@@ -88,9 +91,6 @@ pub struct internal_state {
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut sapi_globals: sapi_globals_struct;
     static mut core_globals: _php_core_globals;
     static mut file_globals: php_file_globals;

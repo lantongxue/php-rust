@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_operators::zend_binary_strcasecmp;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
 use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
@@ -67,8 +69,6 @@ pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
     static mut basic_globals: php_basic_globals;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
     static mut sapi_globals: sapi_globals_struct;
 }

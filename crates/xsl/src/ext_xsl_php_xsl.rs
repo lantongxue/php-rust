@@ -1,6 +1,7 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_declare_typed_property;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
@@ -91,7 +92,6 @@ pub struct _xsltCompMatch {
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut executor_globals: zend_executor_globals;
     fn xsltFreeStylesheet(style: xsltStylesheetPtr);
     static mut xsltMaxDepth: ::core::ffi::c_int;
     static mut xsltMaxVars: ::core::ffi::c_int;

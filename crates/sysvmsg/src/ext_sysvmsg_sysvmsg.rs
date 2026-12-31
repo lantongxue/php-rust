@@ -26,7 +26,6 @@ extern "C" {
     ) -> ::core::ffi::c_int;
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut executor_globals: zend_executor_globals;
     fn msgctl(
         __msqid: ::core::ffi::c_int,
         __cmd: ::core::ffi::c_int,
@@ -298,6 +297,7 @@ pub const IS_DOUBLE: ::core::ffi::c_int = 5;
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_REFERENCE: ::core::ffi::c_int = 10;
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_argument_value_error;

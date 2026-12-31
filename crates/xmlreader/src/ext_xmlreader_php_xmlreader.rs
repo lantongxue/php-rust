@@ -1,6 +1,9 @@
 // Round 499: re-transpiled with HAVE_DOM (oracle rebuilt
 // --enable-dom) so XMLReader::expand() returns DOM nodes
 // instead of throwing "requires the DOM extension".
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_API::object_init_with_constructor;
 use php_zend_core::zend_API::object_properties_init;
 use php_zend_core::zend_API::zend_argument_must_not_be_empty_error;
@@ -62,9 +65,6 @@ extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut executor_globals: zend_executor_globals;
     static mut zend_observer_fcall_op_array_extension: ::core::ffi::c_int;
     fn xmlParserInputBufferCreateMem(
         mem: *const ::core::ffi::c_char,

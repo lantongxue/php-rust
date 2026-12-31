@@ -1,3 +1,5 @@
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_compile::compiler_globals;
 use php_zend_core::zend::_zend_bailout;
 use php_zend_core::zend::zend_error;
 use php_zend_core::zend_API::zend_get_module_version;
@@ -139,8 +141,6 @@ extern "C" {
     fn xdebug_init_coverage_globals(xg: *mut xdebug_coverage_globals_t);
     static mut zend_write: zend_write_func_t;
     static mut zend_post_startup_cb: php_zend_layout::OptRustFn0<zend_result>;
-    static mut compiler_globals: _zend_compiler_globals;
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

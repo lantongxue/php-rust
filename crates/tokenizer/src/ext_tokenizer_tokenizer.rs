@@ -1,3 +1,6 @@
+use php_zend_core::zend_compile::compiler_globals;
+use php_zend_core::zend_string::zend_empty_string;
+use php_zend_core::zend_string::zend_known_strings;
 use php_zend_core::zend_language_scanner::lex_scan;
 use php_zend_core::zend_ast::zend_ast_destroy;
 use php_zend_core::zend_API::zend_class_implements;
@@ -35,10 +38,7 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     static mut zend_string_init_interned: zend_string_init_interned_func_t;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut zend_known_strings: *mut *mut zend_string;
-    static mut compiler_globals: _zend_compiler_globals;
     static mut language_scanner_globals: zend_php_scanner_globals;
     static mut zend_ce_stringable: *mut zend_class_entry;
 }

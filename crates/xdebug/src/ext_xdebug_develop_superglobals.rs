@@ -1,3 +1,4 @@
+use php_zend_core::zend_compile::executor_globals;
 use php_zend_helpers::decl2::{xdebug_str_add_fmt};
 use php_c2rust_main::main_printf::php_printf;
 use php_zend_helpers::core_api::{zend_hash_find};
@@ -19,7 +20,6 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
     static mut xdebug_globals: zend_xdebug_globals;
-    static mut executor_globals: zend_executor_globals;
     static mut core_globals: _php_core_globals;
 }
 pub type size_t = usize;

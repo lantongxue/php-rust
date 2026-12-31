@@ -2,6 +2,8 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 
+use php_zend_core::zend_compile::executor_globals;
+use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_operators::zend_long_to_str;
 use php_zend_core::zend_alloc::_ecalloc;
@@ -108,9 +110,7 @@ extern "C" {
     fn uriMakeOwnerMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int;
     fn uriFreeUriMembersMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager)
         -> ::core::ffi::c_int;
-    static mut zend_empty_string: *mut zend_string;
     static mut zend_one_char_string: [*mut zend_string; 256];
-    static mut executor_globals: zend_executor_globals;
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;
