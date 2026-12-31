@@ -538,20 +538,7 @@ pub type C2RustUnnamed_15 = php_zend_layout::C2rustunnamed15V3<func_auth_plugin_
 pub type func_auth_plugin__handle_server_response = php_zend_layout::FuncAuthPluginHandleServerResponse<st_mysqlnd_authentication_plugin, MYSQLND_CONN_DATA, enum_func_status>;
 pub type func_auth_plugin__get_auth_data = php_zend_layout::FuncAuthPluginGetAuthData<st_mysqlnd_authentication_plugin, MYSQLND_CONN_DATA, MYSQLND_SESSION_OPTIONS, MYSQLND_PFC_DATA>;
 pub type MYSQLND_PFC_DATA = st_mysqlnd_protocol_frame_codec_data;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_protocol_frame_codec_data {
-    pub stream: *mut php_stream,
-    pub compressed: bool,
-    pub ssl: bool,
-    pub flags: uint64_t,
-    pub sha256_server_public_key: *mut ::core::ffi::c_char,
-    pub uncompressed_data: *mut MYSQLND_READ_BUFFER,
-    pub packet_no: zend_uchar,
-    pub compressed_envelope_packet_no: zend_uchar,
-    pub persistent: bool,
-    pub m: st_mysqlnd_protocol_packet_frame_codec_methods,
-}
+pub type st_mysqlnd_protocol_frame_codec_data = php_zend_layout::NominalMysqlndProtocolFrameCodecData<php_stream, MYSQLND_READ_BUFFER, MYSQLND_CMD_BUFFER, MYSQLND_VIO_OPTIONS, zend_llist>;
 pub type st_mysqlnd_protocol_packet_frame_codec_methods = php_zend_layout::StMysqlndProtocolPacketFrameCodecMethods<func_mysqlnd_pfc__init, func_mysqlnd_pfc__dtor, func_mysqlnd_pfc__reset, func_mysqlnd_pfc__set_client_option, func_mysqlnd_pfc__decode, func_mysqlnd_pfc__encode, func_mysqlnd_pfc__send, func_mysqlnd_pfc__receive, func_mysqlnd_pfc__read_compressed_packet_from_stream_and_fill_read_buffer, func_mysqlnd_pfc__free_contents>;
 pub type func_mysqlnd_pfc__free_contents = php_zend_layout::FuncMysqlndPfcFreeContents<MYSQLND_PFC>;
 pub type MYSQLND_PFC = st_mysqlnd_protocol_frame_codec;

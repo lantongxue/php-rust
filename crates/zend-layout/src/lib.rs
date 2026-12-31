@@ -22892,11 +22892,23 @@ pub struct NominalMysqlndVioData<Stream, Options, Llist> {
     >,
 }
 #[derive(Copy, Clone)] #[repr(C)]
-pub struct NominalMysqlndProtocolFrameCodecData<Stream, ReadBuffer, Methods> {
+pub struct NominalMysqlndProtocolFrameCodecData<Stream, ReadBuffer, CmdBuffer, VioOptions, Llist> {
     pub stream: *mut Stream, pub compressed: bool, pub ssl: bool, pub flags: u64,
     pub sha256_server_public_key: *mut core::ffi::c_char,
     pub uncompressed_data: *mut ReadBuffer, pub packet_no: u8,
-    pub compressed_envelope_packet_no: u8, pub persistent: bool, pub m: Methods,
+    pub compressed_envelope_packet_no: u8, pub persistent: bool,
+    pub m: StMysqlndProtocolPacketFrameCodecMethods<
+        FuncMysqlndPfcInit<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndPfcDtor<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndPfcReset<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndPfcSetClientOption<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>, core::ffi::c_uint, core::ffi::c_uint>,
+        FuncMysqlndPfcDecode<core::ffi::c_uint>,
+        FuncMysqlndPfcEncode<core::ffi::c_uint>,
+        FuncMysqlndPfcSend<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>, NominalMysqlndVio<NominalMysqlndVioData<Stream, VioOptions, Llist>>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndPfcReceive<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>, NominalMysqlndVio<NominalMysqlndVioData<Stream, VioOptions, Llist>>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>, core::ffi::c_uint>,
+        FuncMysqlndPfcReadCompressedPacketFromStreamAndFillReadBuffer<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>, NominalMysqlndVio<NominalMysqlndVioData<Stream, VioOptions, Llist>>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>, core::ffi::c_uint>,
+        FuncMysqlndPfcFreeContents<NominalMysqlndProtocolFrameCodec<CmdBuffer, Self>>,
+    >,
 }
 #[derive(Copy, Clone)] #[repr(C)]
 pub struct NominalMysqlndRes<Conn, ResType, Zval, Meta, Buffered, Unbuffered, Pool, Methods> {
