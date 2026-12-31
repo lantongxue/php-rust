@@ -6757,3 +6757,32 @@ standard offset 2880。php-test
   全局定义下移评估（jit_globals/file_globals/phpdbg_globals）、
   dl 集成；standard offset 3800 起。可并行分片：锚点按 crate、
   dl 登记表；应用验证推送单线。php-test 不刷新。
+
+- 第 181 轮（2026-12-31）：顶层全局定义下移与同 crate 全局声明
+  转换。b1 jit_globals 定义 sapi shim→opcache
+  ext_opcache_shared_alloc_mmap（sapi 再导出），opcache 声明改
+  use 净 4 文件，34049979c offset3840 双边同 31 过/9 跳；首验
+  128 错误逐波恢复 jit_ir 锚点文件、定义保留 no_mangle 供其
+  extern 声明，保留记录。b2 phpdbg_globals 同 crate 声明改 use
+  净 3 文件，1b2e64dc2 offset3880 双边同 38 过/2 跳；首验 17
+  错误逐波恢复，服务重启丢锁一次重取 HELD 续跑。b3
+  basic/xdebug_globals 声明改 use 净 2 文件，7cadf2775
+  offset3920 双边同 23 过/1 跳（总量 24 回绕）。b4
+  fpm/output_globals 声明改 use 净 3 文件，e9a2f8105 offset3960
+  超总量 0 个。b5 剥 static no_mangle 1 处（fpm_globals），
+  strip fn no_mangle 0，781f66f1a offset0 双边同 39 过/1 跳。
+  各批 Rust 独有失败 0，php -m 79 行差仅 oracle 缺 PECL，
+  zend-type-core 测试 239。度量拆分（git grep 口径）：unsafe
+  本身 27,403 持平（定义下移/声明转换/剥导出不消 unsafe
+  定义，不冒充消除），extern "C" 5,073 持平，no_mangle
+  3,108→3,107，static mut 2,738→2,725（extern static 声明
+  文本删除），*mut 248,489 持平，transmute 3,386、
+  transmute_const 2,404、export_name 83 持平，forbid 15+64、
+  crate 98。VPS 剩 8.4G/target 5.7G。尚未真正纯 Rust。登记：
+  jit_globals 定义保留 no_mangle（jit_ir 锚点 extern 声明）；
+  file_globals 定义在 standard、声明在 main，standard 依赖 main
+  不能反依赖，须定义下移 main 评估；dl 217 登记不变（静态
+  199/不做 6/评估 12）；mysqlnd/html_tree 名义别名环仍阻断
+  整簇；下一轮锚点整簇名义化（mysqlnd/lexbor）、file_globals
+  定义下移、dl 集成；standard offset 40 起。可并行分片：锚点
+  按 crate、dl 登记表；应用验证推送单线。php-test 不刷新。
