@@ -641,8 +641,7 @@ static mut internal_attributes: HashTable = _zend_array {
     nNextFreeElement: 0,
     pDestructor: None,
 };
-#[no_mangle]
-pub unsafe extern "C" fn zend_attribute_attribute_get_flags(
+pub unsafe fn zend_attribute_attribute_get_flags(
     mut attr: *mut zend_attribute,
     mut scope: *mut zend_class_entry,
 ) -> uint32_t {
@@ -1322,8 +1321,7 @@ unsafe fn get_attribute_str(
     return ::core::ptr::null_mut::<zend_attribute>();
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_attribute_str(
+pub unsafe fn zend_get_attribute_str(
     mut attributes: *mut HashTable,
     mut str: *const ::core::ffi::c_char,
     mut len: size_t,
@@ -1339,8 +1337,7 @@ pub unsafe fn zend_get_parameter_attribute_str(
 ) -> *mut zend_attribute {
     return get_attribute_str(attributes, str, len, offset.wrapping_add(1 as uint32_t));
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_attribute_value(
+pub unsafe fn zend_get_attribute_value(
     mut ret: *mut zval,
     mut attr: *mut zend_attribute,
     mut i: uint32_t,
@@ -1385,8 +1382,7 @@ pub unsafe extern "C" fn zend_get_attribute_value(
     }
     return SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_attribute_object(
+pub unsafe fn zend_get_attribute_object(
     mut obj: *mut zval,
     mut attribute_ce: *mut zend_class_entry,
     mut attribute_data: *mut zend_attribute,
@@ -1703,8 +1699,7 @@ pub unsafe extern "C" fn zend_get_attribute_object(
     }
     return result;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_attribute_target_names(mut flags: uint32_t) -> *mut zend_string {
+pub unsafe fn zend_get_attribute_target_names(mut flags: uint32_t) -> *mut zend_string {
     let mut str: smart_str = smart_str {
         s: ::core::ptr::null_mut::<zend_string>(),
         a: 0,
@@ -1730,8 +1725,7 @@ pub unsafe extern "C" fn zend_get_attribute_target_names(mut flags: uint32_t) ->
     }
     return smart_str_extract(&raw mut str);
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_is_attribute_repeated(
+pub unsafe fn zend_is_attribute_repeated(
     mut attributes: *mut HashTable,
     mut attr: *mut zend_attribute,
 ) -> bool {

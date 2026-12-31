@@ -1,3 +1,4 @@
+use crate::ext_sockets_sockets::sockets_strerror;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_API::zend_argument_value_error;
@@ -17,7 +18,7 @@ use crate::ext_sockets_sockets::sockets_globals;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 extern "C" {
-    fn sockets_strerror(error: ::core::ffi::c_int) -> *mut ::core::ffi::c_char;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

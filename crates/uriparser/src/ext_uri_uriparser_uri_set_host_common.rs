@@ -1,3 +1,19 @@
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeAsNeededA;
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeAsNeededW;
+use crate::ext_uri_uriparser_uri_common::uriEnsureThatPathIsNotMistakenForHostA;
+use crate::ext_uri_uriparser_uri_common::uriEnsureThatPathIsNotMistakenForHostW;
+use crate::ext_uri_uriparser_uri_common::uriHasHostW;
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
+use crate::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmA;
+use crate::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmW;
+use crate::ext_uri_uriparser_uri_set_host_ip4::uriIsWellFormedHostIp4A;
+use crate::ext_uri_uriparser_uri_set_host_ip4::uriIsWellFormedHostIp4W;
+use crate::ext_uri_uriparser_uri_set_host_ip6::uriIsWellFormedHostIp6MmA;
+use crate::ext_uri_uriparser_uri_set_host_ip6::uriIsWellFormedHostIp6MmW;
+use crate::ext_uri_uriparser_uri_set_host_ip6::uriParseIpSixAddressMmA;
+use crate::ext_uri_uriparser_uri_set_host_ip6::uriParseIpSixAddressMmW;
+use crate::ext_uri_uriparser_uri_set_host_ip_future::uriIsWellFormedHostIpFutureMmA;
+use crate::ext_uri_uriparser_uri_set_host_ip_future::uriIsWellFormedHostIpFutureMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
@@ -5,74 +21,22 @@ use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriIsWellFormedHostRegNameA;
 use crate::ext_uri_uriparser_uri_set_host_reg_name::uriIsWellFormedHostRegNameW;
 extern "C" {
-    fn uriMakeOwnerMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriParseIpSixAddressMmW(
-        output: *mut UriIp6,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriParseIpSixAddressMmA(
-        output: *mut UriIp6,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriMakeOwnerMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriIsWellFormedHostIpFutureMmW(
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriIsWellFormedHostIpFutureMmA(
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriIsWellFormedHostIp6MmW(
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriIsWellFormedHostIp6MmA(
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriIsWellFormedHostIp4W(
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-    ) -> UriBool;
-    fn uriIsWellFormedHostIp4A(
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-    ) -> UriBool;
-    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
-    fn uriEnsureThatPathIsNotMistakenForHostW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriEnsureThatPathIsNotMistakenForHostA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyRangeAsNeededW(
-        destRange: *mut UriTextRangeW,
-        sourceRange: *const UriTextRangeW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyRangeAsNeededA(
-        destRange: *mut UriTextRangeA,
-        sourceRange: *const UriTextRangeA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -120,8 +84,7 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_ERROR_SETHOST_USERINFO_SET: ::core::ffi::c_int = 14 as ::core::ffi::c_int;
 pub const URI_ERROR_SETHOST_PORT_SET: ::core::ffi::c_int = 15 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn uriInternalSetHostMmA(
+pub unsafe fn uriInternalSetHostMmA(
     mut uri: *mut UriUriA,
     mut hostType: UriHostType,
     mut first: *const ::core::ffi::c_char,
@@ -316,8 +279,7 @@ pub unsafe extern "C" fn uriInternalSetHostMmA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriInternalSetHostMmW(
+pub unsafe fn uriInternalSetHostMmW(
     mut uri: *mut UriUriW,
     mut hostType: UriHostType,
     mut first: *const wchar_t,

@@ -20,6 +20,7 @@
 //! `zend_compile.c` landed.
 
 
+use php_zend_core::zend_execute_API::zend_call_function;
 // Round 18: zend_call_function declared with zend_API's fcall_info
 // types (each module's struct copies are distinct types — same
 // pattern as main_main.rs declaring externs with its own copies).
@@ -28,10 +29,7 @@
 // (sapi_run_header_callback builds its fci with zend_API types
 // because zend_fcall_info_init lives there).
 extern "C" {
-    fn zend_call_function(
-        fci: *mut crate::zend_API::zend_fcall_info,
-        fci_cache: *mut crate::zend_API::zend_fcall_info_cache,
-    ) -> ::core::ffi::c_int;
+
 }
 
 

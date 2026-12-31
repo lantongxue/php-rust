@@ -894,8 +894,7 @@ pub unsafe fn zend_get_constant_str(
     }
     return ::core::ptr::null_mut::<zval>();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_get_constant_ptr(mut name: *mut zend_string) -> *mut zend_constant {
+pub unsafe fn zend_get_constant_ptr(mut name: *mut zend_string) -> *mut zend_constant {
     let mut c: *mut zend_constant =
         zend_hash_find_ptr(executor_globals.zend_constants, name as *mut zend_string)
             as *mut zend_constant;

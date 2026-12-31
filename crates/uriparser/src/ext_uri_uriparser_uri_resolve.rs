@@ -1,54 +1,42 @@
+use crate::ext_uri_uriparser_uri_common::uriCopyAuthorityA;
+use crate::ext_uri_uriparser_uri_common::uriCopyAuthorityW;
+use crate::ext_uri_uriparser_uri_common::uriCopyPathA;
+use crate::ext_uri_uriparser_uri_common::uriCopyPathW;
+use crate::ext_uri_uriparser_uri_common::uriFixAmbiguityA;
+use crate::ext_uri_uriparser_uri_common::uriFixAmbiguityW;
+use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentA;
+use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentW;
+use crate::ext_uri_uriparser_uri_common::uriHasHostW;
+use crate::ext_uri_uriparser_uri_common::uriRangeEqualsA;
+use crate::ext_uri_uriparser_uri_common::uriRangeEqualsW;
+use crate::ext_uri_uriparser_uri_common::uriRemoveDotSegmentsAbsoluteA;
+use crate::ext_uri_uriparser_uri_common::uriRemoveDotSegmentsAbsoluteW;
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
+use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmA;
+use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriHasHostA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
 extern "C" {
-    fn uriFreeUriMembersMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
+
     static uriSafeToPointToW: *const wchar_t;
-    fn uriRemoveDotSegmentsAbsoluteW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriRemoveDotSegmentsAbsoluteA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
-    fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriHasHostW(uri: *const UriUriW) -> UriBool;
-    fn uriFreeUriMembersMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
-    fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
-    fn uriFixAmbiguityW(uri: *mut UriUriW, memory: *mut UriMemoryManager) -> UriBool;
-    fn uriFixAmbiguityA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> UriBool;
-    fn uriCopyPathW(
-        dest: *mut UriUriW,
-        source: *const UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyPathA(
-        dest: *mut UriUriA,
-        source: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyAuthorityW(
-        dest: *mut UriUriW,
-        source: *const UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyAuthorityA(
-        dest: *mut UriUriA,
-        source: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -293,8 +281,7 @@ unsafe fn uriAddBaseUriImplA(
 }
 
 
-#[no_mangle]
-pub unsafe extern "C" fn uriAddBaseUriExMmA(
+pub unsafe fn uriAddBaseUriExMmA(
     mut absDest: *mut UriUriA,
     mut relSource: *const UriUriA,
     mut absBase: *const UriUriA,

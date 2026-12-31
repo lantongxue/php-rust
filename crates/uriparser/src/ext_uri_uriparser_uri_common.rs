@@ -56,8 +56,7 @@ pub unsafe fn uriResetUriA(mut uri: *mut UriUriA) {
         ::core::mem::size_of::<UriUriA>() as size_t,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFreeUriPathA(
+pub unsafe fn uriFreeUriPathA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
@@ -96,8 +95,7 @@ pub unsafe extern "C" fn uriFreeUriPathA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriRangeEqualsA(
+pub unsafe fn uriRangeEqualsA(
     mut a: *const UriTextRangeA,
     mut b: *const UriTextRangeA,
 ) -> bool {
@@ -116,8 +114,7 @@ pub unsafe extern "C" fn uriRangeEqualsA(
     }
     return strncmp((*a).first, (*b).first, lenA) == 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyRangeA(
+pub unsafe fn uriCopyRangeA(
     mut destRange: *mut UriTextRangeA,
     mut sourceRange: *const UriTextRangeA,
     mut memory: *mut UriMemoryManager,
@@ -149,8 +146,7 @@ pub unsafe extern "C" fn uriCopyRangeA(
     (*destRange).afterLast = dup.offset(lenInChars as isize);
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyRangeAsNeededA(
+pub unsafe fn uriCopyRangeAsNeededA(
     mut destRange: *mut UriTextRangeA,
     mut sourceRange: *const UriTextRangeA,
     mut memory: *mut UriMemoryManager,
@@ -166,8 +162,7 @@ pub unsafe extern "C" fn uriCopyRangeAsNeededA(
     }
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriRemoveDotSegmentsExA(
+pub unsafe fn uriRemoveDotSegmentsExA(
     mut uri: *mut UriUriA,
     mut relative: UriBool,
     mut pathOwned: UriBool,
@@ -575,8 +570,7 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsExA(
     }
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteA(
+pub unsafe fn uriRemoveDotSegmentsAbsoluteA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -602,8 +596,7 @@ pub unsafe fn uriHasHostA(mut uri: *const UriUriA) -> UriBool {
         && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())
             || php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyPathA(
+pub unsafe fn uriCopyPathA(
     mut dest: *mut UriUriA,
     mut source: *const UriUriA,
     mut memory: *mut UriMemoryManager,
@@ -649,8 +642,7 @@ pub unsafe extern "C" fn uriCopyPathA(
     (*dest).absolutePath = (*source).absolutePath;
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyAuthorityA(
+pub unsafe fn uriCopyAuthorityA(
     mut dest: *mut UriUriA,
     mut source: *const UriUriA,
     mut memory: *mut UriMemoryManager,
@@ -697,8 +689,7 @@ pub unsafe extern "C" fn uriCopyAuthorityA(
     (*dest).portText = (*source).portText;
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFixAmbiguityA(
+pub unsafe fn uriFixAmbiguityA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -772,8 +763,7 @@ unsafe fn uriPrependNewDotSegmentA(
     (*uri).pathHead = segment;
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFixPathNoSchemeA(
+pub unsafe fn uriFixPathNoSchemeA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -799,8 +789,7 @@ pub unsafe extern "C" fn uriFixPathNoSchemeA(
     }
     return uriPrependNewDotSegmentA(uri, memory);
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriEnsureThatPathIsNotMistakenForHostA(
+pub unsafe fn uriEnsureThatPathIsNotMistakenForHostA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -812,8 +801,7 @@ pub unsafe extern "C" fn uriEnsureThatPathIsNotMistakenForHostA(
     }
     return uriPrependNewDotSegmentA(uri, memory);
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFixEmptyTrailSegmentA(
+pub unsafe fn uriFixEmptyTrailSegmentA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) {
@@ -855,8 +843,7 @@ pub unsafe fn uriResetUriW(mut uri: *mut UriUriW) {
         ::core::mem::size_of::<UriUriW>() as size_t,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFreeUriPathW(
+pub unsafe fn uriFreeUriPathW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
@@ -894,8 +881,7 @@ pub unsafe extern "C" fn uriFreeUriPathW(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriRangeEqualsW(
+pub unsafe fn uriRangeEqualsW(
     mut a: *const UriTextRangeW,
     mut b: *const UriTextRangeW,
 ) -> bool {
@@ -914,8 +900,7 @@ pub unsafe extern "C" fn uriRangeEqualsW(
     }
     return wcsncmp((*a).first, (*b).first, lenA) == 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyRangeW(
+pub unsafe fn uriCopyRangeW(
     mut destRange: *mut UriTextRangeW,
     mut sourceRange: *const UriTextRangeW,
     mut memory: *mut UriMemoryManager,
@@ -946,8 +931,7 @@ pub unsafe extern "C" fn uriCopyRangeW(
     (*destRange).afterLast = dup.offset(lenInChars as isize);
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyRangeAsNeededW(
+pub unsafe fn uriCopyRangeAsNeededW(
     mut destRange: *mut UriTextRangeW,
     mut sourceRange: *const UriTextRangeW,
     mut memory: *mut UriMemoryManager,
@@ -963,8 +947,7 @@ pub unsafe extern "C" fn uriCopyRangeAsNeededW(
     }
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriRemoveDotSegmentsExW(
+pub unsafe fn uriRemoveDotSegmentsExW(
     mut uri: *mut UriUriW,
     mut relative: UriBool,
     mut pathOwned: UriBool,
@@ -1368,8 +1351,7 @@ pub unsafe extern "C" fn uriRemoveDotSegmentsExW(
     }
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriRemoveDotSegmentsAbsoluteW(
+pub unsafe fn uriRemoveDotSegmentsAbsoluteW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -1419,14 +1401,12 @@ pub unsafe fn uriHexToLetterExW(
         _ => return if uppercase == URI_TRUE { 'F' as i32 } else { 'f' as i32 },
     };
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriHasHostW(mut uri: *const UriUriW) -> UriBool {
+pub unsafe fn uriHasHostW(mut uri: *const UriUriW) -> UriBool {
     return (php_zend_type_core::ptr_is_present(uri.is_null())
         && (php_zend_type_core::ptr_is_present((*uri).hostText.first.is_null()) || php_zend_type_core::ptr_is_present((*uri).hostData.ip4.is_null())
             || php_zend_type_core::ptr_is_present((*uri).hostData.ip6.is_null()))) as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyPathW(
+pub unsafe fn uriCopyPathW(
     mut dest: *mut UriUriW,
     mut source: *const UriUriW,
     mut memory: *mut UriMemoryManager,
@@ -1472,8 +1452,7 @@ pub unsafe extern "C" fn uriCopyPathW(
     (*dest).absolutePath = (*source).absolutePath;
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyAuthorityW(
+pub unsafe fn uriCopyAuthorityW(
     mut dest: *mut UriUriW,
     mut source: *const UriUriW,
     mut memory: *mut UriMemoryManager,
@@ -1520,8 +1499,7 @@ pub unsafe extern "C" fn uriCopyAuthorityW(
     (*dest).portText = (*source).portText;
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFixAmbiguityW(
+pub unsafe fn uriFixAmbiguityW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -1595,8 +1573,7 @@ unsafe fn uriPrependNewDotSegmentW(
     (*uri).pathHead = segment;
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFixPathNoSchemeW(
+pub unsafe fn uriFixPathNoSchemeW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -1620,8 +1597,7 @@ pub unsafe extern "C" fn uriFixPathNoSchemeW(
     }
     return uriPrependNewDotSegmentW(uri, memory);
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriEnsureThatPathIsNotMistakenForHostW(
+pub unsafe fn uriEnsureThatPathIsNotMistakenForHostW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> UriBool {
@@ -1633,8 +1609,7 @@ pub unsafe extern "C" fn uriEnsureThatPathIsNotMistakenForHostW(
     }
     return uriPrependNewDotSegmentW(uri, memory);
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriFixEmptyTrailSegmentW(
+pub unsafe fn uriFixEmptyTrailSegmentW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) {

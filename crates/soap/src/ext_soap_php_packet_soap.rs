@@ -1,3 +1,8 @@
+use crate::ext_soap_php_encoding::get_conversion;
+use crate::ext_soap_php_encoding::master_to_zval;
+use crate::ext_soap_php_xml::get_attribute_ex;
+use crate::ext_soap_php_xml::get_node_ex;
+use crate::ext_soap_php_xml::node_is_equal_ex;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -26,23 +31,11 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _xmlDict = php_xml_layout::XmlDict;
 extern "C" {
-    fn node_is_equal_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> ::core::ffi::c_int;
-    fn master_to_zval(ret: *mut zval, encode: encodePtr, data: xmlNodePtr) -> *mut zval;
-    fn get_node_ex(
-        node: xmlNodePtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlNodePtr;
-    fn get_conversion(encode: ::core::ffi::c_int) -> encodePtr;
-    fn get_attribute_ex(
-        node: xmlAttrPtr,
-        name: *const ::core::ffi::c_char,
-        ns: *const ::core::ffi::c_char,
-    ) -> xmlAttrPtr;
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

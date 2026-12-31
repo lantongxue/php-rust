@@ -2979,8 +2979,7 @@ pub unsafe fn _zend_mm_block_size(
 static mut alloc_globals: zend_alloc_globals = _zend_alloc_globals {
     mm_heap: ::core::ptr::null::<zend_mm_heap>() as *mut zend_mm_heap,
 };
-#[no_mangle]
-pub unsafe extern "C" fn is_zend_mm() -> bool {
+pub unsafe fn is_zend_mm() -> bool {
     return crate::zend_type_core::value_is_zero((*alloc_globals.mm_heap).use_custom_heap);
 }
 pub unsafe fn is_zend_ptr(mut ptr: *const ::core::ffi::c_void) -> bool {

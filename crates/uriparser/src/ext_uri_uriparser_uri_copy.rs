@@ -1,20 +1,15 @@
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeAsNeededA;
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeAsNeededW;
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use crate::ext_uri_uriparser_uri_normalize::uriPreventLeakageA;
 use crate::ext_uri_uriparser_uri_normalize::uriPreventLeakageW;
 extern "C" {
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriCopyRangeAsNeededW(
-        destRange: *mut UriTextRangeW,
-        sourceRange: *const UriTextRangeW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyRangeAsNeededA(
-        destRange: *mut UriTextRangeA,
-        sourceRange: *const UriTextRangeA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
+
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -106,8 +101,7 @@ unsafe fn uriPreventLeakageAfterCopyA(
         (*uri).portText.afterLast = ::core::ptr::null::<::core::ffi::c_char>();
     }
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriCopyUriMmA(
+pub unsafe fn uriCopyUriMmA(
     mut destUri: *mut UriUriA,
     mut sourceUri: *const UriUriA,
     mut memory: *mut UriMemoryManager,

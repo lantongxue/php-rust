@@ -1,3 +1,4 @@
+use php_c2rust_main::main_network::_php_stream_sock_open_from_socket;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -129,10 +130,7 @@ pub struct __spawn_action {
 }
 
 extern "C" {
-    fn _php_stream_sock_open_from_socket(
-        socket: php_socket_t,
-        persistent_id: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
+
     fn posix_spawn(
         __pid: *mut pid_t,
         __path: *const ::core::ffi::c_char,

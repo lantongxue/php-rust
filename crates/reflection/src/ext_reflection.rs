@@ -7,6 +7,23 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_zend_core::zend_API::zend_separate_class_constants_table;
+use php_zend_core::zend_attributes::zend_attribute_attribute_get_flags;
+use php_zend_core::zend_attributes::zend_get_attribute_object;
+use php_zend_core::zend_attributes::zend_get_attribute_str;
+use php_zend_core::zend_attributes::zend_get_attribute_target_names;
+use php_zend_core::zend_attributes::zend_get_attribute_value;
+use php_zend_core::zend_attributes::zend_is_attribute_repeated;
+use php_zend_core::zend_constants::zend_get_constant_ptr;
+use php_zend_core::zend_inheritance::zend_visibility_string;
+use php_zend_core::zend_lazy_objects::zend_class_can_be_lazy;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_decr_lazy_props;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_get_initializer_zv;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_get_instance;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_init;
+use php_zend_core::zend_lazy_objects::zend_lazy_object_mark_as_initialized;
+use php_zend_core::zend_lazy_objects::zend_object_make_lazy;
+use php_zend_core::zend_property_hooks::zend_hooked_object_get_iterator;
 // ZEND_ACC_STRICT_TYPES (zend_compile.h), local copy so this TU can
 // live in its own crate (pure-Rust line round 12); value must match
 // the main crate zend_compile definition.
@@ -108,56 +125,28 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber_stack = php_zend_layout::ZendFiberStack;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
-    fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
+
     static mut module_registry: HashTable;
-    fn zend_separate_class_constants_table(class_type: *mut zend_class_entry) -> *mut HashTable;
-    fn zend_hooked_object_get_iterator(
-        ce: *mut zend_class_entry,
-        object: *mut zval,
-        by_ref: ::core::ffi::c_int,
-    ) -> *mut zend_object_iterator;
+
+
     static zend_empty_array: HashTable;
-    fn zend_get_constant_ptr(name: *mut zend_string) -> *mut zend_constant;
+
     static mut zend_empty_string: *mut zend_string;
     static mut zend_known_strings: *mut *mut zend_string;
-    fn zend_class_can_be_lazy(ce: *const zend_class_entry) -> bool;
-    fn zend_object_make_lazy(
-        obj: *mut zend_object,
-        class_type: *mut zend_class_entry,
-        initializer_zv: *mut zval,
-        initializer_fcc: *mut zend_fcall_info_cache,
-        flags: zend_lazy_object_flags_t,
-    ) -> *mut zend_object;
-    fn zend_lazy_object_init(obj: *mut zend_object) -> *mut zend_object;
-    fn zend_lazy_object_mark_as_initialized(obj: *mut zend_object) -> *mut zend_object;
-    fn zend_lazy_object_get_initializer_zv(obj: *mut zend_object) -> *mut zval;
-    fn zend_lazy_object_get_instance(obj: *mut zend_object) -> *mut zend_object;
-    fn zend_lazy_object_decr_lazy_props(obj: *const zend_object) -> bool;
+
+
+
+
+
+
+
     static mut executor_globals: zend_executor_globals;
-    fn zend_get_attribute_str(
-        attributes: *mut HashTable,
-        str: *const ::core::ffi::c_char,
-        len: size_t,
-    ) -> *mut zend_attribute;
-    fn zend_get_attribute_value(
-        ret: *mut zval,
-        attr: *mut zend_attribute,
-        i: uint32_t,
-        scope: *mut zend_class_entry,
-    ) -> zend_result;
-    fn zend_get_attribute_object(
-        out: *mut zval,
-        attribute_ce: *mut zend_class_entry,
-        attribute_data: *mut zend_attribute,
-        scope: *mut zend_class_entry,
-        filename: *mut zend_string,
-    ) -> zend_result;
-    fn zend_get_attribute_target_names(targets: uint32_t) -> *mut zend_string;
-    fn zend_is_attribute_repeated(attributes: *mut HashTable, attr: *mut zend_attribute) -> bool;
-    fn zend_attribute_attribute_get_flags(
-        attr: *mut zend_attribute,
-        scope: *mut zend_class_entry,
-    ) -> uint32_t;
+
+
+
+
+
+
     static mut zend_ce_exception: *mut zend_class_entry;
     static mut zend_ce_error: *mut zend_class_entry;
     // Round 19: TypeError ce — ZPP type failures (and

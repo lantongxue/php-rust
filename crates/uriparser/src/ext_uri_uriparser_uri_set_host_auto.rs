@@ -1,40 +1,19 @@
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
+use crate::ext_uri_uriparser_uri_set_host_ip4::uriIsWellFormedHostIp4A;
+use crate::ext_uri_uriparser_uri_set_host_ip4::uriIsWellFormedHostIp4W;
+use crate::ext_uri_uriparser_uri_set_host_reg_name::uriSetHostRegNameMmA;
+use crate::ext_uri_uriparser_uri_set_host_reg_name::uriSetHostRegNameMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 extern "C" {
-    fn uriSetHostRegNameMmW(
-        uri: *mut UriUriW,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetHostRegNameMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriIsWellFormedHostIp4W(
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-    ) -> UriBool;
-    fn uriIsWellFormedHostIp4A(
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-    ) -> UriBool;
-    fn uriInternalSetHostMmW(
-        uri: *mut UriUriW,
-        hostType: UriHostType,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriInternalSetHostMmA(
-        uri: *mut UriUriA,
-        hostType: UriHostType,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
+
+
+
+
+
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -77,8 +56,7 @@ pub const URI_ERROR_SYNTAX: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_ERROR_NULL: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn uriSetHostAutoMmA(
+pub unsafe fn uriSetHostAutoMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,

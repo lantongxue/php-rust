@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams_transports::php_stream_xport_get_hash;
 use php_zend_core::sapi_globals::sapi_module;
 use php_zend_helpers::sys::{environ};
 use php_zend_core::zend_alloc::_efree;
@@ -81,7 +82,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn php_stream_xport_get_hash() -> *mut HashTable;
+
     fn uname(__name: *mut utsname) -> ::core::ffi::c_int;
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

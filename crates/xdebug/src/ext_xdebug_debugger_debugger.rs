@@ -1,3 +1,8 @@
+use crate::ext_xdebug_lib_hash::xdebug_hash_add_or_update;
+use crate::ext_xdebug_lib_hash::xdebug_hash_extended_find;
+use crate::ext_xdebug_lib_lib::xdebug_get_stack_frame;
+use crate::ext_xdebug_lib_lib::xdebug_lib_set_active_symbol_table;
+use crate::ext_xdebug_lib_set::xdebug_set_create;
 use php_zend_core::sapi_globals::core_globals;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_core::sapi_globals::sapi_module;
@@ -50,23 +55,11 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn xdebug_set_create(size: ::core::ffi::c_uint) -> *mut xdebug_set;
-    fn xdebug_lib_set_active_symbol_table(symbol_table: *mut HashTable);
-    fn xdebug_hash_extended_find(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *mut *mut ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_hash_add_or_update(
-        h: *mut xdebug_hash,
-        str_key: *const ::core::ffi::c_char,
-        str_key_len: ::core::ffi::c_uint,
-        num_key: ::core::ffi::c_ulong,
-        p: *const ::core::ffi::c_void,
-    ) -> ::core::ffi::c_int;
-    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

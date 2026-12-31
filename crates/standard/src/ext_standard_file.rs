@@ -1,3 +1,6 @@
+use php_c2rust_main::main_streams::_php_stream_stat_path;
+use php_c2rust_main::main_streams::php_stream_locate_url_wrapper;
+use php_c2rust_main::main_streams_plain_wrapper::_php_stream_fopen_from_pipe;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -159,21 +162,9 @@ pub type php_unserialize_data = php_zend_layout::PhpUnserializeData;
 pub type php_serialize_data = php_zend_layout::PhpSerializeData;
 
 extern "C" {
-    fn _php_stream_fopen_from_pipe(
-        file: *mut FILE,
-        mode: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn _php_stream_stat_path(
-        path: *const ::core::ffi::c_char,
-        flags: ::core::ffi::c_int,
-        ssb: *mut php_stream_statbuf,
-        context: *mut php_stream_context,
-    ) -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
-        path: *const ::core::ffi::c_char,
-        path_for_open: *mut *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_stream_wrapper;
+
+
+
     fn fnmatch(
         __pattern: *const ::core::ffi::c_char,
         __name: *const ::core::ffi::c_char,

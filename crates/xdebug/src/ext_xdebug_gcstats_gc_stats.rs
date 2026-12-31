@@ -1,3 +1,4 @@
+use crate::ext_xdebug_lib_lib::xdebug_get_stack_frame;
 use crate::ext_xdebug_xdebug::xdebug_global_mode;
 use crate::ext_xdebug_xdebug::xdebug_globals;
 use php_zend_core::zend_gc::gc_collect_cycles;
@@ -30,7 +31,7 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn xdebug_get_stack_frame(nr: ::core::ffi::c_int) -> *mut function_stack_entry;
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

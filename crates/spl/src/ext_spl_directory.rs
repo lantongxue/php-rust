@@ -7,6 +7,9 @@
     unused_mut
 )]
 #![feature(extern_types, raw_ref_op)]
+use php_c2rust_standard::ext_standard_file::php_csv_handle_escape_argument;
+use php_c2rust_standard::ext_standard_file::php_fgetcsv;
+use php_c2rust_standard::ext_standard_file::php_le_stream_context;
 // Opaque C types (round 14): c2rust emitted these as extern
 // types, which need nightly `extern_types`. They are only ever
 // used behind pointers (via the `pub type X = ...` aliases
@@ -141,19 +144,9 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn php_fgetcsv(
-        stream: *mut php_stream,
-        delimiter: ::core::ffi::c_char,
-        enclosure: ::core::ffi::c_char,
-        escape_char: ::core::ffi::c_int,
-        buf_len: size_t,
-        buf: *mut ::core::ffi::c_char,
-    ) -> *mut HashTable;
-    fn php_csv_handle_escape_argument(
-        escape_str: *const zend_string,
-        arg_num: uint32_t,
-    ) -> ::core::ffi::c_int;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

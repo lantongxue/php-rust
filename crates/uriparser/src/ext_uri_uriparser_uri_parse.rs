@@ -1,3 +1,8 @@
+use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentA;
+use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentW;
+use crate::ext_uri_uriparser_uri_common::uriFreeUriPathA;
+use crate::ext_uri_uriparser_uri_common::uriFreeUriPathW;
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriSafeToPointToA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
@@ -9,17 +14,11 @@ use crate::ext_uri_uriparser_uri_parse_base::uriWriteQuadToDoubleByte;
 use crate::ext_uri_uriparser_uri_parse_base::uriGetOctetValue;
 extern "C" {
     static uriSafeToPointToW: *const wchar_t;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriFreeUriPathW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriPathA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
-    fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
+
+
+
+
+
     fn wcslen(__s: *const wchar_t) -> ::core::ffi::c_ulong;
 }
 pub type UriBool = ::core::ffi::c_int;
@@ -1962,8 +1961,7 @@ unsafe fn uriParseUriExMmA(
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn uriParseSingleUriExMmA(
+pub unsafe fn uriParseSingleUriExMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1996,8 +1994,7 @@ pub unsafe extern "C" fn uriParseSingleUriExMmA(
     return res;
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn uriFreeUriMembersMmA(
+pub unsafe fn uriFreeUriMembersMmA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
@@ -3998,8 +3995,7 @@ unsafe fn uriParseUriExMmW(
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn uriParseSingleUriExMmW(
+pub unsafe fn uriParseSingleUriExMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -4032,8 +4028,7 @@ pub unsafe extern "C" fn uriParseSingleUriExMmW(
     return res;
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn uriFreeUriMembersMmW(
+pub unsafe fn uriFreeUriMembersMmW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {

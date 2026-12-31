@@ -1,24 +1,15 @@
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeAsNeededA;
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeAsNeededW;
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
+use crate::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmA;
+use crate::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 extern "C" {
-    fn uriMakeOwnerMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriMakeOwnerMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriCopyRangeAsNeededW(
-        destRange: *mut UriTextRangeW,
-        sourceRange: *const UriTextRangeW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyRangeAsNeededA(
-        destRange: *mut UriTextRangeA,
-        sourceRange: *const UriTextRangeA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
+
+
+
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -101,8 +92,7 @@ pub unsafe fn uriIsWellFormedQueryA(
     }
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriSetQueryMmA(
+pub unsafe fn uriSetQueryMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,

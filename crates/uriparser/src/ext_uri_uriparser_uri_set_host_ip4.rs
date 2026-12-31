@@ -1,20 +1,10 @@
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressA;
 use crate::ext_uri_uriparser_uri_ip4::uriParseIpFourAddressW;
 extern "C" {
-    fn uriInternalSetHostMmW(
-        uri: *mut UriUriW,
-        hostType: UriHostType,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriInternalSetHostMmA(
-        uri: *mut UriUriA,
-        hostType: UriHostType,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -55,8 +45,7 @@ pub type UriUriW = UriUriStructW;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const URI_SUCCESS: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn uriIsWellFormedHostIp4A(
+pub unsafe fn uriIsWellFormedHostIp4A(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
 ) -> UriBool {
@@ -77,8 +66,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp4A(
 }
 
 
-#[no_mangle]
-pub unsafe extern "C" fn uriIsWellFormedHostIp4W(
+pub unsafe fn uriIsWellFormedHostIp4W(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
 ) -> UriBool {

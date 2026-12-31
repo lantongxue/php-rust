@@ -1,43 +1,20 @@
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
+use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmA;
+use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmW;
+use crate::ext_uri_uriparser_uri_parse::uriParseSingleUriExMmA;
+use crate::ext_uri_uriparser_uri_parse::uriParseSingleUriExMmW;
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use php_zend_helpers::sys::{memcpy};
 extern "C" {
-    fn uriParseSingleUriExMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        errorPos: *mut *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriParseSingleUriExMmW(
-        uri: *mut UriUriW,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        errorPos: *mut *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriInternalSetHostMmW(
-        uri: *mut UriUriW,
-        hostType: UriHostType,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriInternalSetHostMmA(
-        uri: *mut UriUriA,
-        hostType: UriHostType,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
+
+
+
+
+
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -83,8 +60,7 @@ pub const URI_ERROR_MEMORY_MANAGER_INCOMPLETE: ::core::ffi::c_int = 10
     as ::core::ffi::c_int;
 pub const URI_MAX_IP6_LEN: ::core::ffi::c_int = 8 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int + 7 as ::core::ffi::c_int * 1 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn uriParseIpSixAddressMmA(
+pub unsafe fn uriParseIpSixAddressMmA(
     mut output: *mut UriIp6,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -190,8 +166,7 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmA(
     return res;
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn uriIsWellFormedHostIp6MmA(
+pub unsafe fn uriIsWellFormedHostIp6MmA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
     mut memory: *mut UriMemoryManager,
@@ -208,8 +183,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6MmA(
 
 pub const URI_MAX_IP6_LEN_0: ::core::ffi::c_int = 8 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int + 7 as ::core::ffi::c_int * 1 as ::core::ffi::c_int;
-#[no_mangle]
-pub unsafe extern "C" fn uriParseIpSixAddressMmW(
+pub unsafe fn uriParseIpSixAddressMmW(
     mut output: *mut UriIp6,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -318,8 +292,7 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmW(
     return res;
 }
 
-#[no_mangle]
-pub unsafe extern "C" fn uriIsWellFormedHostIp6MmW(
+pub unsafe fn uriIsWellFormedHostIp6MmW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
     mut memory: *mut UriMemoryManager,

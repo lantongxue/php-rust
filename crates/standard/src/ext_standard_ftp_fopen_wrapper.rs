@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams::php_stream_wrapper_log_error;
 use crate::ext_standard_file::file_globals;
 use php_c2rust_main::main_streams::_php_stream_alloc;
 use php_c2rust_main::main_streams::_php_stream_eof;
@@ -89,12 +90,7 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 
 extern "C" {
-    fn php_stream_wrapper_log_error(
-        wrapper: *const php_stream_wrapper,
-        options: ::core::ffi::c_int,
-        fmt: *const ::core::ffi::c_char,
-        ...
-    );
+
     fn php_uri_struct_free(uri: *mut php_uri);
     fn php_uri_parse_to_struct(
         uri_parser: *const php_uri_parser,

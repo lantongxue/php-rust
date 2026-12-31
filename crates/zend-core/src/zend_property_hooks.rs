@@ -1283,7 +1283,6 @@ static zend_hooked_object_it_funcs: php_zend_helpers::SyncStatic<zend_object_ite
         ),
     }
 });
-#[no_mangle]
 pub unsafe fn zend_hooked_object_get_iterator(
     mut ce: *mut zend_class_entry,
     mut object: *mut zval,

@@ -1,42 +1,31 @@
+use crate::ext_uri_uriparser_uri_common::uriCopyAuthorityA;
+use crate::ext_uri_uriparser_uri_common::uriCopyAuthorityW;
+use crate::ext_uri_uriparser_uri_common::uriCopyPathA;
+use crate::ext_uri_uriparser_uri_common::uriCopyPathW;
+use crate::ext_uri_uriparser_uri_common::uriFixAmbiguityA;
+use crate::ext_uri_uriparser_uri_common::uriFixAmbiguityW;
+use crate::ext_uri_uriparser_uri_common::uriRangeEqualsA;
+use crate::ext_uri_uriparser_uri_common::uriRangeEqualsW;
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
+use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmA;
+use crate::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmW;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriConstPwdA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriA;
 use crate::ext_uri_uriparser_uri_common::uriResetUriW;
 use php_zend_helpers::sys::{memcmp};
 extern "C" {
-    fn uriFreeUriMembersMmA(
-        uri: *mut UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriRangeEqualsW(a: *const UriTextRangeW, b: *const UriTextRangeW) -> bool;
-    fn uriRangeEqualsA(a: *const UriTextRangeA, b: *const UriTextRangeA) -> bool;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriFreeUriMembersMmW(
-        uri: *mut UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriFixAmbiguityW(uri: *mut UriUriW, memory: *mut UriMemoryManager) -> UriBool;
-    fn uriFixAmbiguityA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> UriBool;
-    fn uriCopyPathW(
-        dest: *mut UriUriW,
-        source: *const UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyPathA(
-        dest: *mut UriUriA,
-        source: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyAuthorityW(
-        dest: *mut UriUriW,
-        source: *const UriUriW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyAuthorityA(
-        dest: *mut UriUriA,
-        source: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
+
+
+
+
+
+
+
+
+
+
+
     static uriConstPwdW: *const wchar_t;
     static uriConstParentW: *const wchar_t;
 }

@@ -1,3 +1,8 @@
+use crate::ext_standard_file::php_le_stream_context;
+use php_c2rust_main::main_network::_php_stream_sock_open_from_socket;
+use php_c2rust_main::main_streams::php_stream_locate_url_wrapper;
+use php_c2rust_main::main_streams_filter::php_stream_filter_create;
+use php_c2rust_main::main_streams_transports::php_stream_xport_get_hash;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -147,22 +152,11 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn php_stream_filter_create(
-        filtername: *const ::core::ffi::c_char,
-        filterparams: *mut zval,
-        persistent: uint8_t,
-    ) -> *mut php_stream_filter;
-    fn _php_stream_sock_open_from_socket(
-        socket: php_socket_t,
-        persistent_id: *const ::core::ffi::c_char,
-    ) -> *mut php_stream;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
-        path: *const ::core::ffi::c_char,
-        path_for_open: *mut *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_stream_wrapper;
-    fn php_stream_xport_get_hash() -> *mut HashTable;
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

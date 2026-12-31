@@ -1,18 +1,8 @@
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmA;
+use crate::ext_uri_uriparser_uri_set_host_common::uriInternalSetHostMmW;
 extern "C" {
-    fn uriInternalSetHostMmW(
-        uri: *mut UriUriW,
-        hostType: UriHostType,
-        first: *const wchar_t,
-        afterLast: *const wchar_t,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriInternalSetHostMmA(
-        uri: *mut UriUriA,
-        hostType: UriHostType,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -95,8 +85,7 @@ pub unsafe fn uriIsWellFormedHostRegNameA(
     }
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriSetHostRegNameMmA(
+pub unsafe fn uriSetHostRegNameMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -144,8 +133,7 @@ pub unsafe fn uriIsWellFormedHostRegNameW(
     }
     return URI_TRUE;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriSetHostRegNameMmW(
+pub unsafe fn uriSetHostRegNameMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,

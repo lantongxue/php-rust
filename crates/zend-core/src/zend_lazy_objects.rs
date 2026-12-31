@@ -457,8 +457,7 @@ unsafe fn zend_lazy_object_has_stale_info(mut obj: *const zend_object) -> bool {
     )
     .is_null();
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_get_initializer_zv(
+pub unsafe fn zend_lazy_object_get_initializer_zv(
     mut obj: *mut zend_object,
 ) -> *mut zval {
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
@@ -470,8 +469,7 @@ unsafe fn zend_lazy_object_get_initializer_fcc(
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
     return &raw mut (*info).u.initializer.fcc;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_get_instance(
+pub unsafe fn zend_lazy_object_get_instance(
     mut obj: *mut zend_object,
 ) -> *mut zend_object {
     if zend_object_is_lazy_proxy(&*(obj)) {
@@ -491,14 +489,12 @@ pub unsafe fn zend_lazy_object_del_info(mut obj: *const zend_object) {
         (*obj).handle as zend_ulong,
     );
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_decr_lazy_props(mut obj: *const zend_object) -> bool {
+pub unsafe fn zend_lazy_object_decr_lazy_props(mut obj: *const zend_object) -> bool {
     let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
     (*info).lazy_properties_count -= 1;
     return (*info).lazy_properties_count == 0 as ::core::ffi::c_int;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_class_can_be_lazy(mut ce: *const zend_class_entry) -> bool {
+pub unsafe fn zend_class_can_be_lazy(mut ce: *const zend_class_entry) -> bool {
     if (crate::zend_type_core::value_is_one((*ce).type_0 as ::core::ffi::c_int)
         && ce != zend_standard_class_def as *const zend_class_entry) as ::core::ffi::c_int
         as ::core::ffi::c_long
@@ -538,8 +534,7 @@ unsafe fn zlo_is_iterating(mut object: *mut zend_object) -> bool {
     }
     return false_0 != 0;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_object_make_lazy(
+pub unsafe fn zend_object_make_lazy(
     mut obj: *mut zend_object,
     mut reflection_ce: *mut zend_class_entry,
     mut initializer_zv: *mut zval,
@@ -825,8 +820,7 @@ pub unsafe extern "C" fn zend_object_make_lazy(
     zend_lazy_object_set_info(obj, info);
     return obj;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_mark_as_initialized(
+pub unsafe fn zend_lazy_object_mark_as_initialized(
     mut obj: *mut zend_object,
 ) -> *mut zend_object {
     let mut ce: *mut zend_class_entry = (*obj).ce as *mut zend_class_entry;
@@ -1048,8 +1042,7 @@ unsafe fn zend_lazy_object_init_proxy(mut obj: *mut zend_object) -> *mut zend_ob
     }
     return instance;
 }
-#[no_mangle]
-pub unsafe extern "C" fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mut zend_object {
+pub unsafe fn zend_lazy_object_init(mut obj: *mut zend_object) -> *mut zend_object {
     if zend_lazy_object_initialized(&*(obj)) {
         let mut info: *mut zend_lazy_object_info = zend_lazy_object_get_info(obj);
         if zend_object_is_lazy(&*((*info).u.instance)) {

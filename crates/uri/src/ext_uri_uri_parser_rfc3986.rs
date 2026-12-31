@@ -1,3 +1,16 @@
+use php_c2rust_uriparser::ext_uri_uriparser_uri_copy::uriCopyUriMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_normalize::uriMakeOwnerMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_normalize::uriNormalizeSyntaxExMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_parse::uriFreeUriMembersMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_parse::uriParseSingleUriExMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_resolve::uriAddBaseUriExMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_set_fragment::uriSetFragmentMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_set_host_auto::uriSetHostAutoMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_set_path::uriSetPathMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_set_port::uriSetPortTextMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_set_query::uriSetQueryMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_set_scheme::uriSetSchemeMmA;
+use php_c2rust_uriparser::ext_uri_uriparser_uri_set_user_info::uriSetUserInfoMmA;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -79,75 +92,19 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 
 extern "C" {
-    fn uriSetUserInfoMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetSchemeMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetQueryMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetPortTextMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetPathMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetHostAutoMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriSetFragmentMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriNormalizeSyntaxExMmA(
-        uri: *mut UriUriA,
-        mask: ::core::ffi::c_uint,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriCopyUriMmA(
-        destUri: *mut UriUriA,
-        sourceUri: *const UriUriA,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriAddBaseUriExMmA(
-        absoluteDest: *mut UriUriA,
-        relativeSource: *const UriUriA,
-        absoluteBase: *const UriUriA,
-        options: UriResolutionOptions,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriParseSingleUriExMmA(
-        uri: *mut UriUriA,
-        first: *const ::core::ffi::c_char,
-        afterLast: *const ::core::ffi::c_char,
-        errorPos: *mut *const ::core::ffi::c_char,
-        memory: *mut UriMemoryManager,
-    ) -> ::core::ffi::c_int;
-    fn uriMakeOwnerMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager) -> ::core::ffi::c_int;
-    fn uriFreeUriMembersMmA(uri: *mut UriUriA, memory: *mut UriMemoryManager)
-        -> ::core::ffi::c_int;
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

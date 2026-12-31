@@ -1,3 +1,10 @@
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeA;
+use crate::ext_uri_uriparser_uri_common::uriCopyRangeW;
+use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentA;
+use crate::ext_uri_uriparser_uri_common::uriFixEmptyTrailSegmentW;
+use crate::ext_uri_uriparser_uri_common::uriRemoveDotSegmentsExA;
+use crate::ext_uri_uriparser_uri_common::uriRemoveDotSegmentsExW;
+use crate::ext_uri_uriparser_uri_memory::uriMemoryManagerIsComplete;
 use crate::ext_uri_uriparser_uri_memory::defaultMemoryManager;
 use crate::ext_uri_uriparser_uri_common::uriHexdigToIntA;
 use php_zend_helpers::sys::{memcpy, memmove};
@@ -6,31 +13,13 @@ use crate::ext_uri_uriparser_uri_common::uriHexdigToIntW;
 use crate::ext_uri_uriparser_uri_common::uriHexToLetterExW;
 use crate::ext_uri_uriparser_uri_normalize_base::uriIsUnreserved;
 extern "C" {
-    fn uriRemoveDotSegmentsExW(
-        uri: *mut UriUriW,
-        relative: UriBool,
-        pathOwned: UriBool,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriRemoveDotSegmentsExA(
-        uri: *mut UriUriA,
-        relative: UriBool,
-        pathOwned: UriBool,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriMemoryManagerIsComplete(memory: *const UriMemoryManager) -> UriBool;
-    fn uriFixEmptyTrailSegmentW(uri: *mut UriUriW, memory: *mut UriMemoryManager);
-    fn uriFixEmptyTrailSegmentA(uri: *mut UriUriA, memory: *mut UriMemoryManager);
-    fn uriCopyRangeW(
-        destRange: *mut UriTextRangeW,
-        sourceRange: *const UriTextRangeW,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
-    fn uriCopyRangeA(
-        destRange: *mut UriTextRangeA,
-        sourceRange: *const UriTextRangeA,
-        memory: *mut UriMemoryManager,
-    ) -> UriBool;
+
+
+
+
+
+
+
 }
 pub type UriBool = ::core::ffi::c_int;
 pub type size_t = usize;
@@ -623,8 +612,7 @@ unsafe fn uriMakeOwnerEngineA(
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn uriNormalizeSyntaxExMmA(
+pub unsafe fn uriNormalizeSyntaxExMmA(
     mut uri: *mut UriUriA,
     mut mask: ::core::ffi::c_uint,
     mut memory: *mut UriMemoryManager,
@@ -1019,8 +1007,7 @@ unsafe fn uriNormalizeSyntaxEngineA(
     }
     return URI_SUCCESS;
 }
-#[no_mangle]
-pub unsafe extern "C" fn uriMakeOwnerMmA(
+pub unsafe fn uriMakeOwnerMmA(
     mut uri: *mut UriUriA,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
@@ -1337,8 +1324,7 @@ unsafe fn uriMakeOwnerEngineW(
 
 
 
-#[no_mangle]
-pub unsafe extern "C" fn uriMakeOwnerMmW(
+pub unsafe fn uriMakeOwnerMmW(
     mut uri: *mut UriUriW,
     mut memory: *mut UriMemoryManager,
 ) -> ::core::ffi::c_int {
