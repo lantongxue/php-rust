@@ -11052,7 +11052,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"sqlite3.extension_dir\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateString as *const ())
+                OnUpdateString
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -11069,7 +11069,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"sqlite3.defensive\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -11077,7 +11077,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)

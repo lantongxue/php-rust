@@ -5052,7 +5052,7 @@ pub unsafe fn zend_initialize_class_data(
     _zend_hash_init(
         &raw mut (*ce).function_table,
         8 as uint32_t,
-        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ())),
+        Some(zend_function_dtor),
         persistent_hashes,
     );
     (*ce).doc_comment = ::core::ptr::null_mut::<zend_string>();
@@ -14486,7 +14486,7 @@ unsafe fn zend_property_hook_find_property_usage(
         zend_ast_apply(
             ast,
             Some(
-                php_zend_helpers::transmute_const(zend_property_hook_find_property_usage as *const ())
+                zend_property_hook_find_property_usage
                    ,
             ),
             context as *mut ::core::ffi::c_void,
@@ -16434,7 +16434,7 @@ unsafe fn zend_compile_property_hooks(
     (*ce).num_hooked_props = (*ce).num_hooked_props.wrapping_add(1);
     if (*ce).get_iterator.is_none() {
         (*ce).get_iterator = Some(
-            php_zend_helpers::transmute_const(zend_hooked_object_get_iterator as *const ())
+            zend_hooked_object_get_iterator
                ,
         )
            ;
@@ -18992,12 +18992,12 @@ unsafe fn zend_ct_eval_greater(
     let mut fn_0: binary_op_type =
         if kind as ::core::ffi::c_int == ZEND_AST_GREATER as ::core::ffi::c_int {
             Some(
-                php_zend_helpers::transmute_const(is_smaller_function as *const ())
+                is_smaller_function
                    ,
             )
         } else {
             Some(
-                php_zend_helpers::transmute_const(is_smaller_or_equal_function as *const ())
+                is_smaller_or_equal_function
                    ,
             )
         };
@@ -22043,7 +22043,7 @@ unsafe fn zend_compile_const_expr(
     zend_ast_apply(
         ast,
         Some(
-            php_zend_helpers::transmute_const(zend_compile_const_expr as *const ())
+            zend_compile_const_expr
                ,
         ),
         context,

@@ -985,7 +985,7 @@ pub unsafe extern "C" fn php_init_config() {
             php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
             llist_dtor_func_t,
         >(Some(
-            php_zend_helpers::transmute_const(free_estring as *const ()),
+            free_estring,
         )),
         true_0 as ::core::ffi::c_uchar,
     );
@@ -996,7 +996,7 @@ pub unsafe extern "C" fn php_init_config() {
             php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
             llist_dtor_func_t,
         >(Some(
-            php_zend_helpers::transmute_const(free_estring as *const ()),
+            free_estring,
         )),
         true_0 as ::core::ffi::c_uchar,
     );
@@ -1322,7 +1322,7 @@ pub unsafe extern "C" fn php_init_config() {
                 php_zend_layout::OptRustFn1<*mut *mut ::core::ffi::c_char, ()>,
                 llist_dtor_func_t,
             >(Some(
-                php_zend_helpers::transmute_const(free_estring as *const ()),
+                free_estring,
             )),
             true_0 as ::core::ffi::c_uchar,
         );

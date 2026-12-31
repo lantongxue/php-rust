@@ -1289,7 +1289,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.collect_statistics\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: 80 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -1297,7 +1297,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -1312,7 +1312,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.collect_memory_statistics\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: 81 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -1320,7 +1320,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -1332,7 +1332,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.debug\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateString as *const ())
+                OnUpdateString
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -1349,7 +1349,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.trace_alloc\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateString as *const ())
+                OnUpdateString
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -1386,7 +1386,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.net_read_buffer_size\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -1406,7 +1406,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.net_read_timeout\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -1426,7 +1426,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.log_mask\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -1446,7 +1446,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.mempool_default_size\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 64 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -1466,7 +1466,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"mysqlnd.sha256_server_public_key\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateString as *const ())
+                OnUpdateString
                    ,
             ),
             mh_arg1: 72 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

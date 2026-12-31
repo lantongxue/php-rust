@@ -1729,12 +1729,12 @@ pub unsafe fn zend_ast_evaluate_inner(
                     == ZEND_AST_GREATER as ::core::ffi::c_int
                 {
                     Some(
-                        php_zend_helpers::transmute_const(is_smaller_function as *const ())
+                        is_smaller_function
                            ,
                     )
                 } else {
                     Some(
-                        php_zend_helpers::transmute_const(is_smaller_or_equal_function as *const ())
+                        is_smaller_or_equal_function
                            ,
                     )
                 };
@@ -7208,7 +7208,7 @@ unsafe extern "C" fn zend_cast_zval_to_array(
             .is_none()
         && (*(*(*expr).value.obj).handlers).get_properties
             == Some(
-                php_zend_helpers::transmute_const(zend_std_get_properties as *const ()),
+                zend_std_get_properties,
             )
         && (!zend_object_is_lazy_proxy(&*((*expr).value.obj))
             || !zend_lazy_object_initialized(&*((*expr).value.obj)))

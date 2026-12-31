@@ -3526,7 +3526,7 @@ unsafe fn mysqlnd_mysqlnd_conn_data_set_client_option_2d_pub(
                     (*(*conn).options).connect_attr,
                     0 as uint32_t,
                     if php_zend_type_core::value_is_nonzero((*conn).persistent as ::core::ffi::c_int) {
-                        Some(php_zend_helpers::transmute_const(zval_internal_ptr_dtor as *const ()))
+                        Some(zval_internal_ptr_dtor)
                     } else {
                         Some(php_zend_helpers::transmute_const(zval_ptr_dtor as *const ()))
                     },

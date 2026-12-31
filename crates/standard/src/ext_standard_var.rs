@@ -3639,7 +3639,7 @@ unsafe extern "C" fn php_var_serialize_intern(
                         .is_none()
                     && (*(*(*struc).value.obj).handlers).get_properties
                         == Some(
-                            php_zend_helpers::transmute_const(zend_std_get_properties as *const ())
+                            zend_std_get_properties
                                ,
                         )
                     && !zend_object_is_lazy(&*((*struc).value.obj))
@@ -4726,7 +4726,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"unserialize_max_depth\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 1352 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

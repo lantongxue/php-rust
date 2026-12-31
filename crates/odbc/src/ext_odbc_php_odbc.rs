@@ -14162,7 +14162,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"odbc.allow_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: ::core::ptr::null_mut::<::core::ffi::c_void>(),
@@ -14170,7 +14170,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -14182,7 +14182,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"odbc.max_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 8 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -14202,7 +14202,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"odbc.max_links\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 16 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -14222,7 +14222,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"odbc.defaultlrl\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 40 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -14244,7 +14244,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"odbc.defaultbinmode\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 48 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -14266,7 +14266,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"odbc.check_persistent\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: 1 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -14274,7 +14274,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -14287,7 +14287,7 @@ unsafe fn run_static_initializers() {
             name: b"odbc.default_cursortype\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateLong as *const ())
+                OnUpdateLong
                    ,
             ),
             mh_arg1: 56 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,

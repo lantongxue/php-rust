@@ -2801,7 +2801,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(add_function as *const ())
+                add_function
                    ,
             ));
         }
@@ -2810,7 +2810,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(sub_function as *const ())
+                sub_function
                    ,
             ));
         }
@@ -2819,7 +2819,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(mul_function as *const ())
+                mul_function
                    ,
             ));
         }
@@ -2828,7 +2828,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(pow_function as *const ())
+                pow_function
                    ,
             ));
         }
@@ -2837,7 +2837,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(div_function as *const ())
+                div_function
                    ,
             ));
         }
@@ -2846,7 +2846,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(mod_function as *const ())
+                mod_function
                    ,
             ));
         }
@@ -2855,7 +2855,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(shift_left_function as *const ())
+                shift_left_function
                    ,
             ));
         }
@@ -2864,7 +2864,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(shift_right_function as *const ())
+                shift_right_function
                    ,
             ));
         }
@@ -2873,7 +2873,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(concat_function as *const ())
+                concat_function
                    ,
             ));
         }
@@ -2918,7 +2918,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(is_smaller_function as *const ())
+                is_smaller_function
                    ,
             ));
         }
@@ -2927,7 +2927,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(is_smaller_or_equal_function as *const ())
+                is_smaller_or_equal_function
                    ,
             ));
         }
@@ -2936,7 +2936,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(compare_function as *const ())
+                compare_function
                    ,
             ));
         }
@@ -2945,7 +2945,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(bitwise_or_function as *const ())
+                bitwise_or_function
                    ,
             ));
         }
@@ -2954,7 +2954,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(bitwise_and_function as *const ())
+                bitwise_and_function
                    ,
             ));
         }
@@ -2963,7 +2963,7 @@ pub unsafe extern "C" fn get_binary_op(mut opcode: ::core::ffi::c_int) -> binary
                 php_zend_layout::OptRustFn3<*mut zval, *mut zval, *mut zval, zend_result>,
                 binary_op_type,
             >(Some(
-                php_zend_helpers::transmute_const(bitwise_xor_function as *const ())
+                bitwise_xor_function
                    ,
             ));
         }

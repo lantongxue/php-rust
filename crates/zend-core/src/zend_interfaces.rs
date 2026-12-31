@@ -1067,7 +1067,7 @@ unsafe fn zend_implement_aggregate(
             )
         && (*class_type).get_iterator
             != Some(
-                php_zend_helpers::transmute_const(zend_hooked_object_get_iterator as *const ())
+                zend_hooked_object_get_iterator
                    ,
             )
     {
@@ -1227,7 +1227,7 @@ unsafe fn zend_implement_iterator(
             )
         && (*class_type).get_iterator
             != Some(
-                php_zend_helpers::transmute_const(zend_hooked_object_get_iterator as *const ())
+                zend_hooked_object_get_iterator
                    ,
             )
     {

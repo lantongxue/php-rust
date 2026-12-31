@@ -509,13 +509,13 @@ pub unsafe fn create_persistent_script() -> *mut zend_persistent_script {
     _zend_hash_init(
         &raw mut (*persistent_script).script.function_table,
         0 as uint32_t,
-        Some(php_zend_helpers::transmute_const(zend_function_dtor as *const ())),
+        Some(zend_function_dtor),
         false,
     );
     _zend_hash_init(
         &raw mut (*persistent_script).script.class_table,
         0 as uint32_t,
-        Some(php_zend_helpers::transmute_const(destroy_zend_class as *const ())),
+        Some(destroy_zend_class),
         false,
     );
     return persistent_script;

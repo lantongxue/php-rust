@@ -12004,7 +12004,7 @@ unsafe fn run_static_initializers() {
         _zend_ini_entry_def {
             name: b"session.auto_start\0" as *const u8 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: 346 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -12012,7 +12012,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12167,7 +12167,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12190,7 +12190,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12213,7 +12213,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12255,7 +12255,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12278,7 +12278,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12301,7 +12301,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12380,7 +12380,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12441,7 +12441,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12456,7 +12456,7 @@ unsafe fn run_static_initializers() {
             name: b"session.upload_progress.enabled\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: 432 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -12464,7 +12464,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"0\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12477,7 +12477,7 @@ unsafe fn run_static_initializers() {
             name: b"session.upload_progress.cleanup\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateBool as *const ())
+                OnUpdateBool
                    ,
             ),
             mh_arg1: 433 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -12485,7 +12485,7 @@ unsafe fn run_static_initializers() {
             mh_arg3: ::core::ptr::null_mut::<::core::ffi::c_void>(),
             value: b"1\0" as *const u8 as *const ::core::ffi::c_char,
             displayer: Some(
-                php_zend_helpers::transmute_const(zend_ini_boolean_displayer_cb as *const ())
+                zend_ini_boolean_displayer_cb
                    ,
             ),
             value_length: (::core::mem::size_of::<[::core::ffi::c_char; 2]>() as usize)
@@ -12498,7 +12498,7 @@ unsafe fn run_static_initializers() {
             name: b"session.upload_progress.prefix\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateStr as *const ())
+                OnUpdateStr
                    ,
             ),
             mh_arg1: 400 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -12516,7 +12516,7 @@ unsafe fn run_static_initializers() {
             name: b"session.upload_progress.name\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateStr as *const ())
+                OnUpdateStr
                    ,
             ),
             mh_arg1: 408 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
@@ -12553,7 +12553,7 @@ unsafe fn run_static_initializers() {
             name: b"session.upload_progress.min_freq\0" as *const u8
                 as *const ::core::ffi::c_char,
             on_modify: Some(
-                php_zend_helpers::transmute_const(OnUpdateReal as *const ())
+                OnUpdateReal
                    ,
             ),
             mh_arg1: 424 as ::core::ffi::c_ulong as *mut ::core::ffi::c_void,
