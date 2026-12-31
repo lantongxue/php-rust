@@ -432,6 +432,12 @@ pub const IS_ARRAY: ::core::ffi::c_int = 7 as ::core::ffi::c_int;
 pub const IS_OBJECT: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const _IS_BOOL: ::core::ffi::c_int = 18 as ::core::ffi::c_int;
 pub const _IS_NUMBER: ::core::ffi::c_int = 19;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_end;
+use php_c2rust_standard::ext_standard_info::php_info_print_table_start;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_hash::zend_array_dup;
+use php_zend_core::zend_hash::zend_hash_str_update;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
 use php_zend_core::zend_exceptions::zend_ce_value_error;
@@ -470,7 +476,7 @@ use php_zend_core::zend_hash::zend_proptable_to_symtable;
 use php_zend_core::zend_variables::zval_add_ref;
 
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{_zend_new_array, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_argument_type_error, zend_array_dup, zend_hash_index_find, zend_hash_next_index_insert, zend_hash_str_update, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_info_print_table_row, zend_argument_type_error, zend_hash_index_find, zend_hash_next_index_insert};
 
 use php_zend_helpers::sys::{abs, memcpy, memset, strlen};
 

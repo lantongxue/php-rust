@@ -1,11 +1,12 @@
 
+use php_zend_core::zend_hash::zend_hash_str_find;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_exceptions::zend_throw_exception;
 use php_zend_core::zend_operators::convert_to_array;
 use php_zend_core::zend_operators::convert_to_long;
 use php_c2rust_sockets::ext_sockets_sockets::socket_ce;
-use php_zend_helpers::core_api::{php_error_docref, zend_hash_str_find};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{__errno_location, setsockopt};
 use php_zend_helpers::sys::{strerror, strlen};
 use php_c2rust_sockets::ext_sockets_sockets::socket_import_file_descriptor;

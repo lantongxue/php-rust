@@ -5,10 +5,12 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
-use php_zend_helpers::core_api3::{_safe_realloc};
+
+use php_zend_core::zend_alloc::_safe_erealloc;
+use php_zend_core::zend_alloc::_safe_realloc;
 use php_zend_helpers::core_api2::{zlog_ex};
 use crate::fpm_cleanup::fpm_cleanup_add;
-use php_zend_helpers::core_api::{_safe_erealloc, ap_php_snprintf};
+use php_zend_helpers::core_api::{ap_php_snprintf};
 use php_zend_helpers::sys::{freeaddrinfo, gai_strerror, getaddrinfo, getsockopt, inet_ntop, listen, setenv, setsockopt, socket, strcpy, strlcpy, strspn, umask, unsetenv};
 use php_zend_helpers::sys::{calloc, close, free, getenv, malloc, memcpy, memset, realloc, strchr, strcmp, strdup, strlen, strrchr, unlink};
 use crate::zlog::zlog_set_level;

@@ -161,12 +161,13 @@ pub type zend_object_free_obj_t = php_zend_layout::NominalObjectFreeObj;
 pub const IS_UNDEF: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const IS_NULL: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_execute_API::_call_user_function_impl;
 use php_zend_core::zend_execute_API::get_active_function_name;
 use php_zend_core::zend_API::zend_is_callable;
 use php_zend_core::zend::zend_type_error;
 use php_zend_helpers::zval_get_type;
-use php_zend_helpers::core_api::{zval_ptr_dtor};
+
 
 pub const IS_CALLABLE_SUPPRESS_DEPRECATIONS: ::core::ffi::c_int = (1
     as ::core::ffi::c_int) << 1 as ::core::ffi::c_int;

@@ -1,3 +1,7 @@
+use php_zend_core::zend_API::zend_fcall_info_init;
+use php_zend_core::zend_alloc::_efree;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_is_callable;
@@ -5,11 +9,11 @@ use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_hash::_zend_new_array_0;
 use php_zend_helpers::decl8::{ERR_error_string};
-use php_zend_helpers::core_api3::{zend_fcall_info_init};
+
 
 use crate::ext_event_php_event::php_event_base_ce;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zval_ptr_dtor};
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::core_api::{php_error_docref};
+use php_zend_helpers::alloc::{_safe_emalloc};
 use php_zend_helpers::sys::{CRYPTO_free, evutil_closesocket, evutil_make_socket_nonblocking, explicit_bzero, strlcpy};
 use php_zend_helpers::sys::{strlen, strncasecmp};
 use crate::ext_event_php_event::php_event_bevent_ce;

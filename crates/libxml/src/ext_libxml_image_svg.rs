@@ -1,5 +1,7 @@
+use php_c2rust_main::main_streams::_php_stream_read;
+use php_c2rust_main::main_streams::_php_stream_seek;
 use php_zend_core::zend_alloc::_ecalloc;
-use php_zend_helpers::core_api2::{_php_stream_read, _php_stream_seek};
+
 use php_c2rust_standard::ext_standard_image::php_image_register_handler;
 
 use php_zend_helpers::sys::{__xmlDoValidityCheckingDefaultValue, __xmlLoadExtDtdDefaultValue, strtoll, xmlKeepBlanksDefault, xmlLineNumbersDefault, xmlPedanticParserDefault, xmlStrlen, xmlSubstituteEntitiesDefault};

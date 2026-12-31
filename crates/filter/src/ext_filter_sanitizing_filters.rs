@@ -1,8 +1,10 @@
+use php_c2rust_standard::ext_standard_html::php_escape_html_entities_ex;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_string::zend_empty_string;
-use php_zend_helpers::core_api3::{php_escape_html_entities_ex};
+
 use php_c2rust_standard::ext_standard_string::php_addslashes;
-use php_zend_helpers::core_api::{zval_ptr_dtor};
+
 use php_zend_helpers::sys::{memset, strlen};
 use php_c2rust_standard::ext_standard_string::php_strip_tags_ex;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

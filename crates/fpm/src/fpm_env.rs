@@ -5,10 +5,11 @@
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend::zend_spprintf;
 use crate::fpm_cleanup::fpm_cleanup_add;
 
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{setenv, strncpy};
 use php_zend_helpers::sys::{free, getenv, malloc, memset, strcmp, strdup, strlen};
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;

@@ -12,8 +12,9 @@
 
 pub use php_zend_core::zend_interfaces::zend_ce_countable;
 pub use php_zend_core::zend_interfaces::zend_ce_aggregate;
+use php_zend_core::zend_alloc::_femalloc;
 use php_zend_core::zend_string::zend_string_concat3;
-use php_zend_helpers::core_api3::{_femalloc, _safe_femalloc};
+use php_zend_helpers::core_api3::{_safe_femalloc};
 use crate::ext_intl_stage2_common::*;
 use php_zend_helpers::alloc::{_safe_emalloc};
 use crate::ext_intl_stage3_common::*;

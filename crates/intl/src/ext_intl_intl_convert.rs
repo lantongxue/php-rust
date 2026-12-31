@@ -189,9 +189,10 @@ pub const GC_PERSISTENT: ::core::ffi::c_int = (1 as ::core::ffi::c_int)
 pub const GC_STRING: ::core::ffi::c_int = IS_STRING
     | GC_NOT_COLLECTABLE << GC_FLAGS_SHIFT;
 pub const IS_STR_PERSISTENT: ::core::ffi::c_int = GC_PERSISTENT;
+use php_zend_core::zend_alloc::_efree;
 use php_zend_helpers::decl6::{u_strFromUTF8_74, u_strToUTF8_74};
 use php_zend_helpers::zend_gc_set_refcount;
-use php_zend_helpers::alloc::{_efree, _safe_emalloc};
+use php_zend_helpers::alloc::{_safe_emalloc};
 
 use php_zend_helpers::zend_string_falloc;
 

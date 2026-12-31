@@ -1,4 +1,5 @@
-use php_zend_helpers::decl5::{PHP_MD5Update};
+
+use php_c2rust_standard::ext_standard_md5::PHP_MD5Update;
 use php_c2rust_standard::ext_standard_md5::PHP_MD5Final;
 use php_c2rust_standard::ext_standard_md5::PHP_MD5InitArgs;
 // Opaque forward declaration (c2rust emitted this as an extern type,

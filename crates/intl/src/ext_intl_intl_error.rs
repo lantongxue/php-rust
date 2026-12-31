@@ -360,6 +360,7 @@ pub struct _zend_intl_globals {
 pub const IS_STRING: ::core::ffi::c_int = 6 as ::core::ffi::c_int;
 pub const GC_FLAGS_MASK: ::core::ffi::c_int = 0x3f0 as ::core::ffi::c_int;
 pub const GC_FLAGS_SHIFT: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
+use php_zend_core::zend_exceptions::zend_throw_error_exception;
 use php_zend_core::zend_string::zend_empty_string;
 use php_zend_core::zend_execute_API::get_active_function_or_method_name;
 use php_zend_core::zend_execute_API::zend_is_executing;
@@ -368,7 +369,7 @@ use php_zend_helpers::decl6::{u_errorName_74};
 
 
 use php_zend_helpers::zval_gc_flags;
-use php_zend_helpers::core_api::{php_error_docref, zend_throw_error_exception};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::alloc::{_ecalloc};
 use php_zend_helpers::sys::{strlen};
 

@@ -1,4 +1,5 @@
-use php_zend_helpers::alloc::{_efree};
+
+use php_zend_core::zend_alloc::_efree;
 use php_zend_helpers::core_api::{zend_argument_value_error, zend_parse_parameters};
 // Round 518 stage 1: hand translation of
 // ext/intl/normalizer/normalizer_normalize.cpp (C++ has no c2rust

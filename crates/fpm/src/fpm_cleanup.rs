@@ -1,6 +1,8 @@
-use php_zend_helpers::core_api3::{_safe_realloc};
+
+use php_zend_core::zend_alloc::_safe_erealloc;
+use php_zend_core::zend_alloc::_safe_realloc;
 use php_zend_helpers::sys::{free};
-use php_zend_helpers::core_api::{_safe_erealloc};
+
 // Round 551: sapi/fpm TU translated mechanically with
 // c2rust (see NOTES.md); one of 29 modules of crates/fpm,
 // linked into the php-fpm bin target. Engine/PHP symbols resolve

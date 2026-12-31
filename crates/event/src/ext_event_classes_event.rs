@@ -1,3 +1,6 @@
+use php_zend_core::zend_API::zend_fcall_info_init;
+use php_zend_core::zend_hash::_zend_new_array;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_API::add_next_index_string;
 use php_zend_core::zend_API::object_init_ex;
 use php_zend_core::zend_API::zend_is_callable;
@@ -6,10 +9,10 @@ use php_zend_core::zend::zend_throw_error;
 use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_operators::convert_to_long;
 use php_zend_core::zend_hash::_zend_new_array_0;
-use php_zend_helpers::core_api3::{zend_fcall_info_init};
+
 
 use crate::ext_event_php_event::php_event_ce;
-use php_zend_helpers::core_api::{_zend_new_array, php_error_docref, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_error_docref};
 use crate::ext_event_php_event::php_event_base_ce;
 use crate::ext_event_src_util::php_event_zval_to_fd;
 use crate::ext_event_src_util::php_event_call_or_break;

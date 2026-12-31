@@ -19,9 +19,10 @@ pub struct hash_si_ptr {
     pub data: *mut hash_si_ptr_pair,
 }
 pub const SIZE_MAX: ::core::ffi::c_ulong = 18446744073709551615 as ::core::ffi::c_ulong;
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_helpers::__bswap_64;
-use php_zend_helpers::alloc::{_efree};
+
 
 pub const HASH_PTR_KEY_INVALID: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 #[inline]

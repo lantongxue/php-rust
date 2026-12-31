@@ -1,5 +1,6 @@
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_API::zend_argument_value_error;
-use php_zend_helpers::alloc::{_efree};
+
 
 // Round 519 stage 2: hand translation of
 // ext/intl/grapheme/grapheme_util.c (C; translated in the same

@@ -1,11 +1,13 @@
+use php_zend_core::zend_API::zend_fcall_info_init;
+use php_zend_core::zend_variables::zval_ptr_dtor;
 use php_zend_core::zend_API::zend_parse_parameters;
 use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_exceptions::zend_throw_exception_ex;
 use php_zend_helpers::decl4::{bufferevent_openssl_socket_new, evhttp_connection_base_bufferevent_new, evhttp_connection_get_base, evhttp_connection_get_peer, evhttp_connection_set_closecb, evhttp_connection_set_local_address, evhttp_connection_set_local_port, evhttp_connection_set_max_body_size, evhttp_connection_set_max_headers_size, evhttp_connection_set_retries, evhttp_connection_set_timeout, evhttp_make_request};
 use php_zend_helpers::decl3::{SSL_new, SSL_set_ex_data};
-use php_zend_helpers::core_api3::{zend_fcall_info_init};
+
 use crate::ext_event_php_event::php_event_base_ce;
-use php_zend_helpers::core_api::{php_error_docref, zval_ptr_dtor};
+use php_zend_helpers::core_api::{php_error_docref};
 use php_zend_helpers::sys::{strlen};
 use crate::ext_event_php_event::php_event_dns_base_ce;
 use crate::ext_event_php_event::php_event_http_req_ce;

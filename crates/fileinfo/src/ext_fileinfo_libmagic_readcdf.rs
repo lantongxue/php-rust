@@ -1,7 +1,8 @@
 
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_operators::zend_str_tolower_dup;
 use crate::ext_fileinfo_libmagic_cdf::cdf_tole2;
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{__ctype_b_loc, __errno_location};
 use php_zend_helpers::sys::{memcmp, memset, strchr, strlen, strstr};
 use crate::ext_fileinfo_libmagic_cdf_time::cdf_timestamp_to_timespec;

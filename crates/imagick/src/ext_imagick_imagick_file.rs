@@ -1,11 +1,15 @@
+use php_c2rust_main::main_fopen_wrappers::expand_filepath;
+use php_c2rust_main::main_streams::_php_stream_free;
+use php_c2rust_main::main_streams::_php_stream_open_wrapper_ex;
+use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend_compile::executor_globals;
 use php_zend_core::zend_API::zend_replace_error_handling;
 use php_zend_core::zend_API::zend_restore_error_handling;
 use php_zend_core::zend_alloc::_estrdup;
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, expand_filepath};
+
 use php_c2rust_main::main_fopen_wrappers::php_check_open_basedir_ex;
 use php_zend_helpers::core_api::{ap_php_snprintf};
-use php_zend_helpers::alloc::{_efree};
+
 use php_zend_helpers::sys::{stat};
 use php_zend_helpers::sys::{strlcpy};
 use php_zend_helpers::sys::{memset, strcasecmp, strlen};
