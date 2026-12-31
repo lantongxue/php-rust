@@ -4,6 +4,8 @@
 extern "C" {
     fn fast_registration() -> bool;
 }
+use crate::zend::zend_flf_handlers;
+use crate::zend::zend_flf_functions;
 use crate::zend_compile::compiler_globals;
 use crate::zend::zend_standard_class_def;
 use crate::zend_closures::zend_ce_closure;
@@ -172,8 +174,6 @@ pub type _zend_encoding = php_zend_layout::ZendEncoding;
 extern "C" {
     fn zend_visibility_string(fn_flags: uint32_t) -> *mut ::core::ffi::c_char;
     fn zend_lazy_object_get_properties(object: *mut zend_object) -> *mut HashTable;
-    static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
-    static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_incompatible_double_to_long_error(d: ::core::ffi::c_double);
 }
 pub type __builtin_va_list = [__va_list_tag; 1];

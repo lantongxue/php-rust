@@ -37,11 +37,9 @@ pub use php_zend_core::sapi_globals::sapi_globals;
 
 pub use php_zend_core::sapi_globals::sapi_module;
 
-#[no_mangle]
-pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_mut();
+pub use php_zend_core::zend::zend_flf_functions;
 
-#[no_mangle]
-pub static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void = ::core::ptr::null_mut();
+pub use php_zend_core::zend::zend_flf_handlers;
 
 // zend_jit_blacklist_function real body: round 598 part A
 // (ext_opcache_jit_zend_jit_ir.rs). Round 604: the

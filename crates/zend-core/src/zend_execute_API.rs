@@ -2,6 +2,7 @@
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
 pub use crate::zend_compile::executor_globals;
+use crate::zend::zend_flf_functions;
 use crate::zend_compile::compiler_globals;
 use crate::zend::zend_interrupt_function;
 use crate::zend::zend_on_timeout;
@@ -166,7 +167,6 @@ extern "C" {
     fn zend_get_compiled_filename() -> *mut zend_string;
     fn zend_get_compiled_lineno() -> ::core::ffi::c_int;
     fn zend_is_compiling() -> bool;
-    static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_execute(op_array: *mut zend_op_array, return_value: *mut zval);
     fn zend_vm_stack_extend(size: size_t) -> *mut ::core::ffi::c_void;
     fn zend_handle_undef_args(call: *mut zend_execute_data) -> zend_result;

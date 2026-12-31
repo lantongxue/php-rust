@@ -4,6 +4,7 @@
 extern "C" {
     fn fast_registration() -> bool;
 }
+use crate::zend::zend_flf_handlers;
 use crate::zend_execute_API::zend_execute_ex;
 use crate::zend_hash::zend_empty_array;
 use crate::zend_language_scanner::language_scanner_globals;
@@ -197,7 +198,6 @@ extern "C" {
         ast: *mut zend_ast,
         suffix: *const ::core::ffi::c_char,
     ) -> *mut zend_string;
-    static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
     fn zend_declare_typed_property(
         ce: *mut zend_class_entry,
         name: *mut zend_string,

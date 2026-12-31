@@ -9,6 +9,7 @@ extern "C" {
     fn zend_wrong_parameter_type_error(num: uint32_t, expected_type: zend_expected_type, arg: *mut zval);
     fn zend_class_redeclaration_error_ex(type_0: ::core::ffi::c_int, new_name: *mut zend_string, old_ce: *mut zend_class_entry);
 }
+use crate::zend::zend_flf_functions;
 use crate::zend_compile::compiler_globals;
 use crate::zend::zend_standard_class_def;
 use crate::zend::zend_write;
@@ -109,7 +110,6 @@ pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 extern "C" {
     static std_object_handlers: zend_object_handlers;
     fn zend_check_protected(ce: *const zend_class_entry, scope: *const zend_class_entry) -> bool;
-    static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_register_module_ex(
         module: *mut zend_module_entry,
         module_type: ::core::ffi::c_int,

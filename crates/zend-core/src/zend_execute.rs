@@ -1,6 +1,8 @@
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
+use crate::zend::zend_flf_handlers;
+use crate::zend::zend_flf_functions;
 use crate::zend_compile::compiler_globals;
 use crate::zend::zend_illegal_container_offset;
 use crate::zend_gc::gc_possible_root;
@@ -222,8 +224,6 @@ extern "C" {
     ) -> *mut ::core::ffi::c_char;
     fn zend_is_smart_branch(opline: *const zend_op) -> bool;
     fn zend_type_to_string(type_0: zend_type) -> *mut zend_string;
-    static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
-    static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_is_callable_ex(
         callable: *mut zval,
         object: *mut zend_object,

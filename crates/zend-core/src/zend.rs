@@ -90,6 +90,10 @@ use crate::zend_alloc::zend_mm_oom_info_dtor;
 use crate::zend_alloc::start_memory_manager;
 pub static mut zend_flf_capacity: size_t = 0; // pure-Rust line round 174: moved from zend_alloc_shim_generated
 pub static mut zend_flf_count: size_t = 0;
+#[no_mangle]
+pub static mut zend_flf_functions: *mut *mut zend_function = ::core::ptr::null_mut();
+#[no_mangle]
+pub static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void = ::core::ptr::null_mut();
 use crate::zend_attributes::zend_attributes_shutdown;
 use crate::zend_builtin_functions::zend_startup_builtin_functions;
 use crate::zend_call_stack::zend_call_stack_init;
@@ -190,8 +194,6 @@ extern "C" {
         jit: bool,
         auto_global_callback: zend_auto_global_callback,
     ) -> zend_result;
-    static mut zend_flf_handlers: *mut *mut ::core::ffi::c_void;
-    static mut zend_flf_functions: *mut *mut zend_function;
     fn zend_get_type_by_const(type_0: ::core::ffi::c_int) -> *const ::core::ffi::c_char;
     fn __zend_realloc(p: *mut ::core::ffi::c_void, len: size_t) -> *mut ::core::ffi::c_void;
     static mut gc_collect_cycles: php_zend_layout::OptRustFn0<::core::ffi::c_int>;
