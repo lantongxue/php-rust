@@ -757,16 +757,7 @@ pub type MYSQLND_STATS = st_mysqlnd_stats;
 pub type st_mysqlnd_stats = php_zend_layout::StMysqlndStats;
 pub type MYSQLND_VIO = st_mysqlnd_vio;
 pub type st_mysqlnd_vio = php_zend_layout::NominalMysqlndVio<st_mysqlnd_vio_data>;
-#[derive(Copy, Clone)]
-#[repr(C)]
-pub struct st_mysqlnd_vio_data {
-    pub stream: *mut php_stream,
-    pub ssl: bool,
-    pub options: MYSQLND_VIO_OPTIONS,
-    pub unused_pad1: zend_uchar,
-    pub persistent: bool,
-    pub m: st_mysqlnd_vio_methods,
-}
+pub type st_mysqlnd_vio_data = php_zend_layout::NominalMysqlndVioData<php_stream, MYSQLND_VIO_OPTIONS, zend_llist>;
 pub type st_mysqlnd_vio_methods = php_zend_layout::StMysqlndVioMethods<func_mysqlnd_vio__init, func_mysqlnd_vio__dtor, func_mysqlnd_vio__connect, func_mysqlnd_vio__close_stream, func_mysqlnd_vio__open_stream, func_mysqlnd_vio__get_stream, func_mysqlnd_vio__set_stream, func_mysqlnd_vio__has_valid_stream, func_mysqlnd_vio__get_open_stream, func_mysqlnd_vio__set_client_option, func_mysqlnd_vio__post_connect_set_opt, func_mysqlnd_vio__enable_ssl, func_mysqlnd_vio__disable_ssl, func_mysqlnd_vio__network_read, func_mysqlnd_vio__network_write, func_mysqlnd_vio__consume_uneaten_data, func_mysqlnd_vio__free_contents>;
 pub type func_mysqlnd_vio__free_contents = php_zend_layout::FuncMysqlndVioFreeContents<MYSQLND_VIO>;
 pub type func_mysqlnd_vio__consume_uneaten_data = php_zend_layout::FuncMysqlndVioConsumeUneatenData<MYSQLND_VIO, php_mysqlnd_server_command>;

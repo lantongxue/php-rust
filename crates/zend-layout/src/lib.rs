@@ -22868,9 +22868,28 @@ pub struct NominalMysqlndAuthenticationPlugin<Header, Methods> {
 /// Nominal mysqlnd st_* anchors (round 165): embedded types
 /// as generic params, breaking per-TU alias cycles.
 #[derive(Copy, Clone)] #[repr(C)]
-pub struct NominalMysqlndVioData<Stream, Options, Methods> {
+pub struct NominalMysqlndVioData<Stream, Options, Llist> {
     pub stream: *mut Stream, pub ssl: bool, pub options: Options,
-    pub unused_pad1: u8, pub persistent: bool, pub m: Methods,
+    pub unused_pad1: u8, pub persistent: bool,
+    pub m: StMysqlndVioMethods<
+        FuncMysqlndVioInit<NominalMysqlndVio<Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndVioDtor<NominalMysqlndVio<Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndVioConnect<NominalMysqlndVio<Self>, StMysqlndConstString, StMysqlndStats, NominalMysqlndErrorInfo<Llist>, core::ffi::c_uint>,
+        FuncMysqlndVioCloseStream<NominalMysqlndVio<Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndVioOpenStream<NominalMysqlndVio<Self>, StMysqlndConstString, StMysqlndStats, NominalMysqlndErrorInfo<Llist>, Stream>,
+        FuncMysqlndVioGetStream<NominalMysqlndVio<Self>, Stream>,
+        FuncMysqlndVioSetStream<NominalMysqlndVio<Self>, Stream, core::ffi::c_uint>,
+        FuncMysqlndVioHasValidStream<NominalMysqlndVio<Self>>,
+        FuncMysqlndVioGetOpenStream<NominalMysqlndVio<Self>, StMysqlndConstString, NominalMysqlndErrorInfo<Llist>, FuncMysqlndVioOpenStream<NominalMysqlndVio<Self>, StMysqlndConstString, StMysqlndStats, NominalMysqlndErrorInfo<Llist>, Stream>>,
+        FuncMysqlndVioSetClientOption<NominalMysqlndVio<Self>, core::ffi::c_uint, core::ffi::c_uint>,
+        FuncMysqlndVioPostConnectSetOpt<NominalMysqlndVio<Self>, StMysqlndConstString, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndVioEnableSsl<NominalMysqlndVio<Self>, core::ffi::c_uint>,
+        FuncMysqlndVioDisableSsl<NominalMysqlndVio<Self>, core::ffi::c_uint>,
+        FuncMysqlndVioNetworkRead<NominalMysqlndVio<Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>, core::ffi::c_uint>,
+        FuncMysqlndVioNetworkWrite<NominalMysqlndVio<Self>, StMysqlndStats, NominalMysqlndErrorInfo<Llist>>,
+        FuncMysqlndVioConsumeUneatenData<NominalMysqlndVio<Self>, core::ffi::c_uint>,
+        FuncMysqlndVioFreeContents<NominalMysqlndVio<Self>>,
+    >,
 }
 #[derive(Copy, Clone)] #[repr(C)]
 pub struct NominalMysqlndProtocolFrameCodecData<Stream, ReadBuffer, Methods> {
