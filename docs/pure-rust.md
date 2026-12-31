@@ -6500,3 +6500,46 @@ standard offset 2880。php-test
   crate:: 引用普查、锚点按 crate、
   dl 登记表；应用验证推送单线。
   php-test 不刷新。
+- 第 175 轮（2026-12-31）：新建
+  crates/sapi（php-sapi，非 forbid，
+  crate 97→98）整簇迁入 harness/cgi/
+  cli_server/alloc_shim(+generated)/
+  cli_server_readiness/request_clock，
+  内部 crate:: 路径以 sapi lib re-export
+  保不变，init_mm_for_tests 随迁；
+  src 顶层只剩 lib.rs 与 zend_type_core
+  shim。b1 `7827fe812` offset2720 双边
+  同 37 过/1 失败/2 跳。b2
+  transmute_const 解包 77 候选逐波恢复
+  后净 0 登记；strip no_mangle 净 0。
+  b3/b4 extern static 声明转
+  use php_zend_core（executor_globals
+  等大头 454 处、其余 zend-core static
+  274 处，逐波恢复 opcache-jit/xdebug/
+  intl/reflection/ffi/spl/phar/phpdbg
+  锚点文件，intl common pub use 修复
+  glob 再导出）`844b20c08`/`df6d3280e`
+  offset2800 双边同 40 过、offset2840
+  双边同 37 过/3 失败。各批 Rust 独有
+  失败 0，php -m 79 行差仅 oracle 缺
+  PECL，zend-type-core 测试 239。
+  度量拆分（git grep 口径）：unsafe
+  本身 27,403 持平（迁模块/声明转换
+  不消 unsafe 定义，不冒充消除），
+  extern "C" 5,221→5,220，static mut
+  3,897→3,270（extern static 声明文本
+  删除），*mut 250,876→250,499，
+  no_mangle 3,240、transmute 3,386、
+  transmute_const 2,404、export_name
+  83 持平，forbid 15+64、crate 98。
+  VPS 剩 9.7G/target 4.9G。尚未真正
+  纯 Rust。登记：sapi 定义的 extern
+  引用多来自其下 crate（zend-core/
+  opcache/fpm/helpers），导出保留；
+  mysqlnd/html_tree 名义别名环仍阻断
+  整簇。下一轮：extern fn 声明转 use
+  尾巴、锚点整簇名义化、剥 no_mangle
+  与解包、dl 集成评估；standard
+  offset 2880 起。可并行分片：锚点按
+  crate、dl 登记表；应用验证推送单线。
+  php-test 不刷新。
