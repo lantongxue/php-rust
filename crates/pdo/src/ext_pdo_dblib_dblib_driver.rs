@@ -1,3 +1,4 @@
+use crate::ext_pdo_dblib_pdo_dblib::pdo_dblib_msg_handler;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -11,7 +12,7 @@ use php_zend_core::zend_alloc::__zend_calloc;
 use php_zend_core::zend_alloc::__zend_strdup;
 use php_zend_core::zend_alloc::_ecalloc;
 use php_zend_core::zend_alloc::_estrdup;
-use php_zend_helpers::decl7::{pdo_dblib_msg_handler, pdo_get_bool_param, pdo_get_long_param};
+use php_zend_helpers::decl7::{pdo_get_bool_param, pdo_get_long_param};
 use php_zend_helpers::core_api3::{php_pdo_get_exception};
 use crate::ext_pdo_dblib_pdo_dblib::dblib_globals;
 
@@ -1393,7 +1394,7 @@ unsafe fn pdo_dblib_handle_factory(
                 MHANDLEFUNC,
             >(
                 Some(
-                    php_zend_helpers::transmute_const(pdo_dblib_msg_handler as *const ())
+                    pdo_dblib_msg_handler
                        ,
                 ),
             ),

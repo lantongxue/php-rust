@@ -1,6 +1,8 @@
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_filter_output::mbfl_filter_output_null;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_output;
 use crate::ext_mbstring_libmbfl_mbfl_mbfilter_wchar::mbfl_encoding_wchar;
 use php_zend_core::zend_alloc::_ecalloc;
-use php_zend_helpers::decl4::{mbfl_convert_filter_copy, mbfl_convert_filter_new, mbfl_filter_output_null, mbfl_memory_device_output, mbfl_memory_device_result};
+use php_zend_helpers::decl4::{mbfl_convert_filter_copy, mbfl_convert_filter_new, mbfl_memory_device_result};
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_memory_device::mbfl_memory_device_init;
 
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_convert_filter_delete;
@@ -310,7 +312,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             &raw const mbfl_encoding_wchar,
             (*string).encoding,
             Some(
-                php_zend_helpers::transmute_const(mbfl_memory_device_output as *const ())
+                mbfl_memory_device_output
                    ,
             ),
             None,
@@ -323,7 +325,7 @@ pub unsafe extern "C" fn mbfl_strcut(
             (*string).encoding,
             &raw const mbfl_encoding_wchar,
             Some(
-                php_zend_helpers::transmute_const(mbfl_filter_output_null as *const ())
+                mbfl_filter_output_null
                    ,
             ),
             None,

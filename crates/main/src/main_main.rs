@@ -1,3 +1,4 @@
+use crate::main_output::php_output_write;
 use php_zend_core::sapi_globals::sapi_globals;
 use php_zend_helpers::sys::{stderr};
 use php_zend_core::sapi_globals::sapi_module;
@@ -138,7 +139,7 @@ use php_zend_core::zend_observer::zend_observer_startup;
 use php_zend_core::zend_extensions::zend_startup_extensions;
 
 use php_zend_helpers::decl4::{sapi_activate, sapi_add_header_ex, sapi_flush, sapi_get_stat, sapi_getenv, sapi_header_op};
-use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, expand_filepath, php_output_write};
+use php_zend_helpers::core_api2::{_php_stream_free, _php_stream_open_wrapper_ex, expand_filepath};
 use crate::main_streams::_php_stream_read;
 use php_zend_helpers::core_api::{_zend_bailout, ap_php_snprintf, php_info_print_table_end, php_info_print_table_row, php_info_print_table_start, zend_error, zend_error_zstr, zend_parse_parameters, zend_spprintf, zend_strpprintf_unchecked, zend_throw_error};
 
@@ -3708,7 +3709,7 @@ pub unsafe extern "C" fn php_module_startup(
         Some(php_printf)
            ;
     zuf.write_function = Some(
-        php_zend_helpers::transmute_const(php_output_write as *const ()),
+        php_output_write,
     )
        ;
     zuf.fopen_function = Some(

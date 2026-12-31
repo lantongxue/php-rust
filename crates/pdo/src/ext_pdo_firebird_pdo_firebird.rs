@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo_dbh::pdo_dbh_new;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -401,7 +402,7 @@ use php_zend_core::zend_API::zend_declare_typed_class_constant;
 use php_zend_core::zend_API::zend_register_internal_class_with_flags;
 use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_signal::zend_signal_globals;
-use php_zend_helpers::decl7::{pdo_dbh_new};
+
 use php_zend_helpers::decl5::{isc_get_client_version};
 
 use php_zend_helpers::zval_gc_flags;

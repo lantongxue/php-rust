@@ -1,3 +1,4 @@
+use crate::main_output::php_output_write;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -62,7 +63,7 @@ use php_zend_core::zend_llist::zend_llist_add_element;
 use php_zend_core::zend_llist::zend_llist_apply;
 use php_zend_core::zend_llist::zend_llist_destroy;
 use php_zend_core::zend_llist::zend_llist_init;
-use php_zend_helpers::core_api2::{expand_filepath, php_output_write};
+use php_zend_helpers::core_api2::{expand_filepath};
 use crate::main_fopen_wrappers::php_fopen_with_path;
 use php_zend_helpers::core_api::{ap_php_snprintf, php_info_print_table_end, php_info_print_table_header, php_info_print_table_start, zend_hash_find, zend_hash_next_index_insert, zend_hash_update};
 

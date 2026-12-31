@@ -1,3 +1,4 @@
+use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -21,7 +22,7 @@ use crate::zend_observer::zend_observer_fiber_destroy_notify;
 use crate::zend_observer::zend_observer_fiber_init_notify;
 use crate::zend_observer::zend_observer_fiber_switch_notify;
 use php_zend_helpers::core_api2::{zend_call_function, zend_register_internal_class_with_flags};
-use php_zend_helpers::core_api::{_zend_bailout, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_bailout, zend_throw_error, zend_wrong_parameter_error, zend_wrong_parameters_count_error, zend_wrong_parameters_none_error};
 use php_zend_helpers::alloc::{_efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large};
 use php_zend_helpers::sys::{__errno_location, __sigsetjmp, abort, madvise, memset, mmap, mprotect, munmap, strerror, strlen};
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;

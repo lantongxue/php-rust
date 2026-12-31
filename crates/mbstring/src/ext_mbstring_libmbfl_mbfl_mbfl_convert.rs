@@ -1,3 +1,4 @@
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_filter_output::mbfl_filter_output_null;
 extern "C" {
     static mbfl_encoding_uuencode: mbfl_encoding;
     static mbfl_encoding_qprint: mbfl_encoding;
@@ -165,7 +166,7 @@ use php_zend_core::zend_alloc::_emalloc_8;
 use php_zend_core::zend_alloc::_emalloc_96;
 use php_zend_core::zend_alloc::_emalloc_huge;
 use php_zend_core::zend_alloc::_emalloc_large;
-use php_zend_helpers::decl4::{mbfl_filter_output_null, mbfl_no2encoding};
+use php_zend_helpers::decl4::{mbfl_no2encoding};
 use php_zend_helpers::zend_gc_set_refcount;
 
 
@@ -466,7 +467,7 @@ unsafe fn mbfl_convert_filter_init(
         (*filter).output_function = output_function;
     } else {
         (*filter).output_function = Some(
-            php_zend_helpers::transmute_const(mbfl_filter_output_null as *const ())
+            mbfl_filter_output_null
                ,
         );
     }

@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo_dbh::pdo_dbh_new;
 use crate::ext_pdo_pdo::pdo_dbh_ce;
 use php_zend_core::zend_object_handlers::std_object_handlers;
 use php_zend_core::zend_string::zend_string_init_interned;
@@ -9,7 +10,7 @@ use php_zend_core::zend_API::zend_wrong_parameters_none_error;
 use php_zend_core::zend_ini::OnUpdateStringUnempty;
 use php_zend_core::zend_ini::zend_register_ini_entries_ex;
 use php_zend_core::zend_ini::zend_unregister_ini_entries_ex;
-use php_zend_helpers::decl7::{pdo_dbh_new};
+
 
 use php_c2rust_mysqlnd::ext_mysqlnd_mysqlnd_connection::mysqlnd_get_client_info;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row};

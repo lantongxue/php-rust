@@ -1,3 +1,103 @@
+use crate::ext_dba_dba_cdb::dba_delete_cdb;
+use crate::ext_dba_dba_cdb::dba_exists_cdb;
+use crate::ext_dba_dba_cdb::dba_fetch_cdb;
+use crate::ext_dba_dba_cdb::dba_firstkey_cdb;
+use crate::ext_dba_dba_cdb::dba_info_cdb;
+use crate::ext_dba_dba_cdb::dba_nextkey_cdb;
+use crate::ext_dba_dba_cdb::dba_open_cdb;
+use crate::ext_dba_dba_cdb::dba_optimize_cdb;
+use crate::ext_dba_dba_cdb::dba_sync_cdb;
+use crate::ext_dba_dba_cdb::dba_update_cdb;
+use crate::ext_dba_dba_db1::dba_delete_db1;
+use crate::ext_dba_dba_db1::dba_exists_db1;
+use crate::ext_dba_dba_db1::dba_fetch_db1;
+use crate::ext_dba_dba_db1::dba_firstkey_db1;
+use crate::ext_dba_dba_db1::dba_info_db1;
+use crate::ext_dba_dba_db1::dba_nextkey_db1;
+use crate::ext_dba_dba_db1::dba_open_db1;
+use crate::ext_dba_dba_db1::dba_optimize_db1;
+use crate::ext_dba_dba_db1::dba_sync_db1;
+use crate::ext_dba_dba_db1::dba_update_db1;
+use crate::ext_dba_dba_db4::dba_delete_db4;
+use crate::ext_dba_dba_db4::dba_exists_db4;
+use crate::ext_dba_dba_db4::dba_fetch_db4;
+use crate::ext_dba_dba_db4::dba_firstkey_db4;
+use crate::ext_dba_dba_db4::dba_info_db4;
+use crate::ext_dba_dba_db4::dba_nextkey_db4;
+use crate::ext_dba_dba_db4::dba_open_db4;
+use crate::ext_dba_dba_db4::dba_optimize_db4;
+use crate::ext_dba_dba_db4::dba_sync_db4;
+use crate::ext_dba_dba_db4::dba_update_db4;
+use crate::ext_dba_dba_dbm::dba_delete_dbm;
+use crate::ext_dba_dba_dbm::dba_exists_dbm;
+use crate::ext_dba_dba_dbm::dba_fetch_dbm;
+use crate::ext_dba_dba_dbm::dba_firstkey_dbm;
+use crate::ext_dba_dba_dbm::dba_info_dbm;
+use crate::ext_dba_dba_dbm::dba_nextkey_dbm;
+use crate::ext_dba_dba_dbm::dba_open_dbm;
+use crate::ext_dba_dba_dbm::dba_optimize_dbm;
+use crate::ext_dba_dba_dbm::dba_sync_dbm;
+use crate::ext_dba_dba_dbm::dba_update_dbm;
+use crate::ext_dba_dba_flatfile::dba_delete_flatfile;
+use crate::ext_dba_dba_flatfile::dba_exists_flatfile;
+use crate::ext_dba_dba_flatfile::dba_fetch_flatfile;
+use crate::ext_dba_dba_flatfile::dba_firstkey_flatfile;
+use crate::ext_dba_dba_flatfile::dba_info_flatfile;
+use crate::ext_dba_dba_flatfile::dba_nextkey_flatfile;
+use crate::ext_dba_dba_flatfile::dba_open_flatfile;
+use crate::ext_dba_dba_flatfile::dba_optimize_flatfile;
+use crate::ext_dba_dba_flatfile::dba_sync_flatfile;
+use crate::ext_dba_dba_flatfile::dba_update_flatfile;
+use crate::ext_dba_dba_gdbm::dba_delete_gdbm;
+use crate::ext_dba_dba_gdbm::dba_exists_gdbm;
+use crate::ext_dba_dba_gdbm::dba_fetch_gdbm;
+use crate::ext_dba_dba_gdbm::dba_firstkey_gdbm;
+use crate::ext_dba_dba_gdbm::dba_info_gdbm;
+use crate::ext_dba_dba_gdbm::dba_nextkey_gdbm;
+use crate::ext_dba_dba_gdbm::dba_open_gdbm;
+use crate::ext_dba_dba_gdbm::dba_optimize_gdbm;
+use crate::ext_dba_dba_gdbm::dba_sync_gdbm;
+use crate::ext_dba_dba_gdbm::dba_update_gdbm;
+use crate::ext_dba_dba_inifile::dba_delete_inifile;
+use crate::ext_dba_dba_inifile::dba_exists_inifile;
+use crate::ext_dba_dba_inifile::dba_fetch_inifile;
+use crate::ext_dba_dba_inifile::dba_firstkey_inifile;
+use crate::ext_dba_dba_inifile::dba_info_inifile;
+use crate::ext_dba_dba_inifile::dba_nextkey_inifile;
+use crate::ext_dba_dba_inifile::dba_open_inifile;
+use crate::ext_dba_dba_inifile::dba_optimize_inifile;
+use crate::ext_dba_dba_inifile::dba_sync_inifile;
+use crate::ext_dba_dba_inifile::dba_update_inifile;
+use crate::ext_dba_dba_lmdb::dba_delete_lmdb;
+use crate::ext_dba_dba_lmdb::dba_exists_lmdb;
+use crate::ext_dba_dba_lmdb::dba_fetch_lmdb;
+use crate::ext_dba_dba_lmdb::dba_firstkey_lmdb;
+use crate::ext_dba_dba_lmdb::dba_info_lmdb;
+use crate::ext_dba_dba_lmdb::dba_nextkey_lmdb;
+use crate::ext_dba_dba_lmdb::dba_open_lmdb;
+use crate::ext_dba_dba_lmdb::dba_optimize_lmdb;
+use crate::ext_dba_dba_lmdb::dba_sync_lmdb;
+use crate::ext_dba_dba_lmdb::dba_update_lmdb;
+use crate::ext_dba_dba_ndbm::dba_delete_ndbm;
+use crate::ext_dba_dba_ndbm::dba_exists_ndbm;
+use crate::ext_dba_dba_ndbm::dba_fetch_ndbm;
+use crate::ext_dba_dba_ndbm::dba_firstkey_ndbm;
+use crate::ext_dba_dba_ndbm::dba_info_ndbm;
+use crate::ext_dba_dba_ndbm::dba_nextkey_ndbm;
+use crate::ext_dba_dba_ndbm::dba_open_ndbm;
+use crate::ext_dba_dba_ndbm::dba_optimize_ndbm;
+use crate::ext_dba_dba_ndbm::dba_sync_ndbm;
+use crate::ext_dba_dba_ndbm::dba_update_ndbm;
+use crate::ext_dba_dba_tcadb::dba_delete_tcadb;
+use crate::ext_dba_dba_tcadb::dba_exists_tcadb;
+use crate::ext_dba_dba_tcadb::dba_fetch_tcadb;
+use crate::ext_dba_dba_tcadb::dba_firstkey_tcadb;
+use crate::ext_dba_dba_tcadb::dba_info_tcadb;
+use crate::ext_dba_dba_tcadb::dba_nextkey_tcadb;
+use crate::ext_dba_dba_tcadb::dba_open_tcadb;
+use crate::ext_dba_dba_tcadb::dba_optimize_tcadb;
+use crate::ext_dba_dba_tcadb::dba_sync_tcadb;
+use crate::ext_dba_dba_tcadb::dba_update_tcadb;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -46,7 +146,7 @@ use php_zend_core::zend_objects::zend_object_std_dtor;
 use php_zend_core::zend_objects::zend_object_std_init;
 use php_zend_core::zend_list::zend_register_list_destructors_ex;
 use php_zend_core::zend_list::zend_register_persistent_resource_ex;
-use php_zend_helpers::decl4::{dba_delete_cdb, dba_delete_db1, dba_delete_db4, dba_delete_dbm, dba_delete_flatfile, dba_delete_gdbm, dba_delete_inifile, dba_delete_lmdb, dba_delete_ndbm, dba_delete_tcadb, dba_exists_cdb, dba_exists_db1, dba_exists_db4, dba_exists_dbm, dba_exists_flatfile, dba_exists_gdbm, dba_exists_inifile, dba_exists_lmdb, dba_exists_ndbm, dba_exists_tcadb, dba_fetch_cdb, dba_fetch_db1, dba_fetch_db4, dba_fetch_dbm, dba_fetch_flatfile, dba_fetch_gdbm, dba_fetch_inifile, dba_fetch_lmdb, dba_fetch_ndbm, dba_fetch_tcadb, dba_firstkey_cdb, dba_firstkey_db1, dba_firstkey_db4, dba_firstkey_dbm, dba_firstkey_flatfile, dba_firstkey_gdbm, dba_firstkey_inifile, dba_firstkey_lmdb, dba_firstkey_ndbm, dba_firstkey_tcadb, dba_info_cdb, dba_info_db1, dba_info_db4, dba_info_dbm, dba_info_flatfile, dba_info_gdbm, dba_info_inifile, dba_info_lmdb, dba_info_ndbm, dba_info_tcadb, dba_nextkey_cdb, dba_nextkey_db1, dba_nextkey_db4, dba_nextkey_dbm, dba_nextkey_flatfile, dba_nextkey_gdbm, dba_nextkey_inifile, dba_nextkey_lmdb, dba_nextkey_ndbm, dba_nextkey_tcadb, dba_open_cdb, dba_open_db1, dba_open_db4, dba_open_dbm, dba_open_flatfile, dba_open_gdbm, dba_open_inifile, dba_open_lmdb, dba_open_ndbm, dba_open_tcadb, dba_optimize_cdb, dba_optimize_db1, dba_optimize_db4, dba_optimize_dbm, dba_optimize_flatfile, dba_optimize_gdbm, dba_optimize_inifile, dba_optimize_lmdb, dba_optimize_ndbm, dba_optimize_tcadb, dba_sync_cdb, dba_sync_db1, dba_sync_db4, dba_sync_dbm, dba_sync_flatfile, dba_sync_gdbm, dba_sync_inifile, dba_sync_lmdb, dba_sync_ndbm, dba_sync_tcadb, dba_update_cdb, dba_update_db1, dba_update_db4, dba_update_dbm, dba_update_flatfile, dba_update_gdbm, dba_update_inifile, dba_update_lmdb, dba_update_ndbm, dba_update_tcadb};
+
 use php_zend_helpers::core_api2::{zend_objects_not_comparable};
 use php_c2rust_main::main_sapi::PHP_C2RUST_REAL_STARTUP;
 use php_zend_helpers::core_api::{php_error_docref, php_info_print_table_row, zend_hash_find, zend_hash_internal_pointer_reset_ex, zend_hash_move_forward_ex};
@@ -667,42 +767,42 @@ static mut handler: [dba_handler; 12] = {
             name: b"gdbm\0" as *const u8 as *const ::core::ffi::c_char,
             flags: 0 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_gdbm as *const ())
+                dba_open_gdbm
                    ,
             ),
             close: Some(dba_close_gdbm),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_gdbm as *const ())
+                dba_fetch_gdbm
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_gdbm as *const ())
+                dba_update_gdbm
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_gdbm as *const ())
+                dba_exists_gdbm
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_gdbm as *const ())
+                dba_delete_gdbm
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_gdbm as *const ())
+                dba_firstkey_gdbm
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_gdbm as *const ())
+                dba_nextkey_gdbm
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_gdbm as *const ()),
+                dba_optimize_gdbm,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_gdbm as *const ()),
+                dba_sync_gdbm,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_gdbm as *const ())
+                dba_info_gdbm
                    ,
             ),
         },
@@ -711,42 +811,42 @@ static mut handler: [dba_handler; 12] = {
             flags: 0x1 as ::core::ffi::c_int | 0x2 as ::core::ffi::c_int
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_dbm as *const ())
+                dba_open_dbm
                    ,
             ),
             close: Some(dba_close_dbm),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_dbm as *const ())
+                dba_fetch_dbm
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_dbm as *const ())
+                dba_update_dbm
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_dbm as *const ())
+                dba_exists_dbm
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_dbm as *const ())
+                dba_delete_dbm
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_dbm as *const ())
+                dba_firstkey_dbm
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_dbm as *const ())
+                dba_nextkey_dbm
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_dbm as *const ()),
+                dba_optimize_dbm,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_dbm as *const ()),
+                dba_sync_dbm,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_dbm as *const ())
+                dba_info_dbm
                    ,
             ),
         },
@@ -755,42 +855,42 @@ static mut handler: [dba_handler; 12] = {
             flags: 0x1 as ::core::ffi::c_int | 0x2 as ::core::ffi::c_int
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_ndbm as *const ())
+                dba_open_ndbm
                    ,
             ),
             close: Some(dba_close_ndbm),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_ndbm as *const ())
+                dba_fetch_ndbm
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_ndbm as *const ())
+                dba_update_ndbm
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_ndbm as *const ())
+                dba_exists_ndbm
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_ndbm as *const ())
+                dba_delete_ndbm
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_ndbm as *const ())
+                dba_firstkey_ndbm
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_ndbm as *const ())
+                dba_nextkey_ndbm
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_ndbm as *const ()),
+                dba_optimize_ndbm,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_ndbm as *const ()),
+                dba_sync_ndbm,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_ndbm as *const ())
+                dba_info_ndbm
                    ,
             ),
         },
@@ -800,42 +900,42 @@ static mut handler: [dba_handler; 12] = {
                 | (0x1 as ::core::ffi::c_int | 0x2 as ::core::ffi::c_int
                     | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int),
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_cdb as *const ())
+                dba_open_cdb
                    ,
             ),
             close: Some(dba_close_cdb),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_cdb as *const ())
+                dba_fetch_cdb
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_cdb as *const ())
+                dba_update_cdb
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_cdb as *const ())
+                dba_exists_cdb
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_cdb as *const ())
+                dba_delete_cdb
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_cdb as *const ())
+                dba_firstkey_cdb
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_cdb as *const ())
+                dba_nextkey_cdb
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_cdb as *const ()),
+                dba_optimize_cdb,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_cdb as *const ()),
+                dba_sync_cdb,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_cdb as *const ())
+                dba_info_cdb
                    ,
             ),
         },
@@ -845,42 +945,42 @@ static mut handler: [dba_handler; 12] = {
                 | (0x1 as ::core::ffi::c_int | 0x2 as ::core::ffi::c_int
                     | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int),
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_cdb as *const ())
+                dba_open_cdb
                    ,
             ),
             close: Some(dba_close_cdb),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_cdb as *const ())
+                dba_fetch_cdb
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_cdb as *const ())
+                dba_update_cdb
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_cdb as *const ())
+                dba_exists_cdb
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_cdb as *const ())
+                dba_delete_cdb
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_cdb as *const ())
+                dba_firstkey_cdb
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_cdb as *const ())
+                dba_nextkey_cdb
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_cdb as *const ()),
+                dba_optimize_cdb,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_cdb as *const ()),
+                dba_sync_cdb,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_cdb as *const ())
+                dba_info_cdb
                    ,
             ),
         },
@@ -889,42 +989,42 @@ static mut handler: [dba_handler; 12] = {
             flags: 0x1 as ::core::ffi::c_int | 0x2 as ::core::ffi::c_int
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_db1 as *const ())
+                dba_open_db1
                    ,
             ),
             close: Some(dba_close_db1),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_db1 as *const ())
+                dba_fetch_db1
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_db1 as *const ())
+                dba_update_db1
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_db1 as *const ())
+                dba_exists_db1
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_db1 as *const ())
+                dba_delete_db1
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_db1 as *const ())
+                dba_firstkey_db1
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_db1 as *const ())
+                dba_nextkey_db1
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_db1 as *const ()),
+                dba_optimize_db1,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_db1 as *const ()),
+                dba_sync_db1,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_db1 as *const ())
+                dba_info_db1
                    ,
             ),
         },
@@ -933,42 +1033,42 @@ static mut handler: [dba_handler; 12] = {
             flags: 0x1 as ::core::ffi::c_int | 0x2 as ::core::ffi::c_int
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_db4 as *const ())
+                dba_open_db4
                    ,
             ),
             close: Some(dba_close_db4),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_db4 as *const ())
+                dba_fetch_db4
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_db4 as *const ())
+                dba_update_db4
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_db4 as *const ())
+                dba_exists_db4
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_db4 as *const ())
+                dba_delete_db4
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_db4 as *const ())
+                dba_firstkey_db4
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_db4 as *const ())
+                dba_nextkey_db4
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_db4 as *const ()),
+                dba_optimize_db4,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_db4 as *const ()),
+                dba_sync_db4,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_db4 as *const ())
+                dba_info_db4
                    ,
             ),
         },
@@ -979,43 +1079,43 @@ static mut handler: [dba_handler; 12] = {
                     | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int)
                 | 0x50 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_inifile as *const ())
+                dba_open_inifile
                    ,
             ),
             close: Some(dba_close_inifile),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_inifile as *const ())
+                dba_fetch_inifile
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_inifile as *const ())
+                dba_update_inifile
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_inifile as *const ())
+                dba_exists_inifile
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_inifile as *const ())
+                dba_delete_inifile
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_inifile as *const ())
+                dba_firstkey_inifile
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_inifile as *const ())
+                dba_nextkey_inifile
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_inifile as *const ())
+                dba_optimize_inifile
                    ,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_inifile as *const ()),
+                dba_sync_inifile,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_inifile as *const ())
+                dba_info_inifile
                    ,
             ),
         },
@@ -1026,43 +1126,43 @@ static mut handler: [dba_handler; 12] = {
                     | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int)
                 | 0xd0 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_flatfile as *const ())
+                dba_open_flatfile
                    ,
             ),
             close: Some(dba_close_flatfile),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_flatfile as *const ())
+                dba_fetch_flatfile
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_flatfile as *const ())
+                dba_update_flatfile
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_flatfile as *const ())
+                dba_exists_flatfile
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_flatfile as *const ())
+                dba_delete_flatfile
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_flatfile as *const ())
+                dba_firstkey_flatfile
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_flatfile as *const ())
+                dba_nextkey_flatfile
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_flatfile as *const ())
+                dba_optimize_flatfile
                    ,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_flatfile as *const ()),
+                dba_sync_flatfile,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_flatfile as *const ())
+                dba_info_flatfile
                    ,
             ),
         },
@@ -1071,42 +1171,42 @@ static mut handler: [dba_handler; 12] = {
             flags: 0x1 as ::core::ffi::c_int | 0x2 as ::core::ffi::c_int
                 | 0x4 as ::core::ffi::c_int | 0x8 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_tcadb as *const ())
+                dba_open_tcadb
                    ,
             ),
             close: Some(dba_close_tcadb),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_tcadb as *const ())
+                dba_fetch_tcadb
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_tcadb as *const ())
+                dba_update_tcadb
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_tcadb as *const ())
+                dba_exists_tcadb
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_tcadb as *const ())
+                dba_delete_tcadb
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_tcadb as *const ())
+                dba_firstkey_tcadb
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_tcadb as *const ())
+                dba_nextkey_tcadb
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_tcadb as *const ()),
+                dba_optimize_tcadb,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_tcadb as *const ()),
+                dba_sync_tcadb,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_tcadb as *const ())
+                dba_info_tcadb
                    ,
             ),
         },
@@ -1114,42 +1214,42 @@ static mut handler: [dba_handler; 12] = {
             name: b"lmdb\0" as *const u8 as *const ::core::ffi::c_char,
             flags: 0 as ::core::ffi::c_int,
             open: Some(
-                php_zend_helpers::transmute_const(dba_open_lmdb as *const ())
+                dba_open_lmdb
                    ,
             ),
             close: Some(dba_close_lmdb),
             fetch: Some(
-                php_zend_helpers::transmute_const(dba_fetch_lmdb as *const ())
+                dba_fetch_lmdb
                    ,
             ),
             update: Some(
-                php_zend_helpers::transmute_const(dba_update_lmdb as *const ())
+                dba_update_lmdb
                    ,
             ),
             exists: Some(
-                php_zend_helpers::transmute_const(dba_exists_lmdb as *const ())
+                dba_exists_lmdb
                    ,
             ),
             delete: Some(
-                php_zend_helpers::transmute_const(dba_delete_lmdb as *const ())
+                dba_delete_lmdb
                    ,
             ),
             firstkey: Some(
-                php_zend_helpers::transmute_const(dba_firstkey_lmdb as *const ())
+                dba_firstkey_lmdb
                    ,
             ),
             nextkey: Some(
-                php_zend_helpers::transmute_const(dba_nextkey_lmdb as *const ())
+                dba_nextkey_lmdb
                    ,
             ),
             optimize: Some(
-                php_zend_helpers::transmute_const(dba_optimize_lmdb as *const ()),
+                dba_optimize_lmdb,
             ),
             sync: Some(
-                php_zend_helpers::transmute_const(dba_sync_lmdb as *const ()),
+                dba_sync_lmdb,
             ),
             info: Some(
-                php_zend_helpers::transmute_const(dba_info_lmdb as *const ())
+                dba_info_lmdb
                    ,
             ),
         },

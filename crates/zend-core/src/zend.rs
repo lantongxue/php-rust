@@ -1,3 +1,6 @@
+use crate::zend_language_scanner::compile_file;
+use crate::zend_language_scanner::compile_string;
+use crate::zend_variables::zval_ptr_dtor;
 use crate::zend_execute::execute_ex;
 use crate::zend_API::module_registry;
 use crate::zend_exceptions::zend_ce_error;
@@ -72,11 +75,11 @@ use crate::zend_stack::zend_stack_del_top;
 use crate::zend_stack::zend_stack_destroy;
 use crate::zend_stack::zend_stack_push;
 use crate::zend_stack::zend_stack_top;
-use php_zend_helpers::decl8::{compile_file, compile_string};
+
 
 use php_zend_helpers::core_api2::{_call_user_function_impl, zend_get_executed_filename, zend_get_executed_filename_ex, zend_get_executed_lineno, zend_unmangle_property_name_ex};
 use crate::zend_constants::free_zend_constant;
-use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, ap_php_snprintf, zend_hash_destroy, zend_zval_type_name, zval_get_string_func, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_safe_erealloc, _zend_hash_init, ap_php_snprintf, zend_hash_destroy, zend_zval_type_name, zval_get_string_func};
 use php_zend_helpers::alloc::{__zend_malloc, _efree, _emalloc, _emalloc_1024, _emalloc_112, _emalloc_128, _emalloc_1280, _emalloc_1536, _emalloc_16, _emalloc_160, _emalloc_1792, _emalloc_192, _emalloc_2048, _emalloc_224, _emalloc_24, _emalloc_256, _emalloc_2560, _emalloc_3072, _emalloc_32, _emalloc_320, _emalloc_384, _emalloc_40, _emalloc_448, _emalloc_48, _emalloc_512, _emalloc_56, _emalloc_64, _emalloc_640, _emalloc_768, _emalloc_8, _emalloc_80, _emalloc_896, _emalloc_96, _emalloc_huge, _emalloc_large, _erealloc, _estrndup};
 use php_zend_helpers::sys::{snprintf};
 use php_zend_helpers::sys::{__sigsetjmp, abort, exit, fopen, free, malloc, memcpy, memset, realloc, siglongjmp, strdup, strlen};
@@ -1916,7 +1919,7 @@ pub unsafe extern "C" fn zend_startup(mut utility_functions: *mut zend_utility_f
        ;
     zend_execute_internal = None;
     zend_compile_string = Some(
-        php_zend_helpers::transmute_const(compile_string as *const ())
+        compile_string
            ,
     )
        ;

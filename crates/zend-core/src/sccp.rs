@@ -1,3 +1,4 @@
+use crate::zend_variables::zval_ptr_dtor;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -38,7 +39,7 @@ use crate::zend_hash::zend_hash_index_del;
 use crate::zend_dump::zend_dump_var;
 
 use crate::zend_dump::zend_dump_ht;
-use php_zend_helpers::core_api::{_zend_new_array, zend_array_destroy, zend_array_dup, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update, zval_ptr_dtor};
+use php_zend_helpers::core_api::{_zend_new_array, zend_array_destroy, zend_array_dup, zend_hash_add_new, zend_hash_find, zend_hash_index_add_new, zend_hash_index_find, zend_hash_index_update, zend_hash_next_index_insert, zend_hash_update};
 use php_zend_helpers::alloc::{_efree, _safe_emalloc};
 use php_zend_helpers::sys::{fprintf};
 use php_zend_helpers::sys::{memcmp, memset};

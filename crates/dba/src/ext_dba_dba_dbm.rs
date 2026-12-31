@@ -1,3 +1,4 @@
+use crate::ext_dba_dba_gdbm::dba_info_gdbm;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -281,7 +282,7 @@ use php_zend_core::zend_alloc::_emalloc_96;
 use php_zend_core::zend_alloc::_emalloc_huge;
 use php_zend_core::zend_alloc::_emalloc_large;
 use php_zend_core::zend_alloc::_estrdup;
-use php_zend_helpers::decl4::{dba_info_gdbm};
+
 use php_zend_helpers::zend_gc_set_refcount;
 use php_zend_helpers::core_api::{ap_php_snprintf};
 

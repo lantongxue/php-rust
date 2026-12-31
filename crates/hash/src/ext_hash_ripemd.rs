@@ -1,4 +1,7 @@
-use php_zend_helpers::core_api3::{php_hash_copy, php_hash_serialize, php_hash_unserialize};
+
+use crate::ext_hash_hash::php_hash_copy;
+use crate::ext_hash_hash::php_hash_serialize;
+use crate::ext_hash_hash::php_hash_unserialize;
 // Opaque forward declaration (c2rust emitted this as an extern type,
 // which is unstable on stable Rust; an empty repr(C) struct is equivalent
 // for the pointer-only uses in this translation).
@@ -221,15 +224,15 @@ pub static php_hash_ripemd128_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_RIPEMD128_SPEC.as_ptr(),
@@ -298,15 +301,15 @@ pub static php_hash_ripemd160_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_RIPEMD160_SPEC.as_ptr(),
@@ -375,15 +378,15 @@ pub static php_hash_ripemd256_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_RIPEMD256_SPEC.as_ptr(),
@@ -452,15 +455,15 @@ pub static php_hash_ripemd320_ops: php_zend_helpers::SyncStatic<php_hash_ops> = 
                    ,
             )),
             hash_copy: Some(
-                php_zend_helpers::transmute_const(php_hash_copy as *const ())
+                php_hash_copy
                    ,
             ),
             hash_serialize: Some(
-                php_zend_helpers::transmute_const(php_hash_serialize as *const ())
+                php_hash_serialize
                    ,
             ),
             hash_unserialize: Some(
-                php_zend_helpers::transmute_const(php_hash_unserialize as *const ())
+                php_hash_unserialize
                    ,
             ),
             serialize_spec: PHP_RIPEMD320_SPEC.as_ptr(),

@@ -1,4 +1,6 @@
-use php_zend_helpers::decl4::{mbfl_filt_conv_common_flush, mbfl_filt_conv_illegal_output, mbfl_filt_conv_sjis_mobile_flush};
+use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfl_filt_conv_sjis_mobile_flush;
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_flush;
+use php_zend_helpers::decl4::{mbfl_filt_conv_illegal_output};
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfl_bisec_srch2;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
 use crate::ext_mbstring_libmbfl_filters_mbfilter_cjk::mbfilter_sjis_emoji_kddi2unicode;

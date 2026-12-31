@@ -1,4 +1,5 @@
-use php_zend_helpers::decl4::{mbfl_filt_conv_common_flush};
+
+use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_flush;
 use crate::ext_mbstring_libmbfl_mbfl_mbfl_convert::mbfl_filt_conv_common_ctor;
 
 pub type size_t = usize;
