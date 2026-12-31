@@ -1,3 +1,6 @@
+use crate::ext_dom_namespace_compat::php_dom_ns_is_fast;
+use crate::ext_dom_private_data::php_dom_private_data_create;
+use crate::ext_dom_tree::dom_parent_node_children;
 use crate::ext_dom_obj_map::php_dom_obj_map_noop;
 use php_zend_helpers::sys::{xmlFree};
 use php_dom_helpers::dom_modern_node_class_entry;
@@ -438,12 +441,9 @@ pub type _xmlDict = php_xml_layout::XmlDict;
 pub type _xmlHashTable = php_xml_layout::Xmlhashtable;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
-    fn php_dom_ns_is_fast(
-        nodep: *const xmlNode,
-        magic_token: *const php_dom_ns_magic_token,
-    ) -> bool;
-    fn dom_parent_node_children(obj: *mut dom_object) -> *mut zval;
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
+
+
+
     static mut php_dom_ns_is_html_magic_token: *const php_dom_ns_magic_token;
     fn htmlNewDocNoDtD(URI: *const xmlChar, ExternalID: *const xmlChar) -> htmlDocPtr;
 }

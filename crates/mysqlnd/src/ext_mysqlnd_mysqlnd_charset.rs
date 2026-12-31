@@ -3509,7 +3509,6 @@ pub unsafe fn mysqlnd_find_charset_name(
     }
     return ::core::ptr::null::<MYSQLND_CHARSET>();
 }
-#[no_mangle]
 pub unsafe fn mysqlnd_cset_escape_quotes(
     cset: *const MYSQLND_CHARSET,
     mut newstr: *mut ::core::ffi::c_char,
@@ -3561,7 +3560,6 @@ pub unsafe fn mysqlnd_cset_escape_quotes(
     *newstr = '\0' as i32 as ::core::ffi::c_char;
     return newstr.offset_from(newstr_s) as ::core::ffi::c_long as zend_ulong;
 }
-#[no_mangle]
 pub unsafe fn mysqlnd_cset_escape_slashes(
     cset: *const MYSQLND_CHARSET,
     mut newstr: *mut ::core::ffi::c_char,

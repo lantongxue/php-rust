@@ -1,4 +1,7 @@
 
+use crate::ext_mysqlnd_mysqlnd_auth::mysqlnd_run_authentication;
+use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_cset_escape_quotes;
+use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_cset_escape_slashes;
 use crate::ext_mysqlnd_mysqlnd_result::mysqlnd_query_read_result_set_header;
 use crate::ext_mysqlnd_mysqlnd_result::mysqlnd_result_init;
 use crate::ext_mysqlnd_mysqlnd_loaddata::mysqlnd_local_infile_default;
@@ -32,36 +35,12 @@ use crate::ext_mysqlnd_mysqlnd_plugin::mysqlnd_plugin_find;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_stats_values_names;
 use crate::ext_mysqlnd_mysqlnd_statistics::mysqlnd_fill_stats_hash;
 extern "C" {
-    fn mysqlnd_run_authentication(
-        conn: *mut MYSQLND_CONN_DATA,
-        user: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        passwd_len: size_t,
-        db: *const ::core::ffi::c_char,
-        db_len: size_t,
-        auth_plugin_data: MYSQLND_STRING,
-        auth_protocol: *const ::core::ffi::c_char,
-        charset_no: ::core::ffi::c_uint,
-        session_options: *const MYSQLND_SESSION_OPTIONS,
-        mysql_flags: zend_ulong,
-        silent: bool,
-        is_change_user: bool,
-    ) -> enum_func_status;
+
 
 
     static mut mysqlnd_mysqlnd_object_factory_methods: st_mysqlnd_object_factory_methods;
-    fn mysqlnd_cset_escape_slashes(
-        cset: *const MYSQLND_CHARSET,
-        newstr: *mut ::core::ffi::c_char,
-        escapestr: *const ::core::ffi::c_char,
-        escapestr_len: size_t,
-    ) -> zend_ulong;
-    fn mysqlnd_cset_escape_quotes(
-        charset: *const MYSQLND_CHARSET,
-        newstr: *mut ::core::ffi::c_char,
-        escapestr: *const ::core::ffi::c_char,
-        escapestr_len: size_t,
-    ) -> zend_ulong;
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

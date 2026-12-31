@@ -798,8 +798,7 @@ pub const MYSQLND_VERSION_ID: ::core::ffi::c_int = PHP_VERSION_ID;
 pub const MYSQLND_PLUGIN_API_VERSION: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 static mut mysqlnd_old_passwd: *const ::core::ffi::c_char = b"mysqlnd cannot connect to MySQL 4.1+ using the old insecure authentication. Please use an administration tool to reset your password with the command SET PASSWORD = PASSWORD('your_existing_password'). This will store a new, and more secure, hash value in mysql.user. If this user is used in other scripts executed by PHP 5.2 or earlier you might need to remove the old-passwords flag from your my.cnf file\0"
     as *const u8 as *const ::core::ffi::c_char;
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_run_authentication(
+pub unsafe fn mysqlnd_run_authentication(
     conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     passwd: *const ::core::ffi::c_char,
@@ -1104,8 +1103,7 @@ unsafe fn mysqlnd_switch_to_ssl_if_needed(
     );
     return ret;
 }
-#[no_mangle]
-pub unsafe extern "C" fn mysqlnd_connect_run_authentication(
+pub unsafe fn mysqlnd_connect_run_authentication(
     conn: *mut MYSQLND_CONN_DATA,
     user: *const ::core::ffi::c_char,
     passwd: *const ::core::ffi::c_char,

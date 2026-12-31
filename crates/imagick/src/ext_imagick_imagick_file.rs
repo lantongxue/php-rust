@@ -1,3 +1,4 @@
+use php_c2rust_main::main_streams::php_stream_locate_url_wrapper;
 use php_zend_core::sapi_globals::core_globals;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
 use php_c2rust_main::main_streams::_php_stream_free;
@@ -29,11 +30,7 @@ pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 pub type _MagickWand = php_zend_layout::Magickwand;
 extern "C" {
-    fn php_stream_locate_url_wrapper(
-        path: *const ::core::ffi::c_char,
-        path_for_open: *mut *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_stream_wrapper;
+
     fn MagickSetLastIterator(_: *mut MagickWand);
     fn GetPathComponent(
         _: *const ::core::ffi::c_char,

@@ -1,3 +1,5 @@
+use crate::ext_mysqlnd_mysqlnd_auth::mysqlnd_connect_run_authentication;
+use crate::ext_mysqlnd_mysqlnd_charset::mysqlnd_find_charset_nr;
 use crate::ext_mysqlnd_mysqlnd_alloc::mysqlnd_allocator;
 use php_zend_core::zend_alloc::_efree;
 use php_zend_core::zend::zend_spprintf;
@@ -6,21 +8,8 @@ use php_zend_helpers::core_api::{php_error_docref};
 
 use php_zend_helpers::sys::{getpid};
 extern "C" {
-    fn mysqlnd_find_charset_nr(charsetno: ::core::ffi::c_uint) -> *const MYSQLND_CHARSET;
-    fn mysqlnd_connect_run_authentication(
-        conn: *mut MYSQLND_CONN_DATA,
-        user: *const ::core::ffi::c_char,
-        passwd: *const ::core::ffi::c_char,
-        db: *const ::core::ffi::c_char,
-        db_len: size_t,
-        passwd_len: size_t,
-        authentication_plugin_data: MYSQLND_STRING,
-        authentication_protocol: *const ::core::ffi::c_char,
-        charset_no: ::core::ffi::c_uint,
-        server_capabilities: size_t,
-        session_options: *const MYSQLND_SESSION_OPTIONS,
-        mysql_flags: zend_ulong,
-    ) -> enum_func_status;
+
+
 }
 pub type size_t = usize;
 pub type __int8_t = i8;

@@ -1,3 +1,4 @@
+use crate::ext_pdo_pdo_dbh::pdo_get_long_param;
 use php_zend_core::sapi_globals::core_globals;
 use crate::ext_pdo_sqlite_sqlite_statement::sqlite_stmt_methods;
 use php_c2rust_main::main_fopen_wrappers::expand_filepath;
@@ -63,7 +64,7 @@ use php_zend_helpers::sys::{free, strcmp, strlen, strncasecmp};
 use crate::ext_pdo_pdo_dbh::pdo_throw_exception;
 use crate::ext_pdo_sqlite_sqlite_sql_parser::pdo_sqlite_scanner;
 extern "C" {
-    fn pdo_get_long_param(lval: *mut zend_long, value: *const zval) -> bool;
+
     fn sqlite3_close_v2(_: *mut sqlite3) -> ::core::ffi::c_int;
     fn sqlite3_exec(
         _: *mut sqlite3,

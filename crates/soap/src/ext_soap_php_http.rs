@@ -1,3 +1,7 @@
+use php_c2rust_main::main_streams::php_stream_locate_url_wrapper;
+use php_c2rust_standard::ext_standard_file::php_le_stream_context;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_get_parser;
+use php_c2rust_uri::ext_uri_php_uri::php_uri_parse_to_struct;
 // Opaque forward declarations (c2rust emitted these as extern types,
 // which are unstable on stable Rust; empty repr(C) structs are equivalent
 // for the pointer-only uses in this translation).
@@ -44,20 +48,10 @@ pub type _zend_strtod_bigint = php_zend_layout::ZendStrtodBigint;
 pub type _zend_fiber = php_zend_layout::ZendFiber;
 pub type _zend_fiber_context = php_zend_layout::ZendFiberContext;
 extern "C" {
-    fn php_uri_parse_to_struct(
-        uri_parser: *const php_uri_parser,
-        uri_str: *const ::core::ffi::c_char,
-        uri_str_len: size_t,
-        read_mode: php_uri_component_read_mode,
-        silent: bool,
-    ) -> *mut php_uri;
-    fn php_uri_get_parser(uri_parser_name: *mut zend_string) -> *const php_uri_parser;
-    fn php_le_stream_context() -> ::core::ffi::c_int;
-    fn php_stream_locate_url_wrapper(
-        path: *const ::core::ffi::c_char,
-        path_for_open: *mut *const ::core::ffi::c_char,
-        options: ::core::ffi::c_int,
-    ) -> *mut php_stream_wrapper;
+
+
+
+
 }
 pub type size_t = usize;
 pub type __uint8_t = u8;

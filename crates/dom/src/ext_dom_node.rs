@@ -1,3 +1,4 @@
+use crate::ext_dom_private_data::php_dom_private_data_create;
 // Round 499: `zend_call_stack_position` (Zend/zend_call_stack.h static
 // inline) failed to translate in this TU; same faithful stand-in as
 // ext_mbstring_mbstring.rs (address of a stack slot).
@@ -86,7 +87,7 @@ pub type _xmlXPathCompExpr = php_xml_layout::Xmlxpathcompexpr;
 pub type php_dom_ns_magic_token = php_zend_layout::PhpDomNsMagicToken;
 extern "C" {
     static mut php_dom_ns_is_xmlns_magic_token: *const php_dom_ns_magic_token;
-    fn php_dom_private_data_create() -> *mut php_dom_private_data;
+
     fn xmlAllocOutputBuffer(encoder: xmlCharEncodingHandlerPtr) -> xmlOutputBufferPtr;
     fn xmlOutputBufferCreateFilename(
         URI: *const ::core::ffi::c_char,
