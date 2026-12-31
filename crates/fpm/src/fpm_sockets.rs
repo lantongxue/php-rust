@@ -24,10 +24,7 @@ pub type sockaddr_dl = php_zend_layout::SockaddrDl;
 pub type sockaddr_ax25 = php_zend_layout::SockaddrAx25;
 pub type sockaddr_at = php_zend_layout::SockaddrAt;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
-#[repr(C)]
-pub struct fpm_child_s {
-    _private: [u8; 0],
-}
+pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
 extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn fpm_unix_set_socket_permissions(

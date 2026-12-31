@@ -31,10 +31,7 @@ use crate::zlog::zlog_set_buffering;
 pub type _zend_unserialize_data = php_zend_layout::ZendUnserializeData;
 pub type _zend_serialize_data = php_zend_layout::ZendSerializeData;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
-#[repr(C)]
-pub struct fpm_child_s {
-    _private: [u8; 0],
-}
+pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
 extern "C" {
     fn fpm_worker_pool_free(wp: *mut fpm_worker_pool_s);
     fn fpm_worker_pool_alloc() -> *mut fpm_worker_pool_s;

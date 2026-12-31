@@ -14,10 +14,7 @@ use php_zend_helpers::sys::{close, exit, getpid, read, strdup, strlen};
 use crate::fpm_clock::fpm_clock_init;
 pub type fpm_event_s = php_zend_layout::FpmEventSV2;
 pub type fpm_scoreboard_s = php_zend_layout::FpmScoreboardSV2;
-#[repr(C)]
-pub struct fpm_child_s {
-    _private: [u8; 0],
-}
+pub type fpm_child_s = php_zend_layout::NominalFpmChild<fpm_worker_pool_config_s, fpm_address_domain, uid_t, gid_t, fpm_scoreboard_s, php_zend_layout::ZlogStreamBuffer>;
 extern "C" {
     static mut fpm_worker_all_pools: *mut fpm_worker_pool_s;
     fn strtoumax(
