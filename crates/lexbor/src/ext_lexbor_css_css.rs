@@ -6,7 +6,10 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_malloc, lexbor_mraw_init, lexbor_str_append, lexbor_str_init};
+use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_malloc;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_append;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init;
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_mraw_init};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_create;
 use php_zend_helpers::sys::{memcpy};
 use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_init;

@@ -6,7 +6,8 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_realloc, lexbor_str_data_casecmp};
+use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_realloc;
+use php_lexbor_helpers::decl::{lexbor_str_data_casecmp};
 use php_c2rust_lexbor_ext::ext_lexbor_strtod::lexbor_strtod_internal;
 use php_zend_helpers::sys::{memcpy};
 use crate::ext_lexbor_css_syntax_syntax::lxb_css_syntax_codepoint_to_ascii;

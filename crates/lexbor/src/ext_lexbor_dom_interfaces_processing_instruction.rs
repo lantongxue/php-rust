@@ -6,7 +6,9 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lexbor_str_destroy};
+
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_destroy;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
 use crate::ext_lexbor_dom_interfaces_character_data::lxb_dom_character_data_interface_destroy;
 use crate::ext_lexbor_dom_interfaces_character_data::lxb_dom_character_data_interface_copy;

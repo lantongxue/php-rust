@@ -116,7 +116,8 @@ pub type lxb_html_table_col_element_t = lxb_html_table_col_element;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_node_interface_destroy};
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_lexbor_helpers::decl::{lxb_dom_node_interface_destroy};
 use php_lexbor_helpers::lxb_html_document_original_ref;
 #[no_mangle]
 

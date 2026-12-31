@@ -82,7 +82,8 @@ pub type lxb_dom_document_fragment_t = lxb_dom_document_fragment;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_node_interface_destroy};
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_lexbor_helpers::decl::{lxb_dom_node_interface_destroy};
 use php_lexbor_helpers::lxb_dom_document_owner;
 #[no_mangle]
 pub unsafe extern "C" fn lxb_dom_document_fragment_interface_create(

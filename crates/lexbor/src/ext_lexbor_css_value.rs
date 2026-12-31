@@ -6,7 +6,8 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_shs_entry_get_lower_static};
+
+use php_c2rust_lexbor_ext::ext_lexbor_shs::lexbor_shs_entry_get_lower_static;
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_long_to_data;
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_res_map_hex_to_char_lowercase;

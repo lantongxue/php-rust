@@ -131,7 +131,12 @@ unsafe fn lxb_dom_document_destroy_struct(
 ) -> *mut ::core::ffi::c_void {
     return lexbor_mraw_free((*document).mraw, structure);
 }
-use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lexbor_mraw_free, lexbor_str_destroy, lexbor_str_init, lexbor_str_realloc, lexbor_str_strip_collapse_whitespace, lxb_dom_node_interface_destroy};
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_realloc;
+use php_lexbor_helpers::decl::{lexbor_str_strip_collapse_whitespace, lxb_dom_node_interface_destroy};
 use php_lexbor_helpers::lxb_html_document_original_ref;
 use php_zend_helpers::sys::{memcpy};
 #[no_mangle]

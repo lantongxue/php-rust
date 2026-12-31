@@ -103,7 +103,9 @@ pub type lxb_html_window_t = lxb_html_window;
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
-use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lexbor_mraw_free};
+
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
 use php_lexbor_helpers::lxb_html_document_original_ref;
 
 pub unsafe fn lxb_html_window_create(

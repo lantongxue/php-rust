@@ -6,7 +6,15 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_dobject_free, lexbor_free, lexbor_malloc, lexbor_mraw_alloc, lexbor_mraw_free, lexbor_shs_entry_get_lower_static, lexbor_str_append, lexbor_str_init, lexbor_str_realloc};
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_free;
+use php_c2rust_lexbor_ext::ext_lexbor_memory::lexbor_malloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_alloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
+use php_c2rust_lexbor_ext::ext_lexbor_shs::lexbor_shs_entry_get_lower_static;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_append;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_realloc;
+use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_free};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_float_to_data;
 use php_zend_helpers::sys::{memcpy, memset};
 use php_c2rust_lexbor_ext::ext_lexbor_conv::lexbor_conv_dec_to_hex;

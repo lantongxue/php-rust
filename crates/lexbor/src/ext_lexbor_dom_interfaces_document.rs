@@ -6,7 +6,12 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_mraw_calloc, lexbor_mraw_free, lexbor_mraw_init, lexbor_str_append, lexbor_str_destroy, lexbor_str_init, lxb_dom_cdata_section_interface_destroy, lxb_dom_document_fragment_interface_create, lxb_dom_interface_clone, lxb_dom_interface_create, lxb_dom_node_insert_child, lxb_dom_node_interface_destroy, lxb_dom_processing_instruction_interface_destroy};
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_free;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_append;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init;
+use php_lexbor_helpers::decl::{lexbor_calloc, lexbor_free, lexbor_mraw_init, lxb_dom_cdata_section_interface_destroy, lxb_dom_document_fragment_interface_create, lxb_dom_interface_clone, lxb_dom_interface_create, lxb_dom_node_insert_child, lxb_dom_node_interface_destroy, lxb_dom_processing_instruction_interface_destroy};
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_create;
 use php_zend_helpers::sys::{memchr, memcmp, strlen};
 use php_c2rust_lexbor_ext::ext_lexbor_hash::lexbor_hash_init;

@@ -6,7 +6,8 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lxb_dom_text_interface_destroy};
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_lexbor_helpers::decl::{lxb_dom_text_interface_destroy};
 use crate::ext_lexbor_dom_interfaces_text::lxb_dom_text_interface_copy;
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
 pub type lxb_dom_element = php_lexbor_layout::LxbDomElementV2;

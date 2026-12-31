@@ -30,7 +30,8 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();
 pub const LEXBOR_HASH_SHORT_SIZE: ::core::ffi::c_int = 16 as ::core::ffi::c_int;
-use php_lexbor_helpers::decl::{lexbor_dobject_calloc, lexbor_dobject_free};
+use php_c2rust_lexbor_ext::ext_lexbor_dobject::lexbor_dobject_free;
+use php_lexbor_helpers::decl::{lexbor_dobject_calloc};
 use php_lexbor_helpers::lexbor_hash_entry_str;
 use php_zend_helpers::sys::{memset};
 

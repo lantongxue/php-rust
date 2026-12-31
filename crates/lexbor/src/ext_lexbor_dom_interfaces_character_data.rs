@@ -6,7 +6,11 @@
     unused_assignments,
     unused_mut
 )]
-use php_lexbor_helpers::decl::{lexbor_mraw_calloc, lexbor_str_destroy, lexbor_str_init, lexbor_str_realloc, lxb_dom_node_interface_copy, lxb_dom_node_interface_destroy};
+use php_c2rust_lexbor_ext::ext_lexbor_mraw::lexbor_mraw_calloc;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_destroy;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_init;
+use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_realloc;
+use php_lexbor_helpers::decl::{lxb_dom_node_interface_copy, lxb_dom_node_interface_destroy};
 use php_c2rust_lexbor_ext::ext_lexbor_str::lexbor_str_copy;
 use php_zend_helpers::sys::{memcpy};
 pub type lxb_dom_document_css = php_lexbor_layout::LxbDomDocumentCssOpaque;
