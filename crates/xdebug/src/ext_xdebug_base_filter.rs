@@ -312,18 +312,7 @@ pub unsafe extern "C" fn xdebug_is_stack_frame_filtered(
     }
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_is_top_stack_frame_filtered(
-    mut filter_type: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    let mut fse: *mut function_stack_entry = ::core::ptr::null_mut::<
-        function_stack_entry,
-    >();
-    fse = xdebug_vector_element_get(
-        xdebug_globals.globals.base.stack,
-        (*xdebug_globals.globals.base.stack).count.wrapping_sub(1 as size_t),
-    ) as *mut function_stack_entry;
-    return xdebug_is_stack_frame_filtered(filter_type, fse);
-}
+
 pub unsafe fn xdebug_filter_register_constants(
     mut type_0: ::core::ffi::c_int,
     mut module_number: ::core::ffi::c_int,

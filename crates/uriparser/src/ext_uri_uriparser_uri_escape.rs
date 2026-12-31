@@ -17,20 +17,7 @@ pub const URI_BR_TO_LF: UriBreakConversionEnum = 0;
 pub type UriBreakConversion = UriBreakConversionEnum;
 pub const URI_TRUE: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const URI_FALSE: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-pub unsafe fn uriEscapeA(
-    mut in_0: *const ::core::ffi::c_char,
-    mut out: *mut ::core::ffi::c_char,
-    mut spaceToPlus: UriBool,
-    mut normalizeBreaks: UriBool,
-) -> *mut ::core::ffi::c_char {
-    return uriEscapeExA(
-        in_0,
-        ::core::ptr::null::<::core::ffi::c_char>(),
-        out,
-        spaceToPlus,
-        normalizeBreaks,
-    );
-}
+
 pub unsafe fn uriEscapeExA(
     mut inFirst: *const ::core::ffi::c_char,
     mut inAfterLast: *const ::core::ffi::c_char,
@@ -164,11 +151,7 @@ pub unsafe fn uriEscapeExA(
         read = read.offset(1);
     };
 }
-pub unsafe fn uriUnescapeInPlaceA(
-    mut inout: *mut ::core::ffi::c_char,
-) -> *const ::core::ffi::c_char {
-    return uriUnescapeInPlaceExA(inout, URI_FALSE, URI_BR_DONT_TOUCH);
-}
+
 pub unsafe fn uriUnescapeInPlaceExA(
     mut inout: *mut ::core::ffi::c_char,
     mut plusToSpace: UriBool,
@@ -326,20 +309,7 @@ pub unsafe fn uriUnescapeInPlaceExA(
         }
     };
 }
-pub unsafe fn uriEscapeW(
-    mut in_0: *const wchar_t,
-    mut out: *mut wchar_t,
-    mut spaceToPlus: UriBool,
-    mut normalizeBreaks: UriBool,
-) -> *mut wchar_t {
-    return uriEscapeExW(
-        in_0,
-        ::core::ptr::null::<wchar_t>(),
-        out,
-        spaceToPlus,
-        normalizeBreaks,
-    );
-}
+
 pub unsafe fn uriEscapeExW(
     mut inFirst: *const wchar_t,
     mut inAfterLast: *const wchar_t,
@@ -469,9 +439,7 @@ pub unsafe fn uriEscapeExW(
         read = read.offset(1);
     };
 }
-pub unsafe fn uriUnescapeInPlaceW(mut inout: *mut wchar_t) -> *const wchar_t {
-    return uriUnescapeInPlaceExW(inout, URI_FALSE, URI_BR_DONT_TOUCH);
-}
+
 pub unsafe fn uriUnescapeInPlaceExW(
     mut inout: *mut wchar_t,
     mut plusToSpace: UriBool,

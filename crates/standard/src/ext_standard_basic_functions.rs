@@ -5029,24 +5029,7 @@ pub unsafe fn zif_error_log(
     }
     (*return_value).u1.type_info = IS_TRUE as uint32_t;
 }
-pub unsafe fn _php_error_log(
-    mut opt_err: ::core::ffi::c_int,
-    mut message: *const ::core::ffi::c_char,
-    mut opt: *const ::core::ffi::c_char,
-    mut headers: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return _php_error_log_ex(
-        opt_err,
-        message,
-        if opt_err == 3 as ::core::ffi::c_int {
-            strlen(message)
-        } else {
-            0 as size_t
-        },
-        opt,
-        headers,
-    );
-}
+
 pub unsafe fn _php_error_log_ex(
     mut opt_err: ::core::ffi::c_int,
     mut message: *const ::core::ffi::c_char,

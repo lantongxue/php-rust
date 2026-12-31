@@ -3110,17 +3110,7 @@ pub unsafe fn zim_Uri_WhatWg_Url_getUnicodeHost(
         PHP_URI_COMPONENT_READ_MODE_NORMALIZED_UNICODE,
     );
 }
-pub unsafe fn zim_Uri_WhatWg_Url_getFragment(
-    mut execute_data: *mut zend_execute_data,
-    mut return_value: *mut zval,
-) {
-    php_uri_property_read_helper(
-        execute_data,
-        return_value,
-        PHP_URI_PROPERTY_NAME_FRAGMENT,
-        PHP_URI_COMPONENT_READ_MODE_NORMALIZED_UNICODE,
-    );
-}
+
 pub unsafe fn zim_Uri_WhatWg_Url_equals(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

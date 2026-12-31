@@ -17,51 +17,7 @@ pub const LOCK_SH: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
 pub const LOCK_EX: ::core::ffi::c_int = 2 as ::core::ffi::c_int;
 pub const LOCK_UN: ::core::ffi::c_int = 8 as ::core::ffi::c_int;
 pub const LOCK_NB: ::core::ffi::c_int = 4 as ::core::ffi::c_int;
-pub unsafe fn php_flock(
-    mut fd: ::core::ffi::c_int,
-    mut operation: ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    let mut flck: flock = flock {
-        l_type: 0,
-        l_whence: 0,
-        l_start: 0,
-        l_len: 0,
-        l_pid: 0,
-    };
-    let mut ret: ::core::ffi::c_int = 0;
-    flck.l_len = 0 as __off_t;
-    flck.l_start = flck.l_len;
-    flck.l_whence = SEEK_SET as ::core::ffi::c_short;
-    if php_zend_type_core::flags_any_set(operation, LOCK_SH) {
-        flck.l_type = F_RDLCK as ::core::ffi::c_short;
-    } else if php_zend_type_core::flags_any_set(operation, LOCK_EX) {
-        flck.l_type = F_WRLCK as ::core::ffi::c_short;
-    } else if php_zend_type_core::flags_any_set(operation, LOCK_UN) {
-        flck.l_type = F_UNLCK as ::core::ffi::c_short;
-    } else {
-        *__errno_location() = EINVAL;
-        return -(1 as ::core::ffi::c_int);
-    }
-    ret = fcntl(
-        fd,
-        if php_zend_type_core::flags_any_set(operation, LOCK_NB) {
-            F_SETLK
-        } else {
-            F_SETLKW
-        },
-        &raw mut flck,
-    );
-    if php_zend_type_core::flags_any_set(operation, LOCK_NB)
-        && ret == -(1 as ::core::ffi::c_int)
-        && (*__errno_location() == EACCES || *__errno_location() == EAGAIN)
-    {
-        *__errno_location() = EWOULDBLOCK;
-    }
-    if ret != -(1 as ::core::ffi::c_int) {
-        ret = 0 as ::core::ffi::c_int;
-    }
-    return ret;
-}
+
 pub const EWOULDBLOCK: ::core::ffi::c_int = EAGAIN;
 pub const EAGAIN: ::core::ffi::c_int = 11 as ::core::ffi::c_int;
 pub const EACCES: ::core::ffi::c_int = 13 as ::core::ffi::c_int;

@@ -744,10 +744,7 @@ pub unsafe fn xdebug_func_dtor_by_ref(mut elem: *mut xdebug_func) {
         zend_string_release((*elem).include_filename as *mut zend_string);
     }
 }
-pub unsafe fn xdebug_func_dtor(mut elem: *mut xdebug_func) {
-    xdebug_func_dtor_by_ref(elem);
-    free(elem as *mut ::core::ffi::c_void);
-}
+
 unsafe fn function_stack_entry_dtor(mut elem: *mut ::core::ffi::c_void) {
     let mut i: ::core::ffi::c_uint = 0;
     let mut e: *mut function_stack_entry = elem as *mut function_stack_entry;
@@ -2336,15 +2333,7 @@ pub unsafe fn xdebug_base_minit(
     xdebug_globals.globals.base.control_socket_last_trigger = 0 as zend_long;
     xdebug_base_overloaded_functions_setup();
 }
-pub unsafe fn xdebug_base_mshutdown() {
-    zend_compile_file = old_compile_file;
-    zend_execute_ex = xdebug_old_execute_ex;
-    zend_execute_internal = xdebug_old_execute_internal;
-    zend_error_cb = xdebug_old_error_cb;
-    if php_zend_type_core::ptr_is_present(xdebug_globals.globals.base.private_tmp.is_null()) {
-        free(xdebug_globals.globals.base.private_tmp as *mut ::core::ffi::c_void);
-    }
-}
+
 pub unsafe fn xdebug_base_post_startup() {
     old_compile_file = zend_compile_file;
     zend_compile_file = Some(

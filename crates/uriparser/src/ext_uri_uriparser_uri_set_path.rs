@@ -356,18 +356,7 @@ pub unsafe extern "C" fn uriSetPathMmA(
     res = uriInternalSetPathA(uri, first, afterLast, memory);
     return res;
 }
-pub unsafe fn uriSetPathA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriSetPathMmA(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriIsWellFormedPathW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -625,18 +614,7 @@ pub unsafe fn uriSetPathMmW(
     res = uriInternalSetPathW(uri, first, afterLast, memory);
     return res;
 }
-pub unsafe fn uriSetPathW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriSetPathMmW(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

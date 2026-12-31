@@ -3703,21 +3703,7 @@ pub unsafe fn zif_base_convert(
             IS_STRING_EX
         }) as uint32_t;
 }
-pub unsafe fn _php_math_number_format(
-    mut d: ::core::ffi::c_double,
-    mut dec: ::core::ffi::c_int,
-    mut dec_point: ::core::ffi::c_char,
-    mut thousand_sep: ::core::ffi::c_char,
-) -> *mut zend_string {
-    return _php_math_number_format_ex(
-        d,
-        dec,
-        &raw mut dec_point,
-        1 as size_t,
-        &raw mut thousand_sep,
-        1 as size_t,
-    );
-}
+
 pub unsafe fn _php_math_number_format_ex(
     mut d: ::core::ffi::c_double,
     mut dec: ::core::ffi::c_int,

@@ -1280,50 +1280,7 @@ pub unsafe fn zend_ast_create_4(
     (*ast).lineno = lineno;
     return ast;
 }
-pub unsafe fn zend_ast_create_5(
-    mut kind: zend_ast_kind,
-    mut child1: *mut zend_ast,
-    mut child2: *mut zend_ast,
-    mut child3: *mut zend_ast,
-    mut child4: *mut zend_ast,
-    mut child5: *mut zend_ast,
-) -> *mut zend_ast {
-    let mut ast: *mut zend_ast = ::core::ptr::null_mut::<zend_ast>();
-    let mut lineno: uint32_t = 0;
-    ast = zend_ast_alloc(zend_ast_size(5 as uint32_t)) as *mut zend_ast;
-    (*ast).kind = kind;
-    (*ast).attr = 0 as zend_ast_attr;
-    let ref mut fresh10 =
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(0 as ::core::ffi::c_int as isize);
-    *fresh10 = child1;
-    let ref mut fresh11 =
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(1 as ::core::ffi::c_int as isize);
-    *fresh11 = child2;
-    let ref mut fresh12 =
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(2 as ::core::ffi::c_int as isize);
-    *fresh12 = child3;
-    let ref mut fresh13 =
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(3 as ::core::ffi::c_int as isize);
-    *fresh13 = child4;
-    let ref mut fresh14 =
-        *(&raw mut (*ast).child as *mut *mut zend_ast).offset(4 as ::core::ffi::c_int as isize);
-    *fresh14 = child5;
-    if crate::zend_type_core::ptr_is_present(child1.is_null()) {
-        lineno = zend_ast_get_lineno(child1);
-    } else if crate::zend_type_core::ptr_is_present(child2.is_null()) {
-        lineno = zend_ast_get_lineno(child2);
-    } else if crate::zend_type_core::ptr_is_present(child3.is_null()) {
-        lineno = zend_ast_get_lineno(child3);
-    } else if crate::zend_type_core::ptr_is_present(child4.is_null()) {
-        lineno = zend_ast_get_lineno(child4);
-    } else if crate::zend_type_core::ptr_is_present(child5.is_null()) {
-        lineno = zend_ast_get_lineno(child5);
-    } else {
-        lineno = compiler_globals.zend_lineno as uint32_t;
-    }
-    (*ast).lineno = lineno;
-    return ast;
-}
+
 pub unsafe fn zend_ast_create_va(
     mut kind: zend_ast_kind,
     mut attr: zend_ast_attr,
@@ -3109,17 +3066,7 @@ pub unsafe fn zend_ast_evaluate_inner(
     }
     return ret;
 }
-pub unsafe fn zend_ast_evaluate(
-    mut result: *mut zval,
-    mut ast: *mut zend_ast,
-    mut scope: *mut zend_class_entry,
-) -> zend_result {
-    let mut ctx: zend_ast_evaluate_ctx = zend_ast_evaluate_ctx {
-        had_side_effects: false,
-    };
-    let mut short_circuited: bool = false;
-    return zend_ast_evaluate_ex(result, ast, scope, &raw mut short_circuited, &raw mut ctx);
-}
+
 unsafe fn zend_ast_tree_size(mut ast: *mut zend_ast) -> size_t {
     let mut size: size_t = 0;
     if (*ast).kind as ::core::ffi::c_int == ZEND_AST_ZVAL as ::core::ffi::c_int

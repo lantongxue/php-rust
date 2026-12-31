@@ -1187,12 +1187,7 @@ pub unsafe fn php_combined_lcg() -> ::core::ffi::c_double {
     }
     return z as uint64_t as ::core::ffi::c_double * 4.656613e-10f64;
 }
-pub unsafe fn php_mt_srand(mut seed: uint32_t) {
-    php_random_mt19937_seed32(
-        php_random_default_status() as *mut php_random_status_state_mt19937,
-        seed,
-    );
-}
+
 pub unsafe fn php_mt_rand() -> uint32_t {
     return php_random_algo_mt19937
         .generate

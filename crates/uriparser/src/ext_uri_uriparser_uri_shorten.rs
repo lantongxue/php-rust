@@ -290,20 +290,7 @@ unsafe fn uriRemoveBaseUriImplA(
     (*dest).fragment = (*absSource).fragment;
     return URI_SUCCESS;
 }
-pub unsafe fn uriRemoveBaseUriA(
-    mut dest: *mut UriUriA,
-    mut absSource: *const UriUriA,
-    mut absBase: *const UriUriA,
-    mut domainRootMode: UriBool,
-) -> ::core::ffi::c_int {
-    return uriRemoveBaseUriMmA(
-        dest,
-        absSource,
-        absBase,
-        domainRootMode,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriRemoveBaseUriMmA(
     mut dest: *mut UriUriA,
     mut absSource: *const UriUriA,
@@ -533,20 +520,7 @@ unsafe fn uriRemoveBaseUriImplW(
     (*dest).fragment = (*absSource).fragment;
     return URI_SUCCESS;
 }
-pub unsafe fn uriRemoveBaseUriW(
-    mut dest: *mut UriUriW,
-    mut absSource: *const UriUriW,
-    mut absBase: *const UriUriW,
-    mut domainRootMode: UriBool,
-) -> ::core::ffi::c_int {
-    return uriRemoveBaseUriMmW(
-        dest,
-        absSource,
-        absBase,
-        domainRootMode,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriRemoveBaseUriMmW(
     mut dest: *mut UriUriW,
     mut absSource: *const UriUriW,

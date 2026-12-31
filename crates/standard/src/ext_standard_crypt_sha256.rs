@@ -32,54 +32,7 @@ pub unsafe fn php_sha256_crypt_r(
         _ => ::core::ptr::null_mut(),
     }
 }
-pub unsafe fn php_sha256_crypt(
-    mut key: *const ::core::ffi::c_char,
-    mut salt: *const ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_char {
-    static mut buffer: *mut ::core::ffi::c_char = ::core::ptr::null::<
-        ::core::ffi::c_char,
-    >() as *mut ::core::ffi::c_char;
-    static mut buflen: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut needed: ::core::ffi::c_int = (::core::mem::size_of::<
-        [::core::ffi::c_char; 4],
-    >() as usize)
-        .wrapping_sub(1 as usize)
-        .wrapping_add(::core::mem::size_of::<[::core::ffi::c_char; 8]>() as usize)
-        .wrapping_add(9 as usize)
-        .wrapping_add(1 as usize)
-        .wrapping_add(strlen(salt) as ::core::ffi::c_int as usize)
-        .wrapping_add(1 as usize)
-        .wrapping_add(43 as usize)
-        .wrapping_add(1 as usize) as ::core::ffi::c_int;
-    let mut current_block_5: u64;
-    if buflen < needed {
-        current_block_5 = 16668937799742929182;
-    } else {
-        current_block_5 = 11875828834189669668;
-    }
-    match current_block_5 {
-        16668937799742929182 => {
-            let mut new_buffer: *mut ::core::ffi::c_char = realloc(
-                buffer as *mut ::core::ffi::c_void,
-                needed as size_t,
-            ) as *mut ::core::ffi::c_char;
-            let mut current_block_1: u64;
-            if php_zend_type_core::ptr_is_absent(new_buffer.is_null()) {
-                current_block_1 = 4988723283678924448;
-            } else {
-                current_block_1 = 10680521327981672866;
-            }
-            match current_block_1 {
-                10680521327981672866 => {}
-                _ => return ::core::ptr::null_mut::<::core::ffi::c_char>(),
-            }
-            buffer = new_buffer;
-            buflen = needed;
-        }
-        _ => {}
-    }
-    return php_sha256_crypt_r(key, salt, buffer, buflen);
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

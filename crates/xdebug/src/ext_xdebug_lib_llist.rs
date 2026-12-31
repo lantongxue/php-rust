@@ -60,38 +60,7 @@ pub unsafe fn xdebug_llist_insert_next(
     (*l).size = (*l).size.wrapping_add(1);
     return 1 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_llist_insert_prev(
-    mut l: *mut xdebug_llist,
-    mut e: *mut xdebug_llist_element,
-    mut p: *const ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    let mut ne: *mut xdebug_llist_element = ::core::ptr::null_mut::<
-        xdebug_llist_element,
-    >();
-    if php_zend_type_core::ptr_is_absent(e.is_null()) {
-        e = (*l).head;
-    }
-    ne = malloc(::core::mem::size_of::<xdebug_llist_element>() as size_t)
-        as *mut xdebug_llist_element;
-    (*ne).ptr = p as *mut ::core::ffi::c_void;
-    if php_zend_type_core::value_is_zero((*l).size) {
-        (*l).head = ne;
-        (*(*l).head).prev = ::core::ptr::null_mut::<_xdebug_llist_element>();
-        (*(*l).head).next = ::core::ptr::null_mut::<_xdebug_llist_element>();
-        (*l).tail = ne;
-    } else {
-        (*ne).next = e as *mut _xdebug_llist_element;
-        (*ne).prev = (*e).prev;
-        if php_zend_type_core::ptr_is_present((*e).prev.is_null()) {
-            (*(*e).prev).next = ne as *mut _xdebug_llist_element;
-        } else {
-            (*l).head = ne;
-        }
-        (*e).prev = ne as *mut _xdebug_llist_element;
-    }
-    (*l).size = (*l).size.wrapping_add(1);
-    return 0 as ::core::ffi::c_int;
-}
+
 pub unsafe fn xdebug_llist_remove(
     mut l: *mut xdebug_llist,
     mut e: *mut xdebug_llist_element,
@@ -122,46 +91,9 @@ pub unsafe fn xdebug_llist_remove(
     (*l).size = (*l).size.wrapping_sub(1);
     return 0 as ::core::ffi::c_int;
 }
-pub unsafe fn xdebug_llist_remove_next(
-    mut l: *mut xdebug_llist,
-    mut e: *mut xdebug_llist_element,
-    mut user: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    return xdebug_llist_remove(l, (*e).next as *mut xdebug_llist_element, user);
-}
-pub unsafe fn xdebug_llist_remove_prev(
-    mut l: *mut xdebug_llist,
-    mut e: *mut xdebug_llist_element,
-    mut user: *mut ::core::ffi::c_void,
-) -> ::core::ffi::c_int {
-    return xdebug_llist_remove(l, (*e).prev as *mut xdebug_llist_element, user);
-}
-pub unsafe fn xdebug_llist_jump(
-    mut l: *mut xdebug_llist,
-    mut where_0: ::core::ffi::c_int,
-    mut pos: ::core::ffi::c_int,
-) -> *mut xdebug_llist_element {
-    let mut e: *mut xdebug_llist_element = ::core::ptr::null_mut::<
-        xdebug_llist_element,
-    >();
-    let mut i: ::core::ffi::c_int = 0;
-    if where_0 == LIST_HEAD {
-        e = (*l).head;
-        i = 0 as ::core::ffi::c_int;
-        while i < pos {
-            e = (*e).next as *mut xdebug_llist_element;
-            i += 1;
-        }
-    } else if where_0 == LIST_TAIL {
-        e = (*l).tail;
-        i = 0 as ::core::ffi::c_int;
-        while i < pos {
-            e = (*e).prev as *mut xdebug_llist_element;
-            i += 1;
-        }
-    }
-    return e;
-}
+
+
+
 pub unsafe fn xdebug_llist_count(mut l: *mut xdebug_llist) -> size_t {
     return (*l).size;
 }

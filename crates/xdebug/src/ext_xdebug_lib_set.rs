@@ -74,13 +74,4 @@ pub unsafe fn xdebug_set_in_ex(
     bit = position.wrapping_rem(8 as ::core::ffi::c_uint);
     return *byte as ::core::ffi::c_int & (1 as ::core::ffi::c_int) << bit;
 }
-pub unsafe fn xdebug_set_dump(mut set: *mut xdebug_set) {
-    let mut i: ::core::ffi::c_uint = 0;
-    i = 0 as ::core::ffi::c_uint;
-    while i < (*set).size {
-        if xdebug_set_in_ex(set, i, 0 as ::core::ffi::c_int) != 0 {
-            printf(b"%02d \0" as *const u8 as *const ::core::ffi::c_char, i);
-        }
-        i = i.wrapping_add(1);
-    }
-}
+

@@ -135,18 +135,7 @@ pub unsafe extern "C" fn uriSetPortTextMmA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetPortTextA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriSetPortTextMmA(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriIsWellFormedPortW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -220,18 +209,7 @@ pub unsafe fn uriSetPortTextMmW(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetPortTextW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriSetPortTextMmW(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

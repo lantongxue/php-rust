@@ -966,34 +966,8 @@ unsafe fn uriToStringEngineA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriToStringCharsRequiredW(
-    mut uri: *const UriUriW,
-    mut charsRequired: *mut ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    let MAX_CHARS: ::core::ffi::c_int = (-(1 as ::core::ffi::c_int)
-        as ::core::ffi::c_uint >> 1 as ::core::ffi::c_int) as ::core::ffi::c_int;
-    return uriToStringEngineW(
-        ::core::ptr::null_mut::<wchar_t>(),
-        uri,
-        MAX_CHARS,
-        ::core::ptr::null_mut::<::core::ffi::c_int>(),
-        charsRequired,
-    );
-}
-pub unsafe fn uriToStringW(
-    mut dest: *mut wchar_t,
-    mut uri: *const UriUriW,
-    mut maxChars: ::core::ffi::c_int,
-    mut charsWritten: *mut ::core::ffi::c_int,
-) -> ::core::ffi::c_int {
-    return uriToStringEngineW(
-        dest,
-        uri,
-        maxChars,
-        charsWritten,
-        ::core::ptr::null_mut::<::core::ffi::c_int>(),
-    );
-}
+
+
 #[inline]
 unsafe fn uriToStringEngineW(
     mut dest: *mut wchar_t,

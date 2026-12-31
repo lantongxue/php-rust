@@ -4726,27 +4726,7 @@ unsafe fn php_session_reset() -> zend_result {
     }
     return FAILURE;
 }
-pub unsafe fn session_adapt_url(
-    mut url: *const ::core::ffi::c_char,
-    mut url_len: size_t,
-    mut new_url: *mut *mut ::core::ffi::c_char,
-    mut new_len: *mut size_t,
-) {
-    if php_zend_type_core::value_is_nonzero(ps_globals.use_trans_sid as ::core::ffi::c_int)
-        && !ps_globals.use_only_cookies
-        && ps_globals.session_status as ::core::ffi::c_uint
-            == php_session_active as ::core::ffi::c_int as ::core::ffi::c_uint
-    {
-        *new_url = php_url_scanner_adapt_single_url(
-            url,
-            url_len,
-            &raw mut (*ps_globals.session_name).val as *mut ::core::ffi::c_char,
-            &raw mut (*ps_globals.id).val as *mut ::core::ffi::c_char,
-            new_len,
-            true_0 != 0,
-        );
-    }
-}
+
 pub unsafe fn zif_session_set_cookie_params(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

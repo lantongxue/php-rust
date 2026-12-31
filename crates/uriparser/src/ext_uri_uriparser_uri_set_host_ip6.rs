@@ -189,18 +189,7 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmA(
     }
     return res;
 }
-pub unsafe fn uriParseIpSixAddressA(
-    mut output: *mut UriIp6,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriParseIpSixAddressMmA(
-        output,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedHostIp6MmA(
     mut first: *const ::core::ffi::c_char,
@@ -214,16 +203,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6MmA(
         memory,
     );
 }
-pub unsafe fn uriIsWellFormedHostIp6A(
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriIsWellFormedHostIp6MmA(
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriSetHostIp6MmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -232,18 +212,7 @@ pub unsafe fn uriSetHostIp6MmA(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_IP6, first, afterLast, memory);
 }
-pub unsafe fn uriSetHostIp6A(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriSetHostIp6MmA(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const URI_MAX_IP6_LEN_0: ::core::ffi::c_int = 8 as ::core::ffi::c_int
     * 4 as ::core::ffi::c_int + 7 as ::core::ffi::c_int * 1 as ::core::ffi::c_int;
 #[no_mangle]
@@ -355,18 +324,7 @@ pub unsafe extern "C" fn uriParseIpSixAddressMmW(
     }
     return res;
 }
-pub unsafe fn uriParseIpSixAddressW(
-    mut output: *mut UriIp6,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriParseIpSixAddressMmW(
-        output,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedHostIp6MmW(
     mut first: *const wchar_t,
@@ -380,16 +338,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIp6MmW(
         memory,
     );
 }
-pub unsafe fn uriIsWellFormedHostIp6W(
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriIsWellFormedHostIp6MmW(
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriSetHostIp6MmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -398,18 +347,7 @@ pub unsafe fn uriSetHostIp6MmW(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_IP6, first, afterLast, memory);
 }
-pub unsafe fn uriSetHostIp6W(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriSetHostIp6MmW(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

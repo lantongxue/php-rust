@@ -445,60 +445,7 @@ unsafe fn parse_nl_msg(
     }
     return nlmsg_type;
 }
-pub unsafe fn xdebug_get_ip_for_interface(
-    mut iface: *const ::core::ffi::c_char,
-) -> *mut ::core::ffi::c_char {
-    let mut buf: [::core::ffi::c_char; 4096] = [0; 4096];
-    let mut fd: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut len: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    let mut if_address: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    let mut nl_msg_type: uint32_t = NLMSG_DONE as uint32_t;
-    let mut sa: sockaddr_nl = sockaddr_nl {
-        nl_family: 0,
-        nl_pad: 0,
-        nl_pid: 0,
-        nl_groups: 0,
-    };
-    fd = socket(AF_NETLINK, SOCK_RAW as ::core::ffi::c_int, NETLINK_ROUTE);
-    if fd < 0 as ::core::ffi::c_int {
-        return ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
-    memset(
-        &raw mut sa as *mut ::core::ffi::c_void,
-        0 as ::core::ffi::c_int,
-        ::core::mem::size_of::<sockaddr_nl>() as size_t,
-    );
-    sa.nl_family = AF_NETLINK as __kernel_sa_family_t;
-    len = get_ip(fd, &raw mut sa, AF_INET);
-    if len < 0 as ::core::ffi::c_int {
-        return ::core::ptr::null_mut::<::core::ffi::c_char>();
-    }
-    loop {
-        len = get_msg(
-            fd,
-            &raw mut sa,
-            &raw mut buf as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            BUFFER_SIZE as size_t,
-        );
-        if len < 0 as ::core::ffi::c_int {
-            return ::core::ptr::null_mut::<::core::ffi::c_char>();
-        }
-        nl_msg_type = parse_nl_msg(
-            &raw mut buf as *mut ::core::ffi::c_char as *mut ::core::ffi::c_void,
-            len as size_t,
-            iface,
-            &raw mut if_address,
-        );
-        if !(nl_msg_type != NLMSG_DONE as uint32_t
-            && nl_msg_type != NLMSG_ERROR as uint32_t)
-        {
-            break;
-        }
-    }
-    return if_address;
-}
+
 unsafe fn get_gateway_and_iface(
     mut addr: *mut in_addr_t,
     mut interface: *mut ::core::ffi::c_char,

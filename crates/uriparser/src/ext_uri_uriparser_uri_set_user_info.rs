@@ -163,18 +163,7 @@ pub unsafe extern "C" fn uriSetUserInfoMmA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetUserInfoA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriSetUserInfoMmA(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriIsWellFormedUserInfoW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -271,18 +260,7 @@ pub unsafe fn uriSetUserInfoMmW(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetUserInfoW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriSetUserInfoMmW(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

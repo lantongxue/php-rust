@@ -924,28 +924,8 @@ static php_xml_compat_handlers: php_zend_helpers::SyncStatic<xmlSAXHandler> = ph
         serror: None,
     }
 });
-pub unsafe fn php_XML_ParserCreate(
-    mut encoding: *const XML_Char,
-) -> XML_Parser {
-    return php_XML_ParserCreate_MM(
-        encoding,
-        ::core::ptr::null::<XML_Memory_Handling_Suite>(),
-        ::core::ptr::null::<XML_Char>(),
-    );
-}
-pub unsafe fn php_XML_ParserCreateNS(
-    mut encoding: *const XML_Char,
-    sep: XML_Char,
-) -> XML_Parser {
-    let mut tmp: [XML_Char; 2] = [0; 2];
-    tmp[0 as ::core::ffi::c_int as usize] = sep;
-    tmp[1 as ::core::ffi::c_int as usize] = '\0' as i32 as XML_Char;
-    return php_XML_ParserCreate_MM(
-        encoding,
-        ::core::ptr::null::<XML_Memory_Handling_Suite>(),
-        &raw mut tmp as *mut XML_Char,
-    );
-}
+
+
 #[no_mangle]
 pub unsafe extern "C" fn php_XML_ParserCreate_MM(
     mut encoding: *const XML_Char,
@@ -1092,12 +1072,7 @@ pub unsafe fn php_XML_SetProcessingInstructionHandler(
 ) {
     (*parser).h_pi = pi;
 }
-pub unsafe fn php_XML_SetCommentHandler(
-    mut parser: XML_Parser,
-    mut comment: XML_CommentHandler,
-) {
-    (*parser).h_comment = comment;
-}
+
 #[no_mangle]
 pub unsafe fn php_XML_SetDefaultHandler(
     mut parser: XML_Parser,
@@ -1395,11 +1370,7 @@ pub unsafe extern "C" fn php_XML_GetCurrentByteIndex(
                 as ::core::ffi::c_ulong,
         ) as ::core::ffi::c_long;
 }
-pub unsafe fn php_XML_GetCurrentByteCount(
-    mut parser: XML_Parser,
-) -> ::core::ffi::c_int {
-    return php_XML_GetCurrentByteIndex(parser) as ::core::ffi::c_int;
-}
+
 pub fn php_XML_ExpatVersion() -> *const XML_Char {
     return b"1.0\0" as *const u8 as *const ::core::ffi::c_char as *const XML_Char;
 }

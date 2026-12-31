@@ -156,18 +156,7 @@ pub unsafe extern "C" fn uriSetFragmentMmA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetFragmentA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriSetFragmentMmA(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriIsWellFormedFragmentW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -261,18 +250,7 @@ pub unsafe fn uriSetFragmentMmW(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetFragmentW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriSetFragmentMmW(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

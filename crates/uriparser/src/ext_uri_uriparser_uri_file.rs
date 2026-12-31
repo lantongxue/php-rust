@@ -248,30 +248,10 @@ unsafe fn uriUriStringToFilenameA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriUnixFilenameToUriStringA(
-    mut filename: *const ::core::ffi::c_char,
-    mut uriString: *mut ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriFilenameToUriStringA(filename, uriString, URI_TRUE);
-}
-pub unsafe fn uriWindowsFilenameToUriStringA(
-    mut filename: *const ::core::ffi::c_char,
-    mut uriString: *mut ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriFilenameToUriStringA(filename, uriString, URI_FALSE);
-}
-pub unsafe fn uriUriStringToUnixFilenameA(
-    mut uriString: *const ::core::ffi::c_char,
-    mut filename: *mut ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriUriStringToFilenameA(uriString, filename, URI_TRUE);
-}
-pub unsafe fn uriUriStringToWindowsFilenameA(
-    mut uriString: *const ::core::ffi::c_char,
-    mut filename: *mut ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriUriStringToFilenameA(uriString, filename, URI_FALSE);
-}
+
+
+
+
 #[inline]
 unsafe fn uriFilenameToUriStringW(
     mut filename: *const wchar_t,
@@ -487,27 +467,7 @@ unsafe fn uriUriStringToFilenameW(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriUnixFilenameToUriStringW(
-    mut filename: *const wchar_t,
-    mut uriString: *mut wchar_t,
-) -> ::core::ffi::c_int {
-    return uriFilenameToUriStringW(filename, uriString, URI_TRUE);
-}
-pub unsafe fn uriWindowsFilenameToUriStringW(
-    mut filename: *const wchar_t,
-    mut uriString: *mut wchar_t,
-) -> ::core::ffi::c_int {
-    return uriFilenameToUriStringW(filename, uriString, URI_FALSE);
-}
-pub unsafe fn uriUriStringToUnixFilenameW(
-    mut uriString: *const wchar_t,
-    mut filename: *mut wchar_t,
-) -> ::core::ffi::c_int {
-    return uriUriStringToFilenameW(uriString, filename, URI_TRUE);
-}
-pub unsafe fn uriUriStringToWindowsFilenameW(
-    mut uriString: *const wchar_t,
-    mut filename: *mut wchar_t,
-) -> ::core::ffi::c_int {
-    return uriUriStringToFilenameW(uriString, filename, URI_FALSE);
-}
+
+
+
+

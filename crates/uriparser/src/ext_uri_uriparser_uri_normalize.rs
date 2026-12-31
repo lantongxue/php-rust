@@ -620,14 +620,7 @@ unsafe fn uriMakeOwnerEngineA(
     }
     return URI_TRUE;
 }
-pub unsafe fn uriNormalizeSyntaxMaskRequiredA(
-    mut uri: *const UriUriA,
-) -> ::core::ffi::c_uint {
-    let mut outMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
-        as ::core::ffi::c_uint;
-    uriNormalizeSyntaxMaskRequiredExA(uri, &raw mut outMask);
-    return outMask;
-}
+
 pub unsafe fn uriNormalizeSyntaxMaskRequiredExA(
     mut uri: *const UriUriA,
     mut outMask: *mut ::core::ffi::c_uint,
@@ -716,11 +709,7 @@ pub unsafe extern "C" fn uriNormalizeSyntaxExMmA(
         memory,
     );
 }
-pub unsafe fn uriNormalizeSyntaxA(
-    mut uri: *mut UriUriA,
-) -> ::core::ffi::c_int {
-    return uriNormalizeSyntaxExA(uri, -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint);
-}
+
 unsafe fn uriPastLeadingZerosA(
     mut first: *const ::core::ffi::c_char,
     mut afterLast: *const ::core::ffi::c_char,
@@ -1123,9 +1112,7 @@ pub unsafe extern "C" fn uriMakeOwnerMmA(
     (*uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
 }
-pub unsafe fn uriMakeOwnerA(mut uri: *mut UriUriA) -> ::core::ffi::c_int {
-    return uriMakeOwnerMmA(uri, ::core::ptr::null_mut::<UriMemoryManager>());
-}
+
 pub unsafe fn uriPreventLeakageW(
     mut uri: *mut UriUriW,
     mut revertMask: ::core::ffi::c_uint,
@@ -1638,14 +1625,7 @@ unsafe fn uriMakeOwnerEngineW(
     }
     return URI_TRUE;
 }
-pub unsafe fn uriNormalizeSyntaxMaskRequiredW(
-    mut uri: *const UriUriW,
-) -> ::core::ffi::c_uint {
-    let mut outMask: ::core::ffi::c_uint = URI_NORMALIZED as ::core::ffi::c_int
-        as ::core::ffi::c_uint;
-    uriNormalizeSyntaxMaskRequiredExW(uri, &raw mut outMask);
-    return outMask;
-}
+
 pub unsafe fn uriNormalizeSyntaxMaskRequiredExW(
     mut uri: *const UriUriW,
     mut outMask: *mut ::core::ffi::c_uint,
@@ -1733,11 +1713,7 @@ pub unsafe fn uriNormalizeSyntaxExMmW(
         memory,
     );
 }
-pub unsafe fn uriNormalizeSyntaxW(
-    mut uri: *mut UriUriW,
-) -> ::core::ffi::c_int {
-    return uriNormalizeSyntaxExW(uri, -(1 as ::core::ffi::c_int) as ::core::ffi::c_uint);
-}
+
 unsafe fn uriPastLeadingZerosW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -2137,9 +2113,7 @@ pub unsafe extern "C" fn uriMakeOwnerMmW(
     (*uri).owner = URI_TRUE as UriBool;
     return URI_SUCCESS;
 }
-pub unsafe fn uriMakeOwnerW(mut uri: *mut UriUriW) -> ::core::ffi::c_int {
-    return uriMakeOwnerMmW(uri, ::core::ptr::null_mut::<UriMemoryManager>());
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

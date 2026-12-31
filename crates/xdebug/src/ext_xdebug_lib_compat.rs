@@ -216,35 +216,7 @@ use php_zend_helpers::zend_string_truncate;
 
 use php_zend_helpers::zend_string_release;
 
-pub unsafe fn xdebug_str_to_str(
-    mut haystack: *mut ::core::ffi::c_char,
-    mut length: size_t,
-    mut needle: *const ::core::ffi::c_char,
-    mut needle_len: size_t,
-    mut str: *const ::core::ffi::c_char,
-    mut str_len: size_t,
-    mut new_len: *mut size_t,
-) -> *mut ::core::ffi::c_char {
-    let mut new_str: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    let mut retval: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    new_str = php_str_to_str(
-        haystack,
-        length,
-        needle as *mut ::core::ffi::c_char,
-        needle_len,
-        str as *mut ::core::ffi::c_char,
-        str_len,
-    );
-    *new_len = (*new_str).len;
-    retval = _estrndup(
-        &raw mut (*new_str).val as *mut ::core::ffi::c_char,
-        (*new_str).len,
-    );
-    zend_string_release(new_str as *mut zend_string);
-    return retval;
-}
+
 static base64_table: [::core::ffi::c_char; 65] = [
     'A' as i32 as ::core::ffi::c_char,
     'B' as i32 as ::core::ffi::c_char,
@@ -961,16 +933,7 @@ pub unsafe fn xdebug_setcookie(
         zend_string_release(domain_s as *mut zend_string);
     } else {};
 }
-pub unsafe fn xdebug_get_compiled_variable_name(
-    mut op_array: *mut zend_op_array,
-    mut var: uint32_t,
-    mut cv_len: *mut ::core::ffi::c_int,
-) -> *mut ::core::ffi::c_char {
-    let mut cv: *mut zend_string = ::core::ptr::null_mut::<zend_string>();
-    cv = zend_get_compiled_variable_name(op_array, var);
-    *cv_len = (*cv).len as ::core::ffi::c_int;
-    return &raw mut (*cv).val as *mut ::core::ffi::c_char;
-}
+
 pub unsafe fn xdebug_zend_hash_is_recursive(
     mut ht: *mut HashTable,
 ) -> zend_bool {

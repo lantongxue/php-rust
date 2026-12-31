@@ -635,9 +635,7 @@ unsafe fn php_replace_controlchars(mut str: *mut ::core::ffi::c_char, mut len: s
             != 0
     });
 }
-pub unsafe fn php_url_parse(mut str: *const ::core::ffi::c_char) -> *mut php_url {
-    return php_url_parse_ex(str, strlen(str));
-}
+
 pub unsafe fn php_url_parse_ex(
     mut str: *const ::core::ffi::c_char,
     mut length: size_t,

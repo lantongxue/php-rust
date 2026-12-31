@@ -1575,45 +1575,7 @@ pub unsafe fn AvifInfoIdentify(
         ),
     );
 }
-pub unsafe fn AvifInfoGetFeatures(
-    mut data: *const uint8_t,
-    mut data_size: size_t,
-    mut features: *mut AvifInfoFeatures,
-) -> AvifInfoStatus {
-    let status: AvifInfoStatus = AvifInfoIdentify(data, data_size) as AvifInfoStatus;
-    if status as ::core::ffi::c_uint != kAvifInfoOk as ::core::ffi::c_int as ::core::ffi::c_uint {
-        if php_zend_type_core::ptr_is_present(features.is_null()) {
-            memset(
-                features as *mut ::core::ffi::c_void,
-                0 as ::core::ffi::c_int,
-                ::core::mem::size_of::<AvifInfoFeatures>() as size_t,
-            );
-        }
-        return status;
-    }
-    let mut stream: AvifInfoInternalForward = AvifInfoInternalForward {
-        data: ::core::ptr::null::<uint8_t>(),
-        data_size: 0,
-    };
-    stream.data = data;
-    stream.data_size = data_size;
-    return AvifInfoGetFeaturesStream(
-        &raw mut stream as *mut ::core::ffi::c_void,
-        if php_zend_type_core::ptr_is_absent(data.is_null()) {
-            None
-        } else {
-            Some(
-                AvifInfoInternalForwardRead
-                   ,
-            )
-        },
-        Some(
-            AvifInfoInternalForwardSkip
-               ,
-        ),
-        features,
-    );
-}
+
 pub unsafe fn AvifInfoIdentifyStream(
     mut stream: *mut ::core::ffi::c_void,
     mut read: read_stream_t,

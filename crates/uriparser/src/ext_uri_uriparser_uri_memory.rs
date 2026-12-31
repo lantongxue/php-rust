@@ -257,39 +257,7 @@ unsafe fn uriDecorateFree(
             ) as *mut ::core::ffi::c_void,
     );
 }
-pub unsafe fn uriCompleteMemoryManager(
-    mut memory: *mut UriMemoryManager,
-    mut backend: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(memory.is_null()) || php_zend_type_core::ptr_is_absent(backend.is_null()) {
-        return URI_ERROR_NULL;
-    }
-    if (*backend).malloc.is_none() || (*backend).free.is_none() {
-        return URI_ERROR_MEMORY_MANAGER_INCOMPLETE;
-    }
-    (*memory).calloc = Some(
-        uriEmulateCalloc
-           ,
-    );
-    (*memory).reallocarray = Some(
-        uriEmulateReallocarray
-           ,
-    );
-    (*memory).malloc = Some(
-        uriDecorateMalloc
-           ,
-    );
-    (*memory).realloc = Some(
-        uriDecorateRealloc
-           ,
-    );
-    (*memory).free = Some(
-        uriDecorateFree
-           ,
-    );
-    (*memory).userData = backend as *mut ::core::ffi::c_void;
-    return URI_SUCCESS;
-}
+
 pub unsafe fn uriTestMemoryManagerEx(
     mut memory: *mut UriMemoryManager,
     mut challengeAlignment: UriBool,
@@ -685,11 +653,7 @@ pub unsafe fn uriTestMemoryManagerEx(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriTestMemoryManager(
-    mut memory: *mut UriMemoryManager,
-) -> ::core::ffi::c_int {
-    return uriTestMemoryManagerEx(memory, URI_FALSE);
-}
+
 pub static mut defaultMemoryManager: UriMemoryManager = {
     UriMemoryManagerStruct {
         malloc: Some(

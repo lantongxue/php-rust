@@ -725,9 +725,7 @@ pub static mut ce_SimpleXMLIterator: *mut zend_class_entry = ::core::ptr::null::
 pub static mut ce_SimpleXMLElement: *mut zend_class_entry = ::core::ptr::null::<
     zend_class_entry,
 >() as *mut zend_class_entry;
-pub unsafe fn sxe_get_element_class_entry() -> *mut zend_class_entry {
-    return ce_SimpleXMLElement;
-}
+
 unsafe fn sxe_unlink_node(mut node: xmlNodePtr) {
     xmlUnlinkNode(node);
     if php_zend_type_core::ptr_is_absent((*node)._private.is_null()) {

@@ -288,16 +288,7 @@ pub unsafe extern "C" fn uriCopyUriMmA(
     (*destUri).reserved = NULL;
     return URI_SUCCESS;
 }
-pub unsafe fn uriCopyUriA(
-    mut destUri: *mut UriUriA,
-    mut sourceUri: *const UriUriA,
-) -> ::core::ffi::c_int {
-    return uriCopyUriMmA(
-        destUri,
-        sourceUri,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 unsafe fn uriPreventLeakageAfterCopyW(
     mut uri: *mut UriUriW,
     mut revertMask: ::core::ffi::c_uint,
@@ -522,16 +513,7 @@ pub unsafe fn uriCopyUriMmW(
     (*destUri).reserved = NULL_0;
     return URI_SUCCESS;
 }
-pub unsafe fn uriCopyUriW(
-    mut destUri: *mut UriUriW,
-    mut sourceUri: *const UriUriW,
-) -> ::core::ffi::c_int {
-    return uriCopyUriMmW(
-        destUri,
-        sourceUri,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

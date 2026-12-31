@@ -12752,14 +12752,7 @@ pub unsafe fn zif_parse_str(
     sapi_module.treat_data.expect("non-null function pointer")(PARSE_STRING, res, arrayArg);
 }
 pub const PHP_TAG_BUF_SIZE: ::core::ffi::c_int = 1023 as ::core::ffi::c_int;
-pub unsafe fn php_strip_tags(
-    mut rbuf: *mut ::core::ffi::c_char,
-    mut len: size_t,
-    mut allow: *const ::core::ffi::c_char,
-    mut allow_len: size_t,
-) -> size_t {
-    return php_strip_tags_ex(rbuf, len, allow, allow_len, false);
-}
+
 pub unsafe fn php_strip_tags_ex(
     mut rbuf: *mut ::core::ffi::c_char,
     mut len: size_t,

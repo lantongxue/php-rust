@@ -208,16 +208,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmA(
         )(memory as *mut UriMemoryManagerStruct, candidate as *mut ::core::ffi::c_void);
     return res;
 }
-pub unsafe fn uriIsWellFormedHostIpFutureA(
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriIsWellFormedHostIpFutureMmA(
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriSetHostIpFutureMmA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -226,18 +217,7 @@ pub unsafe fn uriSetHostIpFutureMmA(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmA(uri, URI_HOST_TYPE_IPFUTURE, first, afterLast, memory);
 }
-pub unsafe fn uriSetHostIpFutureA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriSetHostIpFutureMmA(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmW(
     mut first: *const wchar_t,
@@ -362,16 +342,7 @@ pub unsafe extern "C" fn uriIsWellFormedHostIpFutureMmW(
         )(memory as *mut UriMemoryManagerStruct, candidate as *mut ::core::ffi::c_void);
     return res;
 }
-pub unsafe fn uriIsWellFormedHostIpFutureW(
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriIsWellFormedHostIpFutureMmW(
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriSetHostIpFutureMmW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -380,18 +351,7 @@ pub unsafe fn uriSetHostIpFutureMmW(
 ) -> ::core::ffi::c_int {
     return uriInternalSetHostMmW(uri, URI_HOST_TYPE_IPFUTURE, first, afterLast, memory);
 }
-pub unsafe fn uriSetHostIpFutureW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriSetHostIpFutureMmW(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

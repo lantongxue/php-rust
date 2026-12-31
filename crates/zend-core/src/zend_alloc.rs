@@ -2946,20 +2946,7 @@ pub unsafe extern "C" fn _zend_mm_realloc(
 ) -> *mut ::core::ffi::c_void {
     return zend_mm_realloc_heap(heap, ptr, size, false, size);
 }
-pub unsafe fn _zend_mm_realloc2(
-    mut heap: *mut zend_mm_heap,
-    mut ptr: *mut ::core::ffi::c_void,
-    mut size: size_t,
-    mut copy_size: size_t,
-) -> *mut ::core::ffi::c_void {
-    return zend_mm_realloc_heap(
-        heap,
-        ptr,
-        size,
-        true,
-        copy_size,
-    );
-}
+
 pub unsafe fn _zend_mm_block_size(
     mut heap: *mut zend_mm_heap,
     mut ptr: *mut ::core::ffi::c_void,
@@ -5532,12 +5519,8 @@ pub unsafe extern "C" fn zend_mm_set_heap(
 pub unsafe extern "C" fn zend_mm_get_heap() -> *mut zend_mm_heap {
     return alloc_globals.mm_heap;
 }
-pub unsafe fn zend_mm_is_fallible() -> bool {
-    return (*alloc_globals.mm_heap).fallible;
-}
-pub unsafe fn zend_mm_set_fallible(mut fallible: bool) {
-    (*alloc_globals.mm_heap).fallible = fallible;
-}
+
+
 pub unsafe fn zend_mm_is_custom_heap(
     mut new_heap: *mut zend_mm_heap,
 ) -> bool {
@@ -5620,11 +5603,7 @@ pub unsafe fn zend_mm_get_custom_handlers_ex(
         }
     };
 }
-pub unsafe fn zend_mm_get_storage(
-    mut heap: *mut zend_mm_heap,
-) -> *mut zend_mm_storage {
-    return (*heap).storage;
-}
+
 pub unsafe fn zend_mm_startup() -> *mut zend_mm_heap {
     return zend_mm_init();
 }

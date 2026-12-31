@@ -291,14 +291,7 @@ unsafe fn uriAddBaseUriImplA(
     (*absDest).fragment = (*relSource).fragment;
     return URI_SUCCESS;
 }
-pub unsafe fn uriAddBaseUriA(
-    mut absDest: *mut UriUriA,
-    mut relSource: *const UriUriA,
-    mut absBase: *const UriUriA,
-) -> ::core::ffi::c_int {
-    let options: UriResolutionOptions = URI_RESOLVE_STRICTLY;
-    return uriAddBaseUriExA(absDest, relSource, absBase, options);
-}
+
 pub unsafe fn uriAddBaseUriExA(
     mut absDest: *mut UriUriA,
     mut relSource: *const UriUriA,
@@ -532,14 +525,7 @@ unsafe fn uriAddBaseUriImplW(
     (*absDest).fragment = (*relSource).fragment;
     return URI_SUCCESS;
 }
-pub unsafe fn uriAddBaseUriW(
-    mut absDest: *mut UriUriW,
-    mut relSource: *const UriUriW,
-    mut absBase: *const UriUriW,
-) -> ::core::ffi::c_int {
-    let options: UriResolutionOptions = URI_RESOLVE_STRICTLY;
-    return uriAddBaseUriExW(absDest, relSource, absBase, options);
-}
+
 pub unsafe fn uriAddBaseUriExW(
     mut absDest: *mut UriUriW,
     mut relSource: *const UriUriW,

@@ -464,11 +464,7 @@ pub unsafe fn php_password_algo_register(
         FAILURE as ::core::ffi::c_int
     };
 }
-pub unsafe fn php_password_algo_unregister(
-    mut ident: *const ::core::ffi::c_char,
-) {
-    zend_hash_str_del(&raw mut php_password_algos, ident, strlen(ident));
-}
+
 unsafe fn php_password_salt_to64(
     mut str: *const ::core::ffi::c_char,
     str_len: size_t,

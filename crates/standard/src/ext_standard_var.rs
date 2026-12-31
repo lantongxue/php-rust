@@ -2415,21 +2415,7 @@ pub unsafe fn php_var_export_ex(
     }
     return SUCCESS;
 }
-pub unsafe fn php_var_export(mut struc: *mut zval, mut level: ::core::ffi::c_int) {
-    let mut buf: smart_str = smart_str {
-        s: ::core::ptr::null_mut::<zend_string>(),
-        a: 0,
-    };
-    let mut result: zend_result = php_var_export_ex(struc, level, &raw mut buf);
-    smart_str_0(&raw mut buf);
-    if result as ::core::ffi::c_int == SUCCESS as ::core::ffi::c_int {
-        php_output_write(
-            &raw mut (*buf.s).val as *mut ::core::ffi::c_char,
-            (*buf.s).len,
-        );
-    }
-    smart_str_free(&raw mut buf);
-}
+
 pub unsafe fn zif_var_export(
     mut execute_data: *mut zend_execute_data,
     mut return_value: *mut zval,

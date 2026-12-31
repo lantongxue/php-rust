@@ -26,25 +26,7 @@ pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
 >();
 pub const XDEBUG_HASH_KEY_IS_STRING: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
 pub const XDEBUG_HASH_KEY_IS_NUM: ::core::ffi::c_int = 1 as ::core::ffi::c_int;
-pub unsafe fn xdebug_hash_key_to_str(
-    mut key: *mut xdebug_hash_key,
-    mut new_len: *mut ::core::ffi::c_int,
-) -> *mut ::core::ffi::c_char {
-    let mut tmp: *mut ::core::ffi::c_char = ::core::ptr::null_mut::<
-        ::core::ffi::c_char,
-    >();
-    tmp = calloc(
-        (*key).value.str_0.len.wrapping_add(1 as ::core::ffi::c_uint) as size_t,
-        1 as size_t,
-    ) as *mut ::core::ffi::c_char;
-    memcpy(
-        tmp as *mut ::core::ffi::c_void,
-        (*key).value.str_0.val as *const ::core::ffi::c_void,
-        (*key).value.str_0.len as size_t,
-    );
-    *new_len = (*key).value.str_0.len as ::core::ffi::c_int;
-    return tmp;
-}
+
 unsafe fn xdebug_hash_str(
     mut key: *const ::core::ffi::c_char,
     mut key_length: ::core::ffi::c_uint,

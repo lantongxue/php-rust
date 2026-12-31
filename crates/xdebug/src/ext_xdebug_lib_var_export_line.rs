@@ -1049,24 +1049,7 @@ unsafe fn xdebug_var_synopsis(
         }
     };
 }
-pub unsafe fn xdebug_get_zval_synopsis_line(
-    mut val: *mut zval,
-    mut debug_zval: ::core::ffi::c_int,
-    mut options: *mut xdebug_var_export_options,
-) -> *mut xdebug_str {
-    let mut str: *mut xdebug_str = xdebug_str_new();
-    let mut default_options: ::core::ffi::c_int = 0 as ::core::ffi::c_int;
-    if php_zend_type_core::ptr_is_absent(options.is_null()) {
-        options = xdebug_var_export_options_from_ini();
-        default_options = 1 as ::core::ffi::c_int;
-    }
-    xdebug_var_synopsis(&raw mut val, str, 1 as ::core::ffi::c_int, debug_zval, options);
-    if php_zend_type_core::value_is_nonzero(default_options) {
-        free((*options).runtime as *mut ::core::ffi::c_void);
-        free(options as *mut ::core::ffi::c_void);
-    }
-    return str;
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

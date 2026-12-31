@@ -1970,27 +1970,8 @@ unsafe fn uriParseUriExMmA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriParseUriA(
-    mut state: *mut UriParserStateA,
-    mut text: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(text.is_null()) {
-        return URI_ERROR_NULL;
-    }
-    return uriParseUriExA(state, text, text.offset(strlen(text) as isize));
-}
-pub unsafe fn uriParseSingleUriA(
-    mut uri: *mut UriUriA,
-    mut text: *const ::core::ffi::c_char,
-    mut errorPos: *mut *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriParseSingleUriExA(
-        uri,
-        text,
-        ::core::ptr::null::<::core::ffi::c_char>(),
-        errorPos,
-    );
-}
+
+
 pub unsafe fn uriParseSingleUriExA(
     mut uri: *mut UriUriA,
     mut first: *const ::core::ffi::c_char,
@@ -2041,9 +2022,7 @@ pub unsafe extern "C" fn uriParseSingleUriExMmA(
     }
     return res;
 }
-pub unsafe fn uriFreeUriMembersA(mut uri: *mut UriUriA) {
-    uriFreeUriMembersMmA(uri, ::core::ptr::null_mut::<UriMemoryManager>());
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriFreeUriMembersMmA(
     mut uri: *mut UriUriA,
@@ -2195,83 +2174,8 @@ pub unsafe extern "C" fn uriFreeUriMembersMmA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uri_TESTING_ONLY_ParseIpSixA(
-    mut text: *const ::core::ffi::c_char,
-) -> UriBool {
-    let memory: *mut UriMemoryManager = &raw mut defaultMemoryManager;
-    let mut uri: UriUriA = UriUriStructA {
-        scheme: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        userInfo: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        hostText: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        hostData: UriHostDataStructA {
-            ip4: ::core::ptr::null_mut::<UriIp4>(),
-            ip6: ::core::ptr::null_mut::<UriIp6>(),
-            ipFuture: UriTextRangeStructA {
-                first: ::core::ptr::null::<::core::ffi::c_char>(),
-                afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-            },
-        },
-        portText: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        pathHead: ::core::ptr::null_mut::<UriPathSegmentA>(),
-        pathTail: ::core::ptr::null_mut::<UriPathSegmentA>(),
-        query: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        fragment: UriTextRangeStructA {
-            first: ::core::ptr::null::<::core::ffi::c_char>(),
-            afterLast: ::core::ptr::null::<::core::ffi::c_char>(),
-        },
-        absolutePath: 0,
-        owner: 0,
-        reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    };
-    let mut parser: UriParserStateA = UriParserStateStructA {
-        uri: ::core::ptr::null_mut::<UriUriA>(),
-        errorCode: 0,
-        errorPos: ::core::ptr::null::<::core::ffi::c_char>(),
-        reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    };
-    let afterIpSix: *const ::core::ffi::c_char = text.offset(strlen(text) as isize);
-    let mut res: *const ::core::ffi::c_char = ::core::ptr::null::<::core::ffi::c_char>();
-    uriResetUriA(&raw mut uri);
-    parser.uri = &raw mut uri;
-    uriResetParserStateExceptUriA(&raw mut parser);
-    (*parser.uri).hostData.ip6 = (*memory)
-        .malloc
-        .expect(
-            "non-null function pointer",
-        )(
-        memory as *mut UriMemoryManagerStruct,
-        (1 as size_t).wrapping_mul(::core::mem::size_of::<UriIp6>() as size_t),
-    ) as *mut UriIp6;
-    res = uriParseIPv6address2A(&raw mut parser, text, afterIpSix, memory);
-    uriFreeUriMembersMmA(&raw mut uri, memory);
-    return if res == afterIpSix { URI_TRUE } else { URI_FALSE };
-}
-pub unsafe fn uri_TESTING_ONLY_ParseIpFourA(
-    mut text: *const ::core::ffi::c_char,
-) -> UriBool {
-    let mut octets: [::core::ffi::c_uchar; 4] = [0; 4];
-    let mut res: ::core::ffi::c_int = uriParseIpFourAddressA(
-        &raw mut octets as *mut ::core::ffi::c_uchar,
-        text,
-        text.offset(strlen(text) as isize),
-    );
-    return if res == URI_SUCCESS { URI_TRUE } else { URI_FALSE };
-}
+
+
 #[inline]
 unsafe fn uriStopSyntaxW(
     mut state: *mut UriParserStateW,
@@ -4129,22 +4033,8 @@ unsafe fn uriParseUriExMmW(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriParseUriW(
-    mut state: *mut UriParserStateW,
-    mut text: *const wchar_t,
-) -> ::core::ffi::c_int {
-    if php_zend_type_core::ptr_is_absent(state.is_null()) || php_zend_type_core::ptr_is_absent(text.is_null()) {
-        return URI_ERROR_NULL;
-    }
-    return uriParseUriExW(state, text, text.offset(wcslen(text) as isize));
-}
-pub unsafe fn uriParseSingleUriW(
-    mut uri: *mut UriUriW,
-    mut text: *const wchar_t,
-    mut errorPos: *mut *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriParseSingleUriExW(uri, text, ::core::ptr::null::<wchar_t>(), errorPos);
-}
+
+
 pub unsafe fn uriParseSingleUriExW(
     mut uri: *mut UriUriW,
     mut first: *const wchar_t,
@@ -4195,9 +4085,7 @@ pub unsafe extern "C" fn uriParseSingleUriExMmW(
     }
     return res;
 }
-pub unsafe fn uriFreeUriMembersW(mut uri: *mut UriUriW) {
-    uriFreeUriMembersMmW(uri, ::core::ptr::null_mut::<UriMemoryManager>());
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn uriFreeUriMembersMmW(
     mut uri: *mut UriUriW,
@@ -4341,83 +4229,8 @@ pub unsafe extern "C" fn uriFreeUriMembersMmW(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uri_TESTING_ONLY_ParseIpSixW(
-    mut text: *const wchar_t,
-) -> UriBool {
-    let memory: *mut UriMemoryManager = &raw mut defaultMemoryManager;
-    let mut uri: UriUriW = UriUriStructW {
-        scheme: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        userInfo: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        hostText: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        hostData: UriHostDataStructW {
-            ip4: ::core::ptr::null_mut::<UriIp4>(),
-            ip6: ::core::ptr::null_mut::<UriIp6>(),
-            ipFuture: UriTextRangeStructW {
-                first: ::core::ptr::null::<wchar_t>(),
-                afterLast: ::core::ptr::null::<wchar_t>(),
-            },
-        },
-        portText: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        pathHead: ::core::ptr::null_mut::<UriPathSegmentW>(),
-        pathTail: ::core::ptr::null_mut::<UriPathSegmentW>(),
-        query: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        fragment: UriTextRangeStructW {
-            first: ::core::ptr::null::<wchar_t>(),
-            afterLast: ::core::ptr::null::<wchar_t>(),
-        },
-        absolutePath: 0,
-        owner: 0,
-        reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    };
-    let mut parser: UriParserStateW = UriParserStateStructW {
-        uri: ::core::ptr::null_mut::<UriUriW>(),
-        errorCode: 0,
-        errorPos: ::core::ptr::null::<wchar_t>(),
-        reserved: ::core::ptr::null_mut::<::core::ffi::c_void>(),
-    };
-    let afterIpSix: *const wchar_t = text.offset(wcslen(text) as isize);
-    let mut res: *const wchar_t = ::core::ptr::null::<wchar_t>();
-    uriResetUriW(&raw mut uri);
-    parser.uri = &raw mut uri;
-    uriResetParserStateExceptUriW(&raw mut parser);
-    (*parser.uri).hostData.ip6 = (*memory)
-        .malloc
-        .expect(
-            "non-null function pointer",
-        )(
-        memory as *mut UriMemoryManagerStruct,
-        (1 as size_t).wrapping_mul(::core::mem::size_of::<UriIp6>() as size_t),
-    ) as *mut UriIp6;
-    res = uriParseIPv6address2W(&raw mut parser, text, afterIpSix, memory);
-    uriFreeUriMembersMmW(&raw mut uri, memory);
-    return if res == afterIpSix { URI_TRUE } else { URI_FALSE };
-}
-pub unsafe fn uri_TESTING_ONLY_ParseIpFourW(
-    mut text: *const wchar_t,
-) -> UriBool {
-    let mut octets: [::core::ffi::c_uchar; 4] = [0; 4];
-    let mut res: ::core::ffi::c_int = uriParseIpFourAddressW(
-        &raw mut octets as *mut ::core::ffi::c_uchar,
-        text,
-        text.offset(wcslen(text) as isize),
-    );
-    return if res == URI_SUCCESS { URI_TRUE } else { URI_FALSE };
-}
+
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

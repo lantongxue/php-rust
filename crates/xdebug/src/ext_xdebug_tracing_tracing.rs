@@ -1610,14 +1610,7 @@ pub unsafe fn xdebug_post_dec_obj_handler(
         execute_data,
     );
 }
-pub unsafe fn xdebug_assign_concat_handler(
-    mut execute_data: *mut zend_execute_data,
-) -> ::core::ffi::c_int {
-    return xdebug_common_assign_dim_handler(
-        b".=\0" as *const u8 as *const ::core::ffi::c_char,
-        execute_data,
-    );
-}
+
 pub unsafe fn xdebug_assign_dim_handler(
     mut execute_data: *mut zend_execute_data,
 ) -> ::core::ffi::c_int {

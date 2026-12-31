@@ -2897,29 +2897,7 @@ pub unsafe extern "C" fn zend_error_noreturn_unchecked(
     zend_error_va_list(type_0, filename, lineno, format, va.as_va_list());
     abort();
 }
-pub unsafe fn zend_strerror_noreturn(
-    mut type_0: ::core::ffi::c_int,
-    mut errn: ::core::ffi::c_int,
-    mut message: *const ::core::ffi::c_char,
-) -> ! {
-    let mut b: [::core::ffi::c_char; 1024] = [0; 1024];
-    let mut buf: *mut ::core::ffi::c_char = strerror_r(
-        errn,
-        &raw mut b as *mut ::core::ffi::c_char,
-        ::core::mem::size_of::<[::core::ffi::c_char; 1024]>() as size_t,
-    );
-    // NOTE (round 14): the C code forwards (message, buf, errn) into
-    // the "%s: %s (%d)" format directly; the snprintf pre-format here
-    // was an adaptation to the round-3 lossy zend_error_noreturn
-    // (now lifted to real VaListImpl formatting, same as above).
-    zend_error_noreturn(
-        type_0,
-        b"%s: %s (%d)\0" as *const u8 as *const ::core::ffi::c_char,
-        message,
-        buf,
-        errn,
-    );
-}
+
 #[no_mangle]
 pub unsafe extern "C" fn zend_error_zstr(
     mut type_0: ::core::ffi::c_int,

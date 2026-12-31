@@ -147,18 +147,7 @@ pub unsafe extern "C" fn uriSetSchemeMmA(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetSchemeA(
-    mut uri: *mut UriUriA,
-    mut first: *const ::core::ffi::c_char,
-    mut afterLast: *const ::core::ffi::c_char,
-) -> ::core::ffi::c_int {
-    return uriSetSchemeMmA(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub unsafe fn uriIsWellFormedSchemeW(
     mut first: *const wchar_t,
     mut afterLast: *const wchar_t,
@@ -245,18 +234,7 @@ pub unsafe fn uriSetSchemeMmW(
     }
     return URI_SUCCESS;
 }
-pub unsafe fn uriSetSchemeW(
-    mut uri: *mut UriUriW,
-    mut first: *const wchar_t,
-    mut afterLast: *const wchar_t,
-) -> ::core::ffi::c_int {
-    return uriSetSchemeMmW(
-        uri,
-        first,
-        afterLast,
-        ::core::ptr::null_mut::<UriMemoryManager>(),
-    );
-}
+
 pub const NULL: *mut ::core::ffi::c_void = ::core::ptr::null_mut::<
     ::core::ffi::c_void,
 >();

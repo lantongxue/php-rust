@@ -456,21 +456,7 @@ pub unsafe extern "C" fn xdebug_path_map_range_set(
     (*range).local_begin = local_begin;
     (*range).local_end = local_end;
 }
-pub unsafe fn xdebug_path_map_range_copy(
-    mut from: *mut xdebug_path_map_range,
-    mut to: *mut xdebug_path_map_range,
-) {
-    (*to).remote_begin = (*from).remote_begin;
-    (*to).remote_end = (*from).remote_end;
-    (*to).local_flags = (*from).local_flags;
-    (*to).local_path = if php_zend_type_core::ptr_is_present((*from).local_path.is_null()) {
-        xdebug_str_copy((*from).local_path)
-    } else {
-        ::core::ptr::null_mut::<xdebug_str>()
-    };
-    (*to).local_begin = (*from).local_begin;
-    (*to).local_end = (*from).local_end;
-}
+
 pub unsafe fn xdebug_path_map_range_dtor(
     mut range: *mut xdebug_path_map_range,
 ) {

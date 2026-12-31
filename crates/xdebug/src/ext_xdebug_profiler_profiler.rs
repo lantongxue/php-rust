@@ -509,16 +509,7 @@ pub unsafe fn xdebug_profiler_exit_function_handler() {
     deinit_if_active();
     xdebug_profiler_free_function_details(fse);
 }
-pub unsafe fn xdebug_profiler_exit_handler(
-    mut execute_data: *mut zend_execute_data,
-) -> ::core::ffi::c_int {
-    let mut cur_opcode: *const zend_op = (*execute_data).opline;
-    deinit_if_active();
-    return xdebug_call_original_opcode_handler_if_set(
-        (*cur_opcode).opcode as ::core::ffi::c_int,
-        execute_data,
-    );
-}
+
 pub unsafe fn xdebug_profiler_init_if_requested(
     mut op_array: *mut zend_op_array,
 ) {
@@ -767,16 +758,8 @@ unsafe fn xdebug_profiler_function_push(mut fse: *mut function_stack_entry) {
         ) as ::core::ffi::c_long as ::core::ffi::c_long;
     (*fse).profile.mem_mark = 0 as ::core::ffi::c_long;
 }
-pub unsafe fn xdebug_profiler_function_continue(
-    mut fse: *mut function_stack_entry,
-) {
-    (*fse).profile.nanotime_mark = xdebug_get_nanotime();
-}
-pub unsafe fn xdebug_profiler_function_pause(
-    mut fse: *mut function_stack_entry,
-) {
-    xdebug_profiler_function_push(fse);
-}
+
+
 #[inline]
 unsafe fn add_filename_ref(
     mut buffer: *mut xdebug_str,

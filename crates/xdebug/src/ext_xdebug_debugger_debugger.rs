@@ -702,14 +702,7 @@ unsafe fn xdebug_debugger_get_ide_key() -> *mut ::core::ffi::c_char {
     }
     return ::core::ptr::null_mut::<::core::ffi::c_char>();
 }
-pub unsafe fn xdebug_debugger_reset_ide_key(
-    mut envval: *mut ::core::ffi::c_char,
-) {
-    if !xdebug_globals.globals.debugger.ide_key.is_null() {
-        free(xdebug_globals.globals.debugger.ide_key as *mut ::core::ffi::c_void);
-    }
-    xdebug_globals.globals.debugger.ide_key = strdup(envval);
-}
+
 pub unsafe fn xdebug_debugger_bailout_if_no_exec_requested() -> ::core::ffi::c_int {
     if xdebug_globals.globals.debugger.no_exec == 1 as ::core::ffi::c_uint {
         php_printf(b"DEBUG SESSION ENDED\0" as *const u8 as *const ::core::ffi::c_char);
