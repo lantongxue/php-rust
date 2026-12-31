@@ -7020,3 +7020,45 @@ standard offset 2880。php-test
   签名 safe 化整批评估；standard offset 1520 起。
   可并行分片：dl 登记表、锚点按 crate；应用验证
   推送单线。php-test 不刷新。
+
+- 第 188 轮（2026-12-31/2027-01-01）：SIMD 副本收敛 +
+  extern 定义 ABI 内化 + 签名 safe 化试点 4 批 + docs。
+  b1 SIMD loadu/storeu 28 副本收敛 zend-layout
+  SimdLoadu/SimdStoreu 泛型 packed 型，TU 别名；
+  首验 cfg 文件别名残留 derive/repr 属性 24 错误
+  如实保留修正，offset1560 双边同 23 过/17 跳。
+  b2 pub extern 定义剥 extern 候选 1,039 逐波恢复
+  净约 989（stream factory/printf VaList 定义恢复
+  extern、harness phar/opcache fn 型标注改 Rust fn），
+  redis get_module 改名 get_module_redis 内化
+  （dl 导出仅 dl_test/skeleton cdylib），offset1600
+  双边同 34 过/6 跳。b3 私有/pub(crate) extern
+  定义剥 extern 候选 987，逐波按错误 fn 名恢复
+  定义 extern（tokenizer 状态函数、stream cookie、
+  sockets 转换、ldap/readline/openssl 回调、intl
+  handler/compare、signal/collation 等值使用回调），
+  净 829；重启丢锁一次，核远端段 1-2 已推、只推
+  剩余段，段推送超时一次核远端只重推剩余 20 文件，
+  offset1640 双边同 27 过/13 跳。b4 私有 unsafe fn
+  干净体普查候选 48 剥 unsafe，逐波恢复 opcache
+  eg_exception/hash sse2/mbstring/zlib 9 处，净 39
+  真签名 safe 化，offset1680 双边同 23 过/17 跳。
+  各批 Rust 独有失败 0，php -m 79 行差仅 oracle
+  缺 PECL，zend-type-core 测试 239。度量拆分
+  （git grep 口径）：unsafe 本身 27,401→27,362
+  （-39 b4 签名 safe 化真消除），extern "C"
+  5,060→3,242（-1,818 ABI 内化，不冒充 unsafe
+  消除），no_mangle 3,093、static mut 2,616、
+  transmute 3,350、transmute_const 2,404、
+  export_name 83、*mut 246,815 持平，forbid
+  15+64、crate 98。VPS 剩 7.3G/target 5.9G
+  （低于 10G 阈值，待无构建时持锁清理）。
+  尚未真正纯 Rust。登记：多副本 struct/union
+  仅 zend_value/pcre2_real_compile_context_8 各 3
+  副本；dl 217 登记不变（静态 199/不做 6/评估
+  12），get_module 导出仅 dl_test/skeleton；
+  下一轮 unsafe 签名 safe 化整批（引用化/隔离
+  包装）、dl 集成、剩余 extern 值使用回调型
+  Rust 化；standard offset 1760 起。可并行分片：
+  dl 登记表、签名 safe 化按 crate；应用验证推送
+  单线。php-test 不刷新。
